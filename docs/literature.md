@@ -1497,6 +1497,32 @@ Read in full on 26 December 2026, for #251 (*Ratio* 16: 368–390).
 | PJ3 | "Close enough in size" isn't transitive: a year is close enough to five and five to fifty, and one isn't to fifty. So whatever one does one ought to have done something else | 384 | C | **hits the rival in #251 where it keeps to "like" losses**, unless like means *the same in kind*. Ours compares without adding, by an order, and has no such circle |
 | PJ4 | Spare one a year of pain at the cost of a minute to each of a million. Do so for everybody in turn, and all are worse off by a year | 385–386 | C | **granted in part** (#296): where losses can be paid the sum comes back as a bill; where not, all may end worse off by acts that were each permitted, and may agree on another rule. It fails where the turns are uneven, and there adding up serves some at the cost of others |
 
+## Parfit, *Reasons and Persons* (1984), chapter 3
+
+Sections 25–31 ("Five Mistakes in Moral Mathematics") read on 26 December 2026, for question 027, in an electronic copy without page numbers; the section is given instead.
+
+| | Claim | Section | Kind | Where it stands |
+|---|---|---|---|---|
+| RP1 | One's share in a good done together isn't the total divided by heads: if the others would have done it without me, I should help elsewhere | 25 | A | **agrees that shares mislead** (`shares_exact`, `no_shares`). Whom one should help isn't a question here (#155) |
+| RP2 | Two shoot at once, and either shot would have killed. Neither made a difference, so by the effects of single acts neither did wrong. Absurd: they harm the victim *together* | 26 | C | **right, and our count of a loss had this fault** (#115; #123 had seen it as `either_enough`). Mended in #297 |
+| RP3 | Those who do it together are the smallest group without whom it wouldn't have happened. Fred Astaire isn't in it | 26 | B | **taken over in another form** (`each_has_a_part`): he sees himself that with five where four would do there is no one smallest group (30) |
+| RP4 | The harmless torturers: a thousand each add what nobody can feel to the pain of each of a thousand | 29 | C | **no trouble for title**: each uses another's body without leave, and need not be shown to hurt. It is a trouble for whoever counts only harms |
+| RP5 | If no step could be felt and none that can't be felt counts, no sum of them could count. So what can't be felt may count | 29 | A | **agrees** (`some_step`) |
+| RP6 | A single torturer adds the same to a pain that nature made. How can it matter whether one acts together with others or with nature? | 29 | A | **agrees**, and it is what #289 says from the victim's side (`adds_nothing`) |
+| RP7 | Fishermen, commuters, exhaust fumes: each does what is better for itself, and all lose. So each does wrong | 31 | C | **in part.** Fumes: #297. Roads: their owner's. Fish that nobody has: nobody is wronged, and all are worse off. *That is granted, and it is a reason to agree or to own* (#296) |
+
+## De Jasay, *Social Contract, Free Ride* (1989)
+
+Read on 26 December 2026 in part, for #261, #266 and #271: pp. 31–39, 127–129, 141–149, 169–172 and 209–217.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| JA1 | Who may walk off with the gain has to weigh that, without it, there may be nothing. Where nobody can be sure that he is needed, or that he isn't, some give of their own accord, for fear of losing it all | 143, 169–172 | A | **adds to #261**: there one stays at home where one is surely not needed. In doubt it may pay to come, without a deposit. *May:* he doesn't say how often |
+| JA2 | If each is asked for just so much that it takes all, anybody can declare first that he won't pay, and the others make it up. So free riders can't be shut out in that way | 141–142 | A | **bears on #261 (3)**: where all are needed, each can hold out. A deposit before it is known who is needed avoids that |
+| JA3 | No duty to pay comes from a benefit that one didn't ask for, "imputing to the other a prior promise he has not made". The free rider may be shut out, and not be made to pay. That shutting him out costs more is the others' affair | 213 | A | **agrees** (#155, `everyone_fails`, #217) |
+| JA4 | Yet it is how states come about: free riders who overdo it cause outrage; to make them pay looks fairer than to shut them out; once some are forced, it is unfair not to force all; those already forced are for it; and the collectors merge | 209–217 | C | **the strongest story against us, and he tells it with regret.** Each step after the first breaks the rules here, so it doesn't show them inconsistent. It shows how they are lost. *#256 and #261 say that a domain may leave; he says why it won't be let.* Not tested |
+| JA5 | A promise can't be binding because there is a second promise to keep promises, or that one needs a third | 33 | A | **agrees**: here what is handed over binds, and not a word by itself (#18, #20) |
+
 ## Taurek, "Should the Numbers Count?" (1977)
 
 *Philosophy & Public Affairs* 6(4): 293–316, read in full on 26 December 2026, for #251.
@@ -1686,12 +1712,11 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 **To be downloaded by hand (26 December 2026).** Not read here, and nothing is cited from them. Those in bold bear on a question that is open now.
 
 - *An equal start:* Cohen, *Self-Ownership, Freedom, and Equality* (1995; only the publisher's preview is in hand, with nothing in it that bears on us, but two of its chapters are in the collection by Vallentyne and Steiner).
-- *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989; a review of it by Radnitzky, *Cato Journal* 9(1): 263–270, is in hand, and isn't the book).
 - *What morals are ([common.md](../inquiry/common.md)):* Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006).
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
-In hand and still to read: Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map for [common.md](../inquiry/common.md), with Cuneo, *The Normative Web* (2007), and Streumer, "Can We Believe the Error Theory?" (2013); Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map for [common.md](../inquiry/common.md), with Cuneo, *The Normative Web* (2007); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 

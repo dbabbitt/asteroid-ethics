@@ -23,6 +23,8 @@ another author's report, named).
 | Mackie1977 | Mackie, J. L. (1977). *Ethics: Inventing Right and Wrong.* Harmondsworth: Penguin. | part (pp. 22–27, 35–42, 83–94, 174–178) | checked against a scan |
 | Taurek1977 | Taurek, J. M. (1977). "Should the Numbers Count?" *Philosophy & Public Affairs* 6(4): 293–316. | full | checked against the PDF |
 | Parfit2003 | Parfit, D. (2003). "Justifiability to Each Person". *Ratio* 16(4): 368–390. | full | checked against the PDF |
+| Jasay1989 | Jasay, A. de (1989). *Social Contract, Free Ride: A Study of the Public Goods Problem.* Oxford: Clarendon Press. | part (pp. 31–39, 127–129, 141–149, 169–172, 209–217) | checked against a scan with text |
+| Parfit1984 | Parfit, D. (1984). *Reasons and Persons.* Oxford: Oxford University Press. | part (sections 25–31) | checked against an electronic copy |
 | Steiner1994 | Steiner, H. (1994). *An Essay on Rights.* Oxford: Blackwell. | part (pp. 102–108, 231–242, 248–282) | checked against a scan with text |
 | Beyleveld1991 | Beyleveld, D. (1991). *The Dialectical Necessity of Morality: An Analysis and Defense of Alan Gewirth's Argument to the Principle of Generic Consistency.* Chicago: University of Chicago Press. | part (the parts listed in literature.md, BE1–BE13) | checked 2026-12-18 against the title page of a scan of the book |
 | Block2011 | Block, W. (2011). "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 22: 631–39. | full | checked against the published PDF |
