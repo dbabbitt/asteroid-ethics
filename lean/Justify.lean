@@ -23569,3 +23569,29 @@ theorem perhaps_oneself {W : Type} (possible : W → Prop) (a b : W → Nat) (u 
   · have := h u pu; omega
 
 end AE.WhoWasFirst
+
+namespace AE.Outvoted
+
+/-- What one that is always outvoted has in the end: at each matter it leaves, or stays, has what belonging is worth and bears what is taken, whichever is better for it. -/
+def has (worth leaving : Int) : List Int → Int
+  | [] => 0
+  | taken :: later => max (-leaving) (worth - taken + has worth leaving later)
+
+/-- However often it is outvoted, and whatever is taken, it never loses more in all than leaving costs. -/
+theorem never_more (worth leaving : Int) (some_cost : 0 ≤ leaving) (takes : List Int) : -leaving ≤ has worth leaving takes := by
+  cases takes <;> simp only [has] <;> omega
+
+/-- And that much can always be taken from it. -/
+theorem but_that_much (worth leaving : Int) (later : List Int) : ∃ taken, has worth leaving (taken :: later) = -leaving :=
+  ⟨worth + leaving + has worth leaving later, by simp only [has]; omega⟩
+
+/-- If what may be taken at a matter was bounded beforehand by what belonging is worth, it loses nothing. -/
+theorem with_a_bound (worth leaving : Int) (takes : List Int) (bounded : ∀ t, t ∈ takes → t ≤ worth) : 0 ≤ has worth leaving takes := by
+  induction takes with
+  | nil => exact Int.le_refl 0
+  | cons t later ih =>
+    have a := bounded t (List.mem_cons_self ..)
+    have b := ih fun s h => bounded s (List.mem_cons_of_mem t h)
+    simp only [has]; omega
+
+end AE.Outvoted

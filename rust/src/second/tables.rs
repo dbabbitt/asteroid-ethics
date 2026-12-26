@@ -2284,3 +2284,34 @@ pub(super) fn order_in_doubt() -> Check {
     }
     Ok(cases)
 }
+
+/// Always outvoted (#306). Somebody has agreed to go by the vote and is always on the losing side. At each of up to five matters the others take from it what they like, and it may leave, which costs it something once. Belonging is worth something to it at each matter.
+/// The others take as much as they can over the whole course, by trying every amount. Checked: it never loses more in all than leaving costs, so nothing where leaving is free; without a bound agreed beforehand they take just that much, whatever belonging is worth; and with a bound no higher than that worth it loses nothing.
+/// Counted: the cases in which somebody that sees this coming would join, without a bound and with one.
+pub(super) fn always_outvoted() -> Check {
+    let (mut cases, mut joins) = (0u64, [0u32; 2]);
+    for (worth, leaving, matters, bound) in (0..=4i32).flat_map(|v| (0..=6i32).flat_map(move |l| (1..=5u32).flat_map(move |t| (0..=6i32).map(move |b| (v, l, t, b))))) {
+        cases += 1;
+        for (k, most) in [30, bound].into_iter().enumerate() {
+            // What it has of the matters to come if it stays, and what the others have taken by then.
+            let (mut has, mut taken) = (0i32, 0i32);
+            for _ in 0..matters {
+                let (best, x) = (0..=most).map(|x| if worth - x + has >= -leaving { (x + taken, x) } else { (0, x) }).max_by_key(|(all, x)| (*all, *x)).unwrap();
+                let stays = worth - x + has >= -leaving;
+                has = if stays { worth - x + has } else { -leaving };
+                taken = best;
+            }
+            if has < -leaving {
+                return fail("never more than leaving costs", (worth, leaving, matters, bound));
+            }
+            if k == 0 && (has != -leaving || taken != worth * matters as i32 + leaving) || k == 1 && bound <= worth && has < 0 {
+                return fail("what they take", (worth, leaving, matters, bound, has, taken));
+            }
+            joins[k] += u32::from(has >= 0);
+        }
+    }
+    if (cases, joins) != (1225, [175, 625]) {
+        return fail("counts", (cases, joins));
+    }
+    Ok(cases)
+}
