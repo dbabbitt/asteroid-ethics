@@ -2315,3 +2315,34 @@ pub(super) fn always_outvoted() -> Check {
     }
     Ok(cases)
 }
+
+/// #304 beside the rules on drones, #187, #247, #274, #284 and #285 (#307). Three beings, each a robot or a drone that would object to some rule or not, and to each something has happened: nothing; it was struck; it was put out, or a bearer ended the use of its body, where the table permits that; whoever would have helped it to argue was kept off; or it was lost, and nobody saved it.
+/// *As written*, #304 lets nobody silence a drone for good. Counted: the cases in which the table permits what it forbids.
+/// *Who counts?* By the narrow reading whoever was kept from arguing by an act that is forbidden; by the wide one whoever was by anything done to it, or to keep help from it, permitted or not. Counted: the cases in which the verdict on the rule has changed, by each. Checked: by the wide one only where somebody was lost by nobody's act.
+pub(super) fn drones_answered() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Done { Nothing, Struck, PutOut, HelpBarred, NotSaved }
+    use Done::*;
+    let forbidden = |d: Done| matches!(d, Struck | HelpBarred);
+    let (mut cases, mut too_strong, mut changed) = (0u64, 0u32, [0u32; 2]);
+    for code in 0..8000u32 {
+        cases += 1;
+        let beings: Vec<(bool, bool, Done)> = (0..3).map(|i| { let b = code / 20u32.pow(i) % 20; (b & 1 > 0, b & 2 > 0, [Nothing, Struck, PutOut, HelpBarred, NotSaved][b as usize / 4]) }).collect();
+        // as written: whoever has yet to begin may not be silenced by anybody's act; the table asks what was done, and not to whom
+        too_strong += u32::from(beings.iter().any(|&(drone, _, d)| drone && !matches!(d, Nothing | NotSaved) && !forbidden(d)));
+        let right = |counts: &dyn Fn(bool, Done) -> bool| !beings.iter().any(|&(drone, objects, d)| objects && counts(drone, d));
+        // a robot has argued, and counts whatever became of it
+        let before = right(&|_, _| true);
+        let narrow = right(&|drone, d| !drone || d == Nothing || forbidden(d));
+        let wide = right(&|drone, d| !drone || d != NotSaved);
+        changed[0] += u32::from(narrow != before);
+        changed[1] += u32::from(wide != before);
+        if wide != before && !beings.iter().any(|&(drone, objects, d)| drone && objects && d == NotSaved) {
+            return fail("only by nobody's act", (code, beings));
+        }
+    }
+    if (cases, too_strong, changed) != (8000, 2168, [728, 331]) {
+        return fail("counts", (cases, too_strong, changed));
+    }
+    Ok(cases)
+}

@@ -301,6 +301,7 @@ on its own line.
 | Why nobody may be kept from ever arguing (#304) | argumentative justification, universality, closure, use, R3, R12, R13, R19, F4, F7 |
 | Smoke, fish and wells, when nobody knows who was first (#305) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
 | Always outvoted (#306) | R5, R31 |
+| Who is answered, beside the rules on drones (#307) | argumentative justification, universality, closure, use, R3, R8, R12, R13, R19, F4, F7 |
 <!-- roots:end -->
 
 ## The premises
@@ -636,6 +637,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #304 | result | Why nobody may be kept from ever arguing |
 | #305 | result | Smoke, fish and wells, when nobody knows who was first |
 | #306 | result | Always outvoted |
+| #307 | result | Who is answered, beside the rules on drones |
 
 ## The dependencies
 
@@ -921,6 +923,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #304 | used by | R1 + R13 + F7 | `any_rule_made_right`, `next_generation`, `but_for_the_force` |
 | #305 | used by | R18 + R21 + R24 + R25 | `never_each_other`, `perhaps_oneself` |
 | #306 | used by | R5 + R31 | `never_more`, `but_that_much`, `with_a_bound` |
+| #307 | used by | R1 + R8 + R13 + F7 | `without_a_wrong`, `only_by_nobodys_act`, `answered_not_spared` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

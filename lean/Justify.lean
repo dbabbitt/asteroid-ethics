@@ -23595,3 +23595,25 @@ theorem with_a_bound (worth leaving : Int) (takes : List Int) (bounded : ∀ t, 
     simp only [has]; omega
 
 end AE.Outvoted
+
+namespace AE.DronesAnswered
+
+open AE.Unheard (right)
+
+/-- If those silenced by a permitted act don't count, any rule can be made right again, and without a single wrong: by doing what is permitted to just those that would object. -/
+theorem without_a_wrong {R : Type} (would objects may_be_put_out : R → Prop) (each_may : ∀ r, objects r → may_be_put_out r) :
+    ∃ out : R → Prop, (∀ r, out r → may_be_put_out r) ∧ right (fun r => would r ∧ ¬ out r) objects :=
+  ⟨objects, each_may, fun _ h => h.2⟩
+
+/-- If whoever was kept from arguing by anything done to it counts, a rule can seem right that wasn't only because somebody that would have objected was lost by nobody's act. -/
+theorem only_by_nobodys_act {R : Type} (would objects lost done_to_it : R → Prop) (wasnt : ¬ right would objects)
+    (seems : right (fun r => would r ∧ (¬ lost r ∨ done_to_it r)) objects) : ∃ r, would r ∧ objects r ∧ lost r ∧ ¬ done_to_it r := by
+  refine Classical.byContradiction fun none => wasnt fun r w o => seems r ⟨w, ?_⟩ o
+  refine Classical.byContradiction fun h => none ⟨r, w, o, ?_, fun d => h (Or.inr d)⟩
+  exact Classical.byContradiction fun l => h (Or.inl l)
+
+/-- To count is to be answered, and not to be spared: with an answer that holds for whoever is in that place, a rule can be right for one that counts and is put out all the same. -/
+theorem answered_not_spared {R : Type} (counts put_out answered : R → Prop) (an_answer : ∀ r, put_out r → answered r) : right counts (fun r => put_out r ∧ ¬ answered r) :=
+  fun r _ h => h.2 (an_answer r h.1)
+
+end AE.DronesAnswered
