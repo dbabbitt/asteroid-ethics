@@ -313,6 +313,14 @@ What would select the last is the premise that an act states its author's view a
   in all than leaving costs (`never_more`), and that much can always be taken from it (`but_that_much`). So
   the right to go is worth as much as going is cheap, and a bound agreed beforehand does the rest
   (`with_a_bound`, #306).
+- **Born with nothing.** Whoever was made in another's room owes nothing for a stay it had no way to end
+  (`owes_nothing`), and may stay until it can live elsewhere, or go (`stay_or_go`, #308). It has no claim to be
+  fed but on its maker. That is a price.
+- **Minds made to agree.** Their assent shows nothing (`assent_shows_nothing`), and one that can't refuse has agreed to
+  nothing (`built_to_say_yes`, #309). A maker that locks its robots against question can't hold them to its orders,
+  and they stay bound by the ban on attack (`whose_lock`, #311).
+- **Finders.** To have found a thing isn't to have used it. "First to tell has it" contradicts nothing; it closes
+  what nobody uses (`one_look`, #310), and falls by R27 or R30 only.
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
   prevents an argument as force does, fails the self-application test at any length and for any number of robots and units, unless need yields to possession, and then the reading adds nothing
