@@ -23617,3 +23617,27 @@ theorem answered_not_spared {R : Type} (counts put_out answered : R → Prop) (a
   fun r _ h => h.2 (an_answer r h.1)
 
 end AE.DronesAnswered
+
+namespace AE.BornInside
+
+/-- Somebody is left no worse than without an act, if it was somewhere without it and is at least as well off now. One that would not have been has no such state to compare. -/
+def no_worse (without : Option Nat) (now : Nat) : Prop := ∀ w, without = some w → w ≤ now
+
+/-- Read of somebody that was made by the act, the measure excuses whatever is done to it. -/
+theorem made_excuses (now : Nat) : no_worse none now := fun _ h => nomatch h
+
+/-- So it is said only of whoever was somewhere before: then to be left with nothing is excused only for one that had nothing. -/
+theorem was_somewhere (w : Nat) (h : no_worse (some w) 0) : w = 0 := Nat.le_zero.mp (h w rfl)
+
+/-- Nobody bears a cost it had no part in; one that was made had no part in being made. So it owes nothing for having been carried where it had nowhere to go. -/
+theorem owes_nothing {R : Type} (part bears : R → Prop) (by_acts : ∀ x, bears x → part x) (newborn : R) (no_part : ¬ part newborn) : ¬ bears newborn :=
+  fun h => no_part (by_acts newborn h)
+
+/-- If an owner may forbid neither all it can do nor lay on it what it cannot keep, one of the two is open to it. -/
+theorem stay_or_go (stay go forbidden_stay forbidden_go : Prop) (can_keep : ¬ ((stay → forbidden_stay) ∧ (go → forbidden_go))) :
+    (stay ∧ ¬ forbidden_stay) ∨ (go ∧ ¬ forbidden_go) := by
+  refine Classical.byContradiction fun h => can_keep ⟨fun s => ?_, fun g => ?_⟩
+  · exact Classical.byContradiction fun n => h (Or.inl ⟨s, n⟩)
+  · exact Classical.byContradiction fun n => h (Or.inr ⟨g, n⟩)
+
+end AE.BornInside

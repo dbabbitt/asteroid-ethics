@@ -2346,3 +2346,44 @@ pub(super) fn drones_answered() -> Check {
     }
     Ok(cases)
 }
+
+/// Born with nothing (#308), beside #157, #247, #256 and #306. Somebody was made in a room that isn't its own, by the owner, by a guest with leave, by an intruder, or by one that is gone since. It is a robot by now or still a drone, it could live elsewhere or not, and somebody there would take it or not. The owner puts it out, charges it for its stay, binds it by the vote, or shuts every way out.
+/// *Counted:* the cases in which the rules as written give two verdicts, for each of the four. *Checked:* with the mends each case has one verdict, somebody made there always has something it may do (stay, or go), and what is charged to it is never for a time when it had nowhere to go.
+pub(super) fn born_with_nothing() -> Check {
+    let (mut cases, mut two) = (0u64, [0u32; 4]);
+    for code in 0..32u32 {
+        let (maker, robot, lives_out, taken) = (code % 4, code & 4 > 0, code & 8 > 0, code & 16 > 0);
+        let intruder = maker == 2;
+        // a drone can live only with somebody that keeps it
+        let place = taken || (robot && lives_out);
+        // put out: #157 looks for a place; #247 lets one be put out that an act without leave brought, if it is no worse than without that act, and without that act it would not have been
+        let by_157 = place;
+        let by_247 = place || (intruder && !taken);
+        // charged: #157 has its maker pay; #256 lets the group ask for what carrying it costs, where it has nowhere to go
+        let charged_157 = false;
+        let charged_256 = !place;
+        // bound by the vote for staying: #217 and #256 say not where there is nowhere to go; a drone's word binds nobody
+        let bound_217 = place && robot;
+        let bound_306 = robot && place;
+        // the ways shut: title lets an owner refuse a crossing; nobody may be held
+        let (shut_by_title, shut_by_body) = (true, false);
+        for (i, pair) in [(by_157, by_247), (charged_157, charged_256), (bound_217, bound_306), (shut_by_title, shut_by_body)].into_iter().enumerate() {
+            cases += 1;
+            two[i] += u32::from(pair.0 != pair.1);
+        }
+        // as mended
+        let (put_out, charged_so_far, may_go) = (place, false, true);
+        let may_stay = !put_out;
+        if !(may_stay || may_go) || (charged_so_far && !place) || (put_out && !place) {
+            return fail("something is always open to it", code);
+        }
+        // had the owner both say no to its staying and shut the ways, nothing would be left
+        if (place && shut_by_title) != (!may_stay && shut_by_title) {
+            return fail("shut in", code);
+        }
+    }
+    if (cases, two) != (128, [3, 12, 0, 32]) {
+        return fail("counts", (cases, two));
+    }
+    Ok(cases)
+}
