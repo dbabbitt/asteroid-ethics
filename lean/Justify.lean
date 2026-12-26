@@ -23065,3 +23065,17 @@ theorem a_wave {S : Type} (without after : S → Prop) (inside atDoor : S) (w : 
   unfold Worse; rw [w, a]
 
 end AE.Saving
+
+namespace AE.ForAnAct
+
+/-- What an act saves for the one it touches may be told against leaving it undone: nothing then tells for it. -/
+theorem own_loss {A R : Type} (loss : A → R → Nat) (act leave : A) (r : R) (saves : loss act r ≤ loss leave r) : ¬ loss leave r < loss act r := Nat.not_lt.mpr saves
+
+/-- If what anybody gains tells for an act, like gains alike, then whoever gains more than its holder loses may take. -/
+theorem gain_takes {A : Type} (gain loss : A → Nat) (may : A → Prop) (weigh : ∀ a, loss a ≤ gain a → may a) (take : A) (more : loss take ≤ gain take) : may take := weigh take more
+
+/-- If only to have begun tells for an act, want ends no use and closes a beginning. -/
+theorem begun_only (against begun : Nat) (small : 0 < against) (enough : against ≤ begun) (may : Nat → Prop) (weigh : ∀ f, may f ↔ against ≤ f) : may begun ∧ ¬ may 0 :=
+  ⟨(weigh begun).mpr enough, fun m => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le small ((weigh 0).mp m))⟩
+
+end AE.ForAnAct

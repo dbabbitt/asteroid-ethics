@@ -947,3 +947,27 @@ pub(super) fn going_on() -> Check {
     }
     Ok(cases)
 }
+
+/// Can something tell for an act (#287)? What may tell for one: what the act saves for the one it touches, that its doer has begun, what somebody gains by it; every choice of the three, on every small loss, saving and gain.
+/// Somebody begins on a thing or goes on with it while another is in want; the one in want takes it from its holder; somebody is moved out of a danger.
+pub(super) fn for_an_act() -> Check {
+    let mut cases = 0u64;
+    for code in 0..8u32 {
+        let (saved, begun, gain) = (code & 1 == 1, code & 2 == 2, code & 4 == 4);
+        let (mut closes, mut ends, mut takes, mut rescued) = (false, false, false, true);
+        for (loss, other) in (1..=4u32).flat_map(|l| (0..=4u32).map(move |o| (l, o))) {
+            cases += 1;
+            let weigh = |against: u32, spared: u32, has_begun: bool, gains: u32| against <= u32::from(saved) * spared + if begun && has_begun { 9 } else { 0 } + u32::from(gain) * gains;
+            // want tells against a use, as its defender has it
+            closes |= !weigh(loss, 0, false, other);
+            ends |= !weigh(loss, 0, true, other);
+            takes |= weigh(loss, 0, false, other);
+            rescued &= other < loss || weigh(loss, other, false, 0);
+        }
+        // want ends no use only if to have begun tells for it, and closes a beginning all the same; a holder is safe only if gain doesn't tell
+        if !closes || ends == begun || takes != gain || rescued != saved {
+            return fail("what tells for an act", (saved, begun, gain, closes, ends, takes, rescued));
+        }
+    }
+    Ok(cases)
+}

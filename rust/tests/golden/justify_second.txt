@@ -152,6 +152,7 @@ results proved in Lean, written a second time and tested over small cases
   within a body                                    #284        holds in all 76 cases
   bodies together                                  #285        holds in all 156 cases
   killing or not                                   #286        holds in all 558 cases
+  for an act                                       #287        holds in all 160 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

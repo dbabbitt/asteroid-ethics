@@ -281,6 +281,7 @@ on its own line.
 | A body within a body (#284) | R5, R8, R18, R21, R28, R31, R33, R38, F1 |
 | #277–#284 together (#285) | R5, R8, R18, R21, R25, R28, R31, R33, R37, R38 |
 | Killing and not saving (#286) | R18, R20, R21, R31, R33 |
+| What may tell for an act (#287) | R7, R17, R19, R31, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -596,6 +597,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #284 | result | A body within a body |
 | #285 | result | #277–#284 together |
 | #286 | result | Killing and not saving |
+| #287 | result | What may tell for an act |
 
 ## The dependencies
 
@@ -861,6 +863,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #284 | used by | R5 + R8 + R18 + R21 + R28 + R31 + R33 + R38 + F1 | `not_both`, `put_there`, `one_rule` |
 | #285 | used by | R5 + R8 + R18 + R21 + R25 + R28 + R31 + R33 + R37 + R38 | `switch_off`, `not_held`, `at_the_door`, `past_saving`, `no_clean_way` |
 | #286 | used by | R18 + R20 + R21 + R31 + R33 | `nobody_safe`, `by_its_means`, `turns_on_whose`, `a_wave` |
+| #287 | used by | R7 + R17 + R19 + R31 + R37 | `own_loss`, `gain_takes`, `begun_only` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
