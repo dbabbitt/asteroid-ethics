@@ -23688,3 +23688,18 @@ theorem look_takes {Part R : Type} (uses knows finds owns : R → Part → Prop)
   fun h => two (alone owner finder h (finding finder found nobody_knew))
 
 end AE.Finders
+
+namespace AE.ConductAgain
+
+/-- If whoever can't question a norm isn't bound by it, whoever makes it so, then a maker frees its robots from the ban on attack by locking them against questioning it. What they do is then no wrong, and if nobody is killed but for its own wrong, nobody may kill them. -/
+theorem lock_as_shield {R : Type} (can_question bound wrongs may_be_killed : R → Prop) (only : ∀ r, bound r → can_question r) (wrong_if_bound : ∀ r, wrongs r → bound r)
+    (own_wrong : ∀ r, may_be_killed r → wrongs r) (r : R) (locked : ¬ can_question r) : ¬ may_be_killed r :=
+  fun k => locked (only r (wrong_if_bound r (own_wrong r k)))
+
+/-- So it matters whose lock it is: nobody can hold another to a norm that it has itself put beyond question for that one. Then a maker's order falls by the maker's lock, and what others hold it to doesn't. -/
+theorem whose_lock {R Norm : Type} (claims : R → Norm → Prop) (locked_by : Norm → R → Prop) (holds_to : R → Norm → Prop)
+    (rule : ∀ r n, holds_to r n ↔ claims r n ∧ ¬ locked_by n r) (maker other : R) (order ban : Norm) (its_lock : locked_by order maker)
+    (they_claim : claims other ban) (not_theirs : ¬ locked_by ban other) : ¬ holds_to maker order ∧ holds_to other ban :=
+  ⟨fun h => ((rule maker order).mp h).2 its_lock, (rule other ban).mpr ⟨they_claim, not_theirs⟩⟩
+
+end AE.ConductAgain

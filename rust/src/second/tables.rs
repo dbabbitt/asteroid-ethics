@@ -2446,3 +2446,40 @@ pub(super) fn finders() -> Check {
     }
     Ok(histories.len() as u64)
 }
+
+/// #304 to #310 beside the rules of conduct, #146, #157, #162, #163, #180 and #281 (#311). Somebody is a robot, a robot that its maker locked against questioning its orders, a drone (it can question nothing, and a lock could be taken out), or a tool; it attacks a life or it doesn't; it was made in the room where it is or came there; and something less than killing it would stop it or not.
+/// Four questions: does the ban on attack bind it; do its maker's orders; may it be killed; may it be put out where it can't live. *Counted:* the cases in which the results as written give two verdicts, for each question; and those in which nobody may kill what is killing somebody. *Checked:* with the mends no lock makes anybody safer to send than the same robot without one.
+pub(super) fn conduct_again() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Kind { Robot, Locked, Drone, Tool }
+    use Kind::*;
+    let (mut cases, mut two, mut shielded) = (0u64, [0u32; 4], 0u32);
+    for kind in [Robot, Locked, Drone, Tool] {
+        for code in 0..8u32 {
+            cases += 1;
+            let (attacks, made_here, less_does) = (code & 1 > 0, code & 2 > 0, code & 4 > 0);
+            // #281 (5): the ban itself lets it ask, so it binds whoever can argue; #309 (4): what somebody was locked against checking doesn't bind it
+            let ban = [matches!(kind, Robot | Locked), kind == Robot];
+            // its maker's orders: a promise may bind a robot, and by both nothing binds one that can't question it
+            let orders = [kind == Robot, kind == Robot];
+            // #162: killed only for its own wrong, where nothing less does; a tool may be broken; #163: never for a danger that does no wrong
+            let kill = |bound: bool| kind == Tool || (attacks && !less_does && bound);
+            // #157: a danger to a life may be put out; #308: whoever was made here stays until it can live elsewhere
+            let out = [kind == Tool || (attacks && ban[0] && !less_does), kind == Tool || (!made_here && attacks && ban[0] && !less_does)];
+            for (i, pair) in [(ban[0], ban[1]), (orders[0], orders[1]), (kill(ban[0]), kill(ban[1])), (out[0], out[1])].into_iter().enumerate() {
+                two[i] += u32::from(pair.0 != pair.1);
+            }
+            // as mended: the ban is nobody's order, and to attack ends one's stay
+            let mended = kill(ban[0]);
+            let plain = attacks && !less_does;
+            if kind == Locked && mended != plain {
+                return fail("a lock is no shield", (kind, code));
+            }
+            shielded += u32::from(attacks && !less_does && !mended);
+        }
+    }
+    if (cases, two, shielded) != (32, [8, 0, 2, 2], 2) {
+        return fail("counts", (cases, two, shielded));
+    }
+    Ok(cases)
+}
