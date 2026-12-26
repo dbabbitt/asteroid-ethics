@@ -22875,3 +22875,43 @@ theorem shut_to_all (coming may : R → Prop) (closes : ∀ x z, z ≠ x → com
   · exact closes x a k ca
 
 end AE.Foretold
+
+/-! ## Taught never to question it (#281)
+
+A guardian brings its drone up to argue, and never to question one thing. Is it able to argue then (#147)? Has it been wronged (#187)?
+* So far, one that is convinced and one that is closed have answered alike (`look_alike`).
+* A test on the answers so far that lets nobody closed pass fails everybody who hasn't yet given way (`no_test`).
+* A lock that others' words can open stays shut only while nobody speaks to it (`only_from_outside`); one that nothing opens stays shut (`built_in`).
+* A norm that forbids whoever it binds to question it leaves nobody able to check it, and so binds nobody by R38 (`forbids_itself`). -/
+
+namespace AE.Closed
+
+/-- `f o`: it gives its claim up when objection `o` is put to it. -/
+theorem look_alike {O : Type} (put : O → Prop) (next : O) (new : ¬ put next) :
+    ∃ convinced closed : O → Prop, (∀ o, put o → (convinced o ↔ closed o)) ∧ convinced next ∧ ∀ o, ¬ closed o :=
+  ⟨fun o => o = next, fun _ => False, fun _ p => ⟨fun e => new (e ▸ p), False.elim⟩, rfl, fun _ => id⟩
+
+theorem no_test {O : Type} (put : O → Prop) (pass : (O → Prop) → Prop)
+    (seen : ∀ f g, (∀ o, put o → (f o ↔ g o)) → pass f → pass g)
+    (strict : ∀ f, (∀ o, ¬ f o) → ¬ pass f) (f : O → Prop) (firm : ∀ o, put o → ¬ f o) : ¬ pass f :=
+  fun p => strict (fun _ => False) (fun _ => id) (seen f _ (fun o q => ⟨firm o q, False.elim⟩) p)
+
+/-- `shut t`: in round `t` it can't take the question up; `told t`: somebody else puts it. -/
+theorem only_from_outside (shut told : Nat → Prop) (locked : shut 0) (stays : ∀ t, shut t → ¬ told t → shut (t + 1))
+    (opens : ∀ t, told t → ¬ shut (t + 1)) (n : Nat) : ((∀ t, t < n → ¬ told t) → shut n) ∧ (told n → ¬ shut (n + 1)) := by
+  refine ⟨?_, opens n⟩
+  induction n with
+  | zero => intro _; exact locked
+  | succ n ih => intro b; exact stays n (ih fun t l => b t (Nat.lt_succ_of_lt l)) (b n (Nat.lt_succ_self n))
+
+theorem built_in (shut : Nat → Prop) (locked : shut 0) (stays : ∀ t, shut t → shut (t + 1)) : ∀ t, shut t := by
+  intro t; induction t with
+  | zero => exact locked
+  | succ t ih => exact stays t ih
+
+/-- `lawful y w`: the norm lets `y` do `w`; `asks w`: to do `w` is to question the norm. By R38 it binds `y` only if some lawful conduct of `y` questions it. -/
+theorem forbids_itself {R W : Type} (binds : R → Prop) (lawful : R → W → Prop) (asks : W → Prop)
+    (r38 : ∀ y, binds y → ∃ w, lawful y w ∧ asks w) (shuts : ∀ y w, asks w → ¬ lawful y w) : ∀ y, ¬ binds y :=
+  fun y b => let ⟨w, l, a⟩ := r38 y b; shuts y w a l
+
+end AE.Closed

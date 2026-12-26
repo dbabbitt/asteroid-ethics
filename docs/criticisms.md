@@ -656,6 +656,8 @@ making a mistake in logic. The first is the heaviest, and it bears on a decision
 
 **What would settle it.** For the five, a premise that gives the other verdict without losing the core. For the standard itself, the judgement of someone who doesn't share the project's conclusions.
 
+**One that was taught never to ask (#281).** "Your child can argue about everything except what its parents forbade it to question, and you call it free." It is one that can argue, and its parents' say is over. What it was taught it may be told otherwise by anybody. That it was closed, and not convinced, nobody can show from its answers (`look_alike`), and a rule that asks for proof of it would have everybody who holds firm for unable (`no_test`). A lock that nothing can undo is a lasting loss, and a breach. *What the guardian doesn't get* is a right: a norm that may not be questioned binds nobody (`forbids_itself`). A critic may hold against us that nothing stops the teaching itself.
+
 ### 12. Rights that shift with numbers
 
 **The criticism.** If what others owe me depends on how many of us there are and how much there is, my rights change when someone arrives, or when

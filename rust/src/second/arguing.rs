@@ -1007,3 +1007,40 @@ pub(super) fn all_ones_time() -> Check {
     }
     Ok(cases)
 }
+
+/// Taught never to question it (#281). A drone with three subjects, each open to argument, held as a conviction that yields to a good objection only from some number of objections on, or closed; what others can tell after so many objections.
+/// Then a lock on one subject over six rounds, with others speaking to it or not in each, and allowed to by its guardian or not.
+pub(super) fn never_question() -> Check {
+    let mut cases = 0u64;
+    // how many good objections it takes: 1 open, 2 or 3 convinced, 0 never (closed)
+    let gives_way = |needs: u32, put: u32| needs != 0 && put >= needs;
+    let (mut unable, mut told_apart) = (0, [0u32; 4]);
+    for minds in 0u32..64 {
+        let needs = |s: u32| minds >> (2 * s) & 3;
+        cases += 1;
+        unable += (0..3).all(|s| needs(s) == 0) as u32;
+        for put in 0..4 {
+            cases += 1;
+            // is there another that has answered alike so far, and is closed where this one isn't?
+            let hidden = (0..3).any(|s| needs(s) != 0 && !gives_way(needs(s), put));
+            told_apart[put as usize] += !hidden as u32;
+        }
+    }
+    // only one closed on everything can't argue; after three objections on each subject no conviction here is taken for a lock
+    if unable != 1 || told_apart != [1, 8, 27, 64] {
+        return fail("convinced or closed", (unable, told_apart));
+    }
+    for spoken in 0u32..64 {
+        for barred in [false, true] {
+            cases += 1;
+            let mut shut = true;
+            for t in 0..6 {
+                shut &= barred || spoken >> t & 1 == 0;
+            }
+            if shut != (barred || spoken == 0) {
+                return fail("the lock", (spoken, barred));
+            }
+        }
+    }
+    Ok(cases)
+}
