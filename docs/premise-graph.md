@@ -308,6 +308,7 @@ on its own line.
 | Conduct, once more (#311) | R8, R21, R28, R31, R38 |
 | What shuts a thing that nobody uses? (#312) | argumentative justification, universality, R17, R19, R21, R23, R25, R27, R30, R31, F3, F9 |
 | The equal start, once more (#313) | argumentative justification, universality, R17, R19, R21, R23, R25, R27, R31, F9 |
+| What does my taking bring to you? (#314) | R27, R31, R34, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -650,6 +651,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #311 | result | Conduct, once more |
 | #312 | result | What shuts a thing that nobody uses? |
 | #313 | result | The equal start, once more |
+| #314 | result | What does my taking bring to you? |
 
 ## The dependencies
 
@@ -942,6 +944,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #311 | used by | R8 + R21 + R28 + R31 + R38 | `lock_as_shield`, `whose_lock` |
 | #312 | used by | R19 + R24 + R27 + R30 + R31 + F3 + F9 | `coming_ends`, `finish_or_ask`, `waits_for_ever`, `uses_up_what_it_has` |
 | #313 | used by | R19 + R24 + R27 + R31 | `count_takes`, `no_idle_share`, `picks_who` |
+| #314 | used by | R27 + R31 + R34 + F4 | `word_loses_no_use`, `no_longer_there`, `word_or_want`, `word_reaches_further` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

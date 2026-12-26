@@ -23748,3 +23748,28 @@ theorem picks_who {R : Type} (here : Nat → R → Prop) (found : Nat) (late : R
   ⟨found, Nat.le_refl found, not_yet⟩
 
 end AE.EqualStartAgain
+
+namespace AE.WhatItBrings
+
+/-- What somebody has in use after another has taken a thing: what it had, but for that thing. -/
+def after {X : Type} (before : X → Prop) (taken x : X) : Prop := before x ∧ x ≠ taken
+
+/-- Whoever only spoke of a thing has every use after another takes it that it had before. -/
+theorem word_loses_no_use {X : Type} (before : X → Prop) (taken : X) (only_spoke : ¬ before taken) : ∀ x, before x ↔ after before taken x :=
+  fun _ => ⟨fun h => ⟨h, fun e => only_spoke (e ▸ h)⟩, fun h => h.1⟩
+
+/-- That the thing is no longer there to be taken befalls everybody but the taker, whoever takes it. If that were enough to forbid a taking, then as soon as there are two nobody may take anything. -/
+theorem no_longer_there {R X : Type} (may : R → X → Prop) (enough : ∀ r x, (∃ s, s ≠ r) → ¬ may r x) (r s : R) (two : s ≠ r) (x : X) : ¬ may r x ∧ ¬ may s x :=
+  ⟨enough r x ⟨s, two⟩, enough s x ⟨r, two.symm⟩⟩
+
+/-- So let every prohibition be answered by something that the act brings to somebody, and let that be a use stopped, or something one lacks. Then a thing that nobody uses is shut only for somebody's want. -/
+theorem word_or_want {R X : Type} (may uses wants : R → X → Prop) (brought : R → R → X → Prop) (answered : ∀ r x, ¬ may r x → ∃ s, s ≠ r ∧ brought s r x)
+    (what : ∀ s r x, brought s r x → uses s x ∨ wants s x) (r : R) (x : X) (nobody_uses : ∀ s, ¬ uses s x) (shut : ¬ may r x) : ∃ s, s ≠ r ∧ wants s x := by
+  obtain ⟨s, other, b⟩ := answered r x shut
+  exact ⟨s, other, (what s r x b).resolve_left (nobody_uses s)⟩
+
+/-- One word may shut whatever there is. Uses can't, as long as there is more than all can use. -/
+theorem word_reaches_further (units robots each used : Nat) (more : robots * each < units) (bounded : used ≤ robots * each) : units - units = 0 ∧ 0 < units - used := by
+  omega
+
+end AE.WhatItBrings

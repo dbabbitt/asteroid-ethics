@@ -2565,3 +2565,32 @@ pub(super) fn equal_start_again() -> Check {
     }
     Ok(cases)
 }
+
+/// A ground for "a thing is shut to one by what others do with it, and not by what they say about it" (#314). One robot is about to take a thing, and another says no. Each of the two uses the thing now or not, has told that it is its own or not, was given a share in it or not, is in want of it or not, and set out to fetch it or not.
+/// What does the taking bring the other? It may stop a use; it leaves one in want without; it leaves one that set out with a journey for nothing. That the thing is no longer there to be taken it brings to everybody alike, the taker too if it is the other way round, so that doesn't count.
+/// *Counted* for five rules (first use, first told, a share, want, first to set out): the cases in which the rule forbids the taking; and those among them in which the other has nothing to name that the taker couldn't name as well. *Checked:* first use, want and setting out always have something to name.
+pub(super) fn what_it_brings() -> Check {
+    let (mut cases, mut counts) = (0u64, [[0u32; 2]; 5]);
+    for code in 0..1024u32 {
+        cases += 1;
+        let facts = |c: u32| [c & 1 > 0, c & 2 > 0, c & 4 > 0, c & 8 > 0, c & 16 > 0];
+        let (taker, other) = (facts(code % 32), facts(code / 32));
+        // a use, want, and a journey made are lost by the taking; a word and a share are as they were
+        let loses = |f: [bool; 5]| [f[0], f[3], f[4]];
+        let names = loses(other).iter().zip(loses(taker)).any(|(&o, t)| o && !t);
+        for (i, count) in counts.iter_mut().enumerate() {
+            // each rule goes by its own fact, where the other has it and the taker hasn't
+            if other[i] && !taker[i] {
+                count[0] += 1;
+                count[1] += u32::from(!names);
+                if !names && matches!(i, 0 | 3 | 4) {
+                    return fail("something to name", (i, code));
+                }
+            }
+        }
+    }
+    if (cases, counts) != (1024, [[256, 0], [256, 108], [256, 108], [256, 0], [256, 0]]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}
