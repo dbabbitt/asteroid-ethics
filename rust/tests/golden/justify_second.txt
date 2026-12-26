@@ -166,6 +166,7 @@ results proved in Lean, written a second time and tested over small cases
   parts together                                   #298        holds in all 28 cases
   how a state comes about                          #299        holds in all 3780 cases
   effects too small                                #300        holds in all 336 cases
+  smoke and free riders                            #301        holds in all 968 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

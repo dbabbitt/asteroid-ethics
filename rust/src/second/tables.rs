@@ -2049,3 +2049,61 @@ pub(super) fn small_effects() -> Check {
     }
     Ok(cases)
 }
+
+/// #297–#300 on the same situations (#301). Two or three robots come one after another, and each lights a fire of size none to three. Harm begins above some level, none to three, and somebody may be cleaning none to two parts out of the air.
+/// *As written*: #297 has each harmed robot object to whoever brought the harm; #300 has nobody object to another that burns no more than it does. Counted: the cases in which these disagree about some pair.
+/// *Mended*: what counts is what each one's act *brought*, in the order they came. Checked: that is #297 against one that brought nothing, and #300 where the first bit does harm already; the parts brought add up to the harm; once all have objected each is down to what the least of them brought, so that no harm is left as soon as somebody brought none; and it stays so.
+/// Counted: the cases in which harm is left, going by the amount burnt and going by what was brought.
+/// Also: when the cleaning ends, the parts are again those of the last to come, and none is the cleaner's.
+pub(super) fn smoke_together() -> Check {
+    let brought = |sizes: &[u32], cap: u32| -> Vec<u32> {
+        let mut level = 0;
+        sizes.iter().map(|s| { let before = level; level += s; level.saturating_sub(cap) - before.saturating_sub(cap) }).collect()
+    };
+    let (mut cases, mut clash, mut by_amount, mut by_brought) = (0u64, 0u32, 0u32, 0u32);
+    for (n, code, start, clean) in (2..=3u32).flat_map(|n| (0..4u32.pow(n)).flat_map(move |c| (0..4u32).flat_map(move |s| (0..3u32).map(move |k| (n as usize, c, s, k))))) {
+        cases += 1;
+        let size: Vec<u32> = (0..n).map(|i| code >> (2 * i) & 3).collect();
+        let cap = start + clean;
+        let b = brought(&size, cap);
+        let harm = size.iter().sum::<u32>().saturating_sub(cap);
+        if b.iter().sum::<u32>() != harm {
+            return fail("the parts make the harm", format!("{size:?} {cap}"));
+        }
+        let pairs: Vec<(usize, usize)> = (0..n).flat_map(|i| (0..n).filter(move |j| *j != i).map(move |j| (i, j))).collect();
+        let first_rule = |i: usize| b[i] > 0;
+        let like_for_like = |i: usize, j: usize| size[i] > size[j];
+        clash += u32::from(pairs.iter().any(|&(i, j)| first_rule(i) && !like_for_like(i, j)));
+        let mended = |i: usize, j: usize| b[i] > b[j];
+        for &(i, j) in &pairs {
+            if b[j] == 0 && mended(i, j) != first_rule(i) || cap == 0 && mended(i, j) != like_for_like(i, j) {
+                return fail("both come back", format!("{size:?} {cap} {i} {j}"));
+            }
+        }
+        let least = *b.iter().min().unwrap();
+        let after: Vec<u32> = (0..n).map(|i| size[i] - (b[i] - least)).collect();
+        if brought(&after, cap).iter().any(|x| *x != least) {
+            return fail("down to the least", format!("{size:?} {cap} {after:?}"));
+        }
+        by_brought += u32::from(after.iter().sum::<u32>() > cap);
+        let smallest = *size.iter().min().unwrap();
+        // By amount: whoever brought harm goes down to the least that anybody burns, and no further.
+        let kept: Vec<u32> = (0..n).map(|i| size[i] - b[i].min(size[i] - smallest)).collect();
+        by_amount += u32::from(kept.iter().sum::<u32>() > cap);
+        // The cleaner stops: the harm that comes is again what the last to come bring.
+        let bare = brought(&after, start);
+        let more = after.iter().sum::<u32>().saturating_sub(start);
+        if bare.iter().sum::<u32>() != more || (1..n).any(|i| bare[i - 1] > 0 && bare[i] < after[i]) {
+            return fail("the last answer", format!("{after:?} {start}"));
+        }
+    }
+    if (cases, clash, by_amount, by_brought) != (960, 494, 346, 120) {
+        return fail("counts", (cases, clash, by_amount, by_brought));
+    }
+    // A latecomer whose fire keeps it alive: may it be put out for a harm short of death? #297 says yes, always. By #298 only if it is left no worse than if it hadn't come.
+    let disagree = (0..8u32).filter(|k| { let (needs, had_another, deadly) = (k & 1 > 0, k & 2 > 0, k & 4 > 0); !(deadly || !needs || !had_another) }).count();
+    if disagree != 1 {
+        return fail("the one that gave up its stove", disagree);
+    }
+    Ok(cases + 8)
+}

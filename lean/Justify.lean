@@ -23445,3 +23445,29 @@ theorem fewer_choices {S T C : Type} (keep : S → T) (offered : S → C → Pro
   fun a b h => (by_choice a b h).elim fun c x => ⟨c, no_more a c x.1, x.2⟩
 
 end AE.Safety
+
+namespace AE.WhoBrought
+
+/-- What goes beyond the level at which harm begins. -/
+def over (harm level : Nat) : Nat := level - harm
+
+/-- What one act brought of it, with what was there before. -/
+def part (harm before mine : Nat) : Nat := over harm (before + mine) - over harm before
+
+/-- The harm after an act is what there was and what the act brought. So the parts make the whole, and nothing is counted twice. -/
+theorem parts_make_the_whole (harm before mine : Nat) : over harm before + part harm before mine = over harm (before + mine) := by
+  simp only [over, part]; omega
+
+/-- Whoever comes while there is room brought nothing, however much it burns. -/
+theorem room_enough (harm before mine : Nat) (room : before + mine ≤ harm) : part harm before mine = 0 := by
+  simp only [over, part]; omega
+
+/-- Where the first bit does harm, what one brought is all that it burns. -/
+theorem from_the_first_bit (before mine : Nat) : part 0 before mine = mine := by
+  simp only [over, part]; omega
+
+/-- Where somebody that brought nothing objects, each goes down by what it brought, and then its act adds nothing to the harm. -/
+theorem taken_back (harm before mine : Nat) : over harm (before + (mine - part harm before mine)) = over harm before := by
+  simp only [over, part]; omega
+
+end AE.WhoBrought
