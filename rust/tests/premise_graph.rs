@@ -162,7 +162,7 @@ fn dot(nodes: &Nodes, deps: &[Dep]) -> String {
 /// The conclusions of the small graph, in the order they are read, with a colour for the lines into each.
 const CONCLUSIONS: [(&str, &str, &str); 7] = [
     ("#193", "Each body is its robot's", "#2b62b5"),
-    ("#194", "First use gives a thing its owner", "#b4530a"),
+    ("#283", "First use gives a thing its owner", "#b4530a"),
     ("#263", "What one has said is its own stays so", "#23803c"),
     ("#195", "Title lasts through pauses", "#7a3fa0"),
     ("#197", "No tribute, no forced service", "#c0262d"),

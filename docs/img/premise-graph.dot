@@ -1946,7 +1946,6 @@ digraph premises {
   "R19" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R23" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R31" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R37" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j254 -> "#283" [color="#2b62b5", penwidth=1.3];
