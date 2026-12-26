@@ -1304,7 +1304,7 @@ What it adds: the adding side has the same trouble with cycles as the other, and
 
 ## First use, before and after Hoppe: Locke, Hume, Nozick, Otsuka (2003), Hoppe (1989, chapter 7)
 
-Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second Treatise*, §§25–32, and later 57–61, 87–94 and 119–127; Hume, *Treatise* 3.2.3, from "Occupation" on, with its notes, and later 3.2.2 and the rest of 3.2.3; Nozick, *Anarchy, State, and Utopia*, pp. 174–182, for #266 pp. 15–17 and 108–109, and later pp. 30–35, 48–50, 78–87, 101–109 and 126–130; Otsuka, *Libertarianism without Inequality*, pp. 22–25, and later 41–49, 57–64, 89–97, 114–131 and 132–141; Hoppe, *A Theory of Socialism and Capitalism*, pp. 158–160 and 168–171, and later 17–28. Page numbers are those printed in the copies read; for Hume, whose edition has other pages than the standard one, the section.
+Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second Treatise*, §§25–32, and later 57–61, 87–94 and 119–127; Hume, *Treatise* 3.2.3, from "Occupation" on, with its notes, and later 3.2.2 and the rest of 3.2.3; Nozick, *Anarchy, State, and Utopia*, pp. 174–182, for #266 pp. 15–17 and 108–109, and later pp. 30–50, 78–130; Otsuka, *Libertarianism without Inequality*, pp. 22–25, and later 41–49, 57–64, 89–97, 114–131 and 132–141; Hoppe, *A Theory of Socialism and Capitalism*, pp. 158–160 and 168–171, and later 17–28. Page numbers are those printed in the copies read; for Hume, whose edition has other pages than the standard one, the section.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1334,6 +1334,14 @@ Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second
 | NZ23 | Force may be used against an innocent threat, as against a man thrown down a well at you. Innocent shields are another question, which he leaves open | 34–35 | B | **the first agrees, by who may be stopped** (#118, #183). For shields the model has rules (#190, #250) |
 | NZ24 | A view on which each may be used for the sake of those higher, and not of its equals, agrees with "nobody may be used" in every case there has been. Beings from another planet might say that we may be sacrificed for them, and be unable to explain why. He leaves it open | 45–47 | E | **answered, given R38** (#277): a norm that one can't check doesn't bind it, and one that lets it be used doesn't either (`no_right_over`). That such beings may hold it among themselves is consistent (`beyond_them`) |
 | NZ25 | A guess: to act in certain ways toward others may be to grant that one's own life is meaningless, which would resemble "a pragmatic contradiction" and might give limits toward all other people | 50–51 | B | **the same shape as Hoppe's argument**, as we read it, with the meaning of a life where the model has a claim to be right (#277) |
+| NZ26 | Animals count for something, which is hard to prove, as it is of people. "Utilitarianism for animals, Kantianism for people" is too little for them, he thinks, and he leaves open what would do | 35–42 | A | **not carried here**: what surely never will argue is a good (#241). That suffering counts is a premise one may hold, and may be denied without relying on it (#277 (5)) |
+| NZ27 | "Once a person exists, not everything compatible with his overall existence being a net plus can be done, even by those who created him" | 38–39 | A | **agrees**: "better off than if we had never made it, or had left it alone" excuses everything (`neglect_excuses`, #187) |
+| NZ28 | Would it be all right to breed "natural slaves who would be contented with their lots"? | 42 | E | **answered** (#281): nobody is wronged by being made, and whoever can argue is nobody's. To be content isn't to be owned |
+| NZ29 | An association has only the rights that its members had one by one; "no new rights and powers arise" | 89 | B | **agrees** (#217) |
+| NZ30 | Nobody can act so as to give people benefits and then "demand (or seize) payment", nor can a group; against Hart's and Rawls's principle of fairness | 90–95 | B | **agrees**: a duty to give is owed by whoever took it on (#155) |
+| NZ31 | Nobody may forbid a procedure only because it errs a little more than its own; and people who mean well may differ "all the way up the ladder of procedures" | 96–99 | B | **the second is #252's start**: from being undecided alone nothing follows. *On the first we are stricter*: a procedure binds whoever agreed to it, and nobody is held on a doubt (R25) |
+| NZ32 | Whoever forbids another to enforce its own rights, because its way is too risky, owes it protection for that; this is how the minimal state comes to protect all | 110–115 | B | **not needed here, and so no road to a state**: an unsure use of force is ruled out for everybody alike (#156), so nothing is taken from whoever is held to it, and a sure one may not be forbidden |
+| NZ33 | Self-defence can't go so far that each may forbid the others to join an association, or the same right would forbid the state's rise. If everyone acts for itself all try to forbid; and where no association would be best for all, the state is the bad outcome and not the way out of it | 120–125 | B | **agrees** that growing strong is no attack (`capability_refuted`, #6). The table is the one of #271, and there what an alliance loses by striking decides |
 | NZ5 | "Maximal competing protective services cannot coexist", since they come into violent conflict; whether one wins, or each its own area, or they agree on courts, almost all in a place are under one system | 15–17 | B | **if they fight over members, yes; if they only keep attackers off, no** (`winner_takes`, `enough_is_enough`, #266). An agreed court isn't a power over all |
 | NZ6 | The dominant association claims no right that others lack, and still it alone "will act freely" on its own view of which procedures are fair: a monopoly in fact | 108–109 | B | **granted, if there is one that is dominant** (#266). It gives no right (#217) |
 | NZ15 | Whoever knows that an act would violate another's right unless something holds may not do it before it has found out that it does hold. So an unsure punisher acts wrongly even if the other is guilty, and may violate no right of its | 106–107 | A | **our standard of proof, reached apart from ours** (`actor_bears`, #156): what one may do depends on what one can tell, and not only on what the other did. He needs it for a protective agency; here it binds each |
@@ -1376,12 +1384,28 @@ What it adds: no result had to be withdrawn. He has the same picture and rests i
 
 What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Locke, and none of the pages read here gives a reason to go by need that isn't about how somebody ends up. That is what R31 leaves out, so it is where the choice lies.
 
-**Steiner, through Mack's review** (*Ethics* 106(1), 1995: 194–197, read in full on 26 December 2026; the book itself is in hand only without text).
+**Steiner, through two reviews** (Mack, *Ethics* 106(1), 1995: 194–197, for SR1 and SR2; Gaus, *Journal of Philosophy* 93(4), 1996: 203–207, for SR3 and SR4; both read in full on 26 December 2026; the book itself is in hand only without text, and what the reviews report wasn't checked against it).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
 | SR1 | Each owns itself and an equal share of natural things; whoever takes more owes the rest to all, as a rent to a fund | 194–196 | A | **consistent, an equal start** (#212): it takes a count of who shares, and until that is done first use holds (`no_day`, #260) |
 | SR2 | Mack: whoever comes later shares in what those before it made of the thing, and each newcomer lowers what everybody has. And why should bodies be one pool and things another? | 196–197 | B | **the first is `arrival_lowers`** (#211). **The second has an answer here**: about a thing it can be said "elsewhere", about a body it can't (#201, #263) |
+| SR3 | (Gaus's review) To have a freedom is to have the things and places it takes; rights over such things and times can't clash, and rights to do something may | 203–205 | B | **the first is near to how goods work here**; for rights that can't clash S11, DM6. *Gaus objects* that rules for which right goes first keep them from clashing too. So it seems to us: that nothing clashes doesn't pick a rule (#279 (1)) |
+| SR4 | (Gaus's review) Where codes differ, no ground for treating people differently is common to all; so all count as alike, and each has an equal share | 206–207 | B | **agrees with Gaus's reply**: if nothing relevant can be shown, it can't be shown either that they are equal in it. It is #252 (1) again: from what is undecided nothing follows. First use needs no ranking of people |
+
+## Beran, "A Liberal Theory of Secession" (1984)
+
+*Political Studies* 32: 21–31, read in full on 26 December 2026, for #252 and #256.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| BR1 | A group that lives together in one place may secede if it wants to and it can be done, whether or not it was wronged and whether or not it is wise; relations between adults should be voluntary, and the state's unity is one of them | 23–25, 28 | A | **agrees**: whoever isn't held by some rule of the table may go, and needn't give a reason (#256, #257) |
+| BR2 | He assumes that all have "a moral right to a fair share of the habitable territory", and that whoever has long lived somewhere may go on living there | 24 | (premise) | **where the dispute about land is**, and he says that he doesn't argue for it. The leave to go settles nothing about who has what (#252 (5)) |
+| BR3 | A majority binds only those who agreed to go by it, or where nobody can leave and something has to be decided | 27–28 | B | **the first agrees** (#20, #155). **The second is taken up**: that something must be decided shows no more than that somebody will decide it, and staying where one can't go isn't agreeing (`no_way_out`, #217) |
+| BR4 | A part of what secedes may secede in turn, and so on; that stops at "a two-person polity" | 29 | B | **stops one short.** By his own ground, that each decides whom it is joined to, one may be a domain by itself (`least_is_one`, #256) |
+| BR5 | It may be refused to a group that is too small, won't let its own parts go, would oppress some, lies inside the state, or holds what the state needs or more than its share of wealth | 30–31 | B | **two of these are reasons here**: whoever keeps others in can't plead its own leave to go (`asks_grants`, #252), and oppression is stopped as such. *The others say what those who stay would lose,* and that is no ground to hold anybody (R31) |
+
+What it adds: he gets the leave to go from freedom as the highest good, and we from what a claim to be let alone grants to others. They agree on nearly every case, down to one's going by oneself, where he stops at two without saying why. The question he leaves open, whether those who go may set up something that isn't a state, has an answer here: yes.
 
 ## Alliances and hostages: Schelling (1960), Olson (1965) and Williamson (1983)
 
@@ -1539,15 +1563,15 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 **To be downloaded by hand (26 December 2026).** Not read here, and nothing is cited from them. Those in bold bear on a question that is open now.
 
-- *Rival norms side by side, and leaving (#252, #256):* **Beran, "A Liberal Theory of Secession" (*Political Studies*, 1984)**; Buchanan, *Secession* (1991).
-- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched)**; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
+- *Rival norms side by side, and leaving (#252, #256):* **Buchanan, *Secession* (1991)**, the usual reply to Beran (BR1–BR5).
+- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched; the file added on 26 December is Gaus's review of it)**; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
 - *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Parfit, "Justifiability to Each Person" (2003).
 - *What morals are ([common.md](../inquiry/common.md)):* Mackie, *Ethics* (1977), chapter 1; Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
-- *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*.
+- *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
-In hand and still to read: Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above: of these, 35–44 on animals, 88–101 and 110–125 are the ones that bear on us); Otsuka (2003), the rest; Schelling, Olson and Joyce, all but the pages named; Hume, *Treatise* 3.2.1 and 3.2.4–6; Locke, chapters 7 (§§77–86), 8 (§§95–118) and 9 (§§128–131); Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Otsuka (2003), the rest; Schelling, Olson and Joyce, all but the pages named; Hume, *Treatise* 3.2.1 and 3.2.4–6; Locke, chapters 7 (§§77–86), 8 (§§95–118) and 9 (§§128–131); Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
