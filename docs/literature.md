@@ -1399,7 +1399,7 @@ What it adds: no result had to be withdrawn. He has the same picture and rests i
 
 What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Locke, and none of the pages read here gives a reason to go by need that isn't about how somebody ends up. That is what R31 leaves out, so it is where the choice lies.
 
-**Steiner, through two reviews** (Mack, *Ethics* 106(1), 1995: 194–197, for SR1 and SR2; Gaus, *Journal of Philosophy* 93(4), 1996: 203–207, for SR3 and SR4; both read in full on 26 December 2026; the book itself is in hand only without text, and what the reviews report wasn't checked against it).
+**Steiner, through two reviews** (Mack, *Ethics* 106(1), 1995: 194–197, for SR1 and SR2; Gaus, *Journal of Philosophy* 93(4), 1996: 203–207, for SR3 and SR4; both read in full on 26 December 2026; the book was read in part later, HS1–HS8 below).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1470,6 +1470,32 @@ In Macedo and Buchanan (eds.), *Secession and Self-Determination*, chapter 4, it
 | MR5 | A people that governs itself may control who comes in, and may not shut out by descent those who live there | III | B | **the first** follows if the land is its members' (#252). *The second* holds here for another reason: no norm binds whoever may not object to it (P1) |
 
 What it adds: an old wrong can be told of a group where it can't be told of anyone in it, which #223 has in a small way.
+
+## Steiner, *An Essay on Rights* (1994)
+
+Read on 26 December 2026 in part: pp. 102–108 (titles and their history), 231–242, 248–265 (original rights) and 266–282 (just redistributions), in a searchable copy. SR1–SR4 above are from two reviews of it.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| HS1 | A title is only as good as the one it comes from. So rights have a history, and a principle that asks for a pattern can't give *rights*, since whoever has a right may use it to upset the pattern | 102–106 | A | **agrees** (`acts_unique`, R31), from the side of an egalitarian |
+| HS2 | The generations problem: Orange, born after the van was sold, never owed anything to the one who made it. Why does it owe the buyer? | 107 | C | **has an answer here**: no title is a duty that each once took over. A use is stopped or it isn't, whoever comes and whenever (R35, #154). *What Orange lacks* is a share, and that is SR1 and #212 |
+| HS3 | The dead have no rights, so there is no right to bequeath: a will binds only by the fiction that the dead go on. What they leave is open, each having an equal share in it | 250–258 | B | **the first half agrees with #137**, where nothing says that a will has to be honoured, and a thing left without one is open. *His case is stronger than ours:* until it dies a testator binds itself to nothing. The equal share is SR1 |
+| HS4 | What befalls one comes of its own doing, others' or nature's. For the first nobody owes anything. For the second only those others do, and not everybody, or all would be insured by force. For the third all share, by equal shares in natural things | 277–278 | C | **the answer we had said nobody defends** (#293 (a)), and the best way round it: nature's victims and the robbed are told apart by who owns what nature gives. *It isn't need:* whoever lives where the storm strikes has a site worth less, and pays less to all or is paid. It stands or falls with the equal share (#212, #260), and against that we have a price and no refutation |
+| HS5 | Who comes late, "blamelessly", is owed a share by each that was there, so everybody's share falls; since nobody knows how many will come, it turns into a claim on what the sites are worth | 270–272 | B | **`arrival_lowers`** (#211), taken on openly. By making it a payment he escapes `no_safe_take`: one may take first and settle later. *Then every title lasts at a price that others' coming sets* |
+| HS6 | A state can't say that its land may not leave it. A "theory of magic dates" lets one join before a day and not leave after it, and gives no reason for the day | 263–264 | A | **agrees** (`own_state`, #217, #252). *Asked of him:* the equal share wants a day too (`which_day`), or a share that falls for ever, and he takes the second |
+| HS7 | A border changes nothing in what is owed, and who may shut others out may not shut them in | 262–265 | A | **agrees**: by title the owner decides who comes in, and nobody may be held (#252) |
+| HS8 | Whether a well-programmed robot could be a person and own itself is a "difficult question", left open | 249 n. | (aside) | **the question this model starts from**: here it is whoever can argue, of whatever make |
+
+## Parfit, "Justifiability to Each Person" (2003)
+
+Read in full on 26 December 2026, for #251 (*Ratio* 16: 368–390).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| PJ1 | That one may appeal only to one's *own* burden doesn't follow from having to justify to each. Each might appeal to what others would bear as well | 374, 388 | C | **bears on R33 and #251.** Here an objection counts for whoever raises it, and one may raise another's case, but what it says is what *that one* loses. *So he is right that adding nothing up is a further step.* #251 already calls the sum consistent and names its price |
+| PJ2 | By that restriction one should toss a coin between one and five, since certain death is a greater burden than a chance of it | 376–378 | B | **not our verdict to defend.** To save is nobody's duty here (#155), so either is permitted, and so is a coin (Taurek, #286) |
+| PJ3 | "Close enough in size" isn't transitive: a year is close enough to five and five to fifty, and one isn't to fifty. So whatever one does one ought to have done something else | 384 | C | **hits the rival in #251 where it keeps to "like" losses**, unless like means *the same in kind*. Ours compares without adding, by an order, and has no such circle |
+| PJ4 | Spare one a year of pain at the cost of a minute to each of a million. Do so for everybody in turn, and all are worse off by a year | 385–386 | C | **open, and it may touch us.** The rule of #249 looks at each act and each one touched. Where a minute's loss can be made good it has to be (#174), and the sum comes back as a debt. *Where it can't,* our rule may permit each of the acts. To be tested |
 
 ## Taurek, "Should the Numbers Count?" (1977)
 
@@ -1659,14 +1685,13 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 **To be downloaded by hand (26 December 2026).** Not read here, and nothing is cited from them. Those in bold bear on a question that is open now.
 
-- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched; the file added on 26 December is Gaus's review of it)**; Cohen, *Self-Ownership, Freedom, and Equality* (1995; only the publisher's preview is in hand, with nothing in it that bears on us, but two of its chapters are in the collection by Vallentyne and Steiner).
-- *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989).
-- *Adding up (#251):* Parfit, "Justifiability to Each Person" (2003).
-- *What morals are ([common.md](../inquiry/common.md)):* Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
+- *An equal start:* Cohen, *Self-Ownership, Freedom, and Equality* (1995; only the publisher's preview is in hand, with nothing in it that bears on us, but two of its chapters are in the collection by Vallentyne and Steiner).
+- *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989; a review of it by Radnitzky, *Cato Journal* 9(1): 263–270, is in hand, and isn't the book).
+- *What morals are ([common.md](../inquiry/common.md)):* Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013).
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
-In hand and still to read: Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map for [common.md](../inquiry/common.md); Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
