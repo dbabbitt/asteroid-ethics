@@ -1437,7 +1437,7 @@ What it adds: the question that a leave to go doesn't answer, whose the land is.
 
 ## Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000)
 
-Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collection's: Gibbard, "Natural Property Rights" (1976), whole; Steiner, "Original Rights and Just Redistribution" (1994), pp. 77–87; Cohen, "Self-Ownership, World-Ownership, and Equality" (1986), pp. 259–264; Wheeler, "Natural Property Rights as Body Rights" (1980), pp. 229–234.
+Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collection's: Gibbard, "Natural Property Rights" (1976), whole; Steiner, "Original Rights and Just Redistribution" (1994), pp. 77–87; Cohen, "Self-Ownership, World-Ownership, and Equality" (1986), pp. 259–264, and its Part II, pp. 273–286; Wheeler, "Natural Property Rights as Body Rights" (1980), pp. 229–234.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1447,11 +1447,29 @@ Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collect
 | CN1 | Even on the left many lose their confidence when asked who may decide about their own eyes, were a lottery held to give one to each of the blind | 250 | A | **agrees**, by a feeling where we have an argument (`body_from_openness`) |
 | CN2 | Nozick has to suppose that the world is up for grabs at the outset, and not owned by all together. He "does not even bother to state it" | 260–261 | A | **stated here** as a condition: a thing is open at the outset (#279). Owned by all together, nobody might stand anywhere without everybody's leave, and couldn't object from there (`unagreed_silences`); with places left free it is a consistent rival |
 | CN3 | To appropriate goes against the will of others as much as a tax does. So private property can't be defended as freedom | 264 | A | **granted**: a title forbids as well as permits, and "freedom" picks no side. The model doesn't argue from it. Compare `turns_on_whose` (#286) |
+| CN4 | If all own the world together, nobody may do anything without the others' leave, since "all human action requires space". Self-ownership is then "merely formal" | 276–278 | A | **agrees**, and from the left: it is why nothing can wait for everybody's leave (`unagreed_silences`, `no_day`) |
+| CN5 | But the poorest worker, who must sell its labour or die, has no more than that either. So either title doesn't keep real self-ownership, or a merely formal one is enough, and then equality is compatible with it | 278–279 | C | **the best case against saying that title gives freedom,** and we don't say so. *Granted:* one that has nothing may have a body of its own and little to do with it (`ruined`, `put_back`). *Not granted that the two are alike:* whoever needs everybody's leave to stand somewhere can be kept from objecting at all, and by a rule; the worker can't. What P1 asks is that, and no more |
+| CN6 | The day of an equal division isn't arbitrary, against Dworkin: it is the day on which everything is there. What is found later is divided again | 285–286 | B | **answers half of #212.** *Which day?* The day of each find. *Who is counted?* Whoever is there then, and one born a day later has nothing by it (`by_arrival`), so this half stands |
+| CN7 | Equal shares don't feed whoever can't work: the able one may let it die | 280–281 | A | **agrees**: an equal start and need are two rivals, and not one (#212). Whoever wants both has to add need by itself |
 | SN1 | Labour can't give title to what nobody owns: that my labour is in it is met by "then you gave your labour away". So each has a second original right, to an equal share of what is unowned | 77–79 | B | **the first agrees**: labour isn't the ground here. **The second is a rival premise**, with its own trouble: how many shares? (#260) |
 | SN2 | If all own what their labour yields, parents own their children, and nobody owns itself. His way out begins by denying that children have rights | 79–87 | D | **it doesn't arise here**, since no title rests on having made something. A child is a drone: its maker is its guardian, and not its owner (#11, #188). *That it has no rights to use as it likes* agrees with that; that it is owed care for its own sake doesn't need his transfer among adults |
 | WH1 | Property is the body extended. What is part of one's body doesn't turn on feeling, control or being attached, so a tool may be as much one's own as a hand | 229–234 | A | **the first step agrees**: a body here is what one can't argue without, of whatever make (#145). **The extension doesn't go through at once**: one can argue from another hammer, and not from another body (`no_elsewhere`). It takes "let me finish *here*" |
 
 What they add: a rival by dates (GI3), and three writers of the left who hold, as we do, that neither labour nor freedom gives title.
+
+## Moore, "An Historical Argument for Indigenous Self-Determination" (2003)
+
+In Macedo and Buchanan (eds.), *Secession and Self-Determination*, chapter 4, its three parts read on 26 December 2026 but for a page or two, for #226 and #230. The copy read has no page numbers; the part is given instead.
+
+| | Claim | Part | Kind | Where it stands |
+|---|---|---|---|---|
+| MR1 | One needn't trace who descends from whom. It is enough to name the group that was robbed, and to show that its lot today comes from that | I | C | **in part.** Those may take a thing back who together surely include its owner (`who_may_reclaim`, #223), so a group may, and no pedigree is asked for. *That it is worse off* neither adds to the claim nor is needed for it |
+| MR2 | Nobody answers for what its ancestors did. What obliges people today is that they "sought and gained advantages" from it | I | B | **the first agrees** (#155). **The second doesn't by itself**: to have gained is no part in a wrong. But whoever holds the stolen thing has to give it back once that is shown, gain or no gain (#74, #226) |
+| MR3 | To give everything back would do new wrongs, to people that have built their lives on it (after Waldron) | I | A | **agrees that a holder without a part goes on** until a claim is shown (`all_idle`). *Not that the claim ends by it* (WD3, #230) |
+| MR4 | If a people governed itself rightly, how has that right been extinguished? Not by the wrong that was done to it | II | A | **agrees**: it is R21. Here it is each one's right and not a people's, and nobody is under a state by living where it rules (#217) |
+| MR5 | A people that governs itself may control who comes in, and may not shut out by descent those who live there | III | B | **the first** follows if the land is its members' (#252). *The second* holds here for another reason: no norm binds whoever may not object to it (P1) |
+
+What it adds: an old wrong can be told of a group where it can't be told of anyone in it, which #223 has in a small way.
 
 ## Taurek, "Should the Numbers Count?" (1977)
 
@@ -1648,7 +1666,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
-In hand and still to read: Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner, Arneson, and Cohen's second part first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions; Moore on the claims of first peoples first); Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
