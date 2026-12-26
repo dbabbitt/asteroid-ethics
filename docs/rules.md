@@ -83,7 +83,7 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 | a robot, by mistake or by a fault | held or harmed, never killed | the same |
 | a robot that is dead | – | what it left goes to its victims first, then to its heirs |
 | a drone | held, or harmed, never killed | its guardian owes it; with no guardian, nobody |
-| several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes the whole, and the victim gets it once *(proposed, #297)* |
+| several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes the whole, and the victim gets it once (#297) |
 | a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't |
 | a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
 
