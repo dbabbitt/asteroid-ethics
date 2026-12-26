@@ -1599,3 +1599,64 @@ pub(super) fn bodies_together() -> Check {
     }
     Ok(cases)
 }
+
+/// Killing and not saving (#286). Somebody lives by what is its own, the host's or nobody's; it has that, would reach it by itself, or wouldn't; the host lies still, keeps it off, or takes it away. Three marks of killing: it would live had the host not acted;
+/// had there been neither the host nor what is the host's; or the host lays hands on it. Then: if not to save were to kill, who may act at all? And the table of #248 with whoever nobody's act brought there taken like whoever came without leave.
+pub(super) fn killing_or_not() -> Check {
+    let (mut cases, mut apart, mut hands) = (0u64, 0u32, 0u32);
+    for (by, at, act) in (0..27u32).map(|c| (c % 3, c / 3 % 3, c / 9)) {
+        // to keep off is asked of what would reach it, to take away of what has it
+        if (act == 1 && at != 1) || (act == 2 && at != 0) {
+            continue;
+        }
+        cases += 1;
+        let after = at != 2 && act == 0;
+        let not_acted = at != 2 && !after;
+        let without = at != 2 && by != 1 && !after;
+        let touches = act == 2;
+        // whoever lies still kills nobody, by any of the three; the first two part only over what lives by the host's means
+        if act == 0 && (not_acted || without || touches) {
+            return fail("lying still", (by, at));
+        }
+        if (not_acted != without) != (act != 0 && by == 1) {
+            return fail("where the marks part", (by, at, act));
+        }
+        apart += u32::from(not_acted != without);
+        hands += u32::from(touches != not_acted);
+    }
+    // n are dying and one can save k: with "not to save is to kill" every choice kills as soon as n > k
+    for n in 1..=6u32 {
+        for k in 0..=n {
+            for chosen in (0..1u32 << n).filter(|c| c.count_ones() <= k) {
+                cases += 1;
+                let leaves = chosen.count_ones() < n;
+                if n > k && !leaves {
+                    return fail("somebody is always left", (n, k, chosen));
+                }
+            }
+        }
+    }
+    // the table, for one that no wrong of its own brought there: what changes if a wave counts as the owner's act no longer
+    let (mut same, mut opened) = (0u32, 0u32);
+    for code in 0..2 * 2 * 2 * 3 * 2 * 4u32 {
+        let (on, guards, dies, worse) = ((code % 2) as u8, code / 2 % 2 == 1, code / 4 % 2 == 1, (code / 8 % 3) as u8);
+        let (milder, force) = (code / 24 % 2 == 1, (code / 48) as u8);
+        if (guards && on != 1) || (worse > 0 && !dies) {
+            continue;
+        }
+        cases += 1;
+        let f = Facts { on, guards, why: 1, is: 0, doing: 1, stake: 0, may_die: false, dies, worse, barred: false, milder, clear: true, force };
+        let (now, then) = (one_rule(&f), one_rule(&Facts { doing: 2, ..f }));
+        if now == then {
+            same += 1;
+        } else if then && dies && worse == 0 && !guards && !milder && force == 0 {
+            opened += 1;
+        } else {
+            return fail("the table", (on, guards, dies, worse, milder, force, now, then));
+        }
+    }
+    if (cases, apart, hands, same, opened) != (558, 2, 3, 94, 2) {
+        return fail("counts", (cases, apart, hands, same, opened));
+    }
+    Ok(cases)
+}

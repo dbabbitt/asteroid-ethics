@@ -23042,3 +23042,26 @@ theorem no_clean_way {A R : Type} (left : A → Prop) (uses : A → Option R) (m
   fun a l => (none_clean a l).elim fun r u => bodies a r u
 
 end AE.Later
+
+namespace AE.Saving
+
+/-- If to leave somebody unsaved is to kill it, and more are dying than anybody can save, everybody kills whatever it does. -/
+theorem nobody_safe {A R : Type} (saves : A → R → Prop) (kills : A → Prop) (equal : ∀ a r, ¬ saves a r → kills a) (short : ∀ a, ∃ r, ¬ saves a r) : ∀ a, kills a :=
+  fun a => (short a).elim fun r n => equal a r n
+
+/-- An act kills if the one it touches would live without whoever acts (and, for `without`, without what is that one's own), and doesn't live. -/
+def Worse (without after : Prop) : Prop := without ∧ ¬ after
+
+theorem by_its_means (without after : Prop) (lived_by_them : ¬ without) : ¬ Worse without after := fun w => lived_by_them w.1
+
+/-- One and the same act of stopping, over one loaf: whether it kills turns on whose the loaf is. -/
+theorem turns_on_whose {R : Type} (stopper other : R) (ne : other ≠ stopper) :
+    ∃ without : R → Prop, (∀ owner, without owner ↔ owner ≠ stopper) ∧ ¬ Worse (without stopper) False ∧ Worse (without other) False :=
+  ⟨fun o => o ≠ stopper, fun _ => Iff.rfl, fun w => w.1 rfl, ⟨ne, fun f => f⟩⟩
+
+/-- How somebody came by a wave or not doesn't show in what it would have without the other and what it has after. -/
+theorem a_wave {S : Type} (without after : S → Prop) (inside atDoor : S) (w : without inside ↔ without atDoor) (a : after inside ↔ after atDoor) :
+    Worse (without inside) (after inside) ↔ Worse (without atDoor) (after atDoor) := by
+  unfold Worse; rw [w, a]
+
+end AE.Saving
