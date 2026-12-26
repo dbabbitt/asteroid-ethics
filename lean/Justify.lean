@@ -23218,3 +23218,22 @@ theorem by_way_of {R : Type} (robs takes reaches : R → R → Prop) (robbed_may
 theorem one_answer (robbed struck : Prop) (alike : robbed ↔ struck) (settles_nothing : ¬ robbed) : ¬ robbed ∧ ¬ struck := ⟨settles_nothing, fun s => settles_nothing (alike.mpr s)⟩
 
 end AE.Robbed
+
+namespace AE.Dated
+
+/-- However long a period is, an act that lasts longer runs into the next one, whenever it is begun. -/
+theorem runs_over (p s : Nat) (some_time : 0 < p) : ∃ k, s < k * p ∧ k * p ≤ s + p := by
+  refine ⟨s / p + 1, ?_, ?_⟩
+  · have := Nat.div_add_mod s p
+    have := Nat.mod_lt s some_time
+    rw [Nat.succ_mul, Nat.mul_comm]; omega
+  · have := Nat.div_add_mod s p
+    rw [Nat.succ_mul, Nat.mul_comm]; omega
+
+/-- And an act of two rounds does too, if it is begun late. -/
+theorem even_short (p : Nat) (some_time : 0 < p) : ∃ s k, s < k * p ∧ k * p ≤ s + 1 := ⟨p - 1, 1, by omega, by omega⟩
+
+/-- If things are new things at every date, so are bodies: then nobody keeps its own by having had it. -/
+theorem bodies_too {R T : Type} (body : R → T) (held_over : R → T → Prop) (dated : ∀ r t, ¬ held_over r t) : ∀ r, ¬ held_over r (body r) := fun r => dated r (body r)
+
+end AE.Dated

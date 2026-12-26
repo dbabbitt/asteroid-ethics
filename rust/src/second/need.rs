@@ -1083,3 +1083,28 @@ pub(super) fn the_robbed() -> Check {
     }
     Ok(cases)
 }
+
+/// Title by dates (#294): each thing is a new thing at every date, and at a date whoever is in want comes first. Periods of one to twelve rounds, acts of one to twelve begun at any round of the first period, somebody in want or not at the date.
+/// An act is cut off exactly if it runs over a date at which another is in want; so with no date at all it is title, and no period is safe for every act.
+pub(super) fn by_dates() -> Check {
+    let (mut cases, mut cut) = (0u64, [0u32; 12]);
+    for (p, len, start, want) in (0..12 * 12 * 12 * 2u32).map(|c| (1 + c % 12, 1 + c / 12 % 12, c / 144 % 12, c / 1728 == 1)) {
+        if start >= p {
+            continue;
+        }
+        cases += 1;
+        let stopped = (start + 1..start + len).any(|t| t % p == 0 && want);
+        if stopped != (want && start + len > p) {
+            return fail("cut off at a date", (p, len, start, want));
+        }
+        cut[(p - 1) as usize] += u32::from(stopped);
+        // however long the period, an act longer than it never gets through where there is want
+        if want && len > p && !stopped {
+            return fail("longer than its period", (p, len, start));
+        }
+    }
+    if cut.iter().any(|c| *c == 0) || cases != 1872 {
+        return fail("a safe period", (cases, cut));
+    }
+    Ok(cases)
+}

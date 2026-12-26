@@ -288,6 +288,7 @@ on its own line.
 | #288–#290 together (#291) | R5, R7″, R15, R21, R25, R31 |
 | Lent reason (#292) | R5, R18, R33 |
 | The robbed and the drought-stricken (#293) | R5, R7″, R21, R31 |
+| Title by dates (#294) | R17, R19, R23, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -610,6 +611,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #291 | result | #288–#290 together |
 | #292 | result | Lent reason |
 | #293 | result | The robbed and the drought-stricken |
+| #294 | result | Title by dates |
 
 ## The dependencies
 
@@ -882,6 +884,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #291 | used by | R5 + R7″ + R15 + R21 + R25 + R31 | `last_costs_nobody`, `first_costs_somebody`, `not_chosen` |
 | #292 | used by | R5 + R18 + R33 | `somebody_stands`, `another_will_do`, `keeps_one`, `repair_opens` |
 | #293 | used by | R5 + R7″ + R21 + R31 | `from_a_wrong`, `by_way_of`, `one_answer` |
+| #294 | used by | R17 + R19 + R23 + R25 | `runs_over`, `even_short`, `bodies_too` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
