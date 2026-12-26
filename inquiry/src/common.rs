@@ -62,7 +62,7 @@ const CRITICISMS: [(&str, Hits); 14] = [
     ("I needn't be one who argues, or acts (Enoch)", |p| p.in_us),
     ("What does it mean inside an \"if\"? (Geach)", |p| !p.says),
     ("Then two who disagree don't contradict each other", |p| !p.says || (p.some && !p.for_all)),
-    ("Then there is no reason to believe it either (Cuneo)", |p| p.says && !p.some),
+    ("Then there is no reason to believe it either (Cuneo)", |p| !p.some),
     ("Then nothing whatever is wrong", |p| p.says && !p.some),
 ];
 

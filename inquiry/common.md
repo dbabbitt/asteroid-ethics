@@ -41,7 +41,7 @@ Whom each criticism hits (a small letter: only some of that sort):
   ----E-  I needn't be one who argues, or acts (Enoch)
   A-----  What does it mean inside an "if"? (Geach)
   A-C---  Then two who disagree don't contradict each other
-  -B----  Then there is no reason to believe it either (Cuneo)
+  AB----  Then there is no reason to believe it either (Cuneo)
   -B----  Then nothing whatever is wrong
 
   hit all: 3; hit all but nihilism: 0; places that only the common ones hit: 0
@@ -62,8 +62,10 @@ Of how many each complaint is true:
 
 **Three criticisms hit every place, and that can be shown.** *It ends in a premise:* if reasons don't go round or back without end, whoever keeps asking comes to a claim that has none given for it, and that goes for "nothing is wrong" as for any other (`comes_to_an_end`). *Somebody denies it:* every claim has a contrary, and somebody can hold it. *It could be wrong:* see [README.md](README.md) (`nothing_hits_all`).
 
-**None hits all but nihilism.** That is why nihilism isn't the place where one ends up when the others have trouble. It is a claim among claims: it rests on something, it is denied, it could be wrong. It escapes what is said against moral truths, and has two criticisms of its own. One of them is that whoever gives reasons for it relies on there being reasons that count.
-The literature has a name for that move, *companions in guilt*. Some nihilists answer that reasons to believe are of another kind; Streumer grants the point and holds that his theory then can't be believed, and isn't false for that ([literature.md](literature.md)). So it is a criticism and no refutation.
+**None hits all but nihilism.** That is why nihilism isn't the place where one ends up when the others have trouble. It is a claim among claims: it rests on something, it is denied, it could be wrong. It escapes what is said against moral truths. What is brought against it is that then nothing whatever is wrong, and that whoever gives reasons for it relies on there being reasons that count. Cuneo brings the second against expressivism too, if that is carried over from morals to reasons (2007: 226).
+The literature has a name for that move, *companions in guilt*. Some nihilists answer that reasons to believe are of another kind; Streumer grants the point and holds that his theory then can't be believed, and isn't false for that ([literature.md](literature.md)). So it is a criticism and no refutation. Cuneo says as much of his own: no argument against there being reasons to believe is refuted without begging the question, since to argue is to offer reasons (2007: 121).
+
+**What this says about Hoppe's form of argument.** "Whoever denies this by arguing has granted it" is the same move. By Cuneo it shows what nobody who argues can do without. By Streumer what nobody can do without may be false all the same. *Both can be right, and the model needs only the first:* it says what is granted by whoever claims a rule to be right for all, and not that it would be true if nobody did.
 
 **No place is free of its own.** Each is hit by something that others escape. So nobody wins by being criticised least, and to name the common ones is to clear the ground: what is left is what the places really differ in.
 
@@ -102,6 +104,7 @@ Sorted by hand; the numbers are those of [criticisms.md](../docs/criticisms.md).
 ## Limits
 
 - Where a criticism is aimed is an input, but for the three that are shown. A listed criticism isn't thereby a good one: each has replies.
+- *Compared with Miller's map* (2013: ch. 1), which goes by nearly the same questions. He has a place that isn't marked off here: what is right may be what our *best judgements* say, so that it can be true and isn't found by looking ("response-dependence"). In this table that stands with E if the best judgements of all agree, and with C if not. He has no place for relativism, and leaves Korsgaard out (his p. 271), who would be at E.
 - "True for all", "in us" and "as those of nature" are drawn sharply here, and in the literature they aren't. A view that says "partly" stands at more than one place, claim by claim.
 - The second part has two people, one thing, and needs that everybody can see. Lots and shares aren't in it: a lot picks one of these rules each time, and a share needs a thing that can be divided.
 - "Hits as many" isn't "is as good". Nothing here weighs them.
