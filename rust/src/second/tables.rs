@@ -2203,3 +2203,33 @@ pub(super) fn again_and_again() -> Check {
     }
     Ok(cases)
 }
+
+/// Who has to be answered, if force can choose who is there to answer (#304). Three beings, each arguing, asleep, not yet able to argue, or never going to; each would object to a rule or not; and each may be struck, for good, before it has said a word about it.
+/// A rule is right if nobody that counts objects. Three ways of counting: whoever is left; whoever has argued at some time; whoever would have argued but for the force. Checked: only by the last does no blow ever change the verdict; and by the second only blows on those that can't argue yet do.
+/// Counted: the cases in which the blows have changed the verdict, by each way.
+pub(super) fn who_is_answered() -> Check {
+    let (mut cases, mut changed) = (0u64, [0u32; 3]);
+    for code in 0..4096u32 {
+        cases += 1;
+        // kind: 0 arguing, 1 asleep, 2 not yet able, 3 never
+        let being = |i: u32| { let b = code >> (4 * i) & 15; (b & 3, b & 4 > 0, b & 8 > 0) };
+        let counts = |way: usize, kind: u32, struck: bool| match way {
+            0 => kind < 3 && !struck,
+            1 => kind < 2 || kind == 2 && !struck,
+            _ => kind < 3,
+        };
+        let right = |way: usize, blows: bool| (0..3).all(|i| { let (kind, objects, struck) = being(i); !(objects && counts(way, kind, struck && blows)) });
+        for (way, changed) in changed.iter_mut().enumerate() {
+            if right(way, true) != right(way, false) {
+                *changed += 1;
+                if way == 1 && !(0..3).any(|i| { let (kind, objects, struck) = being(i); kind == 2 && objects && struck }) {
+                    return fail("only through those that can't argue yet", code);
+                }
+            }
+        }
+    }
+    if (cases, changed) != (4096, [1197, 331, 0]) {
+        return fail("counts", (cases, changed));
+    }
+    Ok(cases)
+}

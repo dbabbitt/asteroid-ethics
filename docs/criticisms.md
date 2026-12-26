@@ -599,7 +599,7 @@ supports a *framework*, and doesn't show that the detailed libertarian code is j
 would keep it alive to argue (#26). Many will take such verdicts as evidence against the premises.
 
 **Why it is valid.** Standing depends on a capacity to argue, so animals and people with profound and lasting cognitive disabilities have none.
-Infants are covered by way of two further readings (R8, R9), and get custody, not rights of their own. The quiet-hours case is a
+Infants are covered by way of two further readings (R8, R9; #304 proposes a ground), and get custody, not rights of their own. The quiet-hours case is a
 milder instance: a rule that only limits when one may argue is refuted unless it rests on someone's title (`quiet_hours`).
 
 **What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). One that everyone knows never will isn't:

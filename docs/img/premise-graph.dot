@@ -327,6 +327,7 @@ digraph premises {
   "#301" [fillcolor="#dddddd", color="#555555", label=<<b>#301</b><br/>Smoke, small effects<br/>and free riders together>];
   "#302" [fillcolor="#dddddd", color="#555555", label=<<b>#302</b><br/>Fish in a lake<br/>that nobody has>];
   "#303" [fillcolor="#dddddd", color="#555555", label=<<b>#303</b><br/>De Jasay's story,<br/>again and again>];
+  "#304" [fillcolor="#dddddd", color="#555555", label=<<b>#304</b><br/>Why nobody may be kept<br/>from ever arguing>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2102,6 +2103,11 @@ digraph premises {
   "R5" -> j274 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j274 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j274 -> "#303" [color="#2b62b5", penwidth=1.3];
+  j275 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R1" -> j275 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R13" -> j275 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F7" -> j275 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j275 -> "#304" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

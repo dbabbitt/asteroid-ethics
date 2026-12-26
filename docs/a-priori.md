@@ -58,7 +58,7 @@ The older road, from the self-application test, asks for these in their place:
 | | What it says | What is left without it |
 |---|---|---|
 | R7 | an attacker can't object to force up to its own act's degree, while it acts | later force, with the same consistency (`lasting_not_unique`); a reason against that is being heard (#196) |
-| R8 | an argument not yet begun may not be prevented | whoever can't argue yet has no protection by this road; doubt gives it another (#139) |
+| R8 | an argument not yet begun may not be prevented | whoever can't argue yet has no protection by this road; doubt gives it another (#139). And then whoever raises the next ones can make any rule right, by seeing to it that nobody who would object ever speaks (#304) |
 | R9 | making a drone able to argue stays possible | a protection of drones that forbids looking after them |
 | R14 | what silences a body uses it, whatever the instrument | only a touch counts (#40) |
 | R15 | whoever made a doubt by its wrong bears it | whoever acts bears every doubt, and an attack that is paused may not be met (#156, #179) |

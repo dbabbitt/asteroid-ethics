@@ -23519,3 +23519,30 @@ theorem free_force (all each saved paid : Int) (somebody : 0 < all) (same : save
 theorem same_side (times gain : Int) (some_times : 0 < times) (some_gain : 0 < gain) : 0 < times * gain := Int.mul_pos some_times some_gain
 
 end AE.SidesChange
+
+namespace AE.Unheard
+
+/-- A rule is right for all if nobody that counts objects to it. -/
+def right {R : Type} (counts objects : R → Prop) : Prop := ∀ r, counts r → ¬ objects r
+
+/-- If only those count that are left to argue, any rule at all can be made right: by force on whoever would object. -/
+theorem any_rule_made_right {R : Type} (would objects : R → Prop) : ∃ struck : R → Prop, right (fun r => would r ∧ ¬ struck r) objects :=
+  ⟨objects, fun _ h => h.2⟩
+
+/-- If whoever has argued counts as well, whatever was done to it, those that rule now can still make their rule right for good: by force on nobody but those that have yet to say a word. -/
+theorem next_generation {R : Type} (spoke would objects : R → Prop) (all_agree_now : ∀ r, spoke r → ¬ objects r) :
+    ∃ struck : R → Prop, (∀ r, struck r → ¬ spoke r) ∧ right (fun r => spoke r ∨ (would r ∧ ¬ struck r)) objects :=
+  ⟨objects, fun r o s => all_agree_now r s o, fun r h => h.elim (all_agree_now r) fun h => h.2⟩
+
+/-- If force is never to change whether a rule is right, whatever the rule, there is one way of counting: whoever would have argued without it counts, whether it has begun or not. -/
+theorem but_for_the_force {R : Type} (counts : (R → Prop) → R → Prop) (would : R → Prop) (without_force : ∀ r, counts (fun _ => False) r ↔ would r)
+    (never_changes : ∀ struck objects, right (counts struck) objects ↔ right (counts fun _ => False) objects) : ∀ struck r, counts struck r ↔ would r := by
+  intro struck r
+  have h := never_changes struck (fun q => q = r)
+  have one : ∀ c : R → Prop, right c (fun q => q = r) ↔ ¬ c r := fun c => ⟨fun k x => k r x rfl, fun k q x e => k (e ▸ x)⟩
+  rw [one, one, without_force] at h
+  constructor
+  · intro c; exact Classical.byContradiction fun n => h.mpr n c
+  · intro w; exact Classical.byContradiction fun n => h.mp n w
+
+end AE.Unheard
