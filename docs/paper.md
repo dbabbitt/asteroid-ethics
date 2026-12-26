@@ -309,6 +309,10 @@ What would select the last is the premise that an act states its author's view a
   is that the early may burn and the late may not. Fish in a lake that nobody has go the same way (#302):
   in none of 3456 lakes does this rule let latecomers empty it. What merely reaches another and stops
   nothing needs no leave, or nobody could speak to a stranger (`nobody_may_speak`, #300).
+- **Votes.** Somebody agreed to go by the vote and is always outvoted. If it may leave, it never loses more
+  in all than leaving costs (`never_more`), and that much can always be taken from it (`but_that_much`). So
+  the right to go is worth as much as going is cheap, and a bound agreed beforehand does the rest
+  (`with_a_bound`, #306).
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
   prevents an argument as force does, fails the self-application test at any length and for any number of robots and units, unless need yields to possession, and then the reading adds nothing
