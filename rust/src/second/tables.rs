@@ -1493,3 +1493,34 @@ pub(super) fn latest_together() -> Check {
     }
     Ok(cases)
 }
+
+/// A body within a body (#284). Who is inside (a robot, a drone, a thing), how it came there (by its own act without leave, by its bearer's act, by another's act, by nobody's), whether the bearer is its guardian, whether it could live outside,
+/// whether it is left worse than if it hadn't come, and whether somebody would take it. The table of #248 for somebody in another's *room* beside the rule that nobody's body is used against its word.
+pub(super) fn within_a_body() -> Check {
+    let (mut cases, mut part, mut both) = (0u64, 0u32, 0u32);
+    for code in 0..3 * 4 * 2 * 2 * 2 * 2u32 {
+        let (on, came) = ((code % 3) as u8, code / 3 % 4);
+        let (guards, dies, worse, taker) = (code / 12 % 2 == 1, code / 24 % 2 == 1, code / 48 % 2 == 1, code / 96 == 1);
+        if (guards && on != 1) || (worse && !dies) || (on == 2 && (dies || taker)) {
+            continue;
+        }
+        cases += 1;
+        let doing = [0, 1, 2, 1][came as usize];
+        let f = Facts { on, guards, why: 1, is: if on == 2 { 3 } else { 0 }, doing, stake: 0, may_die: false, dies, worse: 2 * u8::from(worse), barred: false, milder: taker, clear: true, force: 0 };
+        // to hand it over is the milder way to end the use, and is open wherever somebody takes it
+        let room = one_rule(&f) || (taker && one_rule(&Facts { milder: false, dies: false, worse: 0, guards: false, ..f }));
+        if !room {
+            part += 1;
+            // they part only over somebody that would die outside, that nobody takes, and that wasn't left where it was before
+            if on == 2 || !dies || taker || !(guards || worse || doing == 1) {
+                return fail("where the two part", (on, came, guards, dies, worse, taker));
+            }
+        } else {
+            both += 1;
+        }
+    }
+    if (cases, part, both) != (76, 20, 56) {
+        return fail("cases", (cases, part, both));
+    }
+    Ok(cases)
+}

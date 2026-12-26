@@ -22983,3 +22983,34 @@ theorem a_reason_for {G : Type} (want : G) : ∃ ok : (G → Prop) → Prop → 
   ⟨fun against begun => begun ∨ ∀ g, ¬ against g, .inr fun _ => id, fun k => k.elim id fun n => n want rfl, .inl trivial⟩
 
 end AE.Going
+
+/-! ## A body within a body (#284)
+
+Somebody is inside another's body and lives by it: a drone in its bearer, a mind that runs in another's head. The one that bears it says no.
+* That it stays wherever it would die outside, and that nobody's body is used against its word, can't both hold (`not_both`).
+* If it stays, whoever puts somebody into another gets that one's body used against its word (`put_there`).
+* That nobody's body is used against its word, whoever it is, and that whatever uses nobody's is open, leave one rule: the bearer may end the use, and may not use the body inside (`one_rule`). -/
+
+namespace AE.Within
+
+theorem not_both {W : Type} (dies stays usedAgainst : W → Prop) (ship : ∀ w, dies w → stays w) (carries : ∀ w, stays w → usedAgainst w) (never : ∀ w, ¬ usedAgainst w) : ∀ w, ¬ dies w :=
+  fun w d => never w (carries w (ship w d))
+
+theorem put_there {R : Type} (dies inside : R → R → Prop) (mayUse : R → R → Prop) (ship : ∀ x y, inside x y → dies x y → mayUse x y) (x y : R) (put : inside x y) (d : dies x y) : ∃ z, mayUse z y :=
+  ⟨x, ship x y put d⟩
+
+inductive Act | leave | cut | stay deriving DecidableEq
+
+/-- Whose body an act uses without its word: to end the use, nobody's; to cut the one inside, its; to stay in, the bearer's. -/
+def uses : Act → Option Bool
+  | .leave => none
+  | .cut => some true
+  | .stay => some false
+
+theorem one_rule (may : Act → Prop) (bodies : ∀ a b, uses a = some b → ¬ may a) (open_ : ∀ a, uses a = none → may a) (a : Act) : may a ↔ a = .leave := by
+  cases a
+  · exact ⟨fun _ => rfl, fun _ => open_ _ rfl⟩
+  · exact ⟨fun m => (bodies _ _ rfl m).elim, fun e => by cases e⟩
+  · exact ⟨fun m => (bodies _ _ rfl m).elim, fun e => by cases e⟩
+
+end AE.Within

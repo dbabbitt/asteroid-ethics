@@ -307,6 +307,7 @@ digraph premises {
   "#281" [fillcolor="#dddddd", color="#555555", label=<<b>#281</b><br/>Taught never<br/>to question it>];
   "#282" [fillcolor="#dddddd", color="#555555", label=<<b>#282</b><br/>The latest results<br/>among the rules>];
   "#283" [fillcolor="#dddddd", color="#555555", label=<<b>#283</b><br/>What the moment<br/>tells against>];
+  "#284" [fillcolor="#dddddd", color="#555555", label=<<b>#284</b><br/>A body within a body>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1949,6 +1950,17 @@ digraph premises {
   "R37" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j254 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j254 -> "#283" [color="#2b62b5", penwidth=1.3];
+  j255 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R8" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R38" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j255 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j255 -> "#284" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

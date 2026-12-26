@@ -988,7 +988,7 @@ killed before it could argue. Rows are AR1–AR4.
 | AR1 | Rights follow the potential to argue, not the ability: the unborn, the sleeping and the comatose are protected | A | **a reading**: prevention (R8) protects a future arguer, and selects custody (#11). The model makes it a premise, where Armoutidis derives it from what arguing values |
 | AR2 | One who irreversibly loses the potential (the "ant pill") has no rights, nor do animals | A | **the same verdict**: never-arguers are unprotected (#11) |
 | AR3 | Justifiability is judged at or before the act, never retroactively, so a precondition reached by aggression (conception by rape) isn't thereby approved | B | **agreed**: a verdict is about the point of the act (R7); later dialogues don't make an earlier act permitted |
-| AR4 | Evictionism fails: a zygote isn't an actor, so it can't trespass | B | **outside**: the model has no body within a body; under custody, restraint is permitted and harm forbidden, which is where evictionism and its critics disagree |
+| AR4 | Evictionism fails: a zygote isn't an actor, so it can't trespass | B | **taken up in #284**, where a rule near to evictionism is proposed on other grounds, and trespass isn't among them. In the rest of the model there is no body within a body; under custody, restraint is permitted and harm forbidden, which is where evictionism and its critics disagree |
 
 ## Block, "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics" (2011)
 

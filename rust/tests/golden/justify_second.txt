@@ -149,6 +149,7 @@ results proved in Lean, written a second time and tested over small cases
   never question                                   #281        holds in all 448 cases
   the latest together                              #282        holds in all 204 cases
   going on                                         #283        holds in all 103424 cases
+  within a body                                    #284        holds in all 76 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

@@ -660,6 +660,8 @@ making a mistake in logic. The first is the heaviest, and it bears on a decision
 
 **One that was taught never to ask (#281).** "Your child can argue about everything except what its parents forbade it to question, and you call it free." It is one that can argue, and its parents' say is over. What it was taught it may be told otherwise by anybody. That it was closed, and not convinced, nobody can show from its answers (`look_alike`), and a rule that asks for proof of it would have everybody who holds firm for unable (`no_test`). A lock that nothing can undo is a lasting loss, and a breach. *What the guardian doesn't get* is a right: a norm that may not be questioned binds nobody (`forbids_itself`). A critic may hold against us that nothing stops the teaching itself.
 
+**A body within a body (#284).** Two of the model's own rules clash over a pregnancy, or a mind that runs in another's head: whoever would die outside isn't put out, and nobody's body is used against its word. The rule proposed is the second: the bearer may end the use, may not cut the one inside, and lets it be taken out alive where that can be done. For its own drone that is a breach, and never a reason to hold it. *It isn't decided,* and a critic may count the verdict against the premises whichever way it goes.
+
 ### 12. Rights that shift with numbers
 
 **The criticism.** If what others owe me depends on how many of us there are and how much there is, my rights change when someone arrives, or when
