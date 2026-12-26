@@ -2525,3 +2525,43 @@ pub(super) fn who_must_agree() -> Check {
     }
     Ok(cases)
 }
+
+/// The equal start beside #312 (#313). Up to six units and two robots, each with some of them in use on the day of the count; afterwards each takes up what it was given or leaves it, and a third robot comes or doesn't.
+/// Three forms: all units are divided equally, those in use too; only what nobody uses is divided, equally; or everybody, whoever comes later too, may have so many units and no more, as many as an equal share was on the day.
+/// *Counted* for each: the cases in which the count ends a use that was rightly begun; those in which the two are left with unequal shares; and those in which a unit that nobody uses is shut to somebody. *Checked:* the first ends a use exactly where one had more than half in use.
+pub(super) fn equal_start_again() -> Check {
+    let (mut cases, mut counts) = (0u64, [[0u32; 3]; 3]);
+    for units in 1..=6u32 {
+        for a in 0..=units {
+            for b in 0..=units - a {
+                for code in 0..8u32 {
+                    cases += 1;
+                    let (takes_up, comes) = ([code & 1 > 0, code & 2 > 0], code & 4 > 0);
+                    let used = [a, b];
+                    let share = units / 2;
+                    let free = units - a - b;
+                    // an odd unit is left to whoever uses it
+                    let over = used.iter().any(|&u| u > units - share);
+                    let idle = |given: [u32; 2]| (0..2).any(|i| !takes_up[i] && given[i] > used[i].min(given[i]));
+                    let seen = [
+                        [over, false, comes && idle([share, share])],
+                        [false, a != b, comes && free / 2 > 0 && !(takes_up[0] && takes_up[1])],
+                        [used.iter().any(|&u| u > share), false, units > share * (2 + u32::from(comes))],
+                    ];
+                    for (count, row) in counts.iter_mut().zip(seen) {
+                        for (n, yes) in count.iter_mut().zip(row) {
+                            *n += u32::from(yes);
+                        }
+                    }
+                    if over != (2 * a.max(b) > units + units % 2) {
+                        return fail("more than its share", (units, a, b));
+                    }
+                }
+            }
+        }
+    }
+    if (cases, counts) != (664, [[224, 0, 161], [0, 544, 105], [320, 0, 148]]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}

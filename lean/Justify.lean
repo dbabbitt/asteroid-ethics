@@ -23731,3 +23731,20 @@ theorem uses_up_what_it_has (has : Nat → Nat) (uses_up : ∀ t, has (t + 1) = 
   rw [h, Nat.sub_self]
 
 end AE.WhoAgrees
+
+namespace AE.EqualStartAgain
+
+/-- On the day of the count one has more than half in use. If the two are left with as much as each other, that one has lost some of what it was using. -/
+theorem count_takes (units used a b : Nat) (more_than_half : units < 2 * used) (no_more_than_there_is : a + b ≤ units) (equal : a = b) : a < used := by
+  omega
+
+/-- Let a thing be shut to somebody only by what another does with it. Then no share that its holder doesn't use is shut to anybody, whoever was counted and on whatever day. -/
+theorem no_idle_share {R X : Type} (may uses : R → X → Prop) (the_line : ∀ r x, ¬ may r x → ∃ s, s ≠ r ∧ uses s x) (share : X) (idle : ∀ s, ¬ uses s share) (r : R) :
+    may r share :=
+  Classical.byContradiction fun no => (the_line r share no).elim fun s h => idle s h.2
+
+/-- Divide each find among those that are there when it is told. Then whoever found it, and knows of one that hasn't come yet, can tell at once and leave that one out. -/
+theorem picks_who {R : Type} (here : Nat → R → Prop) (found : Nat) (late : R) (not_yet : ¬ here found late) : ∃ day, found ≤ day ∧ ¬ here day late :=
+  ⟨found, Nat.le_refl found, not_yet⟩
+
+end AE.EqualStartAgain
