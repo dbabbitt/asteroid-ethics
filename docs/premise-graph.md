@@ -274,6 +274,7 @@ on its own line.
 | Why arguing should protect (#277) | R13, R25, R30, R33, R38, F1 |
 | All one's time (#278) | R15, R25, R33, R34, R35, R38, F1, F4 |
 | Title from being let finish (#279) | R5, R7, R17, R19, R21, R23, R31, R33, R34, R35, F9, F10 |
+| Want that was foreseen (#280) | R17, R19, R21, R23, R25, R26, R27, R31, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -582,6 +583,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #277 | result | Why arguing should protect |
 | #278 | result | All one's time |
 | #279 | result | Title from being let finish |
+| #280 | result | Want that was foreseen |
 
 ## The dependencies
 
@@ -840,6 +842,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #277 | used by | R13 + R25 + R30 + R33 + R38 + F1 | `only_line`, `rank_turns`, `no_right_over`, `beyond_them`, `once` |
 | #278 | used by | R15 + R25 + R33 + R34 + R35 + R38 + F1 + F4 | `heard_iff`, `exempt_forever`, `only_the_willing`, `nobody_served` |
 | #279 | used by | R5 + R7 + R17 + R19 + R21 + R23 + R31 + R33 + R34 + R35 + F9 + F10 | `only_title`, `idle_or_not`, `two_masters`, `keep_off_all` |
+| #280 | used by | R17 + R19 + R21 + R23 + R25 + R26 + R27 + R31 + F9 | `foretold`, `tell_later`, `only_it_knows`, `shut_to_all` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -849,3 +849,40 @@ pub(super) fn let_finish() -> Check {
     }
     Ok(cases)
 }
+
+/// Want that was foreseen (#280). Three robots, for each of whom want comes in one of three rounds or never, and a rule that closes a thing to whoever takes it while want is coming to another within so many rounds; then every order in which
+/// the taker hears of it, takes, tells, and the want comes, judged by what others knew at the taking and by what the taker knew.
+pub(super) fn foreseen_want() -> Check {
+    let mut cases = 0u64;
+    let mut open_to_the_one = 0;
+    for when in 0u32..64 {
+        let at = |r: u32| when >> (2 * r) & 3; // 0: never
+        for ahead in 0..4 {
+            cases += 1;
+            let coming = |r: u32| at(r) != 0 && at(r) <= ahead;
+            let may = |r: u32| (0..3).all(|z| z == r || !coming(z));
+            let (some, need) = ((0..3).filter(|&r| may(r)).count(), (0..3).filter(|&r| coming(r)).count());
+            // nobody's want coming: open to all; one's: open to that one alone; two or three: to nobody
+            if some != [3, 1, 0, 0][need] {
+                return fail("who may take", (when, ahead));
+            }
+            open_to_the_one += (need == 1) as u32;
+        }
+    }
+    let (mut public, mut private) = (Vec::new(), Vec::new());
+    for order in 0u32..256 {
+        let at = |e: u32| order >> (2 * e) & 3; // 0 hears, 1 takes, 2 tells, 3 the want comes
+        if (0..4).any(|e| (0..e).any(|d| at(d) == at(e))) || at(0) > at(2) {
+            continue; // nobody tells what it hasn't heard
+        }
+        cases += 1;
+        let seen = (at(1) < at(2), at(1) < at(3), at(2) < at(3)); // all that others see
+        public.push((seen, at(1) < at(2)));
+        private.push((seen, at(1) < at(0)));
+    }
+    let apart = |v: &Vec<((bool, bool, bool), bool)>| v.iter().any(|a| v.iter().any(|b| a.0 == b.0 && a.1 != b.1));
+    if open_to_the_one == 0 || apart(&public) || !apart(&private) {
+        return fail("what a forecast closes", (open_to_the_one, apart(&public), apart(&private)));
+    }
+    Ok(cases)
+}

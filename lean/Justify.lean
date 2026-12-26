@@ -22843,3 +22843,35 @@ theorem two_masters {D K : Type} (meets : K → D → Prop) (counts : D → Prop
 theorem keep_off_all {T : Type} (claimed uses : T → Prop) (own : ∀ t, uses t → ¬ claimed t) : ∀ t, claimed t → ¬ uses t := fun t c u => own t u c
 
 end AE.LetFinish
+
+/-! ## Want that was foreseen (#280)
+
+#275 left out want that is known to be coming. A forecast is something that happens too, so #275 speaks of it (`foretold`).
+* Whoever lets a forecast close a thing has to say why its moment decides; and if it is what others know that counts, whoever hears first gains by taking first and telling later (`tell_later`); if it is what the taker knew, two records that look alike to all others are judged apart (`only_it_knows`).
+* If want that is coming to any other closes a thing, and it is coming to two, the thing is closed to everybody (`shut_to_all`), them included. -/
+
+namespace AE.Foretold
+open AE.Begun
+
+variable {R C : Type}
+
+theorem foretold (L : Law R C) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (forecast : C → Prop) (same : ∀ A h x c, forecast c → (L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x)) (A : R → Prop) (h : List (E R C)) (x : R) (c : C) (k : forecast c) (may : L A h x) : L A (.happens c :: h) x :=
+  Classical.byContradiction fun n => n ((wrong _ _ _ n x).1 ((same A h x c k).2 ((lasts L f b A h x may [.happens c] (by simp) x).2 rfl)))
+
+/-- **Tell later**: if a forecast that is out closes the thing, and whoever rightly begins may finish, it is the taker's if it takes first and tells then, and not if it tells first. -/
+theorem tell_later (L : Law R C) (f : Finishes L) (A : R → Prop) (h : List (E R C)) (x : R) (c : C) (arg : A x) (may : L A h x) (closes : ¬ L A (.happens c :: h) x) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y) :
+    L A (.happens c :: .use x :: h) x ∧ ¬ L A (.use x :: .happens c :: h) x :=
+  ⟨(f A h x arg may [.happens c] (by simp) x).2 rfl, fun k => closes ((wrong A _ x closes x).1 k)⟩
+
+/-- **Only it knows**: a verdict that others can tell is the same for the taker that knew and the one that didn't, if they look alike. -/
+theorem only_it_knows {W V : Type} (look : W → V) (verdict : W → Prop) (told : ∀ w v, look w = look v → (verdict w ↔ verdict v)) (knew didnt : W) (alike : look knew = look didnt) : ¬ (¬ verdict knew ∧ verdict didnt) :=
+  fun k => k.1 ((told _ _ alike).2 k.2)
+
+/-- **Shut to all**: `coming z`, want is coming to `z`. -/
+theorem shut_to_all (coming may : R → Prop) (closes : ∀ x z, z ≠ x → coming z → ¬ may x) (a b : R) (ne : a ≠ b) (ca : coming a) (cb : coming b) (x : R) : ¬ may x := by
+  by_cases k : a = x
+  · exact closes x b (fun e => ne (k.trans e.symm)) cb
+  · exact closes x a k ca
+
+end AE.Foretold
