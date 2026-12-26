@@ -40,6 +40,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
+*Proposed and not decided (#286):* that whoever is there by nobody's act, washed in say, is judged by the row above it. Nothing that we have tells the two apart.
+
 *The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and may be put out to die when the owner needs it, though it did nothing wrong (#246). So may a child that nobody guards and nobody there will take (#247).
 
 ## Several at once (#249)

@@ -78,7 +78,7 @@ another author's report, named).
 | Paakkunainen2018 | Paakkunainen, H. (2018). "Doing Away with the 'Shmagency' Objection to Constitutivism." *Manuscrito* 41(4). doi:10.1590/0100-6045.2018.V41N4.HP. | part | from the journal's page through a reading tool, 2026-12-24; pages not checked |
 | Otsuka2006 | Otsuka, M. (2006). "Saving Lives, Moral Theory, and the Claims of Individuals." *Philosophy & Public Affairs* 34(2): 109–135. | full | checked against the PDF |
 | Otsuka2004 | Otsuka, M. (2004). "Skepticism about Saving the Greater Number." *Philosophy & Public Affairs* 32(4): 413–426. | full | checked against the PDF |
-| Otsuka2003 | Otsuka, M. (2003). *Libertarianism without Inequality.* Oxford: Oxford University Press. | part (pp. 13–29, 41–49, 57–64, 89–97, 114–141) | checked against the PDF |
+| Otsuka2003 | Otsuka, M. (2003). *Libertarianism without Inequality.* Oxford: Oxford University Press. | full (pp. 13–150; the introduction not) | checked against the PDF |
 | Pilon1979 | Pilon, R. (1979). *A Theory of Rights: Toward Limited Government.* PhD dissertation, University of Chicago, Department of Philosophy, August 1979. | part (introduction §§4–5, ch. II §§7–9, chs. III and IV) | checked 2026-12-18 against the title page of a scan |
 | Regis1984 | Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.* Chicago: University of Chicago Press. | full (except the bibliography) | checked 2026-12-18 against the copyright page of a scan of the book |
 | Rothbard1982 | Rothbard, M. N. (1982). *The Ethics of Liberty.* Atlantic Highlands, NJ: Humanities Press. | part | checked against Kinsella 1996b, n. 3 |
