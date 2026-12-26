@@ -51,7 +51,7 @@ The older road, from the self-application test, asks for these in their place:
 | R17 | proposals are counted as acts | a thing for a set time (`term_ends`) |
 | R19 | what is permitted may not be stopped | permissions without claims (`liberty_without_claim`) |
 | R21 | a forbidden act settles nothing (with half of R31: only a permitted act changes whose a thing is, `only_rightful`, #289) | present possession (`settled_needed`) |
-| R27 | openness yields only to security | nobody may take up what nobody has used (`none_rival`) |
+| R27 | openness yields only to security | nobody may take up what nobody has used (`none_rival`), beyond what arguing takes (#312). Much less rests on it than did: owners in common fall by R19 and R24 as soon as anybody comes later (`finish_or_ask`), and whoever shuts a thing by a word has nothing to name that my use brings it (`word_loses_no_use`, #314) |
 
 ## 4. Refusable: force, guardians, and what counts as using a body
 
@@ -100,7 +100,7 @@ The older road, from the self-application test, asks for these in their place:
    a rule for some only, and whoever says that nothing is right.
 2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. The step from "let me finish", which
    whoever argues asks, to "let me have" is made by #263, for every thing one has said so of: it takes that whoever sends a speaker elsewhere is sure that elsewhere will do, and neither R13's second part nor R17, R23 or R36. *What is left* is need, against somebody who has
-   and at the first taking. *Of these the first has shrunk (#273):* want can't end a use that was rightly begun, by R17, R19 and R23 and without R31 (`lasts`). At the first taking there is R31, or R27, or that the moment at which want came makes no difference (#275). And whoever names a number of times that a speaker may be moved stays consistent.
+   and at the first taking. *Of these the first has shrunk (#273):* want can't end a use that was rightly begun, by R17, R19 and R23 and without R31 (`lasts`). At the first taking there is R31, or R27, or that the moment at which want came makes no difference (#275). *Need is the one rival there that can name what a taking brings it* (`word_or_want`, #314); first told, a drawn lot, an equal share and owners in common can't, or end what was rightly begun (#310–#313). And whoever names a number of times that a speaker may be moved stays consistent.
 3. **In between,** less than it seemed (#270). Of *R5* R21 and R31 carry all but one question, whether walking off is letting go. Of *R23* what is left concerns only somebody who is silent, and whoever may say openly what it is about to take can't have that rival (#276). Of *R37* whoever does one idle thing and calls it permitted grants half: nothing is forbidden that nothing
    tells against. The other half, that nothing told for an act outweighs what is against it, is the dispute with need again. So the three open no new front. R31 was looked at next, and what it has to carry is less than it seemed (#273): want before anybody has begun, and that a claim doesn't end by a flood.
    *And of that other half little is needed (#287):* if somebody's gain tells for an act, whoever gains more may take from a holder (`gain_takes`), and nobody finishes anything. The one reason that doesn't let this in is "I had begun", and it leaves need at the first taking and nowhere else (`begun_only`).
