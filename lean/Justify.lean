@@ -22940,3 +22940,46 @@ theorem something_left (left : Nat → Nat) (start : 0 < left 0) (step : ∀ t, 
     | inr h => rw [h.2]; exact Nat.sub_pos_of_lt h.1
 
 end AE.Latest
+
+/-! ## What the moment tells against (#283)
+
+#279 leaves one condition without a ground: that it makes no difference whether something merely happened just before a taking or just after it. By R37 a verdict turns only on what tells against an act. If the same things tell against beginning a use and against going on with one just begun, the condition follows (`from_going_on`), and title is the only rule (`title_from_grounds`).
+Whoever denies it has to name something that tells against the one and not the other (`names_the_moment`), or let something tell for an act (`a_reason_for`). -/
+
+namespace AE.Going
+open AE.Begun AE.LetFinish
+
+variable {R C : Type}
+
+/-- `against h x g`: at `h`, `g` tells against a use by `x`. A verdict by grounds alone, and the same grounds against beginning as against going on with what was just begun. -/
+theorem same_verdict {G : Type} (L : Law R C) (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (A : R → Prop) (h : List (E R C)) (x : R) (c : C) :
+    L A (.happens c :: h) x ↔ L A (.happens c :: .use x :: h) x := by
+  rw [r37, r37, show against (.happens c :: h) x = against (.happens c :: .use x :: h) x from funext fun g => propext (alike h x c g)]
+
+/-- **The moment makes no difference**, if going on and beginning get the same verdict. -/
+theorem from_going_on (L : Law R C) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (going : ∀ A h x c, L A (.happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (A : R → Prop) (h : List (E R C)) (x : R) (c : C) :
+    L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x := by
+  rw [← going]
+  by_cases k : L A (.happens c :: h) x
+  · exact ⟨fun _ => k, fun _ => (lasts L f b A _ x k [] (by simp) x).2 rfl⟩
+  · exact wrong A _ x k x
+
+/-- **Title from grounds**: `only_title` with R37 in the place of the condition on the moment. -/
+theorem title_from_grounds [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (h : List (E R C)) (y : R) :
+    L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y :=
+  only_title L A start f b wrong back none_s (from_going_on L f b wrong (same_verdict L against ok r37 alike)) h y
+
+/-- Whoever forbids beginning and permits going on names a ground that tells against one of them only. -/
+theorem names_the_moment {G : Type} (begins goes : G → Prop) (ok : (G → Prop) → Prop) (no : ¬ ok begins) (yes : ok goes) : ∃ g, ¬ (begins g ↔ goes g) :=
+  Classical.byContradiction fun n => no ((show begins = goes from funext fun g => propext (Classical.byContradiction fun k => n ⟨g, k⟩)) ▸ yes)
+
+/-- If something may tell *for* an act, the same want can close a beginning and not a going on. -/
+theorem a_reason_for {G : Type} (want : G) : ∃ ok : (G → Prop) → Prop → Prop, ok (fun _ => False) False ∧ ¬ ok (fun g => g = want) False ∧ ok (fun g => g = want) True :=
+  ⟨fun against begun => begun ∨ ∀ g, ¬ against g, .inr fun _ => id, fun k => k.elim id fun n => n want rfl, .inl trivial⟩
+
+end AE.Going

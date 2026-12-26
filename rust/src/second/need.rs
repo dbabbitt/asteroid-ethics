@@ -886,3 +886,64 @@ pub(super) fn foreseen_want() -> Check {
     }
     Ok(cases)
 }
+
+/// What the moment tells against (#283). First the 4096 rules of #279 for a thing, two robots and one happening, with "going on and beginning get the same verdict" in the place of the condition on the moment.
+/// Then every way to judge by grounds: want, that nobody had begun yet, and something that tells for having begun. Which of them let want close a beginning and not a going on?
+pub(super) fn going_on() -> Check {
+    let mut cases = 0u64;
+    let step = |rule: u32, (has, done): (u32, u32), e: u32| match e {
+        0 | 1 if rule >> (2 * (2 * has + done) + e) & 1 == 1 => (e, done),
+        2 | 3 if has == e - 2 => (2, done),
+        4 => (has, 1),
+        _ => (has, done),
+    };
+    let mut left = [0u32; 3];
+    for rule in 0u32..4096 {
+        let may = |(has, done): (u32, u32)| rule >> (2 * (2 * has + done)) & 3;
+        let mut seen = vec![(2, 0)];
+        let mut i = 0;
+        while i < seen.len() {
+            for e in 0..5 {
+                cases += 1;
+                let s = step(rule, seen[i], e);
+                if !seen.contains(&s) {
+                    seen.push(s);
+                }
+            }
+            i += 1;
+        }
+        if (0..6).any(|k| !seen.contains(&(k / 2, k % 2)) && may((k / 2, k % 2)) != 0) {
+            continue;
+        }
+        let start = may((2, 0)) == 3;
+        let finish = seen.iter().all(|&s| s.0 == 2 || may(s) == 1 << s.0);
+        let going = seen.iter().all(|&s| (0..2).all(|x| may(step(rule, s, 4)) >> x & 1 == may(step(rule, step(rule, s, x), 4)) >> x & 1));
+        let title = seen.iter().all(|&s| may(s) == if s.0 == 2 { 3 } else { 1 << s.0 });
+        for (n, ok) in [start && finish && going, start && finish, start && going].into_iter().enumerate() {
+            left[n] += ok as u32;
+        }
+        if start && finish && going && !title {
+            return fail("a rule that isn't title", rule);
+        }
+    }
+    if left[0] != 1 || left[1..].iter().any(|&n| n < 2) {
+        return fail("rules left", left);
+    }
+    // a rule: which sets of want (1), nobody had begun (2), and one's having begun (4) permit
+    let mut parts = [0u32; 4];
+    for rule in 0u32..256 {
+        let ok = |g: u32| rule >> g & 1 == 1;
+        for sees in 0..4u32 {
+            cases += 1;
+            // what the rule may look at besides want: the moment as a ground against, and having begun as a ground for
+            let (new, old) = ((sees & 1) * 2, (sees >> 1) * 4);
+            let begin = |want: u32| ok(want | new);
+            let go_on = |want: u32| ok(want | old);
+            parts[sees as usize] += (begin(0) && go_on(0) && go_on(1) && !begin(1)) as u32;
+        }
+    }
+    if parts[0] != 0 || parts[1..].iter().any(|&n| n == 0) {
+        return fail("want before and not after", parts);
+    }
+    Ok(cases)
+}
