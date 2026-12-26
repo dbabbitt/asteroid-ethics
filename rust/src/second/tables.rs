@@ -2107,3 +2107,62 @@ pub(super) fn smoke_together() -> Check {
     }
     Ok(cases + 8)
 }
+
+/// A lake that nobody has (#302). Up to three fishermen begin one after another, a year apart, and each means to take so many fish every year, for good. What is left doubles till the next year, up to what the lake holds.
+/// *The rule:* one may begin as long as nobody that fishes already is left short sooner for it. Checked: under it whoever fishes gets its catch for as long as it would have without those that came later; and each one refused would have cost some earlier one a catch.
+/// Counted: the lakes that end up empty where anybody may begin, and under the rule; and of the latter those that the first alone would have emptied.
+pub(super) fn the_lake() -> Check {
+    const YEARS: u32 = 40;
+    // For how many years do these catches go on, from this stock? If it is YEARS, for good.
+    let lasts = |mut stock: u32, holds: u32, catches: u32| -> u32 {
+        for year in 0..YEARS {
+            if stock < catches {
+                return year;
+            }
+            stock = ((stock - catches) * 2).min(holds);
+        }
+        YEARS
+    };
+    let (mut cases, mut open_empty, mut rule_empty, mut by_the_first) = (0u64, 0u32, 0u32, 0u32);
+    for (holds, code) in (1..=16u32).flat_map(|h| (0..216u32).map(move |c| (h, c))) {
+        let wants = [code % 6, code / 6 % 6, code / 36];
+        cases += 1;
+        let run = |rule: bool| -> Result<bool, String> {
+            let (mut stock, mut fishing) = (holds, Vec::<u32>::new());
+            for want in wants {
+                let now: u32 = fishing.iter().sum();
+                let (without, with) = (lasts(stock, holds, now), lasts(stock, holds, now + want));
+                let may = fishing.iter().all(|c| *c == 0) || with >= without;
+                if !rule || may {
+                    fishing.push(want);
+                } else if with >= without {
+                    return Err(format!("refused for nothing: {holds} {wants:?}"));
+                }
+                if rule && now > 0 && lasts(stock, holds, fishing.iter().sum()) < without {
+                    return Err(format!("an earlier one is left short: {holds} {wants:?}"));
+                }
+                let all: u32 = fishing.iter().sum();
+                if stock < all {
+                    return Ok(true);
+                }
+                stock = ((stock - all) * 2).min(holds);
+            }
+            Ok(lasts(stock, holds, fishing.iter().sum()) < YEARS)
+        };
+        let (open, ruled) = match (run(false), run(true)) {
+            (Ok(a), Ok(b)) => (a, b),
+            (a, b) => return fail("the lake", (a, b)),
+        };
+        open_empty += u32::from(open);
+        rule_empty += u32::from(ruled);
+        let first = wants.iter().find(|w| **w > 0).copied().unwrap_or(0);
+        by_the_first += u32::from(ruled && lasts(holds, holds, first) < YEARS);
+        if ruled && !open {
+            return fail("the rule empties a lake", (holds, wants));
+        }
+    }
+    if (cases, open_empty, rule_empty, by_the_first) != (3456, 2692, 1075, 1075) {
+        return fail("counts", (cases, open_empty, rule_empty, by_the_first));
+    }
+    Ok(cases)
+}

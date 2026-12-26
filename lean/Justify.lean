@@ -23471,3 +23471,33 @@ theorem taken_back (harm before mine : Nat) : over harm (before + (mine - part h
   simp only [over, part]; omega
 
 end AE.WhoBrought
+
+namespace AE.Lake
+
+/-- What the lake holds after so many years, if `catches` are taken each year and `grows` comes back. -/
+def stock (start grows catches : Nat) : Nat → Nat
+  | 0 => start
+  | n + 1 => stock start grows catches n - catches + grows
+
+/-- As long as no more is taken than comes back, everybody that fishes gets its catch every year, for good. -/
+theorem goes_on (start grows catches : Nat) (enough : catches ≤ start) (no_more : catches ≤ grows) : ∀ n, catches ≤ stock start grows catches n
+  | 0 => enough
+  | n + 1 => by simp only [stock]; omega
+
+/-- If more is taken, some year comes in which somebody is left short, however full the lake was. -/
+theorem runs_out (start grows catches : Nat) (more : grows < catches) : ∃ n, stock start grows catches n < catches := by
+  refine Classical.byContradiction fun never => ?_
+  have all : ∀ n, catches ≤ stock start grows catches n := fun n => Nat.le_of_not_lt fun h => never ⟨n, h⟩
+  have falls : ∀ n, stock start grows catches n + n ≤ start := by
+    intro n
+    induction n with
+    | zero => exact Nat.le_refl _
+    | succ n ih => have := all n; simp only [stock]; omega
+  have := falls (start + 1)
+  omega
+
+/-- So if each begins only while there is room, those that fish never take more than comes back, however many come: the rule for smoke. -/
+theorem room_for_all (grows : Nat) (come : List Nat) : AE.Smoke.lit (grows + 1) come ≤ grows :=
+  Nat.le_of_lt_succ (AE.Smoke.never_reached (grows + 1) (Nat.succ_pos _) come)
+
+end AE.Lake

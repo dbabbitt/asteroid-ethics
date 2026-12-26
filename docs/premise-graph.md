@@ -296,6 +296,7 @@ on its own line.
 | How a state comes about: de Jasay (#299) | R5, R25, R31 |
 | Effects too small to count (#300) | argumentative justification, universality, R3, R14, R17, R19, R21, R23, R25, F9 |
 | Smoke, small effects and free riders together (#301) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
+| Fish in a lake that nobody has (#302) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -626,6 +627,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #299 | result | How a state comes about: de Jasay |
 | #300 | result | Effects too small to count |
 | #301 | result | Smoke, small effects and free riders together |
+| #302 | result | Fish in a lake that nobody has |
 
 ## The dependencies
 
@@ -906,6 +908,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #299 | used by | R5 + R25 + R31 | `alike_either_way`, `one_more`, `never_halts`, `looks_ahead`, `never_shut_out`, `gives_back` |
 | #300 | used by | R3 + R14 + R19 + R24 + R25 | `nobody_may_speak`, `first_bit`, `even_then`, `down_to_least` |
 | #301 | used by | R18 + R21 + R24 + R25 | `parts_make_the_whole`, `room_enough`, `from_the_first_bit`, `taken_back` |
+| #302 | used by | R18 + R24 + R25 | `goes_on`, `runs_out`, `room_for_all` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
