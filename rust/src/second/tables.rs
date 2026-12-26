@@ -831,7 +831,7 @@ pub(super) struct Facts {
     pub(super) why: u8,
     /// that this is so: 0 surely now, 1 there is a doubt that a wrong of its own made, or a pause, 2 a doubt that no wrong made, 3 surely not
     pub(super) is: u8,
-    /// whose doing: 0 its own wrong, 1 no wrong of its own; for being at a thing also 2 an act without leave that isn't its wrong; for a danger 2 is open
+    /// whose doing: 0 its own wrong, 1 no wrong of its own; for being at a thing: 1 the owner's act or leave, 2 without leave and not its wrong, a wave included (#288); for a danger 2 is open
     pub(super) doing: u8,
     /// what would surely be lost otherwise: 0 goods, 2 a function of a body, 3 a life
     pub(super) stake: u8,
@@ -1657,6 +1657,90 @@ pub(super) fn killing_or_not() -> Check {
     }
     if (cases, apart, hands, same, opened) != (558, 2, 3, 94, 2) {
         return fail("counts", (cases, apart, hands, same, opened));
+    }
+    Ok(cases)
+}
+
+/// #286 and #287 among the earlier rules (#288), with whoever a wave brought taken like whoever a stranger brought. Somebody is in a room (a robot, a stranger's drone, the owner's own drone); it came by its own act, was brought by another, by a wave, or is there
+/// by leave; it is surely no worse off put out than if it hadn't come, or may be, or surely is; outside it would die or not; somebody would take it or not. The owner is away, is here and would only gain, or is here and stopped in a use. The owner leaves it, puts it out, turns off its own air, or kills it.
+pub(super) fn adrift_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0u64, 0u32);
+    for code in 0..3 * 4 * 3 * 2 * 2 * 3 * 4u32 {
+        let (who, came, worse) = (code % 3, code / 3 % 4, code / 12 % 3);
+        let (dies, taker, owner, act) = (code / 36 % 2 == 1, code / 72 % 2 == 1, code / 144 % 3, code / 432);
+        let (wave, leave, ward, needed) = (came == 2, came == 3, who == 2, owner == 2);
+        if worse > 0 && !dies {
+            continue;
+        }
+        cases += 1;
+        let out = act == 1 || act == 2;
+        let one = match act {
+            0 => true,
+            3 => false,
+            _ => needed && (!dies || (!leave && !ward && worse == 0 && !taker)),
+        };
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            if act == 0 {
+                // to leave somebody be is forbidden to nobody, needed room or not
+                says.push((155, true));
+            }
+            if act == 3 {
+                says.push((163, false));
+            }
+            if out {
+                // a use that stops nobody's isn't ended, and what the owner would gain tells for nothing
+                if !needed {
+                    says.push((113, false));
+                    says.push((287, false));
+                }
+                if needed && !dies {
+                    says.push((157, true));
+                }
+                if dies {
+                    // as #157, #246 and #247 have it, whoever nobody's act brought stays
+                    if leave || (wave && !mended) {
+                        says.push((157, false));
+                    }
+                    if ward {
+                        says.push((187, false));
+                    }
+                    if worse > 0 {
+                        says.push((246, false));
+                    }
+                    if taker {
+                        says.push((247, false));
+                    }
+                    if needed && worse == 0 && !ward && !taker && (came < 2 || wave) {
+                        says.push((if wave { 286 } else { 246 }, true));
+                    }
+                    // whoever lives only by what is the owner's isn't killed by it (#286): as written, a guest neither
+                    if !mended && needed && leave && worse == 0 {
+                        says.push((286, true));
+                    }
+                }
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule", (who, came, worse, dies, taker, owner, act, says));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+        // and the table of #248 says the same of whoever is there while the owner needs the room
+        if needed && out {
+            let f = Facts { on: u8::from(who > 0), guards: ward, why: 1, is: 0, doing: if leave { 1 } else { 2 }, stake: 0, may_die: false, dies, worse: if leave { 0 } else { worse as u8 }, barred: false, milder: taker && dies, clear: true, force: 0 };
+            if one_rule(&f) != one {
+                return fail("the table", (f, one));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if (cases, clashing) != (1152, 16) || pairs != [(286, 157), (286, 187), (286, 247)] {
+        return fail("which rules clash", (cases, clashing, pairs));
     }
     Ok(cases)
 }

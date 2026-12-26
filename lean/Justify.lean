@@ -23079,3 +23079,16 @@ theorem begun_only (against begun : Nat) (small : 0 < against) (enough : against
   ⟨(weigh begun).mpr enough, fun m => Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le small ((weigh 0).mp m))⟩
 
 end AE.ForAnAct
+
+namespace AE.Washed
+
+/-- If a verdict looks only at how things would stand without what brought somebody, it is the same whoever or whatever brought it. -/
+theorem whatever_brought {C S : Type} (without : C → S) (may : C → Prop) (looks : ∀ a b, without a = without b → (may a ↔ may b)) (wave stranger : C) (same : without wave = without stranger) : may wave ↔ may stranger :=
+  looks wave stranger same
+
+/-- Four conditions leave one rule for whoever is in another's room. -/
+theorem adrift_only (leave worse taker needed put : Prop) (guest : leave → ¬ put) (harm : worse → ¬ put) (over : taker → ¬ put) (idle : ¬ needed → ¬ put)
+    (back : needed → ¬ leave → ¬ worse → ¬ taker → put) : put ↔ needed ∧ ¬ leave ∧ ¬ worse ∧ ¬ taker :=
+  ⟨fun p => ⟨Classical.byContradiction fun n => idle n p, fun l => guest l p, fun w => harm w p, fun t => over t p⟩, fun h => back h.1 h.2.1 h.2.2.1 h.2.2.2⟩
+
+end AE.Washed
