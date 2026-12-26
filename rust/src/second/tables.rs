@@ -1884,3 +1884,44 @@ pub(super) fn answers_together() -> Check {
     }
     Ok(cases)
 }
+
+/// A harm that no one act makes (#297). Up to five fires, each giving off one to three parts of smoke, lit one after the other; from a certain amount on it makes somebody ill. By the rule, a fire may be lit as long as the harm doesn't come with what is there already.
+/// Checked: those that may be lit never make the harm together, and each of the others would have made it with them. Counted: harms for which nobody answers if each act is left out by itself, and harms with somebody in it that has no part by the smallest-group test.
+pub(super) fn no_one_act() -> Check {
+    let (mut cases, mut nobody, mut harms, mut no_part) = (0u64, 0u32, 0u32, 0u32);
+    for (n, code, harm) in (1..=5u32).flat_map(|n| (0..3u32.pow(n)).flat_map(move |c| (2..=8u32).map(move |h| (n, c, h)))) {
+        cases += 1;
+        let adds: Vec<u32> = (0..n).map(|i| 1 + code / 3u32.pow(i) % 3).collect();
+        let (mut air, mut refused) = (0, vec![]);
+        for (i, w) in adds.iter().enumerate() {
+            if air + w < harm {
+                air += w;
+            } else {
+                refused.push(i);
+            }
+        }
+        let all: u32 = adds.iter().sum();
+        if air >= harm || refused.iter().any(|i| air + adds[*i] < harm && adds[..*i].iter().sum::<u32>() + adds[*i] < harm) || (all >= harm) == refused.is_empty() {
+            return fail("those lit by the rule", (adds, harm, air, refused));
+        }
+        if all < harm {
+            continue;
+        }
+        harms += 1;
+        nobody += u32::from(adds.iter().all(|w| all - w >= harm));
+        // who has a part: with some of the others there, its act brings the harm
+        let part = |i: usize| (0..1u32 << n).filter(|s| s >> i & 1 == 0).any(|s| {
+            let rest: u32 = (0..n as usize).filter(|j| s >> j & 1 == 1).map(|j| adds[j]).sum();
+            rest < harm && rest + adds[i] >= harm
+        });
+        if refused.iter().any(|i| !part(*i)) {
+            // refused with what was there, so it has a part
+            return fail("refused without a part", (adds, harm, refused));
+        }
+        no_part += u32::from((0..n as usize).any(|i| !part(i)));
+    }
+    if (cases, harms, nobody, no_part) != (2541, 2352, 1820, 344) {
+        return fail("counts", (cases, harms, nobody, no_part));
+    }
+    Ok(cases)
+}

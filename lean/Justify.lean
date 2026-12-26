@@ -23294,3 +23294,44 @@ theorem always_the_same (m saved turns mine : Nat) (all_mine : mine = turns) : �
 theorem would_have {R : Type} (agreed would bound : R → Prop) (by_word : ∀ r, bound r → agreed r) (r : R) (_w : would r) (no : ¬ agreed r) : ¬ bound r := fun b => no (by_word r b)
 
 end AE.EachInTurn
+
+namespace AE.Smoke
+
+/-- What the air holds after the fires so far, if each may be lit only when the harm still doesn't come with it. -/
+def lit (harm : Nat) : List Nat → Nat
+  | [] => 0
+  | w :: before => if lit harm before + w < harm then lit harm before + w else lit harm before
+
+/-- Those that were lit by this rule never make the harm together, however many come and however much each adds. -/
+theorem never_reached (harm : Nat) (some_room : 0 < harm) (fires : List Nat) : lit harm fires < harm := by
+  induction fires with
+  | nil => exact some_room
+  | cons w before ih => simp only [lit]; split <;> assumption
+
+/-- And whoever may not light one would have brought the harm by its own act, with what was there already. -/
+theorem brings_it (harm : Nat) (before : List Nat) (w : Nat) (refused : lit harm (w :: before) ≠ lit harm before + w) : harm ≤ lit harm before + w := by
+  simp only [lit] at refused
+  split at refused
+  · exact absurd rfl refused
+  · omega
+
+/-- If nothing holds at first and it holds in the end, some one step made it hold, though perhaps nobody can tell which. -/
+theorem some_step (bad : Nat → Prop) (n : Nat) (good_first : ¬ bad 0) (bad_last : bad n) : ∃ k, k < n ∧ ¬ bad k ∧ bad (k + 1) := by
+  induction n with
+  | zero => exact absurd bad_last good_first
+  | succ n ih =>
+    by_cases h : bad n
+    · exact (ih h).elim fun k x => ⟨k, by omega, x.2⟩
+    · exact ⟨n, by omega, h, bad_last⟩
+
+/-- Two shots, either of them deadly: leave out either one, and the harm is still there. Leave out both, and it isn't. -/
+theorem leave_one_out : ∃ bad : Bool → Bool → Prop, bad false true ∧ bad true false ∧ bad true true ∧ ¬ bad false false :=
+  ⟨fun a b => a = true ∨ b = true, Or.inr rfl, Or.inl rfl, Or.inl rfl, fun h => h.elim (by simp) (by simp)⟩
+
+/-- Of `n` alike, where `harm` of them are enough, each one has a part: with some of the others there, it is its act that brings the harm. -/
+theorem each_has_a_part (n harm : Nat) (some_room : 0 < harm) (enough : harm ≤ n) : ∃ others, others ≤ n - 1 ∧ others < harm ∧ harm ≤ others + 1 := ⟨harm - 1, by omega, by omega, by omega⟩
+
+/-- With shares, whoever isn't found leaves the victim short. -/
+theorem one_missing (share n : Nat) (some_share : 0 < share) : n * share < (n + 1) * share := by rw [Nat.succ_mul]; omega
+
+end AE.Smoke
