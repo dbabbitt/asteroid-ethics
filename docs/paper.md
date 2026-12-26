@@ -300,6 +300,12 @@ What would select the last is the premise that an act states its author's view a
   it. This is a choice, and the proof only shows what each of the others would cost.
 - **Harm that nobody answers for.** A storm, a wild animal, a robot that destroyed itself and left nothing, a drone whose guardian is dead: for whoever they harm they are one case (`adds_nothing`, #289). Nature can be thought of as a wrongdoer that never had anything. It has no estate, or whoever it harmed would come first at everything nobody has, and nothing would be open (`natures_estate`). One maxim then says of floods and thieves alike that only a permitted act changes whose a thing is (`only_rightful`).
   *What one could foresee* bears on neglect and on whom force may be used against, and not on what one owes for what one did to another's things (`dull_goes_free`, #290). Wits needn't be measured for it: whoever can argue can be told (`told_can_tell`). For what an act on one's own things does by way of nature, one answers only if that could be told. Nobody is at fault for a danger left unguarded where there are more than one can guard (`more_than_one_can`).
+- **Harm that no one act makes.** A thousand small fires make somebody ill, and none of them does. To leave
+  out one act at a time finds nobody (`leave_one_out`; Parfit 1984: §26), so an act counts as having a part
+  if with some of the others it brings the harm. If each may be lit only as long as the harm still doesn't
+  come, those that are lit never make it (`never_reached`), and each of the others would have
+  (`brings_it`). So it is they who have to stop, and who owe if they could tell (#297; proposed). The price
+  is that the early may burn and the late may not.
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
   prevents an argument as force does, fails the self-application test at any length and for any number of robots and units, unless need yields to possession, and then the reading adds nothing
