@@ -1925,3 +1925,59 @@ pub(super) fn no_one_act() -> Check {
     }
     Ok(cases)
 }
+
+/// #292 to #297 among the earlier rules (#298). Somebody argues with a part that isn't its own at the start: lent to it, stolen by it, stolen by another and passed on to it, or got by killing the owner. The owner is there or gone; something else is at hand or not; without the act that brought the part, it would have had something to argue with or not.
+/// Asked: may the part be had back? As written the rules clash; mended there is one, the one for whoever is aboard another's ship.
+pub(super) fn parts_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0u64, 0u32);
+    for code in 0..32u32 {
+        let (way, there, at_hand, no_worse) = (code % 4, code / 4 % 2 == 1, code / 8 % 2 == 1, code / 16 == 1);
+        let (lent, stole, killed) = (way == 0, way == 1, way == 3);
+        if killed && there {
+            continue;
+        }
+        cases += 1;
+        let owned = there || killed;
+        let one = owned && (at_hand || !lent && no_worse);
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let clear = at_hand || !lent && no_worse;
+            if there && lent && (!mended || clear) {
+                says.push((82, true));
+            }
+            if there && !lent && (!mended || clear) {
+                says.push((20, true));
+            }
+            if there && stole && (!mended || clear) {
+                says.push((267, true));
+            }
+            // a claim doesn't end by another's act: nor by the owner's being killed?
+            if killed && (!mended || clear) {
+                says.push((295, true));
+            }
+            if !at_hand && (!mended || lent) {
+                says.push((292, false));
+            }
+            if !clear {
+                says.push((167, false));
+            }
+            if !there && (!mended || !killed) {
+                says.push((223, false));
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule", (way, there, at_hand, no_worse, says));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.iter().copied().collect();
+    if (cases, clashing) != (28, 10) || pairs != [(20, 167), (20, 292), (82, 167), (82, 292), (267, 167), (267, 292), (295, 167), (295, 223), (295, 292)] {
+        return fail("which rules clash", (cases, clashing, pairs));
+    }
+    Ok(cases)
+}

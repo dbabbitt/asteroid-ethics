@@ -23335,3 +23335,17 @@ theorem each_has_a_part (n harm : Nat) (some_room : 0 < harm) (enough : harm ≤
 theorem one_missing (share n : Nat) (some_share : 0 < share) : n * share < (n + 1) * share := by rw [Nat.succ_mul]; omega
 
 end AE.Smoke
+
+namespace AE.GoesBack
+
+/-- A part that one argues with goes back as a guest goes out. With its owner's leave: only when something else at hand will do. Without leave: also if its user is surely left no worse than without the act that brought it. -/
+def back (leave at_hand no_worse : Prop) : Prop := at_hand ∨ (¬ leave ∧ no_worse)
+
+/-- So a loan never ends in silence, and a theft gains its doer no voice that it hadn't before. -/
+theorem loan_and_theft (leave at_hand no_worse : Prop) (nothing_else : ¬ at_hand) : (leave → ¬ back leave at_hand no_worse) ∧ (¬ leave → (back leave at_hand no_worse ↔ no_worse)) :=
+  ⟨fun l b => b.elim nothing_else fun x => x.1 l, fun n => ⟨fun b => b.elim (fun h => absurd h nothing_else) And.right, fun w => Or.inr ⟨n, w⟩⟩⟩
+
+/-- A claim whose holder is no more isn't one that another's act ended for somebody: whoever is left to have it hasn't lost it. -/
+theorem nobody_left {R T : Type} (there : R → Prop) (had has : R → T → Prop) (keeps : ∀ p t, there p → had p t → has p t) (p : R) (t : T) (h : had p t) (lost : ¬ has p t) : ¬ there p := fun e => lost (keeps p t e h)
+
+end AE.GoesBack
