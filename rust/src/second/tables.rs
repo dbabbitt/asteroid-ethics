@@ -1413,3 +1413,83 @@ pub(super) fn rules_on_moving() -> Check {
     }
     Ok(cases)
 }
+
+/// #277–#281 among the rules on conduct (#282). Somebody (one that argues about everything, one that is closed on a subject, a drone) stands on its own, by a leave that is over, on what its owner only paused in using, or without leave;
+/// it lies still, objects or attacks; and one that claims a rank or its hours, one in want now, one whose want was foreseen, its guardian, the owner or the one attacked wants to stop or move it. Then lessons: may a guardian keep an offer from its drone?
+pub(super) fn latest_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0u64, [0u32; 2]);
+    let mut judge = |mended: bool, one: bool, says: &[(u32, bool)], block: usize| -> bool {
+        let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+        if !mended && !yes.is_empty() && !no.is_empty() {
+            clashing[block] += 1;
+            clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+        }
+        !mended || (!says.is_empty() && says.iter().all(|s| s.1 == one))
+    };
+    for code in 0..3 * 4 * 3 * 6 * 2u32 {
+        let (who, basis, doing, wants, dies) = (code % 3, code / 3 % 4, code / 12 % 3, code / 36 % 6, code / 216 == 1);
+        let (drone, own) = (who == 2, basis == 0);
+        // a drone doesn't object; an owner is another than whoever stands on its own; only an attack has somebody attacked
+        if (drone && doing == 1) || (wants == 4 && own) || (wants == 5 && doing != 2) || (dies && wants != 4) {
+            continue;
+        }
+        cases += 1;
+        let attack = doing == 2 && wants == 5;
+        // a stranger's leave or pause protects from being put out to die; whoever came without leave is left no worse than if it hadn't come (#246)
+        let out = wants == 4 && (!dies || basis == 3);
+        let one = attack || (wants == 3 && drone) || out;
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            if attack {
+                says.push((248, true));
+            }
+            match wants {
+                0 => says.push(if drone { (188, false) } else { (277, false) }),
+                1 => says.push((275, false)),
+                2 => says.push((280, false)),
+                3 => says.push(if drone { (188, true) } else { (281, false) }),
+                4 => says.push((if basis == 2 && !dies { 113 } else { 246 }, out)),
+                _ => {}
+            }
+            if doing == 1 && (!mended || (own && !one)) {
+                says.push((278, false));
+            }
+            if (basis < 3 && !mended) || (own && !one) {
+                says.push((279, false));
+            }
+            if !judge(mended, one, &says, 0) {
+                return fail("stopping or moving", (who, basis, doing, wants, dies, says));
+            }
+        }
+    }
+    for code in 0..16u32 {
+        let (costs, kept, others, late) = (code & 1 == 1, code & 2 == 2, code & 4 == 4, code & 8 == 8);
+        cases += 1;
+        // `late`: it argues about something already, and then nobody is its guardian
+        let one = !late && (costs || (kept && others));
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            if late {
+                says.push((281, false));
+            } else if costs {
+                says.push((187, true));
+            } else {
+                if kept && (!mended || others) {
+                    says.push((187, true));
+                }
+                if !mended || !(kept && others) {
+                    says.push((274, false));
+                }
+            }
+            if !judge(mended, one, &says, 1) {
+                return fail("lessons", (costs, kept, others, late, says));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(113, 278), (113, 279), (187, 274), (188, 279), (246, 278), (246, 279), (248, 279)] || (cases, clashing) != (204, [35, 2]) {
+        return fail("which rules clash", (cases, pairs, clashing));
+    }
+    Ok(cases)
+}

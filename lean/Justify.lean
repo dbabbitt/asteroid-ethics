@@ -22915,3 +22915,28 @@ theorem forbids_itself {R W : Type} (binds : R → Prop) (lawful : R → W → P
   fun y b => let ⟨w, l, a⟩ := r38 y b; shuts y w a l
 
 end AE.Closed
+
+/-! ## #277–#281 among the rules (#282)
+
+Two of them say more than they should as they were written.
+* If whoever began by another's leave may finish whatever happens, one that never finishes keeps the thing (`lender_loses`).
+* If each subject by itself may be kept from a drone because there are others, all of them may be (`one_by_one`); if one may be kept from it only while another is left open, one always is (`something_left`). -/
+
+namespace AE.Latest
+
+theorem lender_loses (using_ mayEnd : Nat → Prop) (finish : ∀ t, using_ t → ¬ mayEnd t) (never : ∀ t, using_ t) : ∀ t, ¬ mayEnd t := fun t => finish t (never t)
+
+theorem one_by_one {T : Type} (mayBar : T → Prop) (a b : T) (ne : a ≠ b) (others : ∀ s, (∃ t, t ≠ s) → mayBar s) : ∀ s, mayBar s := by
+  intro s
+  by_cases h : s = a
+  · exact others s ⟨b, fun e => ne (h ▸ e.symm)⟩
+  · exact others s ⟨a, fun e => h e.symm⟩
+
+theorem something_left (left : Nat → Nat) (start : 0 < left 0) (step : ∀ t, left (t + 1) = left t ∨ (1 < left t ∧ left (t + 1) = left t - 1)) : ∀ t, 0 < left t := by
+  intro t; induction t with
+  | zero => exact start
+  | succ t ih => cases step t with
+    | inl e => rw [e]; exact ih
+    | inr h => rw [h.2]; exact Nat.sub_pos_of_lt h.1
+
+end AE.Latest

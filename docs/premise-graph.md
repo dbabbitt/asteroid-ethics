@@ -276,6 +276,7 @@ on its own line.
 | Title from being let finish (#279) | R5, R7, R17, R19, R21, R23, R31, R33, R34, R35, F9, F10 |
 | Want that was foreseen (#280) | R17, R19, R21, R23, R25, R26, R27, R31, F9 |
 | Taught never to question it (#281) | R5, R8, R9, R18, R25, R28, R31, R38 |
+| The latest results among the rules (#282) | R8, R9, R18, R19, R21, R23, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -586,6 +587,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #279 | result | Title from being let finish |
 | #280 | result | Want that was foreseen |
 | #281 | result | Taught never to question it |
+| #282 | result | The latest results among the rules |
 
 ## The dependencies
 
@@ -846,6 +848,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #279 | used by | R5 + R7 + R17 + R19 + R21 + R23 + R31 + R33 + R34 + R35 + F9 + F10 | `only_title`, `idle_or_not`, `two_masters`, `keep_off_all` |
 | #280 | used by | R17 + R19 + R21 + R23 + R25 + R26 + R27 + R31 + F9 | `foretold`, `tell_later`, `only_it_knows`, `shut_to_all` |
 | #281 | used by | R5 + R8 + R9 + R18 + R25 + R28 + R31 + R38 | `look_alike`, `no_test`, `only_from_outside`, `built_in`, `forbids_itself` |
+| #282 | used by | R8 + R9 + R18 + R19 + R21 + R23 + R25 + R31 | `lender_loses`, `one_by_one`, `something_left`; three repairs |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

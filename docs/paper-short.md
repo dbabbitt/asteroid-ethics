@@ -94,7 +94,7 @@ What when something has been done with it, or has happened? Here a second thing 
 
 > (P3) whoever may begin to argue from a thing may finish, whatever happens meanwhile, and nobody else may use it till then.
 
-Whoever leaves a claim open invites others to argue with it, and an argument that may be cut off can be begun and not made. P3 says nothing of property, of first users or of need. It takes one's place and tools as part of the argument one makes with them, since that argument is made from there.
+Whoever leaves a claim open invites others to argue with it, and an argument that may be cut off can be begun and not made. (By another's leave one begins as far as the leave goes.) P3 says nothing of property, of first users or of need. It takes one's place and tools as part of the argument one makes with them, since that argument is made from there.
 
 **"Finish it elsewhere"** is the reply to expect. Nobody can say that of a body (`no_elsewhere`), so Hoppe's step from bodies to all scarce goods (1989: 160) isn't immediate. Said of things every time, it lets nobody finish (`never_said`). So it must stop after some number of moves (`must_stop`), and why that many has no answer in arguing. And whether elsewhere will do, others can't tell. If whoever moves a speaker has to be sure of it, it may do so only by the speaker's word (`by_its_word`). A newcomer that says "let me *begin* here" doesn't have the same claim: if beginning went before finishing, nobody would finish.
 Whoever sets a number of moves stays consistent.
