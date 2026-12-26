@@ -88,6 +88,8 @@ another author's report, named).
 | Regis1984 | Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.* Chicago: University of Chicago Press. | full (except the bibliography) | checked 2026-12-18 against the copyright page of a scan of the book |
 | Rothbard1982 | Rothbard, M. N. (1982). *The Ethics of Liberty.* Atlantic Highlands, NJ: Humanities Press. | part | checked against Kinsella 1996b, n. 3 |
 | Rothbard1982b | Rothbard, M. N. (1982). "Law, Property Rights, and Air Pollution". *Cato Journal* 2(1): 55–99. Reprinted in *The Logic of Action Two* (1997), Cheltenham: Edward Elgar, 121–170. | full | checked against a PDF of the reprint |
+| Ostrom1990 | Ostrom, E. (1990). *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge: Cambridge University Press. | part (pp. 30–32, 88–97) | a scan of the book |
+| Cohen1995 | Cohen, G. A. (1995). *Self-Ownership, Freedom, and Equality.* Cambridge: Cambridge University Press. | part (pp. 211–217, 229–244) | a copy of the book |
 | Russell2022 | Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. doi:10.1007/s10992-021-09643-3. | full | checked against the published PDF |
 | Schelling1960 | Schelling, T. C. (1960). *The Strategy of Conflict.* Cambridge, Mass.: Harvard University Press. | part (on hostages, trust and commitment) | read in the edition of Pickle Partners, 2015, whose pages are cited |
 | Simmons1995 | Simmons, A. J. (1995). "Historical Rights and Fair Shares." *Law and Philosophy* 14. | full, as the SSRN preprint (abstract 1344429), whose pages are cited | title and author checked against the preprint; the journal reference comes from a search and is unchecked |

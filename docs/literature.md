@@ -1511,6 +1511,32 @@ Sections 25–31 ("Five Mistakes in Moral Mathematics") read on 26 December 2026
 | RP6 | A single torturer adds the same to a pain that nature made. How can it matter whether one acts together with others or with nature? | 29 | A | **agrees**, and it is what #289 says from the victim's side (`adds_nothing`) |
 | RP7 | Fishermen, commuters, exhaust fumes: each does what is better for itself, and all lose. So each does wrong | 31 | C | **in part.** Fumes: #297. Roads: their owner's. Fish that nobody has: nobody is wronged, and all are worse off. *That is granted, and it is a reason to agree or to own* (#296) |
 
+## Ostrom, *Governing the Commons* (1990)
+
+Read on 26 December 2026 in part, for #302: pp. 30–32 and 88–97.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| OS1 | Commons that last have clear bounds: it is known who may take from them, and some must be able to keep the others out | 90–91 | E | **what #302 comes to**, which adds who may keep out whom: those that fished before, and whoever would stop them |
+| OS2 | Most of those whom a rule concerns can have a part in changing it | 90, 93 | E | **not enough by our rules**: those that agreed are bound, and no number binds the rest (#217). To have a part in it makes agreeing likelier |
+| OS3 | They watch each other, and little is taken from whoever slips once | 94–97 | E | **fits**: what is owed goes by the loss (#115), and who wants another to stop has to show why (#300). A fine beyond the loss needs a word given before |
+| OS4 | In the cases studied no power from outside had any part in upholding the rules from day to day | 93, 95 | E | **bears on #299 (5)**: it has been done, by people who see what the others do. It proves nothing a priori, and she says herself that her list is still speculative (90) |
+
+## Cohen, *Self-Ownership, Freedom, and Equality* (1995)
+
+Read on 26 December 2026 in part: pp. 211–217 and 229–244 (chapters 9 and 10).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| CO1 | Self-ownership can't be refuted. It can be made less attractive, by showing that what people like about it is something else | 230, 244 | A | **a fair statement of where that debate stands.** We don't rest on its being attractive, but on what whoever argues has already granted (R5, R14) |
+| CO2 | Nozick argues from slavery, from autonomy and from Kant, and none of the three bears self-ownership out | 230–243 | A | **not our arguments.** Of autonomy as the number of one's choices we say nothing, and he may be right that others' ownership can lessen it |
+| CO3 | After Raz: a duty to help that nobody may waive makes nobody the owner of whoever has it. So duties without agreement aren't slavery | 231–234 | A | **granted, and it leaves our ground standing.** That needs no slave-owner. Somebody has to enforce the duty, and so decides what happens to a body whose robot is against it, and that is what has to be justified to that robot (R5). He allows himself that for the one who has to serve it isn't very different from slavery (235) |
+| CO4 | Nozick's state takes for the police from those who never agreed. Then he can't say that to take for the poor is like slavery | 235 | A | **agrees**: by our rules neither may be taken (#217) |
+| CO5 | "One may not be used without consent" is no ground for self-ownership, since it nearly is self-ownership | 243 | A | **the charge of a circle**, as in SL1. It would hold of us if R5 were taken for granted. Its ground is what arguing needs, and whether that is enough is criticism 1, not this |
+| CO6 | Eyes that the state put in, on loan, or that fell from a tree: people would be just as much against a lottery for them. So what they mind is the harm to a life, and not a breach of ownership | 243–244 | B | **we would expect that.** What makes a part one's own here is that it is in use, not where it came from (R24, #292). An eye from the tree is its first user's, like one that grew. One on loan goes back on the terms of the loan, though not while its bearer argues with it and has nothing else (#292) |
+| CO7 | Is it too vague who owns what in owning oneself? No: take the fullest right that everybody can have at once. So my fist stops at your nose | 213–215 | A | **agrees**, and is near to #194: forbid nothing idly, and the same for all |
+| CO8 | Kant: a person can't own itself, being no thing. But that only things can be owned is just what is in question | 211–212 | A | **agrees**; and nothing here needs the word "own", only who may decide |
+
 ## Rothbard, "Law, Property Rights, and Air Pollution" (1982)
 
 Read in full on 26 December 2026, for #297 and #300 (*Cato Journal* 2(1): 55–99; the pages are those of the reprint in *The Logic of Action Two*, 1997: 121–170).
@@ -1728,7 +1754,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 
-In hand and still to read: Cohen, *Self-Ownership, Freedom, and Equality* (1995); Street, "A Darwinian Dilemma for Realist Theories of Value" (2006); Habermas, *The Theory of Communicative Action*, volume 1 (1984), now with text; Ostrom, *Governing the Commons* (1990), for things that nobody has (question 027); M. Taylor, *The Possibility of Cooperation* (1987), for #299; Epstein, "A Theory of Strict Liability" (1973), on which Rothbard (1982b) builds; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Cohen (1995), all but the pages named; Street, "A Darwinian Dilemma for Realist Theories of Value" (2006); Habermas, *The Theory of Communicative Action*, volume 1 (1984), now with text; Ostrom (1990), all but the pages named; M. Taylor, *The Possibility of Cooperation* (1987), for #299; Epstein, "A Theory of Strict Liability" (1973), on which Rothbard (1982b) builds; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
