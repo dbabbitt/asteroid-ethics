@@ -1981,3 +1981,48 @@ pub(super) fn parts_together() -> Check {
     }
     Ok(cases)
 }
+
+/// De Jasay's story: from those who ride free to a state (#299). A thing that all have the use of costs a sum. Some pay for it of their own accord, and one after the other the rest may be made to pay. Each has one unit of strength; whoever gains by the step is for it, and whoever loses is against it, and one that is indifferent stays out.
+/// To make one pay costs something, shared by those who pay. What it brings lowers their shares, or gives everybody more of the thing. Those who don't pay yet look only at the step, or ahead to their own turn as well.
+/// Counted: how far it goes.
+pub(super) fn riders() -> Check {
+    let mut cases = 0u64;
+    // how it ends: it doesn't begin, it stops on the way, all pay
+    let mut ends = [[0u32; 3]; 2];
+    let mut saved_by_looking = 0u32;
+    for (all, cost, force, more) in (2..=6i32).flat_map(|n| (1..=6).flat_map(move |c| (0..=6).flat_map(move |f| (0..=2).map(move |g| (n, c * 60, f * 10, g * 10))))) {
+        for first in 1..all {
+            let mut reached = [0; 2];
+            for (ahead, reached) in [false, true].into_iter().zip(&mut reached) {
+                cases += 1;
+                let mut pay = first;
+                while pay < all {
+                    // for each that pays, times pay * (pay + 1): a smaller share and more of the thing, less its part in the cost of force
+                    let gain = cost + (more * pay - force) * (pay + 1);
+                    // the rest, but for the one whose turn it is: more of the thing now, and later a share, when all pay
+                    let more_for_it = if ahead { more * (all - pay) * all - cost } else { more };
+                    let rest = more_for_it.signum() * (all - pay - 1);
+                    if gain.signum() * pay + rest <= 1 {
+                        break; // it isn't stronger than the one it is done to
+                    }
+                    pay += 1;
+                }
+                let end = if pay == first { 0 } else if pay < all { 1 } else { 2 };
+                ends[ahead as usize][end] += 1;
+                *reached = pay;
+                // once those that pay are the stronger, and each step brings more than it costs, nothing stops it
+                if 2 * first > all && first > 1 && cost > force * all && pay != all {
+                    return fail("nothing stops it", (all, first, cost, force, more, pay));
+                }
+                if force * 2 >= cost && more == 0 && pay != first {
+                    return fail("too dear to begin", (all, first, cost, force, pay));
+                }
+            }
+            saved_by_looking += u32::from(reached[1] < reached[0]);
+        }
+    }
+    if (cases, ends, saved_by_looking) != (3780, [[450, 48, 1392], [876, 51, 963]], 461) {
+        return fail("counts", (cases, ends, saved_by_looking));
+    }
+    Ok(cases)
+}

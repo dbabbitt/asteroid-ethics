@@ -23367,3 +23367,34 @@ theorem somebody_does_it {R : Type} (works : R → Prop) (deals : R → R → Pr
   · exact ⟨a, one, Or.inr d⟩
 
 end AE.Safety
+
+namespace AE.Riders
+
+/-- To be treated alike asks that all be made to pay or that nobody be. It doesn't say which. -/
+theorem alike_either_way {R : Type} (made : R → Prop) : (∀ p q, made p → made q) ↔ (∀ p, made p) ∨ (∀ p, ¬ made p) := by
+  constructor
+  · intro h
+    by_cases e : ∃ p, made p
+    · exact Or.inl fun q => e.elim fun p x => h p q x
+    · exact Or.inr fun p x => e ⟨p, x⟩
+  · rintro (h | h) p q x
+    · exact h q
+    · exact absurd x (h p)
+
+/-- One more who is made to pay leaves nobody that pays already with a larger share. -/
+theorem one_more (cost payers : Nat) (some_pay : 0 < payers) : cost / (payers + 1) ≤ cost / payers :=
+  Nat.div_le_div_left (Nat.le_succ payers) some_pay
+
+/-- Once those that pay are more than the rest, they stay so with each that is added, up to the last. -/
+theorem never_halts (all payers now : Nat) (more : all < 2 * payers) (later : payers ≤ now) : all < 2 * now := by omega
+
+/-- Whoever doesn't pay yet and looks ahead gains by it only if what it gets more is worth more than what it will pay itself. -/
+theorem looks_ahead (now more share : Int) : now < now + more - share ↔ share < more := by omega
+
+/-- Going by gain alone, to shut one out at a cost is never better than to let it be; to make it pay is, if that brings more than it costs. -/
+theorem never_shut_out (door brings costs : Int) (some_cost : 0 < door) : -door < 0 ∧ (0 < brings - costs ↔ costs < brings) := by omega
+
+/-- And if what was taken without leave has to be given back, to make one pay brings nothing. -/
+theorem gives_back (brings costs : Int) (some_cost : 0 ≤ costs) : brings - costs - brings ≤ 0 := by omega
+
+end AE.Riders
