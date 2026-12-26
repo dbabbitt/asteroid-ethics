@@ -1007,3 +1007,49 @@ pub(super) fn what_one_could_tell() -> Check {
     }
     Ok(cases)
 }
+
+/// Lent reason (#292). A robot argues with parts that serve it for that: some its own, some lent, some to be had in a shop. Step by step it sells one of its own, gives a lent one back, or gets one from the shop, up to five steps. Three rules on giving back and selling:
+/// the word given is all that counts; whatever one argues with is one's body; only what nothing else at hand could replace is (#145). Counted: starts from which somebody ends with nothing to argue with, and starts from which a lent part never comes back though something else would do.
+pub(super) fn lent_reason() -> Check {
+    let (mut cases, mut silenced, mut never_back) = (0u64, [0u32; 3], [0u32; 3]);
+    for (rule, own, lent, shop) in (0..3 * 4 * 4 * 4usize).map(|c| (c % 3, c / 3 % 4, c / 12 % 4, c / 48)) {
+        if own + lent == 0 {
+            continue;
+        }
+        let (mut seen, mut now) = (std::collections::BTreeSet::from([(own, lent, shop)]), vec![(own, lent, shop)]);
+        for _ in 0..5 {
+            let mut next = vec![];
+            for (o, l, s) in now {
+                cases += 1;
+                let may = match rule {
+                    0 => true,
+                    1 => false,
+                    _ => o + l + s > 1,
+                };
+                // whoever gives away what it argues with, and has another only in the shop, gets that one first
+                let swap = o + l == 1 && s > 0 && rule == 2;
+                let mut to = vec![];
+                if s > 0 {
+                    to.push((o + 1, l, s - 1));
+                }
+                if may && o > 0 {
+                    to.push(if swap { (o, l, s - 1) } else { (o - 1, l, s) });
+                }
+                if may && l > 0 {
+                    to.push(if swap { (o + 1, l - 1, s - 1) } else { (o, l - 1, s) });
+                }
+                next.extend(to.into_iter().filter(|x| x.0 + x.1 > 0 || rule < 2).filter(|x| seen.insert(*x)));
+                if rule == 2 && may && o + l == 1 && s == 0 {
+                    return fail("one part, and leave to give it up", (o, l, s));
+                }
+            }
+            now = next;
+        }
+        silenced[rule] += u32::from(seen.iter().any(|x| x.0 + x.1 == 0));
+        never_back[rule] += u32::from(lent > 0 && own + lent + shop > 1 && !seen.iter().any(|x| x.1 < lent));
+    }
+    if silenced[1..] != [0, 0] || silenced[0] == 0 || never_back[0] != 0 || never_back[1] == 0 || never_back[2] != 0 {
+        return fail("what each rule does", (cases, silenced, never_back));
+    }
+    Ok(cases)
+}

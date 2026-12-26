@@ -23178,3 +23178,28 @@ theorem first_costs_somebody : turns 1 [1, 1] = [1, 0] ∧ turns 1 [1] = [1] := 
 theorem not_chosen {A : Type} (saw asked chose : A → Prop) (choosing : ∀ a, chose a → saw a) (a : A) (_ : asked a) (blind : ¬ saw a) : ¬ chose a := fun c => blind (choosing a c)
 
 end AE.Fetched
+
+namespace AE.Lent
+
+/-- Reasons may be asked of others, but somebody has to stand by the claim: where everybody only passes it on to another, and each names one that comes sooner, there is nobody. -/
+theorem somebody_stands (passes : Nat → Prop) (to : ∀ n, passes n → ∃ m, m < n ∧ passes m) : ∀ n, ¬ passes n := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih => intro p; exact (to n p).elim fun m h => ih m h.1 h.2
+
+/-- A thing is one's own to argue with, as a body is, if one argues now and with nothing else at hand could. -/
+def Body {T : Type} (serves at_hand : T → Prop) (t : T) : Prop := serves t ∧ ∀ u, at_hand u → serves u → u = t
+
+/-- As soon as something else at hand would do, the lent thing is a good again and may be had back. -/
+theorem another_will_do {T : Type} (serves at_hand : T → Prop) (t u : T) (other : u ≠ t) (near : at_hand u) (does : serves u) : ¬ Body serves at_hand t :=
+  fun b => other (b.2 u near does)
+
+/-- Whoever may sell only what it can argue without always keeps something to argue with. -/
+theorem keeps_one {T : Type} (serves has : T → Prop) (may_sell : T → Prop) (spare : ∀ t, may_sell t → has t → ∃ u, u ≠ t ∧ has u ∧ serves u) (t : T) (m : may_sell t) (h : has t) :
+    ∃ u, (has u ∧ u ≠ t) ∧ serves u := (spare t m h).elim fun u x => ⟨u, ⟨x.2.1, x.1⟩, x.2.2⟩
+
+/-- If whatever can be repaired might be taken against payment, then with good enough repairs so might every part of anybody. -/
+theorem repair_opens {R P : Type} (repairable may_take : R → P → Prop) (pay : ∀ r p, repairable r p → may_take r p) (skilled : ∀ r p, repairable r p) : ∀ r p, may_take r p :=
+  fun r p => pay r p (skilled r p)
+
+end AE.Lent
