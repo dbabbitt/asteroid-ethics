@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-application test explorer</title>
-<meta name="claude:search" content="An interactive explainer of the self-application test from argumentation ethics. You write a short history of two robots and one good, round by round, and a grid shows which robot each standard for counting dialogues protects in each round, and where the proposer loses its good. It also checks every short history exhaustively and loads the shortest counterexample, like a model checker.">
+<meta name="claude:search" content="An interactive explainer of the self-application test from argumentation ethics. You write a short history of two robots and one good, round by round, and a grid shows which robot each standard for counting dialogues protects in each round, and where the proposer loses its good. It also checks every short history exhaustively and loads the shortest counterexample, like a model checker. Below, you strike out premises and see which conclusions about bodies, goods and force lose their proof.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@ a{color:inherit}
    <p id="count" role="status" style="color:var(--mute)"></p>
    <div id="ends"></div>
    <p style="color:var(--mute);font-size:14px;margin-top:10px">That a conclusion falls here means that this proof of it is gone. Another may still reach it: the body and first
-   possession also follow by the test above, from other premises. Facts and definitions aren't listed.</p>
+   possession also follow by the test above, from other premises, and first possession from R5, R34 and R35 as well. Facts and definitions aren't listed.</p>
   </div>
  </section>
 
@@ -151,7 +151,7 @@ a{color:inherit}
     and is open to all once it is gone for good.</p>
    </div>
    <div>
-    <h3>What this page leaves out</h3>
+    <h3>What the grid leaves out</h3>
     <p>Bodies, force, and drones: whatever can't argue yet, such as a child, and has a guardian who answers for it. Both robots here can argue. Also left out: who counts as able to argue; how much force may be used, and when; what may be done about a danger that has hurt nobody yet; who owes what after a wrong; three or more robots; standards beyond these rows. Every history here starts with a good
     nobody has used, open to all; that start rests on a presumption of liberty and impartiality, which a lottery or
     a ban on taking anything up would each break. The full model, where
@@ -356,8 +356,8 @@ document.getElementById("all").addEventListener("click", e=>{
   document.getElementById("t").scrollIntoView({behavior:"smooth", block:"center"});
 });
 const hot = window.claude?.hot;
-hot?.snapshot?.(()=>({ev}));
-const start = d => { if (d && Array.isArray(d.ev)) ev = d.ev; draw(); drawAll(); };
+hot?.snapshot?.(()=>({ev, refused:[...refused]}));
+const start = d => { if (d && Array.isArray(d.ev)) ev = d.ev; if (d && Array.isArray(d.refused)) d.refused.forEach(p=>refused.add(p)); drawEnds(); draw(); drawAll(); };
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
 </script>
