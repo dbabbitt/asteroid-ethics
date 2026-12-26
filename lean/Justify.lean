@@ -23237,3 +23237,32 @@ theorem even_short (p : Nat) (some_time : 0 < p) : ∃ s k, s < k * p ∧ k * p 
 theorem bodies_too {R T : Type} (body : R → T) (held_over : R → T → Prop) (dated : ∀ r t, ¬ held_over r t) : ∀ r, ¬ held_over r (body r) := fun r => dated r (body r)
 
 end AE.Dated
+
+namespace AE.Bystander
+
+variable {R T : Type}
+
+/-- No claim ends by another's act: whatever `x` does, another's things stay that one's. -/
+def ByOwnAct (had has : R → T → Prop) (x : R) : Prop := ∀ p t, p ≠ x → had p t → has p t
+
+/-- If no claim ends by another's act, and no two have one thing, then an act gives nobody what another has: nor its doer, nor the one it was done to, nor anybody else. -/
+theorem nobody_gets (had has : R → T → Prop) (x : R) (one : ∀ p q t, has p t → has q t → p = q) (own : ByOwnAct had has x) (o q : R) (t : T) (h : had o t) (no : o ≠ x) (nq : q ≠ o) : ¬ has q t :=
+  fun g => nq (one q o t g (own o t no h))
+
+/-- And whoever loses by an act is its doer. -/
+theorem only_the_doer (had has : R → T → Prop) (x : R) (own : ByOwnAct had has x) (p : R) (t : T) (h : had p t) (lost : ¬ has p t) : p = x :=
+  Classical.byContradiction fun n => lost (own p t n h)
+
+/-- That a wrong gives its doer nothing isn't enough: under it a stolen thing may be anybody's but the thief's, and its owner has lost it. -/
+theorem doer_alone_too_little (a b c : R) (nc : c ≠ a) (nbc : c ≠ b) :
+    ∃ after : R → Prop, ¬ after a ∧ after c ∧ ¬ ∀ q, after q → q = b := ⟨fun y => y ≠ a, fun h => h rfl, nc, fun h => nbc (h c nc)⟩
+
+/-- A rule on which want alone opens another's thing, whatever brought it about, lets whoever can bring another to want end a third one's claim. -/
+theorem want_alone {E : Type} (want : E → R → Prop) (keeps : E → R → Prop) (alone : ∀ e b c, want e b → c ≠ b → ¬ keeps e c) (b c : R) (nbc : c ≠ b) (before after : E) (k : keeps before c) (brought : want after b) :
+    keeps before c ∧ ¬ keeps after c := ⟨k, alone after b c brought nbc⟩
+
+/-- If nobody opens another's things by a want it made itself, and nobody else can tell a robbery from one that the two agreed on, then a robbery opens nothing either. -/
+theorem sham {E O : Type} (looks : E → O) (opens : E → Prop) (tell : ∀ e f, looks e = looks f → (opens e ↔ opens f)) (real agreed : E) (same : looks real = looks agreed) (own_making : ¬ opens agreed) : ¬ opens real :=
+  fun h => own_making ((tell real agreed same).mp h)
+
+end AE.Bystander

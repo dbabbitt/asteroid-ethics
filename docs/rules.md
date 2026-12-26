@@ -38,6 +38,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). Not by one that may then be left worse for having come (#246) |
 | **It is another's, who needs it or would find it used up** | left alone (#194) |
 | **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
+| **It was lent, and somebody argues with it as with a part of itself** | given back as soon as something else at hand will do, and paid for till then (#292) |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
 *When the owner needs the thing* means that a use of its own would be stopped, and not that it would gain by having it back (#287, #288).

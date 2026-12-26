@@ -1108,3 +1108,46 @@ pub(super) fn by_dates() -> Check {
     }
     Ok(cases)
 }
+
+/// Who may lose by a wrong (#295). First: three robots with a thing each; one acts, and afterwards the things may be anybody's. If no claim ends by another's act, whoever lost is the doer, and nobody else got anything but from the doer; if only the doer gains nothing, others lose.
+/// Then all 32 rules on want: want of one's own making, by an agreed robbery, by a robber that can pay or can't, by a drought; does it open a stranger's bread? What do four conditions leave, and which are needed?
+pub(super) fn who_may_lose() -> Check {
+    let mut cases = 0u64;
+    let (mut by_own, mut doer_only, mut hurt) = (0u32, 0u32, 0u32);
+    let owners = |c: u32| [c % 3, c / 3 % 3, c / 9 % 3];
+    for (before, after, doer) in (0..27 * 27 * 3u32).map(|c| (owners(c % 27), owners(c / 27 % 27), c / 729)) {
+        cases += 1;
+        let changed: Vec<usize> = (0..3).filter(|t| before[*t] != after[*t]).collect();
+        if changed.iter().all(|t| before[*t] == doer) {
+            by_own += 1;
+        }
+        if changed.iter().all(|t| after[*t] != doer) {
+            doer_only += 1;
+            hurt += u32::from(changed.iter().any(|t| before[*t] != doer));
+        }
+    }
+    let mut left = [0u32; 5];
+    let mut rules = vec![];
+    for code in 0..32u32 {
+        cases += 1;
+        let [own, agreed, rich, poor, drought] = [0, 1, 2, 3, 4].map(|i| code >> i & 1 == 1);
+        if own || agreed {
+            continue;
+        }
+        let by_another = !rich && !poor;
+        let alike = poor == drought;
+        let seen = agreed == poor;
+        left[0] += 1;
+        left[1] += u32::from(by_another);
+        left[2] += u32::from(by_another && alike);
+        left[3] += u32::from(seen);
+        left[4] += u32::from(seen && alike && !rich);
+        if by_another {
+            rules.push(code);
+        }
+    }
+    if (by_own, doer_only, hurt, left, &rules[..]) != (375, 1029, 654, [8, 2, 1, 4, 1], &[0, 16][..]) {
+        return fail("who loses", (cases, by_own, doer_only, hurt, left, rules));
+    }
+    Ok(cases)
+}
