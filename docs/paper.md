@@ -15,9 +15,8 @@ The first starts from what it is to claim that a rule is right: the claim is ope
 have an objection that nobody else has, it is open only if everyone is heard, so nobody can claim a rule to be
 right that lets somebody be silenced, those it favours included. This gives each its body, as a whole, and lets
 an attack be resisted until it stops. If what a rule says of an act turns only on what tells against it, whatever one could argue by is
-forbidden only for an answer. Openness doesn't choose the answer. If the one that counts is that a use rightly begun would
-be stopped, first possession is the only rule for goods; need, surplus and tenure by the act remain as named
-rivals. The second argument asks which standards for argument survive being proposed. Among all functions from a
+forbidden only for an answer. If besides whoever may begin to argue from a thing may finish, whatever happens, first possession is the only
+rule for goods; need, surplus and tenure by the act remain as named rivals. The second argument asks which standards for argument survive being proposed. Among all functions from a
 history to the dialogues that count, those that leave their proposer what proposing uses, and start afresh once
 their dialogues lapse, give self-ownership and first possession and nothing else; that title lasts follows from
 openness.
@@ -92,7 +91,7 @@ second half of the project: a coordination kernel whose acts are proved just.
 
 ### 1.1 The argument from openness
 
-This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length, and leads for goods with the premises of #279 (that whoever begins may finish) where step 5 here has the answer that counts. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
+This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length, and takes the same steps. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
 
 1. **A claim is open to criticism.** Whoever says that a rule is *right*, and not only that it suits it, makes a claim, and relies on its errors coming to light. We take that to mean that the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed (R13(a), #202). Somebody may have
    an objection that nobody else has: what was done to it, what it saw, whether it agrees. All of them come out, whatever they are, exactly if everyone is heard (`everyone_needed`). So the master, who may speak, still can't claim that slavery is right. *Who may refuse:* whoever holds that it is enough to answer what
@@ -103,13 +102,15 @@ This is the first of two arguments, and the one that asks least. paper-short.md 
    goes on whatever its target does doesn't (`late_unheard`). Where every rule leaves somebody without, it yields (`somebody_left`, #198). How much force is a question apart (section 4).
 4. **A prohibition needs an answer.** One may be heard and nothing come of it (`heard_unmoved`). But let what a rule says of an act turn only on what tells against the act, and on whether one could object by it (R37). Then a rule that forbade one thing for nothing would forbid every way of objecting (`answers_follow`, #204). So the burden is on whoever forbids. The same is asked of what is done
    to a body (`stopped_iff`, #197). *Who may refuse:* whoever lets something tell for an act as well, and permits just what is needed to object (`only_that`).
-5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). That answers Friedman's rule (1988) that we owe others all our time but for defending the rule. If objecting is exempt too, it binds only whoever says that it is done objecting (`only_the_willing`, #278); if one is to object while one serves, only this step excludes it on this road. *Can it be had from less?* On the older road it can (#279). If whoever may begin to argue from a thing may finish whatever happens, letting go undoes a use, a forbidden use changes nothing, and neither who argues nor whether something merely happened just before a taking or just after makes a difference, title is the only rule (`only_title`). None of these names an answer or a first user. *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object. It stops need at the body, and title at the castaway, who may not be put out where it can't live. Above that floor any answer passes (`floor`).
+5. **Whoever may begin may finish,** whatever happens meanwhile, and nobody else may use the thing till then (R17, R19). Whose a thing is doesn't turn on who is arguing (R23), nor on what somebody did that it might not do (R21), and letting go undoes a use (R5). *What merely happens,* want say, doesn't end a use that has begun; what the one in want loses is the same if the use is only about to begin; and by R37 only what tells against an act counts. So it doesn't close the beginning either (`from_going_on`, #283). Then first possession is the only rule (`only_title`, `title_from_grounds`, #279). It covers one's own body too, so nobody may be seized for not serving (`idle_or_not`). None of these premises names an answer, a first user or need. *This is where the argument for goods is exposed.* One may say that an argument can be finished elsewhere, that arguing yields to want, or that something may tell for an act (`a_reason_for`).
+
+   *The same from the answer that counts.* If the one answer is that somebody would stop a use begun when nothing told against it, and not let go (R35), first possession is the only rule as well (`title_only`, #194), and neither tribute nor forced service is left (`no_tribute`). That needs neither R17 nor R19. It also answers Friedman's rule (1988) that we owe others all our time but for defending the rule; if objecting is exempt too, that rule binds only whoever says that it is done objecting (`only_the_willing`, #278). Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object. It stops need at the body, and title at the castaway, who may not be put out where it can't live. Above that floor any answer passes (`floor`).
 
    *What the answer rests on.* It is close to its conclusion. It can be traded for four conditions that name neither an answer nor a first user (`four_conditions`, #199), and it follows for whoever asks to be let alone with what it has (`let_alone_title`, #262). It doesn't follow from what every claimant has granted, which speaks of bodies and can't tell two rules on goods apart (`silent_on_goods`).
 
    *The rivals.* Ownership in common with places left free is left out by R27. A cap on what anyone may use falls as others come, and rewards whoever makes more of them (`arrival_lowers`, `heads_pay`, #211). Mended, it is title from an equal start, and that stands: it serves whoever is there and slow, and leaves whoever comes a day after the count with nothing (`by_arrival`, #212).
 
-   *Need* is the strongest. It can be put before first use and not in its place: a rule that treats both alike and settles every case has to come back to who had the thing before (`says_nothing`, `never_alike`, #269). Once somebody has rightly begun, need can't end its use, if whoever may begin to argue from a thing may finish whatever happens (R17, R19) and the verdict doesn't turn on who argues (R23) (`lasts`, `no_matter_what`, #273). What is left is want that is there before anybody has begun: "what nobody has goes to those in want first" meets those conditions (`need_first_meets`). R31 or R27 stands against it, and so does this: it has to ask whether the want came a moment before the taking or a moment after. If that makes no difference, want closes a thing to nobody (`want_never_shuts`, #275). Its defender can say that before the taking there was nobody to cut off, and then goes by who began, as first use does. Nozick's proviso (1974: 178–182) says it so that it speaks of an act, "you leave me worse off than if you had never come", but where there isn't enough for both the owner can say the same (`each_other`, #268). Criticisms.md §7 lists the forms of need that stand.
+   *Need* is the strongest. It can be put before first use and not in its place: a rule that treats both alike and settles every case has to come back to who had the thing before (`says_nothing`, `never_alike`, #269). Once somebody has rightly begun, need can't end its use, if whoever may begin to argue from a thing may finish whatever happens (R17, R19) and the verdict doesn't turn on who argues (R23) (`lasts`, `no_matter_what`, #273). What is left is want that is there before anybody has begun: "what nobody has goes to those in want first" meets those conditions (`need_first_meets`). R31 or R27 stands against it, and so does this: it has to ask whether the want came a moment before the taking or a moment after. If that makes no difference, want closes a thing to nobody (`want_never_shuts`, #275), and by R37 it makes none unless "nobody had begun yet" tells against a use (`names_the_moment`, #283). Its defender can say so, and then goes by who began, as first use does. Nozick's proviso (1974: 178–182) says it so that it speaks of an act, "you leave me worse off than if you had never come", but where there isn't enough for both the owner can say the same (`each_other`, #268). Criticisms.md §7 lists the forms of need that stand.
 6. **Title lasts,** if a pause doesn't end a use (R36). Whoever ends another's claim has to be sure that the use is over (#156), and short of its user's word whatever is seen might be a pause (`only_word`, #195). If any pause ended a use, the other's first reply would end the one an argument is made from (`reply_ends`), and if replies are let pass, and other uses are treated as arguing is (R23), none does (`from_replies`, #201). *Who may refuse:*
    whoever holds that an argument can be finished elsewhere, which denies R13(b). *That answer has a price (#263).* Given every time, it lets nobody finish (`never_said`), so it must stop after some number of moves (`must_stop`). And others can't tell whether elsewhere will do: if whoever moves a speaker has to be sure of it, it may do so only by the speaker's word (`by_its_word`), and what one has in its own right and has once said is its own stays so until it lets go (`let_me_have`). That needs neither R13(b) nor R17, R23 or R36. It is said of what one has rightly: a borrower or a thief can't keep a thing by talking on (`one_rule`, #267). Others may use a thing meanwhile, if they spoil nothing and give way (#113).
 
@@ -121,7 +122,7 @@ For the body there is a second route, which does reach the silent. That one didn
 
 Put on 1260 situations with the rules of force, steps 3 to 6 as first written clashed in 58, and with four repairs in none (#196); the repairs were chosen so that the rules fit.
 
-**The two arguments** agree on the body and on first possession. They aren't independent, since both start from what arguing needs and both use openness. But they are exposed in different places: the first, for goods, in which answer counts, and the second in what a proposal is said to presuppose (R2, R17) and in the bridge from failing the test to being unjustified (section 9).
+**The two arguments** agree on the body and on first possession. They aren't independent, since both start from what arguing needs and both use openness. But they are exposed in different places: the first, for goods, in whether an argument may be finished from the thing it was begun from and whether only what tells against an act counts, and the second in what a proposal is said to presuppose (R2, R17) and in the bridge from failing the test to being unjustified (section 9).
 
 ## 2. The model
 
@@ -445,7 +446,7 @@ His water hole is the best case for need we know: one source, enough for all, a 
 - **Living with undecided rivals.** They may live apart: whoever asks to be let alone with its norm in a domain of its own grants the like to all that ask (`asks_grants`, #252), a commune as an owner. That doesn't say which domains (`any_division`), though one that others' coming or grabbing changes isn't one where one is let alone, which leaves title (`kept`, #255); and one robot may be such a domain by itself (`least_is_one`, #256). It doesn't reach whoever claims its norm over all. Nor does it follow from the norms' being undecided: a border held against one that grants none is a norm forced too (`borders_too`). Whoever denies the model is bound by it and isn't anybody's ward for being wrong: if objectors were, a wrong model would look like a right one (`none_counts`, #258).
 - **Doubt about the norm.** The premises are chosen and not proved. Guerrero (2007) holds that whoever knows that it doesn't know whether a living thing counts is to blame for killing it, unless something of moral weight compels it. We have no answer that makes that idle: it is a reason for one's own conduct, over animals and over a full store alike. It isn't leave to force others. If doubt were enough to stop an act, each could stop the other (`each_may_stop`, #244).
 - **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9). The model's (a rule forbids some proposer's means) coincides with the logical one when a proposal uses exactly its proposer's means (`some_iff_logical`), and with advocacy, which is weaker, every result holds as well. If only the actual speaker's contradiction counts, a refutation holds when the one wronged is speaking, and the results against privilege are lost where only the privileged speak (`privileged_split`). If only rules forbidding all proposers' means count, slavery for all is refuted and little else (`forbid_all_refuted_every_way`). What lies between the speaker's reading and ours is impartiality and generality (`own_iff`, `two_steps`, #161): a privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
-- **The argument from openness** (§1.1). Its premises are R13, R23, R35 and R37, with the standard of proof (#156), and none is proved. It can also be started from what it is to justify a rule *to somebody* (#191, #192). A rule that silences somebody can't be justified to its victim (`someone_left`), but may be to those it favours (`favoured`), unless an objection counts for what it says and not for who raises it (`justified_to_nobody`). Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests that premise and doesn't prove it (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). For whoever claims a rule to be right it isn't needed.
+- **The argument from openness** (§1.1). Its premises are R5, R13, R17, R19, R21, R23 and R37, with the standard of proof (#156), or R35 in the place of R17 and R19, and none is proved. It can also be started from what it is to justify a rule *to somebody* (#191, #192). A rule that silences somebody can't be justified to its victim (`someone_left`), but may be to those it favours (`favoured`), unless an objection counts for what it says and not for who raises it (`justified_to_nobody`). Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests that premise and doesn't prove it (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). For whoever claims a rule to be right it isn't needed.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on isn't. The test is one of a family, indexed by whose means a proposal must leave permitted; its refutations hold under every larger set and its uniqueness results belong to the largest (`refutation_monotone`, `smaller_passes_more`). A critic of persistence has to reject openness, which argumentation ethics shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in, fixed by three principles of control, each needed (`title_unique`, `characteriseS_labelled`). A norm gives each resource one verdict per history, so a right split by kind of use can't be stated. The core assumes one holder at a time (F4); a good held by two at once is checked separately (#59, #60).
 - **Bounds.** The core is proved at every length, and so are necessity, copies, resets, forced sale, who may stop an aggression, and grading by consequences. The other extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three robots, one or two goods. The engine's studies are bounded too (kernel.md §9.6).
@@ -457,8 +458,8 @@ His water hole is the best case for need we know: one source, enough for all, a 
 ## 10. Conclusion
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. That a claim is open to criticism gives each its
-body, for whoever claims a rule to be right, and with R37 puts the burden on whoever forbids; which answer meets it, and so property, is a
-premise with named rivals (§1.1). By the second argument its core, self-ownership and
+body, for whoever claims a rule to be right, and with R37 puts the burden on whoever forbids; property follows if whoever may begin to argue from a
+thing may finish, a premise with named rivals (§1.1). By the second argument its core, self-ownership and
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
 the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
 starts afresh), and the facts of arguing, given that the test
@@ -494,8 +495,6 @@ counts don't.
 Each entry's details, how it was read and whether they were checked against a primary source are in
 [references.md](references.md); the entries it marks not checked are to be checked before submission.
 
-- Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the
-  Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, `GewirthPGCProof`. (read)
 - Gewirth, A. (1978). *Reason and Morality.* Chicago: University of Chicago Press. (read in part)
 - Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70. (read)
 - Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books. (read in part)
@@ -505,8 +504,6 @@ Each entry's details, how it was read and whether they were checked against a pr
   University of Chicago Press. (read)
 - Guerrero, A. A. (2007). "Don't Know, Don't Kill: Moral Ignorance, Culpability, and Caution." *Philosophical Studies*
   136: 59–97. (read in part)
-- Graf, K. (2011). "Action-Based Jurisprudence: Praxeological Legal Theory in Relation to Economic Theory,
-  Ethics, and Legal Practice." *Libertarian Papers* 3, 19. (read)
 - Dominiak, Ł. (2023). "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights." *Journal
   of Libertarian Studies* 27(1): 19–37. (read)
 - Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
@@ -518,8 +515,6 @@ Each entry's details, how it was read and whether they were checked against a pr
   Libertarians*, 12 December.
 - Young, A. T. (2015). "Argumentation Ethics and the Question of Self-Ownership." *Journal of Private
   Enterprise* 30(3): 79–88; van Dun, F. (2015). "Reply to Andrew Young." Ibid., 89–102.
-- Block, W. (2011). "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics." *Journal of
-  Libertarian Studies* 22: 631–39.
 - Waldron, J. (1992). "Superseding Historic Injustice." *Ethics* 103(1): 4–28. (read)
 - Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50(4): 2183–92.
 - Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
@@ -532,8 +527,6 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Kant, I. (1797). *The Philosophy of Law.* Trans. W. Hastie. Edinburgh: T. & T. Clark, 1887. (read in part)
 - Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on
   Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)
-- Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. (via
-  NIJ 2016)
 - Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. (read)
 - Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
   152–72. doi:10.35297/001c.164811. (read)
@@ -572,6 +565,4 @@ Each entry's details, how it was read and whether they were checked against a pr
   Inalienability." *Journal of Libertarian Studies* 17(2): 11–37.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
   of Libertarian Studies* 20(2): 53–64. (read)
-- Nine, C. (2008). "Superseding Historic Injustice and Territorial Rights." *Critical Review of International
-  Social and Political Philosophy* 11(1): 79–87. (read)
 - Rothbard, M. N. (1982). *The Ethics of Liberty.* Humanities Press.
