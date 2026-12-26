@@ -283,6 +283,7 @@ on its own line.
 | Killing and not saving (#286) | R18, R20, R21, R31, R33 |
 | What may tell for an act (#287) | R7, R17, R19, R31, R37 |
 | #286 and #287 together (#288) | R5, R18, R21, R31 |
+| Where a harm comes from (#289) | R5, R7″, R15, R21, R27, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -600,6 +601,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #286 | result | Killing and not saving |
 | #287 | result | What may tell for an act |
 | #288 | result | #286 and #287 together |
+| #289 | result | Where a harm comes from |
 
 ## The dependencies
 
@@ -867,6 +869,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #286 | used by | R18 + R20 + R21 + R31 + R33 | `nobody_safe`, `by_its_means`, `turns_on_whose`, `a_wave` |
 | #287 | used by | R7 + R17 + R19 + R31 + R37 | `own_loss`, `gain_takes`, `begun_only` |
 | #288 | used by | R5 + R18 + R21 + R31 | `whatever_brought`, `adrift_only` |
+| #289 | used by | R5 + R7″ + R15 + R21 + R27 + R31 | `adds_nothing`, `natures_estate`, `not_a_drone`, `keeper_of_all`, `only_rightful`, `no_better_than_robbed`, `bring_back` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

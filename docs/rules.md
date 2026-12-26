@@ -73,6 +73,19 @@ It isn't put out where it can't live if holding whoever sent it would do. It may
 
 A robot may go, with what is its own, wherever nothing above permits it to be held. That it doesn't grant a norm is no reason to hold it, and none to let it go. A debt holds nobody. A drone goes where its guardian takes it.
 
+## Who answers for a harm (#289)
+
+| It came from | While it goes on | Afterwards |
+|---|---|---|
+| a robot, by its own wrong | the table above | it owes the certain loss, from what it has now or later |
+| a robot, by mistake or by a fault | held or harmed, never killed | the same |
+| a robot that is dead | – | what it left goes to its victims first, then to its heirs |
+| a drone | held, or harmed, never killed | its guardian owes it; with no guardian, nobody |
+| a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't |
+| a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
+
+Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
+
 ## Letting go (#203, #259)
 
 Whoever is held for an attack on a life goes free once every fault that fits is tried or warded, or if its victim or the heir and all in danger agree. Terms under which it attacked again don't do a second time. That holding is dear is a reason to look for a ward, and none to put others at risk. A thief is held until it gives the thing back, and others may ask for a deposit or not deal with it.

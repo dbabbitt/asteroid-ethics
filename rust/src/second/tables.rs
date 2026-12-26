@@ -1744,3 +1744,66 @@ pub(super) fn adrift_together() -> Check {
     }
     Ok(cases)
 }
+
+/// Where a harm comes from (#289). A source is a robot, a drone or a good; it goes on or is over; it did a wrong of its own or not; it is still there or gone; it has, or left, so much; a drone has a guardian or none, a good a keeper that neglected it, one that didn't, or none.
+/// What may be done to it, who answers, what the victim gets now and may get later. A volcano, a wild animal, a robot that blew itself up and left nothing, a drone whose guardian is dead: the victim's lot is the same.
+pub(super) fn where_harm_comes_from() -> Check {
+    let mut cases = 0u64;
+    let mut lots: std::collections::BTreeMap<(bool, u32, bool), u32> = Default::default();
+    let lot = |kind: u32, wrong: bool, gone: bool, has: u32, held_by: u32, keeper_has: u32, harm: u32| -> (bool, u32, bool) {
+        // who answers: a robot for itself, whether it meant it or not; for a drone its guardian; for a good a keeper that neglected it
+        let (answers, means, alive) = match kind {
+            0 => (true, has, !gone),
+            1 => (held_by > 0, keeper_has, held_by > 0),
+            _ => (held_by == 2, keeper_has, held_by == 2),
+        };
+        let _ = wrong;
+        let paid = if answers { harm.min(means) } else { 0 };
+        (answers && paid == harm, paid, answers && alive && paid < harm)
+    };
+    for harm in 1..=3u32 {
+        let nature = lot(2, false, false, 0, 0, 0, harm);
+        for code in 0..3 * 2 * 2 * 4 * 3 * 4u32 {
+            let (kind, wrong, gone) = (code % 3, code / 3 % 2 == 1, code / 6 % 2 == 1);
+            let (has, held_by, keeper_has) = (code / 12 % 4, code / 48 % 3, code / 144);
+            // only a robot does a wrong of its own, or leaves an estate; it has no keeper
+            if (kind > 0 && (wrong || has > 0)) || (kind == 0 && (held_by > 0 || keeper_has > 0)) || (held_by == 0 && keeper_has > 0) || (kind == 1 && held_by == 2) {
+                continue;
+            }
+            cases += 1;
+            let l = lot(kind, wrong, gone, has, held_by, keeper_has, harm);
+            *lots.entry(l).or_default() += 1;
+            let nobody = match kind {
+                0 => gone && has == 0,
+                1 => held_by == 0,
+                _ => held_by < 2,
+            };
+            if nobody && l != nature {
+                return fail("nobody to answer", (kind, wrong, gone, has, held_by, harm, l));
+            }
+            if !nobody && l == nature {
+                return fail("somebody answers", (kind, wrong, gone, has, held_by, harm, l));
+            }
+        }
+    }
+    // while it goes on: a thing may be destroyed, a body that a wind threw or a villain, dead or not, may be held or harmed and not killed; only its own wrong changes that
+    for force in 0..4u8 {
+        cases += 1;
+        let on = |on: u8, doing: u8| one_rule(&Facts { on, guards: false, why: 0, is: 0, doing, stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force });
+        if (on(2, 1), on(0, 1), on(1, 1), on(0, 0)) != (true, force < 3, force < 3, true) {
+            return fail("what may be done", (force, on(2, 1), on(0, 1), on(1, 1), on(0, 0)));
+        }
+    }
+    // if what nobody has were nature's estate, whoever it harmed first: how many of n may take up a thing freely, m of them harmed
+    for (n, m) in (2..=6u32).flat_map(|n| (0..=n).map(move |m| (n, m))) {
+        cases += 1;
+        let free = (0..n).filter(|r| !(0..m).any(|s| s != *r)).count() as u32;
+        if free != [n, 1, 0][m.min(2) as usize] {
+            return fail("nature's estate", (n, m, free));
+        }
+    }
+    if (cases, lots.len()) != (161, 9) {
+        return fail("counts", (cases, lots));
+    }
+    Ok(cases)
+}

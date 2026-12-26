@@ -50,7 +50,7 @@ The older road, from the self-application test, asks for these in their place:
 | R12 | lapsed claims leave no trace | "the first binds, then the later one wins" (`fresh_start_needed`) |
 | R17 | proposals are counted as acts | a thing for a set time (`term_ends`) |
 | R19 | what is permitted may not be stopped | permissions without claims (`liberty_without_claim`) |
-| R21 | a forbidden act settles nothing | present possession (`settled_needed`) |
+| R21 | a forbidden act settles nothing (with half of R31: only a permitted act changes whose a thing is, `only_rightful`, #289) | present possession (`settled_needed`) |
 | R27 | openness yields only to security | nobody may take up what nobody has used (`none_rival`) |
 
 ## 4. Refusable: force, guardians, and what counts as using a body

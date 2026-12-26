@@ -23092,3 +23092,38 @@ theorem adrift_only (leave worse taker needed put : Prop) (guest : leave → ¬ 
   ⟨fun p => ⟨Classical.byContradiction fun n => idle n p, fun l => guest l p, fun w => harm w p, fun t => over t p⟩, fun h => back h.1 h.2.1 h.2.2.1 h.2.2.2⟩
 
 end AE.Washed
+
+namespace AE.Nature
+
+/-- What a victim gets from those that answer to it: of each, no more than is owed and no more than it has. -/
+def gets : List (Nat × Nat) → Nat
+  | [] => 0
+  | (owed, has) :: rest => min owed has + gets rest
+
+/-- To count nature, or a dead robot that left nothing, among those that answer changes nothing for the victim. -/
+theorem adds_nothing (l : List (Nat × Nat)) (owed : Nat) : gets ((owed, 0) :: l) = gets l := by simp [gets]
+
+/-- But if what nobody has were nature's estate, whoever it has harmed would come first there, and a thing nobody has would be open to nobody else. -/
+theorem natures_estate {R T : Type} (claim : R → Prop) (may : R → T → Prop) (first : ∀ t r s, claim s → s ≠ r → ¬ may r t) (all : ∀ r, ∃ s, s ≠ r ∧ claim s) : ∀ r t, ¬ may r t :=
+  fun r t => (all r).elim fun s h => first t r s h.2 h.1
+
+/-- Nor is it a drone: what may be destroyed to save somebody isn't one. -/
+theorem not_a_drone {X : Type} (drone destroy : X → Prop) (spared : ∀ x, drone x → ¬ destroy x) (storm : X) (may : destroy storm) : ¬ drone storm := fun d => spared storm d may
+
+/-- If whoever uses a part of nature answered for all of it, everybody would answer for every disaster. -/
+theorem keeper_of_all {R D : Type} (uses : R → Prop) (answers : R → D → Prop) (whole : ∀ r d, uses r → answers r d) (breathes : ∀ r, uses r) : ∀ r d, answers r d := fun r d => whole r d (breathes r)
+
+/-- "Only a permitted act changes whose a thing is" says at once that no event does (R31) and no wrong does (R21). -/
+theorem only_rightful {E : Type} (changes act permitted : E → Prop) : (∀ e, changes e → act e ∧ permitted e) ↔ (∀ e, ¬ act e → ¬ changes e) ∧ (∀ e, act e → ¬ permitted e → ¬ changes e) :=
+  ⟨fun h => ⟨fun e n c => n (h e c).1, fun e _ n c => n (h e c).2⟩, fun h e c =>
+    have a : act e := Classical.byContradiction fun n => h.1 e n c
+    ⟨a, Classical.byContradiction fun n => h.2 e a n c⟩⟩
+
+/-- Whoever was robbed has no claim on a stranger; if what struck somebody makes no difference to strangers, nor has whoever a drought struck. -/
+theorem no_better_than_robbed {R B : Type} (claim : R → B → Prop) (robbery drought : B) (none : ∀ s, ¬ claim s robbery) (same : ∀ s, claim s robbery ↔ claim s drought) : ∀ s, ¬ claim s drought :=
+  fun s c => none s ((same s).mpr c)
+
+/-- If a wrongdoer that has to be made to pay owes the loss alone, whoever made it pay is left with less. -/
+theorem bring_back (loss cost paid : Nat) (alone : paid = loss) (some_cost : 0 < cost) : paid < loss + cost := by omega
+
+end AE.Nature

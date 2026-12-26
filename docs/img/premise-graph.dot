@@ -312,6 +312,7 @@ digraph premises {
   "#286" [fillcolor="#dddddd", color="#555555", label=<<b>#286</b><br/>Killing and not saving>];
   "#287" [fillcolor="#dddddd", color="#555555", label=<<b>#287</b><br/>What may tell<br/>for an act>];
   "#288" [fillcolor="#dddddd", color="#555555", label=<<b>#288</b><br/>#286 and #287 together>];
+  "#289" [fillcolor="#dddddd", color="#555555", label=<<b>#289</b><br/>Where a harm<br/>comes from>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1996,6 +1997,14 @@ digraph premises {
   "R21" -> j259 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j259 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j259 -> "#288" [color="#2b62b5", penwidth=1.3];
+  j260 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7″" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R27" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j260 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j260 -> "#289" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
