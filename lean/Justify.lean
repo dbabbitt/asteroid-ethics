@@ -23157,3 +23157,24 @@ theorem capped_may_ruin (n cap : Nat) (some_loss : 0 < cap) : ∃ t, store n cap
   exact ⟨n, by rw [h]; exact Nat.sub_eq_zero_of_le (Nat.le_mul_of_pos_right n some_loss)⟩
 
 end AE.Foresight
+
+namespace AE.Fetched
+
+/-- What each claim gets out of what there is, in turn. -/
+def turns : Nat → List Nat → List Nat
+  | _, [] => []
+  | has, c :: rest => min c has :: turns (has - c) rest
+
+/-- A cost that is claimed after the losses takes nothing from any of them. -/
+theorem last_costs_nobody (losses : List Nat) (cost : Nat) : ∀ has, (turns has (losses ++ [cost])).take losses.length = turns has losses := by
+  induction losses with
+  | nil => intro has; simp [turns]
+  | cons c rest ih => intro has; simp [turns, ih]
+
+/-- Claimed before an earlier victim's loss, it does. -/
+theorem first_costs_somebody : turns 1 [1, 1] = [1, 0] ∧ turns 1 [1] = [1] := ⟨rfl, rfl⟩
+
+/-- Whoever sees what will come and acts through what can't tell, a hand or the weather, chose it; whoever only could have asked didn't. -/
+theorem not_chosen {A : Type} (saw asked chose : A → Prop) (choosing : ∀ a, chose a → saw a) (a : A) (_ : asked a) (blind : ¬ saw a) : ¬ chose a := fun c => blind (choosing a c)
+
+end AE.Fetched

@@ -285,6 +285,7 @@ on its own line.
 | #286 and #287 together (#288) | R5, R18, R21, R31 |
 | Where a harm comes from (#289) | R5, R7″, R15, R21, R27, R31 |
 | What one could tell (#290) | R7″, R20, R25, R31 |
+| #288–#290 together (#291) | R5, R7″, R15, R21, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -604,6 +605,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #288 | result | #286 and #287 together |
 | #289 | result | Where a harm comes from |
 | #290 | result | What one could tell |
+| #291 | result | #288–#290 together |
 
 ## The dependencies
 
@@ -873,6 +875,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #288 | used by | R5 + R18 + R21 + R31 | `whatever_brought`, `adrift_only` |
 | #289 | used by | R5 + R7″ + R15 + R21 + R27 + R31 | `adds_nothing`, `natures_estate`, `not_a_drone`, `keeper_of_all`, `only_rightful`, `no_better_than_robbed`, `bring_back` |
 | #290 | used by | R7″ + R20 + R25 + R31 | `dull_goes_free`, `told_can_tell`, `more_than_one_can`, `every_part`, `capped_may_ruin` |
+| #291 | used by | R5 + R7″ + R15 + R21 + R25 + R31 | `last_costs_nobody`, `first_costs_somebody`, `not_chosen` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -1807,3 +1807,80 @@ pub(super) fn where_harm_comes_from() -> Check {
     }
     Ok(cases)
 }
+
+/// #288 to #290, and the readings confirmed with them, among the earlier rules (#291). Somebody's act harms another: by using its thing, by its own thing directly, or by way of what nobody has. It saw that coming, was told, would have been told had it asked, or nobody could tell. The harm still goes on
+/// or is over, a life is at stake or not; it refused to pay what was surely owed or not. Asked: does it owe the loss, does it owe what fetching it cost, may it be killed where nothing less would do?
+pub(super) fn answers_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0u64, 0u32);
+    for code in 0..3 * 4 * 2 * 2 * 2 * 3u32 {
+        let (path, sees, on) = (code % 3, code / 3 % 4, code / 12 % 2 == 1);
+        let (life, refused, asked) = (code / 24 % 2 == 1, code / 48 % 2 == 1, code / 96);
+        cases += 1;
+        let (by_nature, could, saw) = (path == 2, sees < 3, sees < 2);
+        let owes = !by_nature || could;
+        let one = match asked {
+            0 => owes,
+            1 => owes && refused,
+            _ => on && life && saw,
+        };
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            match asked {
+                0 => {
+                    // whoever causes a harm owes it, knowing or not; but nobody for what it could not tell
+                    if !by_nature || !mended {
+                        says.push((115, true));
+                    }
+                    if by_nature {
+                        says.push((290, could));
+                    }
+                    if !could && !mended && !by_nature {
+                        says.push((155, false));
+                    }
+                }
+                1 => {
+                    says.push((289, owes && refused));
+                    // the loss and no more
+                    if !mended && owes && refused {
+                        says.push((115, false));
+                    }
+                }
+                _ => {
+                    if on && life {
+                        says.push((162, saw));
+                        // it could have told: so it is its own wrong?
+                        if !mended && sees == 2 {
+                            says.push((290, true));
+                        }
+                    } else {
+                        says.push((164, false));
+                    }
+                }
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule", (path, sees, on, life, refused, asked, says));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (asked, a.0, b.0))));
+            }
+        }
+    }
+    // who is paid first, where there isn't enough: up to two victims and what fetching the first one's loss cost
+    let mut hit = [0u32; 2];
+    for (has, first, second, cost) in (0..4 * 3 * 3 * 3u32).map(|c| (c % 4, 1 + c / 4 % 3, 1 + c / 12 % 3, 1 + c / 36)) {
+        cases += 1;
+        let alone = second.min(has.saturating_sub(first));
+        // the cost beside the first victim's loss, or in its own turn
+        for (at, before) in [(0, first + cost), (1, first)] {
+            hit[at] += u32::from(second.min(has.saturating_sub(before)) < alone);
+        }
+    }
+    let pairs: Vec<_> = clashes.iter().copied().collect();
+    if (cases, clashing, hit) != (396, 74, [26, 0]) || pairs != [(0, 115, 155), (0, 115, 290), (1, 289, 115), (2, 290, 162)] {
+        return fail("which rules clash", (cases, clashing, clashes, hit));
+    }
+    Ok(cases)
+}
