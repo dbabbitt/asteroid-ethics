@@ -92,7 +92,7 @@ second half of the project: a coordination kernel whose acts are proved just.
 
 ### 1.1 The argument from openness
 
-This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
+This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length, and leads for goods with the premises of #279 (that whoever begins may finish) where step 5 here has the answer that counts. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
 
 1. **A claim is open to criticism.** Whoever says that a rule is *right*, and not only that it suits it, makes a claim, and relies on its errors coming to light. We take that to mean that the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed (R13(a), #202). Somebody may have
    an objection that nobody else has: what was done to it, what it saw, whether it agrees. All of them come out, whatever they are, exactly if everyone is heard (`everyone_needed`). So the master, who may speak, still can't claim that slavery is right. *Who may refuse:* whoever holds that it is enough to answer what

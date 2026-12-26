@@ -40,7 +40,7 @@ R33 or R38 alone gives everybody its body, asleep or awake. The first part of R1
 | R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212). For whoever asks to be let alone with what it has it follows, but for need at the first taking (`let_alone_title`, #262). Whoever grants that one who rightly begins may finish whatever happens can refuse it only by refusing R5, R21 or R23, or by saying that the moment at which want came decides (`only_title`, #279) |
 | R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`). If that is to forbid what nothing tells against, it forbids every idle act (`one_idle_act`, #270) |
 
-These six carry lasting title on the road from objections ([paper-short.md](paper-short.md)). R35 holds most of it, R31 included. Two results since take some of its weight off: whoever asks to be let alone in a domain asks for
+These six carry lasting title on the road from objections as [paper.md](paper.md) has it. R35 holds most of it, R31 included. *The short paper goes another way now* ([paper-short.md](paper-short.md) §4): R17 and R19, that whoever begins to argue from a thing may finish it there, with R5, R21, R23 and that the moment of a taking decides nothing (`only_title`, #279), and neither R31 nor R35. Two results since take some of its weight off: whoever asks to be let alone in a domain asks for
 title (`kept`, #255), and every start that needs a count uses first use until the count is done (`no_day`, #260).
 
 The older road, from the self-application test, asks for these in their place:

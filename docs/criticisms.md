@@ -694,7 +694,7 @@ move from robots to people is an inventory of differences, not a proof ([§11](j
 **The best reply.** Formalising forces every premise into the open, and it has exposed errors, this page's among them. That is a real
 gain in clarity, not in support.
 
-**What would settle it.** Lead with the handful of premises, and mention the number of theorems last. The short paper now does: five premises carry it, each with the rival left if it goes.
+**What would settle it.** Lead with the handful of premises, and mention the number of theorems last. The short paper now does: four premises carry it, each with the rival left if it goes.
 
 ### 11. One author chose the premises, the rivals and the labels
 
