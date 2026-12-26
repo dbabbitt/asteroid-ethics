@@ -23501,3 +23501,21 @@ theorem room_for_all (grows : Nat) (come : List Nat) : AE.Smoke.lit (grows + 1) 
   Nat.le_of_lt_succ (AE.Smoke.never_reached (grows + 1) (Nat.succ_pos _) come)
 
 end AE.Lake
+
+namespace AE.SidesChange
+
+/-- What those that force save is what the others pay. So if everybody has every side equally often, all come out alike, and each has lost its part of what the force cost. -/
+theorem in_turns (all each saved paid force : Int) (somebody : 0 < all) (same : saved = paid) (some_force : 0 < force) (alike : all * each = saved - paid - force) : each < 0 := by
+  refine Int.not_le.mp fun h => ?_
+  have := Int.mul_nonneg (Int.le_of_lt somebody) h
+  omega
+
+/-- And if force costs nothing, nobody has lost anything by the turns, so the turns hold nobody off. -/
+theorem free_force (all each saved paid : Int) (somebody : 0 < all) (same : saved = paid) (alike : all * each = saved - paid) : each = 0 := by
+  have h : all * each = 0 := by omega
+  exact (Int.mul_eq_zero.mp h).resolve_left (by omega)
+
+/-- Whoever is always on the stronger side gains each time, and all together. -/
+theorem same_side (times gain : Int) (some_times : 0 < times) (some_gain : 0 < gain) : 0 < times * gain := Int.mul_pos some_times some_gain
+
+end AE.SidesChange

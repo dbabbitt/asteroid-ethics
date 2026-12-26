@@ -2166,3 +2166,40 @@ pub(super) fn the_lake() -> Check {
     }
     Ok(cases)
 }
+
+/// De Jasay's story where the same robots meet again and again (#303). Three to six robots; at each matter more than half of them make the rest pay a share, so that their own shares fall, and that costs each of them some force.
+/// *In turns*: every group of that size has its turn once. Checked by adding it all up: nobody gains, and each loses what the force cost it. *Always the same side*: it gains each time, if force is cheap.
+/// *And if they break off with whoever begins?* Each lets the others be as long as nobody has forced anyone. Whoever begins gains once; after that all do it in turns, and the wronged no longer deal with it. Counted: the cases in which beginning pays once, and of these the ones in which it is held off by the turns alone, and by the turns with not dealing.
+pub(super) fn again_and_again() -> Check {
+    let (mut cases, mut tempting, mut by_turns, mut by_not_dealing) = (0u64, 0u32, 0u32, 0u32);
+    for (all, cost, force, lost_dealing, later) in (3..=6i32).flat_map(|n| (1..=4).flat_map(move |c| (0..=4).flat_map(move |f| (0..=3).flat_map(move |d| [1, 3, 9, 27].map(move |r| (n, c * 60, f * 2, d * 2, r)))))) {
+        for side in all / 2 + 1..all {
+            cases += 1;
+            let gain = cost / side - cost / all - force;
+            let groups: Vec<u32> = (0..1u32 << all).filter(|g| g.count_ones() as i32 == side).collect();
+            let sums: Vec<i32> = (0..all).map(|p| groups.iter().map(|g| if g >> p & 1 == 1 { gain } else { -cost / all }).sum()).collect();
+            let turns_forcing = groups.iter().filter(|g| *g & 1 == 1).count() as i32;
+            if sums.iter().any(|s| *s != -force * turns_forcing) {
+                return fail("in turns nobody gains", (all, side, cost, force, sums));
+            }
+            if gain <= 0 {
+                continue;
+            }
+            tempting += 1;
+            // What it loses at each later matter, times the number of groups.
+            let each = force * turns_forcing;
+            let count = groups.len() as i32;
+            let turns = gain * count <= later * each;
+            let dealing = gain * count <= later * (each + lost_dealing * count);
+            by_turns += u32::from(turns);
+            by_not_dealing += u32::from(dealing);
+            if force == 0 && turns {
+                return fail("cheap force holds nobody off", (all, side, cost));
+            }
+        }
+    }
+    if (cases, tempting, by_turns, by_not_dealing) != (1920, 1600, 772, 1110) {
+        return fail("counts", (cases, tempting, by_turns, by_not_dealing));
+    }
+    Ok(cases)
+}
