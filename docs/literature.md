@@ -1383,7 +1383,7 @@ What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Lock
 | SR1 | Each owns itself and an equal share of natural things; whoever takes more owes the rest to all, as a rent to a fund | 194–196 | A | **consistent, an equal start** (#212): it takes a count of who shares, and until that is done first use holds (`no_day`, #260) |
 | SR2 | Mack: whoever comes later shares in what those before it made of the thing, and each newcomer lowers what everybody has. And why should bodies be one pool and things another? | 196–197 | B | **the first is `arrival_lowers`** (#211). **The second has an answer here**: about a thing it can be said "elsewhere", about a body it can't (#201, #263) |
 
-## Alliances and hostages: Schelling (1960) and Olson (1965)
+## Alliances and hostages: Schelling (1960), Olson (1965) and Williamson (1983)
 
 Read on 26 December 2026 for #261 and #271, and only in part. Schelling, *The Strategy of Conflict*: the passages on hostages, trust and commitment in chapters 1, 5 and 6; pages are those of the edition in hand (Pickle Partners, 2015). Olson, *The Logic of Collective Action*: pp. 22–28 and 48–50.
 
@@ -1394,6 +1394,16 @@ Read on 26 December 2026 for #261 and #271, and only in part. Schelling, *The St
 | SG3 | Trust often comes from a dealing that goes on, where cheating once would cost what later agreements are worth; and one big deal can be cut into small steps | 158–159 | A | **an easier way than a deposit where two meet again.** #271 has one meeting, and #158 covers names |
 | OL1 | In a large group nobody pays for what all will get, unless it is made to or gets something for itself; a small one may manage, if one member gains enough to pay for all | 48–50 | A | **`stays_home` and `deposit_brings`** (#261), and the case #261 leaves out: one that gains enough by itself comes in any case |
 | OL2 | Even small groups bring too little, and the more a member gains the more of the burden it bears | 27–28 | B | **granted**: members of an alliance needn't be alike, and #261 takes them to be. It makes alliances weaker and nobody's right greater |
+
+Williamson, "Credible Commitments: Using Hostages to Support Exchange", *American Economic Review* 73(4) (1983): 519–540. Read in full on 26 December 2026, from a scan. His hostage is anything that somebody loses by backing out of a deal.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| WI1 | Courts are only one way to hold people to a deal, and often not the best. Most disputes are settled by the parties, and hostages in this wide sense are common in trade | 519–521, 537 | B | **agrees with #158 and #271**: no power over all is needed for a deposit to work. It is about what serves both, and gives no norm |
+| WI2 | Whoever puts down a hostage gets better terms than one that won't, since the other then dares to invest in the deal. Nobody can "have their cake (low price) and eat it too (no hostage)" | 524–525, 537–538 | A | **not in the model**: #158 has it that a stranger without a name has to leave a deposit, and not what it saves by that |
+| WI3 | Whoever keeps the hostage may bring about the breach so as to keep it. So for a mere test of good faith one had better give what is worth little to the keeper: the king with two daughters whom he loves alike gives the ugly one | 526–527 | B | **a danger that #271 lacked.** Its condition points the same way: a pledge worth more to its owner than to its keeper (`pledged`). Added there |
+| WI4 | The cure is that both are exposed. Each invests in what is worth much only while the dealing goes on, and keeps it; such hostages are "never exchanged" | 528, 532 | B | **a deposit without a keeper**, which goes some way with #271 (4), where the question was who keeps the keeper honest. Added there |
+| WI5 | That the stronger demands a hostage looks like an arbitrary use of power. One has to look at the whole deal, from before it was made; he cites Nozick on how a thing came about | 538, fn. 40 | B | **agrees**: what was agreed to is judged as it was agreed, and refusing to deal without a pledge is permitted (#221) |
 
 ## Habermas, *Moral Consciousness and Communicative Action* (1990)
 
@@ -1407,6 +1417,18 @@ Trans. C. Lenhardt and S. W. Nicholsen. Read on 26 December 2026 for #265: pp. 8
 | HB9 | Gewirth's concept of action gives necessary goods, not a *right* to them | 101 | A | **agrees** with GE3 and RM17 |
 
 What it adds: he sees the way out, and closes it with a fact about how people live. The model leaves it open and says where it leads.
+
+## Lotz, "Feinberg, Mills, and the Child's Right to an Open Future" (2006)
+
+*Journal of Social Philosophy* 37(4): 537–551. Read in full on 26 December 2026. It defends Feinberg's "The Child's Right to an Open Future" (1980) against Claudia Mills. Neither of these is in hand: what is said of them here is as Lotz reports it.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| LZ1 | Feinberg: some rights are held in trust for the adult a child will be. They are broken *now* by what makes sure that "certain key options will already be closed to him" then | 538–539 | A | **the same shape as ours, and wider**: a drone is protected for what it will be (R8), against what can't be made good (#187). What counts for us is its body, its life and its ability to argue, and not its options |
+| LZ2 | Mills: one can't bring up a child without steering it, there is no neutral setting, and options "close every day" | 540–541 | B | **a reason for our narrower line**: if every closed option were a wrong, everything a guardian does would be one. Under #187 there is always something it may choose (`never_stuck`) |
+| LZ3 | Parents may not cut a child off on purpose from other ways of life, and have to let influences reach it | 541, 543 | C | **asks more.** Ours may not bar others from bringing it to *arguing* where that costs nothing (#274). A guardian that raises it in one creed and tells it of no other, and lets it learn to argue all the same, does no wrong here. A consequence, and a hard one |
+| LZ4 | And they have to do something for it, as far as they can: teach it to look for facts, to reflect and to decide, and give it an adequate range of choices, not the largest | 546–547 | C | **asks more**, as Gewirth and Otsuka do (RM24, OK7–OK10). A guardian here owes operation without lasting loss, and no more (#155, #187) |
+| LZ5 | Schapiro: a child comes to govern itself in one field after another, and in a field that it has mastered its parents may no longer rule it | 547–548 | C | **#272 has the growth and not the right**: what a guardian leaves to a drone is by leave until it can argue (`by_leave`). Then it is whole and at once |
 
 ## Kukathas, *The Liberal Archipelago* (2003)
 
@@ -1519,10 +1541,10 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 - *Rival norms side by side, and leaving (#252, #256):* **Beran, "A Liberal Theory of Secession" (*Political Studies*, 1984)**; Buchanan, *Secession* (1991).
 - *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched)**; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
-- *Alliances (#261, #266, #271):* **Williamson, "Credible Commitments: Using Hostages to Support Exchange" (*American Economic Review*, 1983)**; de Jasay, *Social Contract, Free Ride* (1989).
+- *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Parfit, "Justifiability to Each Person" (2003).
 - *What morals are ([common.md](../inquiry/common.md)):* Mackie, *Ethics* (1977), chapter 1; Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
-- *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980); Archard, *Children: Rights and Childhood*.
+- *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
 In hand and still to read: Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above: of these, 35–44 on animals, 88–101 and 110–125 are the ones that bear on us); Otsuka (2003), the rest; Schelling, Olson and Joyce, all but the pages named; Hume, *Treatise* 3.2.1 and 3.2.4–6; Locke, chapters 7 (§§77–86), 8 (§§95–118) and 9 (§§128–131); Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
