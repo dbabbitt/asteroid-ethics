@@ -1151,3 +1151,39 @@ pub(super) fn who_may_lose() -> Check {
     }
     Ok(cases)
 }
+
+/// Small losses, over and over (#296). Two to four robots; each comes into danger from the others, none of whom does wrong, up to three times. Each time every other one may be made to lose a little (1 to 3) to save the one in danger much (1 to 8), as #249 has it: no one more than is saved.
+/// Who has lost more in the end than it was saved? Would all have gained by adding up (#251)? And if every loss is paid by whoever is saved, does anybody but that one ever end with less?
+pub(super) fn over_and_over() -> Check {
+    let (mut cases, mut all_worse, mut barred_against_some) = (0u64, 0u32, 0u32);
+    for (n, code, small, much) in (2..=4u32).flat_map(|n| (1..4u32.pow(n)).flat_map(move |c| (1..=3u32).flat_map(move |s| (s..=8).map(move |b| (n, c, s, b))))) {
+        cases += 1;
+        let turns: Vec<u32> = (0..n).map(|i| code / 4u32.pow(i) % 4).collect();
+        let all: u32 = turns.iter().sum();
+        // each time, what the others lose together against what is saved
+        let adds_up = (n - 1) * small <= much;
+        let ends = |i: usize| (turns[i] * much) as i64 - ((all - turns[i]) * small) as i64;
+        let worse = (0..n as usize).filter(|i| ends(*i) < 0).count() as u32;
+        if worse == n {
+            all_worse += 1;
+            // then a rule that adds up would have barred every one of these acts,
+            if adds_up {
+                return fail("all worse off, though each act saved more than it cost", (turns, small, much));
+            }
+        }
+        if !adds_up && worse < n {
+            barred_against_some += 1;
+        }
+        // paid: the one saved pays each other one its loss, and does it only if it still gains
+        for i in 0..n as usize {
+            let gains = much as i64 - ((n - 1) * small) as i64;
+            if (gains >= 0) != adds_up {
+                return fail("paid, and not the sum", (i, small, much));
+            }
+        }
+    }
+    if (cases, all_worse, barred_against_some) != (6993, 799, 2639) {
+        return fail("counts", (cases, all_worse, barred_against_some));
+    }
+    Ok(cases)
+}

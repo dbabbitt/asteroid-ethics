@@ -23266,3 +23266,31 @@ theorem sham {E O : Type} (looks : E → O) (opens : E → Prop) (tell : ∀ e f
   fun h => own_making ((tell real agreed same).mp h)
 
 end AE.Bystander
+
+namespace AE.EachInTurn
+
+/-- What one loses over `n` turns, `m` each time. -/
+def over (m : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => over m n + m
+
+theorem over_is (m n : Nat) : over m n = n * m := by
+  induction n with
+  | zero => simp [over]
+  | succ n ih => simp [over, ih, Nat.succ_mul]
+
+/-- However small the loss, and though each time it is no more than what is saved, there is a number of turns after which one has lost more than it was ever saved. -/
+theorem enough_turns (m saved : Nat) (some_loss : 0 < m) (_each : m ≤ saved) : ∃ n, saved < over m n :=
+  ⟨saved + 1, by rw [over_is]; exact Nat.lt_of_lt_of_le (Nat.lt_succ_self saved) (Nat.le_mul_of_pos_right _ some_loss)⟩
+
+/-- Where the losses can be paid and are, nobody touched has lost, and whoever is saved gains by it exactly if all the losses together are no more than what it saves. -/
+theorem paid_adds_up (m n saved : Nat) : over m n ≤ saved ↔ n * m ≤ saved := by rw [over_is]
+
+/-- One whose turn it is every time never has to give up anything for another. So whoever is always the one in danger gains nothing by a rule that adds up, and has no reason to agree to it. -/
+theorem always_the_same (m saved turns mine : Nat) (all_mine : mine = turns) : ¬ mine * saved < over m (turns - mine) := by
+  subst all_mine; simp [over]
+
+/-- Whoever has agreed is bound and whoever hasn't isn't: that all would be better off, if all agreed, binds nobody by itself. -/
+theorem would_have {R : Type} (agreed would bound : R → Prop) (by_word : ∀ r, bound r → agreed r) (r : R) (_w : would r) (no : ¬ agreed r) : ¬ bound r := fun b => no (by_word r b)
+
+end AE.EachInTurn
