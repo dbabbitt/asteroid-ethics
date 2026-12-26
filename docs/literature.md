@@ -1537,6 +1537,42 @@ Read on 26 December 2026 in part: pp. 211–217 and 229–244 (chapters 9 and 10
 | CO7 | Is it too vague who owns what in owning oneself? No: take the fullest right that everybody can have at once. So my fist stops at your nose | 213–215 | A | **agrees**, and is near to #194: forbid nothing idly, and the same for all |
 | CO8 | Kant: a person can't own itself, being no thing. But that only things can be owned is just what is in question | 211–212 | A | **agrees**; and nothing here needs the word "own", only who may decide |
 
+## M. Taylor, *The Possibility of Cooperation* (1987)
+
+Read on 26 December 2026 in part, for #299 and #303: pp. 81–87, 92–94 and 165–170.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| TA1 | Where the same people meet again and again, all may go on giving their part without being made to, each as long as the others do, if what comes later counts enough for them | 82, 85–87 | A | **the help that #299 lacked**, and #303 tests it against force instead of against riding free |
+| TA2 | Some may keep it up among themselves though the rest never give anything | 82, 92–93 | A | **bears on the price of #299**: that some ride free needn't end it |
+| TA3 | But then each would rather be one of the rest, and who gives in first can't be told | 93 | A | **agrees**: what nobody owes nobody can be told off for leaving to others (#155) |
+| TA4 | The state has broken up the small communities in which people could do without it, and so makes itself needed | 167–168 | E | history, and not ours to judge. It fits #303: with the same people about, and dealings to lose, force is held off more often |
+| TA5 | Like a drug: the more one has of it, the less people do for each other of themselves, and the more one needs it | 168–170 | E | he offers it as a suggestion. Nothing here rests on it |
+
+## Epstein, "A Theory of Strict Liability" (1973)
+
+Read on 26 December 2026 in part, for #115, #123 and #297: *Journal of Legal Studies* 2: 160–162, 165–167, 177–178, 186–187 and 191–193.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| EP1 | "But for" is no test of who caused a harm. *A* sets the alarm an hour early and goes for a drive; *B* sees it, is excited, and runs into *C*. Without *A*'s slip *C* would be unhurt, and nobody would say that *A* did it | 160–161 | A | **granted of leaving one act out taken alone, and it isn't our whole test.** *A* used only its own clock and car, and couldn't tell what would come of it, so it owes nothing (#290). *B* drove into *C*, and owes whether it meant to or not (#115). #297 found the test wanting on another side: two shots, either deadly |
+| EP2 | What causes harm is force, fright, compulsion, or a dangerous condition that one has made | 166, 177–178 | A | **ours has two**: what one does to another's things oneself, which is owed for, meant or not; and what comes of it by way of others or of things, for which one answers if one could tell (#180, #290). Fright counts as a threat |
+| EP3 | Whoever leaves a thing where it can do harm answers without fault: a skate on the path, a lorry across the road | 177–178, 191–192 | A | **differs**: by #155 and #290 only if it could tell. In his own cases it could |
+| EP4 | Nobody has to rescue a stranger. But the hunter who shot someone's eye out by accident owes for the drowning, since he shot | 191–192 | A | **agrees on the first** (#155). *On the second too:* the shot used another's body, and what it surely brought is owed, meant or not |
+
+## The child's right to an open future: Davis (1997) and Millum (2014)
+
+Read on 26 December 2026, for #187, #272 and #274. D. S. Davis, "The Child's Right to an Open Future: Yoder and Beyond" (*Capital University Law Review* 26: 93–105), pp. 93–101; J. Millum, "The Foundation of the Child's Right to an Open Future" (*Journal of Social Philosophy* 45(4): 522–538), sections 1–7, by the pages of the author's manuscript. Feinberg (1980) is known here through them and Lotz.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| DM1 | Davis, after Feinberg: rights held in trust are broken now by what makes sure that the adult can't use them, such as betrothing a child for good | 94 | A | **LZ1 again.** Nobody can be bound by its guardian's word once it can argue, so such a betrothal is void here and not only wrong |
+| DM2 | Cutting a girl's body for the custom's sake is at the far end: it can't be undone, whatever the parents mean by it | 98–101 | A | **agrees, and for that reason**: a lasting loss to its body that nothing asked for (#187). That the custom is dear to them is their word and not the child's |
+| DM3 | No schooling is neutral. More of it may close the life of the Amish as less of it closes others; and Davis would still have it | 96–97 | B | **grants LZ2.** Our line doesn't have to choose: it asks whether the child will be able to argue |
+| DM4 | Millum: Feinberg's right comes in three sizes. As the largest it asks for what nobody could give. As a middling one it says nothing about where it ends. As the smallest, that a child's growth into one who can decide is protected, it settles hardly any dispute | 3–5, 8–9 | A | **ours is the smallest**, with the body and the life. That it leaves most quarrels about upbringing to the guardian is what #187 says too, and we take it for a result and not for a lack |
+| DM5 | Millum: from "it will have the right to choose then" it doesn't follow that nobody may choose for it now. Respect is owed to those who can decide, and it can't yet | 7–8 | A | **the strongest point against protecting a drone for what it will be.** We don't make that step. R8 says that an argument may not be *prevented* by force, begun or not; whoever makes sure that a drone will never argue does so now, by an act of its own, and that act has to be justified to all who argue. *That R8 reaches those who can't argue yet is a premise* (R8, R9), and he shows that it has to be one |
+| DM6 | Cutting off a child's legs is wrong at once, and so proves nothing about its later choices | 6 | A | **a fair warning about examples.** Here too the body is protected by itself |
+
 ## Rothbard, "Law, Property Rights, and Air Pollution" (1982)
 
 Read in full on 26 December 2026, for #297 and #300 (*Cato Journal* 2(1): 55–99; the pages are those of the reprint in *The Logic of Action Two*, 1997: 121–170).
@@ -1617,6 +1653,18 @@ Williamson, "Credible Commitments: Using Hostages to Support Exchange", *America
 | WI3 | Whoever keeps the hostage may bring about the breach so as to keep it. So for a mere test of good faith one had better give what is worth little to the keeper: the king with two daughters whom he loves alike gives the ugly one | 526–527 | B | **a danger that #271 lacked.** Its condition points the same way: a pledge worth more to its owner than to its keeper (`pledged`). Added there |
 | WI4 | The cure is that both are exposed. Each invests in what is worth much only while the dealing goes on, and keeps it; such hostages are "never exchanged" | 528, 532 | B | **a deposit without a keeper**, which goes some way with #271 (4), where the question was who keeps the keeper honest. Added there |
 | WI5 | That the stronger demands a hostage looks like an arbitrary use of power. One has to look at the whole deal, from before it was made; he cites Nozick on how a thing came about | 538, fn. 40 | B | **agrees**: what was agreed to is judged as it was agreed, and refusing to deal without a pledge is permitted (#221) |
+
+## Habermas, *The Theory of Communicative Action*, vol. 1 (1984)
+
+Read on 26 December 2026 in part, for what whoever argues supposes: pp. 24–26, 38–39, 41–42 and 287–289 of McCarthy's translation, in a text made from scans.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| TC1 | Whoever argues has to suppose that no force is at work but that of the better argument, "from within" or from outside, and no motive but the search for truth | 25 | A | **agrees on force** (R1). On motives we ask nothing: they can't be seen (F4, R25), and an argument is as good whoever gains by it |
+| TC2 | In argument one is "relieved of the pressure of action", and tests a claim as if it might be otherwise | 25 | A | **the strongest sentence here against going from argument to deeds**, with HB6. If to argue is to stand outside of acting, then what holds in it needn't hold of acts. #202's answer: what is tested is the claim that a rule for acts is right, and it is made by one who acts on it |
+| TC3 | To say yes to a claim is to have seen a reason. To say yes to a bare demand is only to give in | 38 | A | **agrees**, and is why a word given under threat binds nobody here (#25), and why "might is right" proposes nothing |
+| TC4 | What a culture values holds for those who share its life. Truth and rightness claim to hold for all | 42 | A | **agrees**: only claims of the second kind are tested (universality) |
+| TC5 | To use words so as to be understood is the original way, and to use them for an effect lives off it | 288 | B | **not used.** If it holds, it answers the robot that only threatens and bargains; but he argues it from what words mean, and #265 grants that there may be such a robot |
 
 ## Habermas, *Moral Consciousness and Communicative Action* (1990)
 
@@ -1754,7 +1802,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 
-In hand and still to read: Cohen (1995), all but the pages named; Street, "A Darwinian Dilemma for Realist Theories of Value" (2006); Habermas, *The Theory of Communicative Action*, volume 1 (1984), now with text; Ostrom (1990), all but the pages named; M. Taylor, *The Possibility of Cooperation* (1987), for #299; Epstein, "A Theory of Strict Liability" (1973), on which Rothbard (1982b) builds; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Cohen (1995), all but the pages named; of Habermas (1984) and M. Taylor (1987), all but the pages named; Ostrom (1990), all but the pages named; Epstein (1973), all but the pages named; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum, Van Parijs, Kirzner and Arneson first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 

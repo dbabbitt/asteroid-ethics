@@ -90,6 +90,11 @@ another author's report, named).
 | Rothbard1982b | Rothbard, M. N. (1982). "Law, Property Rights, and Air Pollution". *Cato Journal* 2(1): 55–99. Reprinted in *The Logic of Action Two* (1997), Cheltenham: Edward Elgar, 121–170. | full | checked against a PDF of the reprint |
 | Ostrom1990 | Ostrom, E. (1990). *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge: Cambridge University Press. | part (pp. 30–32, 88–97) | a scan of the book |
 | Cohen1995 | Cohen, G. A. (1995). *Self-Ownership, Freedom, and Equality.* Cambridge: Cambridge University Press. | part (pp. 211–217, 229–244) | a copy of the book |
+| Taylor1987 | Taylor, M. (1987). *The Possibility of Cooperation.* Cambridge: Cambridge University Press. | part (pp. 81–87, 92–94, 165–170) | a scan of the book |
+| Epstein1973 | Epstein, R. A. (1973). "A Theory of Strict Liability". *Journal of Legal Studies* 2: 151–204. | part (pp. 160–162, 165–167, 177–178, 186–187, 191–193) | the copy at Chicago Unbound |
+| Davis1997 | Davis, D. S. (1997). "The Child's Right to an Open Future: Yoder and Beyond". *Capital University Law Review* 26: 93–105. | part (pp. 93–101) | the copy at EngagedScholarship@CSU |
+| Millum2014 | Millum, J. (2014). "The Foundation of the Child's Right to an Open Future". *Journal of Social Philosophy* 45(4): 522–538. | part (sections 1–7) | the author's manuscript |
+| Habermas1984 | Habermas, J. (1984). *The Theory of Communicative Action*, vol. 1. Tr. T. McCarthy. Boston: Beacon Press. | part (pp. 24–26, 38–39, 41–42, 287–289) | a text made from scans |
 | Russell2022 | Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. doi:10.1007/s10992-021-09643-3. | full | checked against the published PDF |
 | Schelling1960 | Schelling, T. C. (1960). *The Strategy of Conflict.* Cambridge, Mass.: Harvard University Press. | part (on hostages, trust and commitment) | read in the edition of Pickle Partners, 2015, whose pages are cited |
 | Simmons1995 | Simmons, A. J. (1995). "Historical Rights and Fair Shares." *Law and Philosophy* 14. | full, as the SSRN preprint (abstract 1344429), whose pages are cited | title and author checked against the preprint; the journal reference comes from a search and is unchecked |
