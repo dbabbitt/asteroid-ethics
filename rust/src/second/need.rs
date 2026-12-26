@@ -1053,3 +1053,33 @@ pub(super) fn lent_reason() -> Check {
     }
     Ok(cases)
 }
+
+/// The robbed and those a drought struck (#293). An answer says whether somebody in want may take from a stranger: want by a robber that can pay, by one that can't, by a drought. All eight, against four conditions: whoever has the same loss with nobody to make it good is treated alike;
+/// a wrong changes nothing for strangers; where somebody can make it good, that one does; a robber doesn't get at strangers by way of its victim.
+pub(super) fn the_robbed() -> Check {
+    let mut cases = 0u64;
+    let (mut left, mut without) = (vec![], [0u32; 4]);
+    for code in 0..8u32 {
+        cases += 1;
+        let (rich, poor, drought) = (code & 1 == 1, code & 2 == 2, code & 4 == 4);
+        // three robots: the first may rob the second, which may then take from the third; who ends with less?
+        let mut through = false;
+        for robber_has in 0..=2u32 {
+            cases += 1;
+            let may = if robber_has > 0 { rich } else { poor };
+            let third = 1 - u32::from(may);
+            through |= third == 0;
+        }
+        let meets = [poor == drought, !rich && !poor, !rich, !through];
+        if meets.iter().all(|m| *m) {
+            left.push(code);
+        }
+        for (i, w) in without.iter_mut().enumerate() {
+            *w += u32::from(meets.iter().enumerate().all(|(j, m)| i == j || *m));
+        }
+    }
+    if (cases, &left[..], without) != (32, &[0][..], [2, 1, 1, 1]) {
+        return fail("what is left", (cases, left, without));
+    }
+    Ok(cases)
+}

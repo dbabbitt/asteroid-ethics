@@ -23203,3 +23203,18 @@ theorem repair_opens {R P : Type} (repairable may_take : R → P → Prop) (pay 
   fun r p => pay r p (skilled r p)
 
 end AE.Lent
+
+namespace AE.Robbed
+
+/-- If a wrong changes nothing for strangers, and like losses are treated alike, whoever a drought struck may take nothing from a stranger that it might not take before. -/
+theorem from_a_wrong {R E : Type} (may_keep : R → E → Prop) (before robbery drought : E) (settled : ∀ r, may_keep r before ↔ may_keep r robbery) (like_loss : ∀ r, may_keep r robbery ↔ may_keep r drought) :
+    ∀ r, may_keep r before → may_keep r drought := fun r k => (like_loss r).mp ((settled r).mp k)
+
+/-- If whoever was robbed by one that has nothing may take from strangers, a robber gets at strangers by way of its victim. -/
+theorem by_way_of {R : Type} (robs takes reaches : R → R → Prop) (robbed_may : ∀ a b c, robs a b → c ≠ a → c ≠ b → takes b c) (through : ∀ a b c, robs a b → takes b c → reaches a c)
+    (a b c : R) (r : robs a b) (na : c ≠ a) (nb : c ≠ b) : reaches a c := through a b c r (robbed_may a b c r na nb)
+
+/-- Four answers over two cases; three conditions leave the one of title. -/
+theorem one_answer (robbed struck : Prop) (alike : robbed ↔ struck) (settles_nothing : ¬ robbed) : ¬ robbed ∧ ¬ struck := ⟨settles_nothing, fun s => settles_nothing (alike.mpr s)⟩
+
+end AE.Robbed
