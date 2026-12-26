@@ -23546,3 +23546,26 @@ theorem but_for_the_force {R : Type} (counts : (R → Prop) → R → Prop) (wou
   · intro w; exact Classical.byContradiction fun n => h.mp n w
 
 end AE.Unheard
+
+namespace AE.WhoWasFirst
+
+/-- One may have another stopped if that one surely brought more, or if it surely brought none itself and the other may have brought some. -/
+def may {W : Type} (possible : W → Prop) (mine yours : W → Nat) : Prop :=
+  (∀ w, possible w → mine w < yours w) ∨ ((∀ w, possible w → mine w = 0) ∧ ∃ w, possible w ∧ 0 < yours w)
+
+/-- Then two never may stop each other. -/
+theorem never_each_other {W : Type} (possible : W → Prop) (some_way : ∃ w, possible w) (a b : W → Nat) (h : may possible a b) : ¬ may possible b a := by
+  obtain ⟨v, pv⟩ := some_way
+  rintro (k | ⟨k, w, pw, kw⟩) <;> rcases h with h | ⟨h, u, pu, hu⟩
+  · have := k v pv; have := h v pv; omega
+  · have := k v pv; have := h v pv; omega
+  · have := h w pw; have := k w pw; omega
+  · have := h w pw; omega
+
+/-- Whoever may itself have brought more, for all that can be told, may not have the other stopped. So where that holds of both, neither may. -/
+theorem perhaps_oneself {W : Type} (possible : W → Prop) (a b : W → Nat) (u : W) (pu : possible u) (perhaps : b u < a u) : ¬ may possible a b := by
+  rintro (h | ⟨h, _⟩)
+  · have := h u pu; omega
+  · have := h u pu; omega
+
+end AE.WhoWasFirst

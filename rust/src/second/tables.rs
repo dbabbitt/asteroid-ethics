@@ -2233,3 +2233,54 @@ pub(super) fn who_is_answered() -> Check {
     }
     Ok(cases)
 }
+
+/// The same smoke, or the same lake, when nobody can tell for sure who came first (#305). Three that each burn none to two parts, room for none to four, and every set of orders that can't be ruled out.
+/// *As written*, #297 lets anybody that is harmed have as many stopped as it takes, whichever these are; #231 and #302 let neither of two users lay a hand on the other. Counted: the cases in which two users could each have the other stopped.
+/// *Mended:* one may have another stopped if that one surely brought more than it did itself, or if it surely brought none and the other may have brought some. Checked: never both; whenever there is somebody that surely brought none, those that may be stopped are enough to end the harm; and to stop the last first is to take from each what it brought.
+/// Counted: the cases in which there is harm and none of the three may have anything stopped.
+pub(super) fn order_in_doubt() -> Check {
+    const ORDERS: [[usize; 3]; 6] = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let (mut cases, mut clash, mut stuck) = (0u64, 0u32, 0u32);
+    for (code, room, known) in (0..27u32).flat_map(|c| (0..5u32).flat_map(move |r| (1..64u32).map(move |k| (c, r, k)))) {
+        cases += 1;
+        let size = [code % 3, code / 3 % 3, code / 9];
+        let harm = size.iter().sum::<u32>().saturating_sub(room);
+        let brought = |order: &[usize; 3]| {
+            let (mut level, mut b) = (0u32, [0u32; 3]);
+            for &i in order {
+                b[i] = (level + size[i]).saturating_sub(room) - level.saturating_sub(room);
+                level += size[i];
+            }
+            b
+        };
+        let ways: Vec<[u32; 3]> = ORDERS.iter().enumerate().filter(|(i, _)| known >> i & 1 == 1).map(|(_, o)| brought(o)).collect();
+        for (order, b) in ORDERS.iter().map(|o| (o, brought(o))) {
+            let mut left = harm;
+            for &i in order.iter().rev() {
+                let cut = left.min(size[i]);
+                left -= cut;
+                if cut != b[i] {
+                    return fail("the last first", (size, room, order));
+                }
+            }
+        }
+        if harm == 0 {
+            continue;
+        }
+        let none = |i: usize| ways.iter().all(|b| b[i] == 0);
+        let may = |j: usize, i: usize| i != j && (ways.iter().all(|b| b[i] > b[j]) || none(j) && !none(i));
+        let written = |j: usize, i: usize| i != j && !none(i);
+        clash += u32::from((0..3).any(|i| (0..i).any(|j| size[i] > 0 && size[j] > 0 && written(i, j) && written(j, i))));
+        if (0..3).any(|i| (0..i).any(|j| may(i, j) && may(j, i))) {
+            return fail("never both", (size, room, known));
+        }
+        if (0..3).any(|j| none(j) && (0..3).filter(|i| may(j, *i)).map(|i| size[i]).sum::<u32>() < harm) {
+            return fail("enough may be stopped", (size, room, known));
+        }
+        stuck += u32::from(!(0..3).any(|j| (0..3).any(|i| may(j, i))));
+    }
+    if (cases, clash, stuck) != (8505, 4122, 1170) {
+        return fail("counts", (cases, clash, stuck));
+    }
+    Ok(cases)
+}
