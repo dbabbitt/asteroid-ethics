@@ -2483,3 +2483,45 @@ pub(super) fn conduct_again() -> Check {
     }
     Ok(cases)
 }
+
+/// What shuts a thing that nobody uses? (#312) Three robots, two there from the start and one that comes later or never; each agrees at some time or never; one of them may have told at the outset that the thing is its own; the first begins to use the thing at some time, if it may, and goes on to the end.
+/// Whose leave does it need? That of all on the first day; of all who have come so far; of all who will ever come; of most of those who have come; or nobody's, as long as nobody else told before.
+/// *Counted* for each of the first four: the cases in which the use is rightly begun; those in which it is then ended by somebody's coming; and those in which it goes on though somebody there, whose leave would be needed if it had come sooner, never gave it. Counted too: how often "first told" refuses a use that would stop nobody's. *Checked:* each of the four does one or the other wherever somebody that came never agreed.
+pub(super) fn who_must_agree() -> Check {
+    const NEVER: u32 = 4;
+    let (mut cases, mut counts) = (0u64, [[0u32; 3]; 4]);
+    let mut told_refuses = 0u32;
+    for code in 0..6000u32 {
+        cases += 1;
+        let comes = [0, 0, 1 + code % 4]; // 4: never
+        let agrees = [code / 4 % 5, code / 20 % 5, code / 100 % 5];
+        let (teller, begins) = (code / 500 % 3, code / 1500);
+        let here = |r: usize, t: u32| comes[r] <= t && comes[r] < NEVER;
+        let gave = |r: usize, t: u32| agrees[r] <= t && agrees[r] < NEVER && here(r, t);
+        for (i, count) in counts.iter_mut().enumerate() {
+            let may = |t: u32| match i {
+                0 => (0..3).all(|r| comes[r] > 0 || gave(r, t)),
+                1 => (0..3).all(|r| !here(r, t) || gave(r, t)),
+                2 => (0..3).all(|r| comes[r] == NEVER || gave(r, t)),
+                _ => 2 * (0..3).filter(|&r| gave(r, t)).count() > (0..3).filter(|&r| here(r, t)).count(),
+            };
+            if !may(begins) {
+                continue;
+            }
+            let ended = (begins..4).any(|t| !may(t));
+            let unheard = !ended && (0..3).any(|r| here(r, 3) && !gave(r, 3));
+            count[0] += 1;
+            count[1] += u32::from(ended);
+            count[2] += u32::from(unheard);
+            if here(2, 3) && !gave(2, 3) && !ended && !unheard {
+                return fail("ended or unheard", (i, code));
+            }
+        }
+        // nobody uses the thing before the first begins, so a refusal stops a use that stops nobody's
+        told_refuses += u32::from(teller == 2);
+    }
+    if (cases, counts, told_refuses) != (6000, [[1800, 0, 270], [1512, 81, 0], [1212, 0, 0], [2376, 0, 690]], 2000) {
+        return fail("counts", (cases, counts, told_refuses));
+    }
+    Ok(cases)
+}

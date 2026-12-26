@@ -23703,3 +23703,31 @@ theorem whose_lock {R Norm : Type} (claims : R → Norm → Prop) (locked_by : N
   ⟨fun h => ((rule maker order).mp h).2 its_lock, (rule other ban).mpr ⟨they_claim, not_theirs⟩⟩
 
 end AE.ConductAgain
+
+namespace AE.WhoAgrees
+
+/-- Let a thing be open as long as everyone who is there has agreed. Then a use that was rightly begun is ended by the coming of one that hasn't, though it does nothing. -/
+theorem coming_ends {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (t : Nat) (newcomer : R) (comes : here (t + 1) newcomer) (hasnt : ¬ agreed newcomer) :
+    ¬ ∀ r, here (t + 1) r → agreed r := fun h => hasnt (h newcomer comes)
+
+/-- So if whoever rightly began may finish whoever comes, then the thing is used while somebody is there that never agreed: its leave isn't asked, and that of those who came before it was. -/
+theorem finish_or_ask {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (may : Nat → Prop) (t : Nat) (_began : may t) (finish : may t → may (t + 1))
+    (newcomer : R) (comes : here (t + 1) newcomer) (hasnt : ¬ agreed newcomer) : ¬ ∀ u, may u → ∀ r, here u r → agreed r :=
+  fun h => hasnt (h (t + 1) (finish _began) newcomer comes)
+
+/-- Let everyone that will ever come have to agree, and nobody agree before it comes. If there is always one still to come, nothing is ever open. -/
+theorem waits_for_ever {R : Type} (comes : R → Nat) (agreed : Nat → R → Prop) (not_before : ∀ t r, agreed t r → comes r ≤ t) (always_another : ∀ t, ∃ r, t < comes r) (t : Nat) :
+    ¬ ∀ r, agreed t r := fun h => by
+  obtain ⟨r, later⟩ := always_another t
+  exact absurd (not_before t r (h r)) (Nat.not_le.mpr later)
+
+/-- Let nobody ever take up anything. If to argue uses something up each round, whoever has so much can go on for so many rounds and no more. -/
+theorem uses_up_what_it_has (has : Nat → Nat) (uses_up : ∀ t, has (t + 1) = has t - 1) : has (has 0) = 0 := by
+  have h : ∀ t, has t = has 0 - t := by
+    intro t
+    induction t with
+    | zero => simp
+    | succ n ih => rw [uses_up, ih, Nat.sub_sub]
+  rw [h, Nat.sub_self]
+
+end AE.WhoAgrees
