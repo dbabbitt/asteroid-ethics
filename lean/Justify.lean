@@ -23349,3 +23349,21 @@ theorem loan_and_theft (leave at_hand no_worse : Prop) (nothing_else : ¬ at_han
 theorem nobody_left {R T : Type} (there : R → Prop) (had has : R → T → Prop) (keeps : ∀ p t, there p → had p t → has p t) (p : R) (t : T) (h : had p t) (lost : ¬ has p t) : ¬ there p := fun e => lost (keeps p t e h)
 
 end AE.GoesBack
+
+namespace AE.Safety
+
+/-- **Forgetting a part of the state.** Let `keep` forget part of it. If a set of what is left holds the start and is closed under every step as seen without that part, and no state is unsafe whose rest is in the set, then nothing fails at any horizon, whatever was forgotten. -/
+theorem safe_if_forgotten {S T : Type} (step : S → S → Prop) (init safe : S → Prop) (keep : S → T) (seen : T → Prop)
+    (starts : ∀ s, init s → seen (keep s)) (closed : ∀ s t, seen (keep s) → step s t → seen (keep t))
+    (fine : ∀ s, seen (keep s) → safe s) : ∀ n s, ReachN step init n s → safe s :=
+  safety_every_horizon step init safe (fun s => seen (keep s)) starts closed fine
+
+/-- After a round a unit is left deferring only where somebody it deals with has promised to do the thing. So as long as one unit works, no class is left to nobody, whatever was promised. -/
+theorem somebody_does_it {R : Type} (works : R → Prop) (deals : R → R → Prop) (covers defers : R → Prop)
+    (among : ∀ a b, deals a b → works b) (lapsed : ∀ a, works a → defers a → ∃ b, deals a b ∧ covers b) (a : R) (one : works a) :
+    ∃ b, works b ∧ (covers b ∨ ¬ defers b) := by
+  by_cases d : defers a
+  · exact (lapsed a one d).elim fun b h => ⟨b, among a b h.1, Or.inl h.2⟩
+  · exact ⟨a, one, Or.inr d⟩
+
+end AE.Safety

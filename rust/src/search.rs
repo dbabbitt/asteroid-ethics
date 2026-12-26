@@ -1,7 +1,7 @@
 //! Exact counting over all scenarios (dynamic programming over states, in parallel), the
 //! unbounded-horizon closure (`reach`), and single traces (`example`).
 
-use crate::ctx::Ctx;
+use crate::ctx::{members_of, Ctx, Norm, COVER};
 use crate::params::Unit;
 use crate::engine::{aftermath, all_choices, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, step};
 use crate::outcome::{conclusion, Outcome, FAIL_TEXT};
@@ -284,6 +284,80 @@ pub fn summary_check(ctx: &Ctx, r: &Reach, which: &str) -> (usize, usize, usize)
     }
     let bad = groups.values().filter(|v| v.len() > 1).count();
     (states.len(), groups.len(), bad)
+}
+
+// ------------------------------------------------------------------ every horizon, promises left out
+
+fn bare(s: &State) -> State {
+    State { norms: 0, ..*s }
+}
+
+/// What one round can lead to, with the promises left out of the result, and the failures on the way.
+fn bare_successors(ctx: &Ctx, (st, r): &Key) -> (FxHashSet<Key>, u16) {
+    let mut c = Counts::default();
+    step(ctx, st, *r as usize, &mut c);
+    let next = (r + 1) % period(ctx);
+    let fails = c.keys().fold(0, |f, s| f | conclusion(ctx, &settle(ctx, s)).fails);
+    (c.keys().map(|s| (bare(&key_of(s, next).0), next)).collect(), fails)
+}
+
+/// What a round can lead to from a state whose promises aren't known: at least whatever it can lead to with any (`hidden_by_forgetting`).
+/// The engine reads the promises for three things that show in the rest of the state. Prudence forbids some cuts of ties: with no promises it forbids none.
+/// A breach, by mistake (Params.slips) or by a D that pledged (Params.pledge), takes a cover to break: each one that there could be is tried.
+/// And who defends, if defence is hired: this isn't covered.
+fn forgetful_successors(ctx: &Ctx, k: &Key) -> (FxHashSet<Key>, u16) {
+    assert!(ctx.defence_class.is_none(), "who defends depends on the promises");
+    let (mut all, mut fails) = bare_successors(ctx, &(bare(&k.0), k.1));
+    if ctx.p.slips > 0 || ctx.p.pledge > 0 {
+        let alive = || members_of(k.0.alive);
+        for (holder, bound) in alive().flat_map(|h| alive().map(move |b| (h, b))).filter(|(h, b)| h != b) {
+            let one = ctx.mask(Norm { holder, bound, kind: COVER, class: 0 });
+            let (more, f) = bare_successors(ctx, &(State { norms: one, ..k.0 }, k.1));
+            all.extend(more);
+            fails |= f;
+        }
+    }
+    (all, fails)
+}
+
+/// `reach` with the promises left out (`ae reach --forget-promises`). It closes soon, so "no failure" holds for every horizon (Lean: `safe_if_forgotten`). A failure found here might need a state that no play leads to; `reach` or `example` shows whether one does.
+pub fn reach_forgetting(ctx: &Ctx, maxd: Option<usize>) -> Reach {
+    let mut frontier: Vec<Key> = initial_states(ctx).iter().map(|s| (bare(s), 0)).collect();
+    let mut seen: FxHashSet<Key> = frontier.iter().copied().collect();
+    let (mut depth, mut fails) = (0, vec![]);
+    while !frontier.is_empty() && maxd.is_none_or(|m| depth < m) {
+        depth += 1;
+        let (new, f) = frontier
+            .par_chunks(16)
+            .map(|chunk| {
+                chunk.iter().fold((FxHashSet::default(), 0u16), |(mut new, f), k| {
+                    let (to, g) = forgetful_successors(ctx, k);
+                    new.extend(to.into_iter().filter(|k| !seen.contains(k)));
+                    (new, f | g)
+                })
+            })
+            .reduce(Default::default, |(mut a, f), (b, g)| {
+                a.extend(b);
+                (a, f | g)
+            });
+        for i in (0..FAIL_TEXT.len()).filter(|i| f & (1 << i) != 0) {
+            if fails.iter().all(|&(a, _)| a != i) {
+                fails.push((i, depth));
+            }
+        }
+        frontier = new.into_iter().collect();
+        seen.extend(frontier.iter().copied());
+    }
+    Reach { closed: frontier.is_empty(), depth, seen, fails }
+}
+
+/// Of these states, how many can do something that `reach_forgetting` would miss. It should be none.
+pub fn hidden_by_forgetting(ctx: &Ctx, states: &[Key]) -> usize {
+    let missed = |k: &&Key| {
+        let ((does, f), (may, g)) = (bare_successors(ctx, k), forgetful_successors(ctx, k));
+        !does.is_subset(&may) || f & !g != 0
+    };
+    states.par_iter().filter(missed).count()
 }
 
 pub fn show_reach(label: &str, r: &Reach) -> String {

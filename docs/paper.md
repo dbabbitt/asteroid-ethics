@@ -395,7 +395,8 @@ Two more concern the limits of defence (kernel.md §9.6, §9.13):
 - An aggressor that grows by taking what others hold is stopped in every scenario, if all units answer at
   once, exactly when it starts no more than two below their joint strength. Each taking moves the margin by
   two. Each round of delay costs two more, and defence by the victim alone loses to any aggressor stronger
-  than one unit. So the assumptions that force works and that aggressors are few are one condition: the
+  than one unit. That is for one that only takes. One that has killed and is let go faces one defender less, and must
+  start two lower to be stopped for sure. So the assumptions that force works and that aggressors are few are one condition: the
   defenders together outweigh the aggressor by more than it can take before they answer. Lean proves the
   threshold for any strengths and any delay (`AE.Dominance`). Anyone may defend
   (section 4), and that is what keeps it.

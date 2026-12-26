@@ -397,10 +397,13 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | 3F, h=2 | 2.8·10^9 | **0** |
 | 3F, every state reachable within 5 rounds | 7,218,078 states (`AE_PROGRESS=1 ae reach --nf 3 --maxd 5`, 10 minutes, 0.6 GB per million states) | **0** |
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
-| what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
+| 3F and 4F, every horizon | the promises left out of the state (below): 3F closed at round 10 with 5,520 states, 4F at round 18 with 248,832 (`ae reach --nf 4 --classes 1 --forget-promises`, 11 seconds) | **0** |
+| what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, and with the norm set in it a search doesn't reach a fixpoint; without it, it does (the row above) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
 | the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, keep a held killer alive, and let it go once it is seen to be safe, which adds some (2F: 39,782; one class 1,170; with W6, W7, W8 and pledge 1: 39,816, 98,260, 158,650 and 69,618; 3F within 4 rounds 1,293,318, against 1,243,460) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
+
+**Leaving the promises out.** Who has promised what to whom is the one part of the state that keeps growing, and no failure depends on it. The engine reads the promises in few places that show anywhere else. Prudence (J3) forbids some cuts of ties because of them, and with no promises it forbids none. A breach needs a promise to break. A class is left to nobody only if no functional unit works any more, since a promise to leave a thing to others lapses when no other has promised to do it (Lean `somebody_does_it`). So a search that forgets all promises after each round, and takes each cut and each breach as possible, meets at least all that can happen. What it finds free of failure is free of it with any promises, at every horizon (`safe_if_forgotten`). That it misses nothing is argued from the code and tested, not proved: with 2F and one class for every set of promises at every state (263,552), and in larger worlds for sets drawn at random and for the states of the first rounds (`cargo test --test forgetting`). It covers the worlds with one honest mistake or a pledge as well (3F with one class: 24,000 and 10,656 states, no failure). It doesn't cover hired defence, where the promises say who defends. The other way round it can err: a failure that it finds may need a state that no play leads to.
 
 What becomes of D (2F, h=3): held for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
 pardoned 3.2%, excluded 1.5%, never attacked 0.4%, disabled while resisting the seizure 0.01%, let go once it was seen to be safe 0.01%. With W7 no
@@ -886,13 +889,15 @@ outweighs.
 and a taking not yet answered moves one from its victim to the D. Enforcement against a D, and seizing back
 what it took, work only if the enforcers together are at least as strong. A D too strong for them stays
 revealed and free (F1). With 2 units (joint strength 4) at h=3, a D of strength 2 is stopped in every
-scenario, as without strength, and one of 3 makes 62.96% fail. With 3 units (joint strength 6), 4 is
+scenario, as without strength (at h=4 it isn't, see below), and one of 3 makes 62.96% fail. With 3 units (joint strength 6), 4 is
 stopped every time and 5 makes 71.35% fail. Both cuts fall at joint strength minus two, the Lean threshold
 for an answer at once (`at_once`), since the kernel answers at the next enforcement. The engine's gate is
 that model, proved: `strongEnough` states the Rust check (`2e - k ≥ n + k`, for `e` enforcers after `k`
 takings), `strongEnough_iff` shows it is exactly `run`'s "stopped" after those takings, and
 `strongEnough_cut` gives the cut, at most two below the enforcers' joint strength after one taking, checked
 on both measured cases. E1–E5 hold with strength on (justice test `strength`).
+
+**At every horizon the cut is lower, if killers are let go** (corrected on 26 December 2026). The cut at joint strength minus two was measured at h=3. At h=4 a D of strength 2 beats two units: it kills one, is held, shows that it can't kill any more and is let go, and takes from the one that is left, which is then too weak for it (`ae example --strength 2 --classes 1 4 "not removed"`). So what counts is the strength of those who are left after a kill: 2·(nf − 1) − 2. With 2 units no D of any strength is stopped always, with 3 one of up to 2 is. If a killer is held for good (`--showing off`), the cut stays where it was, 2·nf − 2. Both hold at every horizon, for 2 and 3 units (`reach_forgetting`, test `the_cut_in_strength_at_every_horizon`). *Giving up the means to kill isn't giving up the means to take.* Random stories didn't show it (the table below has 0% at h=4), since it takes four right moves in a row.
 
 **With delay** (`--delay on`): the court sits only at the start of even rounds (and in the final
 settling), so an act waits one or two rounds for its answer, and a D can make two takings before it.
@@ -939,7 +944,7 @@ The same cut in the full engine (`--strength`), estimated from resampled stories
 strength 2 and 62.96% at 3, against estimates of 62.6–63.4%, and for 3F 1D at strength 4, 0%. The share of
 scenarios failing, by each D's starting strength (each F has 2), with the range over the three seeds:
 
-| world | h | stopped (0% failing) | first failing strength | failing there, h=3 | failing there, h=4 |
+| world | h | stopped (0% of the stories failing) | first failing strength | failing there, h=3 | failing there, h=4 |
 |---|---|---|---|---|---|
 | 2F 1D | 3 / 4 | 2 | 3 | 62.6–63.4% | 63.7–64.8% |
 | 3F 1D | 3 / 4 | 2–4 | 5 | 71.1–71.7% | 72.1–73.3% |

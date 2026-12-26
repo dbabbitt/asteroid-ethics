@@ -49,6 +49,7 @@ cargo build --release
 ./target/release/ae justify duties                 # directed duties over time slots: refuted only where they crowd out arguing
 ./target/release/ae justify premises                # the standards, world switches, readings and premises
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
+./target/release/ae reach --nf 3 --forget-promises  # the same with the promises left out of the state: closes for more units
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
 ./target/release/ae variation world                 # world, mistakes, deviations, sampled, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
