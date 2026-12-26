@@ -323,6 +323,7 @@ digraph premises {
   "#297" [fillcolor="#dddddd", color="#555555", label=<<b>#297</b><br/>A harm that no<br/>one act makes>];
   "#298" [fillcolor="#dddddd", color="#555555", label=<<b>#298</b><br/>#292–#297 together>];
   "#299" [fillcolor="#dddddd", color="#555555", label=<<b>#299</b><br/>How a state comes<br/>about: de Jasay>];
+  "#300" [fillcolor="#dddddd", color="#555555", label=<<b>#300</b><br/>Effects too<br/>small to count>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2076,6 +2077,13 @@ digraph premises {
   "R25" -> j270 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j270 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j270 -> "#299" [color="#2b62b5", penwidth=1.3];
+  j271 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R3" -> j271 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R14" -> j271 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j271 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j271 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j271 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j271 -> "#300" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

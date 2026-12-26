@@ -2026,3 +2026,26 @@ pub(super) fn riders() -> Check {
     }
     Ok(cases)
 }
+
+/// Harms that begin with the first act, and effects too small to count (#300). Up to four robots each give off none to three parts of smoke, and every part surely does some harm that can't be made good to each of the others.
+/// Each may object to what another puts on it over and above what it puts on that one. Checked: when all have objected, all are down to what the least of them gives off; so one that gives off nothing, and was there first, stops all the others.
+/// Counted: the cases in which smoke is left that nobody may object to, and those in which somebody is stopped.
+pub(super) fn small_effects() -> Check {
+    let (mut cases, mut left, mut stopped) = (0u64, 0u32, 0u32);
+    for (n, code) in (2..=4u32).flat_map(|n| (0..4u32.pow(n)).map(move |c| (n as usize, c))) {
+        cases += 1;
+        let out: Vec<u32> = (0..n).map(|i| code >> (2 * i) & 3).collect();
+        let least = *out.iter().min().unwrap();
+        let after: Vec<u32> = (0..n).map(|q| (0..n).filter(|p| *p != q).map(|p| out[p]).min().unwrap().min(out[q])).collect();
+        let again: Vec<u32> = (0..n).map(|q| (0..n).filter(|p| *p != q).map(|p| after[p]).min().unwrap().min(after[q])).collect();
+        if after.iter().any(|a| *a != least) || again != after {
+            return fail("down to the least", (out, after));
+        }
+        left += u32::from(least > 0);
+        stopped += u32::from(after != out);
+    }
+    if (cases, left, stopped) != (336, 117, 324) {
+        return fail("counts", (cases, left, stopped));
+    }
+    Ok(cases)
+}

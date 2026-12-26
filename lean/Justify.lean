@@ -23398,3 +23398,24 @@ theorem never_shut_out (door brings costs : Int) (some_cost : 0 < door) : -door 
 theorem gives_back (brings costs : Int) (some_cost : 0 ≤ costs) : brings - costs - brings ≤ 0 := by omega
 
 end AE.Riders
+
+namespace AE.Trifles
+
+/-- If whatever reaches another without its leave were a wrong, nobody could speak to anybody that hadn't asked for it: to be heard is to reach. -/
+theorem nobody_may_speak {R A : Type} (reaches : A → R → Prop) (leave : A → R → Prop) (wrong : A → Prop) (every_effect : ∀ a q, reaches a q → ¬ leave a q → wrong a)
+    (say : A) (hearer : R) (heard : reaches say hearer) (unasked : ¬ leave say hearer) : wrong say := every_effect say hearer heard unasked
+
+/-- Where the first bit does harm already, not one may be lit. -/
+theorem first_bit (fires : List Nat) : AE.Smoke.lit 1 fires = 0 := by
+  have h := AE.Smoke.never_reached 1 (by omega) fires
+  omega
+
+/-- What one puts on another it can't object to from it, under any rule that goes by how much and spares nobody by name. -/
+theorem even_then (may_stay : Nat → Prop) (less_too : ∀ a b, a ≤ b → may_stay b → may_stay a) (mine yours : Nat) (no_more : yours ≤ mine) (mine_stays : may_stay mine) : may_stay yours :=
+  less_too yours mine no_more mine_stays
+
+/-- So when each has been objected to by the one that puts out least, nobody puts out more than that one. -/
+theorem down_to_least {R : Type} (out after : R → Nat) (least : R) (objects : ∀ q, after q ≤ out least) (one_is_clean : out least = 0) : ∀ q, after q = 0 :=
+  fun q => Nat.le_zero.mp (one_is_clean ▸ objects q)
+
+end AE.Trifles

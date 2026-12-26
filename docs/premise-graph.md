@@ -294,6 +294,7 @@ on its own line.
 | A harm that no one act makes (#297) | argumentative justification, universality, R7″, R17, R18, R19, R21, R23, R25, F9 |
 | #292–#297 together (#298) | R5, R18, R21, R31 |
 | How a state comes about: de Jasay (#299) | R5, R25, R31 |
+| Effects too small to count (#300) | argumentative justification, universality, R3, R14, R17, R19, R21, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -622,6 +623,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #297 | result | A harm that no one act makes |
 | #298 | result | #292–#297 together |
 | #299 | result | How a state comes about: de Jasay |
+| #300 | result | Effects too small to count |
 
 ## The dependencies
 
@@ -900,6 +902,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #297 | used by | R7″ + R18 + R21 + R24 + R25 | `never_reached`, `brings_it`, `some_step`, `leave_one_out`, `each_has_a_part`, `one_missing` |
 | #298 | used by | R5 + R18 + R21 + R31 | `loan_and_theft`, `nobody_left` |
 | #299 | used by | R5 + R25 + R31 | `alike_either_way`, `one_more`, `never_halts`, `looks_ahead`, `never_shut_out`, `gives_back` |
+| #300 | used by | R3 + R14 + R19 + R24 + R25 | `nobody_may_speak`, `first_bit`, `even_then`, `down_to_least` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
