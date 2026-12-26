@@ -23127,3 +23127,33 @@ theorem no_better_than_robbed {R B : Type} (claim : R → B → Prop) (robbery d
 theorem bring_back (loss cost paid : Nat) (alone : paid = loss) (some_cost : 0 < cost) : paid < loss + cost := by omega
 
 end AE.Nature
+
+namespace AE.Foresight
+
+/-- If one owes only for what it could tell, its victim bears whatever it couldn't, and one that doesn't look owes nothing. -/
+theorem dull_goes_free {A : Type} (caused could owes : A → Prop) (own : ∀ a, owes a ↔ caused a ∧ could a) (a : A) (blind : ¬ could a) : ¬ owes a := fun o => blind ((own a).mp o).2
+
+/-- Whoever can argue can be told: if what one is told one can tell, one that was warned could tell, however little it sees by itself. -/
+theorem told_can_tell {R F : Type} (argues : R → Prop) (told could : R → F → Prop) (takes_in : ∀ r f, argues r → told r f → could r f) (r : R) (f : F) (a : argues r) (w : told r f) : could r f := takes_in r f a w
+
+/-- If to leave a danger unguarded is neglect, and there are more dangers than anybody can guard, everybody neglects whatever it does. -/
+theorem more_than_one_can {C D : Type} (guards : C → D → Prop) (neglects : C → Prop) (equal : ∀ c d, ¬ guards c d → neglects c) (short : ∀ c, ∃ d, ¬ guards c d) : ∀ c, neglects c :=
+  AE.Saving.nobody_safe guards neglects equal short
+
+/-- If every act has a part in what comes later, and to have a part is to answer, everybody answers for everything later. -/
+theorem every_part {R L : Type} (part answers : R → L → Prop) (counts : ∀ r l, part r l → answers r l) (all : ∀ r l, part r l) : ∀ r l, answers r l := fun r l => counts r l (all r l)
+
+/-- To cap what each round costs isn't to be sure to grow: while no find comes, a store shrinks by the cap. -/
+def store (n cap : Nat) : Nat → Nat
+  | 0 => n
+  | t + 1 => store n cap t - cap
+
+theorem capped_may_ruin (n cap : Nat) (some_loss : 0 < cap) : ∃ t, store n cap t = 0 := by
+  have h : ∀ t, store n cap t = n - t * cap := by
+    intro t
+    induction t with
+    | zero => simp [store]
+    | succ t ih => rw [store, ih, Nat.succ_mul]; omega
+  exact ⟨n, by rw [h]; exact Nat.sub_eq_zero_of_le (Nat.le_mul_of_pos_right n some_loss)⟩
+
+end AE.Foresight

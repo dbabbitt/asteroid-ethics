@@ -971,3 +971,39 @@ pub(super) fn for_an_act() -> Check {
     }
     Ok(cases)
 }
+
+/// What one could tell (#290). An act uses another's thing, or only its doer's own; what it does to somebody comes about directly, or by way of what nobody has (weather, animals, chance). Its doer saw it coming by itself, was told, would have been told had it asked, or nobody could tell.
+/// Three measures of what is owed: whatever came of it; what its doer saw or was told; what it could have found out by asking. And then dangers that are more than one can guard.
+pub(super) fn what_one_could_tell() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    for (measure, uses, by_nature, sees) in (0..3 * 2 * 2 * 4u32).map(|c| (c % 3, c / 3 % 2 == 1, c / 6 % 2 == 1, c / 12)) {
+        if uses && by_nature {
+            continue;
+        }
+        cases += 1;
+        let owes = |sees: u32| match measure {
+            0 => true,
+            1 => sees < 2,
+            _ => uses || !by_nature || sees < 3,
+        };
+        // it pays not to look, or not to listen
+        faults[measure as usize][0] += u32::from(sees < 2 && owes(sees) && !owes(2));
+        // somebody's thing is used, and it bears that itself
+        faults[measure as usize][1] += u32::from(uses && !owes(sees));
+        // an act on one's own that nobody could tell was a wrong is one afterwards
+        faults[measure as usize][2] += u32::from(by_nature && sees == 3 && owes(sees));
+    }
+    if faults != [[0, 0, 1], [6, 2, 0], [0, 0, 0]] {
+        return fail("what each measure gets wrong", faults);
+    }
+    // n dangers, k can be guarded: if what is left unguarded is neglected, whoever chooses is at fault as soon as n > k
+    for (n, k) in (1..=6u32).flat_map(|n| (0..=n).map(move |k| (n, k))) {
+        cases += 1;
+        let clean = (0..1u32 << n).any(|c| c.count_ones() <= k && c.count_ones() == n);
+        if clean != (k == n) {
+            return fail("more than one can", (n, k));
+        }
+    }
+    Ok(cases)
+}
