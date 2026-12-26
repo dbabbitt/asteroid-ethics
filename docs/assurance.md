@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 288b01d (2026-12-26, Lean 4.36.0, rustc
-1.93.1), from a clone with nothing uncommitted (not a fresh one, so its build was partly reused) in one run of 42 minutes: all the Lean theorems (1868 then; the file now has 1898 in all) checked with standard axioms only, every
+1.93.1), from a clone with nothing uncommitted (not a fresh one, so its build was partly reused) in one run of 42 minutes: all the Lean theorems (1868 then; the file now has 1900 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #294; #295–#300 came after it and have passed the ordinary checks. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -290,7 +290,7 @@ result needs of it.
 |---|---|---|---|---|
 | force only on proof, proportionate, claims with holders (E1–E3, #21) | `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`, for an abstract enforcement step | `cargo test --test justice`: every step reachable within 3 rounds, in each listed world | that each Rust step is such an abstract step is tested, not proved | #5, D5. Holding a killer after the round that follows the kill rests on restraint until settlement (R7‴, #128) |
 | restitution and no more; honest mistakes repaid, never surcharged (E4, E5) | none | as above | — | D5, W8 |
-| in-character play never fails | `safe_if_forgotten`, `somebody_does_it` for an abstract step (open question 014) | every horizon for 2, 3 and 4F with 1D, and for 3F with 2D, with the promises left out of the state (`cargo test --test forgetting`, 4F by command; kernel.md §9.1); single deviations in 2F 1D, h=3 (§9.16) | — | the four engine rules (A8, K2, K7, J3); the ablation (kernel.md §9.18) shows each is needed |
+| in-character play never fails | `safe_if_forgotten`, `stage_by_stage`, `fewer_choices`, `somebody_does_it` for an abstract step (open question 014) | every horizon for 2, 3 and 4F with 1D, and for 3F with 2D, with the promises left out of the state (`cargo test --test forgetting`, 4F by command; kernel.md §9.1); single deviations in 2F 1D, h=3 (§9.16) | — | the four engine rules (A8, K2, K7, J3); the ablation (kernel.md §9.18) shows each is needed |
 | robots that accept proposals without evaluating them fail ("obey orders" is the wrong first law) | none | ablation without K2: 80–92% of scenarios fail in four small worlds | — | W1–W10 |
 | survival doesn't select rules (#22) | none | engine study (kernel.md §9.9, §9.12) | — | D5 |
 | larger worlds (4F 1D h=4, 5F and 6F 2D h=3) | none | none | — | sampled: no failing story in the default worlds; shares and counts by resampled stories, each count within 2–8% and agreeing over seeds, with effective samples of 870–18,000 (kernel.md §9.17) |

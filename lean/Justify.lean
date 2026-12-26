@@ -23419,3 +23419,29 @@ theorem down_to_least {R : Type} (out after : R → Nat) (least : R) (objects : 
   fun q => Nat.le_zero.mp (one_is_clean ▸ objects q)
 
 end AE.Trifles
+
+namespace AE.Safety
+
+/-- What a list of stages can do, one after the other. -/
+def inTurn {S : Type} : List (S → S → Prop) → S → S → Prop
+  | [], a, b => a = b
+  | stage :: rest, a, b => ∃ m, stage a m ∧ inTurn rest m b
+
+/-- **Stage by stage.** If each stage, seen without what is forgotten, does only what the forgetful stage may do, the same goes for the whole round. -/
+theorem stage_by_stage {S T : Type} (keep : S → T) (round : List ((S → S → Prop) × (T → T → Prop)))
+    (each : ∀ x ∈ round, ∀ a b, x.1 a b → x.2 (keep a) (keep b)) :
+    ∀ a b, inTurn (round.map Prod.fst) a b → inTurn (round.map Prod.snd) (keep a) (keep b) := by
+  induction round with
+  | nil => intro a b h; exact congrArg keep h
+  | cons x rest ih =>
+    intro a b h
+    exact h.elim fun m w => ⟨keep m, each x (List.mem_cons_self ..) a m w.1, ih (fun y hy => each y (List.mem_cons_of_mem _ hy)) m b w.2⟩
+
+/-- A stage that offers fewer choices because of what is forgotten offers no more than one that knows of no reason against any. -/
+theorem fewer_choices {S T C : Type} (keep : S → T) (offered : S → C → Prop) (free : T → C → Prop) (does : T → C → T)
+    (no_more : ∀ s c, offered s c → free (keep s) c) (stage : S → S → Prop)
+    (by_choice : ∀ a b, stage a b → ∃ c, offered a c ∧ keep b = does (keep a) c) :
+    ∀ a b, stage a b → ∃ c, free (keep a) c ∧ keep b = does (keep a) c :=
+  fun a b h => (by_choice a b h).elim fun c x => ⟨c, no_more a c x.1, x.2⟩
+
+end AE.Safety
