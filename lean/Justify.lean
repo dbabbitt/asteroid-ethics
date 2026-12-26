@@ -23645,7 +23645,7 @@ end AE.BornInside
 namespace AE.MadeToAgree
 
 /-- Minds that answer the same whichever of two rules is put to them add nothing to an audience that can't tell the two apart. -/
-theorem adds_nothing {M Rule : Type} (assents : M → Rule → Bool) (made : M → Prop) (r s : Rule) (whatever : ∀ m, made m → assents m r = assents m s)
+theorem assent_shows_nothing {M Rule : Type} (assents : M → Rule → Bool) (made : M → Prop) (r s : Rule) (whatever : ∀ m, made m → assents m r = assents m s)
     (rest : ∀ m, ¬ made m → assents m r = assents m s) : ∀ m, assents m r = assents m s := fun m =>
   Classical.byCases (whatever m) (rest m)
 

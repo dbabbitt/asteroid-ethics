@@ -929,7 +929,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #306 | used by | R5 + R31 | `never_more`, `but_that_much`, `with_a_bound` |
 | #307 | used by | R1 + R8 + R13 + F7 | `without_a_wrong`, `only_by_nobodys_act`, `answered_not_spared` |
 | #308 | used by | R5 + R18 + R20 + R31 | `made_excuses`, `was_somewhere`, `owes_nothing`, `stay_or_go` |
-| #309 | used by | R8 + R13 + R25 + R31 + R38 | `adds_nothing`, `outmade`, `built_to_say_yes`, `lock_unbinds` |
+| #309 | used by | R8 + R13 + R25 + R31 + R38 | `assent_shows_nothing`, `outmade`, `built_to_say_yes`, `lock_unbinds` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
