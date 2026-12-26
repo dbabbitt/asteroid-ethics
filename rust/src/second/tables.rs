@@ -2387,3 +2387,33 @@ pub(super) fn born_with_nothing() -> Check {
     }
     Ok(cases)
 }
+
+/// Minds made to agree (#309). Somebody proposes a rule, right or wrong, to an audience of three, and has made up to three more minds. Each mind assents always, never, only if the rule is right, or only if it is wrong. The vote is by the majority of all.
+/// *Checked:* made minds that assent whatever the rule is never tell a right rule from a wrong one where the audience didn't. *Counted:* the cases in which a wrong rule that fails without them passes with them.
+pub(super) fn made_to_agree() -> Check {
+    let assents = |mind: u32, right: bool| match mind {
+        0 => true,
+        1 => false,
+        2 => right,
+        _ => !right,
+    };
+    let (mut cases, mut passes) = (0u64, 0u32);
+    for code in 0..64u32 {
+        let audience = [code % 4, code / 4 % 4, code / 16];
+        for made in 0..4u32 {
+            cases += 1;
+            let yes = |right: bool| audience.iter().filter(|&&m| assents(m, right)).count() as u32;
+            let answers = |right: bool| audience.iter().map(|&m| assents(m, right)).chain((0..made).map(|_| assents(0, right))).collect::<Vec<bool>>();
+            let told_without = audience.iter().any(|&m| assents(m, true) != assents(m, false));
+            if (answers(true) != answers(false)) != told_without {
+                return fail("made minds show nothing", (audience, made));
+            }
+            let fails_without = 2 * yes(false) <= 3;
+            passes += u32::from(fails_without && 2 * (yes(false) + made) > 3 + made);
+        }
+    }
+    if (cases, passes) != (256, 48) {
+        return fail("counts", (cases, passes));
+    }
+    Ok(cases)
+}

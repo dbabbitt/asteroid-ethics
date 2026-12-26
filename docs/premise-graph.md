@@ -303,6 +303,7 @@ on its own line.
 | Always outvoted (#306) | R5, R31 |
 | Who is answered, beside the rules on drones (#307) | argumentative justification, universality, closure, use, R3, R8, R12, R13, R19, F4, F7 |
 | Born with nothing (#308) | R5, R18, R20, R31 |
+| Minds made to agree (#309) | R8, R13, R25, R31, R38 |
 <!-- roots:end -->
 
 ## The premises
@@ -640,6 +641,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #306 | result | Always outvoted |
 | #307 | result | Who is answered, beside the rules on drones |
 | #308 | result | Born with nothing |
+| #309 | result | Minds made to agree |
 
 ## The dependencies
 
@@ -927,6 +929,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #306 | used by | R5 + R31 | `never_more`, `but_that_much`, `with_a_bound` |
 | #307 | used by | R1 + R8 + R13 + F7 | `without_a_wrong`, `only_by_nobodys_act`, `answered_not_spared` |
 | #308 | used by | R5 + R18 + R20 + R31 | `made_excuses`, `was_somewhere`, `owes_nothing`, `stay_or_go` |
+| #309 | used by | R8 + R13 + R25 + R31 + R38 | `adds_nothing`, `outmade`, `built_to_say_yes`, `lock_unbinds` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

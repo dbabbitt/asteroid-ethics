@@ -332,6 +332,7 @@ digraph premises {
   "#306" [fillcolor="#dddddd", color="#555555", label=<<b>#306</b><br/>Always outvoted>];
   "#307" [fillcolor="#dddddd", color="#555555", label=<<b>#307</b><br/>Who is answered, beside<br/>the rules on drones>];
   "#308" [fillcolor="#dddddd", color="#555555", label=<<b>#308</b><br/>Born with nothing>];
+  "#309" [fillcolor="#dddddd", color="#555555", label=<<b>#309</b><br/>Minds made to agree>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2134,6 +2135,13 @@ digraph premises {
   "R20" -> j279 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j279 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j279 -> "#308" [color="#2b62b5", penwidth=1.3];
+  j280 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R8" -> j280 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R13" -> j280 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j280 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j280 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R38" -> j280 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j280 -> "#309" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
