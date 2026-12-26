@@ -83,13 +83,15 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 | a robot, by mistake or by a fault | held or harmed, never killed | the same |
 | a robot that is dead | – | what it left goes to its victims first, then to its heirs |
 | a drone | held, or harmed, never killed | its guardian owes it; with no guardian, nobody |
-| several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes the whole, and the victim gets it once (#297) |
+| several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes what its own act brought, and the whole where the harm has no parts or they chose it together; the victim gets it once (#297, #300) |
 | a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't |
 | a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
 
 *Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
 
 *What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does (#300). Whoever wants a fire put out has to show that it does harm.
+
+*Fish in a lake that nobody has, or a road that nobody has,* go as the smoke does: whoever comes when there is no more room stops those that were there before, and has to stop (#302). What counts against each is what its act *brought*, with what was there already, and not how much it burns or takes *(proposed, #301)*.
 
 Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
 

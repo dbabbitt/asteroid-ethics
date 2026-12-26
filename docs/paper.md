@@ -306,7 +306,9 @@ What would select the last is the premise that an act states its author's view a
   come, those that are lit never make it (`never_reached`), and each of the others would have
   (`brings_it`). So it is they who have to stop, and who owe if they could tell (#297). Rothbard came to the same rule
   by another road: the first to foul empty air has homesteaded that much (1982b: 145–148). The price
-  is that the early may burn and the late may not.
+  is that the early may burn and the late may not. Fish in a lake that nobody has go the same way (#302):
+  in none of 3456 lakes does this rule let latecomers empty it. What merely reaches another and stops
+  nothing needs no leave, or nobody could speak to a stranger (`nobody_may_speak`, #300).
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
   prevents an argument as force does, fails the self-application test at any length and for any number of robots and units, unless need yields to possession, and then the reading adds nothing
