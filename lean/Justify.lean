@@ -22770,3 +22770,76 @@ theorem only_the_willing {W V : Type} (look : W → V) (done said : W → Prop) 
 theorem nobody_served {R T : Type} (serves gets : R → T → Prop) (time : ∀ r t, gets r t → ¬ serves r t) (r : R) (t : T) (g : gets r t) : ¬ ∀ q s, serves q s := fun all => time r t g (all r t)
 
 end AE.Exempt
+
+/-! ## Title from being let finish (#279)
+
+Is there a ground for R35, the answer that counts? On a record of acts and of whatever else happens, five conditions leave title and no other rule, and none of them names an answer, a first user or need (`only_title`):
+* at the outset a thing is open; whoever may begin may finish, whatever happens (R17, R19), and whoever lets go leaves it as if it hadn't used it (R5);
+* the verdict doesn't turn on who argues (R23), and a forbidden use changes nothing (R21);
+* it makes no difference whether something merely happened just before a taking or just after it (#275).
+Not serving is something that happens as well, so nobody may be seized for it (`idle_or_not`). On the road from objections that isn't there to use. What is there: whoever has to meet two demands on one hour is at fault whatever it does (`two_masters`), and any number of demands to keep off are met together (`keep_off_all`). -/
+
+namespace AE.LetFinish
+open AE.Begun
+
+variable {R C : Type} [DecidableEq R]
+
+/-- The acts on a record, what merely happened left out. -/
+def acts : List (E R C) → List (AE.Why.Ev R)
+  | [] => []
+  | .use x :: h => .use x :: acts h
+  | .quit x :: h => .quit x :: acts h
+  | .happens _ :: h => acts h
+
+/-- What merely happened, the acts left out. -/
+def rest : List (E R C) → List C
+  | [] => []
+  | .happens c :: h => c :: rest h
+  | .use _ :: h => rest h
+  | .quit _ :: h => rest h
+
+/-- **Title, whatever happens.** `back`: whoever lets go leaves the thing as if it hadn't used it, and what happened meanwhile has happened. `none_s`: to let go what is open to all changes nothing. -/
+theorem only_title (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (same : ∀ A h x c, L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (h : List (E R C)) (y : R) :
+    L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y := by
+  have key : ∀ h : List (E R C), (AE.Why.own (acts h) = none ∧ ∀ y, L A h y) ∨ ∃ z l h', AE.Why.own (acts h) = some z ∧ h = l ++ .use z :: h' ∧ E.quit z ∉ l ∧ ∀ y, L A h' y := by
+    intro h
+    induction h with
+    | nil => exact .inl ⟨rfl, start⟩
+    | cons e h ih =>
+      rcases ih with ⟨o, all⟩ | ⟨z, l, h', o, eq, q, m⟩
+      · cases e with
+        | use x => exact .inr ⟨x, [], h, by simp [acts, AE.Why.own, o], rfl, by simp, all⟩
+        | quit x => exact .inl ⟨by simp [acts, AE.Why.own, o], none_s h x all⟩
+        | happens c => exact .inl ⟨o, fun y => AE.Before.want_never_shuts L f b wrong same A h y c (all y)⟩
+      · cases e with
+        | use x => exact .inr ⟨z, .use x :: l, h', by simp [acts, AE.Why.own, o], by rw [eq]; rfl, by simp [q], m⟩
+        | happens c => exact .inr ⟨z, .happens c :: l, h', o, by rw [eq]; rfl, by simp [q], m⟩
+        | quit x =>
+          by_cases k : z = x
+          · subst k
+            refine .inl ⟨by simp [acts, AE.Why.own, o], fun y => ?_⟩
+            rw [eq]
+            exact (back h' l z (m z) q y).2 (AE.Before.however_many L f b wrong same A h' y (m y) (rest l))
+          · exact .inr ⟨z, .quit x :: l, h', by simp [acts, AE.Why.own, o, k], by rw [eq]; rfl, by simp [q, k], m⟩
+  rcases key h with ⟨o, all⟩ | ⟨z, l, h', o, eq, q, m⟩
+  · exact ⟨fun _ => .inl o, fun _ => all y⟩
+  · have t := lasts L f b A h' z (m z) l q y
+    rw [← eq] at t
+    rw [t, o]
+    simp [eq_comm]
+
+omit [DecidableEq R] in
+/-- **Idle or not**: whoever rightly began to use a thing, its body say, may alone use it afterwards, though the record says that it didn't serve. -/
+theorem idle_or_not (L : Law R C) (f : Finishes L) (b : Blind L) (A : R → Prop) (h : List (E R C)) (x y : R) (may : L A h x) (idle : C) (ne : y ≠ x) : ¬ L A (.happens idle :: .use x :: h) y :=
+  fun k => ne ((lasts L f b A h x may [.happens idle] (by simp) y).1 k)
+
+/-- **Two masters**: if one may be stopped whenever a demand that counts isn't met, and two are never met by one conduct, one may be stopped whatever it does. -/
+theorem two_masters {D K : Type} (meets : K → D → Prop) (counts : D → Prop) (stopped : K → Prop) (each : ∀ k d, counts d → ¬ meets k d → stopped k) (d e : D) (cd : counts d) (ce : counts e) (apart : ∀ k, ¬ (meets k d ∧ meets k e)) (k : K) : stopped k :=
+  Classical.byContradiction fun n => apart k ⟨Classical.byContradiction fun m => n (each k d cd m), Classical.byContradiction fun m => n (each k e ce m)⟩
+
+/-- **Any number of demands to keep off** are met by whoever stays with what nobody else claims. -/
+theorem keep_off_all {T : Type} (claimed uses : T → Prop) (own : ∀ t, uses t → ¬ claimed t) : ∀ t, claimed t → ¬ uses t := fun t c u => own t u c
+
+end AE.LetFinish

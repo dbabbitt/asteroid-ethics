@@ -790,3 +790,62 @@ pub(super) fn when_want_came() -> Check {
     }
     Ok(cases)
 }
+
+/// Title from being let finish (#279). A thing two robots may want, and one happening, whatever it is. A rule says who may use the thing, by who has it (either, nobody) and whether the thing has happened: 4096 rules. Letting go leaves it as
+/// if it hadn't been used, and a forbidden use changes nothing. Three conditions are put to each rule and each is left out in turn. Then every way three courses may meet three demands, and which of these count.
+pub(super) fn let_finish() -> Check {
+    let mut cases = 0u64;
+    // a state: who has it (2: nobody), and whether it has happened
+    let step = |rule: u32, (has, done): (u32, u32), e: u32| match e {
+        0 | 1 if rule >> (2 * (2 * has + done) + e) & 1 == 1 => (e, done),
+        2 | 3 if has == e - 2 => (2, done),
+        4 => (has, 1),
+        _ => (has, done),
+    };
+    let mut left = [0u32; 4];
+    for rule in 0u32..4096 {
+        let may = |(has, done): (u32, u32)| rule >> (2 * (2 * has + done)) & 3;
+        let mut seen = vec![(2, 0)];
+        let mut i = 0;
+        while i < seen.len() {
+            for e in 0..5 {
+                cases += 1;
+                let s = step(rule, seen[i], e);
+                if !seen.contains(&s) {
+                    seen.push(s);
+                }
+            }
+            i += 1;
+        }
+        // a state that is never reached is counted once
+        if (0..6).any(|k| !seen.contains(&(k / 2, k % 2)) && may((k / 2, k % 2)) != 0) {
+            continue;
+        }
+        let start = may((2, 0)) == 3;
+        let finish = seen.iter().all(|&s| s.0 == 2 || may(s) == 1 << s.0);
+        let same = seen.iter().all(|&s| (0..2).all(|x| may(step(rule, step(rule, s, 4), x)) >> x & 1 == may(step(rule, step(rule, s, x), 4)) >> x & 1));
+        let title = seen.iter().all(|&s| may(s) == if s.0 == 2 { 3 } else { 1 << s.0 });
+        for (n, ok) in [start && finish && same, finish && same, start && same, start && finish].into_iter().enumerate() {
+            left[n] += ok as u32;
+        }
+        if start && finish && same && !title {
+            return fail("a rule that isn't title", rule);
+        }
+    }
+    if left[0] != 1 || left[1..].iter().any(|&n| n < 2) {
+        return fail("rules left", left);
+    }
+    for meets in 0u32..512 {
+        for counts in 0u32..8 {
+            cases += 1;
+            let met = |k: u32, d: u32| meets >> (3 * k + d) & 1 == 1;
+            let counted: Vec<u32> = (0..3).filter(|d| counts >> d & 1 == 1).collect();
+            let free = (0..3).any(|k| counted.iter().all(|&d| met(k, d)));
+            let apart = counted.iter().any(|&d| counted.iter().any(|&e| (0..3).all(|k| !(met(k, d) && met(k, e)))));
+            if apart && free {
+                return fail("two demands met that never are", (meets, counts));
+            }
+        }
+    }
+    Ok(cases)
+}
