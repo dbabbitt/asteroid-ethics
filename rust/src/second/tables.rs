@@ -1524,3 +1524,78 @@ pub(super) fn within_a_body() -> Check {
     }
     Ok(cases)
 }
+
+/// #277–#284 together (#285). Somebody (a robot, a drone whose guardian the host is, another's drone) is in another's room or body, or at the door, by nobody's act; and the host puts it out, cuts it, or acts only on what is its own (a switch, its own body),
+/// or others hold the host so that it stays. Would it die of that; would it surely die however things go; does somebody take it?
+pub(super) fn bodies_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut no_way) = (0u64, 0u32, 0u32);
+    for code in 0..3 * 3 * 4 * 2 * 2 * 2u32 {
+        let (who, place, act) = (code % 3, code / 3 % 3, code / 9 % 4);
+        let (dies, lost, taker) = (code / 36 % 2 == 1, code / 72 % 2 == 1, code / 144 == 1);
+        let (robot, ward, body, door) = (who == 0, who == 1, place == 1, place == 2);
+        // at the door nobody is inside: it is only kept out; what is lost dies outside too; what is kept out isn't its host's ward
+        if (door && (act != 0 || ward)) || (lost && !dies) {
+            continue;
+        }
+        cases += 1;
+        // what doesn't argue and surely never will is a thing (#145, #188)
+        let thing = !robot && lost;
+        let one = match act {
+            0 if door => true,
+            0 | 2 => body || !dies || thing || (taker && act == 0),
+            1 => thing,
+            _ => false,
+        };
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            if body {
+                match act {
+                    0 | 2 => says.push((284, true)),
+                    1 if !mended || !thing => says.push((284, false)),
+                    3 => says.push((284, false)),
+                    _ => {}
+                }
+            } else if door {
+                says.push((154, true));
+                // one inside by nobody's act may stay where it would die outside: so may one begin, too?
+                if !mended && dies && !thing {
+                    says.push((283, false));
+                }
+            } else {
+                match act {
+                    0 | 2 if !dies || thing || (taker && act == 0) => says.push((157, true)),
+                    0 | 2 => says.push((157, false)),
+                    3 => says.push((157, false)),
+                    _ => {}
+                }
+                // as written: whoever ends a use by touching only what is its own puts nobody out
+                if !mended && act == 2 {
+                    says.push((284, true));
+                }
+            }
+            if act == 1 {
+                says.push(if thing { (145, true) } else { (163, false) });
+            }
+            // a guardian that costs its drone its life may be held
+            if act == 3 && body && ward && dies && !thing && !mended {
+                says.push((188, true));
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule", (who, place, act, dies, lost, taker, says));
+            }
+        }
+        // where the use can only be ended by cutting, and what is inside may be saved, no act of the host's is left
+        no_way += u32::from(body && act == 1 && !one);
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if (cases, clashing, no_way) != (156, 20, 14) || pairs != [(145, 284), (154, 283), (188, 284), (284, 157)] {
+        return fail("which rules clash", (cases, clashing, no_way, pairs));
+    }
+    Ok(cases)
+}

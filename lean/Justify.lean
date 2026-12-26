@@ -23014,3 +23014,31 @@ theorem one_rule (may : Act → Prop) (bodies : ∀ a b, uses a = some b → ¬ 
   · exact ⟨fun m => (bodies _ _ rfl m).elim, fun e => by cases e⟩
 
 end AE.Within
+
+namespace AE.Later
+
+/-- Whoever acts only on its own may, and nobody ends the life of one that did no wrong: whoever's machine keeps another alive can't have both. -/
+theorem switch_off {A : Type} (onOwn kills may : A → Prop) (own : ∀ a, onOwn a → may a) (never : ∀ a, kills a → ¬ may a) : ∀ a, onOwn a → ¬ kills a :=
+  fun a o k => never a k (own a o)
+
+/-- Nobody is held for ending the use of its body, if to hold it is to use its body against its word. -/
+theorem not_held {W : Type} (held usedAgainst may : W → Prop) (uses : ∀ w, held w → usedAgainst w) (bodies : ∀ w, usedAgainst w → ¬ may w) : ∀ w, held w → ¬ may w :=
+  fun w h => bodies w (uses w h)
+
+/-- One at the door and one inside: whoever keeps the one out and may not put the other out names what tells against the one act and not against the other. -/
+theorem at_the_door {A G : Type} (against : A → G → Prop) (allowed : (G → Prop) → Prop) (keepOut putOut : A) (k : allowed (against keepOut)) (p : ¬ allowed (against putOut)) :
+    ∃ g, ¬ (against keepOut g ↔ against putOut g) := by
+  apply Classical.byContradiction
+  intro h
+  have e : against keepOut = against putOut := funext fun g => propext (Classical.byContradiction fun n => h ⟨g, n⟩)
+  exact p (e ▸ k)
+
+/-- What doesn't argue and will argue in no way that things may go isn't a drone. -/
+theorem past_saving {W T : Type} (argues : T → Prop) (later : W → T → Prop) (x : T) (now : ¬ argues x) (lost : ∀ w, ¬ later w x) : ¬ (argues x ∨ ∃ w, later w x) :=
+  fun h => h.elim now fun ⟨w, l⟩ => lost w l
+
+/-- Where every act that is left uses somebody's body, "nobody's body is used" permits none of them. -/
+theorem no_clean_way {A R : Type} (left : A → Prop) (uses : A → Option R) (may : A → Prop) (bodies : ∀ a r, uses a = some r → ¬ may a) (none_clean : ∀ a, left a → ∃ r, uses a = some r) : ∀ a, left a → ¬ may a :=
+  fun a l => (none_clean a l).elim fun r u => bodies a r u
+
+end AE.Later

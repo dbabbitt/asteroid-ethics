@@ -279,6 +279,7 @@ on its own line.
 | The latest results among the rules (#282) | R8, R9, R18, R19, R21, R23, R25, R31 |
 | What the moment tells against (#283) | R5, R17, R19, R21, R23, R37, F9 |
 | A body within a body (#284) | R5, R8, R18, R21, R28, R31, R33, R38, F1 |
+| #277–#284 together (#285) | R5, R8, R18, R21, R25, R28, R31, R33, R37, R38 |
 <!-- roots:end -->
 
 ## The premises
@@ -592,6 +593,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #282 | result | The latest results among the rules |
 | #283 | result | What the moment tells against |
 | #284 | result | A body within a body |
+| #285 | result | #277–#284 together |
 
 ## The dependencies
 
@@ -854,7 +856,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #281 | used by | R5 + R8 + R9 + R18 + R25 + R28 + R31 + R38 | `look_alike`, `no_test`, `only_from_outside`, `built_in`, `forbids_itself` |
 | #282 | used by | R8 + R9 + R18 + R19 + R21 + R23 + R25 + R31 | `lender_loses`, `one_by_one`, `something_left`; three repairs |
 | #283 | used by | R5 + R17 + R19 + R21 + R23 + R37 + F9 | `same_verdict`, `from_going_on`, `title_from_grounds`, `names_the_moment`, `a_reason_for` |
-| #284 | used by | R5 + R8 + R18 + R21 + R28 + R31 + R33 + R38 + F1 | `not_both`, `put_there`, `one_rule`; proposed, not decided |
+| #284 | used by | R5 + R8 + R18 + R21 + R28 + R31 + R33 + R38 + F1 | `not_both`, `put_there`, `one_rule` |
+| #285 | used by | R5 + R8 + R18 + R21 + R25 + R28 + R31 + R33 + R37 + R38 | `switch_off`, `not_held`, `at_the_door`, `past_saving`, `no_clean_way` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
