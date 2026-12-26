@@ -91,7 +91,7 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 
 *What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does (#300). Whoever wants a fire put out has to show that it does harm.
 
-*Fish in a lake that nobody has, or a road that nobody has,* go as the smoke does: whoever comes when there is no more room stops those that were there before, and has to stop (#302). What counts against each is what its act *brought*, with what was there already, and not how much it burns or takes *(proposed, #301)*.
+*Fish in a lake that nobody has, or a road that nobody has,* go as the smoke does: whoever comes when there is no more room stops those that were there before, and has to stop (#302). What counts against each is what its act *brought*, with what was there already, and not how much it burns or takes (#301).
 
 Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
 

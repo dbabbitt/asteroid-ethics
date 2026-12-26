@@ -442,3 +442,18 @@ fn a_priori_page_lists_every_reading_once() {
     listed.sort();
     assert_eq!(listed, readings, "the page and the ledger's readings differ");
 }
+
+/// Every claim of the literature has an id of its own, so that a reference to one can't mean another.
+#[test]
+fn claim_ids_are_unique() {
+    let lit = read("docs/literature.md");
+    let mut seen = std::collections::BTreeSet::new();
+    let twice: Vec<&str> = lit
+        .lines()
+        .filter_map(|l| l.strip_prefix("| ")?.split(" |").next())
+        .filter(|id| id.len() > 1 && id.starts_with(|c: char| c.is_ascii_uppercase()) && id.trim_start_matches(|c: char| c.is_ascii_uppercase()).parse::<u32>().is_ok())
+        .filter(|id| !seen.insert(id.to_string()))
+        .collect();
+    assert!(seen.len() > 700, "{} ids", seen.len());
+    assert!(twice.is_empty(), "used twice: {twice:?}");
+}
