@@ -1511,6 +1511,21 @@ Sections 25–31 ("Five Mistakes in Moral Mathematics") read on 26 December 2026
 | RP6 | A single torturer adds the same to a pain that nature made. How can it matter whether one acts together with others or with nature? | 29 | A | **agrees**, and it is what #289 says from the victim's side (`adds_nothing`) |
 | RP7 | Fishermen, commuters, exhaust fumes: each does what is better for itself, and all lose. So each does wrong | 31 | C | **in part.** Fumes: #297. Roads: their owner's. Fish that nobody has: nobody is wronged, and all are worse off. *That is granted, and it is a reason to agree or to own* (#296) |
 
+## Rothbard, "Law, Property Rights, and Air Pollution" (1982)
+
+Read in full on 26 December 2026, for #297 and #300 (*Cato Journal* 2(1): 55–99; the pages are those of the reprint in *The Logic of Action Two*, 1997: 121–170).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| LP1 | An airport that made its noise over empty land has homesteaded that much noise, and whoever builds there later can't object to it. So with smoke. What it adds later isn't covered | 145–148 | A | **agrees, and is the rule of #297**, which we came to from the well that runs low (#231). He bases it on first use of an easement, we on a use that may go on (R24) |
+| LP2 | Smoke and smells that can be seen or smelled are aggression as such; waves and gases that nobody can sense are only if harm is proved | 150–152 | B | **in part** (#300): for us both have to stop something or cost something. That one smells a thing doesn't by itself show that it does. That the unseen needs proof is common ground |
+| LP3 | To forbid low-level radiation as a trespass would be to forbid the whole human race | 151 | A | **agrees**, and #300 has it of speech (`nobody_may_speak`) |
+| LP4 | The burden of proof is on whoever complains, and proof has to be beyond a reasonable doubt, in civil cases too. If it can't be had, "we must assent uncomplainingly" | 137–141, 158 | A | **agrees on what is owed** (#115, #156). *Differs on dangers:* he has nobody act before an overt act (135). By #182 a thing that may cost a life may be stopped in doubt, by whoever pays for it if the fear was wrong |
+| LP5 | Nobody has a right to clean air, since volcanoes foul it too; one has a right that no aggressor fouls one's own | 157 | A | **agrees** (`adds_nothing`, #289) |
+| LP6 | Those who act in concert are each liable for the whole. Separate polluters are liable each for its own part, which the victim has to prove | 164–165 | B | **nearly the same**: #180 and #123, put together in #300 (7), which corrects a phrase of #297. *Differs* where one harm has no parts |
+| LP7 | Exhaust fumes: the owner of the road is liable to those who live by it, and so will set rules for the cars | 161 | A | **a good answer to Parfit's commuters** (RP7), and an open one. A few pages before he frees employers from what their men do (142–145); so why the owner answers for the drivers has to be said. *By our rules* it does if it could tell what would come of letting them in (#180, #290) |
+| LP8 | Statutes that forbid what has harmed nobody yet are themselves invasive | 159–160 | A | **agrees that nobody can bind who hasn't agreed** (#217). A term of whoever owns the road or the town is another matter |
+
 ## De Jasay, *Social Contract, Free Ride* (1989)
 
 Read on 26 December 2026 in part, for #261, #266 and #271: pp. 31–39, 127–129, 141–149, 169–172 and 209–217.

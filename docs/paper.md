@@ -304,7 +304,8 @@ What would select the last is the premise that an act states its author's view a
   out one act at a time finds nobody (`leave_one_out`; Parfit 1984: §26), so an act counts as having a part
   if with some of the others it brings the harm. If each may be lit only as long as the harm still doesn't
   come, those that are lit never make it (`never_reached`), and each of the others would have
-  (`brings_it`). So it is they who have to stop, and who owe if they could tell (#297). The price
+  (`brings_it`). So it is they who have to stop, and who owe if they could tell (#297). Rothbard came to the same rule
+  by another road: the first to foul empty air has homesteaded that much (1982b: 145–148). The price
   is that the early may burn and the late may not.
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
