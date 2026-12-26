@@ -89,7 +89,7 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 
 *Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
 
-*What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does *(proposed, #300)*. Whoever wants a fire put out has to show that it does harm.
+*What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does (#300). Whoever wants a fire put out has to show that it does harm.
 
 Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
 
