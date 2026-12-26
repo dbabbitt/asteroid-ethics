@@ -1415,6 +1415,51 @@ What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Lock
 
 What it adds: he gets the leave to go from freedom as the highest good, and we from what a claim to be let alone grants to others. They agree on nearly every case, down to one's going by oneself, where he stops at two without saying why. The question he leaves open, whether those who go may set up something that isn't a state, has an answer here: yes.
 
+## Buchanan, *Secession* (1991)
+
+Read on 26 December 2026 in part, for #252 and #256: pp. 70–74 (consent) and 108–114 (territory).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| BU1 | Against Beran: that one doesn't consent may show that one isn't obliged. It doesn't show that one may take *territory*, and secession takes land. Arguments from consent "cannot even in principle justify secession" | 70–73 | C | **the first two are agreed, and the last holds against Beran's ground and not against ours.** That one may go settles nothing about who has what (#252 (5)). But whoever goes with land takes what was its own already, by first use or by getting it from whoever had it, and needs no claim to a territory besides |
+| BU2 | Silence is consent only where somebody has the authority already to say "unless anybody objects". So tacit consent can't be what gives a state its authority (after Brilmayer) | 71–72 | B | **agrees** (#217): staying where one was isn't agreeing |
+| BU3 | A state doesn't own its territory. It keeps it as agent and trustee for its people, those to come among them, and so may not let a part go lightly | 108–109 | B | **the first agrees**, and does more than he takes from it: if the land is its owners', what goes with them isn't the state's to keep. **On those to come it differs**: nobody holds a title before it has used or been given a thing, and a trust needs somebody that put the thing in it |
+| BU4 | To hold property sacred where lives are at stake (a refuge from genocide in 1939) is to "make a fetish of property rights", whose worth is what they do for freedom and well-being | 113 | C | **a rival premise, named** (criticism 7): title here isn't justified by what it does for anybody. The case itself is partly met: whoever stands in an empty room may stay until its owner needs it (#246), and nobody need respect what the attackers hold (R15) |
+
+What it adds: the question that a leave to go doesn't answer, whose the land is. The model has an answer from elsewhere, and he shows why it needs one.
+
+## Taurek, "Should the Numbers Count?" (1977)
+
+*Philosophy & Public Affairs* 6(4): 293–316, read in full on 26 December 2026, for #251.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| TK1 | One may give one's drug to a friend and let five strangers die. None of the five has a claim to it, "and so the five together have no such claim". If they took it from one that needs it to live they would be murderers | 299–301 | A | **agrees** (#194, #197, #251): what nobody can demand, several can't demand together |
+| TK2 | "Suffering is not additive in this way." One asks what this one would lose, and what any other one would, and never what the group would | 307–310 | A | **agrees**: it is the measure of #248 and #251. *He holds that sums are confused; we hold less*, that a rule which adds is consistent and has four things to say first (#251) |
+| TK3 | If nobody is dear to him, he would toss a coin between the one and the five, since that gives each the same chance | 303, 306 | D | **not asked for here**: whoever owes nobody its help may give it as it likes, by a coin or by the number. The model says who may stop whom, and not whom to save |
+| TK4 | A coast guard's captain does have to go where the most are, but because those who paid for the ship agreed on that, or would have. Where some are always among the few, they have no reason to agree | 310–314 | B | **agrees**, with "agreed" in the place of "would have": it is a covenant (#53), and binds those who joined it (#217) |
+
+What it adds: a well-known defence, on no libertarian premise, of a verdict that critics count among the model's hard ones.
+
+## Mackie, *Ethics: Inventing Right and Wrong* (1977)
+
+Read on 26 December 2026 in part: pp. 22–27 and 35–42 (chapter 1), 83–94 (chapter 4) and 174–178 (chapter 8).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| JM1 | There are no objective values. They would be things "utterly different from anything else in the universe", and we would need a special faculty to know them. But whether a decision is just *by a given standard* can be "a thoroughly objective matter" | 26, 38–41 | D | **granted for our purpose**: what the model shows is of the second kind, what follows for somebody that claims a rule to be right for all ([common.md](../inquiry/common.md)) |
+| JM2 | That moral judgements hold for all like cases may lie in the word "moral". That one should *act* by judgements of that kind is no point of logic, but "a substantive practical principle", a demand for some fairness. And it rules out only proper names: "whoever is strong" passes | 83–90 | B | **agrees on both.** Whoever claims nothing for its rule is outside (#213, #265), and that like cases go alike picks no rule by itself: need and title both pass (`proves_neither`). What picks is what arguing asks for |
+| JM3 | "Specific rights cannot be determined a priori." Locke's labour yields only the value that labour added, and his proviso fails where things are scarce, so that what was rightly taken goes back to all. There is no natural law of property, only one that there should be some law of property | 174–178 | C | **the strongest of these against our aim.** His case is made on one derivation, from mixing labour. Ours uses neither labour nor a proviso, but that whoever may begin to argue from a thing may finish (#279, #283). *He is right to this extent:* its premises can each be refused, and we say which ([a-priori.md](a-priori.md)). That scarce things need some rule is F4 |
+
+## "Fine-Tuning the Darwinian Dilemma" (draft)
+
+A manuscript without its author's name, read on 26 December 2026 but for the last section, for [common.md](../inquiry/common.md); pages are the file's. It answers Street's "Darwinian Dilemma", which isn't in hand. *Who wrote it and where it came out are still to be checked.*
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| FD1 | If our moral beliefs come from evolution, which doesn't select for true ones, it would be a coincidence if they were true. Street aims that at realists only. But whoever holds that values are made by our valuing needs a coincidence too, since that a belief was selected isn't what makes it true on that view either | 10–16 | D | **it doesn't reach us either way**: no premise here is supported by its seeming right, which is the kind of support that this would undo. It does reach whoever holds a verdict of ours against us because it *seems* wrong (criticism 9) |
+| FD2 | That the coincidence would be *unlikely* rests on giving every conceivable morality the same chance, and that principle is in doubt | 24–31 | D | outside the model. *So FD1 is no proof that seemings are worthless,* only a reason to ask what else there is |
+
 ## Alliances and hostages: Schelling (1960), Olson (1965) and Williamson (1983)
 
 Read on 26 December 2026 for #261 and #271, and only in part. Schelling, *The Strategy of Conflict*: the passages on hostages, trust and commitment in chapters 1, 5 and 6; pages are those of the edition in hand (Pickle Partners, 2015). Olson, *The Logic of Collective Action*: pp. 22–28 and 48–50.
@@ -1571,15 +1616,14 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 **To be downloaded by hand (26 December 2026).** Not read here, and nothing is cited from them. Those in bold bear on a question that is open now.
 
-- *Rival norms side by side, and leaving (#252, #256):* **Buchanan, *Secession* (1991)**, the usual reply to Beran (BR1–BR5).
-- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched; the file added on 26 December is Gaus's review of it)**; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
+- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched; the file added on 26 December is Gaus's review of it)**; Cohen, *Self-Ownership, Freedom, and Equality* (1995; only the publisher's preview is in hand, with nothing in it that bears on us, but two of its chapters are in the collection by Vallentyne and Steiner).
 - *Alliances (#261, #266, #271):* de Jasay, *Social Contract, Free Ride* (1989).
-- *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Parfit, "Justifiability to Each Person" (2003).
-- *What morals are ([common.md](../inquiry/common.md)):* Mackie, *Ethics* (1977), chapter 1; Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
+- *Adding up (#251):* Parfit, "Justifiability to Each Person" (2003).
+- *What morals are ([common.md](../inquiry/common.md)):* Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 - *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
 
-In hand and still to read: Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Otsuka (2003), the rest; Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: **Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000)**, now with its text: Gibbard, Steiner, Otsuka and Cohen on an equal start first; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (an e-book in a format that we can't open here; a PDF or EPUB would do); Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Otsuka (2003), the rest; Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
