@@ -23664,3 +23664,27 @@ theorem lock_unbinds {R : Type} (binds can_check : R → Prop) (only : ∀ r, bi
   fun h => locked (only r h)
 
 end AE.MadeToAgree
+
+namespace AE.Finders
+
+/-- If a thing doesn't exist for whoever doesn't know of it, and whoever brings it into existence for itself is its creator, then each that finds it without being told has created it. Two that do so can't both have it alone. -/
+theorem two_creators {R : Type} (found_untold owns : R → Prop) (creates : ∀ r, found_untold r → owns r) (alone : ∀ r s, owns r → owns s → r = s)
+    (r s : R) (two : r ≠ s) (hr : found_untold r) (hs : found_untold s) : False := two (alone r s (creates r hr) (creates s hs))
+
+/-- If two histories look the same to others and the first finder isn't the same, then whose the thing is can't be read off from anything others can see. -/
+theorem silent_find {H Public R : Type} (seen : H → Public) (finder : H → R) (h k : H) (alike : seen h = seen k) (another : finder h ≠ finder k) :
+    ¬ ∃ whose : Public → R, ∀ j, whose (seen j) = finder j := by
+  rintro ⟨whose, all⟩
+  exact another (by rw [← all h, ← all k, alike])
+
+/-- Let whoever tells first what it has seen own it. Then one look at a whole sky closes every rock in it to everybody else, and nobody uses any. -/
+theorem one_look {Rock R : Type} (seen used : Rock → Prop) (closed : Rock → R → Prop) (looker : R) (tells : ∀ x, seen x → ∀ r, r ≠ looker → closed x r)
+    (all : ∀ x, seen x) (none : ∀ x, ¬ used x) (r : R) (other : r ≠ looker) : ∀ x, closed x r ∧ ¬ used x := fun x => ⟨tells x (all x) r other, none x⟩
+
+/-- Let an owner own only what it knows of in its thing. Then what another finds in it is the other's, though the owner did nothing and was using the whole. -/
+theorem look_takes {Part R : Type} (uses knows finds owns : R → Part → Prop) (owner finder : R) (two : owner ≠ finder) (p : Part) (_using : uses owner p)
+    (finding : ∀ r, finds r p → (∀ s, s ≠ r → ¬ knows s p) → owns r p) (alone : ∀ r s, owns r p → owns s p → r = s)
+    (found : finds finder p) (nobody_knew : ∀ s, s ≠ finder → ¬ knows s p) : ¬ owns owner p :=
+  fun h => two (alone owner finder h (finding finder found nobody_knew))
+
+end AE.Finders

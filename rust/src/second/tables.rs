@@ -2417,3 +2417,32 @@ pub(super) fn made_to_agree() -> Check {
     }
     Ok(cases)
 }
+
+/// Finders (#310), after Kirzner. One rock, two robots, four rounds. In each round nobody does anything, or one finds the rock and keeps silent, or tells everybody where it is, or uses it; to tell or to use one must have found it. Whose is it? By *use* the first user's; by *finding* the first finder's; by *telling* the first's that told or used.
+/// *Counted:* the histories in which others can't tell whose it is by finding (another history looks the same to them and has another owner); those in which the first user, by each of the other two, has used what was another's; and those in which by telling the rock is closed though nobody has used it. *Checked:* by use none of the three ever happens.
+pub(super) fn finders() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+    enum Did { Nothing, Found(u8), Told(u8), Used(u8) }
+    use Did::*;
+    let acts = [Nothing, Found(0), Found(1), Told(0), Told(1), Used(0), Used(1)];
+    let histories: Vec<Vec<Did>> = (0..2401usize).map(|c| (0..4).map(|i| acts[c / 7usize.pow(i) % 7]).collect()).collect();
+    let public = |h: &[Did]| h.iter().map(|&d| if matches!(d, Found(_)) { Nothing } else { d }).collect::<Vec<_>>();
+    let by_use = |h: &[Did]| h.iter().find_map(|&d| if let Used(r) = d { Some(r) } else { None });
+    let by_finding = |h: &[Did]| h.iter().find_map(|&d| match d { Nothing => None, Found(r) | Told(r) | Used(r) => Some(r) });
+    let by_telling = |h: &[Did]| h.iter().find_map(|&d| match d { Told(r) | Used(r) => Some(r), _ => None });
+    let mut owners = std::collections::BTreeMap::new();
+    for h in &histories {
+        owners.entry(public(h)).or_insert_with(std::collections::BTreeSet::new).insert(by_finding(h));
+        if by_use(h) != by_use(&public(h)) || by_telling(h) != by_telling(&public(h)) {
+            return fail("told by what is public", h.clone());
+        }
+    }
+    let count = |p: &dyn Fn(&[Did]) -> bool| histories.iter().filter(|h| p(h)).count();
+    let hidden = count(&|h| owners[&public(h)].len() > 1);
+    let trespass = [count(&|h| by_use(h).is_some() && by_finding(h) != by_use(h)), count(&|h| by_use(h).is_some() && by_telling(h) != by_use(h))];
+    let idle = count(&|h| by_use(h).is_none() && by_telling(h).is_some());
+    if (hidden, trespass, idle) != (1029, [488, 308], 544) {
+        return fail("counts", (hidden, trespass, idle));
+    }
+    Ok(histories.len() as u64)
+}
