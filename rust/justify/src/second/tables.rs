@@ -4678,3 +4678,56 @@ pub(super) fn doing_nothing() -> Check {
     }
     Ok(cases)
 }
+
+/// Knife edges (#350): in the one table (#248), which single fact, told otherwise, turns a verdict round? For each fact, the pairs of cases that differ in it alone and get opposite verdicts; and those of them in which the act permitted in one is to kill, or to put out to die.
+pub(super) fn knife_edges() -> Check {
+    const NAMES: [&str; 13] = ["on whom", "its guardian", "why", "how sure", "whose doing", "at stake", "may die", "dies", "worse", "told to go", "refused", "milder", "clear"];
+    const SIZES: [u32; 13] = [3, 2, 3, 4, 3, 3, 2, 2, 3, 2, 2, 2, 2];
+    let read = |c: &[u32; 13], force: u32| {
+        let is = |k: usize| c[k] == 1;
+        let f = Facts { on: c[0] as u8, guards: is(1), why: c[2] as u8, is: c[3] as u8, doing: c[4] as u8, stake: [0, 2, 3][c[5] as usize], may_die: is(6), dies: is(7), worse: c[8] as u8, told_to_go: is(9), barred: is(10), milder: is(11), clear: is(12), force: force as u8 };
+        fits(&f).then_some(f)
+    };
+    let mut cases = 0u64;
+    let mut turns = [[0u32; 2]; 13];
+    let total: u32 = SIZES.iter().product();
+    for code in 0..total {
+        let mut c = [0u32; 13];
+        let mut rest = code;
+        for (x, n) in c.iter_mut().zip(SIZES) {
+            *x = rest % n;
+            rest /= n;
+        }
+        for force in 0..4 {
+            let Some(f) = read(&c, force) else { continue };
+            cases += 1;
+            if !one_rule(&f) {
+                continue;
+            }
+            let deadly = force == 3 || f.told_to_go && f.dies;
+            for k in 0..13 {
+                for other in 0..SIZES[k] {
+                    let mut d = c;
+                    d[k] = other;
+                    if other != c[k] && read(&d, force).is_some_and(|g| !one_rule(&g)) {
+                        turns[k][0] += 1;
+                        turns[k][1] += u32::from(deadly);
+                    }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        let mut order: Vec<usize> = (0..13).collect();
+        order.sort_by_key(|k| std::cmp::Reverse((turns[*k][1], turns[*k][0])));
+        println!("{cases}");
+        for k in order {
+            println!("  {:<14} {:?}", NAMES[k], turns[k]);
+        }
+    }
+    let pinned = [[43, 0], [125, 2], [51, 2], [502, 78], [130, 48], [188, 76], [0, 0], [100, 0], [76, 8], [28, 0], [19, 0], [238, 38], [410, 38]];
+    if turns != pinned {
+        return fail("the edges have moved", turns);
+    }
+    Ok(cases)
+}

@@ -24639,3 +24639,15 @@ theorem hand_and_machine (stock runs : Nat) (more : 0 < runs) : ¬ lives stock 0
 theorem never_stop (stock goes_on : Nat) (gives : 0 < goes_on) : lives stock 0 < lives stock goes_on := by unfold lives; omega
 
 end AE.DoingNothing
+
+namespace AE.Edges
+
+/-- **Doubt matters only at an edge**: whether whoever acts bears a doubt or the other does, the verdict is the same, unless two ways things may be get opposite ones. -/
+theorem only_at_an_edge {W : Type} (could v : W → Prop) : ((∃ w, could w ∧ v w) ∧ ¬ ∀ w, could w → v w) ↔ ∃ u w, could u ∧ could w ∧ v u ∧ ¬ v w := by
+  constructor
+  · rintro ⟨⟨u, cu, vu⟩, n⟩
+    exact Classical.byContradiction fun h => n fun w cw => Classical.byContradiction fun vw => h ⟨u, w, cu, cw, vu, vw⟩
+  · rintro ⟨u, w, cu, cw, vu, vw⟩
+    exact ⟨⟨u, cu, vu⟩, fun h => vw (h w cw)⟩
+
+end AE.Edges
