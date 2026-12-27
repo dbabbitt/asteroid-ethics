@@ -1936,6 +1936,7 @@ pub(super) fn no_one_act() -> Check {
 
 /// #292 to #297 among the earlier rules (#298). Somebody argues with a part that isn't its own at the start: lent to it, stolen by it, stolen by another and passed on to it, or got by killing the owner. The owner is there or gone; something else is at hand or not; without the act that brought the part, it would have had something to argue with or not.
 /// Asked: may the part be had back? As written the rules clash; mended there is one, the one for whoever is aboard another's ship.
+/// As decided then: since #343 and #345 an owner that has another voice waits (`three_beside`).
 pub(super) fn parts_together() -> Check {
     let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
     let (mut cases, mut clashing) = (0u64, 0u32);
@@ -3913,6 +3914,7 @@ pub(super) fn walled() -> Check {
 
 /// #339: #337's rule for the last thing beside the older rules on debts. Who has the thing, what it is, how the creditor came to be in want,
 /// whether somebody else that owes has some to spare, and whether the creditor owes the holder as much. May it take the thing?
+/// As decided then: since #345 a debtor's very last, given away, stays where it is, but towards one in want by this wrong (`three_beside`).
 pub(super) fn loaf_and_debts() -> Check {
     #[derive(Clone, Copy, PartialEq, Debug)]
     enum Holder {
