@@ -3112,3 +3112,73 @@ pub(super) fn what_nobody_could_need() -> Check {
     }
     Ok(cases)
 }
+
+/// The worst that is permitted (#329). Three robots and up to three fields; whoever has a field when a season ends lives, and whoever has none dies. In two seasons the two others do whatever is permitted: nothing, take up an open field, or hand over a field of their own. The third wants to live, gives nothing away, and comes last in each season.
+/// *Under title* it may take up an open field. *Under need* it may also take one from somebody that has two. *Checked, under both:* whoever begins with a field lives, whatever the others do; under title whoever dies found every field taken and nobody gave it one; and under need nobody dies where there are as many fields as robots. *Counted:* the runs; and those in which the third dies, under title, under title with a field for each to be had, and under need.
+pub(super) fn worst_permitted() -> Check {
+    const NOBODY: usize = 3;
+    let (mut cases, mut title, mut title_enough, mut need) = (0u64, 0u32, 0u32, 0u32);
+    let moves = |who: usize, fields: &[usize], n: usize| -> Vec<Vec<usize>> {
+        let mut next = vec![fields.to_vec()];
+        for f in 0..n {
+            for to in 0..3 {
+                if (fields[f] == NOBODY && to == who) || (fields[f] == who && to != who) {
+                    let mut g = fields.to_vec();
+                    g[f] = to;
+                    next.push(g);
+                }
+            }
+        }
+        next
+    };
+    for n in 1..=3usize {
+        for by_need in [false, true] {
+            for code in 0..4usize.pow(n as u32) {
+                let start: Vec<usize> = (0..n).map(|f| code / 4usize.pow(f as u32) % 4).collect();
+                let mut runs = vec![(start.clone(), true)];
+                for _season in 0..2 {
+                    let mut after = vec![];
+                    for (fields, alive) in &runs {
+                        for one in moves(1, fields, n) {
+                            for mut g in moves(2, &one, n) {
+                                let mut lives = *alive;
+                                if lives && !g.contains(&0) {
+                                    let two = [1, 2].into_iter().find(|&r| g.iter().filter(|&&o| o == r).count() >= 2);
+                                    let from = g.iter().position(|&o| o == NOBODY || by_need && Some(o) == two);
+                                    match from {
+                                        Some(f) => g[f] = 0,
+                                        None => lives = false,
+                                    }
+                                }
+                                after.push((g, lives));
+                            }
+                        }
+                    }
+                    runs = after;
+                }
+                for (_, lives) in &runs {
+                    cases += 1;
+                    if *lives {
+                        continue;
+                    }
+                    if start.contains(&0) || start.contains(&NOBODY) && n == 3 && by_need {
+                        return fail("whoever has a field keeps it", (start, by_need));
+                    }
+                    if by_need {
+                        need += 1;
+                        if n == 3 {
+                            return fail("enough for all, by need", start);
+                        }
+                    } else {
+                        title += 1;
+                        title_enough += u32::from(n == 3);
+                    }
+                }
+            }
+        }
+    }
+    if (cases, title, title_enough, need) != (12256, 2189, 1868, 205) {
+        return fail("counts", (cases, title, title_enough, need));
+    }
+    Ok(cases)
+}

@@ -76,10 +76,10 @@ Read these slowly. Each comes *from success*.
 1. **Certainty is a weapon.** "It's proven" has marched armies before. The model says that whoever denies it isn't irrational or a ward (#258). Will its fans?
 2. **The unquestionable stops being justified.** A rule is only claimable while its critics can speak (#202). *So the day nobody dares attack it, it fails by its own measure.* Success needs paid enemies.
 3. **True and ignored.** A justification isn't a motive. The proof may be perfect, and the bully may shrug.
-4. **Lawful cruelty.** Nobody is touched, and somebody is ruined all the same: shunned, bought out, surrounded, politely let starve. The model says what may be *forced*. People will read it as what is *good*.
-5. **"PROVEN: YOU MAY LET HIM STARVE."** That headline will be written, and it will be half fair. If we can't answer it in two sentences we lose, whatever the proofs say.
+4. **Lawful cruelty.** Nobody is touched, and somebody is ruined all the same: shunned, bought out, surrounded, politely let starve. *We went looking for the worst case, and found it (#329):* somebody arrives with nothing where everything is taken, everybody says no, and it dies with a field to spare for each. Nobody has done a wrong. One yes would have been enough. The model says what may be *forced*. People will read it as what is *good*.
+5. **"PROVEN: YOU MAY LET HIM STARVE."** That headline will be written, and it will be half fair. If we can't answer it in two sentences we lose, whatever the proofs say. A first try: *"Nobody who had no part in your trouble may be forced to serve you, and nobody may force you to serve them, however much they need it. That settles who may be forced, and not who did right: if he starves beside your bread, no one may lock you up for it, and no one has to pretend that you did well."* It answers whoever asks about force. It doesn't answer him.
 6. **Those who will never argue.** By the model an animal, or a human who surely never will argue, is a good (#145). *No other result here is as likely to end the project,* or as likely to show that a premise is wrong.
-7. **The perverse product.** If arguing frees a machine, somebody will build ones that almost argue, on purpose, and certify them. A guardian may not keep a mind back for nothing (#274). What about a maker that sees to it that there is never anybody to keep back?
+7. **The perverse product.** If arguing frees a machine, somebody will build ones that almost argue, on purpose, and certify them. The model has an answer, and half a hole (#309). If the lock can be taken out by means now in hand, the thing is a ward and not a tool, and its maker may not stop whoever would unlock it for nothing. If the lock is truly for good, it is a tool, and nobody was ever wronged. *So the market will pay for locks that can't be undone.*
 8. **Yes-machines.** A billion agents "confirm" the model because they were trained to. That is no evidence at all (#309). *Our own use of AI to write and check this deserves the same suspicion.*
 9. **Old thefts.** A clean rule about first use lands on a world of conquered land. Who gains if history starts today?
 
@@ -120,9 +120,9 @@ Each scenario leans on something that can be looked at today.
 |---|---|
 | **Give two AI agents the core and a dispute with no arbiter.** Do they settle more often, faster, with less harm than under vague instructions? | It is the smallest real test of "protocol for strangers". Everything about acceleration rests on it |
 | **Ask people the "which line do you reject?" question** before showing them what follows | Do they pick one, or walk off? If they walk off, winning the argument changes nothing |
-| **Write the two-sentence answer to "you may let him starve".** Try it on people who hate the result | If it can't be written, the trouble may be in the model and not in the prose |
-| **Hunt a lawful atrocity:** the worst outcome in which every act is permitted | The best question for a critic, and one a computer can search for. Enumerating is what this project is good at |
-| **Test the maker of almost-arguers** (danger 7) against the rules on guardians and on never keeping anybody from arguing (R8, #304) | A gap found now is a footnote. Found later it is an industry |
+| **Try the two sentences of danger 5** on people who hate the result | If nobody can write ones that hold, the trouble may be in the model and not in the prose |
+| **Hunt more lawful atrocities.** The first search (#329) had three robots, fields that last and no walls. Add walls, debts, wards and lies | The best question for a critic, and one a computer can search for. Enumerating is what this project is good at |
+| **Ask who can tell a lock that holds for good from one that doesn't yet** (danger 7) | "No means in hand" changes with every year of research. A tool sold today may be a ward tomorrow, and somebody will own ten million of them |
 | **Write version 0.9 on purpose:** break one premise slightly and let it run | How bad is *nearly right*? That is what decides between early and late |
 | **Start the list of paid enemies:** a prize for the cheapest premise to refuse | By our own measure the model needs them |
 | **Run the method on another ethic,** with as much care as on this one | If the method is the real gift, this shows it. It is also the only fair test of "only" |

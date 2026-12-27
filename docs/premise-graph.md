@@ -323,6 +323,7 @@ on its own line.
 | Every use and the older rules (#326) | R5, R7, R7″, R8, R21, R25, R33 |
 | Three questions about a loss (#327) | R14, R20, R25, R33, R39, F3 |
 | What nobody could need (#328) | R15, R25, R33, R39, F3 |
+| The worst that is permitted (#329) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R33, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -681,6 +682,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #326 | result | Every use and the older rules |
 | #327 | result | Three questions about a loss |
 | #328 | result | What nobody could need |
+| #329 | result | The worst that is permitted |
 
 ## The dependencies
 
@@ -988,6 +990,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #326 | used by | R5 + R7 + R7″ + R8 + R21 + R25 + R33 | `claim_takes_all`, `kept_back_still_owed`, `no_more_kept` |
 | #327 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `no_chance_counts`, `heard_is_one_question`, `safe_for_nobody` |
 | #328 | used by | R15 + R25 + R33 + R39 + F3 | `some_time_it_breaks`, `beyond_the_longest`, `swap_secures_nothing` |
+| #329 | used by | R5 + R19 + R24 + R31 + R33 | `one_gives`, `somebody_has_two`, `idle_is_lawful` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

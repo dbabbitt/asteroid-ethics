@@ -24043,3 +24043,34 @@ theorem swap_secures_nothing {R T : Type} (needed safe : R → T → Prop) (only
     ¬ safe a yours ∧ ¬ safe b mine := ⟨fun s => na (only _ _ s), fun s => nb (only _ _ s)⟩
 
 end AE.CouldNeed
+
+namespace AE.WorstPermitted
+
+/-- Somebody that has nothing dies only if every one of those that could give refuses. One that doesn't is enough. -/
+theorem one_gives {R : Type} (could gives : R → Prop) (lives : Prop) (given : (∃ r, could r ∧ gives r) → lives) (dies : ¬ lives) : ∀ r, could r → ¬ gives r := fun r c g => dies (given ⟨r, c, g⟩)
+
+/-- Let there be as many as there are robots, or more, and let one have none. Then somebody has two at least: under a rule by which whoever has none may take from whoever has two, nobody goes without. That much is true of need. -/
+theorem somebody_has_two : ∀ has : List Nat, has.length ≤ has.sum → 0 ∈ has → ∃ n ∈ has, 2 ≤ n := by
+  have small : ∀ l : List Nat, (∀ n ∈ l, n ≤ 1) → l.sum ≤ l.length := by
+    intro l; induction l with
+    | nil => intro _; simp
+    | cons a t ih => intro h; have := ih fun n m => h n (List.mem_cons_of_mem _ m); have := h a (List.mem_cons_self ..); simp only [List.sum_cons, List.length_cons]; omega
+  intro has enough none
+  apply Classical.byContradiction
+  intro no
+  have le : ∀ n ∈ has, n ≤ 1 := fun n m => by
+    by_cases h : 2 ≤ n
+    · exact absurd ⟨n, m, h⟩ no
+    · omega
+  obtain ⟨a, b, e⟩ := List.append_of_mem none
+  subst e
+  have h1 := small a fun n m => le n (List.mem_append_left _ m)
+  have h2 := small b fun n m => le n (List.mem_append_right _ (List.mem_cons_of_mem _ m))
+  simp only [List.sum_append, List.sum_cons, List.length_append, List.length_cons] at enough
+  omega
+
+/-- Let a rule permit each to do no work for others, as every rule does that leaves each its body, and let nobody live where nobody works. Then there is a course that wrongs nobody and that nobody survives. No such rule promises a good end, need's rule included. -/
+theorem idle_is_lawful {R Act : Type} (permitted : R → Act → Prop) (idle : Act) (may_idle : ∀ r, permitted r idle) (lives : (R → Act) → R → Prop) (bare : ∀ r, ¬ lives (fun _ => idle) r) :
+    ∃ course : R → Act, (∀ r, permitted r (course r)) ∧ ∀ r, ¬ lives course r := ⟨fun _ => idle, may_idle, bare⟩
+
+end AE.WorstPermitted
