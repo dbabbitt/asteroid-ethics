@@ -335,6 +335,7 @@ on its own line.
 | Walls and debts (#338) | argumentative justification, universality, R7″, R17, R18, R19, R21, R23, R25, R31, R33, F9 |
 | The last loaf and the older debts (#339) | R7″, R15, R20, R21, R33 |
 | When a way is let go (#340) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R36, F9 |
+| Put out to die (#341) | R18, R20, R21, R31, R33, F1, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -705,6 +706,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #338 | result | Walls and debts |
 | #339 | result | The last loaf and the older debts |
 | #340 | result | When a way is let go |
+| #341 | result | Put out to die |
 
 ## The dependencies
 
@@ -1024,6 +1026,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #338 | used by | R7″ + R18 + R21 + R24 + R31 + R33 | `shut_in`, `more_ways`, `way_back` |
 | #339 | used by | R7″ + R15 + R20 + R21 + R33 | `spare_elsewhere`, `set_off`, `runs_down` |
 | #340 | used by | R5 + R21 + R24 + R25 + R31 + R36 | `whom_to_ask`, `binds_neighbour`, `own_affair`, `still_across` |
+| #341 | used by | R18 + R20 + R21 + R31 + R33 + F1 + F3 | `clash`, `always_a_way`, `as_good_as_dead`, `leave_off`, `put_out_heard`, `no_circle` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

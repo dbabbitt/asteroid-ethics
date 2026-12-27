@@ -5,7 +5,7 @@ Whoever thinks that one is in the wrong place has to say what it has shown. Whic
 
 ## 1. Would reject the model as it stands
 
-None that we know of. *One is suspected and not tested:* that an owner may put a castaway out to die (#288), beside being heard whatever others may do (R33); see criticism 2. If the two can't both be so it is a `clash`, and belongs here until one of them is changed. Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
+**One, a `clash`, found on 27 December 2026:** an owner may put a castaway out to die (#288), and everybody is to be heard whatever others may do (R33). #341 shows that both can't be so, and proposes to amend #288. It stays here until that is decided. Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
 
 ## 2. Rivals at the same standard: to be set side by side
 

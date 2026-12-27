@@ -4090,3 +4090,84 @@ pub(super) fn letting_go() -> Check {
     }
     Ok(cases)
 }
+
+/// #341: being heard whatever others may do (R33) beside putting a castaway out to die (#288). What is asked of somebody (to go out of a room, to leave
+/// off taking bread, to serve), how it came, how long it could still object if it does nothing, if it does what is asked, and if it had never come;
+/// whether it can move; whether the owner needs the thing, and could be heard without it; whether somebody would take it in.
+pub(super) fn put_out_to_die() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Asked {
+        Go,
+        LeaveOff,
+        Serve,
+    }
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Came {
+        EmptyRoom, // by its own act, while nobody was stopped by it
+        BrokeIn,
+        ByAnother,
+        Wave,
+        Leave,
+    }
+    let (mut cases, mut clash, mut goes, mut empty, mut slaves, mut pushed, mut changed, mut kept) = (0u64, [0u32; 2], 0u32, 0u32, 0u32, 0u32, [0u32; 5], 0u32);
+    for asked in [Asked::Go, Asked::LeaveOff, Asked::Serve] {
+        for (h, came) in [Came::EmptyRoom, Came::BrokeIn, Came::ByAnother, Came::Wave, Came::Leave].into_iter().enumerate() {
+            for code in 0..3 * 4 * 4 * 16u32 {
+                let (idle, out, without) = (1 + code % 3, code / 3 % 4, code / 12 % 4);
+                let bits = code / 48;
+                let (moves, needs, owner_heard, taker) = (bits & 1 > 0, bits & 2 > 0, bits & 4 > 0, bits & 8 > 0);
+                cases += 1;
+                // how long it can object once it has done, or been made to do, what is asked. Whoever is made to serve isn't heard at all
+                let left = match asked {
+                    Asked::Go => out,
+                    Asked::LeaveOff => idle,
+                    Asked::Serve => 0,
+                };
+                let sooner = left < idle;
+                // three readings of "some conduct of its own leaves it heard"
+                let by_ending_itself = moves || !sooner;
+                let by_what_it_had = left >= without;
+                let living = !sooner || !owner_heard;
+                // the rules as they stand: #288 for a room, #237 for bread, and nobody serves
+                let as_is = match asked {
+                    Asked::Go => came != Came::Leave && needs && out >= without && !taker,
+                    Asked::LeaveOff => true,
+                    Asked::Serve => false,
+                };
+                let mended = as_is && living;
+                match asked {
+                    Asked::Go => {
+                        goes += u32::from(as_is);
+                        clash[usize::from(moves)] += u32::from(as_is && !living);
+                        changed[h] += u32::from(as_is != mended);
+                        kept += u32::from(mended && sooner);
+                        // the same measure in a room that is nobody's: may a stranger push it back?
+                        pushed += u32::from(sooner && by_what_it_had);
+                        if mended && sooner && owner_heard || as_is && !sooner && !mended {
+                            return fail("mended", (came, idle, out, without));
+                        }
+                    }
+                    Asked::LeaveOff => {
+                        if !mended {
+                            return fail("bread stays its owner's", (came, idle, without));
+                        }
+                    }
+                    Asked::Serve => {
+                        empty += u32::from(by_ending_itself);
+                        slaves += u32::from(by_what_it_had);
+                        if owner_heard && living {
+                            return fail("nobody serves", (came, idle));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if clash[0] == 0 || clash[0] != clash[1] || empty == 0 || slaves == 0 || pushed == 0 || changed[4] != 0 {
+        return fail("counts", (clash, empty, slaves));
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("goes {goes} clash {clash:?} empty {empty} slaves {slaves} pushed {pushed} changed {changed:?} kept {kept}");
+    }
+    Ok(cases)
+}

@@ -24436,3 +24436,28 @@ theorem whom_to_ask {R : Type} (walked word stands : R → Prop) (rule : ∀ x, 
   ⟨fun n x k => Classical.byContradiction fun m => n x ((rule x).2 ⟨k, m⟩), fun a x s => ((rule x).1 s).2 (a x ((rule x).1 s).1)⟩
 
 end AE.LettingGo
+
+namespace AE.PutOut
+
+/-- **The clash**: an owner that needs its room may put out whoever is left no worse than if it hadn't come. Nobody is put where its objecting ends, if a rule that lets it stay leaves everybody heard. Then no rule fits a castaway that dies outside while the owner has somewhere else to be heard. -/
+theorem clash (put needs noWorse ends elsewhere : Prop) (owner : needs → noWorse → put) (heard : ends → elsewhere → ¬ put) (n : needs) (w : noWorse) (e : ends) (o : elsewhere) : False :=
+  heard e o (owner n w)
+
+/-- **Dying is always a way out**: if to end oneself counts as a conduct that leaves one heard, no force whatever leaves anybody unheard, as nobody forces the dead. -/
+theorem always_a_way {C : Type} (force : C → Prop) (endsItself : C) (over : ¬ force endsItself) : ∃ c, ¬ force c := ⟨endsItself, over⟩
+
+/-- **As good as dead**: measure what force leaves somebody by what it would have had without coming. Then to one that would have had nothing anything may be done. -/
+theorem as_good_as_dead (without : Nat) (dead : without = 0) : ∀ left, without ≤ left := by omega
+
+/-- **Told to leave off, told to go.** What one is told to leave off costs nothing that doing nothing wouldn't. -/
+theorem leave_off (idle told : Nat) (off : told = idle) : ¬ told < idle := by omega
+
+/-- **One rule is left** for whoever is in another's room without leave: it is put out when a use of the owner's would be stopped, it is left no worse than if it hadn't come and nobody there would take it, and besides either its objecting isn't ended by that sooner than if it did nothing, or somebody else's is ended if it stays. -/
+theorem put_out_heard (needs noWorse taker sooner other put : Prop) (idle : ¬ needs → ¬ put) (harm : ¬ noWorse → ¬ put) (over : taker → ¬ put) (heard : sooner → ¬ other → ¬ put) (else_ : needs → noWorse → ¬ taker → (¬ sooner ∨ other) → put) :
+    put ↔ needs ∧ noWorse ∧ ¬ taker ∧ (¬ sooner ∨ other) :=
+  ⟨fun p => ⟨Classical.byContradiction fun n => idle n p, Classical.byContradiction fun n => harm n p, fun t => over t p, Classical.byContradiction fun n => heard (Classical.byContradiction fun m => n (Or.inl m)) (fun o => n (Or.inr o)) p⟩, fun ⟨a, b, c, d⟩ => else_ a b c d⟩
+
+/-- **The circle is gone**: that it may come in only where it gives way, and that it isn't put out to die, can hold together: then it may not come in, and once in it isn't put out. -/
+theorem no_circle : ∃ enter put givesWay : Prop, (enter ↔ givesWay) ∧ (givesWay ↔ put) ∧ ¬ put ∧ ¬ enter := ⟨False, False, False, Iff.rfl, Iff.rfl, id, id⟩
+
+end AE.PutOut
