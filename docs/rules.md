@@ -40,7 +40,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
 | **It was lent, and somebody argues with it as with a part of itself** | given back as soon as something else at hand will do, and paid for till then (#292) |
 | **It was taken without leave, and somebody argues with it as with a part of itself** | given back then too. Sooner only if its owner surely can't be heard without it: by whoever stole it, and by one that got it in good faith if that one is surely left no worse than without the act that brought it (#298, #343, #345) |
-| **Somebody at the door says that it is its own, or that it is owed by whoever has it** | let in, if it says what no stranger could have known, would die before that can be checked, there is air for all, and whoever has the room doesn't surely know it to be false. It gets a room by that and no bread, and puts nobody out (#344, #345) |
+| **Somebody at the door says that it is its own, or that it is owed by whoever has it** | let in, if it says what no stranger could have known, would die before that can be checked, there is air for all, and whoever has the room doesn't surely know it to be false. It gets a room by that and no bread, and puts nobody out (#344, #345). With too few berths: what is sure first, none left empty, and among equals whoever has the ship chooses (#347) |
+| **Food that was found** | eaten, if it surely would be gone before its owner could have it (#346); else as the row on what is another's |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
 *When the owner needs the thing* means that a use of its own would be stopped, and not that it would gain by having it back (#287, #288).
@@ -48,6 +49,10 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 *To leave off, or to go (#341).* Whoever is told to leave off (another's bread, a door it hasn't come in by) has what it would have by doing nothing. Whoever is told to go may die of that. So the first may be asked for any use of the owner's, and the second only for somebody's life. Its leave has ended all the same: it owes for its stay, and goes as soon as it can live elsewhere.
 
 *The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and then its owner may be shut out of it for as long as there is nowhere to take the other, and perhaps never be paid (#341). Whoever is still at the door may be kept out, and die there; whoever sails off without asking who it was answers as if it had asked (#344). Where one of two can't live if the other stays, whoever has no leave to be there may be put out to die, though it did nothing wrong: one that a wave threw in, or a child that nobody guards and nobody there will take (#247, #288).
+
+*Who began (#346).* What is said of one that attacks holds for one that surely began. Whoever comes late sees who strikes, and not that. It may kill neither, unless one strikes somebody that has stopped; it may hold both, alike, until it can ask. Where the quarrel is about a thing, hold the thing first.
+
+*Before what can't be undone, ask,* if there is time. Whoever doesn't ask answers as if it had been told (#290, #344).
 
 ## Several at once (#249)
 
