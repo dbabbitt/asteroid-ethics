@@ -208,6 +208,7 @@ results proved in Lean, written a second time and tested over small cases
   who is it that is out there                      #344        holds in all 60 cases
   a voice, a gift and a door beside the older rules #345        holds in all 172 cases
   who began                                        #346        holds in all 5275 cases
+  several adrift and too few berths                #347        holds in all 480 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

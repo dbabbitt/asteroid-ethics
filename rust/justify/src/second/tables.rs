@@ -4525,3 +4525,50 @@ pub(super) fn who_began() -> Check {
     }
     Ok(cases)
 }
+
+/// Several adrift and too few berths (#347). Up to four at the door, each surely the owner or owed a passage, or with a claim that could be checked, or a stranger; up to three berths; and the captain, who stays.
+/// It takes some of them in. Asked of each choice: does a berth stay empty while somebody with a claim waits; does one go to a lesser claim before a better one? Beside it two rules that choose for the captain: whoever came first, and the best claim first with the first come among equals.
+pub(super) fn few_berths() -> Check {
+    let (mut cases, mut one, mut several, mut none, mut first_come_wrong) = (0u64, 0u32, 0u32, 0u32, 0u32);
+    for n in 1..=4usize {
+        for code in 0..3u32.pow(n as u32) {
+            let claim: Vec<u32> = (0..n).map(|i| code / 3u32.pow(i as u32) % 3).collect(); // 2 sure, 1 checkable, 0 none
+            for berths in 0..=3u32 {
+                cases += 1;
+                let good = |set: u32| {
+                    let size = set.count_ones();
+                    let inside = |i: usize| set >> i & 1 == 1;
+                    size <= berths
+                        && (0..n).all(|i| inside(i) || claim[i] == 0 || size == berths)
+                        && (0..n).all(|i| (0..n).all(|j| !(inside(i) && !inside(j) && claim[j] > claim[i])))
+                };
+                let choices: Vec<u32> = (0..1u32 << n).filter(|s| good(*s)).collect();
+                let with_claims = claim.iter().filter(|c| **c > 0).count() as u32;
+                // strangers may be taken in or left; what is asked is who of those with claims gets in
+                let mut of_claims: Vec<u32> = choices.iter().map(|s| (0..n).filter(|i| s >> i & 1 == 1 && claim[*i] > 0).map(|i| 1 << i).sum()).collect();
+                of_claims.sort_unstable();
+                of_claims.dedup();
+                if of_claims.is_empty() || of_claims.iter().any(|s| s.count_ones() != with_claims.min(berths)) {
+                    return fail("as many as fit", (claim, berths));
+                }
+                match of_claims.len() {
+                    _ if with_claims == 0 => none += 1,
+                    1 => one += 1,
+                    _ => several += 1,
+                }
+                let first_come = (1u32 << (berths as usize).min(n)) - 1;
+                first_come_wrong += u32::from(!good(first_come));
+                let mut order: Vec<usize> = (0..n).collect();
+                order.sort_by_key(|i| (std::cmp::Reverse(claim[*i]), *i));
+                let best: u32 = order.iter().take(berths as usize).map(|i| 1 << i).sum();
+                if !good(best) {
+                    return fail("best claim first", (claim, berths));
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: one {one} several {several} no claims {none}; first come wrong {first_come_wrong}");
+    }
+    Ok(cases)
+}

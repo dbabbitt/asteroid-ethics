@@ -24553,3 +24553,14 @@ theorem gone_anyway {W : Type} (poss : W → Prop) (worth back : W → Nat → N
   ⟨fun h w p => by have := h w p; rw [used] at this; omega, fun h w p => by rw [h w p]; omega⟩
 
 end AE.WhoBegan
+
+namespace AE.Berths
+
+/-- **No berth stays empty while one with a claim waits, and nobody is put out**: then as many are taken in as there are berths, or as have claims, whichever is less, whoever is chosen. -/
+theorem as_many_as_fit (berths claims taken : Nat) (room : taken ≤ berths) (only : taken ≤ claims) (full : taken < claims → berths ≤ taken) : taken = min berths claims := by omega
+
+/-- **Which ones isn't told by the claims**: where all that is known of two is the same, a rule that goes by what is known, and says of one that it goes before the other, says the reverse as well. -/
+theorem no_first_among_alike {R K : Type} (known : R → K) (before : K → K → Prop) (anti : ∀ a b, before a b → ¬ before b a) (x y : R) (alike : known x = known y) : ¬ before (known x) (known y) :=
+  fun h => anti _ _ h (by rw [alike] at h ⊢; exact h)
+
+end AE.Berths
