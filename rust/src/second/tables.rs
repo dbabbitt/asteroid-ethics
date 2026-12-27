@@ -2842,3 +2842,44 @@ pub(super) fn weighed_or_not() -> Check {
     }
     Ok(cases)
 }
+
+/// Why may one finish there? (#322) Somebody uses a thing, and another would have it. What may be told: that the user would lose its use; that it would lose the last thing it can speak from, or may do so for all others can tell; that the other wishes for the thing; that it has said that it is its own; that it is in want. Every set of these five may be the one that counts, and an act is refused if something that counts tells against it.
+/// *Asked in every situation* (whether the user has other means, whether others can tell, whether the other has spoken, whether it is in want): is whoever has no other means left it, and may one of the two always have the thing? *Checked:* the sets that pass count no wish, no word and no want. *Counted:* the sets that pass; the situations in which they differ; and the sets that count want and leave whoever has no other means its thing.
+pub(super) fn why_finish_there() -> Check {
+    const USE: u32 = 1;
+    const LAST: u32 = 2;
+    const WISH: u32 = 4;
+    const WORD: u32 = 8;
+    const WANT: u32 = 16;
+    let (mut cases, mut passing, mut want_heard) = (0u64, vec![], 0u32);
+    let verdict = |counts: u32, at: u32| {
+        let [other_means, others_tell, spoken, in_want] = [1, 2, 4, 8].map(|b| at & b > 0);
+        let surely_elsewhere = other_means && others_tell;
+        let on = |sort: u32, tells: bool| counts & sort > 0 && tells;
+        // the user wishes for the thing as well, so a wish tells against both
+        let take = !(on(USE, true) || on(LAST, !surely_elsewhere) || on(WISH, true));
+        let go_on = !(on(WISH, true) || on(WORD, spoken) || on(WANT, in_want));
+        (go_on, take)
+    };
+    for counts in 0..32u32 {
+        let (mut heard, mut open) = (true, true);
+        for at in 0..16u32 {
+            cases += 1;
+            let (go_on, take) = verdict(counts, at);
+            heard &= at & 1 > 0 || !take;
+            open &= go_on || take;
+        }
+        want_heard += u32::from(heard && counts & WANT > 0);
+        if heard && open {
+            if counts & (WISH | WORD | WANT) > 0 {
+                return fail("only uses count", counts);
+            }
+            passing.push(counts);
+        }
+    }
+    let differ = (0..16u32).filter(|&at| verdict(USE, at) != verdict(LAST, at)).count();
+    if (cases, passing.len(), differ, want_heard) != (512, 3, 4, 14) {
+        return fail("counts", (cases, passing, differ, want_heard));
+    }
+    Ok(cases)
+}

@@ -23895,3 +23895,29 @@ theorem only_the_moment {L : Type} (may : Bool → L → Prop) (finish : ∀ l, 
   ⟨true, false, Bool.noConfusion, finish l, closed⟩
 
 end AE.Weighed
+
+namespace AE.FinishThere
+
+/-- One speaks from somewhere. If a way to object has to be left whatever others may lawfully do, there is a thing that one may not be put out of. And if only what tells against an act forbids it, some loss counts that somebody has by being put out. -/
+theorem some_loss_counts {T L : Type} (way put_out : T → Prop) (tells : L → T → Prop) (counts : L → Prop) (heard : ∃ t, way t ∧ ¬ put_out t)
+    (only_that : ∀ t, (∀ l, counts l → ¬ tells l t) → put_out t) : ∃ l t, counts l ∧ way t ∧ tells l t := by
+  obtain ⟨t, w, n⟩ := heard
+  apply Classical.byContradiction
+  intro no
+  exact n (only_that t fun l c k => no ⟨l, t, c, w, k⟩)
+
+/-- Let the loss of a use tell against whoever takes the thing, and want against whoever goes on with it. Then neither may have it. So whoever counts want has to weigh, or to leave the use out. -/
+theorem use_and_want_shut {A L : Type} (may : A → Prop) (tells : L → A → Prop) (counts : L → Prop) (respects : ∀ l a, counts l → tells l a → ¬ may a) (use_ want : L) (take go_on : A)
+    (cu : counts use_) (cw : counts want) (ut : tells use_ take) (wg : tells want go_on) : ¬ may take ∧ ¬ may go_on := ⟨respects _ _ cu ut, respects _ _ cw wg⟩
+
+/-- Protect only the last thing somebody can speak from. Where others can't tell whether it is the last, a taking that has to be sure is refused just as if every use counted. -/
+theorem unsure_is_use {W V : Type} (look : W → V) (last : W → Prop) (may_take : V → Prop) (sure : ∀ w, may_take (look w) → ¬ last w) (w : W) (doubt : ∃ v, look v = look w ∧ last v) :
+    ¬ may_take (look w) := fun m => let ⟨v, same, l⟩ := doubt; sure v (same ▸ m) l
+
+/-- Let whoever claims a thing have it while that is disputed. Then the one it was taken from is the one that claims, and the thing changes hands at every round and comes to rest with nobody. -/
+theorem claimant_never_rests (has : Nat → Bool) (goes_over : ∀ t, has (t + 1) = !has t) (t : Nat) : has (t + 2) = has t ∧ has (t + 1) ≠ has t := by
+  constructor
+  · rw [goes_over, goes_over, Bool.not_not]
+  · rw [goes_over]; cases has t <;> decide
+
+end AE.FinishThere

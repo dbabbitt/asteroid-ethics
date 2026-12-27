@@ -316,6 +316,7 @@ on its own line.
 | Enough for the others in want (#319) | R20, R31, R37 |
 | As many as possible (#320) | R17, R19, R33, R37 |
 | Weighed or not (#321) | R17, R19, R23, R37 |
+| Why finish there? (#322) | R14, R15, R25, R33, R37, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -666,6 +667,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #319 | result | Enough for the others in want |
 | #320 | result | As many as possible |
 | #321 | result | Weighed or not |
+| #322 | result | Why finish there? |
 
 ## The dependencies
 
@@ -966,6 +968,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #319 | used by | R20 + R31 + R37 | `at_one_number`, `more_want_less_guard`, `none_by_itself` |
 | #320 | used by | R17 + R19 + R33 + R37 | `some_act_saves_most`, `refused_before_and_after`, `sees_no_holder`, `more_may_come` |
 | #321 | used by | R17 + R19 + R23 + R37 | `weighed_is_cut`, `finished_is_not_weighed`, `only_the_moment` |
+| #322 | used by | R14 + R15 + R25 + R33 + R37 + F3 | `some_loss_counts`, `use_and_want_shut`, `unsure_is_use`, `claimant_never_rests` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
