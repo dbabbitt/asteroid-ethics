@@ -5612,3 +5612,35 @@ pub(super) fn grounds() -> Check {
     }
     Ok(cases)
 }
+
+/// What it was handed over for (#367). A thing was handed over in exchange for something. The price didn't come, or the receiver lied about what the deal was for, or about something that nobody had put into it, or all came as shown. It was said that the thing passes at once, or that it is kept until then, or neither.
+/// The receiver has it, or an older creditor of the receiver's asks for it. (A later buyer that paid and could tell nothing is C1 with C8, and isn't asked.) Does it go back? By the handing over alone, by any lie or failure at all, or by what it was shown to be for?
+pub(super) fn what_for() -> Check {
+    let mut cases = 0u64;
+    // kept though what it was for didn't come; goes back though the owner said it passes at once; goes back for what nobody had put into the deal; the creditor has more than its debtor
+    let mut faults = [[0u32; 4]; 4];
+    for came in 0..4u32 {
+        for said in 0..3u32 {
+            let failed = came < 2;
+            let right = failed && said != 1;
+            for creditor in [false, true] {
+                cases += 1;
+                // the last is what C1 and C8 allow between the two, but not towards the receiver's creditors
+                let rules = [failed && said == 2, came < 3, right, right && !creditor];
+                for (f, back) in faults.iter_mut().zip(rules) {
+                    f[0] += u32::from(!creditor && !back && right);
+                    f[1] += u32::from(back && failed && said == 1);
+                    f[2] += u32::from(back && came == 2);
+                    f[3] += u32::from(creditor && !back && right);
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {faults:?}");
+    }
+    if faults != [[2, 0, 0, 2], [0, 4, 6, 0], [0; 4], [0, 0, 0, 4]] {
+        return fail("what it was for", faults);
+    }
+    Ok(cases)
+}

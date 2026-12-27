@@ -24921,3 +24921,14 @@ theorem hurry_made (must_ask made_doubt attacks no_time : Prop) (standard : must
 theorem either_adds_up (took grew : Nat) (victims : Bool) : (took + if victims then 0 else grew) + (if victims then grew else 0) = took + grew := by cases victims <;> simp
 
 end AE.Grounds
+
+namespace AE.Exchange
+
+/-- **What it was handed over for**: between the two of an exchange, a thing goes back exactly if what it was shown to be for didn't come, and it wasn't said that it is the other's all the same. -/
+theorem goes_back (for_it came said_at_once back : Prop) (only_failed : back → for_it ∧ ¬ came) (its_word : back → ¬ said_at_once) (else_back : for_it → ¬ came → ¬ said_at_once → back) : back ↔ (for_it ∧ ¬ came) ∧ ¬ said_at_once :=
+  ⟨fun b => ⟨only_failed b, its_word b⟩, fun h => else_back h.1.1 h.1.2 h.2⟩
+
+/-- **A creditor stands where its debtor stands**: if a claim reaches only what is the debtor's, what has to go back is out of its reach. -/
+theorem creditor_too (goes_back debtors reaches : Prop) (own : debtors → ¬ goes_back) (claim : reaches → debtors) (b : goes_back) : ¬ reaches := fun r => own (claim r) b
+
+end AE.Exchange
