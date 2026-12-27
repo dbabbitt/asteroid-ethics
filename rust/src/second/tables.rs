@@ -2810,3 +2810,35 @@ pub(super) fn as_many_as_possible() -> Check {
     }
     Ok(cases)
 }
+
+/// R37 pressed (#321). Every rule on whether one may use a thing, by whether one has begun and by how much another would lose by it, in five steps: 1024 rules. *Counted:* those by which whoever has begun may finish whatever another loses; those among them that treat a beginning and a going on alike where the same loss tells against them; and, of the 25 rules that weigh a loss against something of a set weight, once begun and before, those by which one may always finish.
+/// *Checked:* the one that treats them alike is title; and whoever weighs may always finish only if the weight on its side is as great as any loss.
+pub(super) fn weighed_or_not() -> Check {
+    let top = 4u32;
+    let (mut cases, mut counts) = (0u64, [0u32; 3]);
+    for rule in 0..1024u32 {
+        cases += 1;
+        let may = |begun: bool, loss: u32| rule >> (loss + if begun { 5 } else { 0 }) & 1 == 1;
+        let finish = (0..=top).all(|l| may(true, l));
+        let alike = (0..=top).all(|l| may(true, l) == may(false, l));
+        counts[0] += u32::from(finish);
+        counts[1] += u32::from(finish && alike);
+        if finish && alike && !(0..=top).all(|l| may(false, l)) {
+            return fail("title", rule);
+        }
+    }
+    for before in 0..=top {
+        for after in 0..=top {
+            cases += 1;
+            let finish = (0..=top).all(|l| l <= after);
+            counts[2] += u32::from(finish);
+            if finish != (after == top) {
+                return fail("weight", (before, after));
+            }
+        }
+    }
+    if (cases, counts) != (1049, [32, 1, 5]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}

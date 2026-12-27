@@ -23880,3 +23880,18 @@ theorem sees_no_holder {A : Type} (left : A → Nat) (may : A → Prop) (only_co
 theorem more_may_come (saves : Nat) : ∃ others, saves < others := ⟨saves + 1, Nat.lt_succ_self _⟩
 
 end AE.AsMany
+
+namespace AE.Weighed
+
+/-- Whatever weight is put on somebody's having begun, if a loss may be greater than any weight named, then some loss ends its use. So whoever weighs doesn't let everybody finish. -/
+theorem weighed_is_cut {L : Type} (size : L → Nat) (no_top : ∀ n, ∃ l, n < size l) (weight : Nat) (may_go_on : L → Prop) (weighs : ∀ l, may_go_on l ↔ size l ≤ weight) :
+    ∃ l, ¬ may_go_on l := let ⟨l, h⟩ := no_top weight; ⟨l, fun k => Nat.not_lt.mpr ((weighs l).mp k) h⟩
+
+/-- And if everybody may finish whatever another loses, the verdict on going on is the same for every loss: nothing has been weighed. -/
+theorem finished_is_not_weighed {L : Type} (may_go_on : L → Prop) (finish : ∀ l, may_go_on l) (l m : L) : may_go_on l ↔ may_go_on m := ⟨fun _ => finish m, fun _ => finish l⟩
+
+/-- So a rule by which everybody may finish and some loss closes a beginning gives two verdicts where the same is lost, and the only difference is that somebody had begun. -/
+theorem only_the_moment {L : Type} (may : Bool → L → Prop) (finish : ∀ l, may true l) (l : L) (closed : ¬ may false l) : ∃ b c, b ≠ c ∧ may b l ∧ ¬ may c l :=
+  ⟨true, false, Bool.noConfusion, finish l, closed⟩
+
+end AE.Weighed
