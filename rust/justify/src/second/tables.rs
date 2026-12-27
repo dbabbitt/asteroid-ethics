@@ -3717,3 +3717,89 @@ pub(super) fn cleared_once() -> Check {
     }
     Ok(cases)
 }
+
+/// #337: two creditors, in the order of the wrongs, and a debtor that needs one thing so as to live and be heard. A creditor may be in want:
+/// it has none itself, and would have but for the wrong. What each gets, and what the debtor keeps.
+pub(super) fn last_loaf() -> Check {
+    let paid = |mut there: usize, claims: [usize; 2]| {
+        claims.map(|c| {
+            let x = c.min(there);
+            there -= x;
+            x
+        })
+    };
+    let (mut cases, mut differ, mut victim_without, mut debtor_without, mut both_before) = (0u64, 0u32, 0u32, 0u32, 0u32);
+    for goods in 0..=5usize {
+        for code in 0..64usize {
+            let (claims, want) = ([code % 4, code / 4 % 4], [code / 16 % 2 == 1, code / 32 == 1]);
+            if (0..2).any(|i| want[i] && claims[i] == 0) {
+                continue; // it would have the thing but for the wrong, so it has a claim
+            }
+            cases += 1;
+            // as #326 has it: the need is set aside, once, and the rest goes in turn
+            let written = paid(goods.saturating_sub(1), claims);
+            // amended: whoever is in want by the wrong and got nothing takes the last, the first such in turn
+            let rule = |claims: [usize; 2]| {
+                let mut x = paid(goods.saturating_sub(1), claims);
+                for i in 0..2 {
+                    if want[i] && claims[i] > 0 && x[i] == 0 && x[0] + x[1] < goods {
+                        x[i] = 1;
+                    }
+                }
+                x
+            };
+            let ours = rule(claims);
+            // every way to divide that meets: (a) the second claim changes nothing for the first; (b) nothing beyond the need is kept while
+            // a claim is open; (c) the last goes only to one in want that has nothing else; (d) nobody innocent goes without by the wrong
+            // while its doer has the thing
+            let mut meet = vec![];
+            for x0 in 0..=claims[0].min(goods) {
+                for x1 in 0..=claims[1].min(goods - x0) {
+                    let (x, kept) = ([x0, x1], goods - x0 - x1);
+                    let open = (0..2).any(|i| x[i] < claims[i]);
+                    let a = x0 == rule([claims[0], 0])[0];
+                    let b = kept <= 1 || !open;
+                    let c = kept > 0 || goods == 0 || (0..2).any(|i| want[i] && x[i] == 1 && written[i] == 0);
+                    let d = kept == 0 || (0..2).all(|i| !want[i] || x[i] > 0);
+                    if a && b && c && d {
+                        meet.push(x);
+                    }
+                }
+            }
+            if meet != [ours] {
+                return fail("one division", (goods, claims, want, meet, ours));
+            }
+            if ours != written {
+                differ += 1;
+                // where the two differ somebody goes without either way
+                let (before, after) = ((0..2).any(|i| want[i] && written[i] == 0), goods == ours[0] + ours[1]);
+                if !before || !after {
+                    return fail("somebody goes without either way", (goods, claims, want));
+                }
+            }
+            victim_without += u32::from((0..2).any(|i| want[i] && written[i] == 0) && written[0] + written[1] < goods);
+            debtor_without += u32::from(goods > 0 && ours[0] + ours[1] == goods);
+        }
+    }
+    // the limit as a creditor reads it: begin only if one more is left. Two of them look and begin, in every order of the four steps
+    let mut orders = 0;
+    for code in 0..256u32 {
+        let at: [u32; 4] = [0, 1, 2, 3].map(|i| code >> (2 * i) & 3); // look, begin; look, begin
+        if (0..4).any(|i| (0..i).any(|j| at[i] == at[j])) || at[0] > at[1] || at[2] > at[3] {
+            continue;
+        }
+        cases += 1;
+        orders += 1;
+        let left = |t: u32, other: u32| 2 - u32::from(other < t);
+        let (one, two) = (left(at[0], at[3]) >= 2, left(at[2], at[1]) >= 2);
+        both_before += u32::from(one && two);
+        // the earlier claim goes first, and the later one looks only then
+        if at[1] < at[2] && one && two {
+            return fail("in turn", at);
+        }
+    }
+    if (orders, both_before, differ, victim_without, debtor_without) != (6, 4, 69, 69, 69) {
+        return fail("counts", (orders, both_before, differ, victim_without, debtor_without));
+    }
+    Ok(cases)
+}

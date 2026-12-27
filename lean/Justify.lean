@@ -24301,3 +24301,38 @@ theorem warned_once {R : Type} (there : List R) (comes : R) (new : comes ∉ the
   fun h => new (h comes List.mem_cons_self)
 
 end AE.ClearedOnce
+
+namespace AE.LastLoaf
+
+/-- What each of several claims gets, in turn, of what there is. -/
+def paid : Nat → List Nat → List Nat
+  | _, [] => []
+  | there, claim :: rest => min there claim :: paid (there - min there claim) rest
+
+/-- All together they get no more than there is. -/
+theorem within (there : Nat) (claims : List Nat) : (paid there claims).sum ≤ there := by
+  induction claims generalizing there with
+  | nil => simp [paid]
+  | cons c rest ih => have := ih (there - min there c); simp only [paid, List.sum_cons]; omega
+
+/-- Set aside what the debtor needs, once. Then it has that, however many claims there are. -/
+theorem kept_once (goods need : Nat) (claims : List Nat) (has : need ≤ goods) : need + (paid (goods - need) claims).sum ≤ goods := by
+  have := within (goods - need) claims; omega
+
+/-- And no later claim changes what an earlier one gets of the rest. -/
+theorem order_stands (there : Nat) (earlier later : List Nat) : (paid there (earlier ++ later)).take earlier.length = paid there earlier := by
+  induction earlier generalizing there with
+  | nil => simp [paid]
+  | cons c rest ih => simp [paid, ih]
+
+/-- Two creditors each look, see that one thing more than the last would be left, and begin. Then nothing is left. -/
+theorem both_saw_two : ∃ things : Nat, 2 ≤ things ∧ things - 1 - 1 = 0 := ⟨2, by omega⟩
+
+/-- One of two has to go without, and one of them brought that about. If the other is to bear none of it, the doer goes without. -/
+theorem doer_goes_without (doer other : Prop) (one_does : doer ∨ other) (spared : ¬ other) : doer := one_does.elim id fun h => (spared h).elim
+
+/-- A limit on claims that is there so that nobody goes without by a claim has nothing to say where somebody goes without either way: whatever is done, it is broken. -/
+theorem limit_is_silent {Act : Type} (doer other : Act → Prop) (either : ∀ a, doer a ∨ other a) : ¬ ∃ a, ¬ doer a ∧ ¬ other a :=
+  fun ⟨a, d, o⟩ => (either a).elim d o
+
+end AE.LastLoaf
