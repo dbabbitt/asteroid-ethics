@@ -3385,3 +3385,33 @@ pub(super) fn whose_survival() -> Check {
     }
     Ok(cases)
 }
+
+/// One ground, both ways (#332). Three verdicts: whether others' goods may be taken to feed one that starves, whether a body must go on carrying one that lives only by it, and whether as many as could live must be brought into being. A ground says of each whether it follows from: a life would be saved; something that is one's own is used against one's word; a body is; somebody is killed; nobody is there yet.
+/// *Asked:* of the ground "a life would be lost" alone, which packages come out? And which with one reason more that stops it: a body is used; it is only not saving; nobody is there yet; the one that dies can't argue yet? *Checked:* by the one ground alone feeding and carrying go together; to say either without the other takes a further reason, whichever way round; and the two that part them part them in opposite ways. *Counted:* the choices of reasons, and the packages that some choice gives.
+pub(super) fn one_ground_both_ways() -> Check {
+    // for each verdict: is a body used, is refusing only not saving, is nobody there yet, can't it argue yet
+    let feed = [false, true, false, false];
+    let carry = [true, false, false, true];
+    let make = [false, true, true, true];
+    let mut packages = std::collections::BTreeSet::new();
+    let mut cases = 0u64;
+    for reasons in 0..16u32 {
+        cases += 1;
+        let due = |verdict: [bool; 4]| !(0..4).any(|i| reasons >> i & 1 > 0 && verdict[i]);
+        let package = (due(feed), due(carry), due(make));
+        if reasons == 0 && package != (true, true, true) || package.0 != package.1 && reasons == 0 {
+            return fail("one ground alone", package);
+        }
+        if package.0 && !package.1 && reasons & 0b1001 == 0 || package.1 && !package.0 && reasons & 0b0010 == 0 {
+            return fail("a further reason", (reasons, package));
+        }
+        packages.insert(package);
+    }
+    if packages.contains(&(true, false, false)) != packages.contains(&(false, true, false)) {
+        return fail("both ways", packages);
+    }
+    if (cases, packages.len()) != (16, 6) {
+        return fail("counts", (cases, packages));
+    }
+    Ok(cases)
+}

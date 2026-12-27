@@ -24099,3 +24099,14 @@ theorem made_want_drains (spare each : Nat) (some_ : 0 < each) : ∃ made, spare
 theorem numbers_move_nothing {Acts O : Type} (owner : Nat → Acts → O) (by_acts : ∀ m n a, owner m a = owner n a) (few many : Nat) (a : Acts) : owner few a = owner many a := by_acts few many a
 
 end AE.WhoseSurvival
+
+namespace AE.OneGroundBothWays
+
+/-- Whoever says that something is due because a life would else be lost, and says no more, says it of every such case. So to ask it in one and refuse it in another takes a second reason, whichever of the two one refuses. -/
+theorem second_reason {Case : Type} (due lost : Case → Prop) (reason : ∀ c, lost c → due c) (feed carry : Case) (a : lost feed) (b : lost carry) : ¬ (due feed ∧ ¬ due carry) ∧ ¬ (due carry ∧ ¬ due feed) :=
+  ⟨fun h => h.2 (reason carry b), fun h => h.2 (reason feed a)⟩
+
+/-- And a set of verdicts by itself contradicts nothing: for any verdicts there is a ground that gives them. What can contradict is a set of verdicts and the ground that somebody names for it. -/
+theorem some_ground_fits {Case : Type} (verdict : Case → Prop) : ∃ ground : Case → Prop, ∀ c, verdict c ↔ ground c := ⟨verdict, fun _ => Iff.rfl⟩
+
+end AE.OneGroundBothWays

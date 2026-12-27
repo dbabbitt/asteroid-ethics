@@ -326,6 +326,7 @@ on its own line.
 | The worst that is permitted (#329) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R33, F9 |
 | Seed and work (#330) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R33, R39, F9 |
 | Survival as a measure (#331) | R19, R31, R33 |
+| One ground, both ways (#332) | R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -687,6 +688,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #329 | result | The worst that is permitted |
 | #330 | result | Seed and work |
 | #331 | result | Survival as a measure |
+| #332 | result | One ground, both ways |
 
 ## The dependencies
 
@@ -997,6 +999,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #329 | used by | R5 + R19 + R24 + R31 + R33 | `one_gives`, `somebody_has_two`, `idle_is_lawful` |
 | #330 | used by | R5 + R19 + R24 + R31 + R33 + R39 | `no_set_exemption`, `nothing_left_to_take` |
 | #331 | used by | R19 + R31 + R33 | `replaced_counts_alike`, `made_want_drains`, `numbers_move_nothing` |
+| #332 | used by | R31 + R33 | `second_reason`, `some_ground_fits` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
