@@ -24674,3 +24674,13 @@ theorem claim_and_hand (asks silences may : Prop) (title : may → asks) (heard 
   ⟨⟨fun m => ⟨title m, heard m⟩, fun h => else_had h.1 h.2⟩, fun a n => Classical.byContradiction fun s => n (else_had a s)⟩
 
 end AE.Things
+
+namespace AE.Full
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+/-- **What answers goes on answering**: no event of the model lowers what a place answers for, not even its coming back to the debtor. Only collecting does. -/
+theorem never_lowered (l : Layer R P) (e : Ev R P) (q : P) (g : List R) (o : R) : l.lien q g o ≤ afterG l (step (view l) e) q g o := by
+  unfold afterG; split <;> omega
+
+end AE.Full

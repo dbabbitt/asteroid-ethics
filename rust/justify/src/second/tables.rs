@@ -4968,3 +4968,108 @@ pub(super) fn things_in_one_table() -> Check {
     }
     Ok(cases)
 }
+
+/// The layers of the combined model in pairs (#353). Three robots, four places; one robot owes another a debt that it can't pay off in the time looked at. In each round somebody gives a place to somebody, comes by an open one, or a creditor begins on a place for the debt.
+/// Four layers, each on or off: the debtor keeps its last place (#326); a claim goes along with a gift, by #132 or by #348; and nobody is put out of the only place it has for a debt of another's (#341, #352); and a gift that comes back to the debtor goes on answering.
+/// Every state that six rounds lead to is looked at. Asked of each: has the claim lost something it once reached; may the debtor be put out of its last; may one that owes nothing be put out of its only place; and does the claim stand while no hand may be laid on anything?
+pub(super) fn layers_in_pairs() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+    struct W {
+        owner: [u8; 4], // 3: open
+        lien: [bool; 4],
+        used: [bool; 4], // the creditor is on it
+        could: bool,
+        paid: bool, // the creditor was handed one
+    }
+    const DEBTOR: u8 = 0;
+    const CREDITOR: u8 = 1;
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for keep in [false, true] {
+        for follow in 0..3u8 {
+            for (heard, stays) in [(false, false), (false, true), (true, false), (true, true)] {
+                let has = |w: &W, x: u8| (0..4).filter(|p| w.owner[*p] == x && !w.used[*p]).count();
+                let own = |w: &W, p: usize| w.owner[p] == DEBTOR && !w.used[p] && (!keep || has(w, DEBTOR) > 1);
+                let claim = |w: &W, p: usize| own(w, p) || (w.lien[p] && !w.used[p] && w.owner[p] != CREDITOR);
+                let hand = |w: &W, p: usize| own(w, p) || (claim(w, p) && !(keep && w.owner[p] == DEBTOR && has(w, DEBTOR) == 1) && !(heard && w.owner[p] < 3 && has(w, w.owner[p]) == 1));
+                let mut seen: std::collections::BTreeSet<W> = Default::default();
+                let mut now = vec![];
+                for code in 0..256u32 {
+                    let owner = [0, 1, 2, 3].map(|p| (code >> (2 * p) & 3) as u8);
+                    let w = W { owner, lien: [false; 4], used: [false; 4], could: false, paid: false };
+                    now.push(W { could: (0..4).any(|p| claim(&w, p)), ..w });
+                }
+                for _ in 0..6 {
+                    let mut next = vec![];
+                    for w in now {
+                        if !seen.insert(w) {
+                            continue;
+                        }
+                        let mut go = |mut v: W| {
+                            v.could |= (0..4).any(|p| claim(&v, p));
+                            next.push(v);
+                        };
+                        for p in 0..4 {
+                            match w.owner[p] {
+                                3 => {
+                                    for x in 0..3 {
+                                        let mut v = w;
+                                        v.owner[p] = x;
+                                        go(v);
+                                    }
+                                }
+                                x if !w.used[p] => {
+                                    for y in (0..3).filter(|y| *y != x) {
+                                        let mut v = w;
+                                        v.owner[p] = y;
+                                        if x == DEBTOR {
+                                            let (before, after) = (has(&w, DEBTOR), has(&v, DEBTOR));
+                                            v.lien[p] |= match follow {
+                                                0 => false,
+                                                1 => after == 0,
+                                                _ => before > 1 && after <= 1,
+                                            };
+                                        }
+                                        // a gift that comes back is the debtor's own again; does it still answer?
+                                        v.lien[p] &= stays || y != DEBTOR;
+                                        v.paid |= y == CREDITOR;
+                                        go(v);
+                                    }
+                                }
+                                _ => {}
+                            }
+                            if hand(&w, p) {
+                                let mut v = w;
+                                v.used[p] = true;
+                                go(v);
+                            }
+                        }
+                    }
+                    now = next;
+                }
+                cases += seen.len() as u64;
+                let count = |f: &dyn Fn(&W) -> bool| seen.iter().filter(|w| f(w)).count() as u32;
+                let any = |w: &W, f: &dyn Fn(&W, usize) -> bool| (0..4).any(|p| f(w, p));
+                // nothing was collected, and nothing can be any more
+                let lost = count(&|w| w.could && !w.paid && !w.used.contains(&true) && !any(w, &claim));
+                let debtors_last = count(&|w| any(w, &|w, p| hand(w, p) && w.owner[p] == DEBTOR && has(w, DEBTOR) == 1));
+                let others_last = count(&|w| any(w, &|w, p| hand(w, p) && w.owner[p] == 2 && has(w, 2) == 1));
+                let waits = count(&|w| any(w, &claim) && !any(w, &hand));
+                found.push((keep, follow, heard, stays, [lost, debtors_last, others_last, waits]));
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}");
+        for f in &found {
+            println!("{f:?}");
+        }
+    }
+    // nothing is to be lost and nobody put out: one is left
+    let good: Vec<_> = found.iter().filter(|f| f.4[..3] == [0; 3]).map(|f| (f.0, f.1, f.2, f.3)).collect();
+    let forgets = found.iter().find(|f| (f.0, f.1, f.2, f.3) == (true, 2, true, false)).unwrap();
+    if good != [(true, 2, true, true)] || forgets.4[0] != 109 {
+        return fail("which layers go together", found);
+    }
+    Ok(cases)
+}
