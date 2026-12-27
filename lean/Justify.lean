@@ -23835,3 +23835,21 @@ theorem earliest_counts {R G : Type} (time : G → Nat) (entry : G → R) (first
     (rule : ∀ r, kept_off r → entry first ≠ r) : ¬ kept_off (entry first) := fun h => rule _ h rfl
 
 end AE.TwoRegisters
+
+namespace AE.EnoughForTheOthers
+
+/-- A taking is refused if it leaves too little for those in want, where there was enough. -/
+def refused (units takes wants : Nat) : Prop := wants ≤ units ∧ units < wants + takes
+
+/-- Of one unit it is refused at one number of robots in want and at no other: when there are just as many as there are units. -/
+theorem at_one_number (units wants : Nat) : refused units 1 wants ↔ wants = units := by
+  unfold refused; omega
+
+/-- As soon as there are more in want than units, whoever wants for nothing may take what it likes. So one more in want can take away the protection of all that were. -/
+theorem more_want_less_guard (units takes wants : Nat) (too_many : units < wants) : ¬ refused units takes wants := by
+  unfold refused; omega
+
+/-- And as long as something is left after the taking, each one in want still finds a unit. None can say that this taking leaves it without; only all together can. -/
+theorem none_by_itself (units takes : Nat) (some_left : takes < units) : 0 < units - takes := Nat.sub_pos_of_lt some_left
+
+end AE.EnoughForTheOthers

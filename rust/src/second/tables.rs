@@ -2741,3 +2741,30 @@ pub(super) fn two_registers() -> Check {
     }
     Ok(cases)
 }
+
+/// Enough for the others in want (#319). Up to six units that nobody has, up to seven robots in want, and one that isn't takes one or more. The proviso refuses it if too little is left for those in want; where there is too little for them in any case, it says nothing, or it would shut the units to all (#315).
+/// *Counted:* the cases in which it refuses; those among them in which one more in want would have made it permit; and those in which each one in want, taken by itself, still finds a unit after the taking.
+pub(super) fn enough_for_the_others() -> Check {
+    let (mut cases, mut counts) = (0u64, [0u32; 3]);
+    for units in 1..=6u32 {
+        for wants in 0..=7u32 {
+            for takes in 1..=units {
+                cases += 1;
+                let refuses = |w: u32| w <= units && w > units - takes;
+                if !refuses(wants) {
+                    continue;
+                }
+                counts[0] += 1;
+                counts[1] += u32::from(!refuses(wants + 1));
+                counts[2] += u32::from(units > takes);
+                if refuses(units + 1) {
+                    return fail("never where there is too little", (units, wants, takes));
+                }
+            }
+        }
+    }
+    if (cases, counts) != (168, [56, 21, 35]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}
