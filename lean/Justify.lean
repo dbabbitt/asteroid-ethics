@@ -24509,3 +24509,27 @@ theorem not_asking_saves_nothing (part would : Prop) (owes : Prop → Prop) (rul
 theorem no_part_nothing (part would : Prop) (owes : Prop → Prop) (rule : ∀ told, owes told ↔ part ∧ (told ∨ would)) (none : ¬ part) (told : Prop) : ¬ owes told := fun o => none ((rule told).1 o).1
 
 end AE.WhoIsIt
+
+namespace AE.ThreeBeside
+
+/-- **The voice, by four older rules**: it goes back when something else will do; for a spare nobody is silenced; where one of the two is silenced whatever is done, it is the one whose wrong made the case; and whoever did no wrong gives it up then only if it had no leave and is left no worse. Then one rule is left. -/
+theorem voice_rule (back at_hand mute wrong leave no_worse : Prop) (other : at_hand → back) (spare : ¬ at_hand → ¬ mute → ¬ back) (doer : mute → wrong → back)
+    (innocent : ¬ at_hand → mute → ¬ wrong → (back ↔ ¬ leave ∧ no_worse)) : back ↔ at_hand ∨ (mute ∧ (wrong ∨ (¬ leave ∧ no_worse))) := by
+  by_cases a : at_hand <;> by_cases m : mute <;> by_cases w : wrong <;> simp_all
+
+/-- **If each may keep its last**, whoever gives its things away one by one leaves its creditor nothing. -/
+theorem each_keeps_last (n : Nat) : ((List.replicate n 1).map (· - 1)).sum = 0 := by
+  cases n with
+  | zero => rfl
+  | succ n => simp [List.replicate_succ]
+
+/-- **As far as before**: let what the debtor needs be left out once, and let the claim go along with a gift only as far as the creditor could reach it before. Then what it reaches is the same however much is given away. -/
+theorem as_far_as_before (keep kept given : Nat) : (kept - keep) + (given - (keep - kept)) = kept + given - keep := by omega
+
+/-- **Its very last, given away,** was out of reach before, and stays so. -/
+theorem very_last (keep : Nat) : keep - (keep - 0) = 0 := by omega
+
+/-- **Only what a stranger couldn't say**: if nothing opens a door that a stranger could say as well, what opens it is something that no stranger could. -/
+theorem no_stranger_could {Says : Type} (stranger opens : Says → Prop) (rule : ∀ s, stranger s → ¬ opens s) : ∀ s, opens s → ¬ stranger s := fun s o t => rule s t o
+
+end AE.ThreeBeside

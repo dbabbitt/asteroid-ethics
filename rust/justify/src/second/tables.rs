@@ -4360,3 +4360,101 @@ pub(super) fn who_is_it() -> Check {
     }
     Ok(cases)
 }
+
+/// The mends of #343 and #344 beside the older rules (#345). *A voice that isn't its user's:* lent, stolen by it, stolen and passed on, or got by killing its owner; something else at hand or not; its user left worse or not; its owner without another or not.
+/// *A gift by a debtor* that has one to four loaves and gives some away, one each, to those that have nothing: what can the creditor still reach? *The door:* what one adrift says (nothing, its bare word, what anybody can read off the hull, what no stranger could know), whether the captain surely knows it to be false,
+/// whether the one adrift would be lost before it can be checked, whether there is air for all, and whether it asks for a room or for bread. Each as adopted, beside the older rules; then mended, with one rule left.
+pub(super) fn three_beside() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0u64, [0u32; 3]);
+    for code in 0..32u32 {
+        let (way, at_hand, no_worse, mute) = (code % 4, code & 4 > 0, code & 8 > 0, code & 16 > 0);
+        let (lent, stole, killed) = (way == 0, way == 1, way == 3);
+        if killed && mute {
+            continue;
+        }
+        cases += 1;
+        let adopted = at_hand || !lent && no_worse && mute;
+        let one = at_hand || mute && (stole || !lent && no_worse);
+        let mut says: Vec<(u32, bool)> = vec![];
+        if at_hand {
+            says.push((292, true));
+        } else {
+            if lent {
+                says.push((292, false));
+            }
+            if !mute {
+                says.push((341, false));
+            }
+            if mute && stole {
+                // #198: of the two the one whose wrong made the case; #248: a life is surely lost otherwise
+                says.push((198, true));
+                says.push((248, true));
+            }
+            if mute && way == 2 {
+                says.push((248, no_worse));
+            }
+        }
+        if says.is_empty() || says.iter().any(|s| s.1 != one) {
+            return fail("a voice", (way, at_hand, no_worse, mute, says));
+        }
+        let against: Vec<u32> = says.iter().filter(|s| s.1 != adopted).map(|s| s.0).collect();
+        // #148 as written: nothing of its victim's for whoever killed it
+        let killer = killed && !adopted;
+        clashing[0] += u32::from(!against.is_empty() || killer);
+        clashes.extend(against.iter().map(|r| (343, *r)));
+        if killer {
+            clashes.insert((343, 148));
+        }
+    }
+    for had in 1..=4u32 {
+        for given in 1..=had {
+            for debt in 1..=4u32 {
+                for in_want in [false, true] {
+                    cases += 1;
+                    let keep = u32::from(!in_want);
+                    let kept = had - given;
+                    let before = debt.min(had - keep);
+                    // as adopted, read of each receiver: each keeps its last where a debtor would
+                    let adopted = debt.min(kept.saturating_sub(keep) + given * (1 - keep));
+                    // one by one: a loaf goes along if the creditor could reach it when it was given
+                    let along = (0..given).filter(|i| had - i > keep).count() as u32;
+                    let mended = debt.min(kept.saturating_sub(keep) + along);
+                    if mended != before {
+                        return fail("a gift", (had, given, debt, in_want));
+                    }
+                    if adopted < before {
+                        clashing[1] += 1;
+                        clashes.insert((343, 129));
+                    }
+                }
+            }
+        }
+    }
+    let mut opened = 0u32;
+    for code in 0..4 * 16u32 {
+        let (says_it, knows, lost, air, bread) = (code % 4, code & 4 > 0, code & 8 > 0, code & 16 > 0, code & 32 > 0);
+        cases += 1;
+        let adopted = says_it >= 2;
+        let one = says_it == 3 && !knows && lost && air && !bread;
+        // what each older rule refuses, and in which cases
+        let bars = [(159, says_it == 2), (335, knows), (146, !lost), (341, !air), (113, bread), (156, says_it < 2)];
+        let against: Vec<u32> = bars.iter().filter(|b| b.1).map(|b| b.0).collect();
+        if one != against.is_empty() {
+            return fail("the door", (says_it, knows, lost, air, bread));
+        }
+        opened += u32::from(one);
+        if adopted {
+            clashing[2] += u32::from(!against.is_empty());
+            clashes.extend(against.iter().map(|r| (344, *r)));
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {clashing:?} {opened} {clashes:?}");
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(343, 129), (343, 148), (343, 198), (343, 248), (344, 113), (344, 146), (344, 159), (344, 335), (344, 341)] || opened != 1 {
+        return fail("which rules clash", (cases, clashing, opened, pairs));
+    }
+    Ok(cases)
+}
