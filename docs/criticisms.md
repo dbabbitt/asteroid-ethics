@@ -25,12 +25,12 @@ The criticisms below are of the first three kinds.
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use a room that stands empty, until the owner needs it (#246), and has no place that is sure or lasting |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use a room that stands empty, until the owner needs it (#246), and has no place that is sure or lasting. It may die beside open land that it can't get to (#338). *Where to press now:* that it may be put out to die when the owner comes (#288), beside P1, that nobody may be silenced by what others may do; not tested yet |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19), which for bodies has a ground (#193); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, or that an objection counts whoever raises it (#192), and the papers now say so |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
-| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what is left rests on R21, R28 and on who bears a doubt (R15) |
-| 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70); for the things one speaks from, finishing there follows from being heard, as long as others can't tell that they aren't needed (#322) |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what a trial has shown stays shown, so holds don't come back for old faults (#336); what is left rests on R21, R28 and on who bears a doubt (R15) |
+| 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); need has two consistent places left: arguing yields to it, or the moment at which somebody began decides (#320, #321); and one rival limits title by what being heard takes (#327) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); a rival that protects them by a further mark is consistent, costs R30 alone and leaves title standing, and no condition here chooses its mark (#334); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and five count against the model (#165) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
@@ -195,6 +195,17 @@ A room that stands empty may be used by whoever needs it, until its owner does (
 arranged beforehand, by copies, witnesses or a ledger's terms.
 
 The price is paid in two rows, by those who lost a place through nobody's act and by those whose maker or wrongdoer has nothing to give.
+
+**How bad it can get (#329, #330, #338, #339).** Small worlds were followed through every permitted course. *For the model:* whoever has a place that lasts, and keeps it, lives, whatever the others do, walled in or in debt. *Against it:*
+- One that comes with nothing may die though nobody does wrong. It takes that all refuse.
+- It may die beside open land, if what lies between is another's. So "there is open land" is no reply to somebody who can't get there. That whoever may use a place may also get to it isn't among the premises, and can't be with title in the land around it (#75).
+- One whose own place fails may be shut in by its neighbours. A way that it came by, and hasn't given up, leads out (`way_back`); when that right ends is C7, with a proposal in #340.
+- A debtor is left what it needs now and no store, so bad luck after a debt can kill. Against a victim in want by its very wrong it isn't left even that (#337), but for its body, the place it lives in and what is there for its drone (#339).
+
+How many die ranks no rules (#331). It tells what the choice costs.
+
+**Where a critic should press now.** P1 says that a rule keeps nobody from objecting, whatever others may lawfully do. And whoever is in another's room without leave may be put out of it when the owner needs it, though it dies of that, if it is left no worse than if it hadn't come (#246, #288). Then a permitted act, by hand, ends its objecting for good, and a rule that let it stay would leave both heard. So this looks like a clash between two of our own rules, and not only like a hard price.
+Three replies suggest themselves, and none has been tested. It can go out by itself, as an attacker can stop, and is heard until it dies; but one that can't move has not even that. Being heard is told by what one would have had without coming, as loss is (#237); but P1 doesn't say so. Or P1 is right, and it may stay until it can be put down where it can live, as #157 had it at first.
 
 **What had been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has
 been replaced by R18, in what is now called R18′: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
@@ -548,11 +559,14 @@ Neither list holds all that is in the other, so this is a choice, and the author
 | a condition on taking: leave enough | *stands* at the taking; says nothing of who comes later (`later_short`, #143, #151) |
 | a condition on title from the start | *stands* with four additions, and whoever wasted what it had still starves (#240) |
 | an equal start | *stands* once everyone is counted, and gives nothing to who comes a day later (`by_arrival`, `no_day`, #212, #260) |
+| only a loss that ends a hearing counts | *stands*, and is told by one measure as title is (`heard_is_one_question`, #327); beyond that nothing is safe for anybody, and where no longest need is known it comes to title (`some_time_it_breaks`, #328) |
 | worse off than if you had never come | said by both or by neither (`each_other`, #268); what is left of it is the condition on title from the start |
 
-Five stand. None of them can be added to another without its costs, and each is consistent, so this list doesn't refute need. It says what a defender has to pick.
+Six stand. None of them can be added to another without its costs, and each is consistent, so this list doesn't refute need. It says what a defender has to pick.
 
-**What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
+**One measure (#325, #327).** Title goes by the kind of loss alone, a use that ends and not a chance that is gone (`kind_alone_is_title`), and need alone can't be the measure (`need_alone_shuts`). So whoever puts need at the first taking only, or beside title, goes by two measures (R39). That is a reason and no refutation (`two_that_mix`), and the last row but one escapes it.
+
+**What would settle it.** A ground for R31 at the first taking that a defender of need already grants, and an answer to "only what being heard takes". An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
 
 ### 8. The law runs out where disputes begin

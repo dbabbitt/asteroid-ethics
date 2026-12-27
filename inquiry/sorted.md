@@ -1,11 +1,11 @@
 # The criticisms of Asteroid Ethics, sorted by Inquiry
 
-What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
+What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026, and gone through again on 27 December; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
 Whoever thinks that one is in the wrong place has to say what it has shown. Which of them hit every alternative as well is sorted in [common.md](common.md).
 
 ## 1. Would reject the model as it stands
 
-None that we know of. Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
+None that we know of. *One is suspected and not tested:* that an owner may put a castaway out to die (#288), beside being heard whatever others may do (R33); see criticism 2. If the two can't both be so it is a `clash`, and belongs here until one of them is changed. Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
 
 ## 2. Rivals at the same standard: to be set side by side
 
@@ -14,6 +14,9 @@ None that we know of. Four kinds would: two premises that can't both be so, a pr
 | Title that yields in want | R31 (criticisms 2, 7) | yes, #240 |
 | A room kept open for all (R18′) | R18 (criticism 2: whoever holds nothing has nowhere to argue) | yes, #242 |
 | Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | yes, #241; as a doubt about the line, #244 |
+| Only a loss that ends a hearing counts | R39's use against need (criticisms 1, 5, 7) | yes, #327, #328 and #330 |
+| Need at the first taking, and title after it | R31, R39 (criticism 7) | yes, #275, #283, #321 and #325 |
+| Some that never argue are protected, by a further mark | R30 (criticism 9) | yes, #334 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
 | Claims that count only while somebody is there to press them | R23 (criticism 5) | yes, #245 |
 | Forfeiture, for whoever surely did wrong | R33 (criticism 6, criticism 9) | yes, #220 |
