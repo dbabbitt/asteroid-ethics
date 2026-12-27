@@ -54,6 +54,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *What is at stake* is, of one that does wrong, whatever its wrong leaves open: a burglar that is told to leave and doesn't may be after a life (#166). Of anybody else it is what surely is.
 
+*Half done (#355).* A promise holds nobody. Whoever has begun something with another may stop, unless the other is then left worse for good than without it. Then somebody else finishes, or its instruments are taken; and if nothing of that will do, and to finish costs it less, it may be held to finish, until that is undone and no longer.
+
 *Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
 
 *To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed.
@@ -99,6 +101,8 @@ May one take a thing that another has, or that lies there? **A change to these g
 4. **Only to use it, so that nothing is spoiled and one gives way:** yes, when nobody is using it (#113).
 
 Want by itself opens nothing (#237).
+
+**What a word moves (#356).** A thing passes exactly if it was handed over, by its owner's act, and freely. Not by a promise, a loan, a threat or a panic, nor by a thief, one of two owners, an agent beyond what it was told, or a drone by itself. A machine that deals for its owner is its owner's hand, slips included, unless the other could tell. What was paid for something that doesn't pass goes back (#153).
 
 ## Who answers for a harm (#289)
 

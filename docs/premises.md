@@ -612,6 +612,7 @@ characterisation and persistence, #1–#4, #32–#33, among others) don't use th
 | #348 | gifts by a debtor, in the combined model | nothing after the act | what the debtor had to spare and gave away; never its last | nothing | as R7″ |
 | #352 | having a thing, by every rule | nothing after the act | what the debtor could spare; never its last, nor somebody's only place or voice | nothing | as R7″ |
 | #353 | the limits on debts, together | nothing after the act | what was in reach stays in reach, and may have to wait | nothing | as R7″ |
+| #354 | rivals of our choices, debts among them | nothing after the act | as #352, and what each rival would change | nothing | as R7″ |
 
 So the headline results don't depend on the duration: self-ownership, possession, the characterisation,
 persistence and the refutation of excess force hold under every reading. What does depend on it is force
