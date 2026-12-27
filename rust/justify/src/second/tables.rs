@@ -5115,3 +5115,81 @@ pub(super) fn half_done() -> Check {
     }
     Ok(cases)
 }
+
+/// Every rule on what a word or a handing over moves (#356), in one table. A thing is given, promised or lent; it was handed over or not. It is goods to spare, or the last part its giver argues with.
+/// The word is its owner's, that of one that isn't its owner, of one of two owners, of an agent as it was told or beyond that, of a drone by itself, or of a drone or machine that carries its owner's word, rightly or by a slip.
+/// It was free, or under a threat of the receiver's or of a third one's, or given in a panic. May the receiver keep it as its own? As written some rules clash; mended one is left. What a lie does is a convention (C8), and isn't asked.
+pub(super) fn deals_in_one_table() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum By { Owner, NotOwner, OneOfTwo, Agent, AgentBeyond, Drone, Carrier, CarrierSlips }
+    use By::*;
+    const WHO: [By; 8] = [Owner, NotOwner, OneOfTwo, Agent, AgentBeyond, Drone, Carrier, CarrierSlips];
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut keeps) = (0u64, 0u32, 0u32);
+    for code in 0..3 * 2 * 2 * 8 * 4u32 {
+        let (word, last, handed) = (code % 3, code / 3 % 2 == 1, code / 6 % 2 == 1);
+        let (who, how) = (WHO[(code / 12 % 8) as usize], code / 96);
+        let lent = word == 2;
+        cases += 1;
+        let carried = matches!(who, Carrier | CarrierSlips);
+        let owners = matches!(who, Owner | Agent) || carried;
+        let one = handed && !lent && !last && owners && how == 0;
+        keeps += u32::from(one);
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let bars = lent || last || !owners || how > 0;
+            if handed && (!mended || !bars) {
+                says.push((8, true)); // title passes by delivery
+            }
+            if !handed {
+                says.push((18, false)); // a promise lets nothing go
+            }
+            if lent {
+                says.push((82, false)); // what is lent goes back
+            }
+            if last {
+                says.push((292, false)); // the last of what one argues with isn't sold
+            }
+            if matches!(who, NotOwner | AgentBeyond) {
+                says.push((20, false)); // nor what isn't the giver's, or wasn't left to it
+            }
+            if who == OneOfTwo {
+                says.push((108, false));
+            }
+            if (who == Agent || carried) && handed && (!mended || !bars) {
+                says.push((180, true)); // done by another's hand, it is one's own act
+            }
+            if who == Drone || (carried && !mended) {
+                says.push((188, false)); // a drone's word moves nothing
+            }
+            if how == 1 || how == 2 {
+                says.push((14, false));
+            }
+            if how == 3 {
+                says.push((186, false));
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if mended {
+                if says.is_empty() || says.iter().any(|s| s.1 != one) {
+                    return fail("one rule", (word, last, handed, who, how, says));
+                }
+            } else if !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                for a in &yes {
+                    for b in &no {
+                        *clashes.entry((a.0, b.0)).or_default() += 1;
+                    }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} keeps {keeps} clashing {clashing} {clashes:?}");
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let expected = [((8, 14), 96), ((8, 20), 48), ((8, 82), 64), ((8, 108), 24), ((8, 186), 48), ((8, 188), 72), ((8, 292), 96), ((180, 14), 36), ((180, 82), 24), ((180, 186), 18), ((180, 188), 48), ((180, 292), 36)];
+    if (cases, clashing, keeps) != (384, 188, 8) || pairs != expected {
+        return fail("which rules clash", (cases, clashing, keeps, pairs));
+    }
+    Ok(cases)
+}

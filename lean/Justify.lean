@@ -24776,3 +24776,14 @@ theorem till_undone (without : Nat) (now : Nat → Nat) (held : Nat → Prop) (r
 theorem part_had_none (whole part leave_part : Prop) (only : leave_part → whole) (stopped : part ∧ ¬ whole) : ¬ leave_part := fun l => stopped.2 (only l)
 
 end AE.HalfDone
+
+namespace AE.Deals
+
+/-- **What makes a thing pass**: nothing passes that isn't handed over, nor by anybody's act but its owner's, nor without its being free and clear; and what its owner hands over so does pass. Then one rule is left. -/
+theorem passes_only (handed owners free passes : Prop) (hand : passes → handed) (whose : passes → owners) (meant : passes → free) (else_does : handed → owners → free → passes) : passes ↔ handed ∧ owners ∧ free :=
+  ⟨fun p => ⟨hand p, whose p, meant p⟩, fun h => else_does h.1 h.2.1 h.2.2⟩
+
+/-- **Whose word a carrier brings**: if what somebody does by a means that can't tell is its own act, and by one that can only so far as it was told, then a machine's slip is its owner's and an agent's isn't. -/
+theorem slip (can_tell told owners : Prop) (rule : owners ↔ (¬ can_tell ∨ told)) (slipped : ¬ told) : owners ↔ ¬ can_tell := by rw [rule]; exact ⟨fun h => h.resolve_right slipped, Or.inl⟩
+
+end AE.Deals
