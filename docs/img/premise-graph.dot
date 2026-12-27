@@ -379,6 +379,7 @@ digraph premises {
   "#352" [fillcolor="#dddddd", color="#555555", label=<<b>#352</b><br/>Things in one table>];
   "#353" [fillcolor="#dddddd", color="#555555", label=<<b>#353</b><br/>The layers in pairs>];
   "#354" [fillcolor="#dddddd", color="#555555", label=<<b>#354</b><br/>Rivals switched on>];
+  "#355" [fillcolor="#dddddd", color="#555555", label=<<b>#355</b><br/>Half done>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2517,6 +2518,15 @@ digraph premises {
   "R31" -> j325 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j325 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j325 -> "#354" [color="#2b62b5", penwidth=1.3];
+  j326 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R15" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j326 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j326 -> "#355" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

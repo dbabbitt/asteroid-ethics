@@ -24761,3 +24761,18 @@ theorem something_has_to_go {Case Rule : Type} (speaks : Rule → Case → Prop)
   let ⟨r, s⟩ := some_rule c; ⟨r, s, fun e => ne (e.symm.trans (one r c s))⟩
 
 end AE.Variants
+
+namespace AE.HalfDone
+
+/-- **Held to finish, or free to stop**: nobody is held to what it only promised, nor where the other is left no worse than without what was begun, nor where somebody else will finish, nor where to finish costs it as much; and whoever is left worse by what was begun needn't suffer it otherwise. Then one rule is left. -/
+theorem held_only (begun worse other as_much held : Prop) (promise : held → begun) (harm : held → worse) (milder : held → ¬ other) (dear : held → ¬ as_much)
+    (else_held : begun → worse → ¬ other → ¬ as_much → held) : held ↔ begun ∧ worse ∧ ¬ other ∧ ¬ as_much :=
+  ⟨fun h => ⟨promise h, harm h, milder h, dear h⟩, fun h => else_held h.1 h.2.1 h.2.2.1 h.2.2.2⟩
+
+/-- **It ends**: if whoever is held may stop once the other is no worse than without what was begun, it is held for no longer than it takes to undo that. -/
+theorem till_undone (without : Nat) (now : Nat → Nat) (held : Nat → Prop) (rule : ∀ t, held t → now t < without) (t : Nat) (back : without ≤ now t) : ¬ held t := fun h => by have := rule t h; omega
+
+/-- **Leave for the whole**: if leave was given for all of an act or for none of it, a part by itself had none. -/
+theorem part_had_none (whole part leave_part : Prop) (only : leave_part → whole) (stopped : part ∧ ¬ whole) : ¬ leave_part := fun l => stopped.2 (only l)
+
+end AE.HalfDone
