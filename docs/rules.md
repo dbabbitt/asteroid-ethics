@@ -56,6 +56,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *Half done (#355).* Whoever walks out on a wound that it opened, or on the controls of a ship in flight, does harm by neglect, and kills if somebody dies of it. It isn't made to go on working. It owes what it costs somebody else to finish, and that one may ask it of the one that left, whatever the patient agreed to. Nobody may finish against the patient's own word. One that couldn't go on owes only what it had agreed to see to.
 
+*Neglect (#361).* Whoever had a part, by an act, a thing it keeps or somebody it has in hand, and could tell and could have averted the harm, answers for it by paying. A bystander doesn't, nor one that only promised, nor one that began to help unasked and leaves the other no worse. Whoever knew of a danger and came to it bears that danger, and not what somebody let become of it.
+
 *Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
 
 *To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed.
