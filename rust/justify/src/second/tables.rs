@@ -5517,3 +5517,29 @@ pub(super) fn what_it_was_for() -> Check {
     }
     Ok(cases)
 }
+
+/// What counts against a rule (#364): the table in docs/exceptions.md of the results that call a rule at fault, and for what. No standing one counts a harm that was only left to happen, nor that somebody is kept from what is another's; those that did were withdrawn, or rest on something else now.
+pub(super) fn what_counts() -> Check {
+    const PAGE: &str = include_str!("../../../../docs/exceptions.md");
+    let (mut cases, mut fell) = (0u64, 0u32);
+    for line in PAGE.lines().filter(|l| l.starts_with("| #")) {
+        let c: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
+        if c.len() != 4 {
+            return fail("a row of four", line);
+        }
+        let sound = match c[2] {
+            "lets" | "shuts" => true,
+            "shuts from another's" | "left undone" => false,
+            other => return fail("a kind", other),
+        };
+        if sound != (c[3] == "stands") {
+            return fail("a standing result that counts what doesn't count", line);
+        }
+        fell += u32::from(!sound);
+        cases += 1;
+    }
+    if (cases, fell) != (13, 5) {
+        return fail("how many", (cases, fell));
+    }
+    Ok(cases)
+}

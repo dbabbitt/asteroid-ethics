@@ -225,6 +225,7 @@ results proved in Lean, written a second time and tested over small cases
   neglect in one table                             #361        holds in all 216 cases
   a chain and several creditors                    #362        holds in all 135 cases
   what the surgery was for                         #363        holds in all 162 cases
+  what counts against a rule                       #364        holds in all 13 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

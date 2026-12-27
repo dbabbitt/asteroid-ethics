@@ -24887,3 +24887,13 @@ theorem left_silent (silenced_by agreed might_help answers : Prop) (could_speak 
   ⟨fun a => ⟨could_speak a, its_word a, no_loss a⟩, fun h => else_does h.1 h.2.1 h.2.2⟩
 
 end AE.Terms
+
+namespace AE.WhatCounts
+
+/-- **Two ways to be at fault**: a rule is told against by what it lets somebody do to another, and by shutting somebody out of what is nobody's or its own. Then a harm that it neither let anybody do nor kept anybody from escaping tells nothing against it. -/
+theorem no_fault_left (lets shuts fault : Prop) (count : fault → lets ∨ shuts) (not_let : ¬ lets) (not_shut : ¬ shuts) : ¬ fault := fun f => (count f).elim not_let not_shut
+
+/-- **To count what is left undone tells no rule from another**: where there is always more to prevent than can be, every rule leaves some harm. Count that as a fault, and all are at fault. -/
+theorem all_at_fault {Rule Harm : Type} (leaves : Rule → Harm → Prop) (fault : Rule → Prop) (count : ∀ r h, leaves r h → fault r) (too_many : ∀ r, ∃ h, leaves r h) : ∀ r, fault r := fun r => (too_many r).elim (count r)
+
+end AE.WhatCounts
