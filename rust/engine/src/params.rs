@@ -2,6 +2,8 @@
 //! `&Ctx`. The kernel itself is fixed (docs/kernel.md §3–§6); these are properties of the world and the
 //! prudence checks that can be switched off to show what they protect.
 
+use crate::drones::Drones;
+
 pub type Unit = u8; // F1..Fn are 0..nf-1, the Ds are nf..nf+nd-1
 pub type Units = u8; // bitmask over units
 /// The most dysfunctional units a scenario may have.
@@ -201,44 +203,6 @@ impl Disguise {
     }
 }
 
-/// How the law protects a drone's body before it argues (../../docs/justification.md §4, `ae justify drones`).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Custody {
-    /// only by the dialogues it can begin: none, so killing it is no aggression
-    Begun,
-    /// by the dialogues it will begin, as an autonomous robot's: operation (restraint) is forbidden too
-    Future,
-    /// custody: custody permitted, a kill is an aggression
-    Custodial,
-}
-
-impl Custody {
-    pub fn parse(s: &str) -> Option<Custody> {
-        Some(match s {
-            "begun" => Custody::Begun,
-            "future" => Custody::Future,
-            "custodial" => Custody::Custodial,
-            _ => return None,
-        })
-    }
-    pub fn name(self) -> &'static str {
-        match self {
-            Custody::Begun => "begun",
-            Custody::Future => "future",
-            Custody::Custodial => "custodial",
-        }
-    }
-}
-
-/// Who may operate a drone (Params.fiduciary).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Custodians {
-    /// only robots of the drone's owner
-    Owner,
-    /// the owner's robots, or, when none is able, any working functional unit (necessity)
-    Anyone,
-}
-
 /// Whose heir receives a killer's estate (docs/kernel.md §3.3).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Estate {
@@ -360,28 +324,8 @@ pub struct Params {
     pub slips: u8,
     /// takings each D's pledge can pay for
     pub pledge: u8,
-    /// ages: the last functional unit is a drone until this round (0: no drone). It can't act or
-    /// defend, needs an operator from another functional unit in every round before, and may be destroyed.
-    pub drone: u8,
-    /// how many drones (1 or 2): drone j is functional unit nf-1-j; with fiduciary robots, drone 0 belongs
-    /// to the first owner and drone 1 to the second
-    pub drones: u8,
-    /// how the law protects the drone before it argues
-    pub custody: Custody,
-    /// reproduction: the drone is commissioned during the scenario, in a round of its choosing, by a working
-    /// functional unit, and upgraded Params.drone rounds later
-    pub commission: bool,
-    /// fiduciary robots: each robot acts for a human owner. F1 and the drone (the last F) belong to one owner,
-    /// every other F to another, each agent to its own. A removed robot's estate returns to its owner (a
-    /// working robot of the same owner) before any will; the owner's robots are its drone's custodians.
-    pub fiduciary: bool,
-    pub custodians: Custodians,
-    /// drones that change owner (with fiduciary): at the start of a round one of a drone's custodians may
-    /// deliver it to the other owner, once, if a working robot of that owner receives it
-    pub transfer: bool,
-    /// a price (with transfer): the robot that receives a drone owes the other owner a good, paid at the start
-    /// of the next round it works; if it is removed first, the debt passes with its estate
-    pub price: bool,
+    /// drones, and the owners that robots act for: eight settings with a module of their own
+    pub drones: Drones,
     /// whose heir receives a killer's estate
     pub estate: Estate,
     /// what is done with a proven killer
@@ -396,7 +340,7 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drones: Drones::NONE, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
     }
 }
 
@@ -443,25 +387,12 @@ impl Params {
                 "--late" => p.late = on(&val(&mut i)),
                 "--slips" => p.slips = val(&mut i).parse().unwrap(),
                 "--pledge" => p.pledge = val(&mut i).parse().unwrap(),
-                "--drone" => p.drone = val(&mut i).parse().unwrap(),
-                "--drones" => p.drones = val(&mut i).parse().unwrap(),
-                "--commission" => p.commission = on(&val(&mut i)),
-                "--fiduciary" => p.fiduciary = on(&val(&mut i)),
-                "--transfer" => p.transfer = on(&val(&mut i)),
-                "--price" => p.price = on(&val(&mut i)),
-                "--custodians" => {
-                    p.custodians = match val(&mut i).as_str() {
-                        "owner" => Custodians::Owner,
-                        "anyone" => Custodians::Anyone,
-                        x => panic!("custodians: owner anyone, not {x}"),
-                    }
-                }
+                o if Drones::OPTIONS.contains(&o) => p.drones.set(o, &val(&mut i)),
                 "--estate" => p.estate = Estate::parse(&val(&mut i)).expect("estate: agreed own"),
                 "--life" => p.life = on(&val(&mut i)),
                 "--blows" => p.blows = on(&val(&mut i)),
                 "--showing" => p.showing = Showing::parse(&val(&mut i)).expect("showing: off open feigned"),
                 "--killer" => p.killer = Killer::parse(&val(&mut i)).expect("killer: removed disabled held"),
-                "--custody" => p.custody = Custody::parse(&val(&mut i)).expect("custody: begun future custodial"),
                 _ => rest.push(a.to_string()),
             }
             i += 1;

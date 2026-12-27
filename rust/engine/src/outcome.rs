@@ -67,7 +67,7 @@ pub struct Outcome {
     /// a D killed a lawful unit
     pub l_killed: bool,
     /// drones: 0 no drone, or it was upgraded or is still a drone; 1 lost for want of an operator; 2
-    /// destroyed; 3 never commissioned (Params.commission)
+    /// destroyed; 3 never commissioned (Drones.commission)
     pub drone: u8,
     /// prices for delivered drones: bit 0 unpaid (the buyer removed, nobody inherited its debt), bit 1
     /// uncollected (the seller removed, nobody inherited or took up its claim)
@@ -163,16 +163,7 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     let gap = f & flag::GAP != 0;
     let mistake = f & flag::MISTAKE != 0;
     let l_killed = f & flag::L_KILLED != 0;
-    let drone = if f & flag::UNATTENDED != 0 {
-        1
-    } else if f & flag::DRONE_DESTROYED != 0 {
-        2
-    } else if ctx.p.commission && f & flag::COMMISSIONED == 0 {
-        3
-    } else {
-        0
-    };
-    let price = (f & flag::UNPAID != 0) as u8 | ((f & flag::UNCOLLECTED != 0) as u8) << 1;
+    let (drone, price) = (crate::drones::fate(ctx, f), crate::drones::prices(f));
     if fails != 0 {
         return Outcome { fails, success: None, lost: 0, gap: false, mistake: false, fates: None, nd: ctx.nd, l_killed: false, drone, price };
     }

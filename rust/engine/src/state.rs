@@ -31,19 +31,19 @@ pub mod flag {
     pub const L_KILLED: u32 = 1 << 13;
     pub const SURCHARGED: u32 = 1 << 14;
     /// a victim took back twice what was taken from it
-    /// the drone died for want of an operator (Params.drone)
+    /// the drone died for want of an operator (Drones.rounds)
     pub const UNATTENDED: u32 = 1 << 15;
     /// the drone was killed before it upgraded
     pub const DRONE_DESTROYED: u32 = 1 << 17;
-    /// the drone was commissioned during the scenario (Params.commission)
+    /// the drone was commissioned during the scenario (Drones.commission)
     pub const COMMISSIONED: u32 = 1 << 18;
     /// functional units a D compromised by a disguised proposal were restored when it was stopped
     pub const RESTORED: u32 = 1 << 16;
-    /// a drone was delivered to the other owner (Params.transfer)
+    /// a drone was delivered to the other owner (Drones.transfer)
     pub const TRANSFERRED: u32 = 1 << 19;
-    /// a price for a delivered drone ended unpaid (Params.price)
+    /// a price for a delivered drone ended unpaid (Drones.price)
     pub const UNPAID: u32 = 1 << 20;
-    /// a price for a delivered drone was left with nobody to collect it (Params.price)
+    /// a price for a delivered drone was left with nobody to collect it (Drones.price)
     pub const UNCOLLECTED: u32 = 1 << 21;
     /// a D imposed a burden on a functional unit (Params.burdens)
     pub const IMPOSED: u32 = 1 << 22;
@@ -99,15 +99,15 @@ pub struct State {
     pub victim: [u8; MAX_D],
     /// units stopped by force at the start of this round: they can't act until the next round
     pub disabled: Units,
-    /// the drone, until it is upgraded (Params.drone): alive, outside (it can't act), protected by Params.custody
+    /// the drone, until it is upgraded (Drones.rounds): alive, outside (it can't act), protected by Drones.custody
     pub drone: Units,
-    /// the drone not yet commissioned (Params.commission): not alive yet
+    /// the drone not yet commissioned (Drones.commission): not alive yet
     pub unbuilt: Units,
     /// rounds each drone has been a drone (drone j is functional unit nf-1-j)
     pub age: [u8; 2],
-    /// drones delivered to the other owner (Params.transfer)
+    /// drones delivered to the other owner (Drones.transfer)
     pub moved: Units,
-    /// per drone j, who owes its price and who may collect it (Params.price): unit + 1, 0 for nobody
+    /// per drone j, who owes its price and who may collect it (Drones.price): unit + 1, 0 for nobody
     pub debtor: [u8; 2],
     pub creditor: [u8; 2],
     /// per D: functional units with proof of an aggression by it that not every member can prove

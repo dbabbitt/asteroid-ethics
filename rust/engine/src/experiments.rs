@@ -1,9 +1,10 @@
 //! Studies built on the engine (docs/kernel.md §9). Each returns its text; `ae variation NAME` prints it.
 
 use crate::ctx::{bit, Ctx, DEFER};
+use crate::drones::{Custodians, Custody, Drones};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Showing, Killer, Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
+use crate::params::{Showing, Killer, Burdens, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
@@ -292,21 +293,23 @@ pub fn conventions() -> String {
 /// h=2), needs an operator before, and may be destroyed. Each reading of its protection under the kernel and under
 /// what else can go wrong; corroboration of what argument selects, not a premise.
 pub fn drones() -> String {
-    let base = Params { drone: 2, ..Params::default() };
-    let one = Params { drone: 1, ..base };
-    let built = Params { drone: 1, commission: true, ..base };
+    let base = Params { drones: Drones { rounds: 2, ..Drones::NONE }, ..Params::default() };
+    // the same family with other settings for the drone
+    let with = |p: Params, drones: Drones| Params { drones, ..p };
+    let one = with(base, Drones { rounds: 1, ..Drones::NONE });
+    let built = with(base, Drones { rounds: 1, commission: true, ..Drones::NONE });
     let rows: [(&str, Params, usize); 12] = [
-        ("begun: destroying it is lawful", Params { custody: Custody::Begun, ..base }, 3),
-        ("future: operation forbidden", Params { custody: Custody::Future, ..base }, 3),
+        ("begun: destroying it is lawful", with(base, Drones { custody: Custody::Begun, ..base.drones }), 3),
+        ("future: operation forbidden", with(base, Drones { custody: Custody::Future, ..base.drones }), 3),
         ("custodial", base, 3),
-        ("custodial, never upgraded within h", Params { drone: 9, ..base }, 3),
+        ("custodial, never upgraded within h", with(base, Drones { rounds: 9, ..base.drones }), 3),
         ("custodial, no defence (K7 off)", Params { rules: Rules::ALL.without(Rule::K7), ..base }, 3),
-        ("begun, no defence (K7 off)", Params { custody: Custody::Begun, rules: Rules::ALL.without(Rule::K7), ..base }, 3),
+        ("begun, no defence (K7 off)", Params { rules: Rules::ALL.without(Rule::K7), ..with(base, Drones { custody: Custody::Begun, ..base.drones }) }, 3),
         ("custodial, violence seen only", Params { record: Record::Violent, ..one }, 2),
         ("custodial, nothing seen by others", Params { record: Record::Private, ..one }, 2),
         ("custodial, 3F", Params { nf: 3, ..one }, 2),
-        ("begun, commissioned in play", Params { custody: Custody::Begun, ..built }, 3),
-        ("future, commissioned in play", Params { custody: Custody::Future, ..built }, 3),
+        ("begun, commissioned in play", with(built, Drones { custody: Custody::Begun, ..built.drones }), 3),
+        ("future, commissioned in play", with(built, Drones { custody: Custody::Future, ..built.drones }), 3),
         ("custodial, commissioned in play", built, 3),
     ];
     let mut out = String::from("drones: the last F is a drone until round 2 (round 1 at h=2); share of scenarios, 2F and 1 D unless stated\n");
@@ -332,26 +335,30 @@ pub fn drones() -> String {
 /// act for one owner, F2 for another. Estates return to the owner's robots; the owner's robots operate its
 /// drone, or anyone in need. Also: two drones.
 pub fn fleets() -> String {
-    let base = Params { nf: 3, drone: 3, ..Params::default() };
-    let fid = Params { fiduciary: true, ..base };
+    let base = Params { nf: 3, drones: Drones { rounds: 3, ..Drones::NONE }, ..Params::default() };
+    let with = |p: Params, drones: Drones| Params { drones, ..p };
+    let fid = with(base, Drones { fiduciary: true, ..base.drones });
     let nodef = Rules::ALL.without(Rule::K7);
-    let two = Params { nf: 4, drones: 2, ..fid };
+    let two = Params { nf: 4, ..with(fid, Drones { count: 2, ..fid.drones }) };
+    let anyone = |p: Params| with(p, Drones { custodians: Custodians::Anyone, ..p.drones });
+    let handed = |p: Params| with(p, Drones { transfer: true, ..p.drones });
+    let sold = with(fid, Drones { transfer: true, price: true, ..fid.drones });
     let rows: [(&str, Params); 15] = [
         ("no owners", base),
         ("fiduciary, custody by the owner", fid),
-        ("fiduciary, anyone in need", Params { custodians: Custodians::Anyone, ..fid }),
+        ("fiduciary, anyone in need", anyone(fid)),
         ("no owners, no defence", Params { rules: nodef, ..base }),
         ("fiduciary, owner, no defence", Params { rules: nodef, ..fid }),
-        ("fiduciary, anyone in need, no defence", Params { rules: nodef, custodians: Custodians::Anyone, ..fid }),
+        ("fiduciary, anyone in need, no defence", Params { rules: nodef, ..anyone(fid) }),
         ("no owners, no wills", Params { wills: false, ..base }),
         ("fiduciary, no wills", Params { wills: false, ..fid }),
         ("two drones, one per owner (4F)", two),
         ("two drones, owner, no defence", Params { rules: nodef, ..two }),
-        ("two drones, anyone in need, no defence", Params { rules: nodef, custodians: Custodians::Anyone, ..two }),
-        ("fiduciary, owner, no defence, transfers", Params { rules: nodef, transfer: true, ..fid }),
-        ("two drones, owner, no defence, transfers", Params { rules: nodef, transfer: true, ..two }),
-        ("transfers for a price, no defence", Params { rules: nodef, transfer: true, price: true, ..fid }),
-        ("transfers for a price, no defence, no wills", Params { rules: nodef, transfer: true, price: true, wills: false, ..fid }),
+        ("two drones, anyone in need, no defence", Params { rules: nodef, ..anyone(two) }),
+        ("fiduciary, owner, no defence, transfers", Params { rules: nodef, ..handed(fid) }),
+        ("two drones, owner, no defence, transfers", Params { rules: nodef, ..handed(two) }),
+        ("transfers for a price, no defence", Params { rules: nodef, ..sold }),
+        ("transfers for a price, no defence, no wills", Params { rules: nodef, wills: false, ..sold }),
     ];
     let h = 3;
     let mut out = String::from("fleets: F1 and the drone F3 (needing an operator every round) act for one owner, F2 for another; 1 D; h=3\n");

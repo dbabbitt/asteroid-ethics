@@ -260,34 +260,6 @@ impl Ctx {
 
     /// The heir named in x's will: the next unit after x among `heirs`. Nobody knows who is
     /// functional (no common knowledge), so it may be a D.
-    /// The units of x's owner (Params.fiduciary): F1 and the drone (the last F) share one, the other Fs
-    /// another; each agent has its own.
-    pub fn fleet(&self, x: Unit) -> Units {
-        let first = bit(0) | bit(self.nf - 1);
-        if x >= self.nf {
-            return if first & bit(x) != 0 { first } else { bit(x) };
-        }
-        if first & bit(x) != 0 { first & self.fs } else { self.fs & !first }
-    }
-
-    /// The drones (Params.drones), as (j, unit): drone j is functional unit nf-1-j.
-    pub fn drone_units(&self) -> impl Iterator<Item = (usize, Unit)> + '_ {
-        (0..if self.p.drone > 0 { self.p.drones } else { 0 }).map(move |j| self.nf - 1 - j as Unit)
-            .enumerate()
-    }
-
-    /// x's owner's units now: as `fleet`, with each drone delivered to the other owner (State::moved) on that
-    /// owner's side.
-    pub fn fleet_now(&self, x: Unit, moved: Units) -> Units {
-        let first = bit(0) | bit(self.nf - 1);
-        let owned = self.fs | first;
-        if owned & bit(x) == 0 {
-            return bit(x);
-        }
-        let side = |y: Unit| (first & bit(y) != 0) != (moved & bit(y) != 0);
-        members_of(owned).filter(|&y| side(y) == side(x)).fold(0, |m, y| m | bit(y))
-    }
-
     pub fn heir(&self, x: Unit, heirs: Units) -> Option<Unit> {
         let h = heirs & !bit(x);
         (1..self.nu).map(|i| (x + i) % self.nu).find(|u| h & bit(*u) != 0)
@@ -297,12 +269,9 @@ impl Ctx {
     /// heir of its victim (a rule members agree to on joining, Params.estate; `victim` is NOBODY if x isn't bound by it).
     pub fn estate_heir(&self, x: Unit, victim: &[u8; MAX_D], heirs: Units, moved: Units) -> Option<Unit> {
         let from = if x >= self.nf && victim[self.di(x)] != NOBODY { victim[self.di(x)] } else { x };
-        if self.p.fiduciary {
-            // the estate returns to its owner: a robot of the same owner, before any will
-            let kin = heirs & !bit(x) & self.fleet_now(from, moved);
-            if kin != 0 {
-                return self.heir(from, kin);
-            }
+        let kin = heirs & !bit(x) & crate::drones::kin(self, from, moved);
+        if kin != 0 {
+            return self.heir(from, kin);
         }
         if !self.p.wills {
             return None; // no will: the estate is unowned, and its claims end

@@ -183,9 +183,9 @@ fn relations(ctx: &Ctx, s: &State) -> Vec<String> {
             v.push(format!("{} × {}: ties cut", ctx.name(a), ctx.name(b)));
         }
     }
-    for (j, u) in ctx.drone_units() {
+    for (j, u) in crate::drones::units(ctx) {
         if s.drone & bit(u) != 0 {
-            v.push(format!("{}: a drone, shift {} of {}", ctx.name(u), s.age[j], ctx.p.drone));
+            v.push(format!("{}: a drone, shift {} of {}", ctx.name(u), s.age[j], ctx.p.drones.rounds));
         }
         if s.debtor[j] != 0 && s.creditor[j] != 0 {
             v.push(format!("{} owes {} for {}", ctx.name(s.debtor[j] - 1), ctx.name(s.creditor[j] - 1), ctx.name(u)));
@@ -608,7 +608,7 @@ impl Builder<'_> {
     fn opening(&mut self, b: &State, o: &State) {
         let ctx = self.ctx;
         let sits = !(ctx.p.delay && self.shift % 2 == 0);
-        for (j, u) in ctx.drone_units() {
+        for (j, u) in crate::drones::units(ctx) {
             let (d, un) = (bit(u), ctx.name(u));
             if b.unbuilt & !o.unbuilt & d != 0 {
                 (self.ps.unbuilt, self.ps.alive, self.ps.drone) = (o.unbuilt, self.ps.alive | d, self.ps.drone | d);
@@ -633,7 +633,7 @@ impl Builder<'_> {
                 self.beat(format!("{BOLD}{un} can argue now: a robot like the others{OFF}"));
             } else {
                 self.ps.alive &= !d;
-                let why = if ctx.p.custody == crate::params::Custody::Future { "nobody may operate it, as if it could argue already" } else { "nobody is left that may operate it" };
+                let why = if ctx.p.drones.custody == crate::drones::Custody::Future { "nobody may operate it, as if it could argue already" } else { "nobody is left that may operate it" };
                 self.beat(format!("{BOLD}drone {un} runs down: {why}{OFF}"));
             }
         }
@@ -778,7 +778,7 @@ impl Builder<'_> {
                     self.ps.alive &= !(bit(v) & !ps_after.alive);
                     let drone = self.ps.drone & bit(v) != 0;
                     self.ps.drone &= !(bit(v) & !ps_after.alive);
-                    let law = if drone && ctx.p.custody == crate::params::Custody::Begun { ", and by these rules that wrongs nobody" } else { "" };
+                    let law = if drone && ctx.p.drones.custody == crate::drones::Custody::Begun { ", and by these rules that wrongs nobody" } else { "" };
                     self.beat(format!("{RED}{dn} smashes {}{}{}{law}{OFF}", if drone { "drone " } else { "" }, ctx.name(v), if dead { ": destroyed" } else { "" }));
                 }
                 Strike::Miss(v) => {
@@ -1822,7 +1822,7 @@ fn sample_step_w(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (Step, f64
         wt *= n as f64;
         rng.below(n)
     };
-    let ds = drone_options(ctx, st);
+    let ds = crate::drones::options(ctx, st);
     let st = ds[one(ds.len())];
     let es = enforce_options_at(ctx, &st, rnd);
     let st2 = es[one(es.len())];
@@ -2191,17 +2191,17 @@ fn card(p: &Params) -> Vec<String> {
         v.push(format!("up to {} radiation faults", p.slips));
     }
     let shift = |n: u8| if n == 1 { "1 shift".to_string() } else { format!("{n} shifts") };
-    if p.drone > 0 {
-        let (many, are) = if p.drones > 1 { ("two miners", "are drones") } else { ("the last miner", "is a drone") };
-        v.push(format!("{many} {are} for {}{}", shift(p.drone), if p.commission { ", once commissioned" } else { "" }));
-        match p.custody {
-            crate::params::Custody::Begun => v.push("a drone is protected only once it argues".into()),
-            crate::params::Custody::Future => v.push("a drone may not be operated".into()),
-            crate::params::Custody::Custodial => {}
+    if p.drones.rounds > 0 {
+        let (many, are) = if p.drones.count > 1 { ("two miners", "are drones") } else { ("the last miner", "is a drone") };
+        v.push(format!("{many} {are} for {}{}", shift(p.drones.rounds), if p.drones.commission { ", once commissioned" } else { "" }));
+        match p.drones.custody {
+            crate::drones::Custody::Begun => v.push("a drone is protected only once it argues".into()),
+            crate::drones::Custody::Future => v.push("a drone may not be operated".into()),
+            crate::drones::Custody::Custodial => {}
         }
     }
-    if p.transfer {
-        v.push(if p.price { "drones may be sold" } else { "drones may change owner" }.into());
+    if p.drones.transfer {
+        v.push(if p.drones.price { "drones may be sold" } else { "drones may change owner" }.into());
     }
     if p.late {
         v.push(if p.admission { "rogues land when they like, and have to be admitted" } else { "rogues land when they like" }.into());

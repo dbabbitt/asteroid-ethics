@@ -7,6 +7,7 @@
 //! - `ctx`: `Ctx` = params + derived geometry; norms and every check on them (safety, prudence).
 //! - `state`: `State`, moves, labels.
 //! - `engine`: one round.
+//! - `drones`: robots that can't argue yet, and the owners that robots act for; all their settings, and what follows from them.
 //! - `outcome`: typed conclusions (`Outcome`) and their wording.
 //! - `justice`: the properties every step must have.
 //! - `search`: exact counting, closure over all horizons, traces, report text.
@@ -19,6 +20,7 @@ pub mod grammar;
 pub mod ctx;
 pub mod state;
 pub mod engine;
+pub mod drones;
 pub mod outcome;
 pub mod justice;
 pub mod search;

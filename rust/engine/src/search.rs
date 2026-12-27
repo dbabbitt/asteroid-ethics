@@ -390,7 +390,7 @@ pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<RoundMove> {
 pub fn round_moves_with(ctx: &Ctx, st: &State, rnd: usize, enforce: &dyn Fn(&State) -> Vec<State>, fopts: &dyn Fn(&State) -> Vec<FOpt>) -> Vec<RoundMove> {
     let mut out = Vec::new();
     let nd = ctx.na as usize;
-    for st in &crate::engine::drone_options(ctx, st) {
+    for st in &crate::drones::options(ctx, st) {
         for st2 in enforce(st) {
             let strip = ctx.agents & !st2.alive;
             for fopt in fopts(&st2) {

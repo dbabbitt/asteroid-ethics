@@ -21,7 +21,8 @@
 
 use crate::ctx::Ctx;
 use crate::deviation::{enforce_of, Character};
-use crate::engine::{aftermath, all_choices, drone_options, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, to_strikes};
+use crate::drones;
+use crate::engine::{aftermath, all_choices, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, to_strikes};
 use crate::outcome::conclusion;
 use crate::params::{Params, Rule, Unit, Units, MAX_D};
 use crate::state::{FOpt, Move, Moves, Slip, State, Strike};
@@ -105,7 +106,7 @@ fn strike_in(ch: Option<Character>, k: Strike) -> bool {
 /// a description, and the deviation made (None if it wasn't possible here).
 fn draw_round(ctx: &Ctx, lax: &Ctx, st: &State, rnd: usize, rng: &mut Rng, cast: Cast, control: bool, dev: Option<Dev>) -> (State, String, Option<(Dev, Option<Unit>)>) {
     let c = if control { lax } else { ctx };
-    let st = rng.pick(&drone_options(c, st));
+    let st = rng.pick(&drones::options(c, st));
     let mut made: Option<(Dev, Option<Unit>)> = None;
     // enforcement
     let mut enf: Vec<State> = match cast.community {
@@ -349,7 +350,7 @@ fn draw_weighted(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (State, f6
         *w *= v.len() as f64;
         rng.pick(v)
     };
-    let st = pick(&drone_options(ctx, st), &mut w, rng);
+    let st = pick(&drones::options(ctx, st), &mut w, rng);
     let st2 = pick(&enforce_options_at(ctx, &st, rnd), &mut w, rng);
     let strip = ctx.agents & !st2.alive;
     let fopts = f_options(ctx, &st2, rnd);

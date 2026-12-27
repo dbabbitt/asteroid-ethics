@@ -1249,8 +1249,10 @@ it can be asked directly. The default (2F 1D, one class, h=2) against 48 single 
 without defence. Those shares are in `ae variation conventions`.
 
 **What went.** `consequence` with contact was `burdens instrument`, line for line in all six worlds compared (§9.3), and `estate victim`
-had the outcomes of `agreed` in every world compared (§3.3). **What could stand alone:** drones and their owners, eight
-switches; burdens; and proof without a shared record, which already has a model of its own (`evidence`). None needs the others to show what it shows.
+had the outcomes of `agreed` in every world compared (§3.3). **Drones and their owners** have a module of their own since 27 December 2026: all eight settings and what follows from them are
+in `rust/engine/src/drones.rs`, and the rest of the engine asks it at six places. The state still carries what they need, as the search counts states whole.
+**What else could stand alone:** burdens; and proof without a shared record, which already has a model of its own (`evidence`). None needs the others to
+show what it shows.
 
 **Where the engine didn't follow the decisions** (reviewed 27 December 2026).
 - *Removal.* E2 let a killer be removed, though #121 found no ground for it. E6 rejects it (§8.1). The default never did it.

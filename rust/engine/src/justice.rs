@@ -79,12 +79,8 @@ pub fn claims(ctx: &Ctx, s: &State) -> Result<(), String> {
             return Err(format!("E3: a claim on D{} held by a unit removed", i + 1));
         }
     }
-    for j in 0..2 {
-        for u in [s.debtor[j], s.creditor[j]] {
-            if u != 0 && s.alive & bit(u - 1) == 0 {
-                return Err(format!("E3: a price held or owed by unit {} removed", u - 1));
-            }
-        }
+    if let Some(u) = crate::drones::stray_price(s) {
+        return Err(format!("E3: a price held or owed by unit {u} removed"));
     }
     Ok(())
 }

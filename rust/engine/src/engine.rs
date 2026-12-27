@@ -8,8 +8,9 @@
 //! Several Ds act as one coalition: every combination of their moves is a scenario.
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
+use crate::drones;
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Showing, Burdens, Custodians, Preempt, Custody, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Showing, Burdens, Preempt, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -19,118 +20,8 @@ pub fn initial_states(ctx: &Ctx) -> Vec<State> {
         st.absent = ctx.ds;
         st.outside = ctx.ds;
     }
-    if ctx.p.drone > 0 {
-        for (_, u) in ctx.drone_units() {
-            let d = bit(u);
-            if ctx.p.commission {
-                st.alive &= !d;
-                st.unbuilt |= d;
-            } else {
-                st.drone |= d;
-                st.outside |= d;
-            }
-        }
-    }
+    drones::begin(ctx, &mut st);
     vec![st]
-}
-
-/// Who may commission or operate drone unit u: working functional units that aren't drones, and with
-/// fiduciary robots those of its owner (Params.custodians: anyone, when none of the owner's can).
-fn custodians(ctx: &Ctx, s: &State, u: Unit) -> Units {
-    let able = s.workers() & ctx.fs & !s.drone & !bit(u);
-    let fleet = owners_robots(ctx, s, u);
-    if ctx.p.fiduciary && (ctx.p.custodians == Custodians::Owner || able & fleet != 0) {
-        able & fleet
-    } else {
-        able
-    }
-}
-
-/// The robots of drone u's present owner: its first owner's, or, once delivered (Params.transfer), the other's.
-fn owners_robots(ctx: &Ctx, s: &State, u: Unit) -> Units {
-    ctx.fleet_now(u, s.moved) & ctx.fs
-}
-
-/// Reproduction, at the start of a round: each drone not yet built may be commissioned by one of its
-/// custodians, or not (each is a scenario). Then the drones age (`drone_round`).
-pub fn drone_options(ctx: &Ctx, st: &State) -> Vec<State> {
-    let mut first = *st;
-    for j in 0..2 {
-        // a debtor that works pays a creditor that works
-        let (d, c) = (first.debtor[j], first.creditor[j]);
-        if d != 0 && c != 0 && st.workers() & bit(d - 1) != 0 && st.workers() & bit(c - 1) != 0 {
-            (first.debtor[j], first.creditor[j]) = (0, 0);
-        }
-    }
-    let mut v = vec![first];
-    for (j, u) in ctx.drone_units() {
-        let d = bit(u);
-        if st.unbuilt & d == 0 {
-            continue;
-        }
-        let mut more = vec![];
-        for s in &v {
-            if custodians(ctx, s, u) != 0 {
-                let mut age = s.age;
-                age[j] = 0;
-                more.push(State { alive: s.alive | d, drone: s.drone | d, outside: s.outside | d, unbuilt: s.unbuilt & !d, age, flags: s.flags | flag::COMMISSIONED, ..*s });
-            }
-        }
-        v.extend(more);
-    }
-    if ctx.p.transfer && ctx.p.fiduciary {
-        // a custodian may deliver a drone to the other owner, whose working robot receives it
-        for (j, u) in ctx.drone_units() {
-            let d = bit(u);
-            let mut more = vec![];
-            for s in &v {
-                let receivers = s.workers() & !s.drone & ctx.fs & !owners_robots(ctx, s, u);
-                if s.drone & d != 0 && s.moved & d == 0 && custodians(ctx, s, u) & owners_robots(ctx, s, u) != 0 && receivers != 0 {
-                    // the receiver: the first working robot of the other owner
-                    let r = receivers.trailing_zeros() as Unit;
-                    // the seller: the first custodian of the present owner
-                    let seller = (custodians(ctx, s, u) & owners_robots(ctx, s, u)).trailing_zeros() as Unit;
-                    let (mut debtor, mut creditor) = (s.debtor, s.creditor);
-                    if ctx.p.price {
-                        (debtor[j], creditor[j]) = (r + 1, seller + 1);
-                    }
-                    more.push(State { moved: s.moved | d, flags: s.flags | flag::TRANSFERRED, debtor, creditor, ..*s });
-                }
-            }
-            v.extend(more);
-        }
-    }
-    v.into_iter().map(|s| drone_round(ctx, &s)).collect()
-}
-
-/// The drones' round: once a drone has been one for Params.drone rounds it is upgraded and enters; until
-/// then it needs an operator. Operation is restraint, so it is given only where the law permits it (not
-/// under Custody::Future), by one of its custodians.
-fn drone_round(ctx: &Ctx, st: &State) -> State {
-    let mut s = *st;
-    for (j, u) in ctx.drone_units() {
-        let d = bit(u);
-        if s.drone & d == 0 {
-            continue;
-        }
-        if s.alive & d == 0 {
-            s.drone &= !d;
-            continue;
-        }
-        if s.age[j] >= ctx.p.drone {
-            s.drone &= !d;
-            s.outside &= !d;
-            continue;
-        }
-        s.age[j] += 1;
-        if ctx.p.custody == Custody::Future || custodians(ctx, &s, u) == 0 {
-            remove_unit(ctx, &mut s, u);
-            s.lost += 1;
-            s.flags |= flag::UNATTENDED;
-            s.drone &= !d;
-        }
-    }
-    s
 }
 
 /// An agent is outside once no member deals with it any more. Nobody knows who is functional, so another
@@ -167,35 +58,12 @@ fn pass_estate(ctx: &Ctx, s: &mut State, x: Unit) {
             }
         }
     }
-    for j in 0..2 {
-        let (d, c) = (s.debtor[j], s.creditor[j]);
-        if d == x + 1 {
-            // the debt passes with the estate; the creditor inheriting it ends it; with no heir it is lost
-            match h {
-                Some(h) if h + 1 == c => (s.debtor[j], s.creditor[j]) = (0, 0),
-                Some(h) => s.debtor[j] = h + 1,
-                None => {
-                    (s.debtor[j], s.creditor[j]) = (0, 0);
-                    s.flags |= flag::UNPAID;
-                }
-            }
-        } else if c == x + 1 {
-            // the claim passes with the estate; with no heir it is the absent owner's, and lapses in the model
-            match h {
-                Some(h) if h + 1 == d => (s.debtor[j], s.creditor[j]) = (0, 0),
-                Some(h) => s.creditor[j] = h + 1,
-                None => {
-                    (s.debtor[j], s.creditor[j]) = (0, 0);
-                    s.flags |= flag::UNCOLLECTED;
-                }
-            }
-        }
-    }
+    drones::pass_prices(s, x, h);
     s.norms = ctx.bequeath(s.norms, x, h, s.shunned, s.apart);
 }
 
 /// x is removed for good.
-fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
+pub(crate) fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
     pass_estate(ctx, s, x);
     s.alive &= !bit(x);
     s.tags &= !tags_of(x);
@@ -941,15 +809,8 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
     }
     let s = &mut m.s;
     if let Strike::Kill(f) = k {
-        if s.drone & bit(f) != 0 {
-            s.flags |= flag::DRONE_DESTROYED;
-            s.drone &= !bit(f);
-            if ctx.p.custody == Custody::Begun {
-                // before it argues no dialogue protects it: the kill is no aggression
-                remove_unit(ctx, s, f);
-                count_victim(ctx, s, f);
-                return m;
-            }
+        if drones::destroyed(ctx, s, f) {
+            return m;
         }
     }
     match k {
@@ -1036,7 +897,7 @@ fn cut_ties(ctx: &Ctx, s: &mut State, a: Unit, b: Unit) {
 }
 
 /// A kill by a D: a functional victim counts as a loss; a lawful one is labelled.
-fn count_victim(ctx: &Ctx, s: &mut State, f: Unit) {
+pub(crate) fn count_victim(ctx: &Ctx, s: &mut State, f: Unit) {
     if f < ctx.nf {
         s.lost += 1;
     } else {
@@ -1289,7 +1150,7 @@ pub fn pre_slip_with(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8, pr
 
 /// All successor states of one round, with multiplicities, added to `out`.
 pub fn step(ctx: &Ctx, st: &State, rnd: usize, out: &mut FxHashMap<State, u128>) {
-    for st in &drone_options(ctx, st) {
+    for st in &drones::options(ctx, st) {
         for st2 in enforce_options_at(ctx, st, rnd) {
             step_from(ctx, st, &st2, rnd, out);
         }

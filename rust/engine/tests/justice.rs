@@ -2,9 +2,10 @@
 //! few rounds, for small worlds: unit tests in place of counting scenarios.
 
 use ae_engine::ctx::Ctx;
-use ae_engine::engine::{drone_options, enforce_options_at, initial_states, step};
+use ae_engine::drones::{self, Custody, Drones};
+use ae_engine::engine::{enforce_options_at, initial_states, step};
 use ae_engine::justice::{claims, enforcement};
-use ae_engine::params::{Burdens, Custody, Disguise, Estate, Killer, Params, Preempt, Record, Rule, Rules};
+use ae_engine::params::{Burdens, Disguise, Estate, Killer, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -17,7 +18,7 @@ fn check(p: Params, h: usize) -> (usize, usize) {
         let mut next = FxHashMap::default();
         for st in &layer {
             claims(&ctx, st).unwrap_or_else(|e| panic!("{e} in {st:?}"));
-            for s1 in drone_options(&ctx, st) {
+            for s1 in drones::options(&ctx, st) {
                 for s2 in enforce_options_at(&ctx, &s1, rnd) {
                     enforcement(&ctx, &s1, &s2).unwrap_or_else(|e| panic!("{e}: {s1:?} -> {s2:?}"));
                     removed += (s1.alive & !s2.alive != 0) as usize;
@@ -173,7 +174,7 @@ fn preemption() {
 #[test]
 fn burdens_go_back() {
     use ae_engine::ctx::bit;
-    use ae_engine::engine::d_choices;
+use ae_engine::engine::d_choices;
     use ae_engine::state::wrong;
     let ctx = Ctx::new(Params { burdens: Burdens::Instrument, ..Params::default() });
     let d = bit(ctx.d_unit(0));
@@ -257,9 +258,9 @@ fn mistakes() {
 #[test]
 fn drones_and_owners() {
     for custody in [Custody::Begun, Custody::Future, Custody::Custodial] {
-        check(Params { drone: 2, custody, ..Params::default() }, 3);
+        check(Params { drones: Drones { rounds: 2, custody, ..Drones::NONE }, ..Params::default() }, 3);
     }
-    check(Params { nf: 3, drone: 3, fiduciary: true, transfer: true, price: true, wills: false, ..Params::default() }, 3);
+    check(Params { nf: 3, drones: Drones { rounds: 3, fiduciary: true, transfer: true, price: true, ..Drones::NONE }, wills: false, ..Params::default() }, 3);
 }
 
 #[test]
@@ -310,7 +311,7 @@ fn detects_violations() {
 #[test]
 fn simultaneous_strikes() {
     use ae_engine::ctx::bit;
-    use ae_engine::engine::f_strikes;
+use ae_engine::engine::f_strikes;
     use ae_engine::grammar::Tag;
     use ae_engine::state::{tag_bit, Mid, State};
     let ctx = Ctx::new(Params { nf: 2, ..Params::default() });
