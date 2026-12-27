@@ -89,7 +89,7 @@ another author's report, named).
 | Rothbard1982 | Rothbard, M. N. (1982). *The Ethics of Liberty.* Atlantic Highlands, NJ: Humanities Press. | part | checked against Kinsella 1996b, n. 3 |
 | Rothbard1982b | Rothbard, M. N. (1982). "Law, Property Rights, and Air Pollution". *Cato Journal* 2(1): 55–99. Reprinted in *The Logic of Action Two* (1997), Cheltenham: Edward Elgar, 121–170. | full | checked against a PDF of the reprint |
 | Ostrom1990 | Ostrom, E. (1990). *Governing the Commons: The Evolution of Institutions for Collective Action.* Cambridge: Cambridge University Press. | part (pp. 30–32, 88–97) | a scan of the book |
-| Cohen1995 | Cohen, G. A. (1995). *Self-Ownership, Freedom, and Equality.* Cambridge: Cambridge University Press. | part (pp. 211–217, 229–244) | a copy of the book |
+| Cohen1995 | Cohen, G. A. (1995). *Self-Ownership, Freedom, and Equality.* Cambridge: Cambridge University Press. | part (pp. 72–81, 211–217, 229–244) | a copy of the book |
 | Taylor1987 | Taylor, M. (1987). *The Possibility of Cooperation.* Cambridge: Cambridge University Press. | part (pp. 81–87, 92–94, 165–170) | a scan of the book |
 | Epstein1973 | Epstein, R. A. (1973). "A Theory of Strict Liability". *Journal of Legal Studies* 2: 151–204. | part (pp. 160–162, 165–167, 177–178, 186–187, 191–193) | the copy at Chicago Unbound |
 | Davis1997 | Davis, D. S. (1997). "The Child's Right to an Open Future: Yoder and Beyond". *Capital University Law Review* 26: 93–105. | part (pp. 93–101) | the copy at EngagedScholarship@CSU |

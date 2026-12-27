@@ -1544,7 +1544,7 @@ Read on 26 December 2026 in part, for #302: pp. 30–32 and 88–97.
 
 ## Cohen, *Self-Ownership, Freedom, and Equality* (1995)
 
-Read on 26 December 2026 in part: pp. 211–217 and 229–244 (chapters 9 and 10).
+Read on 26 and 27 December 2026 in part: pp. 72–81 (chapter 3), and 211–217 and 229–244 (chapters 9 and 10).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1556,6 +1556,11 @@ Read on 26 December 2026 in part: pp. 211–217 and 229–244 (chapters 9 and 10
 | CO6 | Eyes that the state put in, on loan, or that fell from a tree: people would be just as much against a lottery for them. So what they mind is the harm to a life, and not a breach of ownership | 243–244 | B | **we would expect that.** What makes a part one's own here is that it is in use, not where it came from (R24, #292). An eye from the tree is its first user's, like one that grew. One on loan goes back on the terms of the loan, though not while its bearer argues with it and has nothing else (#292) |
 | CO7 | Is it too vague who owns what in owning oneself? No: take the fullest right that everybody can have at once. So my fist stops at your nose | 213–215 | A | **agrees**, and is near to #194: forbid nothing idly, and the same for all |
 | CO8 | Kant: a person can't own itself, being no thing. But that only things can be owned is just what is in question | 211–212 | A | **agrees**; and nothing here needs the word "own", only who may decide |
+| CO9 | All that is owned is made of what was once nobody's. So title is worth no more than its start, and Nozick calls that "an additional bit of complexity" | 72–74 | A | **agrees**, and most of #310–#319 is about it |
+| CO10 | "The crucial point" of a taking is what it does to others, and not how it was done or whether it was labour. Whoever drinks from a full river gives nobody a reason to complain | 75, 77–78 | A | **agrees**: an act counts for what it brings to somebody (#301, #314) |
+| CO11 | A and B both live off land that nobody owns. A takes all of it and hires B, who gets no less than before. Nozick's proviso lets A do so | 79–80 | C | **here A may not**, and no proviso is needed for that. B has a use of the land that goes on, like whoever draws from a well or fishes a lake (#231, #302), and to be paid for its loss without having agreed isn't to have kept it. A has what its own use fills, and the rest is open (`corner`, #112) |
+| CO12 | Why compare only with the land's staying in common? B might have taken it, and done better for both. B may have held back out of regard for A: "ought A to profit only because he is more ruthless than B?" | 80–81 | C | **the first tells against every measure by what might have been**, and we use none: a chance to get a thing is lost by all alike (#315). **The second stands as a price**: whoever holds back has nothing for it, unless they agreed |
+| CO13 | To be under another's orders is a loss too, and libertarians, of all people, leave it out | 80 | A | **granted that it may be one.** It gives no claim, since whoever hires takes nothing that the other had (#221). It is a reason to want a place of one's own, and why it matters that uses already there stay |
 
 ## M. Taylor, *The Possibility of Cooperation* (1987)
 
