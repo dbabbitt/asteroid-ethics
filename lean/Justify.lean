@@ -23813,3 +23813,12 @@ theorem bars_from_then {R : Type} (bars stops cant_turn : Nat → R → Prop) (e
     (t : Nat) (r : R) (still_can : ¬ cant_turn t r) : ¬ bars t r := fun b => still_can (only_then t r ((exactly t r).mp b))
 
 end AE.UseBegins
+
+namespace AE.GoodsOnceMore
+
+/-- A rule that lets a thing serve nobody is at fault as soon as another would let it serve somebody: that one serves all that the first serves, and one more. -/
+theorem shut_to_all_at_fault {R Rule : Type} (serves : Rule → R → Prop) (shut opens : Rule) (nobody : ∀ r, ¬ serves shut r) (one : R) (it_serves : serves opens one) :
+    (∀ r, serves shut r → serves opens r) ∧ ∃ r, serves opens r ∧ ¬ serves shut r :=
+  ⟨fun r h => absurd h (nobody r), one, it_serves, nobody one⟩
+
+end AE.GoodsOnceMore

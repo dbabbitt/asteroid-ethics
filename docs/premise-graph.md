@@ -311,6 +311,7 @@ on its own line.
 | What does my taking bring to you? (#314) | R27, R31, R34, F4 |
 | Chances and uses (#315) | R31, R37, F4 |
 | When does a use begin? (#316) | R19, R25, R27 |
+| Goods, once more (#317) | R8, R20, R33, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -656,6 +657,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #314 | result | What does my taking bring to you? |
 | #315 | result | Chances and uses |
 | #316 | result | When does a use begin? |
+| #317 | result | Goods, once more |
 
 ## The dependencies
 
@@ -951,6 +953,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #314 | used by | R27 + R31 + R34 + F4 | `word_loses_no_use`, `no_longer_there`, `word_or_want`, `word_reaches_further` |
 | #315 | used by | R31 + R37 + F4 | `chance_shuts_all`, `same_against`, `use_leaves_one` |
 | #316 | used by | R19 + R25 + R27 | `slow_holds`, `there_before`, `bars_from_then` |
+| #317 | used by | R8 + R20 + R33 + R37 | `shut_to_all_at_fault` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

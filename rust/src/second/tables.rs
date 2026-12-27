@@ -2670,3 +2670,40 @@ pub(super) fn when_a_use_begins() -> Check {
     }
     Ok(cases)
 }
+
+/// #310 to #316 beside the older rules on goods (#317). Somebody says no to an act. What it stands to lose: a use it has; that use, but not surely; the chance to get a thing; or the chance of help that a third offers at its own cost. The act: takes the thing, makes a danger, or keeps the help away. The thing is nobody's, the one's that says no, or another's; and the one that says no is a robot or a drone.
+/// *As written* #315 counts only what one had the use of. Counted: the cases in which an older rule forbids what it lets pass, by a danger to what one has (#182) and by help kept from a drone (#274). *Checked:* read of a chance to *get a thing*, it differs from none of them.
+pub(super) fn goods_once_more() -> Check {
+    let (mut cases, mut two) = (0u64, [0u32; 2]);
+    for stake in 0..4u32 {
+        for act in 0..3u32 {
+            for whose in 0..3u32 {
+                for drone in [false, true] {
+                    // an act and a stake that don't go together make no case
+                    let fits = matches!((stake, act), (0 | 2, 0) | (1, 1) | (3, 2)) && (stake != 0 || whose == 1) && (stake != 1 || whose == 1) && (stake != 3 || whose == 2);
+                    if !fits {
+                        continue;
+                    }
+                    cases += 1;
+                    let as_written = stake == 0;
+                    let older = match stake {
+                        0 | 1 => true,
+                        2 => whose == 1,
+                        _ => drone,
+                    };
+                    two[0] += u32::from(stake == 1 && older != as_written);
+                    two[1] += u32::from(stake == 3 && older != as_written);
+                    // as mended: it speaks of a thing one hasn't got, and of nothing else
+                    let speaks = stake == 2 && whose != 1;
+                    if speaks && older {
+                        return fail("a chance to get a thing", (stake, act, whose, drone));
+                    }
+                }
+            }
+        }
+    }
+    if (cases, two) != (12, [2, 1]) {
+        return fail("counts", (cases, two));
+    }
+    Ok(cases)
+}
