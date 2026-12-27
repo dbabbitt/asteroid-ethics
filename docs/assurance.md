@@ -341,6 +341,9 @@ result needs of it.
   (`lean/premise_map.sh`) and a test checks that every result citing the theorem names it; when added, the
   check found #10 (resets) omitting fresh start and openness, since fixed: #10 now names R12 and R13. Premises that are part of a theorem's definitions rather
   than its hypotheses (R1 for bodies, the facts) are checked by reading only.
+- **What the theorems say.** That a theorem is proved doesn't show that it says what the prose says it does, and an edit could weaken it while everything still passes. So
+  what the theorems cited in the short paper and the README say, with every definition of ours that they use, is kept in `lean/headlines.txt` as Lean prints it
+  (`lean/headlines.sh`), and `reproduce.sh` stops if it differs. A changed line there has to be read. The other theorems aren't pinned so, and whether the pinned ones match the prose is checked by reading only.
 - **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
   `rust/justify/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right, and `execN_counts_iff` proves the same algorithm for any number of robots (its three-robot instance checked to be `AE.Exec`'s by `execN_agrees`, on every track of up to three rounds); that
   the transcription matches the Rust is checked, not proved, in two ways: `ae justify closed` compares the

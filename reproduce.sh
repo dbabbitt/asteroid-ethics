@@ -41,6 +41,10 @@ echo "lean/exec_table.txt is Lean's output ($(wc -l < lean/exec_table.txt) cells
 (cd lean && sh premise_map.sh) > "$out/lean-premise-map.txt"
 if ! cmp -s "$out/lean-premise-map.txt" lean/premise_map.txt; then echo "lean/premise_map.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/premise_map.txt is Lean's output ($(wc -l < lean/premise_map.txt) theorems)"
+# what the theorems cited in the short paper and the README say, with the definitions they use
+(cd lean && sh headlines.sh) > "$out/lean-headlines.txt"
+if ! cmp -s "$out/lean-headlines.txt" lean/headlines.txt; then echo "lean/headlines.txt is not Lean's output: a cited theorem, or a definition under it, says something else than before" >&2; exit 1; fi
+echo "lean/headlines.txt is Lean's output ($(grep -c '^theorem' lean/headlines.txt) theorems)"
 # labelled title over every short sequence of events, which the Rust test rust_and_lean_agree_on_transfers
 # compares with Rust's own title function
 (cd lean && sh labelled_table.sh) > "$out/lean-labelled-table.txt"
