@@ -5307,24 +5307,25 @@ pub(super) fn exceptions() -> Check {
         rows.push((c[0].to_string(), rule, c[3].split(", ").map(String::from).collect(), c[4].to_string()));
     }
     let find = |x: &str| rows.iter().find(|r| r.0 == x);
-    // whether everything below ends, and whether a decision is among what it ends in
-    fn down(x: &str, find: &dyn Fn(&str) -> Option<Vec<String>>, seen: &mut Vec<String>) -> Result<bool, String> {
+    // whether everything below ends, and in what: 0 premises only, 1 a convention among them, 2 a bare decision
+    fn down(x: &str, find: &dyn Fn(&str) -> Option<Vec<String>>, seen: &mut Vec<String>) -> Result<u8, String> {
         if seen.iter().any(|s| s == x) {
             return Err(format!("{x} comes back to itself"));
         }
         let Some(grounds) = find(x) else { return Err(format!("{x} isn't in the list")) };
         seen.push(x.to_string());
-        let mut decided = false;
+        let mut ends_in = 0;
         for g in &grounds {
-            decided |= match g.as_bytes()[0] {
+            ends_in = ends_in.max(match g.as_bytes()[0] {
                 b'X' => down(g, find, seen)?,
-                b'R' | b'C' | b'#' => false,
-                _ if g == "author" => true,
+                b'R' | b'#' => 0,
+                b'C' => 1,
+                _ if g == "author" => 2,
                 _ => return Err(format!("{x} rests on {g}")),
-            };
+            });
         }
         seen.pop();
-        Ok(decided)
+        Ok(ends_in)
     }
     let grounds = |x: &str| find(x).map(|r| r.2.clone());
     for (x, rule, rests, kind) in &rows {
@@ -5332,7 +5333,7 @@ pub(super) fn exceptions() -> Check {
             return fail("an exception that rests on the rule it breaks", x);
         }
         match down(x, &grounds, &mut vec![]) {
-            Ok(decided) if (kind == "decided") == decided => {}
+            Ok(ends_in) if kind == ["premise", "convention", "decided"][ends_in as usize] => {}
             other => return fail("what it rests on", (x, kind, other)),
         }
     }

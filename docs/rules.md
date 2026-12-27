@@ -104,7 +104,7 @@ May one take a thing that another has, or that lies there? **A change to these g
 
 Want by itself opens nothing (#237).
 
-**What a word moves (#356).** A thing passes exactly if it was handed over, by its owner's act, and freely. Not by a promise, a loan, a threat or a panic, nor by a thief, by one of two owners, or by a drone by itself. An agent or a machine binds whoever sent it as far as others were shown, whatever it was told in private, and slips included unless the other could tell (#358). A stolen key binds nobody (#175). What was paid for something that doesn't pass goes back (#153).
+**What a word moves (#356).** A thing passes exactly if it was handed over, by its owner's act, and freely. Not by a promise, a loan, a threat or a panic, nor by a thief, by one of two owners, or by a drone by itself. An agent or a machine binds whoever sent it as far as others were shown, whatever it was told in private, and slips included unless the other could tell (#358). A stolen key binds nobody (#175). What was paid for something that doesn't pass goes back (#153). So does whatever was handed over for something that didn't come: goods never paid for, pay for work never done, money for a ring that isn't gold; unless it was said to pass at once (#367). *What wasn't said* counts as far as both could tell it, and no further (#365).
 
 ## Who answers for a harm (#289)
 
