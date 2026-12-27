@@ -4771,3 +4771,200 @@ pub(super) fn whose_ward() -> Check {
     }
     Ok(cases)
 }
+
+/// A thing, whoever has it, and somebody that would have it (#352).
+#[derive(Clone, Copy, Debug)]
+pub(super) struct Thing {
+    /// whose it is: 0 nobody's, 1 its holder's, 2 the asker's, 3 a third's, 4 nobody can tell
+    whose: u8,
+    /// how its holder has it: 0 nobody has it in hand, 1 in its own right, or in good faith on old land, 2 by its own wrong, 3 in good faith from one that did wrong, 4 lent, and the leave is over, 5 a gift from one that owes the asker
+    how: u8,
+    /// 0 what is used up, a loaf; 1 a place; 2 a part that its holder argues with
+    kind: u8,
+    /// 0 to use it so that nothing is spoiled and one gives way; 1 to have it; 2 to keep it for its owner
+    act: u8,
+    /// what the holder, or who gave it to the holder, owes the asker: 0 nothing, 1 for a wrong, 2 for a wrong by which the asker is in want now
+    debt: u8,
+    /// it is its holder's last of the kind (of a part: it gave up its own for it); and, of a gift, it was its giver's last
+    last: bool,
+    givers_last: bool,
+    /// whoever it is asked for, the asker or its owner, can't live or be heard without it
+    want: bool,
+    /// it would be gone before its owner could have it
+    spoils: bool,
+    /// its holder is using it just now
+    busy: bool,
+}
+
+fn thing_fits(t: &Thing) -> bool {
+    let hows: &[u8] = [&[0][..], &[1, 5], &[0, 2, 3, 4], &[0, 2, 3], &[0, 1]][t.whose as usize];
+    hows.contains(&t.how)
+        && (t.how > 0 || !(t.last || t.busy || t.kind == 2))
+        && (t.kind != 2 || (t.busy && t.how > 0))
+        && (t.act != 0 || t.kind == 1)
+        && (t.act != 2 || (t.whose == 3 || t.whose == 4))
+        && (t.debt == 0 || matches!((t.whose, t.how), (1, _)))
+        && (t.how != 5 || t.debt > 0)
+        && (!t.givers_last || t.how == 5)
+        && (t.debt != 2 || t.want)
+        && (!t.spoils || t.kind == 0)
+}
+
+/// Every rule on having a thing: the result it comes from, and what it says of this case, if it speaks of it. `mended`: as the rules stand after #352.
+fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+    let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
+    let (loaf, place, part) = (kind == 0, kind == 1, kind == 2);
+    let own = whose == 2;
+    let takes = act > 0;
+    // what stands before any title or debt: nobody is put out to die for less than somebody's life (#341), nobody loses its voice for a spare (#345)
+    let for_owner = (own || act == 2 && whose == 3) && want;
+    let dies = place && takes && last && !(for_owner && how != 4);
+    let mute = part && takes && !(for_owner && (how == 2 || (how == 3 && !last)));
+    let first = dies || mute;
+    let mut says = vec![];
+    let mut say = |rule: u32, yes: bool| says.push((rule, yes));
+    if whose == 0 && act < 2 {
+        say(32, true); // open to whoever comes
+    }
+    if own && takes && (!mended || !first) {
+        say(20, true); // one's own, from the thief or whoever has it since
+    }
+    if own && act == 0 {
+        say(20, true);
+    }
+    if whose == 1 && debt == 0 && act == 1 {
+        say(194, false); // it would stop a use rightly begun
+    }
+    if whose != 0 && !own && act == 0 {
+        say(113, !busy);
+    }
+    if want && act == 1 && loaf && whose != 0 && !own && debt == 0 && (!mended || !spoils || how > 0) {
+        say(237, false); // want is no title to another's bread
+    }
+    if whose >= 3 && act == 1 {
+        if how == 0 && loaf && spoils {
+            say(346, true);
+        } else {
+            say(223, false); // that somebody was robbed is no title for whoever comes along
+        }
+    }
+    if act == 2 {
+        if how == 2 && whose == 3 {
+            if !mended || !first {
+                say(223, true); // from whoever surely took it, for its owner
+            }
+        } else if how == 3 && whose == 3 {
+            if !mended || !first {
+                say(74, true);
+            }
+        } else {
+            say(156, how == 0 && whose == 3 && !mended); // laid by for its owner: is it lost, or only put down?
+        }
+    }
+    if whose == 1 && debt > 0 && act == 1 && how == 1 {
+        if last {
+            let yes = debt == 2 && (loaf || !mended);
+            say(if debt == 2 { 337 } else { 326 }, yes);
+        } else if !mended || !first {
+            say(115, true); // from what it has
+        }
+    }
+    if how == 5 && act == 1 {
+        let along = !givers_last || debt == 2;
+        if !along {
+            say(345, false);
+        } else if !mended || !first {
+            say(345, true);
+        }
+    }
+    if dies {
+        say(if how == 4 { 157 } else { 341 }, false);
+    }
+    if mute {
+        say(345, false);
+    }
+    if part && whose == 1 && takes {
+        say(145, false); // a body answers for nothing
+    }
+    says
+}
+
+/// The one rule on things.
+fn may_have(t: &Thing) -> bool {
+    let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
+    let own = whose == 2;
+    let for_owner = (own || act == 2 && whose == 3) && want;
+    if act > 0 && ((kind == 1 && last && !(for_owner && how != 4)) || (kind == 2 && !(for_owner && (how == 2 || (how == 3 && !last))))) {
+        return false;
+    }
+    match act {
+        0 => own || whose == 0 || !busy,
+        1 => match whose {
+            0 | 2 => true,
+            1 => debt > 0 && if how == 5 { !givers_last || debt == 2 } else { !last || debt == 2 },
+            _ => how == 0 && kind == 0 && spoils,
+        },
+        _ => whose == 3 && (how == 2 || how == 3),
+    }
+}
+
+/// Every rule on things in one table (#352), as #248 has it for conduct: whose the thing is, how its holder has it, what it is, what the asker would do with it, what is owed, and who can't do without. As written some clash; mended one rule is left. Then the knife edges, as #350 has them.
+pub(super) fn things_in_one_table() -> Check {
+    const NAMES: [&str; 10] = ["whose", "how", "kind", "act", "debt", "last", "giver's last", "want", "spoils", "in use"];
+    const SIZES: [u32; 10] = [5, 6, 3, 3, 3, 2, 2, 2, 2, 2];
+    let read = |c: &[u32; 10]| {
+        let t = Thing { whose: c[0] as u8, how: c[1] as u8, kind: c[2] as u8, act: c[3] as u8, debt: c[4] as u8, last: c[5] == 1, givers_last: c[6] == 1, want: c[7] == 1, spoils: c[8] == 1, busy: c[9] == 1 };
+        thing_fits(&t).then_some(t)
+    };
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut permits, mut silent) = (0u64, 0u32, 0u32, [0u32; 2]);
+    let mut turns = [0u32; 10];
+    for code in 0..SIZES.iter().product::<u32>() {
+        let mut c = [0u32; 10];
+        let mut rest = code;
+        for (x, n) in c.iter_mut().zip(SIZES) {
+            *x = rest % n;
+            rest /= n;
+        }
+        let Some(t) = read(&c) else { continue };
+        cases += 1;
+        let one = may_have(&t);
+        permits += u32::from(one);
+        for mended in [false, true] {
+            let says = thing_table(&t, mended);
+            silent[usize::from(mended)] += u32::from(says.is_empty());
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if mended {
+                if !says.is_empty() && says.iter().any(|s| s.1 != one) || says.is_empty() {
+                    return fail("one rule", (t, says, one));
+                }
+            } else if !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                for a in &yes {
+                    for b in &no {
+                        *clashes.entry((a.0, b.0)).or_default() += 1;
+                    }
+                }
+            }
+        }
+        if one {
+            for k in 0..10 {
+                for other in (0..SIZES[k]).filter(|o| *o != c[k]) {
+                    let mut d = c;
+                    d[k] = other;
+                    turns[k] += u32::from(read(&d).is_some_and(|g| !may_have(&g)));
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} permits {permits} clashing {clashing} silent {silent:?} {clashes:?}");
+        println!("{:?}", NAMES.iter().zip(turns).collect::<Vec<_>>());
+    }
+    let pairs: Vec<_> = clashes.keys().copied().collect();
+    let expected = [(20, 157), (20, 341), (20, 345), (74, 341), (74, 345), (115, 145), (115, 345), (223, 341), (223, 345), (337, 145), (337, 341), (337, 345), (345, 145), (345, 341), (345, 345), (346, 237)];
+    if (cases, permits, clashing, silent) != (542, 258, 50, [0, 0]) || pairs != expected || turns != [71, 35, 63, 113, 36, 36, 20, 14, 4, 34] {
+        return fail("which rules clash, and where the edges are", (cases, permits, clashing, silent, pairs, turns));
+    }
+    Ok(cases)
+}

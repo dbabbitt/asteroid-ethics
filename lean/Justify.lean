@@ -24666,3 +24666,11 @@ theorem claim_carries (guardian owes : Prop) (duty : guardian → owes) : ¬ (gu
 theorem surely_not {W R : Type} (could : W → Prop) (guards : W → R) (x : R) (may : Prop) (rule : may ↔ ∀ w, could w → guards w ≠ x) (w : W) (c : could w) (g : guards w = x) : ¬ may := fun m => rule.1 m w c g
 
 end AE.WhoseWard
+
+namespace AE.Things
+
+/-- **The claim and the hand**: let nothing be taken that isn't somebody's to ask for, nor where the taking would silence somebody for less than another's being heard, and let whatever is asked for rightly be had otherwise. Then one rule is left, and where the hand is barred the claim is what it was. -/
+theorem claim_and_hand (asks silences may : Prop) (title : may → asks) (heard : may → ¬ silences) (else_had : asks → ¬ silences → may) : (may ↔ asks ∧ ¬ silences) ∧ (asks → ¬ may → silences) :=
+  ⟨⟨fun m => ⟨title m, heard m⟩, fun h => else_had h.1 h.2⟩, fun a n => Classical.byContradiction fun s => n (else_had a s)⟩
+
+end AE.Things

@@ -376,6 +376,7 @@ digraph premises {
   "#349" [fillcolor="#dddddd", color="#555555", label=<<b>#349</b><br/>What doing nothing is>];
   "#350" [fillcolor="#dddddd", color="#555555", label=<<b>#350</b><br/>Knife edges>];
   "#351" [fillcolor="#dddddd", color="#555555", label=<<b>#351</b><br/>Whose ward>];
+  "#352" [fillcolor="#dddddd", color="#555555", label=<<b>#352</b><br/>Things in one table>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2484,6 +2485,16 @@ digraph premises {
   "R25" -> j322 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j322 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j322 -> "#351" [color="#2b62b5", penwidth=1.3];
+  j323 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7″" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j323 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j323 -> "#352" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
