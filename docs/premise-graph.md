@@ -333,6 +333,7 @@ on its own line.
 | Old clearances (#336) | R15, R25, R28, R33 |
 | The last loaf (#337) | R7″, R15, R20, R21, R33 |
 | Walls and debts (#338) | argumentative justification, universality, R7″, R17, R18, R19, R21, R23, R25, R31, R33, F9 |
+| The last loaf and the older debts (#339) | R7″, R15, R20, R21, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -701,6 +702,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #336 | result | Old clearances |
 | #337 | result | The last loaf |
 | #338 | result | Walls and debts |
+| #339 | result | The last loaf and the older debts |
 
 ## The dependencies
 
@@ -1018,6 +1020,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #336 | used by | R15 + R25 + R28 + R33 | `trials_last`, `only_trials_last`, `ward_gone`, `always_a_way`, `held_less_than`, `warned_once` |
 | #337 | used by | R7″ + R15 + R20 + R21 + R33 | `within`, `kept_once`, `order_stands`, `both_saw_two`, `doer_goes_without`, `limit_is_silent` |
 | #338 | used by | R7″ + R18 + R21 + R24 + R31 + R33 | `shut_in`, `more_ways`, `way_back` |
+| #339 | used by | R7″ + R15 + R20 + R21 + R33 | `spare_elsewhere`, `set_off`, `runs_down` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

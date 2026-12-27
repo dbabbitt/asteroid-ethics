@@ -363,6 +363,7 @@ digraph premises {
   "#336" [fillcolor="#dddddd", color="#555555", label=<<b>#336</b><br/>Old clearances>];
   "#337" [fillcolor="#dddddd", color="#555555", label=<<b>#337</b><br/>The last loaf>];
   "#338" [fillcolor="#dddddd", color="#555555", label=<<b>#338</b><br/>Walls and debts>];
+  "#339" [fillcolor="#dddddd", color="#555555", label=<<b>#339</b><br/>The last loaf and<br/>the older debts>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2363,6 +2364,13 @@ digraph premises {
   "R31" -> j309 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j309 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j309 -> "#338" [color="#2b62b5", penwidth=1.3];
+  j310 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7″" -> j310 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j310 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j310 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j310 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j310 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j310 -> "#339" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

@@ -3902,3 +3902,93 @@ pub(super) fn walled() -> Check {
     }
     Ok(cases)
 }
+
+/// #339: #337's rule for the last thing beside the older rules on debts. Who has the thing, what it is, how the creditor came to be in want,
+/// whether somebody else that owes has some to spare, and whether the creditor owes the holder as much. May it take the thing?
+pub(super) fn loaf_and_debts() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Holder {
+        Doer,
+        Mistaken,         // it did it, and couldn't tell
+        GiftAsBefore,     // it was given the thing by the doer, and without that would have none
+        GiftWorse,        // the same, and it gave up another for it
+        GuardianForDrone, // the doer has it to feed its drone
+        Drone,            // the drone did it, and has the thing
+    }
+    use Holder::*;
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Thing {
+        Loaf,
+        Place, // the only one its holder can live in, and it is there
+        Part,  // what its holder argues with
+    }
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Want {
+        None,
+        Drought,
+        ThisWrong,
+    }
+    let (mut cases, mut speaks, mut clash, mut mended, mut takes) = (0u64, 0u32, [0u32; 6], 0u32, 0u32);
+    for holder in [Doer, Mistaken, GiftAsBefore, GiftWorse, GuardianForDrone, Drone] {
+        for thing in [Thing::Loaf, Thing::Place, Thing::Part] {
+            for want in [Want::None, Want::Drought, Want::ThisWrong] {
+                for (spare, owes_as_much) in [(false, false), (false, true), (true, false), (true, true)] {
+                    cases += 1;
+                    let gift = matches!(holder, GiftAsBefore | GiftWorse);
+                    // the older rules, each with what it speaks of
+                    let older: [(usize, bool, bool); 7] = [
+                        (0, thing == Thing::Part, false),                       // #119, #145: a body answers for nothing
+                        (1, thing == Thing::Place, false),                      // #157, R7: nobody is put out to die for a wrong that is over
+                        (2, spare, false),                                      // #180, #129: who has to spare pays, and a gift stays
+                        (3, owes_as_much, false),                               // #149: equal losses cancel
+                        (4, matches!(holder, GuardianForDrone | Drone), false), // #136, #188, #274: the drone's claim is older, and it answers for no debt
+                        (5, holder == GiftWorse, false),                        // #246, #298: left no worse than without the act that brought it
+                        (6, gift && holder == GiftAsBefore, true),              // #129: the claim goes along
+                    ];
+                    let barred = older.iter().find(|o| o.1 && !o.2);
+                    // #337 as written: the debtor's last goes to one in want by its wrong; else #326's limit. It says nothing of a gift
+                    let written = if gift { None } else { Some(want == Want::ThisWrong) };
+                    speaks += u32::from(written.is_some());
+                    if let (Some(true), Some(o)) = (written, barred) {
+                        clash[o.0] += 1;
+                    }
+                    // mended: the older bars first; a gift goes back whoever asks; else #337
+                    let rule = barred.is_none() && (holder == GiftAsBefore || want == Want::ThisWrong);
+                    for &(_, speaks_of, may) in &older {
+                        if speaks_of && (!may && rule || may && barred.is_none() && !rule) {
+                            mended += 1;
+                        }
+                    }
+                    if !gift && barred.is_none() && Some(rule) != written {
+                        return fail("no more is changed", (holder, thing, want));
+                    }
+                    takes += u32::from(rule);
+                }
+            }
+        }
+    }
+    // a row of wrongs: each destroyed the last one's loaf, and only the last has one. And a ring, where the first wronged the last as well
+    for n in 1..=6usize {
+        for ring in [false, true] {
+            cases += 1;
+            let mut claims: Vec<bool> = (0..=n).map(|i| i < n || ring).collect(); // i has a claim on i + 1
+            let (mut at, mut takings) = (n, 0);
+            loop {
+                let victim = (at + n) % (n + 1); // the one before it
+                if !claims[victim] {
+                    break;
+                }
+                claims[victim] = false;
+                at = victim;
+                takings += 1;
+            }
+            if (at, takings) != if ring { (n, n + 1) } else { (0, n) } {
+                return fail("a row or a ring", (n, ring, at, takings));
+            }
+        }
+    }
+    if (speaks, clash, mended, takes) != (144, [16, 16, 8, 4, 2, 0], 0, 5) {
+        return fail("counts", (cases, speaks, clash, mended, takes));
+    }
+    Ok(cases)
+}

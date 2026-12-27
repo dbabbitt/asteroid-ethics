@@ -24374,3 +24374,19 @@ theorem way_back (next : Place → Place → Prop) (both : ∀ a b, next a b →
   | step _ n m ih => exact ⟨m, join _ _ ih.2 _ (both _ _ n) (kept _ ih.1)⟩
 
 end AE.Walled
+
+namespace AE.LoafAndDebts
+
+/-- If there is an act by which neither goes without, say because somebody else that owes has some to spare, then it isn't so that one goes without either way. So the limit speaks there. -/
+theorem spare_elsewhere {Act : Type} (doer other : Act → Prop) (way : ∃ a, ¬ doer a ∧ ¬ other a) : ¬ ∀ a, doer a ∨ other a :=
+  fun either => way.elim fun a h => (either a).elim h.1 h.2
+
+/-- Set two claims against each other. Then at most one of them is left, and none if they are equal. -/
+theorem set_off (mine yours : Nat) : (mine - yours = 0 ∨ yours - mine = 0) ∧ (mine = yours → mine - yours = 0 ∧ yours - mine = 0) := by omega
+
+/-- Let each have been wronged by the next, and let whatever comes to one go on to whom it wronged. Then it comes to the first, who wronged nobody. -/
+theorem runs_down (comes_to : Nat → Prop) (goes_on : ∀ n, comes_to (n + 1) → comes_to n) : ∀ n, comes_to n → comes_to 0
+  | 0, h => h
+  | n + 1, h => runs_down comes_to goes_on n (goes_on n h)
+
+end AE.LoafAndDebts
