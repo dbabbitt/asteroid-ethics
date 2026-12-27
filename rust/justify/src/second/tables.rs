@@ -4267,3 +4267,52 @@ pub(super) fn mend_beside() -> Check {
     }
     Ok(cases)
 }
+
+/// The same measure elsewhere (#343): where else is "no worse than without the act that brought it" enough to end somebody's hearing for the sake of one that can be heard anyway?
+/// *A voice* (#298): who has it, whether something else is at hand, whether its user would have had one without the act, and whether its owner has another. *A last loaf* (#339): the one that did the wrong has it, or somebody that was given it and did none;
+/// it is left as before or worse; whoever has the claim lacks nothing, lacks food by a drought, or by this wrong. Counted: where the rules as they stand silence somebody for a spare part, and where they take from the innocent what they leave the doer.
+pub(super) fn same_measure() -> Check {
+    let (mut cases, mut silenced, mut harsher, mut moved) = (0u64, 0u32, 0u32, [0u32; 2]);
+    for code in 0..64u32 {
+        let (way, there, at_hand, no_worse, mute) = (code % 4, code & 4 > 0, code & 8 > 0, code & 16 > 0, code & 32 > 0);
+        let (lent, killed) = (way == 0, way == 3);
+        // an owner that was killed isn't there, and is heard no more
+        if killed && (there || mute) || (!there && mute) {
+            continue;
+        }
+        cases += 1;
+        let owned = there || killed;
+        let as_is = owned && (at_hand || !lent && no_worse);
+        let mended = owned && (at_hand || !lent && no_worse && mute);
+        silenced += u32::from(as_is && !at_hand && !mute);
+        moved[0] += u32::from(as_is != mended);
+        // somebody is silenced only where one of the two is, whatever is done
+        if mended && !at_hand && !mute || mended && !as_is {
+            return fail("a voice", (way, there, at_hand, no_worse));
+        }
+    }
+    for code in 0..24u32 {
+        let (receiver, worse, last, want) = (code & 1 > 0, code & 2 > 0, code & 4 > 0, code / 8);
+        if worse && !receiver {
+            continue;
+        }
+        cases += 1;
+        let this_wrong = want == 2;
+        // #326 and #337 for the doer; #129 and #339 (4) for whoever was given it
+        let doer = !last || this_wrong;
+        let as_is = if receiver { !worse } else { doer };
+        let mended = doer && !worse;
+        harsher += u32::from(receiver && as_is && !doer);
+        moved[1] += u32::from(as_is != mended);
+        if receiver && mended && !doer {
+            return fail("no less than the doer", (worse, last, want));
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} silenced {silenced} harsher {harsher} moved {moved:?}");
+    }
+    if silenced == 0 || harsher == 0 || moved != [silenced, harsher] {
+        return fail("counts", (silenced, harsher, moved));
+    }
+    Ok(cases)
+}

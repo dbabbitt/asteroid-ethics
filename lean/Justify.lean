@@ -24474,3 +24474,20 @@ theorem only_takes_away {Case : Type} (before bar now : Case → Prop) (mend : �
 theorem bearer_too {Way Part : Type} (uses : Way → Part → Prop) (body : Part) (all : ∀ w, uses w body) (used : Part → Prop) (inside : used body) : ∀ w, ∃ p, uses w p ∧ used p := fun w => ⟨body, all w, inside⟩
 
 end AE.PutOutBeside
+
+namespace AE.SameMeasure
+
+/-- **Left alone or left out.** Measured by what somebody would have if it were left alone, force that costs it anything shows. Measured by what it would have had if something of the past were left out, nothing shows once that is nothing. -/
+theorem left_alone_shows (alone after : Nat) (cost : after < alone) : ¬ alone ≤ after := by omega
+
+theorem left_out_hides (without after : Nat) (nothing : without = 0) : without ≤ after := by omega
+
+/-- **A voice that isn't one's own** is taken from whoever talks with it only if something else will do, or if it came by it without leave, is left no worse than without that, and its owner can't be heard without it. -/
+def voiceBack (leave at_hand no_worse ownerMute : Prop) : Prop := at_hand ∨ (¬ leave ∧ no_worse ∧ ownerMute)
+
+theorem nobody_silenced_for_a_spare (leave at_hand no_worse ownerMute : Prop) (b : voiceBack leave at_hand no_worse ownerMute) : at_hand ∨ ownerMute := b.elim Or.inl fun h => Or.inr h.2.2
+
+/-- **No less than the one that did it**: if whoever did the wrong keeps its last thing towards a claim, and whoever did none is asked no more than that one, it keeps its last as well. -/
+theorem no_less_than_the_doer (doerKeeps innocentKeeps : Prop) (no_more_asked : doerKeeps → innocentKeeps) (limit : doerKeeps) : innocentKeeps := no_more_asked limit
+
+end AE.SameMeasure
