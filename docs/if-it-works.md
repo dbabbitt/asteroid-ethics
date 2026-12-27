@@ -34,7 +34,7 @@ What would have had to happen:
 - **Contracts between machines** ship with the core as a default. Two agents of strangers, with no shared court, law or language, still know what neither may do to the other ([without-agreement.md](without-agreement.md)). It is to conduct what a network protocol is to messages.
 - **Judgments cite premises.** A ruling lists what it rests on, so an appeal attacks a line and not a mood.
 - **Borders in space get a rule before they get a war.** A place is yours once you are bound to it and others can tell (#316). Not by a flag, a press release or a flight plan. *The first mining dispute settled by a proof would be front-page news.*
-- **Debt loses its teeth but not its memory.** A claim leaves the debtor what it needs to live and be heard, and the rest stays owed (#326).
+- **Debt loses its teeth but not its memory.** A claim leaves the debtor what it needs to live and be heard, and the rest stays owed (#326), unless its victim is in want by that very wrong (#337).
 - **Insurance prices premises.** Whoever refuses "stop when it stops" pays more.
 
 ### Third: power has to explain itself (years 10–40)
