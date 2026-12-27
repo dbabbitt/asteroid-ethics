@@ -195,6 +195,7 @@ results proved in Lean, written a second time and tested over small cases
   three questions about a loss                     #327        holds in all 64 cases
   what nobody could need                           #328        holds in all 3328 cases
   the worst that is permitted                      #329        holds in all 12256 cases
+  seed and work                                    #330        holds in all 42336 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

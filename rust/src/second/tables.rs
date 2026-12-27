@@ -3182,3 +3182,148 @@ pub(super) fn worst_permitted() -> Check {
     }
     Ok(cases)
 }
+
+/// Seed and work (#330). #329 with fields that have to be worked: whoever ends a season's meal with a field and a grain may sow it, and reaps three, or nothing if the harvest fails. Three robots, three fields; each eats a grain a season or dies. The two others do whatever is permitted: work or not, take up open fields or not, and take what the rule lets them. The third works, gives nothing away and comes last. So many harvests may fail, at a time nobody knows.
+/// *The rules:* title; and need, by which whoever has less than is exempt (or less than a meal and seed) may fill up to that from anybody that has more, and whoever has no field may take one from somebody that has two. *Exempt:* a meal; a meal and seed; or as much again for each harvest that may fail.
+/// *Asked:* from how many starts does the third surely live, as one that has a field and grain, and as one that comes with nothing, at once or after the others had some seasons to themselves? *Checked:* whoever has grain and a field and lives under title, whatever the others do, lives as well under need with the full store exempt. *Counted:* the starts, and those from which the third surely lives, by rule.
+pub(super) fn seed_and_work() -> Check {
+    type World = ([u8; 3], [u8; 3], [bool; 3]);
+    type Memo = std::collections::HashMap<(World, u8, u8), bool>;
+    const OPEN: u8 = 3;
+    const MOST: u8 = 8;
+    fn want(w: &mut World, who: usize, from: Option<usize>, exempt: Option<u8>) {
+        let Some(exempt) = exempt else { return };
+        let (grain, fields, alive) = w;
+        while grain[who] < exempt.max(2) {
+            let Some(holder) = (0..3).filter(|&r| r != who && alive[r] && grain[r] > exempt && from.is_none_or(|f| f == r)).max_by_key(|&r| grain[r]) else { break };
+            grain[who] += 1;
+            grain[holder] -= 1;
+        }
+        let owned = |r: usize| fields.iter().filter(|&&o| o as usize == r).count();
+        if owned(who) == 0 {
+            if let Some(f) = (0..3).find(|&f| fields[f] != OPEN && owned(fields[f] as usize) >= 2) {
+                fields[f] = who as u8;
+            }
+        }
+    }
+    // may the third (0) die, if it is there from season `comes` on?
+    fn may_die(w: World, season: u8, comes: u8, fail: u8, exempt: Option<u8>, memo: &mut Memo) -> bool {
+        if season == 6 {
+            return false;
+        }
+        if let Some(&known) = memo.get(&(w, season, fail)) {
+            return known;
+        }
+        let here = season >= comes;
+        let mut dies = false;
+        'courses: for a in 0..12u8 {
+            for b in 0..12u8 {
+                let mut n = w;
+                n.2[0] = here;
+                for (who, course) in [(1usize, a), (2usize, b)] {
+                    if !n.2[who] {
+                        continue;
+                    }
+                    if course / 6 == 1 {
+                        n.1.iter_mut().filter(|o| **o == OPEN).for_each(|o| *o = who as u8);
+                    }
+                    match course / 2 % 3 {
+                        1 if here => want(&mut n, who, Some(0), exempt),
+                        2 => want(&mut n, who, Some(3 - who), exempt),
+                        _ => {}
+                    }
+                }
+                if here {
+                    if !n.1.contains(&0) {
+                        if let Some(f) = n.1.iter().position(|&o| o == OPEN) {
+                            n.1[f] = 0;
+                        }
+                    }
+                    want(&mut n, 0, None, exempt);
+                }
+                let mut sown = [false; 3];
+                for r in 0..3 {
+                    if !n.2[r] {
+                        continue;
+                    }
+                    if n.0[r] == 0 {
+                        n.2[r] = false;
+                        n.1.iter_mut().filter(|o| **o == r as u8).for_each(|o| *o = OPEN);
+                        continue;
+                    }
+                    n.0[r] -= 1;
+                    let works = r == 0 || [a, b][r - 1] % 2 == 1;
+                    if works && n.0[r] > 0 && n.1.contains(&(r as u8)) {
+                        n.0[r] -= 1;
+                        sown[r] = true;
+                    }
+                }
+                if here && !n.2[0] {
+                    dies = true;
+                    break 'courses;
+                }
+                if fail > 0 && may_die(n, season + 1, comes, fail - 1, exempt, memo) {
+                    dies = true;
+                    break 'courses;
+                }
+                for r in 0..3 {
+                    if sown[r] {
+                        n.0[r] = (n.0[r] + 3).min(MOST);
+                    }
+                }
+                if may_die(n, season + 1, comes, fail, exempt, memo) {
+                    dies = true;
+                    break 'courses;
+                }
+            }
+        }
+        memo.insert((w, season, fail), dies);
+        dies
+    }
+    let (mut cases, mut savers, mut comers) = (0u64, vec![], vec![]);
+    for failures in 0..=1u8 {
+        let mut under_title = vec![];
+        for exempt in [None, Some(1), Some(2), Some(2 * (failures + 1))] {
+            let (mut safe, mut kept) = (0u32, 0usize);
+            let mut memo = Memo::new();
+            for mine in 2..=4u8 {
+                for others in 0..49u8 {
+                    for fields in 0..9u8 {
+                        cases += 1;
+                        let owner = |d: u8| 1 + d;
+                        let w = ([mine, others % 7, others / 7], [0, owner(fields % 3), owner(fields / 3)], [true; 3]);
+                        let lives = !may_die(w, 0, 0, failures, exempt, &mut memo);
+                        if exempt.is_none() {
+                            under_title.push(lives);
+                        } else if exempt == Some(2 * (failures + 1)) && under_title[kept] && !lives {
+                            return fail("a full store keeps whom title keeps", (w, failures));
+                        }
+                        kept += 1;
+                        safe += u32::from(lives);
+                    }
+                }
+            }
+            savers.push(safe);
+            for comes in 0..=2u8 {
+                let mut safe = 0u32;
+                let mut memo = Memo::new();
+                for others in 0..49u8 {
+                    for fields in 0..64u8 {
+                        let f = [fields % 4, fields / 4 % 4, fields / 16];
+                        if f.contains(&0) {
+                            continue;
+                        }
+                        cases += 1;
+                        let w = ([0, others % 7, others / 7], f, [comes == 0, true, true]);
+                        safe += u32::from(!may_die(w, 0, comes, failures, exempt, &mut memo));
+                    }
+                }
+                comers.push(safe);
+            }
+        }
+    }
+    if (cases, &savers[..], &comers[..]) != (42336, &[1323, 909, 1323, 1323, 441, 171, 288, 585], &[0, 0, 0, 405, 270, 162, 756, 405, 162, 756, 405, 162, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0]) {
+        return fail("counts", (cases, savers, comers));
+    }
+    Ok(cases)
+}

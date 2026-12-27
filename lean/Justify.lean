@@ -24074,3 +24074,15 @@ theorem idle_is_lawful {R Act : Type} (permitted : R → Act → Prop) (idle : A
     ∃ course : R → Act, (∀ r, permitted r (course r)) ∧ ∀ r, ¬ lives course r := ⟨fun _ => idle, may_idle, bare⟩
 
 end AE.WorstPermitted
+
+namespace AE.SeedAndWork
+
+/-- Let what is exempt from need be any set amount, and each failed harvest cost something. Then some number of failures is more than it covers. So where nobody knows how many there may be, no set exemption keeps whoever has saved. -/
+theorem no_set_exemption (exempt each : Nat) (some_ : 0 < each) : ∃ failures, exempt < each * failures :=
+  ⟨exempt + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self exempt) (Nat.le_mul_of_pos_left _ some_)⟩
+
+/-- Let the others eat what there is and grow nothing, as every rule permits that leaves them their bodies. Then there is a season after which nothing is left, and whoever comes later finds nothing to take, whatever it may take. -/
+theorem nothing_left_to_take (stock eaten : Nat) (some_ : 0 < eaten) : ∃ season, ∀ later, season ≤ later → stock - eaten * later = 0 :=
+  ⟨stock, fun _ after => Nat.sub_eq_zero_of_le (Nat.le_trans after (Nat.le_mul_of_pos_left _ some_))⟩
+
+end AE.SeedAndWork

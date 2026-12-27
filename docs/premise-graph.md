@@ -324,6 +324,7 @@ on its own line.
 | Three questions about a loss (#327) | R14, R20, R25, R33, R39, F3 |
 | What nobody could need (#328) | R15, R25, R33, R39, F3 |
 | The worst that is permitted (#329) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R33, F9 |
+| Seed and work (#330) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R33, R39, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -683,6 +684,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #327 | result | Three questions about a loss |
 | #328 | result | What nobody could need |
 | #329 | result | The worst that is permitted |
+| #330 | result | Seed and work |
 
 ## The dependencies
 
@@ -991,6 +993,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #327 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `no_chance_counts`, `heard_is_one_question`, `safe_for_nobody` |
 | #328 | used by | R15 + R25 + R33 + R39 + F3 | `some_time_it_breaks`, `beyond_the_longest`, `swap_secures_nothing` |
 | #329 | used by | R5 + R19 + R24 + R31 + R33 | `one_gives`, `somebody_has_two`, `idle_is_lawful` |
+| #330 | used by | R5 + R19 + R24 + R31 + R33 + R39 | `no_set_exemption`, `nothing_left_to_take` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
