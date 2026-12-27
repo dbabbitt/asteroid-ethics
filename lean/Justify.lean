@@ -23991,3 +23991,17 @@ theorem two_that_mix : ∃ limit need_first : Bool → Bool → Bool → Prop, (
     all_goals intro b; cases b <;> decide, by decide, by decide⟩
 
 end AE.OneMeasure
+
+namespace AE.EveryUseBeside
+
+/-- A claim that may take goods up to the damage takes all of them where the damage is as great as they are. Then nothing is left to live by or to speak from. -/
+theorem claim_takes_all (goods damage : Nat) (great : goods ≤ damage) : goods - min damage goods = 0 := by omega
+
+/-- Let what the debtor needs so as to live and be heard be kept back. Then it has that, and the creditor loses nothing of its claim: what isn't paid now is still owed. -/
+theorem kept_back_still_owed (goods needs damage : Nat) (has : needs ≤ goods) :
+    needs ≤ goods - min damage (goods - needs) ∧ min damage (goods - needs) + (damage - min damage (goods - needs)) = damage := by omega
+
+/-- And no more need be kept back than that: whoever has more pays from it, until the debt is paid or only what it needs is left. -/
+theorem no_more_kept (goods needs damage : Nat) (has : needs ≤ goods) : damage ≤ min damage (goods - needs) ∨ goods - min damage (goods - needs) = needs := by omega
+
+end AE.EveryUseBeside

@@ -3004,3 +3004,51 @@ pub(super) fn one_measure() -> Check {
     }
     Ok(cases)
 }
+
+/// #322–#325 beside the older rules (#326). Somebody uses a thing: its own, its own in a pause, one it had leave for that is over, another's that it came to uninvited, one it took by wrong, or its own while it owes a debt. It is a robot or a drone, and the thing is the last it lives by or not. Another takes the thing for good, uses it in the meantime and gives way, or stops a danger that comes from it.
+/// *Compared:* what the older rules let the other do, and what "every use counts" (#322–#325) says as written and as mended. *Counted:* the cases; those in which they clash as written, and as mended; the older rules' own cases that the mending changes; and those on which the new results are silent.
+pub(super) fn every_use_and_older_rules() -> Check {
+    const OWN: u32 = 0;
+    const LEAVE_OVER: u32 = 2;
+    const DEBTOR: u32 = 5;
+    let (mut cases, mut as_written, mut mended, mut changed, mut silent) = (0u64, 0u32, 0u32, 0u32, 0u32);
+    for standing in 0..6u32 {
+        let own_right = standing <= OWN + 1;
+        for robot in [false, true] {
+            if standing == DEBTOR && !robot {
+                continue; // a drone answers for no debt
+            }
+            for last in [false, true] {
+                for act in ["for good", "meanwhile", "danger"] {
+                    cases += 1;
+                    // #113; #182 (a stop may take nothing that can't be made good); #195, #279; #157; #246, #286; R21; R7''
+                    let older = match act {
+                        "meanwhile" => true,
+                        "danger" => !last,
+                        _ => !own_right && (standing != LEAVE_OVER || !last),
+                    };
+                    if !robot {
+                        silent += 1; // being heard now is asked for those that can argue
+                        continue;
+                    }
+                    let written = act == "meanwhile";
+                    as_written += u32::from(written != older);
+                    let keeps_enough = standing == DEBTOR && last && act == "for good";
+                    let older_mended = older && !keeps_enough;
+                    changed += u32::from(older_mended != older);
+                    let new_mended = match act {
+                        "meanwhile" => Some(true),
+                        "danger" => last.then_some(false),
+                        _ if own_right || keeps_enough => Some(false),
+                        _ => None, // the use wasn't in its own right, or it owes the thing
+                    };
+                    mended += u32::from(new_mended.is_some_and(|may| may != older_mended));
+                }
+            }
+        }
+    }
+    if (cases, as_written, mended, changed, silent) != (66, 13, 0, 1, 30) {
+        return fail("counts", (cases, as_written, mended, changed, silent));
+    }
+    Ok(cases)
+}
