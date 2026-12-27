@@ -124,8 +124,8 @@ impl Defence {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Burdens {
     Off,
-    /// an imposed burden is its imposer's aggression (R14): it is revealed and disabled for a round, the
-    /// burden returned
+    /// an imposed burden is its imposer's aggression (R14), and is handed back to it: it can't propose for a round, and its
+    /// victim can
     Instrument,
     /// it uses nothing of the receiver's: nobody answers for it
     Contact,
@@ -245,8 +245,6 @@ pub enum Estate {
     /// its victim's, if it was a member when it killed (members agree to this on joining); an outsider's estate
     /// goes by its own will
     Agreed,
-    /// its victim's always, whether it agreed or not
-    Victim,
     /// its own always
     Own,
 }
@@ -255,7 +253,6 @@ impl Estate {
     pub fn parse(s: &str) -> Option<Estate> {
         Some(match s {
             "agreed" => Estate::Agreed,
-            "victim" => Estate::Victim,
             "own" => Estate::Own,
             _ => return None,
         })
@@ -334,9 +331,6 @@ pub struct Params {
     pub burdens: Burdens,
     /// an imposed burden is not contained: each round it passes to the next functional unit (no one's act)
     pub spread: bool,
-    /// an act is graded by what it causes (C11): an imposed burden that silences its receiver is an aggression
-    /// even under the contact reading
-    pub consequence: bool,
     /// strength (issue 005, #46): 0 off; else each D starts with this strength, each functional unit has 2 (its
     /// body and a good), and a taking not yet answered moves one from its victim to the D. Enforcement against a
     /// D works only if its enforcers together are at least as strong
@@ -402,14 +396,14 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed|may --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
-    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --killer removed|disabled|held --life on|off --blows on|off --showing off|open|feigned --estate agreed|victim|own
+    /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed|may --burdens off|instrument|contact --spread on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --killer removed|disabled|held --life on|off --blows on|off --showing off|open|feigned --estate agreed|own
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
         let mut rest = Vec::new();
@@ -434,7 +428,6 @@ impl Params {
                 "--staged" => p.staged = on(&val(&mut i)),
                 "--burdens" => p.burdens = Burdens::parse(&val(&mut i)).expect("burdens: off instrument contact"),
                 "--spread" => p.spread = on(&val(&mut i)),
-                "--consequence" => p.consequence = on(&val(&mut i)),
                 "--strength" => p.strength = val(&mut i).parse().unwrap(),
                 "--delay" => p.delay = on(&val(&mut i)),
                 "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always armed may"),
@@ -463,7 +456,7 @@ impl Params {
                         x => panic!("custodians: owner anyone, not {x}"),
                     }
                 }
-                "--estate" => p.estate = Estate::parse(&val(&mut i)).expect("estate: agreed victim own"),
+                "--estate" => p.estate = Estate::parse(&val(&mut i)).expect("estate: agreed own"),
                 "--life" => p.life = on(&val(&mut i)),
                 "--blows" => p.blows = on(&val(&mut i)),
                 "--showing" => p.showing = Showing::parse(&val(&mut i)).expect("showing: off open feigned"),

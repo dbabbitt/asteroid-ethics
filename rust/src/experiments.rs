@@ -46,7 +46,7 @@ fn share(res: &FxHashMap<Outcome, u128>, f: impl Fn(&Outcome) -> bool) -> f64 {
 /// The kernel in different worlds: what fails, what is lost, what is left undone.
 pub fn world() -> String {
     let base = Params::default();
-    let rows: [(&str, Params, usize); 35] = [
+    let rows: [(&str, Params, usize); 34] = [
         ("2F, 1 D", base, 3),
         ("2F, 1 D, one class", Params { classes: 1, ..base }, 3),
         ("3F, 1 D", Params { nf: 3, ..base }, 2),
@@ -79,7 +79,6 @@ pub fn world() -> String {
         ("burdens, instrument", Params { burdens: Burdens::Instrument, ..base }, 3),
         ("burdens, contact", Params { burdens: Burdens::Contact, ..base }, 3),
         ("  + spreading", Params { burdens: Burdens::Contact, spread: true, ..base }, 3),
-        ("  graded by consequence", Params { burdens: Burdens::Contact, consequence: true, ..base }, 3),
         ("strength: D at joint strength - 2", Params { strength: 2, ..base }, 3),
         ("  D at joint strength - 1", Params { strength: 3, ..base }, 3),
     ];

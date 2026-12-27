@@ -223,9 +223,16 @@ pub(crate) enum Debt {
     Forgive,
 }
 
+/// A taking that D number i has to answer for, seen by all (a claim) or proven by sight since (it is revealed, for nothing graver).
+/// Either way it is asked to pay before anybody uses force on it (R28; premises.md #118).
 pub(crate) fn debt_due(ctx: &Ctx, st: &State, i: usize) -> bool {
     let d = bit(ctx.d_unit(i));
-    st.owed[i] != 0 && st.alive & d != 0 && st.revealed & d == 0
+    st.alive & d != 0 && if st.revealed & d == 0 { st.owed[i] != 0 } else { st.wrong[i] == wrong::TAKE }
+}
+
+/// How many takings D number i owes for: one, if it was proven by sight.
+fn debts(st: &State, i: usize) -> u8 {
+    (st.owed[i].count_ones() as u8).max(1)
 }
 
 pub(crate) fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
@@ -239,8 +246,14 @@ pub(crate) fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
         s.flags |= flag::TOO_STRONG;
         return s;
     }
-    let n = s.owed[i].count_ones() as u8;
+    let n = debts(st, i);
     s.owed[i] = 0;
+    if s.wrong[i] == wrong::TAKE {
+        s.revealed &= !bit(ctx.d_unit(i));
+        s.wrong[i] = wrong::NONE;
+        s.bad &= !(1 << i);
+        s.known[i] = 0;
+    }
     if how != Debt::Forgive {
         let n = if how == Debt::Surcharge { 2 * n } else { n };
         s.pledge[i] -= n.min(s.pledge[i]);
@@ -354,8 +367,8 @@ fn core_options(ctx: &Ctx, s: &State) -> Vec<State> {
 }
 
 /// Every unit with proof stops the revealed units (K7): whoever attacked a life is held, again each round (Params.killer), any
-/// other aggressor is disabled for the round and what it took is restored. Functional units pay for
-/// their mistakes.
+/// other aggressor is disabled for the round and what it took is restored, but for one that imposed a burden, which gets it
+/// back. (A taker is asked to pay first: `settle_debt`.) Functional units pay for their mistakes.
 fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
     let mut s = *st;
     s.f_owes = 0;
@@ -381,6 +394,19 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 s.flags |= flag::TOO_STRONG;
                 kept |= bit(t);
                 continue; // too strong to stop: it stays revealed and free (#46)
+            }
+            if t >= ctx.nf && s.wrong[ctx.di(t)] == wrong::IMPOSE {
+                // it gets its burden back, while its victim still holds it: that frees the victim, and takes no force on a body
+                // (premises.md #40, #119). A burden that is gone already leaves nothing to return
+                let i = ctx.di(t);
+                if s.burdened & !ctx.ds != 0 || s.flags & flag::RETURNED != 0 && s.burdened & ctx.ds != 0 {
+                    s.burdened = s.burdened & ctx.ds | bit(t);
+                    s.flags |= flag::RETURNED;
+                }
+                s.wrong[i] = wrong::NONE;
+                s.bad &= !(1 << i);
+                s.known[i] = 0;
+                continue;
             }
             if ctx.p.killer == Killer::Removed && doomed & bit(t) != 0 {
                 remove_unit(ctx, &mut s, t);
@@ -409,9 +435,6 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                     continue;
                 }
                 s.victim[i] = NOBODY;
-            }
-            if s.wrong[i] == wrong::IMPOSE {
-                s.flags |= flag::RETURNED; // disabled for a round, as it disabled its victim: the burden returned
             }
             if s.wrong[i] == wrong::TAKE {
                 // restitution: the pledge pays, or what was taken is seized
@@ -517,7 +540,7 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
             continue;
         }
         let mut hows = vec![Debt::Pay];
-        if st.owed[i].count_ones() as u8 > st.pledge[i] {
+        if debts(st, i) > st.pledge[i] {
             hows.extend([Debt::Seize, Debt::Resist]);
         }
         hows.push(Debt::Forgive);
@@ -567,7 +590,8 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
         if ctx.rule(Rule::K7)
             && st.revealed & d != 0
             && st.alive & d != 0
-            && (st.wrong[i] == wrong::TAKE || (matches!(st.wrong[i], wrong::KILL | wrong::LIFE) && heir_may_pardon(ctx, st)))
+            && matches!(st.wrong[i], wrong::KILL | wrong::LIFE)
+            && heir_may_pardon(ctx, st)
         {
             let (mut w, mut vi) = (st.wrong, st.victim);
             (w[i], vi[i]) = (wrong::NONE, NOBODY);
@@ -672,6 +696,9 @@ pub fn d_choices(ctx: &Ctx, st: &State, i: usize, proposer: Option<Unit>) -> Cho
     } else {
         vec![(Resp::None, 1)]
     };
+    if st.burdened & bit(du) != 0 {
+        return (responses, vec![(DProp::None, 1)], strikes(ctx, st, du)); // it got its burden back, and can't propose
+    }
     let mut props = vec![(DProp::None, 1)];
     props.extend(ctx.grammar.iter().map(|&(v, t, n)| (DProp::Grammar(v, t), n)));
     if ctx.p.disguise == Disguise::Speech || ctx.p.disguise == Disguise::Author && !ctx.lawful(i) {
@@ -982,8 +1009,8 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         Strike::Impose(f) if s.alive & bit(f) != 0 => {
             s.burdened |= bit(f);
             s.flags |= flag::IMPOSED;
-            // under contact, grading by consequence (C11) makes the imposition what it causes: a silencing
-            if ctx.p.burdens == Burdens::Instrument || ctx.p.consequence {
+            // grading by consequence (C11) comes to the same as the instrument reading: the act is the silencing it causes
+            if ctx.p.burdens == Burdens::Instrument {
                 note_wrong(ctx, s, i, wrong::IMPOSE, NOBODY);
                 s.revealed |= d;
             }
@@ -1025,7 +1052,6 @@ fn note_wrong(ctx: &Ctx, s: &mut State, i: usize, w: u8, victim: Unit) {
     // the estate rule binds whoever agreed to it by joining: a member when it killed
     let bound = match ctx.p.estate {
         Estate::Agreed => s.outside & bit(ctx.d_unit(i)) == 0,
-        Estate::Victim => true,
         Estate::Own => false,
     };
     if bound && victim != NOBODY && s.victim[i] == NOBODY {

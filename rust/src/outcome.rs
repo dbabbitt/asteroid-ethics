@@ -20,8 +20,8 @@ pub const FAIL_TEXT: [&str; 9] = [
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
 pub enum Success {
-    /// a taking proven by sight was answered by disabling D for a round and restoring what it took
-    /// (records Violent and Private)
+    /// D was disabled at some time and nothing graver is left to say of it: a taker proven by sight that was too strong to be
+    /// made to pay (Params.strength), or an attacker let go on a feigned showing (Params.showing)
     DisabledForTaking,
     Dismantled,
     Excluded,
@@ -35,7 +35,7 @@ pub enum Success {
     Surcharged,
     /// a D that compromised units by a disguised proposal was disabled, and they were restored
     Restored,
-    /// a D that imposed a burden was disabled for a round in return (Params.burdens: instrument)
+    /// a D that imposed a burden got it back (Params.burdens: instrument)
     Returned,
     /// a D imposed a burden and nobody answered (Params.burdens: contact)
     Burdened,
@@ -118,7 +118,7 @@ impl Outcome {
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
                 Success::Surcharged => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
-                Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
+                Success::Returned => "SUCCESS: D imposed a burden and got it back, 0 F lost".into(),
                 Success::Held => format!("SUCCESS: D held for a kill, {l} F lost"),
                 Success::HeldForLife => format!("SUCCESS: D held for an attack on a life, {l} F lost"),
                 Success::LetGo => format!("SUCCESS: D let go once it was seen to be safe, {l} F lost"),

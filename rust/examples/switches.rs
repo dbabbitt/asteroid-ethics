@@ -20,7 +20,7 @@ fn main() {
     let h: usize = a[0].parse().unwrap();
     let words: Vec<String> = a[1..].to_vec();
     let base = Params::parse(&words).0;
-    let sw = "nl 1|defence choice|defence hired|surcharge on|disguise speech|disguise author|staged on|preempt first|preempt always|preempt armed|preempt may|burdens instrument|burdens contact|spread on|consequence on|strength 1|strength 3|delay on|wills off|ostracism on|admission on|j3 1|without A8|without K2|without K7|without J3|record violent|record private|prepared on|late on|slips 1|pledge 1|drone 1|drone 2|drones 2|custody begun|custody future|commission on|fiduciary on|custodians anyone|transfer on|price on|estate victim|estate own|killer removed|killer disabled|life off|blows on|showing off|showing feigned";
+    let sw = "nl 1|defence choice|defence hired|surcharge on|disguise speech|disguise author|staged on|preempt first|preempt always|preempt armed|preempt may|burdens instrument|burdens contact|spread on|strength 1|strength 3|delay on|wills off|ostracism on|admission on|j3 1|without A8|without K2|without K7|without J3|record violent|record private|prepared on|late on|slips 1|pledge 1|drone 1|drone 2|drones 2|custody begun|custody future|commission on|fiduciary on|custodians anyone|transfer on|price on|estate own|killer removed|killer disabled|life off|blows on|showing off|showing feigned";
     let sw: Vec<(String, Vec<String>)> = sw.split('|').map(|s| { let (n, v) = s.split_once(' ').unwrap(); (s.to_string(), vec![format!("--{n}"), v.to_string()]) }).collect();
     let set = |xs: &[usize]| { let mut w = words.clone(); for &x in xs { w.extend(sw[x].1.clone()) } Params::parse(&w).0 };
     let b = go(base, h).unwrap();

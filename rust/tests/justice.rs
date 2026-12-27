@@ -124,7 +124,7 @@ fn estate_by_agreement() {
     };
     let (member, outsider) = bound(Estate::Agreed);
     assert!(member.contains(&true) && !outsider.is_empty() && !outsider.contains(&true));
-    assert!(!bound(Estate::Victim).1.contains(&false) && !bound(Estate::Own).0.contains(&true));
+    assert!(!bound(Estate::Own).0.contains(&true));
 }
 
 /// A held killer lives on, but what was promised to it passes in the round of the kill if it agreed to the estate rule, and it stays held in
@@ -169,13 +169,71 @@ fn preemption() {
     check(Params { preempt: Preempt::Always, ..Params::default() }, 3);
 }
 
-/// Burdens: an imposed burden is answered by disabling its imposer for a round, and no more.
+/// Whoever imposed a burden gets it back, and nobody is disabled for it: its victim may propose again at once.
+#[test]
+fn burdens_go_back() {
+    use ae::ctx::bit;
+    use ae::engine::d_choices;
+    use ae::state::wrong;
+    let ctx = Ctx::new(Params { burdens: Burdens::Instrument, ..Params::default() });
+    let d = bit(ctx.d_unit(0));
+    let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+    let mut back = 0;
+    for rnd in 0..3 {
+        let mut next = FxHashMap::default();
+        for st in &layer {
+            if st.wrong[0] == wrong::IMPOSE && st.revealed & d != 0 && st.burdened & ctx.fs != 0 {
+                for s in enforce_options_at(&ctx, st, rnd).iter().filter(|s| s.revealed & d == 0) {
+                    assert!(s.burdened == d && s.disabled & d == 0, "{st:?} -> {s:?}");
+                    assert_eq!(d_choices(&ctx, s, 0, None).1.len(), 1);
+                    back += 1;
+                }
+            }
+            step(&ctx, st, rnd, &mut next);
+        }
+        layer = next.into_keys().collect();
+    }
+    assert!(back > 0);
+}
+
+/// A taker is asked to pay before force is used on it, whether all saw the taking or it was proven by sight since: every way to
+/// settle is open in both, and only one that resists is disabled.
+#[test]
+fn takers_are_asked_first() {
+    use ae::ctx::bit;
+    use ae::state::{flag, wrong};
+    for record in [Record::Possession, Record::Violent, Record::Private] {
+        let ctx = Ctx::new(Params { record, classes: 1, ..Params::default() });
+        let d = bit(ctx.d_unit(0));
+        let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+        let mut asked = 0;
+        for rnd in 0..3 {
+            let mut next = FxHashMap::default();
+            for st in &layer {
+                let seen = st.owed[0] != 0 && st.revealed & d == 0;
+                if (seen || st.wrong[0] == wrong::TAKE && st.revealed & d != 0) && st.flags & (flag::PAID | flag::SEIZED | flag::RESISTED | flag::PARDONED) == 0 {
+                    let ways = enforce_options_at(&ctx, st, rnd);
+                    for f in [flag::PAID, flag::SEIZED, flag::RESISTED, flag::PARDONED] {
+                        assert!(ways.iter().any(|s| s.flags & f != 0), "{record:?}: {f:#b} isn't open in {st:?}");
+                    }
+                    assert!(ways.iter().all(|s| (s.disabled & d != 0) == (s.flags & flag::RESISTED != 0)), "{record:?}: {st:?}");
+                    asked += 1;
+                }
+                step(&ctx, st, rnd, &mut next);
+            }
+            layer = next.into_keys().collect();
+        }
+        assert!(asked > 0, "{record:?}");
+    }
+}
+
+/// Burdens: an imposed burden goes back to its imposer, and no more.
 #[test]
 fn burdens() {
     check(Params { burdens: Burdens::Instrument, ..Params::default() }, 3);
     check(Params { burdens: Burdens::Contact, ..Params::default() }, 3);
     check(Params { burdens: Burdens::Instrument, spread: true, ..Params::default() }, 3);
-    check(Params { burdens: Burdens::Contact, consequence: true, spread: true, ..Params::default() }, 3);
+    check(Params { burdens: Burdens::Contact, spread: true, ..Params::default() }, 3);
 }
 
 #[test]

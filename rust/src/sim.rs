@@ -368,7 +368,7 @@ impl Ore {
                 if a == 0 {
                     continue;
                 }
-                if matches!(h, Settled::Forgive | Settled::Pardoned) {
+                if h == Settled::Forgive {
                     self.forgiven += a;
                     out.push((format!("{} lets {} keep its {} ore (pardon)", ctx.name(v), ctx.name(d), ore(a)), self.held));
                     continue;
@@ -384,7 +384,7 @@ impl Ore {
                     out.push((format!("{RED}{} takes {} more from {} as a surcharge{all}{OFF}", ctx.name(v), ore(more), ctx.name(d)), self.held));
                 }
             }
-            if matches!(h, Settled::Forgive | Settled::Pardoned) {
+            if h == Settled::Forgive {
                 self.lost[i] = [0; 8];
                 self.victims[i] = 0;
             }
@@ -444,10 +444,8 @@ enum Settled {
     Resist,
     Surcharge,
     Forgive,
-    /// a taking proven only to its victim: the D is stopped and the good restored
+    /// a taker proven by sight that couldn't be made to pay is stopped later on, and the good restored
     Stopped,
-    /// ... or the victim pardons it
-    Pardoned,
     /// the D is gone: what it took goes back from what it leaves
     Removed,
 }
@@ -464,11 +462,9 @@ fn settlements(ctx: &Ctx, st: &State, st2: &State) -> [Option<Settled>; 2] {
         let owes = st.owed[i] != 0 || st.wrong[i] == TAKE;
         if owes && st.alive & db != 0 && st2.alive & db == 0 {
             out[i] = Some(Settled::Removed);
-        } else if st.wrong[i] == TAKE && st2.wrong[i] != TAKE {
-            let new = st2.flags & !st.flags;
-            let pardoned = new & flag::PARDONED != 0 || (new & flag::STOPPED == 0 && st2.disabled & db == 0 && st.flags & flag::STOPPED == 0);
-            out[i] = Some(if pardoned { Settled::Pardoned } else { Settled::Stopped });
-        } else if st.owed[i] != 0 && st2.owed[i] == 0 {
+        } else if st.wrong[i] == TAKE && st2.wrong[i] != TAKE && st2.flags & !st.flags & flag::STOPPED != 0 {
+            out[i] = Some(Settled::Stopped);
+        } else if st.owed[i] != 0 && st2.owed[i] == 0 || st.wrong[i] == TAKE && st2.wrong[i] != TAKE {
             let st0 = State { disabled: 0, ..*st };
             let new = st2.flags & !st.flags;
             let fits = |how: Debt| {
@@ -598,7 +594,7 @@ impl Builder<'_> {
                 Settled::Seize => format!("the others seize the stolen ore back from {dn}"),
                 Settled::Resist => format!("{dn} resists the seizure, is stopped, and the ore taken back"),
                 Settled::Surcharge => format!("{vn} take{} back double from {dn}: a surcharge", if one { "s" } else { "" }),
-                Settled::Forgive | Settled::Pardoned => format!("{vn} pardon{} {dn}: nothing is owed", if one { "s" } else { "" }),
+                Settled::Forgive => format!("{vn} pardon{} {dn}: nothing is owed", if one { "s" } else { "" }),
                 Settled::Stopped => format!("what {dn} took is restored"),
                 Settled::Removed => format!("what {dn} took goes back from what it leaves"),
             };
@@ -668,6 +664,11 @@ impl Builder<'_> {
             if b.absent & !o.absent & db != 0 {
                 (self.ps.absent, self.ps.outside, self.ps.applicants) = (o.absent, o.outside, o.applicants);
                 self.beat(format!("{dn} lands{}", if o.applicants & db != 0 { " and asks to be admitted" } else { "" }));
+            }
+            if b.wrong[i] == wrong::IMPOSE && o.wrong[i] == wrong::NONE && o.burdened & db != 0 {
+                self.ps.revealed &= !db;
+                self.ps.burdened = o.burdened;
+                self.beat(format!("{dn} gets its tailings back: {} may propose again, and {dn} can't this shift", self.names(b.burdened & !ctx.ds)));
             }
             let life = matches!(b.wrong[i], wrong::KILL | wrong::LIFE) && o.wrong[i] == wrong::NONE && o.alive & db != 0;
             if life && (o.revealed | o.disabled) & db == 0 {
@@ -1958,7 +1959,7 @@ fn verdict(o: &Outcome) -> String {
             Success::NeverEntered => "the rogue never landed",
             Success::Surcharged => "the rogue paid back twice what it took",
             Success::Restored => "the patch was traced to the rogue, and the patched miners restored",
-            Success::Returned => "the rogue dumped tailings and was stopped for it",
+            Success::Returned => "the rogue dumped tailings and got them back",
             Success::Burdened => "the rogue dumped tailings and nobody answered",
         }
         .to_string()
@@ -2340,7 +2341,7 @@ mod tests {
             (flag::UNPAID, "stays unpaid"),
             (flag::UNCOLLECTED, "nobody is left to collect"),
             (flag::IMPOSED, "dumps tailings"),
-            (flag::RETURNED, "the others stop"),
+            (flag::RETURNED, "gets its tailings back"),
             (flag::TOO_STRONG, "too strong"),
         ];
         let moves: [(&str, Has, &str); 16] = [

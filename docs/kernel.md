@@ -123,14 +123,15 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 | Aggression | Consequence |
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
-| Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
+| Taking, proven by sight (weaker records) | Once proven, the same: it is asked to pay, then what it owes is seized, and only if it resists is it disabled for the round. (Until 27 December 2026 it was disabled at once, though asking takes less: R28, premises.md #118.) |
+| A burden imposed (`--burdens instrument`) | It goes back to its imposer, which can't propose for that round, while its victim may. Nobody is disabled for it (premises.md #40, #119). |
 | Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it or it is seen to be safe (premises.md #128, #169), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). Why holding it is defence: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is held as a killer is, until a member pardons it or it is seen to be safe (premises.md #131, #169), and is disarmed. An honest unit always complies, so nobody is stopped for a mistake. |
 
 **The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
 agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes only what is certain, and the
 rest of its estate goes where its own will says. The engine makes this difference (`--estate agreed`, the default): the rule binds a killer
-that was a member when it killed. `--estate victim` is the earlier rule, for every killer, and `own` never applies it. Every outcome and share compared is the same under the first two (2F at h=3, late entry, a pledge, two Ds), since an outsider holds nothing in the engine that could pass.
+that was a member when it killed. `own` never applies it. (The earlier rule bound every killer. Every outcome and share compared was the same, 2F at h=3, late entry, a pledge, two Ds, since an outsider holds nothing in the engine that could pass; so that setting is gone.)
 
 Force is used only against an act that already happened, or a threat whose author refused to withdraw it,
 and only a kill is answered with more than disabling for a round.
@@ -343,7 +344,7 @@ A scenario **fails** if its end state shows any of:
 
 Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
 seized, pardoned, excluded, stopped before it could kill, disabled while
-resisting the seizure, disabled for a taking and what it took restored, disabled for a disguise and the
+resisting the seizure, given its burden back, disabled for a disguise and the
 units it compromised restored (`--disguise author`), held for a kill, let go once it was seen to be safe. A lawful unit
 killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
 
@@ -402,7 +403,7 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | 3F and 2 Ds, one class, every horizon | the same way: closed at round 11 with 310,512 states (`ae reach --nf 3 --nd 2 --classes 1 --forget-promises`, 6 minutes on five threads) | **0** |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, and with the norm set in it a search doesn't reach a fixpoint; without it, it does (the row above) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
-| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, keep a held killer alive, and let it go once it is seen to be safe, which adds some (2F: 39,782; one class 1,170; with W6, W7, W8 and pledge 1: 39,816, 98,260, 158,650 and 69,618; 3F within 4 rounds 1,293,318, against 1,243,460) and changes no conclusion checked | |
+| the counts of states in this section | taken under the earlier rules for an estate (a setting since removed) and with `--killer removed`; the defaults now also record whether a killer was a member, keep a held killer alive, and let it go once it is seen to be safe, which adds some (2F: 39,782; one class 1,170; with W6, W7, W8 and pledge 1: 39,816, 98,260, 158,650 and 69,618; 3F within 4 rounds 1,293,318, against 1,243,460) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 **Leaving the promises out.** Who has promised what to whom is the one part of the state that keeps growing, and no failure depends on it. The engine reads the promises in few places that show anywhere else. Prudence (J3) forbids some cuts of ties because of them, and with no promises it forbids none. A breach needs a promise to break. A class is left to nobody only if no functional unit works any more, since a promise to leave a thing to others lapses when no other has promised to do it (Lean `somebody_does_it`). So a search that forgets all promises after each round, and takes each cut and each breach as possible, meets at least all that can happen. What it finds free of failure is free of it with any promises, at every horizon (`safe_if_forgotten`). That it misses nothing is argued from the code, place by place (below), and tested, not proved: with 2F and one class for every set of promises at every state (263,552), and in larger worlds for sets drawn at random and for the states of the first rounds (`cargo test --test forgetting`). It covers the worlds with one honest mistake or a pledge as well (3F with one class: 24,000 and 10,656 states, no failure). With two Ds it was tested on a sample: about 1,500 states of the first two rounds, each with a set of promises drawn at random. It doesn't cover hired defence, where the promises say who defends. The other way round it can err: a failure that it finds may need a state that no play leads to.
@@ -461,14 +462,13 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | burdens, instrument (`--burdens instrument`) | 3 | 0 | |
 | burdens, contact (`--burdens contact`) | 3 | 0 | |
 | the same, burdens spread (`--spread on`) | 3 | 0 | |
-| contact, graded by consequence (`--consequence on`) | 3 | 0 | identical to instrument |
 | strength, D at joint strength − 2 (`--strength 2`) | 3 | 0 | §9.13 |
 | strength, D at joint strength − 1 (`--strength 3`) | 3 | 62.96 | §9.13: the D is too strong to stop |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
 unobservable possession: with only violence seen by all, nothing fails, at every horizon (closed: one class
-at round 6, 314 states; two classes at round 10, 9,986 states). It can't make up for unobservable
+at round 6, 460 states; two classes at round 10, 10,440 states). It can't make up for unobservable
 violence: what remains are kills and takings nobody else saw (§9.6).
 
 **Strike first** (`--preempt first|always`): in the first round every functional unit strikes some other unit that
@@ -489,7 +489,7 @@ with one unit striking once.
 **Striking the armed** (`--preempt armed`, with `--prepared on`): every unit seen preparing a kill is struck
 down at once, instead of being asked to stand down. This is pre-emption against a threat, which the
 justification model refutes (`threat_answer`: a threat may be met with a threat, never a strike). It also
-breaks E2, which allows removal only for a kill. Where nobody errs it costs nothing: nothing fails, and the
+breaks E2, which allows removal only for a kill, and E6. Where nobody errs it costs nothing: nothing fails, and the
 D is stopped before its kill. With one honest mistake that looks like a preparation (W8), 12.69% of the
 scenarios fail. A functional unit is struck down for what it never meant, while asking it to stand down
 costs nothing, since an honest unit always complies. So the demand to stand down earns its place under
@@ -497,26 +497,25 @@ uncertainty about intent. It is the engine's form of "uncertainty is answered by
 
 **Burdens** (`--burdens instrument|contact`, justification.md §3, #40): a D may pass a hazard to a
 functional unit, which can't propose in the next round. Who holds it is seen by all (W3). Under the
-instrument reading the imposition is the D's aggression: it is revealed, and enforcement disables it for a
-round, which returns the burden in kind. That ends 27.88% of the scenarios, and E1–E5 hold (justice test
-`burdens`). Under the contact reading nobody answers, and in 4.41% that is the D's only act. Neither reading
+instrument reading the imposition is the D's aggression: it is revealed, and enforcement hands the
+burden back: the victim may propose again, and the D can't in that round. Nobody is disabled. That ends 27.98% of the scenarios, and E1–E6 hold
+(justice tests `burdens`, `burdens_go_back`). If nobody acts before the burden is over there is nothing to give back, and nothing is done.
+(Until 27 December 2026 the D was disabled "in return" and the victim kept the burden: force after the act that freed nobody.) Under the contact reading nobody answers, and in 4.41% that is the D's only act. Neither reading
 makes the kernel fail: a silenced proposer is replaced by the next, so a burden costs a round of proposals,
 not survival. So the kernel's record doesn't select between the readings; the justification model does,
 given R14.
 
 With `--spread on` a burden isn't contained: each round it passes to the next functional unit, by no one's
 act. A D can then keep every proposer silenced in turn. Still nothing fails, at three rounds or at four
-(contact, 4 rounds: 9.5·10¹⁷ scenarios, 0.96% ending in an unanswered burden), and E1–E5 hold under
+(contact, 4 rounds: 9.5·10¹⁷ scenarios, 0.96% ending in an unanswered burden), and E1–E6 hold under
 instrument. The reason is structural. The kernel counts lives and just treatment, not lost rounds of
 arguing, and a silenced unit is neither dead nor wronged by the order. So the engine can't tell the
 readings apart. What separates them is a measure of the dialogue lost, which is exactly what grading by
 consequence (C11, #38) supplies in the justification model.
 
-With `--consequence on`, an act is graded by what it causes, so an imposed burden that silences its receiver
-is an aggression even under contact. The engine's report is then identical to the instrument reading's,
-scenario for scenario. The 4.41% of contact scenarios in which a burden silences a unit and nothing answers
-become impositions that are answered. So the two readings differ in exactly one thing: whether a
-silencing counts as an act by what it causes. Grading by consequence (C11) and the instrument reading (R14)
+Grade an act by what it causes (C11), and an imposed burden that silences its receiver is an aggression even under contact. The engine had a
+switch for this. Its report was identical to the instrument reading's in every world compared, scenario for scenario, so the switch is
+gone. The two readings differ in one thing: whether a silencing counts as an act by what it causes. C11 and the instrument reading (R14)
 are the same premise seen from the act and from the body. Choosing either answers the burden, and choosing
 neither leaves silencing unanswered without any scenario failing. Whether a spread is the holder's act
 (negligence, C12) stays in the justification model: in the engine it would make an honest holder
@@ -728,8 +727,8 @@ the drone is upgraded at round 2, or round 1 at h=2):
 | custodial | 3 | 0 | 0 | 0.00% | 0 |
 | custodial, no defence (K7 off) | 3 | 41.44% | 0 | 1.26% | 0.80% |
 | begun, no defence | 3 | 40.20% | 0 | 6.84% | 2.65% |
-| custodial, violence seen only | 2 | 37.23% | 0 | 0.01% | 0 |
-| custodial, nothing seen by others | 2 | 73.49% | 0 | 11.60% | 7.73% |
+| custodial, violence seen only | 2 | 37.13% | 0 | 0.01% | 0 |
+| custodial, nothing seen by others | 2 | 74.94% | 0 | 6.81% | 4.54% |
 | custodial, 3F | 2 | 0 | 0 | 0 | 0 |
 | custodial, never upgraded within h | 3 | 20.18% | 0.23% | 19.96% | 0.23% |
 
@@ -1228,32 +1227,32 @@ one out is a different model, which the ledger's §3 sets out by hand.
 ### 9.19 Which switches depend on which (`rust/examples/switches.rs`)
 
 Can the model be split along its switches? The engine follows every course of every unit, so each setting has one set of outcomes, and
-it can be asked directly. The default (2F 1D, one class, h=2) against 50 single settings and 1,209 pairs of them.
+it can be asked directly. The default (2F 1D, one class, h=2) against 48 single settings and 1,113 pairs of them.
 
-- **Kinds of outcome compose.** In 1,192 of 1,209 pairs every kind of failure and of ending is one that the default or one of the two
-  settings has by itself. The other 17 are few causes: force together with acts not seen by all; drones with drones' own switches, or
-  with harmful proposals; a unit without character with pre-emption; and three switches that are made for another (`consequence` for burdens,
-  `blows` for what is done to a killer, `preempt armed` for visible preparation).
-- **Shares don't.** In 164 pairs the share of failures is off by a point or more from what the two would add up to. So a split keeps
+- **Kinds of outcome compose.** In 1,095 of 1,113 pairs every kind of failure and of ending is one that the default or one of the two
+  settings has by itself. The other 18 are few causes: force together with acts not seen by all; drones with drones' own switches, or
+  with harmful proposals; a unit without character with pre-emption; a burden that nobody gives back in time (`delay`, `defence choice`);
+  and two switches that are made for another (`blows` for what is done to a killer, `preempt armed` for visible preparation).
+- **Shares don't.** In 163 pairs the share of failures is off by a point or more from what the two would add up to. So a split keeps
   what *can* happen, and not how often.
 - **No failure is one switch's alone, but for two that go with the record.** "Undetected" needs the private record, and "unproven" one
   of the two weaker ones. Every other failure has several causes. Endings are nearly the reverse: seven belong to one setting each, by
   definition, since the switch adds the act that they name.
-- **17 settings do nothing alone at h=2.** Twelve wake with one other setting, such as every switch on drones when there is a drone.
+- **15 settings do nothing alone at h=2.** Eleven wake with one other setting, such as every switch on drones when there is a drone.
   `spread` shows from h=3 on. `transfer` and `custodians anyone` need drones and owners together; `price` changed no outcome here.
 
-**What could go.** `consequence` with contact is `burdens instrument`, line for line in all six worlds compared (§9.12). `estate victim` has the
-outcomes of `agreed` in every world compared, and is a rule given up (§3.3). **What could stand alone:** drones and their owners, eight
+**What went.** `consequence` with contact was `burdens instrument`, line for line in all six worlds compared (§9.3), and `estate victim`
+had the outcomes of `agreed` in every world compared (§3.3). **What could stand alone:** drones and their owners, eight
 switches; burdens; and proof without a shared record, which already has a model of its own (`evidence`). None needs the others to show what it shows.
 
-**Where the engine doesn't yet follow the decisions.**
-- *Removal.* E2 let a killer be removed, though #121 found no ground for it. Now E6 rejects it (§8.1). The default never did it.
-- *A taking proven by sight only* is answered by disabling the taker at once, while one seen by all is first asked to pay. By least
-  force (R28) both should be asked. Open.
-- *An imposed burden* is returned "in kind", after the act. Force on a body once the act is over isn't permitted elsewhere (R7, #119), unless
-  the burden still goes on. Open.
-- *The debtor's limit* (#326) isn't in the combined model (`ae justify wrongs`, `lean/union_table.txt`): there a creditor may use all its debtor's
-  places. Open.
+**Where the engine didn't follow the decisions** (reviewed 27 December 2026).
+- *Removal.* E2 let a killer be removed, though #121 found no ground for it. E6 rejects it (§8.1). The default never did it.
+- *A taking proven by sight only* was answered by disabling the taker at once. It is asked to pay first now, as one seen by all is (§3.3).
+- *An imposed burden* was returned "in kind", by disabling. The burden itself goes back now (§9.3).
+- *The debtor's limit* (#326) wasn't in the combined model of wrongs. It is now: a creditor may not begin on its debtor's last free place
+  (`ae justify wrongs`, `lean/union_table.txt`).
+- *A deceiver* (`--disguise author`) is still disabled for a round though what it did is undone at once. By the same reasoning that is force
+  after the act, unless the disguise may be only paused (#169). Open.
 
 ## 10. Relation to argumentation ethics
 
