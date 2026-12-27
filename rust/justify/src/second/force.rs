@@ -616,47 +616,6 @@ pub(super) fn forfeiture() -> Check {
     Ok(cases)
 }
 
-/// Serious harm short of death (#233). What the taker would lose by being stopped and the owner by the taking, as sets of three kinds (goods, a function, life) with every
-/// choice of which count: stopping is at fault if it takes a kind that counts from the taker that the taking wouldn't take from the owner. Counting life alone lets an arm be
-/// broken for an apple, and counting goods changes nothing between two that lose goods. Then a taker that needs something each round, from an owner that keeps what it needs
-/// itself: the owner never goes short, however long it lasts.
-pub(super) fn harm_short_of_death() -> Check {
-    let mut cases = 0;
-    let up_to = |degree: u32| (1u32 << (degree + 1)) - 1;
-    for counts in 0..8u32 {
-        for (t, o) in (0..3).flat_map(|t| (0..3).map(move |o| (t, o))) {
-            cases += 1;
-            let at_fault = counts & up_to(t) & !up_to(o) != 0;
-            if counts == 6 && at_fault != (o < t) {
-                return fail("worse off in what counts", (t, o));
-            }
-            if at_fault && t == 0 {
-                return fail("goods against goods", (counts, o));
-            }
-            // a function for an apple: life alone counts no fault in it, and what counts in both results does
-            if (t, o) == (1, 0) && at_fault != (counts >> 1 & 1 == 1) {
-                return fail("an arm for an apple", counts);
-            }
-        }
-    }
-    for (store, keeps, comes, needs, rounds) in (0..=12u32).flat_map(|s| (0..=6u32).flat_map(move |k| (0..=3u32).flat_map(move |c| (1..=3u32).flat_map(move |n| (1..=12u32).map(move |r| (s, k, c, n, r)))))) {
-        cases += 1;
-        let mut has = store;
-        let mut debt = 0;
-        for _ in 0..rounds {
-            has += comes;
-            if has >= keeps + needs {
-                has -= needs;
-                debt += needs;
-            }
-        }
-        if store >= keeps && has < keeps || has + debt != store + comes * rounds {
-            return fail("the owner goes short", (store, keeps, comes, needs, rounds));
-        }
-    }
-    Ok(cases)
-}
-
 /// When it attacks again (#259): a fault that shows under some of three conditions, and terms that ward some of them. It is let go on the same terms again; on any terms not tried yet, in the worst
 /// order; or on terms that ward every condition it has attacked under. Then what holding and warding cost.
 pub(super) fn again() -> Check {

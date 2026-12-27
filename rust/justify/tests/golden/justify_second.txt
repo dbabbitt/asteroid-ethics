@@ -80,7 +80,6 @@ results proved in Lean, written a second time and tested over small cases
   an equal start, then title                       #212        holds in all 9401 cases
   a norm that can be found                         #213        holds in all 4160 cases
   the duty to rescue                               #214        holds in all 2048 cases
-  bread for the starving                           #215        holds in all 890 cases
   Kant on whose will binds                         #216        holds in all 5467 cases
   forced joining                                   #217        holds in all 1380 cases
   punishment for its own sake                      #218        holds in all 262 cases
@@ -89,7 +88,6 @@ results proved in Lean, written a second time and tested over small cases
   refusing to deal                                 #221        holds in all 3167 cases
   silence is not letting go                        #222        holds in all 22101 cases
   titles whose history is lost                     #223        holds in all 464 cases
-  a winter whose length nobody knows               #224        holds in all 5715 cases
   the only one that would take it                  #225        holds in all 1008 cases
   title, doubt and bread among the rules of force  #226        holds in all 288 cases
   neglect is no act                                #227        holds in all 83968 cases
@@ -98,8 +96,6 @@ results proved in Lean, written a second time and tested over small cases
   can a wrong be superseded                        #230        holds in all 256 cases
   uses, signs and two takers among the rules of force #231        holds in all 768 cases
   the last water hole                              #232        holds in all 67888 cases
-  serious harm short of death                      #233        holds in all 13176 cases
-  need that doesn't end                            #234        holds in all 81120 cases
   the extortionate offer                           #235        holds in all 9702 cases
   need among the rules, and two measures of loss   #236        holds in all 340 cases
   the exception for hunger dropped                 #237        holds in all 525 cases

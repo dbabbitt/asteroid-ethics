@@ -116,7 +116,7 @@ fn readme_counts_match_sources() {
     // sources", "60 results"), so the summaries can't drift apart.
     let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
     let mut docs = vec![("README.md".to_string(), readme.clone())];
-    for sub in ["docs", "docs/justification", "papers"] {
+    for sub in ["docs", "docs/justification", "docs/results", "papers"] {
         for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
             let p = e.unwrap().path();
             let name = format!("{sub}/{}", p.file_name().unwrap().to_string_lossy());
@@ -169,7 +169,7 @@ fn documents_cite_only_what_exists() {
     let lit = read("docs/literature.md");
     let rows: BTreeSet<String> = lit.lines().filter_map(|l| l.strip_prefix("| ")).map(|l| l.split(" |").next().unwrap().to_string()).collect();
     let mut docs: Vec<(String, String)> = vec![("README.md".into(), read("README.md"))];
-    for sub in ["docs", "docs/justification"] {
+    for sub in ["docs", "docs/justification", "docs/results"] {
         for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
             let p = e.unwrap().path();
             if p.extension().is_some_and(|x| x == "md") {
@@ -351,7 +351,7 @@ fn open_questions_are_registered() {
         status.insert(c[0][2..].to_string(), c[3].to_string());
     }
     let mut texts = vec![read("README.md"), read("papers/strategic-rational-agency.md")];
-    for dir in ["docs", "docs/justification"] {
+    for dir in ["docs", "docs/justification", "docs/results"] {
         for e in std::fs::read_dir(format!("{}/../{dir}", env!("CARGO_MANIFEST_DIR"))).unwrap() {
             let p = e.unwrap().path();
             if p.extension().is_some_and(|x| x == "md") {
@@ -450,4 +450,34 @@ fn claim_ids_are_unique() {
         .collect();
     assert!(seen.len() > 700, "{} ids", seen.len());
     assert!(twice.is_empty(), "used twice: {twice:?}");
+}
+
+/// The ledger stays short: what a result says is at most 130 words there, and the rest is in docs/results/. Every link to a full text
+/// leads to one, and every full text has a row that links to it.
+#[test]
+fn the_ledger_is_short_and_its_full_texts_exist() {
+    let ledger = read("docs/premises.md");
+    let mut linked = BTreeSet::new();
+    for row in ledger.lines().filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit())) {
+        let cols: Vec<&str> = row.split(" | ").collect();
+        let n = cols[0].trim_start_matches("| ");
+        let words = cols[1].split_whitespace().count();
+        assert!(words <= 130, "#{n} takes {words} words in the ledger: move its reasoning to docs/results/");
+        if let Some(i) = cols[1].find("](results/") {
+            let to = cols[1][i + 2..].split(')').next().unwrap();
+            assert!(to.ends_with(&format!("#{n}")), "#{n} links to {to}");
+            linked.insert(to.replace('#', " "));
+        }
+    }
+    let mut there = BTreeSet::new();
+    for e in std::fs::read_dir(format!("{}/../docs/results", env!("CARGO_MANIFEST_DIR"))).unwrap() {
+        let p = e.unwrap().path();
+        let name = p.file_name().unwrap().to_string_lossy().to_string();
+        for l in std::fs::read_to_string(&p).unwrap().lines() {
+            if let Some(n) = l.strip_prefix("<a id=\"").and_then(|l| l.strip_suffix("\"></a>")) {
+                there.insert(format!("results/{name} {n}"));
+            }
+        }
+    }
+    assert_eq!(linked, there, "the ledger's links and the full texts differ");
 }

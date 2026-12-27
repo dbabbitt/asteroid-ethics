@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#335). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#335; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 //!
 //! - `goods.rs`: whose a thing is, what a use needs, when it is over, and what a ledger can show;
@@ -35,7 +35,7 @@ fn fail<T: std::fmt::Debug>(what: &str, case: T) -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 200] = [
+    let checks: [(&str, &str, fn() -> Check); 196] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -115,7 +115,6 @@ pub fn report() -> String {
         ("an equal start, then title", "#212", equal_start),
         ("a norm that can be found", "#213", can_be_found),
         ("the duty to rescue", "#214", duty_to_help),
-        ("bread for the starving", "#215", starving),
         ("Kant on whose will binds", "#216", kants_state),
         ("forced joining", "#217", forced_joining),
         ("punishment for its own sake", "#218", punishing),
@@ -124,7 +123,6 @@ pub fn report() -> String {
         ("refusing to deal", "#221", refusing),
         ("silence is not letting go", "#222", silent_owner),
         ("titles whose history is lost", "#223", lost_history),
-        ("a winter whose length nobody knows", "#224", unknown_winter),
         ("the only one that would take it", "#225", only_taker),
         ("title, doubt and bread among the rules of force", "#226", things_together),
         ("neglect is no act", "#227", neglected),
@@ -133,8 +131,6 @@ pub fn report() -> String {
         ("can a wrong be superseded", "#230", superseded),
         ("uses, signs and two takers among the rules of force", "#231", uses_together),
         ("the last water hole", "#232", water_hole),
-        ("serious harm short of death", "#233", harm_short_of_death),
-        ("need that doesn't end", "#234", need_without_end),
         ("the extortionate offer", "#235", extortionate_offer),
         ("need among the rules, and two measures of loss", "#236", need_together),
         ("the exception for hunger dropped", "#237", hunger_dropped),
