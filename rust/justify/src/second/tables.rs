@@ -5293,3 +5293,51 @@ pub(super) fn unseen() -> Check {
     }
     Ok(cases)
 }
+
+/// Exceptions and what they rest on (#359): docs/exceptions.md is read. Each ground named there is a premise, a result, another exception, or a decision of the author's; none is the rule that the exception breaks; and going from ground to ground never comes back.
+pub(super) fn exceptions() -> Check {
+    const PAGE: &str = include_str!("../../../../docs/exceptions.md");
+    let mut rows: Vec<(String, String, Vec<String>, String)> = vec![];
+    for line in PAGE.lines().filter(|l| l.starts_with("| X")) {
+        let c: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
+        if c.len() != 5 {
+            return fail("a row of five", line);
+        }
+        let rule = c[1].split(':').next().unwrap_or("").to_string();
+        rows.push((c[0].to_string(), rule, c[3].split(", ").map(String::from).collect(), c[4].to_string()));
+    }
+    let find = |x: &str| rows.iter().find(|r| r.0 == x);
+    // whether everything below ends, and whether a decision is among what it ends in
+    fn down(x: &str, find: &dyn Fn(&str) -> Option<Vec<String>>, seen: &mut Vec<String>) -> Result<bool, String> {
+        if seen.iter().any(|s| s == x) {
+            return Err(format!("{x} comes back to itself"));
+        }
+        let Some(grounds) = find(x) else { return Err(format!("{x} isn't in the list")) };
+        seen.push(x.to_string());
+        let mut decided = false;
+        for g in &grounds {
+            decided |= match g.as_bytes()[0] {
+                b'X' => down(g, find, seen)?,
+                b'R' | b'C' | b'#' => false,
+                _ if g == "author" => true,
+                _ => return Err(format!("{x} rests on {g}")),
+            };
+        }
+        seen.pop();
+        Ok(decided)
+    }
+    let grounds = |x: &str| find(x).map(|r| r.2.clone());
+    for (x, rule, rests, kind) in &rows {
+        if rests.contains(rule) {
+            return fail("an exception that rests on the rule it breaks", x);
+        }
+        match down(x, &grounds, &mut vec![]) {
+            Ok(decided) if (kind == "decided") == decided => {}
+            other => return fail("what it rests on", (x, kind, other)),
+        }
+    }
+    if rows.len() < 17 {
+        return fail("exceptions are missing", rows.len());
+    }
+    Ok(rows.len() as u64)
+}

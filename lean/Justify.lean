@@ -24806,3 +24806,33 @@ theorem one_left_anyway (seen hidden need : Nat) : (seen - need) + (need - (need
 theorem as_shown (sent shown binds : Prop) (whose : binds → sent) (seen : binds → shown) (else_binds : sent → shown → binds) : binds ↔ sent ∧ shown := ⟨fun b => ⟨whose b, seen b⟩, fun h => else_binds h.1 h.2⟩
 
 end AE.Unseen
+
+namespace AE.Exceptions
+
+/-- **"Without exception" is cheap to say**: whatever the verdicts are, one rule has them all, with no exception in its words. So the form of a rule shows nothing; what its limits rest on does. -/
+theorem fits_anything {Case : Type} (verdict : Case → Prop) : ∃ rule : Case → Prop, ∀ c, rule c ↔ verdict c := ⟨verdict, fun _ => Iff.rfl⟩
+
+/-- Going from a reason to what it rests on, any number of times. -/
+inductive Down {Reason : Type} (rests : Reason → Reason → Prop) : Reason → Reason → Prop
+  | here (a) : Down rests a a
+  | step {a b c} : rests a b → Down rests b c → Down rests a c
+
+/-- **Grounds that come to an end**: if whatever a reason rests on was settled before it, then going down from any reason one reaches something that rests on nothing further: a premise, a convention, or a bare decision. -/
+theorem ends {Reason : Type} (rests : Reason → Reason → Prop) (when : Reason → Nat) (before : ∀ a b, rests a b → when b < when a) : ∀ a, ∃ b, Down rests a b ∧ ∀ c, ¬ rests b c := by
+  have go : ∀ n a, when a < n → ∃ b, Down rests a b ∧ ∀ c, ¬ rests b c := by
+    intro n
+    induction n with
+    | zero => intro a h; omega
+    | succ n ih =>
+      intro a h
+      by_cases e : ∃ b, rests a b
+      · obtain ⟨b, r⟩ := e
+        obtain ⟨c, d, l⟩ := ih b (by have := before a b r; omega)
+        exact ⟨c, .step r d, l⟩
+      · exact ⟨a, .here a, fun c r => e ⟨c, r⟩⟩
+  exact fun a => go (when a + 1) a (by omega)
+
+/-- **A test that has decided beforehand**: let a rule be at fault wherever a harm isn't prevented that only making somebody act would prevent. Then with one such case every rule that makes nobody act is at fault, whatever speaks for it. -/
+theorem counted_beforehand {Case : Type} (harm made_to_act fault : Case → Prop) (count : ∀ c, harm c → ¬ made_to_act c → fault c) (c : Case) (one : harm c) (nobody : ∀ c, ¬ made_to_act c) : ∃ c, fault c := ⟨c, count c one (nobody c)⟩
+
+end AE.Exceptions
