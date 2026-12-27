@@ -218,7 +218,6 @@ def AE.stands : ∀ {R : Type} (x : R) (h : AE.Hist R), AE.stands x h = (AE.hold
 def AE.track : ∀ {R K : Type} (k : K) (h : List (K → AE.Holder R)), AE.track k h = List.map (fun (f : K → AE.Holder R) => f k) h
 theorem AE.Able.kept_out : ∀ {R T : Type} (uses : R → T → Prop) (act : T → Prop) (p : R), (∀ (t : T), act t → ¬uses p t) → ¬AE.Able.Takes uses act p
 theorem AE.Aboard.put_out_only : ∀ (f : Bool → Bool → Bool → Bool), AE.Aboard.Fair f → ∀ (leave livable danger : Bool), f leave livable danger = (danger || !leave && livable)
-theorem AE.Adrift.mended : ∀ {W : Type} (possible : W → Prop) (without left : W → Nat) (enter out : Prop), (enter ↔ out) → (out ↔ ∀ (w : W), possible w → AE.Dropped.loss (without w) (left w) = 0) → (enter ↔ ∀ (w : W), possible w → without w ≤ left w)
 theorem AE.Aided.doubt_only_undoes : ∀ (s : AE.Aided.Case) (f : AE.Together.Force), s.is = AE.Together.When.unsure → AE.Aided.lets s f = true → s.on ≠ AE.Aided.On.person ∧ AE.Together.takes f = 0 ∧ 0 < s.stake ∧ s.clear = true ∧ s.milder = false ∧ s.barred = false
 theorem AE.Arrive.ruined : ∃ (own : Bool → Option Bool), ∃ (x : Bool), own x = some x ∧ (∀ (p : Bool), own p ≠ none) ∧ ∀ (p : Bool), AE.Arrive.step own (AE.Arrive.Ev.ruin x) p ≠ some x
 theorem AE.AsMany.refused_before_and_after : ∀ (may : Nat → Prop) (begins goes_on : Nat), begins = goes_on → ¬may begins → ¬may goes_on
@@ -314,6 +313,9 @@ theorem AE.Part.no_part_alone : ∀ {R K : Type} (may : R → K → Prop) (acts 
 theorem AE.Proof.degree_fails : ∀ (k m : Nat), k < m → (∀ (x : Nat), x < m → k ≤ AE.Proof.count (fun (w : Nat) => w != x) m) ∧ ∀ (w : Nat), w < m → ∃ (x : Nat), x < m ∧ (w != x) = false
 theorem AE.Proof.one_standard : ∀ {W : Type} (could g made : W → Prop) (P : Prop), AE.Proof.Standard could g made P → (P ↔ (∀ (w : W), could w → g w ∨ made w) ∧ ∃ (w : W), could w ∧ g w)
 theorem AE.Punish.both_only_if : ∀ {C : Type} (crime right toStop : C → Prop), (∀ (c : C), crime c → right c) → (∀ (c : C), right c → toStop c) → ∀ (c : C), crime c → toStop c
+theorem AE.PutOut.as_good_as_dead : ∀ (without : Nat), without = 0 → ∀ (left : Nat), without ≤ left
+theorem AE.PutOut.leave_off : ∀ (idle told : Nat), told = idle → ¬told < idle
+theorem AE.PutOut.put_out_heard : ∀ (needs noWorse taker sooner other put : Prop), (¬needs → ¬put) → (¬noWorse → ¬put) → (taker → ¬put) → (sooner → ¬other → ¬put) → (needs → noWorse → ¬taker → ¬sooner ∨ other → put) → (put ↔ needs ∧ noWorse ∧ ¬taker ∧ (¬sooner ∨ other))
 theorem AE.Quiet.only_word : ∀ (moves : Bool → Bool → Bool → Prop), (∀ (s g : Bool), moves true s g ↔ moves false s g) → (∀ (s : Bool), ¬moves false s false) → (∀ (s : Bool), moves false s true) → ∀ (t s g : Bool), moves t s g ↔ g = true
 theorem AE.Raised.justified_to_nobody : ∀ {N P U O : Type} (allows : N → U → Prop) (means : P → U → Prop) (n : N) (raises answered : P → O → Prop) (ob : P → O), (∀ (q p : P), answered q (ob p) → AE.Form.permitsAct allows n (means p)) → (∀ (q p : P), raises q (ob p)) → ¬AE.Form.passesT allows means n → ∀ (q : P), ¬AE.Raised.JustTo raises answered q
 theorem AE.Raised.still_used : ∃ (allows : Unit → Bool → Prop), ∃ (means : Bool → Bool → Prop), ∃ (raises : Bool → Bool → Prop), ∃ (answered : Bool → Bool → Prop), ∃ (usedOn : Bool → Prop), (∀ (q p : Bool), raises q p) ∧ (∀ (q p : Bool), answered q p → AE.Form.permitsAct allows () (means p)) ∧ (∀ (q : Bool), ¬AE.Raised.JustTo raises answered q) ∧ ∀ (p : Bool), usedOn p
