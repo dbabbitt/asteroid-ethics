@@ -1,10 +1,11 @@
 //! Studies built on the engine (docs/kernel.md §9). Each returns its text; `ae variation NAME` prints it.
 
+use crate::burdens::{Burdens, Reading};
 use crate::ctx::{bit, Ctx, DEFER};
 use crate::drones::{Custodians, Custody, Drones};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Showing, Killer, Burdens, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
+use crate::params::{Showing, Killer, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
@@ -77,9 +78,9 @@ pub fn world() -> String {
         ("strike first, each round", Params { preempt: Preempt::Always, ..base }, 3),
         ("prepared, a slip", Params { prepared: true, slips: 1, ..base }, 3),
         ("  + strike the armed", Params { prepared: true, slips: 1, preempt: Preempt::Armed, ..base }, 3),
-        ("burdens, instrument", Params { burdens: Burdens::Instrument, ..base }, 3),
-        ("burdens, contact", Params { burdens: Burdens::Contact, ..base }, 3),
-        ("  + spreading", Params { burdens: Burdens::Contact, spread: true, ..base }, 3),
+        ("burdens, instrument", Params { burdens: Burdens { reading: Reading::Instrument, spread: false }, ..base }, 3),
+        ("burdens, contact", Params { burdens: Burdens { reading: Reading::Contact, spread: false }, ..base }, 3),
+        ("  + spreading", Params { burdens: Burdens { reading: Reading::Contact, spread: true }, ..base }, 3),
         ("strength: D at joint strength - 2", Params { strength: 2, ..base }, 3),
         ("  D at joint strength - 1", Params { strength: 3, ..base }, 3),
     ];

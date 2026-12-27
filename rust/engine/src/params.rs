@@ -2,6 +2,7 @@
 //! `&Ctx`. The kernel itself is fixed (docs/kernel.md §3–§6); these are properties of the world and the
 //! prudence checks that can be switched off to show what they protect.
 
+use crate::burdens::Burdens;
 use crate::drones::Drones;
 
 pub type Unit = u8; // F1..Fn are 0..nf-1, the Ds are nf..nf+nd-1
@@ -118,29 +119,6 @@ impl Defence {
             Defence::Choice => "choice",
             Defence::Hired => "hired",
         }
-    }
-}
-
-/// Burdens (docs/kernel.md §9.12, justification.md §3): a D may pass a hazard to a functional unit, which
-/// then can't propose for a round.
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum Burdens {
-    Off,
-    /// an imposed burden is its imposer's aggression (R14), and is handed back to it: it can't propose for a round, and its
-    /// victim can
-    Instrument,
-    /// it uses nothing of the receiver's: nobody answers for it
-    Contact,
-}
-
-impl Burdens {
-    pub fn parse(s: &str) -> Option<Burdens> {
-        Some(match s {
-            "off" => Burdens::Off,
-            "instrument" => Burdens::Instrument,
-            "contact" => Burdens::Contact,
-            _ => return None,
-        })
     }
 }
 
@@ -291,10 +269,8 @@ pub struct Params {
     /// that nothing has proven an aggressor, in the first round or in every round. The engine classifies each
     /// such strike as the striker's aggression; the world measures what it costs
     pub preempt: Preempt,
-    /// a D may impose a burden on a functional unit (off, instrument, contact)
+    /// burdens a D may impose: two settings with a module of their own
     pub burdens: Burdens,
-    /// an imposed burden is not contained: each round it passes to the next functional unit (no one's act)
-    pub spread: bool,
     /// strength (issue 005, #46): 0 off; else each D starts with this strength, each functional unit has 2 (its
     /// body and a good), and a taking not yet answered moves one from its victim to the D. Enforcement against a
     /// D works only if its enforcers together are at least as strong
@@ -340,7 +316,7 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drones: Drones::NONE, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::NONE, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drones: Drones::NONE, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
     }
 }
 
@@ -370,8 +346,7 @@ impl Params {
                 "--surcharge" => p.surcharge = on(&val(&mut i)),
                 "--disguise" => p.disguise = Disguise::parse(&val(&mut i)).expect("disguise: off speech author"),
                 "--staged" => p.staged = on(&val(&mut i)),
-                "--burdens" => p.burdens = Burdens::parse(&val(&mut i)).expect("burdens: off instrument contact"),
-                "--spread" => p.spread = on(&val(&mut i)),
+                o if Burdens::OPTIONS.contains(&o) => p.burdens.set(o, &val(&mut i)),
                 "--strength" => p.strength = val(&mut i).parse().unwrap(),
                 "--delay" => p.delay = on(&val(&mut i)),
                 "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always armed may"),

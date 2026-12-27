@@ -8,6 +8,7 @@
 //! - `state`: `State`, moves, labels.
 //! - `engine`: one round.
 //! - `drones`: robots that can't argue yet, and the owners that robots act for; all their settings, and what follows from them.
+//! - `burdens`: hazards passed to another, and what follows from them.
 //! - `outcome`: typed conclusions (`Outcome`) and their wording.
 //! - `justice`: the properties every step must have.
 //! - `search`: exact counting, closure over all horizons, traces, report text.
@@ -20,6 +21,7 @@ pub mod grammar;
 pub mod ctx;
 pub mod state;
 pub mod engine;
+pub mod burdens;
 pub mod drones;
 pub mod outcome;
 pub mod justice;

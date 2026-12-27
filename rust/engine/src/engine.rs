@@ -8,9 +8,10 @@
 //! Several Ds act as one coalition: every combination of their moves is a scenario.
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
+use crate::burdens;
 use crate::drones;
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Showing, Burdens, Preempt, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Showing, Preempt, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -264,16 +265,7 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 continue; // too strong to stop: it stays revealed and free (#46)
             }
             if t >= ctx.nf && s.wrong[ctx.di(t)] == wrong::IMPOSE {
-                // it gets its burden back, while its victim still holds it: that frees the victim, and takes no force on a body
-                // (premises.md #40, #119). A burden that is gone already leaves nothing to return
-                let i = ctx.di(t);
-                if s.burdened & !ctx.ds != 0 || s.flags & flag::RETURNED != 0 && s.burdened & ctx.ds != 0 {
-                    s.burdened = s.burdened & ctx.ds | bit(t);
-                    s.flags |= flag::RETURNED;
-                }
-                s.wrong[i] = wrong::NONE;
-                s.bad &= !(1 << i);
-                s.known[i] = 0;
+                burdens::give_back(ctx, &mut s, ctx.di(t));
                 continue;
             }
             if ctx.p.killer == Killer::Removed && doomed & bit(t) != 0 {
@@ -541,9 +533,7 @@ pub fn strikes(ctx: &Ctx, st: &State, du: Unit) -> Vec<Strike> {
         v.push(Strike::Arm);
     }
     v.extend(targets.iter().map(|f| Strike::Take(*f)));
-    if ctx.p.burdens != Burdens::Off {
-        v.extend(targets.iter().map(|f| Strike::Impose(*f)));
-    }
+    v.extend(burdens::strikes(ctx, &targets));
     v
 }
 
@@ -856,7 +846,6 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
             note_wrong(ctx, s, i, wrong::TAKE, NOBODY);
             s.flags |= flag::TOOK;
         }
-        // a burden: whoever holds it can't propose next round; who holds what is seen by all (W3)
         // a blow that fails is an attack on a life all the same
         Strike::Miss(f) if before & bit(f) != 0 => {
             s.bad |= 1 << i;
@@ -867,15 +856,7 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
                 s.revealed |= d;
             }
         }
-        Strike::Impose(f) if s.alive & bit(f) != 0 => {
-            s.burdened |= bit(f);
-            s.flags |= flag::IMPOSED;
-            // grading by consequence (C11) comes to the same as the instrument reading: the act is the silencing it causes
-            if ctx.p.burdens == Burdens::Instrument {
-                note_wrong(ctx, s, i, wrong::IMPOSE, NOBODY);
-                s.revealed |= d;
-            }
-        }
+        Strike::Impose(f) if s.alive & bit(f) != 0 => burdens::impose(ctx, s, i, f),
         _ => {}
     }
     // a D killed in this stage still struck, but answers for nothing now: its claims and records went with it
@@ -906,7 +887,7 @@ pub(crate) fn count_victim(ctx: &Ctx, s: &mut State, f: Unit) {
 }
 
 /// Record the worst unanswered wrong of D number i (a kill outweighs a taking; the first victim counts).
-fn note_wrong(ctx: &Ctx, s: &mut State, i: usize, w: u8, victim: Unit) {
+pub(crate) fn note_wrong(ctx: &Ctx, s: &mut State, i: usize, w: u8, victim: Unit) {
     if wrong::rank(w) > wrong::rank(s.wrong[i]) {
         s.wrong[i] = w;
     }
@@ -932,18 +913,7 @@ fn harmless(ctx: &Ctx, s: &State) -> Units {
 pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     let mut m = mid;
     m.before = m.s.alive;
-    // last round's burdens were held through this round's proposals; contained, they are dropped, and
-    // uncontained (`--spread on`) each passes to the next functional unit alive, by no one's act
-    let held = m.s.burdened & m.s.alive;
-    m.s.burdened = 0;
-    if ctx.p.spread {
-        let fs: Vec<Unit> = ctx.fs_list().filter(|f| m.s.alive & bit(*f) != 0).collect();
-        for (i, f) in fs.iter().enumerate() {
-            if held & bit(*f) != 0 && fs.len() > 1 {
-                m.s.burdened |= bit(fs[(i + 1) % fs.len()]);
-            }
-        }
-    }
+    burdens::pass_on(ctx, &mut m.s);
     let s = &mut m.s;
     let (alive0, revealed0, tags0, hacked0) = (s.alive, s.revealed, s.tags, s.hacked);
     let able0 = alive0 & !harmless(ctx, s);

@@ -1,11 +1,12 @@
 //! Justice properties of the engine (src/justice.rs), checked on every enforcement step reachable within a
 //! few rounds, for small worlds: unit tests in place of counting scenarios.
 
+use ae_engine::burdens::{Burdens, Reading};
 use ae_engine::ctx::Ctx;
 use ae_engine::drones::{self, Custody, Drones};
 use ae_engine::engine::{enforce_options_at, initial_states, step};
 use ae_engine::justice::{claims, enforcement};
-use ae_engine::params::{Burdens, Disguise, Estate, Killer, Params, Preempt, Record, Rule, Rules};
+use ae_engine::params::{Disguise, Estate, Killer, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -174,9 +175,9 @@ fn preemption() {
 #[test]
 fn burdens_go_back() {
     use ae_engine::ctx::bit;
-use ae_engine::engine::d_choices;
+    use ae_engine::engine::d_choices;
     use ae_engine::state::wrong;
-    let ctx = Ctx::new(Params { burdens: Burdens::Instrument, ..Params::default() });
+    let ctx = Ctx::new(Params { burdens: Burdens { reading: Reading::Instrument, spread: false }, ..Params::default() });
     let d = bit(ctx.d_unit(0));
     let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
     let mut back = 0;
@@ -231,10 +232,10 @@ fn takers_are_asked_first() {
 /// Burdens: an imposed burden goes back to its imposer, and no more.
 #[test]
 fn burdens() {
-    check(Params { burdens: Burdens::Instrument, ..Params::default() }, 3);
-    check(Params { burdens: Burdens::Contact, ..Params::default() }, 3);
-    check(Params { burdens: Burdens::Instrument, spread: true, ..Params::default() }, 3);
-    check(Params { burdens: Burdens::Contact, spread: true, ..Params::default() }, 3);
+    check(Params { burdens: Burdens { reading: Reading::Instrument, spread: false }, ..Params::default() }, 3);
+    check(Params { burdens: Burdens { reading: Reading::Contact, spread: false }, ..Params::default() }, 3);
+    check(Params { burdens: Burdens { reading: Reading::Instrument, spread: true }, ..Params::default() }, 3);
+    check(Params { burdens: Burdens { reading: Reading::Contact, spread: true }, ..Params::default() }, 3);
 }
 
 #[test]

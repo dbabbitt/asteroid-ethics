@@ -820,7 +820,7 @@ impl Builder<'_> {
                 _ => {}
             }
         }
-        if ctx.p.spread && before.burdened & before.alive != 0 {
+        if ctx.p.burdens.spread && before.burdened & before.alive != 0 {
             let to = after.burdened & !struck & !mv.iter().fold(0, |m, x| if let Strike::Impose(v) = x.strike { m | bit(v) } else { m });
             if to != 0 {
                 self.beat(format!("the tailings on {} slide on to {}: nobody's act", self.names(before.burdened & before.alive), self.names(to)));
@@ -2206,13 +2206,13 @@ fn card(p: &Params) -> Vec<String> {
     if p.late {
         v.push(if p.admission { "rogues land when they like, and have to be admitted" } else { "rogues land when they like" }.into());
     }
-    match p.burdens {
-        crate::params::Burdens::Off => {}
-        crate::params::Burdens::Instrument => v.push("dumping tailings on a miner is an aggression".into()),
-        crate::params::Burdens::Contact => v.push("dumping tailings on a miner is nobody's wrong".into()),
+    match p.burdens.reading {
+        crate::burdens::Reading::Off => {}
+        crate::burdens::Reading::Instrument => v.push("dumping tailings on a miner is an aggression".into()),
+        crate::burdens::Reading::Contact => v.push("dumping tailings on a miner is nobody's wrong".into()),
     }
     let more = [
-        (p.spread, "tailings slide on"),
+        (p.burdens.spread, "tailings slide on"),
         (p.ostracism, "whoever is accused is shunned, proven or not"),
         (p.staged, "one miner at a time adopts what is new"),
         (p.blows, "a blow may fail"),
