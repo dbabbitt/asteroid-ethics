@@ -3992,3 +3992,101 @@ pub(super) fn loaf_and_debts() -> Check {
     }
     Ok(cases)
 }
+
+/// #340: when is a right to pass let go? First, one that walked a path, over every six rounds of what may be seen of it: it walks, does nothing there,
+/// leaves a mark, is locked up by another's wrong, gives the word that it is done, or dies. Five answers to when others may close the path on it.
+/// Then, whether "there is another way round" is a reply: four ways over the land of two owners, every order of closing them.
+pub(super) fn letting_go() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Ev {
+        Walks,
+        Idle,
+        Marks,
+        Held,
+        Word,
+        Dies,
+    }
+    const EV: [Ev; 6] = [Ev::Walks, Ev::Idle, Ev::Marks, Ev::Held, Ev::Word, Ev::Dies];
+    // may others close the path after what was seen? (`h` starts with a walk)
+    let at_once = |h: &[Ev]| *h.last().unwrap() != Ev::Walks;
+    let term = |h: &[Ev], n: usize| h.iter().rev().take_while(|e| !matches!(e, Ev::Walks | Ev::Marks)).count() >= n;
+    let unmarked = |h: &[Ev]| at_once(h) && !h.iter().rev().take_while(|e| **e != Ev::Walks).any(|e| *e == Ev::Marks);
+    let word = |h: &[Ev]| h.iter().rev().find(|e| matches!(e, Ev::Walks | Ev::Word | Ev::Dies)).is_some_and(|e| *e != Ev::Walks);
+    let never = |_: &[Ev]| false;
+    let rules: [(&str, &dyn Fn(&[Ev]) -> bool); 5] = [("at once", &at_once), ("after two rounds", &|h| term(h, 2)), ("unless marked", &unmarked), ("by a word", &word), ("never", &never)];
+    // cut: somebody that comes back, having given no word; undone: a wrong ended it; stuck: given up, or nobody left, and still closed to others
+    let mut faults = [[0u32; 3]; 5];
+    let mut cases = 0u64;
+    for code in 0..6usize.pow(6) {
+        let mut h = vec![Ev::Walks];
+        let mut c = code;
+        for _ in 0..6 {
+            h.push(EV[c % 6]);
+            c /= 6;
+        }
+        if h.iter().position(|e| *e == Ev::Dies).is_some_and(|i| h[i..].iter().any(|e| *e != Ev::Dies)) {
+            continue; // the dead do nothing more
+        }
+        cases += 1;
+        for (r, (_, open)) in rules.iter().enumerate() {
+            // up to t, with a walk at t and no word since the last one
+            let cut = (2..h.len()).any(|t| h[t] == Ev::Walks && !word(&h[..t]) && open(&h[..t]));
+            // the same with doing nothing in place of being held, and then with walking: a wrong must take nothing that it could have had
+            let undone = (1..h.len()).any(|t| {
+                let free: Vec<Ev> = h[..=t].iter().map(|e| if *e == Ev::Held { Ev::Walks } else { *e }).collect();
+                h[t] == Ev::Held && !word(&h[..=t]) && open(&h[..=t]) && !open(&free)
+            });
+            let stuck = (1..h.len()).any(|t| word(&h[..=t]) && !open(&h[..=t]));
+            faults[r][0] += u32::from(cut);
+            faults[r][1] += u32::from(undone);
+            faults[r][2] += u32::from(stuck);
+        }
+    }
+    for (r, f) in faults.iter().enumerate() {
+        if (r == 3) != (*f == [0, 0, 0]) {
+            return fail("only the word", (rules[r].0, f));
+        }
+    }
+    // four ways, each over the land of one of two owners; which of them somebody walked; every order in which the owners try to close them
+    // exact: a way walked stays; any: it may be closed while any other is open; own: while another over the same owner's land is
+    let (mut refused, mut stranded, mut bound) = ([0u32; 3], [0u32; 3], [0u32; 3]);
+    let orders: Vec<Vec<usize>> = (0..256usize).map(|c| (0..4).map(|i| c >> (2 * i) & 3).collect::<Vec<_>>()).filter(|o| (0..4).all(|w| o.contains(&w))).collect();
+    for land in 0..16u32 {
+        for walked in 1..16u32 {
+            for order in &orders {
+                cases += 1;
+                for r in 0..3 {
+                    let mut op = 15u32;
+                    let same = |w: usize| if land >> w & 1 == 1 { land } else { 15 & !land };
+                    let may = |op: u32, w: usize| {
+                        let others = op & !(1 << w);
+                        match r {
+                            0 => walked >> w & 1 == 0,
+                            1 => others != 0,
+                            // an owner that nobody walked over owes no way
+                            _ => walked & same(w) == 0 || others & same(w) != 0,
+                        }
+                    };
+                    for &w in order {
+                        // would it have been free to, had the other owner done nothing?
+                        if !may(op, w) {
+                            refused[r] += 1;
+                            bound[r] += u32::from(may(op | 15 & !same(w), w));
+                        } else {
+                            op &= !(1 << w);
+                        }
+                    }
+                    // over the land of each owner that it had walked over, is there a way still?
+                    stranded[r] += u32::from([land, 15 & !land].iter().any(|l| walked & l != 0 && op & l == 0));
+                }
+            }
+        }
+    }
+    if stranded[0] + stranded[2] + bound[0] + bound[2] != 0 || stranded[1] == 0 || bound[1] == 0 || refused[2] >= refused[0] {
+        return fail("only over one's own land", (refused, stranded, bound));
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{faults:?} refused {refused:?} stranded {stranded:?} bound {bound:?}");
+    }
+    Ok(cases)
+}

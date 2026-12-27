@@ -24390,3 +24390,49 @@ theorem runs_down (comes_to : Nat → Prop) (goes_on : ∀ n, comes_to (n + 1) �
   | n + 1, h => runs_down comes_to goes_on n (goes_on n h)
 
 end AE.LoafAndDebts
+
+namespace AE.LettingGo
+
+variable {W O : Type}
+
+/-- Close the way `w`. -/
+def close (op : W → Prop) (w : W) : W → Prop := fun v => op v ∧ v ≠ w
+
+/-- "There is another way round", whoever has the land it goes over. -/
+def anyRound (op : W → Prop) (w : W) : Prop := ∃ v, v ≠ w ∧ op v
+
+/-- "There is another way round, over my own land." -/
+def ownRound (owner : W → O) (op : W → Prop) (w : W) : Prop := ∃ v, v ≠ w ∧ owner v = owner w ∧ op v
+
+/-- **Pointing to another's land binds that other**: let two ways be open, each over the land of another owner. Each may be closed. Once the first is, the second may not, though its owner did nothing. -/
+theorem binds_neighbour : anyRound (fun _ : Bool => True) true ∧ ¬ anyRound (close (fun _ : Bool => True) false) true := by
+  constructor
+  · exact ⟨false, by simp, trivial⟩
+  · rintro ⟨v, n, _, c⟩; cases v <;> simp_all
+
+/-- Whether an owner may close a way by pointing to its own land turns on nothing that others do with theirs. -/
+theorem own_affair (owner : W → O) (op op' : W → Prop) (w : W) (same : ∀ v, owner v = owner w → (op v ↔ op' v)) : ownRound owner op w ↔ ownRound owner op' w :=
+  ⟨fun ⟨v, n, o, h⟩ => ⟨v, n, o, (same v o).1 h⟩, fun ⟨v, n, o, h⟩ => ⟨v, n, o, (same v o).2 h⟩⟩
+
+/-- Ways closed one after the other, each when its owner had another open over its own land. -/
+inductive Closed (owner : W → O) (start : W → Prop) : (W → Prop) → Prop
+  | start : Closed owner start start
+  | next {op} (w : W) : Closed owner start op → ownRound owner op w → Closed owner start (close op w)
+
+/-- **Whoever kept a way still has one**: however many are closed so, and in whatever order, over the land of each owner that a way led over there is one still. -/
+theorem still_across (owner : W → O) (start op : W → Prop) (c : Closed owner start op) (w : W) (had : start w) : ∃ v, owner v = owner w ∧ op v := by
+  induction c with
+  | start => exact ⟨w, rfl, had⟩
+  | next x _ round ih =>
+    obtain ⟨v, o, h⟩ := ih
+    by_cases e : v = x
+    · subst e
+      obtain ⟨u, n, o', h'⟩ := round
+      exact ⟨u, o'.trans o, h', n⟩
+    · exact ⟨v, o, h, e⟩
+
+/-- Let whoever walked a way, and nobody else, have a right to walk it, until it gives the word. Then somebody that means to close it needs the word of each that walked, and of nobody else. -/
+theorem whom_to_ask {R : Type} (walked word stands : R → Prop) (rule : ∀ x, stands x ↔ walked x ∧ ¬ word x) : (∀ x, ¬ stands x) ↔ ∀ x, walked x → word x :=
+  ⟨fun n x k => Classical.byContradiction fun m => n x ((rule x).2 ⟨k, m⟩), fun a x s => ((rule x).1 s).2 (a x ((rule x).1 s).1)⟩
+
+end AE.LettingGo
