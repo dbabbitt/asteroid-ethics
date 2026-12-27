@@ -347,6 +347,7 @@ tool is `ae`.
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
 | [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |
+| [`docs/exceptions.md`](docs/exceptions.md) | what to ask before an exception is made, and what each one rests on |
 | [`docs/if-it-works.md`](docs/if-it-works.md) | speculation, kept apart: what could follow if the project reached its goal, early or late, for good and ill |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
