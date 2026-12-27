@@ -597,7 +597,7 @@ characterisation and persistence, #1–#4, #32–#33, among others) don't use th
 | #337 | several creditors, and a victim in want | nothing after the act | what the debtor needs is set aside once, the rest goes in turn; the last goes to a victim in want by the wrong | nothing | as R7″ |
 | #338 | walls and debts | nothing after the act; what it finds of walls stands | the loss, but not the debtor's last (#326) | nothing | as R7″ |
 | #339 | the last thing, beside the older rules on debts | nothing after the act | a doer's last loaf to one in want by its wrong; never its body, its place or its drone's food | nothing | as R7″ |
-| #343 | whether a last loaf that was given stays with whoever lives on it, as it would with the debtor | R7 | R7″ | R7‴ | R7′ |
+| #343 | a last loaf that the debtor gave away | nothing after the act | what the receiver needs stays with it wherever the debtor would keep it (*proposed*) | nothing | as R7″ |
 
 So the headline results don't depend on the duration: self-ownership, possession, the characterisation,
 persistence and the refutation of excess force hold under every reading. What does depend on it is force
