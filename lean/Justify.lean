@@ -24533,3 +24533,23 @@ theorem very_last (keep : Nat) : keep - (keep - 0) = 0 := by omega
 theorem no_stranger_could {Says : Type} (stranger opens : Says → Prop) (rule : ∀ s, stranger s → ¬ opens s) : ∀ s, opens s → ¬ stranger s := fun s o t => rule s t o
 
 end AE.ThreeBeside
+
+namespace AE.WhoBegan
+
+/-- **Whoever comes late can't be sure who began**: if two ways things may have been, that look alike to it, have different ones that began, and it may kill only one that surely did, it may kill neither. The one that was there may still know. -/
+theorem late_may_kill_none {W R : Type} (late there : W → Prop) (began : W → R) (may : (W → Prop) → R → Prop) (rule : ∀ k r, may k r ↔ ∀ w, k w → began w = r) (v w : W) (lv : late v) (lw : late w)
+    (ne : began v ≠ began w) (r : R) (knows : ∀ u, there u → began u = r) : (∀ x, ¬ may late x) ∧ may there r :=
+  ⟨fun x m => ne ((((rule late x).1 m) v lv).trans (((rule late x).1 m) w lw).symm), (rule there r).2 knows⟩
+
+/-- **To strike one that has stopped is a wrong, whoever began**: a blow is right only if it answers an attack that goes on. Then who began needn't be known. -/
+theorem stopped_is_stopped {W : Type} (late goesOn right : W → Prop) (answers : ∀ w, right w → goesOn w) (seen : ∀ w, late w → ¬ goesOn w) : ∀ w, late w → ¬ right w := fun w l r => seen w l (answers w r)
+
+/-- **Holding both**: if holding one that is struck by the other, while that one is held as well, leaves it no worse in what counts, then to hold both harms neither, whichever began. -/
+theorem both_alike {W : Type} (late : W → Prop) (alone held : W → Bool → Nat) (stops : ∀ w, late w → ∀ x, held w x ≤ alone w x) (w : W) (l : late w) : ∀ x, held w x ≤ alone w x := stops w l
+
+/-- **What would be gone before its owner could have it**: if in every way things may be the thing is worth nothing by the time the owner could come, using it up leaves the owner no worse. If in one it would still be worth something, it does. -/
+theorem gone_anyway {W : Type} (poss : W → Prop) (worth back : W → Nat → Nat) (comes : W → Nat) (used : ∀ w t, back w t = 0) :
+    (∀ w, poss w → worth w (comes w) ≤ back w (comes w)) ↔ ∀ w, poss w → worth w (comes w) = 0 :=
+  ⟨fun h w p => by have := h w p; rw [used] at this; omega, fun h w p => by rw [h w p]; omega⟩
+
+end AE.WhoBegan

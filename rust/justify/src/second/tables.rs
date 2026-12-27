@@ -4460,3 +4460,68 @@ pub(super) fn three_beside() -> Check {
     }
     Ok(cases)
 }
+
+/// Who began (#346)? Two robots, five rounds, in each of which either strikes or doesn't. A blow is right if it answers one that the other struck the round before, or in the same round while the other had begun; the first one never is.
+/// Somebody comes by and sees only the last one to five rounds. May it kill one that it sees striking in the last? Three rules: whoever is *seen* striking; whoever is surely in the wrong; and nobody, but hold both.
+/// Then food that was found: it keeps for some rounds, and its owner may be back in some; may it be eaten?
+pub(super) fn who_began() -> Check {
+    let mut cases = 0u64;
+    // killed though in the right; killed rightly; left, though somebody in the right is being struck by one in the wrong
+    let (mut seen_wrongly, mut seen_rightly, mut sure_rightly, mut left, mut sure_first) = (0u32, 0u32, 0u32, 0u32, 0u32);
+    const N: u32 = 5;
+    let strikes = |h: u32, x: u32, t: u32| h >> (2 * t + x) & 1 == 1;
+    let right = |h: u32, x: u32, t: u32| {
+        let y = 1 - x;
+        t > 0 && strikes(h, y, t - 1) && {
+            // whoever began isn't answering: its own first blow opened it
+            let first = |z: u32| (0..N).find(|s| strikes(h, z, *s)).unwrap_or(N);
+            first(y) < first(x)
+        }
+    };
+    for sees in 1..=N {
+        let hidden = 2 * (N - sees);
+        for shown in 0..1u32 << (2 * sees) {
+            let all = || (0..1u32 << hidden).map(|past| shown << hidden | past);
+            for x in 0..2 {
+                if !strikes(shown << hidden, x, N - 1) {
+                    continue;
+                }
+                let sure = all().all(|h| !right(h, x, N - 1));
+                if sure {
+                    // the other did nothing the round before, or this one was seen to begin
+                    let still = sees > 1 && !strikes(shown << hidden, 1 - x, N - 2);
+                    sure_first += u32::from(!still);
+                }
+                for h in all() {
+                    cases += 1;
+                    if right(h, x, N - 1) {
+                        seen_wrongly += 1;
+                        if sure {
+                            return fail("killed one in the right", (sees, h, x));
+                        }
+                    } else {
+                        seen_rightly += 1;
+                        sure_rightly += u32::from(sure);
+                        left += u32::from(!sure && right(h, 1 - x, N - 1));
+                    }
+                }
+            }
+        }
+    }
+    let (mut eaten, mut kept) = (0u32, 0u32);
+    for keeps in 0..5u32 {
+        for may_come in 1..32u32 {
+            cases += 1;
+            let worse = (0..5).any(|t| may_come >> t & 1 == 1 && t < keeps);
+            let first = may_come.trailing_zeros();
+            if worse != (first < keeps) {
+                return fail("food", (keeps, may_come));
+            }
+            if worse { kept += 1 } else { eaten += 1 }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: by what is seen {seen_wrongly} wrongly {seen_rightly} rightly; by what is sure 0 and {sure_rightly}; left {left}; sure though the other struck {sure_first}; food {eaten} {kept}");
+    }
+    Ok(cases)
+}
