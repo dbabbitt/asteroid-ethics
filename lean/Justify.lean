@@ -24836,3 +24836,10 @@ theorem ends {Reason : Type} (rests : Reason → Reason → Prop) (when : Reason
 theorem counted_beforehand {Case : Type} (harm made_to_act fault : Case → Prop) (count : ∀ c, harm c → ¬ made_to_act c → fault c) (c : Case) (one : harm c) (nobody : ∀ c, ¬ made_to_act c) : ∃ c, fault c := ⟨c, count c one (nobody c)⟩
 
 end AE.Exceptions
+
+namespace AE.WaitingClaim
+
+/-- **Who bears the wait**: the creditor's loss by waiting is made good once, by the debtor as far as it has something, and by whoever stays only for the rest. Then the creditor is whole, and whoever stays bears nothing as long as the debtor can pay. -/
+theorem debtor_first (wait debtor : Nat) : min wait debtor + (wait - debtor) = wait ∧ (wait ≤ debtor → wait - debtor = 0) := by omega
+
+end AE.WaitingClaim

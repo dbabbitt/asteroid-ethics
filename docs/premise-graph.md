@@ -354,6 +354,7 @@ on its own line.
 | Chains of deals (#357) | R5, R10, R15, R25, R31 |
 | What only one side knows (#358) | R15, R20, R21, R25, R31 |
 | What an exception rests on (#359) | R6, R15, R20, R25, R30, R31, R33 |
+| Who bears the wait (#360) | R7″, R15, R25, R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -743,6 +744,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #357 | result | Chains of deals |
 | #358 | result | What only one side knows |
 | #359 | result | What an exception rests on |
+| #360 | result | Who bears the wait |
 
 ## The dependencies
 
@@ -1081,6 +1083,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #357 | used by | R5 + R10 + R15 + R25 + R31 | `only_moves` |
 | #358 | used by | R15 + R20 + R21 + R25 + R31 | `one_left_anyway`, `as_shown` |
 | #359 | used by | R6 + R15 + R20 + R25 + R30 + R31 + R33 | `fits_anything`, `ends`, `counted_beforehand` |
+| #360 | used by | R7″ + R15 + R25 + R31 + R33 | `debtor_first` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -5341,3 +5341,35 @@ pub(super) fn exceptions() -> Check {
     }
     Ok(rows.len() as u64)
 }
+
+/// Who bears the wait (#360): a debtor has given its friend a house that its creditor could have reached, and the friend can't be put out (#352). It stays up to five rounds, was told in one of them, and the debtor has up to five to pay with.
+/// Who makes the wait good: nobody, the friend from when it was told, the debtor, or the debtor first and the friend for what is missing since it was told?
+pub(super) fn who_bears_the_wait() -> Check {
+    let mut cases = 0u64;
+    // the creditor is short though somebody that had a part could pay; somebody pays that has no part yet; the friend pays though the debtor, that knew, could
+    let mut faults = [[0u32; 3]; 4];
+    for stay in 0..=5u32 {
+        for told in 0..=5u32 {
+            for has in 0..=5u32 {
+                cases += 1;
+                let knew = stay.saturating_sub(told);
+                let by_debtor = stay.min(has);
+                let rules = [(0, 0), (0, knew), (by_debtor, 0), (by_debtor, knew.min(stay - by_debtor))];
+                for (f, (d, fr)) in faults.iter_mut().zip(rules) {
+                    let could = stay.min(has + knew);
+                    f[0] += u32::from(d + fr < could);
+                    f[1] += u32::from(fr > knew);
+                    f[2] += u32::from(fr > 0 && d < by_debtor);
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {faults:?}");
+    }
+    let good: Vec<usize> = (0..4).filter(|r| faults[*r] == [0; 3]).collect();
+    if good != [3] {
+        return fail("who bears the wait", faults);
+    }
+    Ok(cases)
+}
