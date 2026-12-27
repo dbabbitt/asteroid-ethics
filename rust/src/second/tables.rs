@@ -3052,3 +3052,36 @@ pub(super) fn every_use_and_older_rules() -> Check {
     }
     Ok(cases)
 }
+
+/// Three questions about a loss (#327). A loss is of a use or of a chance, and whoever has it needs the thing little, much, or as the last it has. A rule says which losses count, and asks nothing about who takes.
+/// *Asked of every such rule:* may one of any two that want an unused thing have it, and does whoever uses the last thing it has keep it? *Checked:* no chance counts under those that pass; the one that asks "does it end a use?" and the one that asks "does it end a use one needs to be heard?" are among them, and the one that asks "is it needed to be heard?" isn't.
+/// *Counted:* the rules; those that pass; and those of them by which a thing beyond the last is safe for anybody at all, whoever was given it.
+pub(super) fn three_questions() -> Check {
+    const NEEDS: u32 = 3;
+    const LAST: u32 = NEEDS - 1;
+    let bit = |use_: bool, need: u32| 1u32 << (u32::from(use_) * NEEDS + need);
+    let asks = |question: &dyn Fn(bool, u32) -> bool| {
+        [false, true].iter().flat_map(|&u| (0..NEEDS).map(move |n| (u, n))).filter(|&(u, n)| question(u, n)).map(|(u, n)| bit(u, n)).sum::<u32>()
+    };
+    let (mut cases, mut passing, mut safe_beyond) = (0u64, vec![], 0u32);
+    for counts in 0..1u32 << (2 * NEEDS) {
+        cases += 1;
+        let never_shut = (0..NEEDS).all(|a| (0..NEEDS).all(|b| counts & bit(false, a) == 0 || counts & bit(false, b) == 0));
+        if !never_shut || counts & bit(true, LAST) == 0 {
+            continue;
+        }
+        if (0..NEEDS).any(|n| counts & bit(false, n) > 0) {
+            return fail("no chance counts", counts);
+        }
+        passing.push(counts);
+        safe_beyond += u32::from((0..LAST).any(|n| counts & bit(true, n) > 0));
+    }
+    let (ends_a_use, ends_a_hearing, is_needed) = (asks(&|u, _| u), asks(&|u, n| u && n == LAST), asks(&|_, n| n == LAST));
+    if !passing.contains(&ends_a_use) || !passing.contains(&ends_a_hearing) || passing.contains(&is_needed) {
+        return fail("the three questions", (ends_a_use, ends_a_hearing, is_needed));
+    }
+    if (cases, passing.len(), safe_beyond) != (64, 4, 3) {
+        return fail("counts", (cases, passing.len(), safe_beyond));
+    }
+    Ok(cases)
+}

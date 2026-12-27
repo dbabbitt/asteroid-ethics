@@ -319,8 +319,9 @@ on its own line.
 | Why finish there? (#322) | R14, R15, R25, R33, R37, F3 |
 | Only the last one? (#323) | argumentative justification, universality, closure, use, R3, R12, R19, R25, R33, R38, F1, F3, F4 |
 | A minimum with a mark (#324) | R5, R25, R33, R37, F3 |
-| One measure for a loss (#325) | R14, R20, R25, R33, F3 |
+| One measure for a loss (#325) | R14, R20, R25, R33, R39, F3 |
 | Every use and the older rules (#326) | R5, R7, R7″, R8, R21, R25, R33 |
+| Three questions about a loss (#327) | R14, R20, R25, R33, R39, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -381,6 +382,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R36 | reading | A pause doesn't end a use |
 | R37 | normative | Only what tells against an act counts |
 | R38 | normative | A norm can be found |
+| R39 | normative | One measure for a loss |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -676,6 +678,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #324 | result | A minimum with a mark |
 | #325 | result | One measure for a loss |
 | #326 | result | Every use and the older rules |
+| #327 | result | Three questions about a loss |
 
 ## The dependencies
 
@@ -979,8 +982,9 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #322 | used by | R14 + R15 + R25 + R33 + R37 + F3 | `some_loss_counts`, `use_and_want_shut`, `unsure_is_use`, `claimant_never_rests` |
 | #323 | used by | R1 + R25 + R33 + R38 + F1 + F3 | `one_never_taken`, `alike_so_none`, `a_mark_is_enough`, `seen_or_not` |
 | #324 | used by | R5 + R25 + R33 + R37 + F3 | `minimum_runs_out`, `newcomer_unmarks`, `marks_follow_use`, `only_unused_open`, `any_number_will_do` |
-| #325 | used by | R14 + R20 + R25 + R33 + F3 | `need_alone_shuts`, `kind_alone_is_title`, `other_rules_mix`, `two_that_mix` |
+| #325 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `need_alone_shuts`, `kind_alone_is_title`, `other_rules_mix`, `two_that_mix` |
 | #326 | used by | R5 + R7 + R7″ + R8 + R21 + R25 + R33 | `claim_takes_all`, `kept_back_still_owed`, `no_more_kept` |
+| #327 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `no_chance_counts`, `heard_is_one_question`, `safe_for_nobody` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
@@ -998,7 +1002,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R38.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R39.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

@@ -24005,3 +24005,18 @@ theorem kept_back_still_owed (goods needs damage : Nat) (has : needs ≤ goods) 
 theorem no_more_kept (goods needs damage : Nat) (has : needs ≤ goods) : damage ≤ min damage (goods - needs) ∨ goods - min damage (goods - needs) = needs := by omega
 
 end AE.EveryUseBeside
+
+namespace AE.ThreeQuestions
+
+/-- Let a rule say which losses count, whoever takes. If one of any two that want an unused thing may have it, no lost chance counts, however great the need. -/
+theorem no_chance_counts {N : Type} (counts : Bool → N → Prop) (never_shut : ∀ a b, ¬ (counts false a ∧ counts false b)) (a : N) : ¬ counts false a := fun c => never_shut a a ⟨c, c⟩
+
+/-- "Does it end a use that one needs so as to be heard?" is one question as well. It keeps the last use, shuts no unused thing, and lets every use beyond that be ended. -/
+theorem heard_is_one_question {N : Type} (last : N) : ∃ counts : Bool → N → Prop, (∀ k n, counts k n ↔ (k = true ∧ n = last)) ∧ counts true last ∧ (∀ a, ¬ counts false a) ∧ ∀ n, n ≠ last → ¬ counts true n :=
+  ⟨fun k n => k = true ∧ n = last, fun _ _ => Iff.rfl, ⟨rfl, rfl⟩, fun _ c => by simp at c, fun _ ne c => ne c.2⟩
+
+/-- Its price: what goes beyond is safe for nobody, whoever it was taken from and whoever it was given to. So whoever wants such a thing to be safe for anybody at all, a worker's wage or a poor one's share, grants that some loss counts that keeps nobody from being heard. -/
+theorem safe_for_nobody {T R : Type} (needed : R → T → Prop) (counts safe : R → T → Prop) (only : ∀ r t, counts r t → needed r t) (safe_if : ∀ r t, safe r t → counts r t) :
+    (∀ r t, ¬ needed r t → ¬ safe r t) ∧ ∀ r t, safe r t → ¬ needed r t → False := ⟨fun r t n s => n (only r t (safe_if r t s)), fun r t s n => n (only r t (safe_if r t s))⟩
+
+end AE.ThreeQuestions
