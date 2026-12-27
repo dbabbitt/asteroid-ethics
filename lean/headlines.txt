@@ -36,6 +36,9 @@ case AE.Records.Round.mk : {R : Type} → Option R → (R → Prop) → (R → P
 case AE.Risk.Opt.mk : {W : Type} → (W → Prop) → (W → Nat) → (W → Nat) → AE.Risk.Opt W
 case AE.Scope.Ev.leave : {R U : Type} → R → U → AE.Scope.Ev R U
 case AE.Scope.Ev.use : {R U : Type} → R → U → AE.Scope.Ev R U
+case AE.Scope.Path.close : AE.Scope.Path
+case AE.Scope.Path.keep : AE.Scope.Path
+case AE.Scope.Path.pass : AE.Scope.Path
 case AE.Silent.Res.body : {R K : Type} → R → AE.Silent.Res R K
 case AE.Silent.Res.good : {R K : Type} → K → AE.Silent.Res R K
 case AE.Standing.Kind.drone : AE.Standing.Kind
@@ -58,6 +61,8 @@ case AE.Told.S.silent : AE.Told.S
 case AE.Told.S.told : AE.Told.S
 case AE.Tribute.Both.mk : ∀ {C : Type} {G : (C → Prop) → Prop} {may stopped : C → Prop}, (AE.Why.Answered (fun (g : C → Unit → Prop) => ∃ (k : C → Prop), G k ∧ g = fun (c : C) (x : Unit) => k c) fun (c : C) (x : Unit) => may c) → (AE.Why.Answered (fun (g : C → Unit → Prop) => g = fun (c : C) (x : Unit) => may c) fun (c : C) (x : Unit) => stopped c) → AE.Tribute.Both G may stopped
 case AE.Undo.Stop.mk : ∀ {W O R : Type} {could : W → Prop} {hits : O → W → R → Prop} {agreed : R → Prop} {takes : O → W → Prop} {milder : O → O → Prop} {may : O → Prop}, (∀ (o : O) (w : W), could w → takes o w → ¬may o) → (∀ (o m : O), milder m o → AE.Undo.AsSafe could hits agreed m o → ¬may o) → (∀ (o : O), (∀ (w : W), could w → ¬takes o w) → (∀ (m : O), milder m o → ¬AE.Undo.AsSafe could hits agreed m o) → may o) → AE.Undo.Stop could hits agreed takes milder may
+case AE.Walled.reach.here : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start : Place}, AE.Walled.reach next may start start
+case AE.Walled.reach.step : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start a b : Place}, AE.Walled.reach next may start a → next a b → may b → AE.Walled.reach next may start b
 case AE.Whole.Cond.blind : AE.Whole.Cond
 case AE.Whole.Cond.body : AE.Whole.Cond
 case AE.Whole.Cond.bodySecure : AE.Whole.Cond
@@ -328,6 +333,7 @@ theorem AE.Road.defence_open : ∀ {R K : Type} (p y : R), y ≠ p → ∀ (b : 
 theorem AE.Road.from_the_start : ∀ {R K C : Type} (p y : R), y ≠ p → ∀ (b : K), have may := fun (didWrong : Bool) (z : R) (x : K) => z = p ∨ didWrong = true; have acts := fun (x : R) (a : K → Prop) => a = fun (u : K) => u = b; AE.Road.Open may (fun (didWrong : Bool) => didWrong = false) acts p ∧ ¬AE.Road.Open (fun (x : C) => may true) (fun (x : C) => True) acts p
 theorem AE.Road.late_unheard : ∀ {R K C : Type} (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b : K), (∀ (a : K → Prop), acts p a → a b) → (∀ (c : C), lawful c → ∃ (y : R), y ≠ p ∧ may c y b) → ¬AE.Road.Open may lawful acts p
 theorem AE.Road.meanwhile_open : ∀ {R H : Type} (begun stops L : H → R → Prop), AE.Why.Answered (fun (g : H → R → Prop) => g = fun (h : H) (x : R) => begun h x ∧ stops h x) L → ∀ (h : H) (x : R), (¬stops h x → L h x) ∧ (begun h x → stops h x → ¬L h x)
+theorem AE.Scope.never_closed : ∀ {R : Type} (h : List (AE.Scope.Ev R AE.Scope.Path)) (x y : R), y ≠ x → AE.Scope.S AE.Scope.blocks h x AE.Scope.Path.pass → ∀ (l : List (AE.Scope.Ev R AE.Scope.Path)), ¬AE.Scope.Ev.leave x AE.Scope.Path.pass ∈ l → AE.Scope.may AE.Scope.blocks (l ++ h) x AE.Scope.Path.pass ∧ ¬AE.Scope.may AE.Scope.blocks (l ++ h) y AE.Scope.Path.close
 theorem AE.SeedAndWork.no_set_exemption : ∀ (exempt each : Nat), 0 < each → ∃ (failures : Nat), exempt < each * failures
 theorem AE.Settle.whole_iff : ∀ {W : Type} (lost : W → Nat) (possible : W → Prop) (c worth : Nat), (∃ (d : Nat), AE.Settle.Agrees c worth d ∧ ∀ (w : W), possible w → lost w ≤ c + d) ↔ ∀ (w : W), possible w → lost w ≤ c + worth
 theorem AE.Silent.not_a_critic : ∀ {R O : Type} (objects : R → O → Prop) (claims grants : R → Prop), (∀ (r : R) (o : O), objects r o → claims r) → (∀ (r : R), claims r → grants r) → ∀ (r : R), ¬grants r → ∀ (o : O), ¬objects r o
@@ -361,6 +367,7 @@ theorem AE.Unmoved.answers_follow : ∀ {X G : Type} (forbids : X → Prop) (aga
 theorem AE.Unmoved.heard_unmoved : ∃ (forbids : Bool → Prop), ∃ (against : Bool → Unit → Prop), (∃ (x : Bool), ¬forbids x) ∧ ∃ (x : Bool), forbids x ∧ ¬∃ (g : Unit), against x g
 theorem AE.Unmoved.only_that : ∀ {X : Type} (tellsFor : X → Prop) (o p : X), tellsFor o → ¬tellsFor p → ∃ (forbids : X → Prop), (∀ (x y : X), (tellsFor x ↔ tellsFor y) → forbids x → forbids y) ∧ ¬forbids o ∧ forbids p
 theorem AE.UseBegins.slow_holds : ∀ (rounds : Nat), ∃ (out : Nat), ∃ (lands : Nat), out + rounds < lands
+theorem AE.Walled.way_back : ∀ {Place : Type} (next : Place → Place → Prop), (∀ (a b : Place), next a b → next b a) → ∀ (came now : Place → Prop) (origin : Place), came origin → (∀ (p : Place), came p → now p) → ∀ (p : Place), AE.Walled.reach next came origin p → came p ∧ AE.Walled.reach next now p origin
 theorem AE.Weighed.only_the_moment : ∀ {L : Type} (may : Bool → L → Prop), (∀ (l : L), may true l) → ∀ (l : L), ¬may false l → ∃ (b : Bool), ∃ (c : Bool), b ≠ c ∧ may b l ∧ ¬may c l
 theorem AE.WhatItBrings.word_loses_no_use : ∀ {X : Type} (before : X → Prop) (taken : X), ¬before taken → ∀ (x : X), before x ↔ AE.WhatItBrings.after before taken x
 theorem AE.WhoAgrees.coming_ends : ∀ {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (t : Nat) (newcomer : R), here (t + 1) newcomer → ¬agreed newcomer → ¬∀ (r : R), here (t + 1) r → agreed r
@@ -409,6 +416,7 @@ type AE.Proof.Standard : {W : Type} → (W → Prop) → (W → Prop) → (W →
 type AE.Records.Round : Type → Type
 type AE.Risk.Opt : Type → Type
 type AE.Scope.Ev : Type → Type → Type
+type AE.Scope.Path : Type
 type AE.Silent.Res : Type → Type → Type
 type AE.Standing.Kind : Type
 type AE.Together.Cause : Type
@@ -418,6 +426,7 @@ type AE.Together.When : Type
 type AE.Told.S : Type
 type AE.Tribute.Both : {C : Type} → ((C → Prop) → Prop) → (C → Prop) → (C → Prop) → Prop
 type AE.Undo.Stop : {W O R : Type} → (W → Prop) → (O → W → R → Prop) → (R → Prop) → (O → W → Prop) → (O → O → Prop) → (O → Prop) → Prop
+type AE.Walled.reach : {Place : Type} → (Place → Place → Prop) → (Place → Prop) → Place → Place → Prop
 type AE.Whole.Cond : Type
 type AE.Whole.Step : Type → Type
 type AE.Whole.Use : Type → Type
