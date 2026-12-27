@@ -23773,3 +23773,28 @@ theorem word_reaches_further (units robots each used : Nat) (more : robots * eac
   omega
 
 end AE.WhatItBrings
+
+namespace AE.ChancesAndUses
+
+/-- One unit is left. Let it be refused to whoever would leave somebody else in want without it. As soon as two are in want it is shut to everybody, to those two as well. -/
+theorem chance_shuts_all {R : Type} (wants may : R → Prop) (refused : ∀ r, (∃ s, s ≠ r ∧ wants s) → ¬ may r) (a b : R) (two : a ≠ b) (ha : wants a) (hb : wants b) (r : R) :
+    ¬ may r := by
+  refine refused r ?_
+  by_cases h : a = r
+  · exact ⟨b, fun e => two (h.trans e.symm), hb⟩
+  · exact ⟨a, h, ha⟩
+
+/-- If the verdict turns only on what tells against an act, one in want can't be let take where somebody else is refused and the same tells against both. -/
+theorem same_against {R Loss : Type} (may : R → Prop) (against : R → Loss) (only_that : ∀ r s, against r = against s → (may r ↔ may s)) (in_want other : R)
+    (same : against in_want = against other) (refused : ¬ may other) : ¬ may in_want :=
+  fun h => refused ((only_that in_want other same).mp h)
+
+/-- What one had the use of by right no two have in the same thing. So if that is the loss that counts, whatever is refused to some, somebody is left that may use it. -/
+theorem use_leaves_one {R : Type} [Nonempty R] (had may : R → Prop) (never_two : ∀ r s, had r → had s → r = s) (rule : ∀ r, may r ↔ ¬ ∃ s, s ≠ r ∧ had s) : ∃ r, may r := by
+  by_cases h : ∃ r, had r
+  · obtain ⟨r, hr⟩ := h
+    exact ⟨r, (rule r).mpr fun ⟨s, other, hs⟩ => other (never_two s r hs hr)⟩
+  · obtain ⟨r⟩ := ‹Nonempty R›
+    exact ⟨r, (rule r).mpr fun ⟨s, _, hs⟩ => h ⟨s, hs⟩⟩
+
+end AE.ChancesAndUses

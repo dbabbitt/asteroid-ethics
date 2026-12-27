@@ -2594,3 +2594,40 @@ pub(super) fn what_it_brings() -> Check {
     }
     Ok(cases)
 }
+
+/// Chances and uses (#315). Two to four robots, some of them in want, and one to three units that nobody has. Somebody is about to take one. By #251 each loss is asked of each, and losses aren't added up: against the taking tells that another in want is left without.
+/// *Need first* lets those in want take and refuses the rest as long as too little would be left. *By what tells against it* (R37) asks the same of whoever takes: is another in want left short?
+/// *Counted:* the situations with somebody in want; those in which need first gives one leave and refuses another, though the same tells against both; and those in which, by what tells against it, the units are shut to everybody. *Checked:* that happens exactly where there are fewer units than robots in want; and where each loss is a use that one had by right, somebody may always take or go on.
+pub(super) fn chances_and_uses() -> Check {
+    let (mut cases, mut counts) = (0u64, [0u32; 3]);
+    for robots in 2..=4u32 {
+        for wants in 0..1u32 << robots {
+            for units in 1..=3u32 {
+                cases += 1;
+                let want = |r: u32| wants >> r & 1 > 0;
+                let others = |r: u32| (0..robots).filter(|&s| s != r && want(s)).count() as u32;
+                let against = |r: u32| others(r) > units - 1;
+                let need_first = |r: u32| want(r) || !against(r);
+                let all: Vec<u32> = (0..robots).collect();
+                counts[0] += u32::from(wants > 0);
+                counts[1] += u32::from(all.iter().any(|&r| all.iter().any(|&s| against(r) && against(s) && need_first(r) && !need_first(s))));
+                let shut = all.iter().all(|&r| against(r));
+                counts[2] += u32::from(shut);
+                if shut != (wants.count_ones() > units) {
+                    return fail("shut where there is too little", (robots, wants, units));
+                }
+                // a use had by right: at most one robot has it in one unit, or nobody
+                for holder in 0..=robots {
+                    let may = |r: u32| holder == robots || holder == r;
+                    if !all.iter().any(|&r| may(r)) {
+                        return fail("somebody may", (robots, holder));
+                    }
+                }
+            }
+        }
+    }
+    if (cases, counts) != (84, [75, 17, 23]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}
