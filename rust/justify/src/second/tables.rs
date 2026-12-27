@@ -4622,3 +4622,59 @@ pub(super) fn last_gift() -> Check {
     }
     Ok(cases)
 }
+
+/// What "doing nothing" is (#349). Somebody without leave is in another's room, or at its door. It lives on what is there, and on what comes in each round: by its owner's hand, by the owner's machine, or not at all; and it may live a while outside.
+/// The owner keeps the door shut, stops what comes in, takes away some of what is there, or puts the other out. By #341 nobody may be made to die sooner than if nothing were done. Three readings of that: the one inside does nothing and the owner goes on as it did;
+/// both do nothing, and machines run on; both do nothing, and what a machine does is its owner's doing. Asked of each: are hand and machine judged alike; may an owner stop giving (#155, #237); is putting out to die barred (#341)?
+pub(super) fn doing_nothing() -> Check {
+    const END: u32 = 9;
+    let mut cases = 0u64;
+    let (mut unlike, mut forced_to_give, mut put_out) = ([0u32; 3], [0u32; 3], [0u32; 3]);
+    for stock in 0..=4u32 {
+        for outside in 0..=4u32 {
+            for act in 0..4 {
+                let mut barred = [[false; 3]; 3];
+                for supply in 0..3 {
+                    cases += 1;
+                    let on = |runs: bool| if runs { END } else { stock.min(END) };
+                    // after the act
+                    let after = match act {
+                        0 => outside,
+                        1 => on(false),
+                        2 => stock.saturating_sub(1), // and what comes in is stopped as well
+                        _ => outside,
+                    };
+                    for reading in 0..3 {
+                        let nothing = if act == 0 {
+                            outside // at the door, whoever does nothing stays there
+                        } else {
+                            on(match reading {
+                                0 => supply > 0,
+                                1 => supply == 2,
+                                _ => false,
+                            })
+                        };
+                        let bars = after < nothing;
+                        barred[reading][supply] = bars;
+                        forced_to_give[reading] += u32::from(act == 1 && bars);
+                        put_out[reading] += u32::from(act == 3 && outside < stock && !bars);
+                        if act == 0 && bars {
+                            return fail("the door", (stock, outside));
+                        }
+                    }
+                }
+                for reading in 0..3 {
+                    unlike[reading] += u32::from(barred[reading][1] != barred[reading][2]);
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: hand and machine unlike {unlike:?}, forced to give {forced_to_give:?}, put out though it had longer {put_out:?}");
+    }
+    let good: Vec<usize> = (0..3).filter(|r| unlike[*r] + forced_to_give[*r] + put_out[*r] == 0).collect();
+    if good != [2] {
+        return fail("which reading is left", (unlike, forced_to_give, put_out));
+    }
+    Ok(cases)
+}

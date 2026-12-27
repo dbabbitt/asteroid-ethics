@@ -24620,3 +24620,22 @@ theorem only_what_went (l : Layer R P) (e : Ev R P) (o : R) (q : P) (g : List R)
   · exact absurd m (Nat.lt_irrefl _)
 
 end AE.Full
+
+namespace AE.DoingNothing
+
+/-- How long somebody lives on what is there, `stock`, and on what comes in each round for `more` rounds, needing one a round. -/
+def lives (stock more : Nat) : Nat := stock + more
+
+/-- **To stop giving takes nothing**: measured by what it has if both do nothing more, and what an owner's machine does counted as the owner's doing, whoever is no longer supplied has as long as that. -/
+theorem stop_giving (stock : Nat) : ¬ lives stock 0 < lives stock 0 := Nat.lt_irrefl _
+
+/-- **To take away what is there does**, as soon as anything is. -/
+theorem take_away (stock taken : Nat) (some : 0 < taken) (there : taken ≤ stock) : lives (stock - taken) 0 < lives stock 0 := by unfold lives; omega
+
+/-- **If a machine's work isn't its owner's doing**, whoever feeds by hand may stop and whoever set a machine to do it may not, though all else is the same. -/
+theorem hand_and_machine (stock runs : Nat) (more : 0 < runs) : ¬ lives stock 0 < lives stock 0 ∧ lives stock 0 < lives stock runs := by unfold lives; omega
+
+/-- **Measured by what it would have if only it did nothing**, and the owner went on as before, nobody could ever stop giving. -/
+theorem never_stop (stock goes_on : Nat) (gives : 0 < goes_on) : lives stock 0 < lives stock goes_on := by unfold lives; omega
+
+end AE.DoingNothing

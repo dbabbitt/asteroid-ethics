@@ -343,6 +343,7 @@ on its own line.
 | Who began (#346) | R15, R18, R20, R25, R28, R30, R31 |
 | Several adrift and too few berths (#347) | R18, R20, R25, R31, R33 |
 | The last gift, in the combined model (#348) | R5, R7″, R18, R19, R21, R25, R33 |
+| What doing nothing is (#349) | R18, R20, R21, R25, R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -721,6 +722,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #346 | result | Who began |
 | #347 | result | Several adrift and too few berths |
 | #348 | result | The last gift, in the combined model |
+| #349 | result | What doing nothing is |
 
 ## The dependencies
 
@@ -1048,6 +1050,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #346 | used by | R15 + R18 + R20 + R25 + R28 + R30 + R31 | `late_may_kill_none`, `stopped_is_stopped`, `both_alike`, `gone_anyway` |
 | #347 | used by | R18 + R20 + R25 + R31 + R33 | `as_many_as_fit`, `no_first_among_alike` |
 | #348 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `reach_kept`, `last_goes_free`, `only_what_went` |
+| #349 | used by | R18 + R20 + R21 + R25 + R31 + R33 | `stop_giving`, `take_away`, `hand_and_machine`, `never_stop` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
