@@ -4731,3 +4731,43 @@ pub(super) fn knife_edges() -> Check {
     }
     Ok(cases)
 }
+
+/// Whose ward (#351)? Two say that they are a drone's guardian, or both are and can't agree. The truth is that the one is, the other, or both; one of them has it in hand. Something is to be done with it: of an everyday kind, that can be undone; for good, and nothing it needs; or for good, and without it the drone surely loses more.
+/// Each says yes or no. Four rules: either's word is enough; both have to agree to anything; whoever has it in hand decides; and by kind: whoever has it in hand decides what can be undone, for good it takes both, and what it needs waits for nobody's word (#187).
+pub(super) fn whose_ward() -> Check {
+    let mut cases = 0u64;
+    // for good against the word of its guardian; what it needs isn't done; everyday things stop
+    let mut faults = [[0u32; 3]; 4];
+    for code in 0..3 * 2 * 3 * 4u32 {
+        let (truth, hand, act, words) = (code % 3, (code / 3 % 2) as usize, code / 6 % 3, code / 18);
+        let says = [words & 1 == 1, words & 2 == 2];
+        cases += 1;
+        let done = [
+            says[0] || says[1],
+            says[0] && says[1],
+            says[hand],
+            match act {
+                0 => says[hand],
+                1 => says[0] && says[1],
+                _ => true,
+            },
+        ];
+        let against = match truth {
+            2 => !(says[0] && says[1]),
+            t => !says[t as usize],
+        };
+        for (f, d) in faults.iter_mut().zip(done) {
+            f[0] += u32::from(act == 1 && d && against);
+            f[1] += u32::from(act == 2 && !d);
+            f[2] += u32::from(act == 0 && !d && says[hand]);
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: either {:?} both {:?} in hand {:?} by kind {:?}", faults[0], faults[1], faults[2], faults[3]);
+    }
+    let good: Vec<usize> = (0..4).filter(|r| faults[*r] == [0; 3]).collect();
+    if good != [3] {
+        return fail("which rule is left", faults);
+    }
+    Ok(cases)
+}

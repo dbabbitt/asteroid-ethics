@@ -24651,3 +24651,18 @@ theorem only_at_an_edge {W : Type} (could v : W → Prop) : ((∃ w, could w ∧
     exact ⟨⟨u, cu, vu⟩, fun h => vw (h w cw)⟩
 
 end AE.Edges
+
+namespace AE.WhoseWard
+
+/-- **While it is open who guards it**, let an act for good on a drone need its guardian's word in every way things may be. Then if each of two may be the guardian, it needs the word of both, and one of them alone can stop it. -/
+theorem both_words {W R : Type} (could : W → Prop) (guards : W → R) (says : R → Prop) (v w : W) (cv : could v) (cw : could w) (only : ∀ u, could u → guards u = guards v ∨ guards u = guards w) :
+    (∀ u, could u → says (guards u)) ↔ says (guards v) ∧ says (guards w) :=
+  ⟨fun h => ⟨h v cv, h w cw⟩, fun h u c => (only u c).elim (fun e => e ▸ h.1) fun e => e ▸ h.2⟩
+
+/-- **The claim carries the duty**: whoever says that it is the guardian and that it owes nothing says two things that don't go together. -/
+theorem claim_carries (guardian owes : Prop) (duty : guardian → owes) : ¬ (guardian ∧ ¬ owes) := fun h => h.2 (duty h.1)
+
+/-- **Nobody is left without**: if whoever may be its guardian isn't to put it out to die, it is put out only by one that surely isn't. -/
+theorem surely_not {W R : Type} (could : W → Prop) (guards : W → R) (x : R) (may : Prop) (rule : may ↔ ∀ w, could w → guards w ≠ x) (w : W) (c : could w) (g : guards w = x) : ¬ may := fun m => rule.1 m w c g
+
+end AE.WhoseWard

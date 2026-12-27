@@ -345,6 +345,7 @@ on its own line.
 | The last gift, in the combined model (#348) | R5, R7″, R18, R19, R21, R25, R33 |
 | What doing nothing is (#349) | R18, R20, R21, R25, R31, R33 |
 | Knife edges (#350) | R15, R18, R20, R25, R28 |
+| Whose ward (#351) | R8, R9, R15, R20, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -725,6 +726,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #348 | result | The last gift, in the combined model |
 | #349 | result | What doing nothing is |
 | #350 | result | Knife edges |
+| #351 | result | Whose ward |
 
 ## The dependencies
 
@@ -1054,6 +1056,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #348 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `reach_kept`, `last_goes_free`, `only_what_went` |
 | #349 | used by | R18 + R20 + R21 + R25 + R31 + R33 | `stop_giving`, `take_away`, `hand_and_machine`, `never_stop` |
 | #350 | used by | R15 + R18 + R20 + R25 + R28 | `only_at_an_edge` |
+| #351 | used by | R8 + R9 + R15 + R20 + R25 + R31 | `both_words`, `claim_carries`, `surely_not` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
