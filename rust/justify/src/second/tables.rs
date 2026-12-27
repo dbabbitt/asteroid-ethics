@@ -967,6 +967,22 @@ pub(super) fn one_rule(f: &Facts) -> bool {
         }
 }
 
+/// Facts that go together, and are asked of such a case.
+fn fits(f: &Facts) -> bool {
+    let Facts { on, guards, why, is, doing, stake, may_die, dies, worse, .. } = *f;
+    let at = why == 1;
+    !((guards && on != 1)
+        || (on == 1 && doing != 1 && !(at && doing == 2))
+        || (worse > 0 && !dies)
+        || (f.told_to_go && !(at && dies && on < 2))
+        || ((dies || may_die) && !at)
+        || (may_die && stake == 3)
+        || (worse > 0 && on < 2 && doing == 1)
+        || (f.barred && (at || (on < 2 && why == 0)))
+        || (why == 2 && (on == 2 || doing != 1))
+        || (on == 2 && ((why == 0 && f.force > 0) || (at && (f.force > 1 || is == 1 || doing > 0 || stake > 0 || may_die)))))
+}
+
 /// Every rule on conduct in one table (#248): asked of every situation, no matter which result it came from. As written #226 clashes with others where somebody only may be left
 /// worse, or whoever acts only may die, which is pinned here; amended nothing clashes and one rule is left. It is also what the joint checks before it had, each on its own part.
 pub(super) fn one_table() -> Check {
@@ -982,19 +998,7 @@ pub(super) fn one_table() -> Check {
         let (on, guards, why, is, doing) = (next(3), next(2) == 1, next(3), next(4), next(3));
         let (stake, may_die, dies, worse) = ([0, 2, 3][next(3) as usize], next(2) == 1, next(2) == 1, next(3));
         let f = Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4), told_to_go: next(2) == 1 };
-        let at = why == 1;
-        // facts that don't go together, or aren't asked of such a case
-        if (guards && on != 1)
-            || (on == 1 && doing != 1 && !(at && doing == 2))
-            || (worse > 0 && !dies)
-            || (f.told_to_go && !(at && dies && on < 2))
-            || ((dies || may_die) && !at)
-            || (may_die && stake == 3)
-            || (worse > 0 && on < 2 && doing == 1)
-            || (f.barred && (at || (on < 2 && why == 0)))
-            || (why == 2 && (on == 2 || doing != 1))
-            || (on == 2 && ((why == 0 && f.force > 0) || (at && (f.force > 1 || is == 1 || doing > 0 || stake > 0 || may_die))))
-        {
+        if !fits(&f) {
             continue;
         }
         cases += 1;
