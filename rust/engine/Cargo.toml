@@ -1,0 +1,10 @@
+[package]
+name = "ae-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The coordination kernel of Asteroid Ethics: exhaustive enumeration of what a community of robots and aggressors can do (docs/kernel.md)"
+
+[dependencies]
+rayon = "1"
+rustc-hash = "2"

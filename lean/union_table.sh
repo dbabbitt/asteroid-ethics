@@ -3,7 +3,7 @@
 # history of two robots and two places: one line for each history of up to two events, from the start and after
 # an opening in which A takes place 0 and B twice uses it wrongly, and after a longer one in which B then has both places; with one character for each possible next
 # event (`_` nobody, `A`, `B`). union_table.txt is its output, which the Rust test
-# rust_and_lean_agree_on_the_combined_model compares with an implementation of its own (rust/src/wrongs.rs);
+# rust_and_lean_agree_on_the_combined_model compares with an implementation of its own (rust/justify/src/wrongs.rs);
 # reproduce.sh checks that this script still prints union_table.txt.
 set -eu
 cd "$(dirname "$0")"

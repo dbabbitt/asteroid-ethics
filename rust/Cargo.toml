@@ -1,3 +1,7 @@
+[workspace]
+members = ["engine", "justify"]
+default-members = [".", "engine", "justify"]
+
 [package]
 name = "ae"
 version = "0.1.0"
@@ -6,6 +10,8 @@ license = "MIT OR Apache-2.0"
 description = "Argumentation ethics, mechanized: which norms robots can propose without contradicting themselves, by exhaustive enumeration (docs/justification.md, docs/kernel.md)"
 
 [dependencies]
+ae-engine = { path = "engine" }
+ae-justify = { path = "justify" }
 rayon = "1"
 rustc-hash = "2"
 

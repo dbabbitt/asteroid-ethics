@@ -156,7 +156,7 @@ const FORMER: [&str; 1] = ["C14"];
 fn documents_cite_only_what_exists() {
     let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
     let mut code = read("lean/Justify.lean") + &read("lean/axioms.sh") + &read("reproduce.sh");
-    for sub in ["rust/src", "rust/tests"] {
+    for sub in ["rust/src", "rust/tests", "rust/engine", "rust/justify"] {
         for p in sources(&format!("{dir}/{sub}")) {
             code += &std::fs::read_to_string(p).unwrap();
         }
@@ -302,20 +302,14 @@ fn sources(dir: &str) -> Vec<std::path::PathBuf> {
     out
 }
 
-/// The simulators (`ae sim`, `ae colony`) are for showing, not proving: no module but `main` uses them (the colony
-/// borrows the sim's screen), and the evidence of
-/// docs/premises.md and docs/assurance.md never cites them (rust/README.md, "What carries a claim").
+/// The simulators (`ae sim`, `ae colony`) are for showing, not proving: they live with the command, which neither model depends on,
+/// and the evidence of docs/premises.md and docs/assurance.md never cites them (rust/README.md, "What carries a claim"). Nor do the
+/// models depend on each other: what is justified doesn't rest on what survives.
 #[test]
 fn no_claim_rests_on_the_simulator() {
-    let files = sources(&format!("{}/src", env!("CARGO_MANIFEST_DIR")));
-    assert!(files.iter().any(|p| p.ends_with("second/tables.rs")), "the folders in src aren't searched");
-    for p in files {
-        let name = p.file_name().unwrap().to_string_lossy().to_string();
-        if name == "sim.rs" || name == "main.rs" || name == "lib.rs" || name.starts_with("colony") {
-            continue;
-        }
-        let text = std::fs::read_to_string(&p).unwrap();
-        assert!(!text.contains("sim::") && !text.contains("colony"), "{name} uses a simulator");
+    for package in ["engine", "justify"] {
+        let manifest = read(&format!("rust/{package}/Cargo.toml"));
+        assert!(!manifest.contains("path ="), "{package} depends on another package of this project");
     }
     for doc in ["docs/premises.md", "docs/assurance.md"] {
         let text = read(doc);
@@ -423,7 +417,7 @@ fn rust_and_lean_agree_on_transfers() {
 /// robots and two places: lean/union_table.txt is Lean's output (reproduce.sh checks it).
 #[test]
 fn rust_and_lean_agree_on_the_combined_model() {
-    let (lean, rust) = (read("lean/union_table.txt"), ae::wrongs::union_table());
+    let (lean, rust) = (read("lean/union_table.txt"), ae_justify::wrongs::union_table());
     for (l, r) in lean.lines().zip(rust.lines()) {
         assert_eq!(r, l, "ae justify union-table differs from lean/union_table.txt");
     }

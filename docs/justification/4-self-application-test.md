@@ -128,18 +128,18 @@ universalisability, applied to goods. Possession in far goods has a price: unifo
 Without any of them it is a convention. With copyable goods, uniformity gives the copyable verdict (open between the holder and
 "anyone", §3).
 
-**Degrees of force** (`ae justify force`, `rust/src/force.rs`). Each round each robot does nothing to the
+**Degrees of force** (`ae justify force`, `rust/justify/src/force.rs`). Each round each robot does nothing to the
 other's body, restrains it, or strikes it. An act is an aggression if it uses more force than was
 permitted against the other then. The readings differ in what an aggressor can't object to in the next
 round: nothing (plain), anything (forfeiture), or force up to its own act's degree (proportionate defence: objecting
 to that would contradict its own conduct). The test with degrees asks that the proposer be protected
 against any force beyond the degree of its own aggression.
 
-| Reading | Test | Defence | Community failing (h=3) | Surviving rules |
-|---|---|---|---|---|
-| plain | passes | forbidden | 41.55% | no defence |
-| forfeiture | fails: B only restrains (`[-r]`), and a strike against B is permitted | permitted | 0 | no defence, proportionate, excessive |
-| proportionate defence | passes | permitted, up to the aggression's degree | 0 | no defence, proportionate |
+| Reading | Test | Defence | Surviving rules |
+|---|---|---|---|
+| plain | passes | forbidden | no defence |
+| forfeiture | fails: B only restrains (`[-r]`), and a strike against B is permitted | permitted | no defence, proportionate, excessive |
+| proportionate defence | passes | permitted, up to the aggression's degree | no defence, proportionate |
 
 Late force for good (the aggressor's body the victim's after the act) is refuted under all three, each read with the exemption while
 it acts (R7); under the lasting exemption, up to the act's degree, it is consistent (#24). So is a surcharge in goods under R7
@@ -617,7 +617,7 @@ follows acts, not shares: an owner who instructed the taking answers as its auth
 holds a share doesn't. That owner is outside the model, so this part is argued, not checked. A
 firm outlives its officers, as title outlives a robot's memory.
 
-**Restitution across goods** (`ae justify restitution`, `rust/src/restitution.rs`). Two goods, no gifts,
+**Restitution across goods** (`ae justify restitution`, `rust/justify/src/restitution.rs`). Two goods, no gifts,
 so a change of holder is a taking, under answerability with reliance and defence. A robot may argue from
 any of the goods it holds, so a dialogue is begun for each subset of them: otherwise a robot that takes up
 a good no one owns while it takes the other's would lose the first with the second. Which of an aggressor's
@@ -773,7 +773,8 @@ the body). The test `coupling_changes_nothing` checks that coupling changes no v
 standard at 1–4 rounds, with or without defence, and under answerability no surviving norm at any proposal
 point (1–3 rounds, with a copyable good too). So the coupling is a choice of report, not of result.
 
-**Defence and survival** (`ae justify reflexive`, the failing column). The engine runs a community whose only law is the
+**Defence and survival** (`ae variation conventions`, `core only: no defence` and `core + defence by all`). The justification model says nothing
+of survival, and its reports no longer print any. The engine runs a community whose only law is the
 derived core (2 functional units, 1 aggressor, h=3). Where the standard permits defence, every unit with
 proof stops the aggressor out of prudence; where it forbids defence, nobody may:
 

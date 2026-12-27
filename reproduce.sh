@@ -1,6 +1,6 @@
 #!/bin/sh
 # Reproduce every reported result: check the Lean proofs and their axioms, build and test the Rust code, and
-# regenerate every report that a golden file pins (tests/golden), writing each into OUT and comparing it with
+# regenerate every report that a golden file pins (rust/*/tests/golden), writing each into OUT and comparing it with
 # its golden file.
 #
 #   ./reproduce.sh            the quick reports (the golden test's default selection is a subset; this
@@ -72,7 +72,7 @@ echo "== Reports, against their golden files"
 # the binary just built, wherever cargo was told to put it: a stale one in target/ would be checked instead
 ae=${CARGO_TARGET_DIR:-./target}/release/ae
 same=0; reordered=0; differ=0; skipped=0
-for g in tests/golden/*.txt; do
+for g in engine/tests/golden/*.txt justify/tests/golden/*.txt; do
 	name=$(basename "$g" .txt)
 	first=$(head -1 "$g")
 	case "$name" in

@@ -1860,5 +1860,5 @@ In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (
 
 1. Read the text; quote nothing you haven't read.
 2. Add one row per distinct claim: what it says, the page, its kind (A–E), and where it stands.
-3. If it stands **open**, encode it: a rival standard, a named rule in `rust/src/justify.rs` (or a sibling
+3. If it stands **open**, encode it: a rival standard, a named rule in `rust/justify/src/justify.rs` (or a sibling
    module), or a new reading. Then run it, record the witness, and add the result to premises.md.

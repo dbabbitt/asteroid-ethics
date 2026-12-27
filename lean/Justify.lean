@@ -1,7 +1,7 @@
 /-!
 # The closed form of answerability, for goods (../docs/justification.md §5)
 
-The justification model of `rust/src/justify.rs`, for goods, at every horizon, for any number of robots
+The justification model of `rust/justify/src/justify.rs`, for goods, at every horizon, for any number of robots
 and of goods. A history records who holds each good in each round, newest round first; before the first
 round nobody holds anything.
 
@@ -50,7 +50,7 @@ Proved here, with no premise beyond these definitions:
   title meets the others (`openness_needed`), and so it does if letting go is read as losing hold instead of
   R5's release (`r5_needed`).
 
-The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
+The second part, `AE.Exec`, makes every standard of `rust/justify/src/justify.rs` executable and proves each rival
 fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
 exhaustive checks cover two robots at 1–4 rounds and three at 1–3. It also tests `reliance` (`no_reliance_fails`), and proves the executable answerability (the Rust
 algorithm) equal to the closed form on every good track of any length (`exec_counts_iff`), and `AE.ExecN` the
@@ -1870,7 +1870,7 @@ end Copies
 
 /-! ## Answerability, characterised (`ae justify characterise`)
 
-The seven standards of `rust/src/justify.rs` are a chosen family. Here a standard is *any* function from a
+The seven standards of `rust/justify/src/justify.rs` are a chosen family. Here a standard is *any* function from a
 history to the dialogues that count, a dialogue being named by how many rounds before the end it began
 (it stands on the good its robot holds there). No order, no pairwise rule, no neutrality between robots.
 Two axioms:
@@ -2934,7 +2934,7 @@ end AE
 /-!
 # The rival standards, executable
 
-The self-application test for every standard of `rust/src/justify.rs`, on single histories of one resource
+The self-application test for every standard of `rust/justify/src/justify.rs`, on single histories of one resource
 for up to three robots (`0` is A, `1` is B, `2` is C). A track lists who holds the resource round by round, in time order;
 entry 0 is before the first round (nobody holds the good, a robot controls its own body). Dialogues of a
 robot stand on its own body, and on the good where it holds it; they count in the order the standard ranks
@@ -4176,7 +4176,7 @@ theorem execN_agrees :
 end AE.ExecN
 
 /-!
-# Degrees of force (`rust/src/force.rs`)
+# Degrees of force (`rust/justify/src/force.rs`)
 
 Two autonomous robots; in each round each does nothing to the other's body (0), restrains it (1) or strikes it
 (2). An act is an aggression if it uses more force than was permitted against the other then. A reading
@@ -4382,7 +4382,7 @@ force up to the worst it ever did. (This abstracts from how permissions decide w
 section Estoppel
 
 /-- Proportionate defence: the degree of the act now. Lists are newest first: the head is the latest
-round's degree (in `rust/src/force.rs` retaliation vectors are oldest first, and "now" is the last entry). -/
+round's degree (in `rust/justify/src/force.rs` retaliation vectors are oldest first, and "now" is the last entry). -/
 def defence : List Nat → Nat
   | [] => 0
   | k :: _ => k
@@ -4897,7 +4897,7 @@ theorem prevention_thresholds :
 
 /-! ## The engine's force is permitted
 
-The engine (`rust/src/justice.rs`, property E2) answers each aggression with one response. On the scale of
+The engine (`rust/engine/src/justice.rs`, property E2) answers each aggression with one response. On the scale of
 `threat_answer` (nothing 0, restraint 1, a threat 2, a strike 3): a taking or resisting a seizure is
 control without destruction (1), and is answered by disabling for a round (1); arming and refusing to
 stand down is a threat (2), answered by disabling (1); a kill is a strike (3), answered by holding (1), or at most, as the kernel used to, by dismantling (3).
@@ -5252,7 +5252,7 @@ lapse, and a claim whose two ends meet ends (the heir's pardon).
 
 E1 and E2 hold of every enforcement step, so of every run, whatever its length; E3 holds by induction on
 runs. The object proved is any step that respects the response table (`allowed`), not the Rust engine:
-nothing here inspects `rust/src/engine.rs`. `rust/tests/justice.rs` checks, within three rounds, that the
+nothing here inspects `rust/engine/src/engine.rs`. `rust/engine/tests/justice.rs` checks, within three rounds, that the
 Rust steps are such steps, and also checks E4 (restitution, no more), which has no counterpart here. -/
 
 namespace AE.Justice
@@ -5367,7 +5367,7 @@ theorem e3 {s : St n} (h : Reach s) : E3 s := by
 end AE.Justice
 
 /-!
-# Burdens at every length (`rust/src/burdens.rs`, premises.md #40)
+# Burdens at every length (`rust/justify/src/burdens.rs`, premises.md #40)
 
 Two robots and one hazard; a history records, newest round first, who holds it (0 nobody, 1 A, 2 B) and how
 it passed. Under the instrument reading a rule must pass the test (a permitted imposition is a return of the

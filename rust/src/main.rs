@@ -16,7 +16,7 @@
 //!              [--rounds T --standard S --defence --copyable --gifts
 //!               --credit --retain --resets --lapse]
 //!                                           the justification model (../docs/justification.md)
-//!   ae write-golden DIR                     golden files not yet in DIR
+//!   ae write-golden DIR                     golden files not yet there; DIR is the folder rust/
 //! An option a command doesn't know is an error (exit 2), so a renamed flag can't pass silently.
 //! Threads: RAYON_NUM_THREADS.
 
@@ -91,27 +91,22 @@ fn main() {
         "revision" => print!("{}", ae::evidence::revision_nd(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "evidence" => print!("{}", ae::evidence::table(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "write-golden" => {
-            let dir = std::path::Path::new(&rest[0]);
-            for (name, a) in ae::report::JOBS {
-                let path = dir.join(format!("engine_{name}.txt"));
+            // DIR is this folder (rust/): each package keeps its own golden files
+            let write = |package: &str, name: String, make: &dyn Fn() -> String| {
+                let path = std::path::Path::new(&rest[0]).join(package).join("tests/golden").join(name);
                 if !path.exists() {
-                    std::fs::write(&path, ae::report::golden(a)).unwrap();
+                    std::fs::write(&path, make()).unwrap();
                     eprintln!("wrote {}", path.display());
                 }
+            };
+            for (name, a) in ae::report::JOBS {
+                write("engine", format!("engine_{name}.txt"), &|| ae::report::golden(a));
             }
             for (name, a) in ae::justify::JOBS {
-                let path = dir.join(format!("justify_{name}.txt"));
-                if !path.exists() {
-                    std::fs::write(&path, ae::justify::golden(a)).unwrap();
-                    eprintln!("wrote {}", path.display());
-                }
+                write("justify", format!("justify_{name}.txt"), &|| ae::justify::golden(a));
             }
             for name in ae::experiments::NAMES {
-                let path = dir.join(format!("variation_{name}.txt"));
-                if !path.exists() {
-                    std::fs::write(&path, ae::experiments::by_name(name).unwrap()).unwrap();
-                    eprintln!("wrote {}", path.display());
-                }
+                write("engine", format!("variation_{name}.txt"), &|| ae::experiments::by_name(name).unwrap());
             }
         }
         _ => {

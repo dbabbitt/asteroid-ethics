@@ -188,7 +188,7 @@ proposing on what it took up, is left nothing. Need that the holder caused by fo
 restitution (#17). An invitation onto the holder's own room (a ride) is this case with the room for the
 unit; the world has no locations, so that reading of it is an analogy (open 010).
 
-**Three parties** (`ae justify parties`, `rust/src/parties.rs`). Robots A, B and C and one good, under
+**Three parties** (`ae justify parties`, `rust/justify/src/parties.rs`). Robots A, B and C and one good, under
 answerability with reliance. In the goods world (3 rounds) bodies stay their robots' and a round may carry
 a gift (`>`), a ruling by C as arbiter (`=A`, `=B`) or a majority's vote (`vA`, `vB`, `vC`):
 

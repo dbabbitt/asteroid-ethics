@@ -2,7 +2,7 @@
 
 kernel.md's engine asks whether a group of robots survives under a kernel of rules. This model asks which
 rules can be proposed at all without contradicting what proposing them presupposes. It is `ae justify`
-(`rust/src/justify.rs`). Its central theorems, and the failure of every rival standard, are proved in
+(`rust/justify/src/justify.rs`). Its central theorems, and the failure of every rival standard, are proved in
 `lean/Justify.lean`.
 
 **Names.** *Reliance*: a dialogue relies on the goods it argues from (earlier: `standing`). *Forfeiture*:

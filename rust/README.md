@@ -1,11 +1,15 @@
 # ae: the checks behind Asteroid Ethics
 
-One command-line tool, two models:
-- **`ae justify`**, the justification model (`../docs/justification.md`): every norm for two or three
+One command-line tool, two models. Each is a package of its own, builds and is tested alone, and doesn't use the other: what is
+justified doesn't rest on what survives.
+- **`justify/`** (`ae justify`), the justification model (`../docs/justification.md`): every norm for two or three
   robots over short histories, put to the self-application test, with a witness for every refutation;
-- **`ae report`** and its relatives, the kernel engine (`../docs/kernel.md`): robots, some of them
+- **`engine/`** (`ae report` and its relatives), the kernel engine (`../docs/kernel.md`): robots, some of them
   dysfunctional, coordinating under the derived rules. Every strategy of the dysfunctional units and every
   option of the functional ones are counted exactly.
+
+`src/` holds the command, the two simulators that are only for showing, and nothing a claim rests on. `tests/` checks the documents
+against both models and Lean.
 
 ```
 cargo build --release
@@ -14,7 +18,7 @@ cargo build --release
 ./target/release/ae justify                         # the claim in two parts: bodies, and the good if reliance holds (../docs/justification.md)
 ./target/release/ae justify --standard later        # a rival standard: later|all|neither|authority|actual|shared
 ./target/release/ae justify --defence              # answerability with defence (one degree of force)
-./target/release/ae justify reflexive               # every standard put to its own test, defence, and survival as corroboration
+./target/release/ae justify reflexive               # every standard put to its own test, and whether it permits defence
 ./target/release/ae justify exec-table              # the test's verdict, standard by standard at 1-4 rounds, to compare with Lean's (lean/exec_table.txt)
 ./target/release/ae justify --rounds 4 closed       # the enumeration against the Lean proof's definitions
 ./target/release/ae justify --rounds 4 horizon      # verdicts at horizons 1..4, as a finite-state function
@@ -80,9 +84,10 @@ agg --idle-time-limit 10 --last-frame-duration 8 out.cast out.gif    # agg's def
 ./target/release/ae colony --seed 1 --log a.log      # its log: every act a line, with what came of it and the ledger's row
 ./target/release/ae colony --replay a.log --until 40 # play a log again, edited or not; from turn 40 the characters go on by themselves
 ./target/release/ae colony --survey 200              # 200 worlds: the cases no row was found for, the hard ones, and where to see each
-cargo test --release                                # justice properties (src/justice.rs), the justification model's
+cargo test --release                                # justice properties (engine/src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
+cargo test --release -p ae-justify                  # the justification model alone (-p ae-engine: the engine alone)
 cargo test --release --test justice -- --ignored    # justice properties with two aggressors (minutes)
 ```
 
@@ -94,6 +99,22 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 
 ## Modules, in dependency order
 
+**`justify/`**
+
+| module | contents |
+|---|---|
+| `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, and the check against ../lean/Justify.lean |
+| `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
+| `priority` | an aggressor and two victims: which order among the victims passes (`ae justify priority`, #56) |
+| `restitution` | two or three goods, with values: which of an aggressor's goods answer to its victim (`ae justify restitution`), and compensation for a destroyed one, up to the damage (`ae justify compensation`, `compensation3`) |
+| `strangers` | three robots, degrees of force: whom an aggressor's exemption is against (`ae justify strangers`) |
+| `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
+| `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
+| `second` | the results of docs/premises.md computed a second way (`ae justify second`), and the one table of rules (docs/rules.md) |
+| `wrongs`, `together` | the newer results in one model, against Lean's table (`ae justify wrongs`), and ten conventions sharing one history (`ae justify together`) |
+
+**`engine/`**
+
 | module | contents |
 |---|---|
 | `params` | `Params` (the world and the switchable rules), `Rule`, `Rules`, `Record`, command-line parsing |
@@ -103,23 +124,21 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
-| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal a frame per action (typed out, after an opening legend), with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation to victims for lost work, a convention; defenders who lost nothing bear their own cost; a surcharge), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--speed`, `--type`, `--intro`, `--cast FILE`, `--end`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; `--mixed` shows two readings of one rule, own readings beside common ground (#51); a rules card heads every frame, with only what differs from the defaults) |
-| `colony`, `colony_law`, `colony_mind`, `colony_play` | `ae colony`: a small roguelike world, apart from the engine: a map with ore, plots and an open room; robots that wear out into drones and goods or are mended; homesteading, sale, gifts, wills, guards, force, holding, silencing, custody, salvage. Each act is a line of text and the world follows from the acts, so a log replays exactly and an edited one is another history. The rules are written by hand from the ledger, each line citing its row; what no row was found for is logged as `review` |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
 | `sample` | sampled stories in worlds too large to search: casts of characters, at most one act out of character, invariants and signatures (`ae sample`, `ae variation sampled`, kernel.md §9.17) |
 | `deviation` | single deviations: every functional unit in character but one unit, once, compared with the same round in character (`ae variation deviations`, kernel.md §9.16) |
 | `mixed` | robots that read one convention differently, in one world: own readings, common ground, prior agreement (`ae variation mixed`, a separate model; docs/kernel.md §9.14) |
-| `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
-| `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, viability through the engine, and the check against ../lean/Justify.lean |
-| `priority` | an aggressor and two victims: which order among the victims passes (`ae justify priority`, #56) |
-| `restitution` | two or three goods, with values: which of an aggressor's goods answer to its victim (`ae justify restitution`), and compensation for a destroyed one, up to the damage (`ae justify compensation`, `compensation3`) |
-| `strangers` | three robots, degrees of force: whom an aggressor's exemption is against (`ae justify strangers`) |
-| `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
-| `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
 | `justice` | the justice properties E1–E6 the engine's steps must satisfy (docs/kernel.md §8.1) |
 | `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
+
+**`src/`**
+
+| module | contents |
+|---|---|
+| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal a frame per action (typed out, after an opening legend), with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation to victims for lost work, a convention; defenders who lost nothing bear their own cost; a surcharge), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--speed`, `--type`, `--intro`, `--cast FILE`, `--end`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; `--mixed` shows two readings of one rule, own readings beside common ground (#51); a rules card heads every frame, with only what differs from the defaults) |
+| `colony`, `colony_law`, `colony_mind`, `colony_play` | `ae colony`: a small roguelike world, apart from the engine: a map with ore, plots and an open room; robots that wear out into drones and goods or are mended; homesteading, sale, gifts, wills, guards, force, holding, silencing, custody, salvage. Each act is a line of text and the world follows from the acts, so a log replays exactly and an edited one is another history. The rules are written by hand from the ledger, each line citing its row; what no row was found for is logged as `review` |
 
 ### What carries a claim
 
@@ -129,15 +148,14 @@ Every module but one supports a claim of the docs, and a change to it can change
   docs/premises.md, its reports are pinned by golden files, and most have Lean counterparts;
 - **the kernel engine and its studies**: `params`, `grammar`, `ctx`, `state`, `engine`, `outcome`,
   `search`, `justice`, `evidence`, `experiments`, `deviation`, `dominance`, `mixed`, `custody`, `sample`
-  (docs/kernel.md);
-- **plumbing**: `main`, `lib`, `report`, `table`.
+  (docs/kernel.md), with `report` and `table` as plumbing.
 
 `sim` (`ae sim`, the animated run) is for showing, not proving: no result, golden file or estimate depends
 on it, and it may change freely. It draws its runs through the engine's own options, so what it shows is a
 scenario of the engine, but its ore ledger, characters and display are its own. `colony` (`ae colony`) proves
 even less: its rules are a reading of the ledger, not its checks, so a case it logs for review is a question
 to take to the ledger, and nothing it shows is evidence for an answer. The test
-`no_claim_rests_on_the_simulator` keeps it so: no module but `main` uses them, and neither premises.md
+`no_claim_rests_on_the_simulator` keeps it so: they live with the command, on which neither model depends, and neither premises.md
 nor assurance.md cites them.
 
 ## Invariants the code relies on
@@ -155,6 +173,6 @@ nor assurance.md cites them.
 
 ## Golden files
 
-`tests/golden/engine_*.txt` start with the command that makes them (`# report ARGS`); the jobs are listed in
+Each package keeps its own, in its `tests/golden/`. `engine_*.txt` start with the command that makes them (`# report ARGS`); the jobs are listed in
 `report::JOBS`. `variation_NAME.txt` is `ae variation NAME`. After a deliberate change, delete the files it
-affects and run `ae write-golden tests/golden`, which writes only the missing ones.
+affects and run `ae write-golden .` in this folder, which writes only the missing ones.

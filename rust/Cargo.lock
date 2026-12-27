@@ -6,6 +6,24 @@ version = 4
 name = "ae"
 version = "0.1.0"
 dependencies = [
+ "ae-engine",
+ "ae-justify",
+ "rayon",
+ "rustc-hash",
+]
+
+[[package]]
+name = "ae-engine"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+ "rustc-hash",
+]
+
+[[package]]
+name = "ae-justify"
+version = "0.1.0"
+dependencies = [
  "rayon",
  "rustc-hash",
 ]

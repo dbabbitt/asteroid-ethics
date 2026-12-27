@@ -290,7 +290,7 @@ can read the Rust and Lean for you. Clone the repository
 - "Read README.md and docs/paper.md. Explain what this proves as if I were a smart 15-year-old, then
   list the three assumptions I should be most suspicious of."
 - "I think [your objection]. Which premise in docs/premises.md does it attack? Encode it as a rule in
-  rust/src/justify.rs, run it, and show me whether it survives."
+  rust/justify/src/justify.rs, run it, and show me whether it survives."
 - "Argue against this project as a skilled critic of Hoppe would, then check each argument against
   docs/literature.md: which are already answered, and which are new?"
 - "A pirate robot holds a drill to a miner's head and makes it steal ice. Who answers for the theft?
@@ -352,7 +352,7 @@ tool is `ae`.
 | [`docs/review-guide.md`](docs/review-guide.md) | for outside reviewers, Lean and philosophy: where to start, the definitions and premises that carry the weight, the questions most worth an answer |
 | [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
-| [`rust/`](rust/README.md) | the exhaustive checks, the sampler and the engine |
+| [`rust/`](rust/README.md) | the exhaustive checks (`rust/justify/`), the engine and the sampler (`rust/engine/`), and the command that runs them |
 
 ## Contributing
 

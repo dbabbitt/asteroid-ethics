@@ -213,7 +213,7 @@ worth (§9.2). None of it is law: a unit that ignores it wrongs nobody but itsel
 
 ### 5.1 K2: evaluate proposals
 
-A D may propose items of a **meta-proposal grammar** (capacity × effect × scope, `rust/src/grammar.rs`).
+A D may propose items of a **meta-proposal grammar** (capacity × effect × scope, `rust/engine/src/grammar.rs`).
 An item is *Required* (it restates what the unit does anyway), *Neutral*, or *Forbidden*: accepting it would
 cost the accepting unit a capacity it needs. Accepting a Forbidden item compromises the unit (W10): it stops
 defending, kills, destroys itself, accepts everything, or stops taking part. K2 is: decline Forbidden items.
@@ -350,7 +350,7 @@ killed by a D is reported ("L killed"). Losing a functional unit to a kill, and 
 
 These failures measure survival and prudence (part (b) of §0), and are kept as corroboration.
 
-### 8.1 Justice properties (`rust/src/justice.rs`, `cargo test --test justice`)
+### 8.1 Justice properties (`rust/engine/src/justice.rs`, `cargo test --test justice`)
 
 The criterion: what the units do at each step is just. Checked on every enforcement step, the only step at
 which functional units use force:
@@ -386,7 +386,7 @@ for what it holds.
 ## 9. Results
 
 All figures are from `ae` (see `rust/README.md`); "2F" means two functional units and one D, two classes,
-the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every table below.
+the full kernel, unless stated. Golden files in `rust/engine/tests/golden/` pin every table below.
 
 ### 9.1 The kernel never fails
 
@@ -475,7 +475,7 @@ violence: what remains are kills and takings nobody else saw (§9.6).
 nothing has proven an aggressor, each choice a scenario. This is the order "pre-empt under uncertainty"
 recommends. It isn't the kernel's, since the justification model refutes it (`capability_refuted`), and the
 engine treats each such strike as its striker's aggression. Enforcement against the strikers stays just
-(`tests/justice.rs`, `preemption`). The cost is total: every scenario fails, and in all but 0.01% no
+(`rust/engine/tests/justice.rs`, `preemption`). The cost is total: every scenario fails, and in all but 0.01% no
 functional unit is left. Units that can't tell an honest unit from a D strike each other as often as
 the D. Three functional units don't change the verdict, only who is left: every scenario still fails, and
 41% leave no functional unit. In the rest an honest unit has killed an honest one, or every striker has
@@ -539,7 +539,7 @@ finish in 15 minutes.)
 
 ### 9.6 Proof without a shared record (`ae variation evidence`)
 
-A separate model (`rust/src/evidence.rs`) in which units testify and Ds may lie: what is observed (all,
+A separate model (`rust/engine/src/evidence.rs`) in which units testify and Ds may lie: what is observed (all,
 violence, only the victim) × what counts as proof (trust one, two testimonies, own sight) × presumption of
 innocence or not. With everything observable, every rule of proof works. With less, every rule fails in some
 share of D's strategies (1.2–59%): trusting testimony causes cascades, own sight lets aggressors go free. So
@@ -880,7 +880,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
 ### 9.13 A dominant aggressor (`ae variation dominance`)
 
 The kernel assumes that force works (W4) and that aggressors are few (W5). A separate model
-(`rust/src/dominance.rs`) drops both and asks where defence stops working. Strength is 1 per unit plus 1 per
+(`rust/engine/src/dominance.rs`) drops both and asks where defence stops working. Strength is 1 per unit plus 1 per
 good held. A D takes from one functional unit if it is stronger than that unit alone, and grows by what it
 takes. The defenders stop it, returning what it took, if together they are at least as strong. A coalition
 applies one restraint with joint capacity. That is one response of one degree, not several added up, the
@@ -982,7 +982,7 @@ state packs at most five units (nf + nd ≤ 5), so 5F and 4F 2D are out of reach
 
 Every convention passes the test in both its readings (C1–C13, and how long the exemption lasts), and the
 engine runs one reading per world. Friedman (1994; literature DF9) predicts violence where parties classify
-the same act differently. A separate model (`rust/src/mixed.rs`) puts two or three functional robots that
+the same act differently. A separate model (`rust/engine/src/mixed.rs`) puts two or three functional robots that
 read one question differently in one world. Each question has a contested act, force against a target,
 which the wider reading permits and the stricter counts as an aggression. Each reading applies the kernel's
 rule to the same facts: force against a robot it doesn't count as an unanswered aggressor is an aggression,
@@ -1065,7 +1065,7 @@ and R15 passes every question.
 ### 9.15 Incapacitation of a D that can't pay (`ae variation custody`)
 
 The kernel treats goods abstractly: a D's debt is always paid, by its pledge or by seizure, so a D that
-can't pay never arises here. A separate model (`rust/src/custody.rs`) isolates it. One D and its victims,
+can't pay never arises here. A separate model (`rust/engine/src/custody.rs`) isolates it. One D and its victims,
 six rounds. Each round a free D aggresses or not: every strategy is a scenario, and the persistent D, which
 aggresses whenever free, is shown apart. An aggression consumes a good worth 1. A seen one is owed: D pays
 from its wealth while it has any; otherwise the loss stands and D is unsettled. Under R7 it is free after its
@@ -1124,7 +1124,7 @@ uncovered), and every time the striker, and no one else, is answered as an aggre
 h=3; the report runs h=2, since optional strikes in every round multiply the moves; test
 `a_first_strike_is_answered_on_the_striker`). A D that kills only unseen is no character here: whether a
 kill is seen is the record's, all or none. This tests the rules against conduct, not the rules' justification, and
-proves nothing beyond these sizes (`rust/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
+proves nothing beyond these sizes (`rust/engine/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
 `one_act_out_of_character_opens_no_failure`).
 
 ### 9.17 Sampled stories (`ae variation sampled`, `ae sample`)
@@ -1226,22 +1226,27 @@ rounds, or a mistake, to show. These
 are the engine's rules, not the readings: R1–R39 are how the justification models are defined, so leaving
 one out is a different model, which the ledger's §3 sets out by hand.
 
-### 9.19 Which switches depend on which (`rust/examples/switches.rs`)
+### 9.19 Which switches depend on which (`rust/engine/examples/switches.rs`)
 
 Can the model be split along its switches? The engine follows every course of every unit, so each setting has one set of outcomes, and
 it can be asked directly. The default (2F 1D, one class, h=2) against 48 single settings and 1,113 pairs of them.
 
-- **Kinds of outcome compose.** In 1,095 of 1,113 pairs every kind of failure and of ending is one that the default or one of the two
-  settings has by itself. The other 18 are few causes: force together with acts not seen by all; drones with drones' own switches, or
+- **Kinds of outcome compose.** In 1,089 of 1,113 pairs every kind of failure and of ending is one that the default or one of the two
+  settings has by itself. The other 24 are few causes: force together with acts not seen by all; drones with drones' own switches, or
   with harmful proposals; a unit without character with pre-emption; a burden that nobody gives back in time (`delay`, `defence choice`);
+  a deceiver that isn't held, or is pardoned;
   and two switches that are made for another (`blows` for what is done to a killer, `preempt armed` for visible preparation).
-- **Shares don't.** In 163 pairs the share of failures is off by a point or more from what the two would add up to. So a split keeps
+- **Shares don't.** In 165 pairs the share of failures is off by a point or more from what the two would add up to. So a split keeps
   what *can* happen, and not how often.
 - **No failure is one switch's alone, but for two that go with the record.** "Undetected" needs the private record, and "unproven" one
   of the two weaker ones. Every other failure has several causes. Endings are nearly the reverse: seven belong to one setting each, by
   definition, since the switch adds the act that they name.
 - **15 settings do nothing alone at h=2.** Eleven wake with one other setting, such as every switch on drones when there is a drone.
   `spread` shows from h=3 on. `transfer` and `custodians anyone` need drones and owners together; `price` changed no outcome here.
+
+**What was separated.** The engine and the justification model are packages of their own since 27 December 2026 (`rust/engine/`,
+`rust/justify/`), and neither uses the other. Only one thing had linked them: two justification reports printed how often a community fails with and
+without defence. Those shares are in `ae variation conventions`.
 
 **What went.** `consequence` with contact was `burdens instrument`, line for line in all six worlds compared (§9.3), and `estate victim`
 had the outcomes of `agreed` in every world compared (§3.3). **What could stand alone:** drones and their owners, eight

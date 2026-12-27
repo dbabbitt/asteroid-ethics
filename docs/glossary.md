@@ -168,6 +168,6 @@ threat (with four degrees), `S` a strike. `[-r --]`: B restrained A, then nothin
 ## Which command checks a sentence
 
 Every result in premises.md names its evidence: a theorem, or a command whose output is pinned by a golden
-file in `rust/tests/golden/`. The README's scenarios (the fuel cell, the drill, the vote) are
+file in `rust/engine/tests/golden/` or `rust/justify/tests/golden/`. The README's scenarios (the fuel cell, the drill, the vote) are
 `ae justify` commands. `ae report` and `ae variation` run the kernel engine, which models units, claims and
 force, not individual goods.
