@@ -4572,3 +4572,49 @@ pub(super) fn few_berths() -> Check {
     }
     Ok(cases)
 }
+
+/// The last gift (#348): a debtor with up to four places gives them away one by one, or comes by another, in every order over six events. Can its creditor still reach something, once it could?
+/// Two rules for what a gift takes along, both with the debtor's last set aside (#326): the claim goes with what it had when nothing is left (#132); or, when nothing is left to spare, with what it had to spare and gave away.
+pub(super) fn last_gift() -> Check {
+    let mut cases = 0u64;
+    let mut out = [0u32; 2]; // the creditor could reach something, and can't now
+    let mut last = [0u32; 2]; // the very last, given away, answers for the debt
+    for had in 0..=4u32 {
+        for code in 0..1u32 << 6 {
+            cases += 1;
+            for rule in 0..2 {
+                // by number: has it still; and those given away that answer
+                let (mut own, mut answers) = ((1u32 << had) - 1, 0u32);
+                let mut could = own.count_ones() > 1;
+                let (mut lost, mut last_answers) = (false, false);
+                for t in 0..6 {
+                    let before = own;
+                    if code >> t & 1 == 1 {
+                        own &= own.wrapping_sub(1); // gives the first of them away
+                    } else {
+                        own |= 1 << (4 + t); // comes by a new one
+                    }
+                    let gone = before & !own;
+                    let was_last = before.count_ones() == 1 && gone != 0;
+                    let along = if rule == 0 { own == 0 } else { before.count_ones() > 1 && own.count_ones() <= 1 };
+                    if along {
+                        answers |= gone;
+                        last_answers |= was_last;
+                    }
+                    let can = own.count_ones() > 1 || answers != 0;
+                    lost |= could && !can;
+                    could |= can;
+                }
+                out[rule] += u32::from(lost);
+                last[rule] += u32::from(last_answers);
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: out of reach {out:?}, last answers {last:?}");
+    }
+    if out[0] == 0 || out[1] != 0 || last[0] == 0 || last[1] != 0 {
+        return fail("counts", (out, last));
+    }
+    Ok(cases)
+}

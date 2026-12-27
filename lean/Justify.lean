@@ -24564,3 +24564,59 @@ theorem no_first_among_alike {R K : Type} (known : R → K) (before : K → K �
   fun h => anti _ _ h (by rw [alike] at h ⊢; exact h)
 
 end AE.Berths
+
+namespace AE.Full
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+/-- A place of the debtor's within a creditor's reach (#326): it has it free, and another besides. -/
+def inReach (s : St R P) (o : R) (q : P) : Prop := free s o q ∧ ∃ r, r ≠ q ∧ free s o r
+
+open Classical in
+/-- What each place answers for (#348): when an event leaves a debtor nothing in reach, whatever was in reach until then *and has gone* answers for the debt. The debtor's very last, given away, doesn't. -/
+noncomputable def afterG (l : Layer R P) (s' : St R P) : P → List R → R → Nat := fun q g o =>
+  if inReach l.s o q ∧ ¬ free s' o q ∧ ¬ ∃ r, inReach s' o r then max (l.lien q g o) (s'.due g o) else l.lien q g o
+
+/-- `n` rounds of what `o` owes `g` are within reach, the debtor's last set aside. -/
+def CoverG (s : St R P) (lien : P → List R → R → Nat) (g : List R) (o : R) (n : Nat) : Prop := n ≤ s.due g o ∧ ((∃ q, inReach s o q) ∨ ∃ q, n ≤ lien q g o)
+
+/-- **No event puts any of it out of reach**, whatever the debtor gives away and in whatever order: what is no longer there to collect has been collected. -/
+theorem reach_kept (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : CoverG l.s l.lien g o n) (e : Ev R P) :
+    CoverG (step (view l) e) (afterG l (step (view l) e)) g o (n - pays (view l) e g o) := by
+  have d : n - pays (view l) e g o ≤ (step (view l) e).due g o := by
+    have := c.1
+    change _ ≤ l.s.due g o + _ - _
+    omega
+  refine ⟨d, ?_⟩
+  by_cases h : ∃ r, inReach (step (view l) e) o r
+  · exact Or.inl h
+  · right
+    have up : ∀ q, l.lien q g o ≤ afterG l (step (view l) e) q g o := by
+      intro q; unfold afterG; split <;> omega
+    have gone : ∀ q, inReach l.s o q → ¬ free (step (view l) e) o q → n - pays (view l) e g o ≤ afterG l (step (view l) e) q g o := by
+      intro q i f
+      have : afterG l (step (view l) e) q g o = max (l.lien q g o) ((step (view l) e).due g o) := by unfold afterG; exact ite_eq_left ⟨i, f, h⟩
+      omega
+    rcases c.2 with ⟨q, f, r, ne, fr⟩ | ⟨q, m⟩
+    · by_cases a : free (step (view l) e) o q
+      · refine ⟨r, gone r ⟨fr, q, Ne.symm ne, f⟩ fun b => h ⟨q, a, r, ne, b⟩⟩
+      · exact ⟨q, gone q ⟨f, r, ne, fr⟩ a⟩
+    · exact ⟨q, Nat.le_trans (Nat.le_trans (Nat.sub_le _ _) m) (up q)⟩
+
+/-- **The very last, given away, takes no claim along**, whatever happens to it. -/
+theorem last_goes_free (l : Layer R P) (e : Ev R P) (o : R) (q : P) (last : ∀ r, free l.s o r → r = q) (g : List R) :
+    afterG l (step (view l) e) q g o = l.lien q g o := by
+  unfold afterG
+  refine ite_eq_right fun h => ?_
+  obtain ⟨⟨_, r, ne, f⟩, _⟩ := h
+  exact ne (last r f)
+
+/-- **Nor does anything the debtor still has**: only what it gave away. -/
+theorem only_what_went (l : Layer R P) (e : Ev R P) (o : R) (q : P) (g : List R) (m : l.lien q g o < afterG l (step (view l) e) q g o) :
+    inReach l.s o q ∧ ¬ free (step (view l) e) o q := by
+  unfold afterG at m
+  split at m
+  · next c => exact ⟨c.1, c.2.1⟩
+  · exact absurd m (Nat.lt_irrefl _)
+
+end AE.Full

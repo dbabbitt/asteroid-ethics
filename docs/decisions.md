@@ -10,3 +10,4 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #346 (3) | A helper that can't tell who began may hold both | it stands by, as #185 has it for whoever made no doubt | that a robot may be held against its word though it surely made no doubt |
 | #346 (6) | Found food may be eaten if it surely would be gone before its owner could have it | it is left to rot (#195, #113) | an owner that would rather have it rot, and whose word then counts |
 | #347 (4) | Among equal claims to too few berths, whoever has the ship chooses | a lot; whoever came first, among equals | a ground on which one of two equals has more than a doubt |
+| #348 | The combined model follows what the debtor had to spare and gave away, and never its last | the claim follows any gift (#132) | a debtor that lives well by giving away one last thing after another |
