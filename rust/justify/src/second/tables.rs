@@ -3661,3 +3661,59 @@ pub(super) fn old_news() -> Check {
     }
     Ok(cases)
 }
+
+/// #336: what becomes of a clearance (#203) when a ward goes or something more comes to fit, and how often a held one has to be looked at.
+pub(super) fn cleared_once() -> Check {
+    // three conditions. Under some a fault of its own makes it attack; some fit what it did, as others can tell, at first and later; some
+    // were tried and showed nothing; some are warded, at first and later
+    let (mut cases, mut let_go, mut dangerous, mut asked, mut in_vain, mut trials_only) = (0u64, 0u32, 0u32, 0u32, 0u32, 0u32);
+    for code in 0..8u32.pow(5) {
+        let [fault, fits, tried, wards, gone] = [0, 1, 2, 3, 4].map(|i| code / 8u32.pow(i) % 8);
+        if tried & fault != 0 || !sub(gone, wards) || !sub(fits, tried | wards) {
+            continue; // a trial would have shown it; only a ward there was can go; not cleared to begin with
+        }
+        for more in 0..8u32 {
+            if more & fits != 0 {
+                continue;
+            }
+            cases += 1;
+            let_go += 1;
+            let (fits, wards) = (fits | more, wards & !gone);
+            let open = fits & !tried & !wards;
+            // cleared once and for all: it goes on unhindered. Told as things stand: it is asked again exactly if something is open
+            if fault & open != 0 {
+                dangerous += 1;
+            }
+            if open != 0 {
+                asked += 1;
+                in_vain += u32::from(fault & open == 0);
+                // what is asked is in its own hands: be tried for what is open, or have it warded
+                if fits & !(tried | open) & !wards != 0 {
+                    return fail("a way", code);
+                }
+            }
+            if sub(fits, tried) {
+                trials_only += 1;
+                if open != 0 {
+                    return fail("trials last", code);
+                }
+            }
+        }
+    }
+    // looked at every so many rounds, how long is it held after it could have been seen to be over? And if it may call for a look?
+    for every in 1..=6u32 {
+        let mut most = 0;
+        for safe in 0..60u32 {
+            cases += 1;
+            let seen = (safe..).find(|r| r % every == 0).unwrap();
+            most = most.max(seen - safe);
+        }
+        if most != every - 1 {
+            return fail("looks", (every, most));
+        }
+    }
+    if (let_go, dangerous, asked, in_vain, trials_only) != (15625, 4977, 8766, 3789, 3375) {
+        return fail("counts", (let_go, dangerous, asked, in_vain, trials_only));
+    }
+    Ok(cases)
+}

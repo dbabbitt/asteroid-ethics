@@ -24265,3 +24265,39 @@ theorem enter_then_look (enter₁ look₁ enter₂ look₂ : Nat) (a : enter₁ 
 theorem look_then_enter : ∃ look₁ enter₁ look₂ enter₂ : Nat, look₁ < enter₁ ∧ look₂ < enter₂ ∧ ¬ enter₁ < look₂ ∧ ¬ enter₂ < look₁ := ⟨0, 1, 0, 1, by omega⟩
 
 end AE.OldNews
+
+namespace AE.ClearedOnce
+
+variable {Condition : Type}
+
+/-- Nothing that fits what it did, and that wasn't tried, is left without a ward. -/
+def clear (fits tried warded : Condition → Prop) : Prop := ∀ c, fits c → tried c ∨ warded c
+
+/-- What was found by trials alone stays found, whatever becomes of the wards, as long as nothing more comes to fit. -/
+theorem trials_last (fits tried : Condition → Prop) (h : ∀ c, fits c → tried c) : ∀ warded, clear fits tried warded := fun _ c f => .inl (h c f)
+
+/-- It lasts through every loss of wards only so. -/
+theorem only_trials_last (fits tried : Condition → Prop) (h : ∀ warded, clear fits tried warded) : ∀ c, fits c → tried c :=
+  fun c f => (h (fun _ => False) c f).elim id False.elim
+
+/-- Once a ward has gone, and what it kept off fits and was never tried, it isn't cleared. -/
+theorem ward_gone (fits tried warded : Condition → Prop) (c : Condition) (f : fits c) (never : ¬ tried c) (gone : ¬ warded c) : ¬ clear fits tried warded :=
+  fun h => (h c f).elim never gone
+
+/-- And at any time it can be cleared by having what fits tried or warded, whatever has turned up since. -/
+theorem always_a_way (fits tried warded : Condition → Prop) : clear fits (fun c => tried c ∨ fits c) warded := fun _ f => .inl (.inr f)
+
+/-- Look every so many rounds. Then whoever is safe from some round on is held for less than that many rounds more. -/
+theorem held_less_than (every safe : Nat) (some_ : 0 < every) : ∃ n, safe ≤ n * every ∧ n * every < safe + every := by
+  refine ⟨(safe + every - 1) / every, ?_, ?_⟩
+  · have a := Nat.div_add_mod (safe + every - 1) every
+    have b := Nat.mod_lt (safe + every - 1) some_
+    rw [Nat.mul_comm] at a; omega
+  · have a := Nat.div_mul_le_self (safe + every - 1) every
+    omega
+
+/-- A warning given once reaches those that were there. If somebody comes later, somebody hasn't been warned. -/
+theorem warned_once {R : Type} (there : List R) (comes : R) (new : comes ∉ there) : ¬ ∀ r ∈ comes :: there, r ∈ there :=
+  fun h => new (h comes List.mem_cons_self)
+
+end AE.ClearedOnce

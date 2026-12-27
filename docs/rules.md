@@ -95,9 +95,9 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 
 Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
 
-## Letting go (#203, #259)
+## Letting go (#203, #259, #336)
 
-Whoever is held for an attack on a life goes free once every fault that fits is tried or warded, or if its victim or the heir and all in danger agree. Terms under which it attacked again don't do a second time. That holding is dear is a reason to look for a ward, and none to put others at risk. A thief is held until it gives the thing back, and others may ask for a deposit or not deal with it.
+Whoever is held for an attack on a life goes free once every fault that fits is tried or warded, or if its victim or the heir and all in danger agree. What a trial showed lasts. A ward only stands in for the hold: once it is gone, or something more fits, it may be asked for a trial or a ward again. Terms under which it attacked again don't do a second time. That holding is dear is a reason to look for a ward, and none to put others at risk. A thief is held until it gives the thing back, and others may ask for a deposit or not deal with it.
 
 ## Duties to do something (#253)
 

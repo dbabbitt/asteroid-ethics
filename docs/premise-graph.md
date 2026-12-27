@@ -330,6 +330,7 @@ on its own line.
 | Pooling land (#333) | R5, R19, R21 |
 | A mark besides arguing (#334) | R15, R25, R30, R33 |
 | Old news (#335) | R5, R15, R21, R25 |
+| Old clearances (#336) | R15, R25, R28, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -695,6 +696,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #333 | result | Pooling land |
 | #334 | result | A mark besides arguing |
 | #335 | result | Old news |
+| #336 | result | Old clearances |
 
 ## The dependencies
 
@@ -1009,6 +1011,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #333 | used by | R5 + R19 + R21 | `owner_put_it_in`, `holdout_stays_out`, `alike_takes_nothing` |
 | #334 | used by | R15 + R25 + R30 + R33 | `any_mark_passes`, `idle_unless_may_argue`, `unmarked_unchanged`, `spokesmen_shut_all`, `silence_hides_both` |
 | #335 | used by | R5 + R15 + R21 + R25 | `one_look_iff`, `done_stays_done`, `not_yet_undone`, `own_acts_tell_iff`, `one_copy_cant_tell`, `enter_then_look`, `look_then_enter` |
+| #336 | used by | R15 + R25 + R28 + R33 | `trials_last`, `only_trials_last`, `ward_gone`, `always_a_way`, `held_less_than`, `warned_once` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
