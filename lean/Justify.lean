@@ -24020,3 +24020,26 @@ theorem safe_for_nobody {T R : Type} (needed : R → T → Prop) (counts safe : 
     (∀ r t, ¬ needed r t → ¬ safe r t) ∧ ∀ r t, safe r t → ¬ needed r t → False := ⟨fun r t n s => n (only r t (safe_if r t s)), fun r t s n => n (only r t (safe_if r t s))⟩
 
 end AE.ThreeQuestions
+
+namespace AE.CouldNeed
+
+/-- Whatever is worth some bread may be what one lives by. If something worth `w` days is taken from what would have lasted `all` days, there is a time that one would have lived through and now doesn't. So where no longest time is known, nobody can be sure that it wasn't needed, however much there was. -/
+theorem some_time_it_breaks (all w : Nat) (worth : 0 < w) (part : w ≤ all) : ∃ time, time ≤ all ∧ ¬ time ≤ all - w := ⟨all, Nat.le_refl _, by omega⟩
+
+/-- Where a longest time is known, what goes beyond it may be taken, and no more than that. -/
+theorem beyond_the_longest (all w longest : Nat) (part : w ≤ all) : (∀ time, time ≤ longest → time ≤ all → time ≤ all - w) ↔ (w = 0 ∨ longest ≤ all - w) := by
+  constructor
+  · intro h
+    by_cases l : longest ≤ all - w
+    · exact Or.inr l
+    · have := h (all - w + 1) (by omega)
+      by_cases z : w = 0
+      · exact Or.inl z
+      · exact absurd (this (by omega)) (by omega)
+  · intro h time a b; omega
+
+/-- If only what is needed is safe, a swap of things that aren't needed gives neither side anything that the other may not take back. So beyond that line nobody can sell, lend, or owe. -/
+theorem swap_secures_nothing {R T : Type} (needed safe : R → T → Prop) (only : ∀ r t, safe r t → needed r t) (a b : R) (mine yours : T) (na : ¬ needed a yours) (nb : ¬ needed b mine) :
+    ¬ safe a yours ∧ ¬ safe b mine := ⟨fun s => na (only _ _ s), fun s => nb (only _ _ s)⟩
+
+end AE.CouldNeed

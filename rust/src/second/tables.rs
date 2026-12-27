@@ -3085,3 +3085,30 @@ pub(super) fn three_questions() -> Check {
     }
     Ok(cases)
 }
+
+/// What nobody could need (#328). A rule makes only that safe which its user may need so as to live and be heard. Somebody has four things, and each is worth some days of bread, or none, to whoever would swap for it. Others know a longest time that it may have to live on what it has.
+/// *Asked:* which things may others take, each of them being sure that what is left lasts, and all of them together (#323)? *Checked:* while what it has lasts no longer than that time, nothing worth any bread may be taken; and if no such time is known, that is so however much it has. *Counted:* the cases; those in which something worth bread may be taken; and those in which each taking alone would have left enough and all together don't.
+pub(super) fn what_nobody_could_need() -> Check {
+    let (mut cases, mut opened, mut together) = (0u64, 0u32, 0u32);
+    for code in 0..256u32 {
+        let worth: Vec<u32> = (0..4).map(|i| code >> (2 * i) & 3).collect();
+        let all: u32 = worth.iter().sum();
+        for longest in 0..=12u32 {
+            cases += 1;
+            let alone: Vec<u32> = worth.iter().copied().filter(|&w| w > 0 && all - w >= longest).collect();
+            if all <= longest && !alone.is_empty() {
+                return fail("nothing worth bread is open", (worth, longest));
+            }
+            opened += u32::from(!alone.is_empty());
+            together += u32::from(all - alone.iter().sum::<u32>() < longest);
+        }
+        // no longest time is known: whatever is taken, some time is too long for what is left and not for the whole
+        if worth.iter().any(|&w| w > 0 && !(0..=all).any(|time| time <= all && time > all - w)) {
+            return fail("some time it breaks", worth);
+        }
+    }
+    if (cases, opened, together) != (3328, 1441, 2544) {
+        return fail("counts", (cases, opened, together));
+    }
+    Ok(cases)
+}

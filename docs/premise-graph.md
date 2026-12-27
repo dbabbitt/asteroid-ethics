@@ -322,6 +322,7 @@ on its own line.
 | One measure for a loss (#325) | R14, R20, R25, R33, R39, F3 |
 | Every use and the older rules (#326) | R5, R7, R7″, R8, R21, R25, R33 |
 | Three questions about a loss (#327) | R14, R20, R25, R33, R39, F3 |
+| What nobody could need (#328) | R15, R25, R33, R39, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -679,6 +680,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #325 | result | One measure for a loss |
 | #326 | result | Every use and the older rules |
 | #327 | result | Three questions about a loss |
+| #328 | result | What nobody could need |
 
 ## The dependencies
 
@@ -985,6 +987,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #325 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `need_alone_shuts`, `kind_alone_is_title`, `other_rules_mix`, `two_that_mix` |
 | #326 | used by | R5 + R7 + R7″ + R8 + R21 + R25 + R33 | `claim_takes_all`, `kept_back_still_owed`, `no_more_kept` |
 | #327 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `no_chance_counts`, `heard_is_one_question`, `safe_for_nobody` |
+| #328 | used by | R15 + R25 + R33 + R39 + F3 | `some_time_it_breaks`, `beyond_the_longest`, `swap_secures_nothing` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
