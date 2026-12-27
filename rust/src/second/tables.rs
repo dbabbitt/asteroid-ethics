@@ -2707,3 +2707,37 @@ pub(super) fn goods_once_more() -> Check {
     }
     Ok(cases)
 }
+
+/// Two registers (#318). Two robots, each a member of the one register, the other, both or neither; in each register the rock is entered for one of its members or for nobody; one of the two entries is the earlier; nobody has used the rock. A member has agreed to keep off what is entered for another.
+/// *Counted:* the cases with an entry in which a robot that signed nothing against it may land all the same; those in which each register names another member and nobody of the two may land; and those among these that are left if each register honours an earlier entry in the other. *Checked:* whoever is no member is kept off by nothing.
+pub(super) fn two_registers() -> Check {
+    let (mut cases, mut counts) = (0u64, [0u32; 3]);
+    for code in 0..288u32 {
+        let member = [[code & 1 > 0, code & 2 > 0], [code & 4 > 0, code & 8 > 0]]; // robot, register
+        let entry = [code / 16 % 3, code / 48 % 3]; // 0: nobody
+        let first = (code / 144) as usize;
+        if (0..2).any(|g| entry[g] > 0 && !member[entry[g] as usize - 1][g]) {
+            continue;
+        }
+        cases += 1;
+        let kept_off = |r: usize, honour: bool| {
+            (0..2).any(|g| {
+                let dropped = honour && g != first && entry[first] > 0 && entry[g] > 0;
+                member[r][g] && entry[g] > 0 && entry[g] as usize - 1 != r && !dropped
+            })
+        };
+        for r in 0..2 {
+            if !member[r][0] && !member[r][1] && kept_off(r, false) {
+                return fail("no member", (code, r));
+            }
+        }
+        let entered = |r: usize| (0..2).any(|g| entry[g] as usize == r + 1);
+        counts[0] += u32::from((0..2).any(|r| !entered(r) && entered(1 - r) && !kept_off(r, false)));
+        counts[1] += u32::from((0..2).all(|r| kept_off(r, false)));
+        counts[2] += u32::from((0..2).all(|r| kept_off(r, true)));
+    }
+    if (cases, counts) != (128, [36, 4, 0]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}

@@ -23822,3 +23822,16 @@ theorem shut_to_all_at_fault {R Rule : Type} (serves : Rule → R → Prop) (shu
   ⟨fun r h => absurd h (nobody r), one, it_serves, nobody one⟩
 
 end AE.GoodsOnceMore
+
+namespace AE.TwoRegisters
+
+/-- Whoever has agreed to two registers keeps off what either has entered for another. If one names the first and the other the second, neither of the two may land. -/
+theorem each_names_another {R G : Type} (agreed : R → G → Prop) (entry : G → R) (may : R → Prop) (keeps_off : ∀ r g, agreed r g → entry g ≠ r → ¬ may r)
+    (r s : R) (g h : G) (two : r ≠ s) (names_r : entry g = r) (names_s : entry h = s) (rh : agreed r h) (sg : agreed s g) : ¬ may r ∧ ¬ may s :=
+  ⟨keeps_off r h rh (names_s ▸ two.symm), keeps_off s g sg (names_r ▸ two)⟩
+
+/-- If all entries stand in one order and the earliest counts, wherever it is entered, then the one it names is kept off by nothing. -/
+theorem earliest_counts {R G : Type} (time : G → Nat) (entry : G → R) (first : G) (_earliest : ∀ g, time first ≤ time g) (kept_off : R → Prop)
+    (rule : ∀ r, kept_off r → entry first ≠ r) : ¬ kept_off (entry first) := fun h => rule _ h rfl
+
+end AE.TwoRegisters
