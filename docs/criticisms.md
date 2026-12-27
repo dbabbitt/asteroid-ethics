@@ -199,7 +199,7 @@ The price is paid in two rows, by those who lost a place through nobody's act an
 **How bad it can get (#329, #330, #338, #339).** Small worlds were followed through every permitted course. *For the model:* whoever has a place that lasts, and keeps it, lives, whatever the others do, walled in or in debt. *Against it:*
 - One that comes with nothing may die though nobody does wrong. It takes that all refuse.
 - It may die beside open land, if what lies between is another's. So "there is open land" is no reply to somebody who can't get there. That whoever may use a place may also get to it isn't among the premises, and can't be with title in the land around it (#75).
-- One whose own place fails may be shut in by its neighbours. A way that it came by, and hasn't given up, leads out (`way_back`); when that right ends is C7, with a proposal in #340.
+- One whose own place fails may be shut in by its neighbours. A way that it came by, and hasn't given up, leads out (`way_back`); that right ends by its holder's word (#340).
 - A debtor is left what it needs now and no store, so bad luck after a debt can kill. Against a victim in want by its very wrong it isn't left even that (#337), but for its body, the place it lives in and what is there for its drone (#339).
 
 How many die ranks no rules (#331). It tells what the choice costs.
