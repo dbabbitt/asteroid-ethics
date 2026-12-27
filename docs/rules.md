@@ -54,6 +54,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *What is at stake* is, of one that does wrong, whatever its wrong leaves open: a burglar that is told to leave and doesn't may be after a life (#166). Of anybody else it is what surely is.
 
+*Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
+
 *To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed.
 
 *Before what can't be undone, ask,* if there is time. Whoever doesn't ask answers as if it had been told (#290, #344).
