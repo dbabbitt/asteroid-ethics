@@ -2631,3 +2631,42 @@ pub(super) fn chances_and_uses() -> Check {
     }
     Ok(cases)
 }
+
+/// When a use begins (#316). Two ships fly to one rock with one place to land. Each sets out at some time, needs so many rounds, and from some moment on can't turn away any more. Whose is the place? The first's to set out; the first's that can't turn away; or the first's to land.
+/// *Counted* for each: the cases in which the place is refused to a ship that is there before the other is bound to come; and those in which it is given to one though another couldn't turn away before that one was bound. *Checked:* by the second rule neither ever happens.
+pub(super) fn when_a_use_begins() -> Check {
+    #[derive(Clone, Copy, Debug)]
+    struct Ship { out: u32, bound: u32, lands: u32 }
+    let mut ships = vec![];
+    for out in 0..3 {
+        for flight in 1..=3 {
+            for bound in 0..=flight {
+                ships.push(Ship { out, bound: out + bound, lands: out + flight });
+            }
+        }
+    }
+    let (mut cases, mut counts) = (0u64, [[0u32; 2]; 3]);
+    for &a in &ships {
+        for &b in &ships {
+            cases += 1;
+            for (i, count) in counts.iter_mut().enumerate() {
+                let start = |s: Ship| [s.out, s.bound, s.lands][i];
+                if start(a) == start(b) {
+                    continue; // both at once: neither has it before the other (#231)
+                }
+                let (has, other) = if start(a) < start(b) { (a, b) } else { (b, a) };
+                let idle = other.lands < has.lands && other.lands <= has.bound && other.bound < has.bound;
+                let caught = other.bound < has.bound;
+                count[0] += u32::from(idle);
+                count[1] += u32::from(caught);
+                if i == 1 && (idle || caught) {
+                    return fail("bound first", (a, b));
+                }
+            }
+        }
+    }
+    if (cases, counts) != (729, [[12, 54], [0, 0], [0, 66]]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}

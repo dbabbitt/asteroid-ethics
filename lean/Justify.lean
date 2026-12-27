@@ -23798,3 +23798,18 @@ theorem use_leaves_one {R : Type} [Nonempty R] (had may : R → Prop) (never_two
     exact ⟨r, (rule r).mpr fun ⟨s, _, hs⟩ => h ⟨s, hs⟩⟩
 
 end AE.ChancesAndUses
+
+namespace AE.UseBegins
+
+/-- Let a thing be had from the moment one sets out for it. Then however long a time is named, somebody can have it for that long without having come near it. -/
+theorem slow_holds (rounds : Nat) : ∃ out lands : Nat, out + rounds < lands := ⟨0, rounds + 1, by omega⟩
+
+/-- Whoever is there before another is bound to come was itself bound no later. So where the first that can't turn away has the place, nobody is sent off by a ship that could still turn. -/
+theorem there_before (bound lands other_bound : Nat) (before_it_lands : bound ≤ lands) (there : lands ≤ other_bound) : bound ≤ other_bound :=
+  Nat.le_trans before_it_lands there
+
+/-- A use bars what would stop it and nothing else. If another's coming stops a flight only where it can't be turned away any more, then the flight bars nothing before that. -/
+theorem bars_from_then {R : Type} (bars stops cant_turn : Nat → R → Prop) (exactly : ∀ t r, bars t r ↔ stops t r) (only_then : ∀ t r, stops t r → cant_turn t r)
+    (t : Nat) (r : R) (still_can : ¬ cant_turn t r) : ¬ bars t r := fun b => still_can (only_then t r ((exactly t r).mp b))
+
+end AE.UseBegins

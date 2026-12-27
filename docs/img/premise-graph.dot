@@ -339,6 +339,7 @@ digraph premises {
   "#313" [fillcolor="#dddddd", color="#555555", label=<<b>#313</b><br/>The equal start,<br/>once more>];
   "#314" [fillcolor="#dddddd", color="#555555", label=<<b>#314</b><br/>What does my taking<br/>bring to you?>];
   "#315" [fillcolor="#dddddd", color="#555555", label=<<b>#315</b><br/>Chances and uses>];
+  "#316" [fillcolor="#dddddd", color="#555555", label=<<b>#316</b><br/>When does a use begin?>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2189,6 +2190,11 @@ digraph premises {
   "R37" -> j286 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j286 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j286 -> "#315" [color="#2b62b5", penwidth=1.3];
+  j287 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R19" -> j287 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j287 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R27" -> j287 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j287 -> "#316" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

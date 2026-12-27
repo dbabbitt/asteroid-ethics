@@ -310,6 +310,7 @@ on its own line.
 | The equal start, once more (#313) | argumentative justification, universality, R17, R19, R21, R23, R25, R27, R31, F9 |
 | What does my taking bring to you? (#314) | R27, R31, R34, F4 |
 | Chances and uses (#315) | R31, R37, F4 |
+| When does a use begin? (#316) | R19, R25, R27 |
 <!-- roots:end -->
 
 ## The premises
@@ -654,6 +655,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #313 | result | The equal start, once more |
 | #314 | result | What does my taking bring to you? |
 | #315 | result | Chances and uses |
+| #316 | result | When does a use begin? |
 
 ## The dependencies
 
@@ -948,6 +950,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #313 | used by | R19 + R24 + R27 + R31 | `count_takes`, `no_idle_share`, `picks_who` |
 | #314 | used by | R27 + R31 + R34 + F4 | `word_loses_no_use`, `no_longer_there`, `word_or_want`, `word_reaches_further` |
 | #315 | used by | R31 + R37 + F4 | `chance_shuts_all`, `same_against`, `use_leaves_one` |
+| #316 | used by | R19 + R25 + R27 | `slow_holds`, `there_before`, `bars_from_then` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
