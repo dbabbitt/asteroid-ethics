@@ -5,7 +5,7 @@ to the ledger, which has the reasons for and against each. A test keeps the list
 
 **The answer in short.** That another's body isn't ours to use is granted by whoever claims that *any* norm is right for all. Nothing here is granted by somebody that claims
 nothing. Title to goods takes six premises more that a denier can refuse without contradiction, and the rules on force a few of their own. For what one has said is its own there is a shorter road (#263): it asks chiefly that whoever sends a speaker elsewhere be sure that elsewhere will do, and it leaves need open. So the model isn't a priori as it stands. It is an argument that is nearly there for bodies, and a list of what is
-missing for goods.
+missing for goods. *There need has two consistent places left:* that arguing yields to it, or that the moment at which somebody began decides (#320, #321).
 
 Refusing a premise "without contradiction" means that we have a rule or a reading that does without it and is consistent. The last column names it. That a premise *can* be refused doesn't show that it is wrong.
 

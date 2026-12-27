@@ -1350,6 +1350,7 @@ Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second
 | NZ31 | Nobody may forbid a procedure only because it errs a little more than its own; and people who mean well may differ "all the way up the ladder of procedures" | 96–99 | B | **the second is #252's start**: from being undecided alone nothing follows. *On the first we are stricter*: a procedure binds whoever agreed to it, and nobody is held on a doubt (R25) |
 | NZ32 | Whoever forbids another to enforce its own rights, because its way is too risky, owes it protection for that; this is how the minimal state comes to protect all | 110–115 | B | **not needed here, and so no road to a state**: an unsure use of force is ruled out for everybody alike (#156), so nothing is taken from whoever is held to it, and a sure one may not be forbidden |
 | NZ33 | Self-defence can't go so far that each may forbid the others to join an association, or the same right would forbid the state's rise. If everyone acts for itself all try to forbid; and where no association would be best for all, the state is the bad outcome and not the way out of it | 120–125 | B | **agrees** that growing strong is no attack (`capability_refuted`, #6). The table is the one of #271, and there what an alliance loses by striking decides |
+| NZ34 | How likely must a harm be before its risk is a wrong? Any line among the chances looks arbitrary. It would have to be drawn by something else than chance | 74–75 | A | **agrees** (`degree_fails`), and it is drawn by something else here: whether the loss could be made good, and who made the doubt (#182, #183) |
 | NZ5 | "Maximal competing protective services cannot coexist", since they come into violent conflict; whether one wins, or each its own area, or they agree on courts, almost all in a place are under one system | 15–17 | B | **if they fight over members, yes; if they only keep attackers off, no** (`winner_takes`, `enough_is_enough`, #266). An agreed court isn't a power over all |
 | NZ6 | The dominant association claims no right that others lack, and still it alone "will act freely" on its own view of which procedures are fair: a monopoly in fact | 108–109 | B | **granted, if there is one that is dominant** (#266). It gives no right (#217) |
 | NZ15 | Whoever knows that an act would violate another's right unless something holds may not do it before it has found out that it does hold. So an unsure punisher acts wrongly even if the other is guilty, and may violate no right of its | 106–107 | A | **our standard of proof, reached apart from ours** (`actor_bears`, #156): what one may do depends on what one can tell, and not only on what the other did. He needs it for a protective agency; here it binds each |
@@ -1424,7 +1425,7 @@ What it adds: he gets the leave to go from freedom as the highest good, and we f
 
 ## Buchanan, *Secession* (1991)
 
-Read on 26 December 2026 in part, for #252 and #256: pp. 70–74 (consent) and 108–114 (territory).
+Read on 26 December 2026 in part, for #252 and #256: pp. 70–74 (consent) and 108–114 (territory); on 27 December pp. 41–42.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1432,12 +1433,13 @@ Read on 26 December 2026 in part, for #252 and #256: pp. 70–74 (consent) and 1
 | BU2 | Silence is consent only where somebody has the authority already to say "unless anybody objects". So tacit consent can't be what gives a state its authority (after Brilmayer) | 71–72 | B | **agrees** (#217): staying where one was isn't agreeing |
 | BU3 | A state doesn't own its territory. It keeps it as agent and trustee for its people, those to come among them, and so may not let a part go lightly | 108–109 | B | **the first agrees**, and does more than he takes from it: if the land is its owners', what goes with them isn't the state's to keep. **On those to come it differs**: nobody holds a title before it has used or been given a thing, and a trust needs somebody that put the thing in it |
 | BU4 | To hold property sacred where lives are at stake (a refuge from genocide in 1939) is to "make a fetish of property rights", whose worth is what they do for freedom and well-being | 113 | C | **a rival premise, named** (criticism 7): title here isn't justified by what it does for anybody. The case itself is partly met: whoever stands in an empty room may stay until its owner needs it (#246), and nobody need respect what the attackers hold (R15) |
+| BU5 | Property can't be a right against all interference, since there are too many good grounds to limit it for a rule to name them all | 41–42 | C | **supposes what is in dispute**: that need, or the good of the many, limits it. Where a limit isn't told beforehand nobody can keep to it (R25, R38) |
 
 What it adds: the question that a leave to go doesn't answer, whose the land is. The model has an answer from elsewhere, and he shows why it needs one.
 
 ## Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000)
 
-Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collection's: Gibbard, "Natural Property Rights" (1976), whole; Steiner, "Original Rights and Just Redistribution" (1994), pp. 77–87; Cohen, "Self-Ownership, World-Ownership, and Equality" (1986), pp. 259–264, and its Part II, pp. 273–286; Wheeler, "Natural Property Rights as Body Rights" (1980), pp. 229–234; Grunebaum, "Autonomous Ownership" (1987), pp. 48–59, for #308; Van Parijs, "Real-Libertarianism" (1995), pp. 122–130; Kirzner, "Entrepreneurship, Entitlement, and Economic Justice" (1978), pp. 200–208; Arneson, "Lockean Self-Ownership: Towards a Demolition" (1991), pp. 322–340.
+Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collection's: Gibbard, "Natural Property Rights" (1976), whole; Steiner, "Original Rights and Just Redistribution" (1994), pp. 77–87; Cohen, "Self-Ownership, World-Ownership, and Equality" (1986), pp. 259–264, and its Part II, pp. 273–286; Wheeler, "Natural Property Rights as Body Rights" (1980), pp. 229–234; Grunebaum, "Autonomous Ownership" (1987), pp. 48–61, for #308; Van Parijs, "Real-Libertarianism" (1995), pp. 122–132; Kirzner, "Entrepreneurship, Entitlement, and Economic Justice" (1978), pp. 200–208; Arneson, "Lockean Self-Ownership: Towards a Demolition" (1991), pp. 322–340.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1459,9 +1461,12 @@ Read on 26 December 2026 in part, for #212, #260 and #279; pages are the collect
 | GB3 | Whoever has no land needs the owners' leave to find "a spot upon which to rest their feet" | 53 | C | **the case of #308.** One that was made there may stay, without charge, until it can live elsewhere, and may go. *Beyond that he is right:* others' rooms stay closed to it |
 | GB4 | Even with equal plots Green may plant sunflowers without asking White. So White's autonomy isn't respected, and each must have a say in how all land is used | 55–56 | C | **a rival premise.** Read strictly it needs everybody's leave for every use, his own included. He turns to votes instead, and then White may be outvoted on every plot, where before there was one on which it wasn't (#306) |
 | GB5 | Oneself and one's labour are one's own by being that person, and not by any act; and nobody can part with them for good | 50–51 | A | **agrees with both** (R5, #193), though he adds a duty to help whoever is in need, which here falls to R31 |
+| GB6 | Everybody in the community has a say in how all land is used, and a legislature may decide for them, for long terms if that is steadier | 56–58 | C | **falls short of its own ground.** If White's autonomy is slighted because Green doesn't ask White, so is that of whoever is outvoted, or was never asked by the body that decides (#306, #312) |
+| GB7 | But what one eats, wears and lives in has to be one's own, and so has one's labour: for others to decide on these would violate autonomy | 59–61 | B | **agrees, and asks why it stops there.** Who may decide on the ground one stands on decides on the rest (CN4) |
 | VP1 | Van Parijs: a free society has secure rights, self-ownership, and the greatest possible opportunity for whoever has least, "to do whatever she might want to do" | 123 | C | **a rival premise for goods**, and the first two agree. The third looks at what somebody could do, and not at what was done to it, which R31 denies |
 | VP2 | When the three clash, rights come before self-ownership and that before opportunity, but only "softly": conscription, or forced help at small risk, may pass where much is gained by it | 123–124 | C | **here isn't agreed.** By P1 whoever claims a rule to be right leaves each its body, and no gain is weighed against that. He says himself that "major" and "mild" are "clearly in need of further clarification" |
 | VP3 | Shares are to be equal in what others would bid for them, since what I hold is what others have to do without | 129–130 | B | **a measure for an equal start**, which #212 lacks. It has to be taken anew whenever somebody comes or wants something else, so no holding lasts (`arrival_lowers`) |
+| VP4 | How big a share is, is told by an auction in which all bid with the same purse. Then nobody would rather have another's share | 130–132 | B | **a measure for #212, and a good one.** It says how much, and neither on which day nor among whom (`by_arrival`) |
 | KZ1 | Kirzner: until somebody discovers a thing, it doesn't exist in the sense that matters. So its finder is its creator, and owns it for finding it, and not for having worked on it | 201 | C | **a rival ground of title that we hadn't named.** Here finding isn't using: a thing that was seen and left alone is still open (#279, `unused_open`). The finder has what it knows, and may keep silent or sell it. *Tested in #310:* as a silent find it can't be told by others; as "first to tell" it contradicts nothing, and falls only by R27 or R30 |
 | KZ2 | That doesn't hold of what everybody knew was there: the first on Mars didn't create it. Nor perhaps where the find was an accident, or came after another's long search | 201 | B | **a limit he sees himself.** What others knew, and who searched, then decides whose a thing is, and others have to be able to tell (R25) |
 | KZ3 | Whoever sells a thing not knowing what it could be used for has not been wronged: that use didn't exist for it, and the buyer found it | 202–204 | B | **agrees in the verdict**: to be silent takes nothing from anybody, and nobody owes what it had no part in (#155), and fraud is something else for him too. *Not for his reason*: here an owner has whatever its uses fill, known to others or not (#112) |
@@ -1493,7 +1498,7 @@ What it adds: an old wrong can be told of a group where it can't be told of anyo
 
 ## Steiner, *An Essay on Rights* (1994)
 
-Read on 26 December 2026 in part: pp. 102–108 (titles and their history), 231–242, 248–265 (original rights) and 266–282 (just redistributions), in a searchable copy. SR1–SR4 above are from two reviews of it.
+Read on 26 December 2026 in part: pp. 80–93 (rights that can be kept together; on 27 December), 102–108 (titles and their history), 231–242, 248–265 (original rights) and 266–282 (just redistributions), in a searchable copy. SR1–SR4 above are from two reviews of it.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1505,6 +1510,8 @@ Read on 26 December 2026 in part: pp. 102–108 (titles and their history), 231�
 | HS6 | A state can't say that its land may not leave it. A "theory of magic dates" lets one join before a day and not leave after it, and gives no reason for the day | 263–264 | A | **agrees** (`own_state`, #217, #252). *Asked of him:* the equal share wants a day too (`which_day`), or a share that falls for ever, and he takes the second |
 | HS7 | A border changes nothing in what is owed, and who may shut others out may not shut them in | 262–265 | A | **agrees**: by title the owner decides who comes in, and nobody may be held (#252) |
 | HS8 | Whether a well-programmed robot could be a person and own itself is a "difficult question", left open | 249 n. | (aside) | **the question this model starts from**: here it is whoever can argue, of whatever make |
+| HS9 | Rights that everybody can keep at once, whatever others do, have to be titles: no two may have a right to the same thing at the same time. Rights to have some purpose served will clash | 80–93 | A | **agrees**, and it is `only_apart` (#252) from the side of duties. *It gives the form of title and not whose it is:* any division will do (#255), and need can be put in that form as well (#279) |
+| HS10 | If a right is an interest weighty enough to bind others, rights must clash, as Waldron grants: two may each need the one medicine there is | 92 | A | **agrees** (`always_yields`, `chance_shuts_all`). Whoever holds need has to say what goes when two are in need |
 
 ## Parfit, "Justifiability to Each Person" (2003)
 
@@ -1544,7 +1551,7 @@ Read on 26 December 2026 in part, for #302: pp. 30–32 and 88–97.
 
 ## Cohen, *Self-Ownership, Freedom, and Equality* (1995)
 
-Read on 26 and 27 December 2026 in part: pp. 72–81 (chapter 3), and 211–217 and 229–244 (chapters 9 and 10).
+Read on 26 and 27 December 2026 in part: pp. 34–37 (chapter 1), 43–45 and 56–58 (chapter 2), 72–81 (chapter 3), 121 (chapter 5), 161–162 (chapter 6), and 211–217 and 229–244 (chapters 9 and 10).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1561,6 +1568,10 @@ Read on 26 and 27 December 2026 in part: pp. 72–81 (chapter 3), and 211–217 
 | CO11 | A and B both live off land that nobody owns. A takes all of it and hires B, who gets no less than before. Nozick's proviso lets A do so | 79–80 | C | **here A may not**, and no proviso is needed for that. B has a use of the land that goes on, like whoever draws from a well or fishes a lake (#231, #302), and to be paid for its loss without having agreed isn't to have kept it. A has what its own use fills, and the rest is open (`corner`, #112) |
 | CO12 | Why compare only with the land's staying in common? B might have taken it, and done better for both. B may have held back out of regard for A: "ought A to profit only because he is more ruthless than B?" | 80–81 | C | **the first tells against every measure by what might have been**, and we use none: a chance to get a thing is lost by all alike (#315). **The second stands as a price**: whoever holds back has nothing for it, unless they agreed |
 | CO13 | To be under another's orders is a loss too, and libertarians, of all people, leave it out | 80 | A | **granted that it may be one.** It gives no claim, since whoever hires takes nothing that the other had (#221). It is a reason to want a place of one's own, and why it matters that uses already there stay |
+| CO14 | A thing may be unjustly held though nobody did wrong: my rolling pin rolls through your door, and you take it for yours. A diamond may be sold as glass by two who both think it is | 43–45 | B | **agrees on the pin**: it never stopped being its owner's, since one lets go only by one's own act (R5), and to keep it once one knows is the wrong. *The diamond* turns on what a gift by mistake lets go, which we leave to agreement, as with a false statement (C8) |
+| CO15 | To enforce property interferes with whoever is kept out, just as to redistribute interferes with the owner. "Intervention" is a word that takes sides | 56–58 | A | **granted** (as CN3): the model doesn't argue from freedom. It asks what may be said to whoever is kept out |
+| CO16 | Give everybody the same to start with, and by thrift and talent some will come to hire others, by no force or fraud. So whoever finds that unjust has to give up self-ownership too | 121, 161–162 | A | **agrees**, from the other side: an equal start doesn't keep anything equal (#212), and whoever wants need or equality to hold has to let it reach labour (`need_returns`) |
+| CO17 | One may be forced though nobody did it wrong: if Giles fences land that he had let others cross, William is forced to go round, as much as if Giles had no right to | 34–37 | A | **granted as a use of the word.** Here force is using what is another's. That somebody has no good choice left is real, and is counted as a price of title and not as a wrong |
 
 ## M. Taylor, *The Possibility of Cooperation* (1987)
 
@@ -1640,13 +1651,15 @@ What it adds: a well-known defence, on no libertarian premise, of a verdict that
 
 ## Mackie, *Ethics: Inventing Right and Wrong* (1977)
 
-Read on 26 December 2026 in part: pp. 22–27 and 35–42 (chapter 1), 83–94 (chapter 4) and 174–178 (chapter 8).
+Read on 26 December 2026 in part: pp. 22–27 and 35–42 (chapter 1), 83–94 (chapter 4), 174–178 (chapter 8) and, on 27 December, 195–198 (chapter 8).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
 | JM1 | There are no objective values. They would be things "utterly different from anything else in the universe", and we would need a special faculty to know them. But whether a decision is just *by a given standard* can be "a thoroughly objective matter" | 26, 38–41 | D | **granted for our purpose**: what the model shows is of the second kind, what follows for somebody that claims a rule to be right for all ([common.md](../inquiry/common.md)) |
 | JM2 | That moral judgements hold for all like cases may lie in the word "moral". That one should *act* by judgements of that kind is no point of logic, but "a substantive practical principle", a demand for some fairness. And it rules out only proper names: "whoever is strong" passes | 83–90 | B | **agrees on both.** Whoever claims nothing for its rule is outside (#213, #265), and that like cases go alike picks no rule by itself: need and title both pass (`proves_neither`). What picks is what arguing asks for |
 | JM3 | "Specific rights cannot be determined a priori." Locke's labour yields only the value that labour added, and his proviso fails where things are scarce, so that what was rightly taken goes back to all. There is no natural law of property, only one that there should be some law of property | 174–178 | C | **the strongest of these against our aim.** His case is made on one derivation, from mixing labour. Ours uses neither labour nor a proviso, but that whoever may begin to argue from a thing may finish (#279, #283). *He is right to this extent:* its premises can each be refused, and we say which ([a-priori.md](a-priori.md)). That scarce things need some rule is F4 |
+| JM4 | A right to life can't be absolute, as the world is; but people may take risks with their own lives, and to take them with others' isn't fair. Where the two can't be kept apart there has to be a compromise | 195–196 | B | **in part.** A body may be harmed only by the rules on force (#248). *A risk to others* has a rule where he has a compromise: whose loss could be undone (#182) |
+| JM5 | A right to life may grow by degrees, from very slight at conception; early on the mother's right to her body outweighs it | 197–198 | C | **differs on degrees**: nobody could tell where one has enough of it (`degree_fails`). *Of the body of the one that bears it* see #284, which needs no degrees |
 
 ## "Fine-Tuning the Darwinian Dilemma" (draft)
 
@@ -1681,7 +1694,7 @@ Williamson, "Credible Commitments: Using Hostages to Support Exchange", *America
 
 ## Habermas, *The Theory of Communicative Action*, vol. 1 (1984)
 
-Read on 26 December 2026 in part, for what whoever argues supposes: pp. 24–26, 38–39, 41–42 and 287–289 of McCarthy's translation, in a text made from scans.
+Read on 26 December 2026 in part, for what whoever argues supposes: pp. 24–26, 38–39, 41–42, 115–117 and 287–289 of McCarthy's translation, in a text made from scans.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1690,6 +1703,7 @@ Read on 26 December 2026 in part, for what whoever argues supposes: pp. 24–26,
 | TC3 | To say yes to a claim is to have seen a reason. To say yes to a bare demand is only to give in | 38 | A | **agrees**, and is why a word given under threat binds nobody here (#25), and why "might is right" proposes nothing |
 | TC4 | What a culture values holds for those who share its life. Truth and rightness claim to hold for all | 42 | A | **agrees**: only claims of the second kind are tested (universality) |
 | TC5 | To use words so as to be understood is the original way, and to use them for an effect lives off it | 288 | B | **not used.** If it holds, it answers the robot that only threatens and bargains; but he argues it from what words mean, and #265 grants that there may be such a robot |
+| TC6 | A reason can't be reported without being judged: whoever says what somebody's reasons are has already taken a stand on whether they are any good | 115–117 | B | **not used.** It would tell against one that only looks on at an argument. #265 needs less: that to *object* is to claim |
 
 ## Habermas, *Moral Consciousness and Communicative Action* (1990)
 
@@ -1827,7 +1841,9 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 - *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980; now known through Lotz, LZ1–LZ5); Archard, *Children: Rights and Childhood*; Mills, "The Child's Right to an Open Future?" (2003) and Schapiro, "What Is a Child?" (1999), both known through Lotz.
 
-In hand and still to read: Cohen (1995), all but the pages named; of Habermas (1984) and M. Taylor (1987), all but the pages named; Ostrom (1990), all but the pages named; Epstein (1973), all but the pages named; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum from p. 59 first, Van Parijs from p. 130 and the parts of Kirzner not named; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
+*On 27 December 2026* the books below were searched for places that bear on the questions still open (the start, need, title, what whoever argues grants), and in most of them only one or two such places were read. What was new is in the rows. De Jasay, Miller, Cuneo, Joyce, Kukathas, Olson, Schelling, Ostrom, Epstein, Parfit (1984) and the collection on secession gave nothing in those places that isn't here already. That is no reading of the books, and Hoppe (1989) and Habermas (1990) weren't searched.
+
+In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (1984) and M. Taylor (1987), all but the pages named; Ostrom (1990), all but the pages named; Epstein (1973), all but the pages named; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum from p. 62, Van Parijs from p. 133 and the parts of Kirzner not named; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989), chapters 3–6 and 8–10 (economics, mostly); Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
