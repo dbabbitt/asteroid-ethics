@@ -54,7 +54,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *What is at stake* is, of one that does wrong, whatever its wrong leaves open: a burglar that is told to leave and doesn't may be after a life (#166). Of anybody else it is what surely is.
 
-*Half done (#355).* Whoever walks out on a wound that it opened, or on the controls of a ship in flight, does harm by neglect, and kills if somebody dies of it. It isn't made to go on working. It owes what it costs somebody else to finish, and that one may ask it of the one that left, whatever the patient agreed to. Nobody may finish against the patient's own word. One that couldn't go on owes only what it had agreed to see to.
+*Half done (#355, #363).* A surgeon that stops isn't made to go on. The terms say what goes back: what was paid for finishing, or all, if it was paid for the outcome. The cut had leave, unless that was for the whole only. But whoever put somebody to sleep wakes it, or hands it to somebody that will see to it, unless it agreed to be left; and a pilot doesn't leave the controls in the air. Whoever leaves another so does harm by neglect, and kills if it dies of that. It owes then what it costs somebody else to finish, and that one may ask it of the one that left. Nobody may finish against the patient's own word. One that couldn't go on owes only what it had agreed to see to.
 
 *Neglect (#361).* Whoever had a part, by an act, a thing it keeps or somebody it has in hand, and could tell and could have averted the harm, answers for it by paying. A bystander doesn't, nor one that only promised, nor one that began to help unasked and leaves the other no worse. Whoever knew of a danger and came to it bears that danger, and not what somebody let become of it.
 

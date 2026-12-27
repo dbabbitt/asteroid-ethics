@@ -5391,17 +5391,18 @@ pub(super) fn neglect() -> Check {
                     let part = !matches!(is, By | Promised | Deposit);
                     let worse = others == 0; // unasked help leaves it surely worse only if others surely would have come
                     let chosen = is == Keeper && knew == 1;
-                    let one = is == Deposit || (part && why == 0 && !chosen && (is != Helper || worse));
+                    // to be left asleep costs nothing if surely nobody would have come (#363)
+                    let one = is == Deposit || (part && why == 0 && !chosen && (is != Helper || worse) && (is != Opened || others < 2));
                     answers += u32::from(one);
                     for mended in [false, true] {
                         let mut says: Vec<(u32, bool)> = vec![];
                         if !part && is != Deposit { says.push((155, false)); }
                         if part && why > 0 { says.push((155, false)); }
-                        if part && why == 0 && (!mended || (is != Helper || worse) && !chosen) { says.push((155, true)); }
+                        if part && why == 0 && (!mended || one) { says.push((155, true)); }
                         if is == Promised || (is == Deposit && !mended) { says.push((18, false)); }
                         if is == Deposit { says.push((355, true)); }
                         if is == Helper && (!mended || why == 0) { says.push((181, worse)); }
-                        if is == Opened && why == 0 { says.push((355, true)); }
+                        if is == Opened && why == 0 { says.push(if mended && !one { (363, false) } else { (355, true) }); }
                         if is == Guardian && (!mended || why == 0) { says.push((188, true)); }
                         if knew > 0 && (!mended || chosen) { says.push((182, false)); }
                         if mended {
@@ -5427,7 +5428,7 @@ pub(super) fn neglect() -> Check {
         println!("{cases} answers {answers} clashing {clashing} {pairs:?}");
     }
     let expected = [((155, 181), 6), ((155, 182), 30), ((181, 155), 6), ((181, 182), 6), ((188, 155), 18), ((188, 182), 18), ((355, 18), 27), ((355, 182), 24)];
-    if (cases, answers, clashing) != (216, 63, 83) || pairs != expected {
+    if (cases, answers, clashing) != (216, 60, 83) || pairs != expected {
         return fail("which rules clash", (cases, answers, clashing, pairs));
     }
     Ok(cases)

@@ -15,7 +15,28 @@ Each question needs the answer to the ones before it. So this is an order of *qu
 7. **Can those concerned agree on it?** Then it is a convention.
 8. **Only now an exception,** with a ground that is named and that isn't the rule it breaks.
 
-**No ground:** how it turns out. *That somebody could have been spared* shows what a rule costs, and not that it is wrong. What counts is what a rule lets somebody *do* to another. A test that counts as a fault what nobody has to prevent has decided the matter before it runs.
+## What counts against a rule (#364)
+
+- **`lets`:** what it lets somebody *do* to another.
+- **`shuts`:** that it keeps somebody from what is its own, or nobody's, and that it would be heard by.
+- *Not* **`shuts from another's`:** that somebody is kept from what is another's. Being kept from it leaves it where it would be without the taking (#237).
+- *Not* **`left undone`:** that somebody could have been spared, had another been made to act. That is what a rule costs, and a page may say so. A test that counts it as a fault has decided for making somebody act before it runs.
+
+| Result | What it counts as a fault | Kind | Now |
+|---|---|---|---|
+| #64 | a rule that gives nobody anything of what is open | shuts | stands |
+| #72 | an order of hearings that leaves out one that could have been heard as well | shuts | stands |
+| #164 | force that ends somebody's arguing, or an attack that does, where the other choice wouldn't | lets | stands |
+| #167 | the same for each kind of loss that counts | lets | stands |
+| #183 | to let a danger be kept, or be stopped, at the cost of what can't be made good | lets | stands |
+| #198 | a hold without an end, where another rule leaves nobody without | lets | stands |
+| #317 | a thing that nobody has, shut to all, while somebody needs it to be heard | shuts | stands |
+| #341 | to put somebody out to die, where it might have stayed and all be heard | lets | stands |
+| #215 | to stop one that starves from taking bread | shuts from another's | withdrawn |
+| #233 | the same for a lesser need than life | shuts from another's | withdrawn |
+| #234 | the same, each time anew | shuts from another's | withdrawn |
+| #346 | that one of two dies while a helper stands by | left undone | rests on #182 instead |
+| #355 | that a patient might have been spared by making its surgeon finish | left undone | withdrawn |
 
 ## The exceptions there are
 
@@ -34,11 +55,11 @@ Each question needs the answer to the ones before it. So this is an order of *qu
 | X9 | #341: nobody is put out to die | but where somebody else couldn't be heard if it stayed | X5 | premise |
 | X10 | #129: a claim goes along with a gift | it waits while somebody lives in it (#352) | X8 | premise |
 | X11 | #82: a body is touched only by leave | one that can't be asked may be helped, if it is surely no worse for it (#181) | author | decided |
-| X12 | #156: whoever acts has to be sure | a danger may be stopped on a doubt, if the stop can be made good (#182) | author | decided |
+| X12 | #156: whoever acts has to be sure | a danger may be stopped on a doubt, if the stop can be made good (#182, #183) | #164, #124 | premise |
 | X13 | #115: the certain loss is owed, meant or not | not for what came by way of nature, and nobody could tell (#290) | R25 | premise |
 | X14 | #115: the certain loss is owed | not more than it would have cost its victim to avert it (#133) | author | decided |
 | X15 | #113: nobody uses up what is another's | found food that surely spoils before its owner could have it (#346) | R30 | premise |
-| X16 | #156: whoever acts has to be sure | a helper that can't tell who began may hold both (#346) | X12 | decided |
+| X16 | #156: whoever acts has to be sure | a helper that can't tell who began may hold both (#346) | X12 | premise |
 | X17 | #298: whoever got another's voice keeps it if it would be left worse | not a thief, if its victim is silent without it (#345) | X5, #124 | premise |
 
 ## Exceptions that fell
