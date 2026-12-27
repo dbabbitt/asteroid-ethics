@@ -24461,3 +24461,16 @@ theorem put_out_heard (needs noWorse taker sooner other put : Prop) (idle : ¬ n
 theorem no_circle : ∃ enter put givesWay : Prop, (enter ↔ givesWay) ∧ (givesWay ↔ put) ∧ ¬ put ∧ ¬ enter := ⟨False, False, False, Iff.rfl, Iff.rfl, id, id⟩
 
 end AE.PutOut
+
+namespace AE.PutOutBeside
+
+/-- **The leave ends, and nobody is put out**: that one may come in as long as its leave ends when the owner comes needs no word on whether it may be put out then. So all three can hold: it may come in, its leave ends, and it isn't put out to die. -/
+theorem leave_ends : ∃ enter ends put : Prop, (enter ↔ ends) ∧ enter ∧ ¬ put := ⟨True, True, False, Iff.rfl, trivial, id⟩
+
+/-- **The mend only takes away**: let every bar there was still bar, and add one. Then whatever is permitted now was permitted before. -/
+theorem only_takes_away {Case : Type} (before bar now : Case → Prop) (mend : ∀ c, now c ↔ before c ∧ ¬ bar c) : ∀ c, now c → before c := fun c h => ((mend c).1 h).1
+
+/-- Let the body be needed for every way to object, and let one stay inside another's body against its word. Then the bearer isn't left alone in any way it objects, so somebody else's being heard is at stake there too. -/
+theorem bearer_too {Way Part : Type} (uses : Way → Part → Prop) (body : Part) (all : ∀ w, uses w body) (used : Part → Prop) (inside : used body) : ∀ w, ∃ p, uses w p ∧ used p := fun w => ⟨body, all w, inside⟩
+
+end AE.PutOutBeside

@@ -840,6 +840,8 @@ pub(super) struct Facts {
     /// it would die by it; and it may (1), or surely would (2), be left worse than without the act that brought it there
     pub(super) dies: bool,
     pub(super) worse: u8,
+    /// it is told to go out of where it is, and not only to leave off or stay out: if it dies by that, it could object longer by doing nothing (#341)
+    pub(super) told_to_go: bool,
     /// it refused, or puts the like on others itself
     pub(super) barred: bool,
     /// something milder does as well, a taker among them
@@ -852,7 +854,7 @@ pub(super) struct Facts {
 
 /// What each rule on conduct says of a situation, in its own words and wherever these apply. `mended`: #226 as amended by #248.
 pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
-    let Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred, milder, clear, force } = *f;
+    let Facts { on, guards, why, is, doing, stake, may_die, dies, worse, told_to_go, barred, milder, clear, force } = *f;
     let (drone, thing, person) = (on == 1, on == 2, on < 2);
     let (danger, at, sake) = (why == 0, why == 1, why == 2);
     let hold = force == 0;
@@ -897,7 +899,10 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
     if person && at {
         // title: it has its own back, where that is sure or the other's wrong made the doubt
         let loses = if mended { worse > 0 } else { worse == 2 && !may_die };
-        say(226, true, is < 2 && least && body <= stake && !(loses && stake < 3) && doing == 0);
+        // to put it out to die ends its objecting, and only somebody else's that would end otherwise weighs as much (#341)
+        let ends = told_to_go && dies && stake < 3;
+        say(341, false, ends);
+        say(226, true, is < 2 && least && body <= stake && !(loses && stake < 3) && !ends && doing == 0);
         // it is put out where it can live
         say(157, true, is < 2 && !dies && hold && least);
         say(157, false, dies && doing == 1);
@@ -907,7 +912,7 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         say(157, true, is < 2 && worse > 0 && doing == 0 && hold && least && stake == 3);
         say(157, false, worse > 0 && (doing != 0 || stake < 3));
         // whoever an act without leave brought there is put back where it was
-        say(246, true, is < 2 && dies && doing != 1 && worse == 0 && hold && least && !guards);
+        say(246, true, is < 2 && dies && doing != 1 && worse == 0 && !ends && hold && least && !guards);
         say(246, false, dies && worse > 0 && stake < 3);
         say(187, false, guards && dies);
     }
@@ -941,7 +946,7 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
 
 /// The one rule that the table comes to.
 pub(super) fn one_rule(f: &Facts) -> bool {
-    let Facts { on, guards, why, is, doing, stake, dies, worse, barred, milder, clear, force, .. } = *f;
+    let Facts { on, guards, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
     let (drone, sure, doubt, hold) = (on == 1, is == 0, is == 1 || is == 2, force == 0);
     let takes = [0, 3, 2, 3][force as usize];
     if guards && hold && !dies {
@@ -957,7 +962,7 @@ pub(super) fn one_rule(f: &Facts) -> bool {
         && match (on, why) {
             (2, _) => sure || (doubt && stake > 0 && !barred),
             (_, 0) => person(takes <= stake && (sure || (is == 1 && own && !drone && force < 2) || (drone && doubt && hold && stake > 0))),
-            (_, 1) => person(is < 2 && takes <= stake && (hold || doing == 0) && !(dies && (guards || doing == 1)) && (worse == 0 || (doing == 0 && stake == 3))),
+            (_, 1) => person(is < 2 && takes <= stake && (hold || doing == 0) && !(dies && (guards || doing == 1 || (told_to_go && stake < 3))) && (worse == 0 || (doing == 0 && stake == 3))),
             _ => person((!barred || drone) && takes < stake && (sure || (doubt && takes == 0))),
         }
 }
@@ -967,7 +972,7 @@ pub(super) fn one_rule(f: &Facts) -> bool {
 pub(super) fn one_table() -> Check {
     let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
     let (mut cases, mut clashing, mut silent, mut permits) = (0u64, 0, 0, 0);
-    for code in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4u32 {
+    for code in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
         let mut c = code;
         let mut next = |n: u32| {
             let d = c % n;
@@ -976,12 +981,13 @@ pub(super) fn one_table() -> Check {
         };
         let (on, guards, why, is, doing) = (next(3), next(2) == 1, next(3), next(4), next(3));
         let (stake, may_die, dies, worse) = ([0, 2, 3][next(3) as usize], next(2) == 1, next(2) == 1, next(3));
-        let f = Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4) };
+        let f = Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4), told_to_go: next(2) == 1 };
         let at = why == 1;
         // facts that don't go together, or aren't asked of such a case
         if (guards && on != 1)
             || (on == 1 && doing != 1 && !(at && doing == 2))
             || (worse > 0 && !dies)
+            || (f.told_to_go && !(at && dies && on < 2))
             || ((dies || may_die) && !at)
             || (may_die && stake == 3)
             || (worse > 0 && on < 2 && doing == 1)
@@ -1001,7 +1007,7 @@ pub(super) fn one_table() -> Check {
                 if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
                     return fail("the one rule and the table", (f, yes, no, one));
                 }
-            } else if !yes.is_empty() && !no.is_empty() {
+            } else if !f.told_to_go && !yes.is_empty() && !no.is_empty() {
                 clashing += 1;
                 clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
             }
@@ -1011,6 +1017,8 @@ pub(super) fn one_table() -> Check {
         let least = f.clear && !f.milder;
         let (now, doubt) = (is == 0, is == 1 || is == 2);
         let before = match (on, why) {
+            // #341 amends what they say of whoever is put out to die
+            _ if f.told_to_go => None,
             (0, 0) => Some(least && (now || (is == 1 && doing != 1 && f.force < 2)) && takes <= stake && !(f.force == 3 && doing == 1)),
             (2, 0) => Some(least && (now || (doubt && stake > 0 && !f.barred))),
             (0, 2) => Some(least && !f.barred && takes < stake && (now || (doubt && takes == 0))),
@@ -1026,7 +1034,7 @@ pub(super) fn one_table() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (9536, 18, 0, 382) {
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 410) {
         return fail("which rules clash", (cases, clashing, silent, permits, pairs));
     }
     Ok(cases)
@@ -1049,7 +1057,7 @@ pub(super) struct Rivals {
 pub(super) fn against_rival(r: &Rivals) -> bool {
     let own = r.thing == 0 || r.word == 1;
     let life = r.cost == 3;
-    let f = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: if life && r.sure { 3 } else { 0 }, may_die: life && !r.sure, dies: true, worse: 0, barred: false, milder: false, clear: true, force: r.force };
+    let f = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: if life && r.sure { 3 } else { 0 }, may_die: life && !r.sure, dies: true, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: r.force };
     if own || (r.thing == 1 && r.first == 0 && r.cost > 0) {
         one_rule(&f)
     } else {
@@ -1114,8 +1122,8 @@ pub(super) fn several_at_once() -> Check {
         }
     }
     // several that could be put out, or stopped: what the table says of each, whether by its own wrong, and how much it helps
-    let base = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: 0, may_die: false, dies: true, worse: 0, barred: false, milder: false, clear: true, force: 0 };
-    let danger = Facts { why: 0, dies: false, stake: 3, ..base };
+    let base = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: 0, may_die: false, dies: true, worse: 0, told_to_go: true, barred: false, milder: false, clear: true, force: 0 };
+    let danger = Facts { why: 0, dies: false, told_to_go: false, stake: 3, ..base };
     let inside = [
         base,                                             // a burglar that is left no worse
         Facts { doing: 2, ..base },                       // a castaway, no worse
@@ -1153,7 +1161,7 @@ pub(super) fn several_at_once() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(160, 113), (160, 229), (169, 113), (169, 229)] || (cases, clashing, stuck, too_many, choice) != (16740, 24, 3954, 4935, 2220) {
+    if pairs != [(160, 113), (160, 229), (169, 113), (169, 229)] || (cases, clashing, stuck, too_many, choice) != (16740, 24, 2670, 3309, 1542) {
         return fail("several at once", (cases, clashing, stuck, too_many, choice, pairs));
     }
     Ok(cases)
@@ -1178,10 +1186,10 @@ impl Sent {
     }
     /// what the table says of a means by itself, that would do
     fn lets(&self, m: u32) -> bool {
-        let f = Facts { on: 0, guards: false, why: 0, is: self.is, doing: 0, stake: self.stake, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: [0, 0, 2, 3, 2, 3][m as usize] };
+        let f = Facts { on: 0, guards: false, why: 0, is: self.is, doing: 0, stake: self.stake, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: [0, 0, 2, 3, 2, 3][m as usize] };
         self.would >> m & 1 == 1
             && if Self::on_drone(m) {
-                one_rule(&Facts { on: 1, why: self.why, doing: if self.why == 1 { 2 } else { 1 }, dies: self.dies, worse: self.worse, ..f })
+                one_rule(&Facts { on: 1, why: self.why, doing: if self.why == 1 { 2 } else { 1 }, dies: self.dies, worse: self.worse, told_to_go: self.why == 1 && self.dies, ..f })
             } else {
                 self.sent && one_rule(&f)
             }
@@ -1281,14 +1289,14 @@ pub(super) fn orders_in_the_table() -> Check {
     for breach in 0..3u8 {
         for good in [false, true] {
             cases += 1;
-            let f = Facts { on: 1, guards: false, why: 2, is: [0, 2, 3][breach as usize], doing: 1, stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: 0 };
+            let f = Facts { on: 1, guards: false, why: 2, is: [0, 2, 3][breach as usize], doing: 1, stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: 0 };
             if (one_rule(&f) && (!good || breach == 0)) != guarded(2, false, breach, 0, if good { 5 } else { 4 }) {
                 return fail("rescue", (breach, good));
             }
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(177, 190), (177, 249), (188, 249), (190, 167), (190, 171), (247, 249)] || (cases, clashing, dead_ends, both) != (46086, 724, 118, 176) {
+    if pairs != [(177, 190), (177, 249), (188, 249), (190, 167), (190, 171), (247, 249)] || (cases, clashing, dead_ends, both) != (46086, 652, 118, 176) {
         return fail("which rules clash", (cases, clashing, dead_ends, both, pairs));
     }
     Ok(cases)
@@ -1309,7 +1317,7 @@ pub(super) fn leave_to_go() -> Check {
             continue;
         }
         cases += 1;
-        let base = Facts { on: u8::from(drone), guards, why: 0, is: 0, doing: u8::from(drone), stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: 0 };
+        let base = Facts { on: u8::from(drone), guards, why: 0, is: 0, doing: u8::from(drone), stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: 0 };
         let mut says: Vec<(u32, bool)> = vec![];
         if danger > 0 {
             says.push((248, one_rule(&Facts { is: 2 - danger as u8, ..base })));
@@ -1436,8 +1444,8 @@ pub(super) fn latest_together() -> Check {
         }
         cases += 1;
         let attack = doing == 2 && wants == 5;
-        // a stranger's leave or pause protects from being put out to die; whoever came without leave is left no worse than if it hadn't come (#246)
-        let out = wants == 4 && (!dies || basis == 3);
+        // nobody is put out to die for a use of the owner's (#246 as amended by #341), whether it had leave or not
+        let out = wants == 4 && !dies;
         let one = attack || (wants == 3 && drone) || out;
         for mended in [false, true] {
             let mut says: Vec<(u32, bool)> = vec![];
@@ -1506,7 +1514,7 @@ pub(super) fn within_a_body() -> Check {
         }
         cases += 1;
         let doing = [0, 1, 2, 1][came as usize];
-        let f = Facts { on, guards, why: 1, is: if on == 2 { 3 } else { 0 }, doing, stake: 0, may_die: false, dies, worse: 2 * u8::from(worse), barred: false, milder: taker, clear: true, force: 0 };
+        let f = Facts { on, guards, why: 1, is: if on == 2 { 3 } else { 0 }, doing, stake: 0, may_die: false, dies, worse: 2 * u8::from(worse), told_to_go: false, barred: false, milder: taker, clear: true, force: 0 };
         // to hand it over is the milder way to end the use, and is open wherever somebody takes it
         let room = one_rule(&f) || (taker && one_rule(&Facts { milder: false, dies: false, worse: 0, guards: false, ..f }));
         if !room {
@@ -1645,7 +1653,7 @@ pub(super) fn killing_or_not() -> Check {
             continue;
         }
         cases += 1;
-        let f = Facts { on, guards, why: 1, is: 0, doing: 1, stake: 0, may_die: false, dies, worse, barred: false, milder, clear: true, force };
+        let f = Facts { on, guards, why: 1, is: 0, doing: 1, stake: 0, may_die: false, dies, worse, told_to_go: false, barred: false, milder, clear: true, force };
         let (now, then) = (one_rule(&f), one_rule(&Facts { doing: 2, ..f }));
         if now == then {
             same += 1;
@@ -1732,7 +1740,7 @@ pub(super) fn adrift_together() -> Check {
         }
         // and the table of #248 says the same of whoever is there while the owner needs the room
         if needed && out {
-            let f = Facts { on: u8::from(who > 0), guards: ward, why: 1, is: 0, doing: if leave { 1 } else { 2 }, stake: 0, may_die: false, dies, worse: if leave { 0 } else { worse as u8 }, barred: false, milder: taker && dies, clear: true, force: 0 };
+            let f = Facts { on: u8::from(who > 0), guards: ward, why: 1, is: 0, doing: if leave { 1 } else { 2 }, stake: 0, may_die: false, dies, worse: if leave { 0 } else { worse as u8 }, told_to_go: false, barred: false, milder: taker && dies, clear: true, force: 0 };
             if one_rule(&f) != one {
                 return fail("the table", (f, one));
             }
@@ -1789,7 +1797,7 @@ pub(super) fn where_harm_comes_from() -> Check {
     // while it goes on: a thing may be destroyed, a body that a wind threw or a villain, dead or not, may be held or harmed and not killed; only its own wrong changes that
     for force in 0..4u8 {
         cases += 1;
-        let on = |on: u8, doing: u8| one_rule(&Facts { on, guards: false, why: 0, is: 0, doing, stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force });
+        let on = |on: u8, doing: u8| one_rule(&Facts { on, guards: false, why: 0, is: 0, doing, stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force });
         if (on(2, 1), on(0, 1), on(1, 1), on(0, 0)) != (true, force < 3, force < 3, true) {
             return fail("what may be done", (force, on(2, 1), on(0, 1), on(1, 1), on(0, 0)));
         }
@@ -4168,6 +4176,94 @@ pub(super) fn put_out_to_die() -> Check {
     }
     if std::env::var("AE_SHOW").is_ok() {
         println!("goes {goes} clash {clash:?} empty {empty} slaves {slaves} pushed {pushed} changed {changed:?} kept {kept}");
+    }
+    Ok(cases)
+}
+
+/// The mend of #341 beside the older rules (#342). Somebody (a robot, a stranger's drone, the owner's own) is in another's room or body, or at the door; it came in while the owner was away, broke in, was brought or washed in, has leave, or was made there;
+/// it would die outside or not; it is left worse than without the act that brought it, or not; somebody there would take it or not; the owner is away, would only gain, is stopped in a use, or couldn't be heard itself if the other stayed.
+/// *As written* the mend says of whoever would die by going: not to be put out unless somebody else couldn't be heard, and then it may be. Counted: the clashes. *Mended* it takes a leave away and gives none, and is about places and not bodies.
+/// Counted too: the cases in which one could be put out before and can't now.
+pub(super) fn mend_beside() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut fewer, mut still) = (0u64, 0u32, 0u32, 0u32);
+    for code in 0..3 * 5 * 3 * 2 * 2 * 2 * 4u32 {
+        let (who, came, place) = (code % 3, code / 3 % 5, code / 15 % 3);
+        let (dies, worse, taker, owner) = (code / 45 % 2 == 1, code / 90 % 2 == 1, code / 180 % 2 == 1, code / 360);
+        let (ward, leave, made) = (who == 2, came == 3, came == 4);
+        let (room, body, door) = (place == 0, place == 1, place == 2);
+        // to have been made there is to have been nowhere before (#308)
+        if (worse && (!dies || leave || made)) || (door && (leave || made)) {
+            continue;
+        }
+        cases += 1;
+        let (needed, unheard) = (owner >= 2, owner == 3);
+        let bars = leave || made || ward || worse || taker;
+        let before = needed && (!dies || !bars);
+        let one = body || door || (needed && (!dies || (unheard && !bars)));
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            if body {
+                says.push((284, true));
+            }
+            if door {
+                says.push((154, true));
+            }
+            if room {
+                if !needed {
+                    says.push((287, false));
+                }
+                if needed && !dies {
+                    says.push((157, true));
+                }
+                if dies {
+                    for (rule, bar) in [(157, leave), (308, made), (187, ward), (246, worse), (247, taker)] {
+                        if bar {
+                            says.push((rule, false));
+                        }
+                    }
+                    if unheard && !bars {
+                        says.push((246, true));
+                    }
+                }
+            }
+            if dies && !door && (room || !mended) {
+                if owner < 3 {
+                    says.push((341, false));
+                } else if !mended {
+                    says.push((341, true));
+                }
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule", (who, came, place, dies, worse, taker, owner, says));
+            }
+        }
+        if room {
+            if one && !before {
+                return fail("it only takes away", (who, came, owner));
+            }
+            fewer += u32::from(before && !one);
+            still += u32::from(one && dies);
+            // the table says the same
+            if needed {
+                let f = Facts { on: u8::from(who > 0), guards: ward, why: 1, is: 0, doing: if leave || made { 1 } else { 2 }, stake: if unheard { 3 } else { 0 }, may_die: false, dies, worse: 2 * u8::from(worse), told_to_go: dies, barred: false, milder: taker && dies, clear: true, force: 0 };
+                if one_rule(&f) != one {
+                    return fail("the table", (f, one));
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {clashing} {clashes:?} fewer {fewer} still {still}");
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)] {
+        return fail("which rules clash", (cases, clashing, pairs));
     }
     Ok(cases)
 }
