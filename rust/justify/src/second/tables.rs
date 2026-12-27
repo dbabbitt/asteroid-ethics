@@ -5478,3 +5478,42 @@ pub(super) fn many_creditors() -> Check {
     }
     Ok(cases)
 }
+
+/// What the surgery was for (#363). A surgeon stops before the end, of its own will. It was paid for the outcome, for the work, or so much for beginning and so much for finishing; the leave was for being operated on, or for the whole only, or that wasn't said.
+/// The patient is awake; or was put to sleep by the surgeon, which wakes it or hands it over, or leaves it as it is. It had agreed to be left so, or not. Others surely would have finished, or may have, or surely not.
+/// Three rules: the first version of #355, by which the cut is a wrong and the leaver answers for all; money only; and by the terms, with an answer for whoever is left without a say.
+pub(super) fn what_it_was_for() -> Check {
+    let mut cases = 0u64;
+    // calls a cut wrong that leave covered, or right one that it didn't; charges for a loss that nothing would have changed or that was agreed to, or that one could speak to; nobody answers for one left without a say
+    let mut faults = [[0u32; 3]; 3];
+    let mut back = [0u32; 3];
+    for paid_for in 0..3u32 {
+        for leave in 0..3u32 {
+            for state in 0..3u32 {
+                for agreed in [false, true] {
+                    for others in 0..3u32 {
+                        cases += 1;
+                        // two parts of the price: for beginning, for finishing
+                        back[paid_for as usize] = [2, 1, 1][paid_for as usize];
+                        let whole_only = leave == 1; // unsaid: whoever lets itself be operated on lets it be done, finished or not (the author)
+                        let left_silent = state == 2 && !agreed && others < 2;
+                        let rules = [(true, true), (false, false), (whole_only, left_silent)];
+                        for (f, (cut_wrong, answers)) in faults.iter_mut().zip(rules) {
+                            f[0] += u32::from(cut_wrong != whole_only);
+                            f[1] += u32::from(answers && !left_silent);
+                            f[2] += u32::from(!answers && left_silent);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {faults:?} back {back:?}");
+    }
+    let good: Vec<usize> = (0..3).filter(|r| faults[*r] == [0; 3]).collect();
+    if good != [2] {
+        return fail("by the terms", faults);
+    }
+    Ok(cases)
+}

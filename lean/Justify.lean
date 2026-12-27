@@ -24872,3 +24872,18 @@ theorem same_missing (a others : Nat) : (others + 1) - (a + 1) = others - a := b
 theorem enough_for_all (a others : Nat) (covers : others + 1 ≤ a + 1) : (others + 1) - (a + 1) = 0 ∧ others - a = 0 := by omega
 
 end AE.ManyCreditors
+
+namespace AE.Terms
+
+/-- **What a payment was for**: paid on a condition, a part passes exactly if its condition came about. Then what was for finishing goes back if it wasn't finished, and what was for beginning stays. -/
+theorem unfinished_back (for_begun for_finished : Nat) (finished : Bool) (kept : Nat) (rule : kept = for_begun + if finished then for_finished else 0) (stopped : finished = false) : for_begun + for_finished - kept = for_finished := by
+  subst rule; simp [stopped]
+
+/-- **Leave by the terms**: a cut is a wrong exactly if no leave covers it. If the leave was for being operated on, finished or not, stopping makes no wrong of the cut; if it was for the whole only, it does. -/
+theorem cut_by_terms (whole_only finished wrong : Prop) (rule : wrong ↔ whole_only ∧ ¬ finished) : (¬ whole_only → ¬ wrong) ∧ (whole_only → ¬ finished → wrong) := ⟨fun n w => n (rule.1 w).1, fun w f => rule.2 ⟨w, f⟩⟩
+
+/-- **Left without a say**: nobody answers for the loss of one that could still speak or agreed to be left, nor where to wake it or hand it over would surely have changed nothing; and whoever took its say away and left it so answers otherwise. Then one rule is left. -/
+theorem left_silent (silenced_by agreed might_help answers : Prop) (could_speak : answers → silenced_by) (its_word : answers → ¬ agreed) (no_loss : answers → might_help) (else_does : silenced_by → ¬ agreed → might_help → answers) : answers ↔ silenced_by ∧ ¬ agreed ∧ might_help :=
+  ⟨fun a => ⟨could_speak a, its_word a, no_loss a⟩, fun h => else_does h.1 h.2.1 h.2.2⟩
+
+end AE.Terms
