@@ -314,6 +314,7 @@ on its own line.
 | Goods, once more (#317) | R8, R20, R33, R37 |
 | Two registers (#318) | R5, R25, R27 |
 | Enough for the others in want (#319) | R20, R31, R37 |
+| As many as possible (#320) | R17, R19, R33, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -662,6 +663,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #317 | result | Goods, once more |
 | #318 | result | Two registers |
 | #319 | result | Enough for the others in want |
+| #320 | result | As many as possible |
 
 ## The dependencies
 
@@ -960,6 +962,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #317 | used by | R8 + R20 + R33 + R37 | `shut_to_all_at_fault` |
 | #318 | used by | R5 + R25 + R27 | `each_names_another`, `earliest_counts` |
 | #319 | used by | R20 + R31 + R37 | `at_one_number`, `more_want_less_guard`, `none_by_itself` |
+| #320 | used by | R17 + R19 + R33 + R37 | `some_act_saves_most`, `refused_before_and_after`, `sees_no_holder`, `more_may_come` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

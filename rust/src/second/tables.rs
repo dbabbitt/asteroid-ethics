@@ -2768,3 +2768,45 @@ pub(super) fn enough_for_the_others() -> Check {
     }
     Ok(cases)
 }
+
+/// Save as many as possible (#320). Up to three units that nobody has, and up to three robots that hold up to two each and may be in want of one. A unit may be taken from the heap or from a holder, by anybody. A taking is refused if another act would leave fewer without. (A holder without want keeps what it likes; one in want that holds a unit isn't without.)
+/// *Counted:* the cases with somebody without, nothing on the heap and a unit to spare with a holder; those in which one in want may take from the heap now, and may not if two more in want of half a unit each come before it takes. *Checked:* some act is always permitted; and to begin a second use and to go on with it leave as many without, so the count refuses both or neither.
+pub(super) fn as_many_as_possible() -> Check {
+    let (mut cases, mut counts) = (0u64, [0u32; 2]);
+    for heap in 0..=3u32 {
+        for code in 0..216u32 {
+            // each robot: in want or not, and holds none, one or two
+            let r = |i: u32| (code / 6u32.pow(i)) % 6;
+            let (want, holds): (Vec<bool>, Vec<u32>) = (0..3).map(|i| (r(i) >= 3, r(i) % 3)).unzip();
+            cases += 1;
+            let without = |heap: u32, spare: u32, short: u32| short - short.min(heap + spare);
+            let short = (0..3).filter(|&i| want[i] && holds[i] == 0).count() as u32;
+            let spare: u32 = (0..3).map(|i| if want[i] { holds[i].saturating_sub(1) } else { holds[i] }).sum();
+            // the least that can be left without, and what each act leaves
+            let least = without(heap, spare, short);
+            let after_needy = if short > 0 && heap + spare > 0 { without(heap + spare - 1, 0, short - 1) } else { least };
+            if after_needy != least {
+                return fail("some act is permitted", (heap, code));
+            }
+            counts[0] += u32::from(short > 0 && heap == 0 && spare > 0);
+            if heap > 0 {
+                // a robot not in want begins: the unit is gone from what can serve
+                let begun = without(heap - 1, spare, short);
+                // it has begun: it goes on, or gives up the unit
+                let (goes_on, gives_up) = (without(heap - 1, spare, short), without(heap - 1, spare + 1, short));
+                if (begun > least) != (goes_on > gives_up) {
+                    return fail("begins and goes on", (heap, code));
+                }
+                // the last unit would serve two that need half each, or one that needs it whole
+                if heap == 1 && spare == 0 && short == 1 {
+                    let (one, two) = (2u32, 1u32); // left without if the one drinks, if the two do
+                    counts[1] += u32::from(one > two);
+                }
+            }
+        }
+    }
+    if (cases, counts) != (864, [72, 12]) {
+        return fail("counts", (cases, counts));
+    }
+    Ok(cases)
+}

@@ -23853,3 +23853,30 @@ theorem more_want_less_guard (units takes wants : Nat) (too_many : units < wants
 theorem none_by_itself (units takes : Nat) (some_left : takes < units) : 0 < units - takes := Nat.sub_pos_of_lt some_left
 
 end AE.EnoughForTheOthers
+
+namespace AE.AsMany
+
+/-- Its strength: among any acts there is one that leaves no more without than any other. So a rule that saves as many as possible never shuts a thing to all. -/
+theorem some_act_saves_most {A : Type} (left : A → Nat) (a : A) : ∃ b, ∀ c, left b ≤ left c := by
+  suffices h : ∀ n, ∀ a, left a = n → ∃ b, ∀ c, left b ≤ left c from h _ a rfl
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro a ha
+    by_cases h : ∃ c, left c < left a
+    · obtain ⟨c, hc⟩ := h
+      exact ih (left c) (ha ▸ hc) c rfl
+    · exact ⟨a, fun c => Nat.le_of_not_lt fun k => h ⟨c, k⟩⟩
+
+/-- Let the verdict turn only on how many are left without that need not be. If going on with a use leaves as many too many as beginning it did, then where the count refuses the beginning it refuses the going on. -/
+theorem refused_before_and_after (may : Nat → Prop) (begins goes_on : Nat) (as_many : begins = goes_on) (refused : ¬ may begins) : ¬ may goes_on :=
+  as_many ▸ refused
+
+/-- The count doesn't see whom a unit is taken from: an owner's unit and one that nobody has get the same verdict if they save the same number. -/
+theorem sees_no_holder {A : Type} (left : A → Nat) (may : A → Prop) (only_count : ∀ a b, left a = left b → (may a ↔ may b)) (from_heap from_holder : A)
+    (same : left from_heap = left from_holder) (open_heap : may from_heap) : may from_holder := (only_count _ _ same).mp open_heap
+
+/-- And whatever one saves by a taking now, there is a number of others whose coming makes it refused, one's own want notwithstanding. -/
+theorem more_may_come (saves : Nat) : ∃ others, saves < others := ⟨saves + 1, Nat.lt_succ_self _⟩
+
+end AE.AsMany
