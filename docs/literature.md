@@ -1760,6 +1760,21 @@ human nature, culture, nations and equality between groups. Society is pictured 
 
 What it adds: no result had to be withdrawn. He gets to rival norms side by side from conscience alone, without property, and says plainly that he has no answer to who keeps what. That is the question #255 takes up. The difference that matters is on children: he trusts a common floor less than he fears the islands without one.
 
+## DeHerrera and Collier, "Factoring Trust: An Exact Representation of Verification" (preprint)
+
+Read on 27 December 2026 for witnesses and ledgers (#159, #172, #175), from a copy the author supplied: the text through the conclusion, not the bibliography or the index of theorems. It is about checking claims and gives no norm. They say that all is proved in Lean but one corollary; we haven't run their proofs. A *claim* is about a record that goes on; it is checked once, without asking anybody, and without error.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| TR1 | A claim can be checked once and for good exactly if the record settles it, it can be proved from what is known, and nothing later can falsify it. Whoever relies on a claim that fails one of these trusts a witness, a voucher or a watcher for it | 3–4, 13, 18–19 | A | **the third is new here** and is #335. The first is R25, with #89's `just_and_seen_iff`. The second bears on "surely never will argue" (TR6) |
+| TR2 | No verdict on what later events can falsify is at once lasting, made without looking again, and about the present | 25 | A | **agrees, and used** (`one_look_iff`, `not_yet_undone`, #335) |
+| TR3 | From one copy of a log nobody can tell that another was shown a different one, however good the check. Members have to compare | 32–33 | A | **what #159 lacked.** Added (`one_copy_cant_tell`), and what buyers can do about it (`enter_then_look`, #335) |
+| TR4 | Once two copies have parted, that is shown for good, if entries stand in one line. In a mere set of entries two copies can grow together again and the proof is lost | 32–34 | B | **agrees with `caught`** (#159), which asks for the same: that each entry name the one it follows |
+| TR5 | If what was entered is to stay so, nothing may be erased. A revocation has to be a further entry, and "not revoked" can be checked only as of a time | 16, 27–28, 35 | A | **agrees** with notices of a stolen key (#175); said now of findings that are overturned (#45) as well |
+| TR6 | Some claims are settled by the record and yet no program can check them all, such as that a program never halts | 2, 22–23 | B | **near to "surely never will argue"** (#156, #168). No test tells of every program whether it will ever do a given thing, so the kinds can't be sorted by reading code alone. *Not used:* it holds of ideal machines without limits, and says nothing against knowing it of a rock |
+
+What it doesn't have: how many witnesses are enough and whether they share a source (#159, #172), and who bears a doubt (#156), which is the question of right. Trials (#203) and testimony that may be false lie outside it, as it asks for one check without error.
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)

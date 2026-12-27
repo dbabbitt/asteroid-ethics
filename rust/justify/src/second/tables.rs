@@ -3516,3 +3516,148 @@ pub(super) fn a_further_mark() -> Check {
     }
     Ok(cases)
 }
+
+/// #335: which facts last once seen, who can end the others, force on an old look, and two buyers of one thing.
+pub(super) fn old_news() -> Check {
+    // (1) one thing and three robots. An entry is (who, what, to whom)
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Did {
+        Use,
+        LetGo,
+        Hand(usize),
+        Take,
+        Return,
+        Forgive,
+    }
+    #[derive(Clone, Copy, Default)]
+    struct Now {
+        owner: Option<usize>,
+        holder: Option<usize>,
+        owes: [bool; 3],
+        took: [bool; 3],
+        first: [bool; 3],
+        let_go: [bool; 3],
+        handed: [u8; 3],
+    }
+    let after = |mut s: Now, (who, did): (usize, Did)| {
+        match did {
+            Did::Use if s.owner.is_none() => {
+                (s.owner, s.holder, s.first[who]) = (Some(who), Some(who), true);
+            }
+            Did::LetGo if s.owner == Some(who) => {
+                (s.owner, s.let_go[who], s.owes) = (None, true, [false; 3]);
+            }
+            Did::Hand(to) => {
+                s.handed[who] = (s.handed[who] + 1).min(2);
+                if s.owner == Some(who) {
+                    s.owner = Some(to);
+                    s.owes[to] = false;
+                    if s.holder == Some(who) {
+                        s.holder = Some(to);
+                    }
+                }
+            }
+            Did::Take if s.owner.is_some_and(|o| o != who) && s.holder != Some(who) => {
+                (s.holder, s.owes[who], s.took[who]) = (Some(who), true, true);
+            }
+            Did::Return if s.holder == Some(who) && s.owner.is_some_and(|o| o != who) => {
+                (s.holder, s.owes[who]) = (s.owner, false);
+            }
+            Did::Forgive if s.owner == Some(who) => s.owes = [false; 3],
+            _ => {}
+        }
+        s
+    };
+    let mut entries = vec![];
+    for who in 0..3 {
+        entries.extend([Did::Use, Did::LetGo, Did::Take, Did::Return, Did::Forgive].map(|d| (who, d)));
+        entries.extend((0..3).filter(|&t| t != who).map(|t| (who, Did::Hand(t))));
+    }
+    // each fact is about robot 0. (may its own entry end it, may another's?)
+    type Fact = (&'static str, fn(&Now) -> bool, (bool, bool));
+    let facts: [Fact; 8] = [
+        ("it took the thing", |s| s.took[0], (false, false)),
+        ("it used it first", |s| s.first[0], (false, false)),
+        ("it let go", |s| s.let_go[0], (false, false)),
+        ("it signed it over twice", |s| s.handed[0] == 2, (false, false)),
+        ("it owns it", |s| s.owner == Some(0), (true, false)),
+        ("it owes for it", |s| s.owes[0], (true, true)),
+        ("it holds what is another's", |s| s.holder == Some(0) && s.owner.is_some_and(|o| o != 0), (true, true)),
+        ("nobody owns it", |s| s.owner.is_none(), (true, true)),
+    ];
+    let mut ended = [(false, false); 8];
+    let mut cases = 0;
+    let mut layer = vec![Now::default()];
+    for _ in 0..5 {
+        let mut next = vec![];
+        for s in &layer {
+            for e in &entries {
+                let t = after(*s, *e);
+                for (k, (_, holds, _)) in facts.iter().enumerate() {
+                    if holds(s) && !holds(&t) {
+                        if e.0 == 0 { ended[k].0 = true } else { ended[k].1 = true }
+                    }
+                }
+                cases += 1;
+                next.push(t);
+            }
+        }
+        layer = next;
+    }
+    for (k, (name, _, want)) in facts.iter().enumerate() {
+        if ended[k] != *want {
+            return fail(name, (ended[k], want));
+        }
+    }
+    // (2) force on an old look. Somebody surely did wrong or not; the ground has ended since or not; a look now would show that or not; there
+    // is time to look or not. The one that acts saw the ground earlier and hasn't looked again
+    let (mut as_seen, mut as_can_be_seen) = (0, 0);
+    for bits in 0..16u32 {
+        let [wrong, gone, shows, time] = [0, 1, 2, 3].map(|i| bits >> i & 1 == 1);
+        // by #156 a wrongdoer bears the doubt that its wrong made. Read by what the actor happens to have seen, the ground may always hold
+        let on_old_look = wrong;
+        // read by what it can see (R25): where a look would do, the doubt is its own and it has to look first
+        let looked = time;
+        let known_gone = looked && gone && shows;
+        let on_what_can_be_seen = wrong && !known_gone;
+        cases += 1;
+        as_seen += (on_old_look && gone && shows && time) as u32;
+        if on_what_can_be_seen && gone && shows && time {
+            as_can_be_seen += 1;
+        }
+        // and nothing is lost by it: whatever ground still holds may be acted on
+        if wrong && !gone && !on_what_can_be_seen {
+            return fail("the look costs the victim its claim", bits);
+        }
+    }
+    if (as_seen, as_can_be_seen) != (1, 0) {
+        return fail("force on old news", (as_seen, as_can_be_seen));
+    }
+    // (3) two buyers, two books. Each enters its purchase in some books, looks in some, and pays if it finds no other buyer. Every order of
+    // the four steps in which each does its own two in the order asked
+    let books = [1u8, 2, 3];
+    for enter_first in [true, false] {
+        for pick in 0..81usize {
+            let [e1, l1, e2, l2] = [1, 3, 9, 27].map(|d| books[pick / d % 3]);
+            let mut both_paid = false;
+            for order in 0..256u32 {
+                let at: [u32; 4] = [0, 1, 2, 3].map(|i| order >> (2 * i) & 3); // when: enter 1, look 1, enter 2, look 2
+                if (0..4).any(|i| (0..i).any(|j| at[i] == at[j])) || (at[0] < at[1]) != enter_first || (at[2] < at[3]) != enter_first {
+                    continue;
+                }
+                cases += 1;
+                let two_found = e1 & l2 != 0 && at[0] < at[3];
+                let one_found = e2 & l1 != 0 && at[2] < at[1];
+                both_paid |= !one_found && !two_found;
+            }
+            let share = e1 & l2 != 0 && e2 & l1 != 0;
+            if both_paid == (enter_first && share) {
+                return fail("two buyers", (enter_first, e1, l1, e2, l2, both_paid));
+            }
+        }
+    }
+    if cases != 4_289_293 {
+        return fail("counts", cases);
+    }
+    Ok(cases)
+}

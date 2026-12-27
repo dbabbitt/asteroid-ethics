@@ -200,6 +200,7 @@ results proved in Lean, written a second time and tested over small cases
   one ground, both ways                            #332        holds in all 16 cases
   pooling land                                     #333        holds in all 1420 cases
   a mark besides arguing                           #334        holds in all 648 cases
+  old news                                         #335        holds in all 4289293 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

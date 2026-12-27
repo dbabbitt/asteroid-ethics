@@ -24223,3 +24223,45 @@ theorem silence_hides_both (objects wrongly_protected wrongly_left found : T →
   ⟨fun h => silent (only_so t h.2), fun h => silent (only_so t h.2)⟩
 
 end AE.FurtherMark
+
+namespace AE.OldNews
+
+variable {E R : Type}
+
+/-- A fact that no later entry can end. -/
+def lasts (fact : List E → Prop) : Prop := ∀ seen later, fact seen → fact (seen ++ later)
+
+/-- One look settles a fact for good, whatever is looked for, exactly if the fact lasts. -/
+theorem one_look_iff (fact : List E → Prop) : (∃ look : List E → Prop, (∀ r, fact r → look r) ∧ ∀ seen later, look seen → fact (seen ++ later)) ↔ lasts fact :=
+  ⟨fun ⟨_, all, good⟩ seen later h => good seen later (all seen h), fun h => ⟨fact, fun _ x => x, h⟩⟩
+
+/-- That something was done lasts. -/
+theorem done_stays_done (e : E) : lasts (fun r => e ∈ r) := fun _ _ h => List.mem_append_left _ h
+
+/-- That something was done and hasn't been undone doesn't: the undoing may be the next entry. -/
+theorem not_yet_undone (e undo : E) (other : e ≠ undo) : ¬ lasts (fun r => e ∈ r ∧ undo ∉ r) :=
+  fun h => (h [e] [undo] ⟨List.mem_cons_self, fun m => other (List.mem_singleton.mp m).symm⟩).2 (List.mem_append_right _ List.mem_cons_self)
+
+/-- Somebody can tell from what it did itself that a fact about it still holds, exactly if no single entry of anybody else's can end it. -/
+theorem own_acts_tell_iff (by_ : E → R) (me : R) (fact : List E → Prop) :
+    (∀ seen later, fact seen → (∀ e ∈ later, by_ e ≠ me) → fact (seen ++ later)) ↔ ∀ seen e, fact seen → by_ e ≠ me → fact (seen ++ [e]) := by
+  refine ⟨fun h seen e f n => h seen [e] f fun x m => List.mem_singleton.mp m ▸ n, fun h seen later => ?_⟩
+  induction later generalizing seen with
+  | nil => intro f _; simpa using f
+  | cons e rest ih =>
+    intro f n
+    have := ih (seen ++ [e]) (h seen e f (n e List.mem_cons_self)) fun x m => n x (List.mem_cons_of_mem _ m)
+    simpa using this
+
+/-- Let the same copy go with two others, one of which shows the thing sold again and one not. Then nothing that is read off that copy tells which it is. -/
+theorem one_copy_cant_tell {Copy : Type} (sold_twice : Copy → Copy → Prop) (mine there elsewhere : Copy) (a : sold_twice mine there) (b : ¬ sold_twice mine elsewhere) :
+    ¬ ∃ check : Copy → Prop, ∀ other, check mine ↔ sold_twice mine other :=
+  fun ⟨_, h⟩ => b ((h elsewhere).mp ((h there).mpr a))
+
+/-- Two buyers each enter what they buy, and then look for the other's entry, in a book that both use. Then one of them at least finds the other's. -/
+theorem enter_then_look (enter₁ look₁ enter₂ look₂ : Nat) (a : enter₁ < look₁) (b : enter₂ < look₂) : enter₁ < look₂ ∨ enter₂ < look₁ := by omega
+
+/-- If they look first and enter afterwards, both may find nothing. -/
+theorem look_then_enter : ∃ look₁ enter₁ look₂ enter₂ : Nat, look₁ < enter₁ ∧ look₂ < enter₂ ∧ ¬ enter₁ < look₂ ∧ ¬ enter₂ < look₁ := ⟨0, 1, 0, 1, by omega⟩
+
+end AE.OldNews

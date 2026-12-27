@@ -93,6 +93,7 @@ another author's report, named).
 | Taylor1987 | Taylor, M. (1987). *The Possibility of Cooperation.* Cambridge: Cambridge University Press. | part (pp. 81–87, 92–94, 165–170) | a scan of the book |
 | Epstein1973 | Epstein, R. A. (1973). "A Theory of Strict Liability". *Journal of Legal Studies* 2: 151–204. | part (pp. 160–162, 165–167, 177–178, 186–187, 191–193) | the copy at Chicago Unbound |
 | Davis1997 | Davis, D. S. (1997). "The Child's Right to an Open Future: Yoder and Beyond". *Capital University Law Review* 26: 93–105. | part (pp. 93–101) | the copy at EngagedScholarship@CSU |
+| DeHerreraCollier | DeHerrera, T., and Collier, Z. "Factoring Trust: An Exact Representation of Verification." Preprint, marked as submitted to *Logical Methods in Computer Science*; the copy bears no date. | part (all but the bibliography and the index of theorems) | the title page of the PDF |
 | Millum2014 | Millum, J. (2014). "The Foundation of the Child's Right to an Open Future". *Journal of Social Philosophy* 45(4): 522–538. | part (sections 1–7) | the author's manuscript |
 | Habermas1984 | Habermas, J. (1984). *The Theory of Communicative Action*, vol. 1. Tr. T. McCarthy. Boston: Beacon Press. | part (pp. 24–26, 38–39, 41–42, 115–117, 287–289) | a text made from scans |
 | Russell2022 | Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. doi:10.1007/s10992-021-09643-3. | full | checked against the published PDF |
