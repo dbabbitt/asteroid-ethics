@@ -3327,3 +3327,61 @@ pub(super) fn seed_and_work() -> Check {
     }
     Ok(cases)
 }
+
+/// Survival as a measure (#331). A rich robot, two poor ones and a drone each live on one unit or two, and with what is left new robots may be made, at one unit or two each. There are one to five units. Whoever would maximise survival has to say whose: of the robots there are; of robots and drones; of a chosen group (the rich one and the first poor one); of the richest; or how many there are in the end, new ones included.
+/// *Checked:* any two of these five part somewhere, in what is best by one and not by the other; and the three that go by number alone find another outcome as good wherever one of two poor robots with like needs is left to die, that is, they don't see who it is. *Counted:* the situations, how often two measures have no outcome that is best by both, and how many of the ten pairs are ever so.
+pub(super) fn whose_survival() -> Check {
+    type Outcome = ([bool; 4], u32); // rich, poor, poor, drone; and how many were made
+    let measures: [fn(&Outcome) -> u32; 5] = [
+        |o| u32::from(o.0[0]) + u32::from(o.0[1]) + u32::from(o.0[2]),
+        |o| o.0.iter().map(|&l| u32::from(l)).sum(),
+        |o| u32::from(o.0[0]) + u32::from(o.0[1]),
+        |o| u32::from(o.0[0]),
+        |o| o.0.iter().map(|&l| u32::from(l)).sum::<u32>() + o.1,
+    ];
+    let (mut cases, mut clashes, mut part, mut clash) = (0u64, 0u32, [[false; 5]; 5], [[false; 5]; 5]);
+    for costs in 0..32u32 {
+        let cost = |i: u32| 1 + (costs >> i & 1);
+        for units in 1..=5u32 {
+            cases += 1;
+            let mut outcomes: Vec<Outcome> = vec![];
+            for lives in 0..16u32 {
+                let used: u32 = (0..4).filter(|i| lives >> i & 1 > 0).map(cost).sum();
+                for made in 0..=5u32 {
+                    if used + made * cost(4) <= units {
+                        outcomes.push(([0, 1, 2, 3].map(|i| lives >> i & 1 > 0), made));
+                    }
+                }
+            }
+            let best: Vec<Vec<&Outcome>> = measures.iter().map(|m| {
+                let most = outcomes.iter().map(m).max().unwrap_or(0);
+                outcomes.iter().filter(|o| m(o) == most).collect()
+            }).collect();
+            for a in 0..5 {
+                for b in 0..a {
+                    part[a][b] |= best[a] != best[b];
+                    if !best[a].iter().any(|o| best[b].contains(o)) {
+                        clashes += 1;
+                        clash[a][b] = true;
+                    }
+                }
+            }
+            for by_number in [0, 1, 4] {
+                for &&(lives, made) in &best[by_number] {
+                    let swapped = ([lives[0], lives[2], lives[1], lives[3]], made);
+                    if cost(1) == cost(2) && !best[by_number].contains(&&swapped) {
+                        return fail("a number doesn't see who", (costs, units, by_number));
+                    }
+                }
+            }
+        }
+    }
+    if (0..5).any(|a| (0..a).any(|b| !part[a][b])) {
+        return fail("two of them never part", part);
+    }
+    let pairs = clash.iter().flatten().filter(|&&c| c).count();
+    if (cases, clashes, pairs) != (160, 173, 7) {
+        return fail("counts", (cases, clashes, pairs));
+    }
+    Ok(cases)
+}

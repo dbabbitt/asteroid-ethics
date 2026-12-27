@@ -90,6 +90,7 @@ Read these slowly. Each comes *from success*.
 - *Child, 11, argues herself out of guardianship*
 - *Parliament refuses to name the premise it rejects*
 - *Asteroid claim void: "They had only announced it"*
+- *Factory ships ten million hungry robots, sends neighbours the bill* (#331)
 - *Philosopher breaks ethics; patch expected Thursday*
 - *Lender must leave the kitchen, court finds*
 - *Church, union and hedge fund publish the same refusals*

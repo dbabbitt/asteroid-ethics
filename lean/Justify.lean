@@ -24086,3 +24086,16 @@ theorem nothing_left_to_take (stock eaten : Nat) (some_ : 0 < eaten) : ∃ seaso
   ⟨stock, fun _ after => Nat.sub_eq_zero_of_le (Nat.le_trans after (Nat.le_mul_of_pos_left _ some_))⟩
 
 end AE.SeedAndWork
+
+namespace AE.WhoseSurvival
+
+/-- Let a rule go by how many there are. End one, make another in its place, and nothing has changed by that rule. So it has nothing to say to the one that is ended. -/
+theorem replaced_counts_alike {R : Type} (rule : Nat → Prop) (ended made : R) (others : List R) : rule (ended :: others).length ↔ rule (made :: others).length := by simp
+
+/-- If whoever is in want may draw on what others can spare, and somebody makes ones in want, then whatever there is to spare is used up by some number of them. -/
+theorem made_want_drains (spare each : Nat) (some_ : 0 < each) : ∃ made, spare ≤ made * each := ⟨spare, Nat.le_mul_of_pos_right _ some_⟩
+
+/-- Let what is one's own hang on what was done to it and by whom, and not on how many there are. Then no number of newcomers changes whose a thing is. -/
+theorem numbers_move_nothing {Acts O : Type} (owner : Nat → Acts → O) (by_acts : ∀ m n a, owner m a = owner n a) (few many : Nat) (a : Acts) : owner few a = owner many a := by_acts few many a
+
+end AE.WhoseSurvival
