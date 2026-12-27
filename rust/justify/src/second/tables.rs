@@ -5199,3 +5199,53 @@ pub(super) fn deals_in_one_table() -> Check {
     }
     Ok(cases)
 }
+
+/// Chains of deals (#357). A thing goes from its owner to one in the middle, and from there to nobody, or through one or two buyers that paid and could tell nothing.
+/// The first step is a theft, a threat, a loan that isn't given back, a sale never paid for, a sale got by a lie, or a slip of the owner's machine; who is in the middle and each buyer can still pay, or has nothing.
+/// Whoever has to give the thing back claims what it paid from its seller, and through that one from whoever that one may claim it from. Who goes without in the end, if title passed at the first step, and if it didn't?
+pub(super) fn chains() -> Check {
+    let mut cases = 0u64;
+    let (mut differ, mut alike) = (0u32, 0u32);
+    for first in 0..6u32 {
+        for later in 0..=2usize {
+            for can in 0..4u32 {
+                let pays = |i: usize| can >> i & 1 == 1; // 0 who is in the middle, 1 the first buyer
+                let mut outs = vec![];
+                for passed in [false, true] {
+                    // never by theft, threat or loan (#14, #20, #82); always by a slip (#356); C1 and C8 leave the others open
+                    if (first < 3 && passed) || (first == 5 && !passed) {
+                        continue;
+                    }
+                    cases += 1;
+                    // who goes without: 0 the owner, 1 and 2 the buyers
+                    let out: Vec<usize> = if first == 5 {
+                        vec![] // paid as agreed; what the slip cost it is its own
+                    } else if passed {
+                        if pays(0) { vec![] } else { vec![0] }
+                    } else if later == 0 || pays(0) {
+                        vec![] // the thing comes back, and the price from whoever is in the middle
+                    } else if later == 2 && !pays(1) {
+                        vec![2]
+                    } else {
+                        vec![1]
+                    };
+                    if out.len() > 1 {
+                        return fail("two go without for one wrong", (first, later, can));
+                    }
+                    outs.push(out);
+                }
+                if let [kept, gone] = &outs[..] {
+                    // the convention matters exactly if whoever is in the middle has nothing
+                    if (kept != gone) == pays(0) {
+                        return fail("when the convention matters", (first, later, can));
+                    }
+                    if kept != gone { differ += 1 } else { alike += 1 }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: matters {differ}, doesn't {alike}");
+    }
+    Ok(cases)
+}

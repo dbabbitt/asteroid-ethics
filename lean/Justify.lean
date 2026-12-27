@@ -24788,3 +24788,11 @@ theorem passes_only (handed owners free passes : Prop) (hand : passes → handed
 theorem slip (can_tell told owners : Prop) (rule : owners ↔ (¬ can_tell ∨ told)) (slipped : ¬ told) : owners ↔ ¬ can_tell := by rw [rule]; exact ⟨fun h => h.resolve_right slipped, Or.inl⟩
 
 end AE.Deals
+
+namespace AE.Chains
+
+/-- **One loss, and who bears it**: the one in the middle has nothing, and a later buyer has the thing. Either title passed to it, and the owner goes without, or it didn't, and the buyer does. The convention chooses which, and never makes the loss go away. -/
+theorem only_moves (passed owner_out buyer_out : Prop) (kept : owner_out ↔ passed) (back : buyer_out ↔ ¬ passed) : (owner_out ∨ buyer_out) ∧ ¬ (owner_out ∧ buyer_out) := by
+  rw [kept, back]; exact ⟨Classical.em _, fun h => h.2 h.1⟩
+
+end AE.Chains

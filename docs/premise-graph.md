@@ -351,6 +351,7 @@ on its own line.
 | Rivals switched on (#354) | R7″, R15, R18, R20, R21, R25, R28, R31, R33 |
 | Half done (#355) | R15, R18, R20, R25, R28, R31, R33 |
 | Deals in one table (#356) | R5, R10, R15, R20, R21, R25, R31 |
+| Chains of deals (#357) | R5, R10, R15, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -737,6 +738,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #354 | result | Rivals switched on |
 | #355 | result | Half done |
 | #356 | result | Deals in one table |
+| #357 | result | Chains of deals |
 
 ## The dependencies
 
@@ -1072,6 +1074,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #354 | used by | R7″ + R15 + R18 + R20 + R21 + R25 + R28 + R31 + R33 | `something_has_to_go` |
 | #355 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 | `who_pays`, `no_guardian_made`, `part_had_none` |
 | #356 | used by | R5 + R10 + R15 + R20 + R21 + R25 + R31 | `passes_only`, `slip` |
+| #357 | used by | R5 + R10 + R15 + R25 + R31 | `only_moves` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
