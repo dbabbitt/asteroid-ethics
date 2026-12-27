@@ -24908,3 +24908,16 @@ theorem as_it_was_shown (let_go failed passes : Prop) (act : passes → let_go) 
 theorem custom (one_knows other_knows term : Prop) (rule : term ↔ one_knows ∧ other_knows) (unknown : ¬ other_knows) : ¬ term := fun t => unknown (rule.1 t).2
 
 end AE.Unsaid
+
+namespace AE.Grounds
+
+/-- **Help that takes nothing from anybody**: let a rule forbid only what may cost somebody something that counts, or goes against somebody's word (no idle prohibition). Then it doesn't forbid to help one that has said nothing and surely is no worse for it. -/
+theorem help_not_forbidden (forbidden may_cost against_word : Prop) (not_idle : forbidden → may_cost ∨ against_word) (no_worse : ¬ may_cost) (said_nothing : ¬ against_word) : ¬ forbidden := fun f => (not_idle f).elim no_worse said_nothing
+
+/-- **No time to ask**: one has to be sure that the other wouldn't stand down, unless the other's own wrong made the doubt. Whoever attacks so that no time is left to ask has made it. Then it needn't be asked. -/
+theorem hurry_made (must_ask made_doubt attacks no_time : Prop) (standard : must_ask → ¬ made_doubt) (whose : attacks → no_time → made_doubt) (a : attacks) (n : no_time) : ¬ must_ask := fun m => standard m (whose a n)
+
+/-- **Whose is what grew?** A loss is what the wrong took and what grew since. Whoever the growth is counted to, the two shares come to the whole loss, so the count doesn't choose. -/
+theorem either_adds_up (took grew : Nat) (victims : Bool) : (took + if victims then 0 else grew) + (if victims then grew else 0) = took + grew := by cases victims <;> simp
+
+end AE.Grounds

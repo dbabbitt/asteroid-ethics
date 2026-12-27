@@ -5583,3 +5583,32 @@ pub(super) fn unsaid() -> Check {
     }
     Ok(cases)
 }
+
+/// Grounds for two of the bare decisions (#366). *Help for one that can't be asked* (#181): it loses so much if left alone and so much if helped, in each of two ways things may be, and has said nothing, no, or yes. A rule that forbids a help that surely costs nobody anything, and goes against nobody's word, forbids for nothing (R30).
+/// (That no time to ask is a doubt of the attacker's own making (#150) is shown in Lean only: counted out, it would say the same thing twice.)
+pub(super) fn grounds() -> Check {
+    let mut cases = 0u64;
+    let (mut idle, mut kept) = (0u32, 0u32);
+    for code in 0..81u32 {
+        let l = [code % 3, code / 3 % 3, code / 9 % 3, code / 27];
+        for word in 0..3u32 {
+            cases += 1;
+            let may_cost = l[2] > l[0] || l[3] > l[1];
+            let forbidden = word == 1 || (may_cost && word == 0); // #181
+            let serves = may_cost || word == 1;
+            if forbidden && !serves {
+                return fail("a prohibition that serves nobody", (code, word));
+            }
+            // leave only: whoever said nothing may not be touched
+            idle += u32::from(word == 0 && !serves);
+            kept += u32::from(forbidden);
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} idle {idle} kept {kept}");
+    }
+    if (idle, kept) != (36, 126) {
+        return fail("idle prohibitions", (idle, kept));
+    }
+    Ok(cases)
+}

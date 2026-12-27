@@ -360,6 +360,7 @@ on its own line.
 | What the surgery was for (#363) | R5, R10, R25, R31, R33 |
 | What counts against a rule (#364) | R18, R20, R31, R33 |
 | What wasn't said (#365) | R5, R21, R25, R31 |
+| Grounds for the bare decisions (#366) | R15, R18, R25, R30, R33, C12 |
 <!-- roots:end -->
 
 ## The premises
@@ -755,6 +756,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #363 | result | What the surgery was for |
 | #364 | result | What counts against a rule |
 | #365 | result | What wasn't said |
+| #366 | result | Grounds for the bare decisions |
 
 ## The dependencies
 
@@ -1099,6 +1101,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #363 | used by | R5 + R10 + R25 + R31 + R33 | `unfinished_back`, `cut_by_terms`, `left_silent` |
 | #364 | used by | R18 + R20 + R31 + R33 | `no_fault_left`, `all_at_fault` |
 | #365 | used by | R5 + R21 + R25 + R31 | `as_it_was_shown`, `custom` |
+| #366 | used by | R15 + R18 + R25 + R30 + R33 + C12 | `help_not_forbidden`, `hurry_made`, `either_adds_up` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
