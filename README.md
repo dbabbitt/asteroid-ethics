@@ -345,6 +345,7 @@ tool is `ae`.
 | [`docs/rules.md`](docs/rules.md) | what may be done to whom: every rule on conduct in one table, checked together |
 | [`inquiry/`](inquiry/README.md) | a small separate model: which criticisms of a proposed ethic count, and what each can change |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
+| [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
 | [`docs/if-it-works.md`](docs/if-it-works.md) | speculation, kept apart: what could follow if the project reached its goal, early or late, for good and ill |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
