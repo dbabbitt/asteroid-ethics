@@ -5249,3 +5249,47 @@ pub(super) fn chains() -> Check {
     }
     Ok(cases)
 }
+
+/// What the tables can't see (#358): two facts that only one side knows. *"It is my last":* a debtor has up to four loaves in sight and up to three hidden, and says that what is in sight is all, or not. *A hidden order:* somebody deals through an agent, a machine, or a key that was stolen from it; the deal is within what it told its carrier or beyond, and within what others were shown or beyond.
+/// Three rules for when the deal binds it: by what the carrier was told; by #356, where a machine binds always and an agent as it was told; or by what others were shown, if the sender showed it.
+pub(super) fn unseen() -> Check {
+    let mut cases = 0u64;
+    for seen in 0..=4u32 {
+        for hidden in 0..=3u32 {
+            for says_last in [false, true] {
+                cases += 1;
+                // one is left, whatever it says
+                let taken = seen.saturating_sub(1);
+                let honest = (seen + hidden).saturating_sub(1);
+                if honest - taken > hidden {
+                    return fail("it hides more than it hid", (seen, hidden, says_last));
+                }
+            }
+        }
+    }
+    // the other could tell nothing more, and the sender could have told it; yet it bears what the sender kept to itself
+    let (mut kept_secret, mut bound_by_theft, mut unlike) = ([0u32; 3], [0u32; 3], [0u32; 3]);
+    for carrier in 0..3u32 {
+        for told in [false, true] {
+            for shown in [false, true] {
+                cases += 1;
+                let (agent, stolen) = (carrier == 0, carrier == 2);
+                let binds = [!stolen && told, !stolen && (told || !agent), !stolen && shown];
+                for (i, b) in binds.into_iter().enumerate() {
+                    kept_secret[i] += u32::from(!stolen && shown && !b);
+                    bound_by_theft[i] += u32::from(stolen && b);
+                    // beyond what everybody was shown, and it binds all the same
+                    unlike[i] += u32::from(!shown && b);
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}: kept to itself {kept_secret:?}, by theft {bound_by_theft:?}, beyond what was shown {unlike:?}");
+    }
+    let good: Vec<usize> = (0..3).filter(|i| kept_secret[*i] + bound_by_theft[*i] + unlike[*i] == 0).collect();
+    if good != [2] {
+        return fail("which rule is left", (kept_secret, bound_by_theft, unlike));
+    }
+    Ok(cases)
+}

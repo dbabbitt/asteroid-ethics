@@ -24796,3 +24796,13 @@ theorem only_moves (passed owner_out buyer_out : Prop) (kept : owner_out ↔ pas
   rw [kept, back]; exact ⟨Classical.em _, fun h => h.2 h.1⟩
 
 end AE.Chains
+
+namespace AE.Unseen
+
+/-- **"It is my last" needn't be believed**: if one thing is left to the debtor whatever it says, what is taken doesn't turn on its word, and it gains nothing by hiding what it has but what it hides. -/
+theorem one_left_anyway (seen hidden need : Nat) : (seen - need) + (need - (need - seen)) = seen ∧ (seen + hidden - need) - (seen - need) ≤ hidden := by omega
+
+/-- **What others were shown**: a deal binds nobody that didn't send the one that made it, nor beyond what others were shown; and whoever sent it and showed that much is bound. Then an order that was kept from them doesn't come into it. -/
+theorem as_shown (sent shown binds : Prop) (whose : binds → sent) (seen : binds → shown) (else_binds : sent → shown → binds) : binds ↔ sent ∧ shown := ⟨fun b => ⟨whose b, seen b⟩, fun h => else_binds h.1 h.2⟩
+
+end AE.Unseen

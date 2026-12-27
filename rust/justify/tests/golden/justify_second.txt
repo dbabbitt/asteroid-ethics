@@ -219,6 +219,7 @@ results proved in Lean, written a second time and tested over small cases
   half done                                        #355        holds in all 96 cases
   deals in one table                               #356        holds in all 384 cases
   chains of deals                                  #357        holds in all 96 cases
+  what only one side knows                         #358        holds in all 52 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
