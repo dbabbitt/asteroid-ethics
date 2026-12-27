@@ -223,6 +223,7 @@ results proved in Lean, written a second time and tested over small cases
   what an exception rests on                       #359        holds in all 17 cases
   who bears the wait                               #360        holds in all 216 cases
   neglect in one table                             #361        holds in all 216 cases
+  a chain and several creditors                    #362        holds in all 135 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

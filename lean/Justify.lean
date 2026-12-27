@@ -24862,3 +24862,13 @@ theorem neglect (part could chosen agreed answers : Prop) (no_part : answers →
     · exact word g
 
 end AE.Neglect
+
+namespace AE.ManyCreditors
+
+/-- **The same is missing**: the one in the middle has `a` besides the thing, and owes `others` besides it. If title passed, the thing is among its goods and its price among its debts; if not, neither is. What is missing is the same. -/
+theorem same_missing (a others : Nat) : (others + 1) - (a + 1) = others - a := by omega
+
+/-- **Enough for all**: if its goods cover whatever it owes, nobody goes without under either. -/
+theorem enough_for_all (a others : Nat) (covers : others + 1 ≤ a + 1) : (others + 1) - (a + 1) = 0 ∧ others - a = 0 := by omega
+
+end AE.ManyCreditors

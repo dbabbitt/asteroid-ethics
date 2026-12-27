@@ -5432,3 +5432,48 @@ pub(super) fn neglect() -> Check {
     }
     Ok(cases)
 }
+
+/// A chain and several creditors (#362). One in the middle got a thing it never paid for. An early creditor claimed before that, another between that and a later sale. The thing is with it still, or was sold on, and the price is there or spent.
+/// If title passed, the owner is a creditor from the first deal on, and the thing counts among the goods; if not, the owner has it back, and a buyer that has to give it up is a creditor from the sale on. Claims are met in turn (#136). Who gets less under the one than under the other?
+pub(super) fn many_creditors() -> Check {
+    let mut cases = 0u64;
+    let mut better = [[0u32; 4]; 2]; // by title kept, by title passed: the early creditor, the owner, the one between, the buyer
+    let mut differ = 0u32;
+    for has in 0..=4u32 {
+        for early in 0..=2u32 {
+            for between in 0..=2u32 {
+                for sold in 0..3u32 {
+                    cases += 1;
+                    let price = u32::from(sold == 1);
+                    let turn = |mut pool: u32, claims: [u32; 3]| claims.map(|c| { let got = c.min(pool); pool -= got; c - got });
+                    // what each is short of
+                    let p = turn(has + if sold == 0 { 1 } else { price }, [early, 1, between]);
+                    let passed = [p[0], p[1], p[2], 0];
+                    let k = turn(has + price, [early, between, u32::from(sold > 0)]);
+                    let kept = [k[0], 0, k[1], k[2]];
+                    if passed.iter().sum::<u32>() != kept.iter().sum::<u32>() {
+                        return fail("the same is missing", (has, early, between, sold, passed, kept));
+                    }
+                    if passed.iter().all(|s| *s == 0) && passed != kept {
+                        return fail("enough for all", (has, early, between, sold));
+                    }
+                    if sold > 0 && passed[0] != kept[0] {
+                        return fail("the early creditor", (has, early, between, sold));
+                    }
+                    differ += u32::from(passed != kept);
+                    for i in 0..4 {
+                        better[0][i] += u32::from(kept[i] < passed[i]);
+                        better[1][i] += u32::from(passed[i] < kept[i]);
+                    }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} differ {differ} {better:?}");
+    }
+    if (differ, better) != (54, [[0, 36, 18, 0], [9, 0, 0, 45]]) {
+        return fail("whom it falls on", (differ, better));
+    }
+    Ok(cases)
+}
