@@ -24110,3 +24110,28 @@ theorem second_reason {Case : Type} (due lost : Case → Prop) (reason : ∀ c, 
 theorem some_ground_fits {Case : Type} (verdict : Case → Prop) : ∃ ground : Case → Prop, ∀ c, verdict c ↔ ground c := ⟨verdict, fun _ => Iff.rfl⟩
 
 end AE.OneGroundBothWays
+
+namespace AE.PooledLand
+
+variable {R P : Type}
+
+/-- Parcels put into a common pool, one after another. An act of putting in counts only if it is the owner's. -/
+def pool (owner : P → R) : List (R × P) → P → Prop
+  | [], _ => False
+  | (who, what) :: rest, p => (what = p ∧ owner what = who) ∨ pool owner rest p
+
+/-- Whatever is in the pool, its owner put it there. -/
+theorem owner_put_it_in (owner : P → R) : ∀ (acts : List (R × P)) (p : P), pool owner acts p → (owner p, p) ∈ acts
+  | [], _, h => h.elim
+  | (_, _) :: rest, p, .inl ⟨a, b⟩ => by subst a; subst b; exact List.mem_cons_self
+  | _ :: rest, p, .inr h => List.mem_cons_of_mem _ (owner_put_it_in owner rest p h)
+
+/-- So whoever puts nothing in is outside, however many others put theirs in and wherever their land lies. -/
+theorem holdout_stays_out (owner : P → R) (acts : List (R × P)) (p : P) (never : ∀ q, (owner p, q) ∉ acts) : ¬ pool owner acts p :=
+  fun h => never p (owner_put_it_in owner acts p h)
+
+/-- Pay out the same on every share. Then what a holder has in hand and in shares is what it had in shares, however the vote went. -/
+theorem alike_takes_nothing (shares worth paid : Nat) (enough : paid ≤ worth) : shares * paid + shares * (worth - paid) = shares * worth := by
+  rw [← Nat.mul_add, Nat.add_sub_cancel' enough]
+
+end AE.PooledLand

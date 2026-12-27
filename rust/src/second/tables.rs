@@ -3415,3 +3415,64 @@ pub(super) fn one_ground_both_ways() -> Check {
     }
     Ok(cases)
 }
+
+/// Pooling land (#333). *A town by shares:* three robots hold four parcels in every way. Any of them may put any of its parcels in for a share, or not. Then the holders decide by majority of shares, and a rival rule lets the majority of all who live there decide over every parcel. *Counted:* the towns; those where the vote of heads takes a parcel that was never put in; and those where the parcels put in don't touch each other, on a road of four.
+/// *What may a majority of shares do?* Three holders have up to four shares each, worth three units a share. By a bare vote it may pay all of it to one of its own. By a charter that treats every share alike, it pays out the same on each, or issues new shares to each in proportion. *Checked:* alike, no vote takes anything from anybody, and what one has in hand and in shares stays the same; and selling a share changes only what the two have. *Counted:* the holdings, and those where a bare vote may leave a holder with nothing.
+pub(super) fn pooled_land() -> Check {
+    let (mut towns, mut heads_take, mut apart) = (0u64, 0u32, 0u32);
+    for owners in 0..81u32 {
+        let owner = |p: u32| owners / 3u32.pow(p) % 3;
+        for put in 0..16u32 {
+            towns += 1;
+            let pooled = |p: u32| put >> p & 1 > 0;
+            // two of the three want a parcel of the third, which never put it in
+            if (0..4).any(|p| !pooled(p) && (0..3).filter(|&r| r != owner(p)).count() * 2 > 3) {
+                heads_take += 1;
+            }
+            let runs = (0..4).filter(|&p| pooled(p) && (p == 0 || !pooled(p - 1))).count();
+            apart += u32::from(runs > 1);
+        }
+    }
+    let (mut holdings, mut stripped) = (0u64, 0u32);
+    for h in 0..125u32 {
+        let shares = [h % 5, h / 5 % 5, h / 25];
+        let all: u32 = shares.iter().sum();
+        if all == 0 {
+            continue;
+        }
+        holdings += 1;
+        let worth = 3 * all;
+        // any group with more than half of the shares pays everything to its own
+        let bare = (1..8u32).any(|group| {
+            let votes: u32 = (0..3).filter(|&r| group >> r & 1 > 0).map(|r| shares[r]).sum();
+            votes * 2 > all && (0..3).any(|r| group >> r & 1 == 0 && shares[r] > 0)
+        });
+        stripped += u32::from(bare);
+        for paid in 0..=3u32 {
+            for new in 0..=2u32 {
+                let left = worth - paid * all;
+                let count = all * (1 + new);
+                for r in 0..3 {
+                    let mine = shares[r] * (1 + new);
+                    if paid * shares[r] * count + mine * left != 3 * shares[r] * count {
+                        return fail("alike", (shares, paid, new));
+                    }
+                }
+            }
+        }
+        for (from, to) in [(0, 1), (1, 2), (2, 0)] {
+            if shares[from] > 0 {
+                let mut after = shares;
+                after[from] -= 1;
+                after[to] += 1;
+                if after.iter().sum::<u32>() != all || after[3 - from - to] != shares[3 - from - to] {
+                    return fail("a sale", (shares, from, to));
+                }
+            }
+        }
+    }
+    if (towns, heads_take, apart, holdings, stripped) != (1296, 1215, 405, 124, 100) {
+        return fail("counts", (towns, heads_take, apart, holdings, stripped));
+    }
+    Ok(towns + holdings)
+}

@@ -357,6 +357,7 @@ digraph premises {
   "#330" [fillcolor="#dddddd", color="#555555", label=<<b>#330</b><br/>Seed and work>];
   "#331" [fillcolor="#dddddd", color="#555555", label=<<b>#331</b><br/>Survival as a measure>];
   "#332" [fillcolor="#dddddd", color="#555555", label=<<b>#332</b><br/>One ground, both ways>];
+  "#333" [fillcolor="#dddddd", color="#555555", label=<<b>#333</b><br/>Pooling land>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2319,6 +2320,11 @@ digraph premises {
   "R31" -> j303 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j303 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j303 -> "#332" [color="#2b62b5", penwidth=1.3];
+  j304 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j304 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j304 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j304 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j304 -> "#333" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
