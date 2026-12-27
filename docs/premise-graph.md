@@ -328,6 +328,7 @@ on its own line.
 | Survival as a measure (#331) | R19, R31, R33 |
 | One ground, both ways (#332) | R31, R33 |
 | Pooling land (#333) | R5, R19, R21 |
+| A mark besides arguing (#334) | R15, R25, R30, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -691,6 +692,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #331 | result | Survival as a measure |
 | #332 | result | One ground, both ways |
 | #333 | result | Pooling land |
+| #334 | result | A mark besides arguing |
 
 ## The dependencies
 
@@ -1003,6 +1005,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #331 | used by | R19 + R31 + R33 | `replaced_counts_alike`, `made_want_drains`, `numbers_move_nothing` |
 | #332 | used by | R31 + R33 | `second_reason`, `some_ground_fits` |
 | #333 | used by | R5 + R19 + R21 | `owner_put_it_in`, `holdout_stays_out`, `alike_takes_nothing` |
+| #334 | used by | R15 + R25 + R30 + R33 | `any_mark_passes`, `idle_unless_may_argue`, `unmarked_unchanged`, `spokesmen_shut_all`, `silence_hides_both` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

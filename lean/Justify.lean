@@ -24135,3 +24135,29 @@ theorem alike_takes_nothing (shares worth paid : Nat) (enough : paid ≤ worth) 
   rw [← Nat.mul_add, Nat.add_sub_cancel' enough]
 
 end AE.PooledLand
+
+namespace AE.FurtherMark
+
+variable {T : Type}
+
+/-- Take any mark at all. The rule that protects whatever may argue or bears the mark covers all that may argue. So that condition chooses no mark. -/
+theorem any_mark_passes (may_argue mark : T → Prop) : ∀ t, may_argue t → (may_argue t ∨ mark t) := fun _ h => .inl h
+
+/-- It is idle nowhere exactly if whatever bears the mark may argue too. -/
+theorem idle_unless_may_argue (may_argue mark : T → Prop) : (∀ t, (may_argue t ∨ mark t) → may_argue t) ↔ ∀ t, mark t → may_argue t :=
+  ⟨fun h t m => h t (.inr m), fun h t => fun | .inl a => a | .inr m => h t m⟩
+
+/-- Of whatever doesn't bear the mark the two rules say the same. So all other goods are left as they were. -/
+theorem unmarked_unchanged (may_argue mark : T → Prop) (t : T) (without : ¬ mark t) : (may_argue t ∨ mark t) ↔ may_argue t :=
+  ⟨fun | .inl a => a | .inr m => (without m).elim, .inl⟩
+
+/-- Let an act be shut whenever somebody says of the thing used that it minds, and let nothing be able to deny it. If of everything somebody says so, everything is shut. -/
+theorem spokesmen_shut_all {R : Type} (says : R → T → Prop) (shut : T → Prop) (by_word : ∀ r t, says r t → shut t) (of_each : ∀ t, ∃ r, says r t) : ∀ t, shut t :=
+  fun t => (of_each t).elim fun r h => by_word r t h
+
+/-- Let an error about a thing come to light only by its own objecting. Then about whatever never objects no error comes to light, whether it was wrongly protected or wrongly left without protection. -/
+theorem silence_hides_both (objects wrongly_protected wrongly_left found : T → Prop) (only_so : ∀ t, found t → objects t) (t : T) (silent : ¬ objects t) :
+    ¬ (wrongly_protected t ∧ found t) ∧ ¬ (wrongly_left t ∧ found t) :=
+  ⟨fun h => silent (only_so t h.2), fun h => silent (only_so t h.2)⟩
+
+end AE.FurtherMark

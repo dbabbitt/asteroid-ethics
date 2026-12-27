@@ -3476,3 +3476,43 @@ pub(super) fn pooled_land() -> Check {
     }
     Ok(towns + holdings)
 }
+
+/// A mark besides arguing (#334). The rival protects, for its own sake, whatever may argue or bears some further mark: it feels, it lives, it is of our kind. A thing surely has a mark, surely lacks it, or nobody can tell: 81 sorts of things, and eight rules, one for each set of further marks. Doubt protects, as it does for arguing.
+/// *Checked:* every one of the eight protects whatever may argue, so that condition doesn't choose among them; without idle prohibitions one is left; and of things without any doubt about the further marks, the rules differ only on those that bear one. *Counted:* how many of the 27 sorts that surely never argue each rule protects; how many of them only for doubt; and the pairs of rules that disagree over some sort.
+pub(super) fn a_further_mark() -> Check {
+    const NO: u32 = 0;
+    const YES: u32 = 2;
+    let mark = |thing: u32, m: u32| thing / 3u32.pow(m) % 3; // mark 0: argues
+    let protects = |rule: u32, thing: u32| mark(thing, 0) != NO || (0..3).any(|m| rule >> m & 1 > 0 && mark(thing, m + 1) != NO);
+    let (mut cases, mut extra, mut doubt, mut tight) = (0u64, vec![], vec![], 0u32);
+    for rule in 0..8u32 {
+        let (mut more, mut only_doubt) = (0u32, 0u32);
+        for thing in 0..81u32 {
+            cases += 1;
+            let argues = mark(thing, 0) != NO;
+            if argues && !protects(rule, thing) {
+                return fail("covers whatever may argue", (rule, thing));
+            }
+            if !argues && protects(rule, thing) {
+                more += 1;
+                only_doubt += u32::from(!(0..3).any(|m| rule >> m & 1 > 0 && mark(thing, m + 1) == YES));
+            }
+        }
+        tight += u32::from(more == 0);
+        extra.push(more);
+        doubt.push(only_doubt);
+    }
+    let mut disagree = 0u32;
+    for a in 0..8u32 {
+        for b in 0..a {
+            disagree += u32::from((0..81).any(|t| protects(a, t) != protects(b, t)));
+        }
+    }
+    if tight != 1 {
+        return fail("one without idle prohibitions", tight);
+    }
+    if (cases, &extra[..], &doubt[..], disagree) != (648, &[0, 18, 18, 24, 18, 24, 24, 26], &[0, 9, 9, 9, 9, 9, 9, 7], 28) {
+        return fail("counts", (cases, extra, doubt, disagree));
+    }
+    Ok(cases)
+}
