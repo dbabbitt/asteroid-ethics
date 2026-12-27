@@ -4316,3 +4316,47 @@ pub(super) fn same_measure() -> Check {
     }
     Ok(cases)
 }
+
+/// Who is it that is out there (#344)? Somebody adrift is a stranger, the owner of the ship, one that the captain cast adrift, or one that the captain owes; it says nothing, claims it by its bare word, says something that could be checked and fits, or has shown it;
+/// it is at the door or already in; the captain asked or not. Four rules for the door: whoever *may* have a claim is let in; whoever *says* so; only who has *shown* it; and who says something that can be checked and fits, until it is checked.
+/// Asked of each: does it open to everybody, to whoever says a word, and does it turn away somebody with a claim who could be told from a stranger? Whoever is in stays by #341, whoever it is, so the doors are asked only from outside.
+pub(super) fn who_is_it() -> Check {
+    let (mut cases, mut open, mut word, mut away, mut price, mut unasked) = (0u64, [0u32; 4], [0u32; 4], [0u32; 4], 0u32, 0u32);
+    for code in 0..4 * 4 * 2 * 2u32 {
+        let (who, says, inside, asked) = (code % 4, code / 4 % 4, code / 16 % 2 == 1, code / 32 == 1);
+        // a stranger can't show that it isn't one
+        if who == 0 && says == 3 {
+            continue;
+        }
+        cases += 1;
+        let claim = who > 0;
+        // others can rule nothing out but what was shown
+        let may_be = true;
+        let doors = [may_be, says > 0, says == 3, says >= 2];
+        for (i, door) in doors.into_iter().enumerate() {
+            if !inside {
+                open[i] += u32::from(says == 0 && door && !claim);
+                word[i] += u32::from(says == 1 && door && !claim);
+                away[i] += u32::from(says >= 2 && !door && claim);
+                price += u32::from(i == 3 && claim && !door);
+            }
+        }
+        // whoever has a claim answers to it whether it was asked or not: the captain would have been told (#290), and knows its own acts (#335)
+        let owes = |told: bool| claim && (told || says > 0 || who > 1);
+        if owes(asked) != owes(!asked) && says > 0 {
+            return fail("asking", (who, says));
+        }
+        unasked += u32::from(!asked && !inside && owes(false));
+        if !claim && owes(true) {
+            return fail("a stranger", (who, says));
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} open {open:?} word {word:?} away {away:?} price {price} unasked {unasked}");
+    }
+    let good: Vec<usize> = (0..4).filter(|i| open[*i] + word[*i] + away[*i] == 0).collect();
+    if good != [3] || price == 0 {
+        return fail("which rule is left", (open, word, away, price));
+    }
+    Ok(cases)
+}

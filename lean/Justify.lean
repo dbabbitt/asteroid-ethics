@@ -24491,3 +24491,21 @@ theorem nobody_silenced_for_a_spare (leave at_hand no_worse ownerMute : Prop) (b
 theorem no_less_than_the_doer (doerKeeps innocentKeeps : Prop) (no_more_asked : doerKeeps → innocentKeeps) (limit : doerKeeps) : innocentKeeps := no_more_asked limit
 
 end AE.SameMeasure
+
+namespace AE.WhoIsIt
+
+/-- **Sure, or not at all**: if nobody may do for good what would be a wrong in some way things may be, putting somebody out to die is barred by this as soon as it may be the owner, and once it surely isn't, this says nothing. -/
+theorem may_be_the_owner {W : Type} (poss owner : W → Prop) (barred : Prop) (rule : barred ↔ ∃ w, poss w ∧ owner w) : ((∀ w, poss w → ¬ owner w) → ¬ barred) ∧ ∀ w, poss w → owner w → barred :=
+  ⟨fun none b => let ⟨w, p, o⟩ := rule.1 b; none w p o, fun w p o => rule.2 ⟨w, p, o⟩⟩
+
+/-- **The word alone opens every door**: if saying that one is the owner is enough to be let in, and anybody can say it, anybody is let in anywhere. -/
+theorem word_opens {R D : Type} (says letIn : R → D → Prop) (enough : ∀ r d, says r d → letIn r d) (can : ∀ r d, says r d) : ∀ r d, letIn r d := fun r d => enough r d (can r d)
+
+/-- **Not asking saves nothing**: let somebody answer for what it had a part in, if it was told or would have been told had it asked. Then for one that would have been told it makes no difference whether it asked. -/
+theorem not_asking_saves_nothing (part would : Prop) (owes : Prop → Prop) (rule : ∀ told, owes told ↔ part ∧ (told ∨ would)) (w : would) (asked not_asked : Prop) : owes asked ↔ owes not_asked := by
+  rw [rule, rule]; exact ⟨fun h => ⟨h.1, Or.inr w⟩, fun h => ⟨h.1, Or.inr w⟩⟩
+
+/-- **And without a part nothing is owed**, asked or not. -/
+theorem no_part_nothing (part would : Prop) (owes : Prop → Prop) (rule : ∀ told, owes told ↔ part ∧ (told ∨ would)) (none : ¬ part) (told : Prop) : ¬ owes told := fun o => none ((rule told).1 o).1
+
+end AE.WhoIsIt

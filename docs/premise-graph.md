@@ -338,6 +338,7 @@ on its own line.
 | Put out to die (#341) | R18, R20, R21, R31, R33, F1, F3 |
 | Nobody put out to die, beside the older rules (#342) | R8, R18, R20, R21, R28, R31, R33 |
 | The same measure elsewhere (#343) | R7″, R18, R20, R21, R31, R33 |
+| Who is it that is out there (#344) | R15, R20, R21, R25, R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -711,6 +712,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #341 | result | Put out to die |
 | #342 | result | Nobody put out to die, beside the older rules |
 | #343 | result | The same measure elsewhere |
+| #344 | result | Who is it that is out there |
 
 ## The dependencies
 
@@ -1033,6 +1035,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #341 | used by | R18 + R20 + R21 + R31 + R33 + F1 + F3 | `clash`, `always_a_way`, `as_good_as_dead`, `leave_off`, `put_out_heard`, `no_circle` |
 | #342 | used by | R8 + R18 + R20 + R21 + R28 + R31 + R33 | `leave_ends`, `only_takes_away`, `bearer_too` |
 | #343 | used by | R7″ + R18 + R20 + R21 + R31 + R33 | `left_alone_shows`, `left_out_hides`, `nobody_silenced_for_a_spare`, `no_less_than_the_doer` |
+| #344 | used by | R15 + R20 + R21 + R25 + R31 + R33 | `may_be_the_owner`, `word_opens`, `not_asking_saves_nothing`, `no_part_nothing` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
