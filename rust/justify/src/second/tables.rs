@@ -5544,3 +5544,42 @@ pub(super) fn what_counts() -> Check {
     }
     Ok(cases)
 }
+
+/// What wasn't said (#365). Somebody hands a thing over, lends it, lets its body be touched, leaves a thing lying, or keeps silent while another takes it. A condition was shown to the other, was only meant, was a custom that both know or that one knows, or there was none; and it failed or it didn't. The other did what was shown, or more.
+/// Three rules: whatever wasn't refused is granted; whatever was meant counts; and what was shown counts. May the other keep the thing, or go on?
+pub(super) fn unsaid() -> Check {
+    let mut cases = 0u64;
+    // something passes though its owner showed no act that lets it go; turns on what the other couldn't tell; a condition that both could tell is passed over
+    let mut faults = [[0u32; 3]; 3];
+    for act in 0..5u32 {
+        for condition in 0..5u32 {
+            for failed in [false, true] {
+                for more in [false, true] {
+                    if condition == 0 && failed {
+                        continue;
+                    }
+                    cases += 1;
+                    // given, lent, a touch agreed to: something was granted, as far as shown; left lying, or taken in silence: nothing was
+                    let granted = act < 3 && !more;
+                    // 0 none, 1 shown, 2 only meant, 3 a custom both know, 4 a custom the other doesn't know
+                    let both_could_tell = matches!(condition, 1 | 3);
+                    let right = granted && !(both_could_tell && failed);
+                    let as_meant = granted && !(condition > 0 && failed);
+                    let rules = [!(condition == 1 && failed), as_meant, right];
+                    for (f, r) in faults.iter_mut().zip(rules) {
+                        f[0] += u32::from(r && !granted);
+                        f[1] += u32::from(!r && granted && !both_could_tell);
+                        f[2] += u32::from(r && granted && both_could_tell && failed);
+                    }
+                }
+            }
+        }
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} {faults:?}");
+    }
+    if faults != [[56, 0, 3], [0, 6, 0], [0, 0, 0]] {
+        return fail("what wasn't said", faults);
+    }
+    Ok(cases)
+}

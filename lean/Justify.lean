@@ -24897,3 +24897,14 @@ theorem no_fault_left (lets shuts fault : Prop) (count : fault → lets ∨ shut
 theorem all_at_fault {Rule Harm : Type} (leaves : Rule → Harm → Prop) (fault : Rule → Prop) (count : ∀ r h, leaves r h → fault r) (too_many : ∀ r, ∃ h, leaves r h) : ∀ r, fault r := fun r => (too_many r).elim (count r)
 
 end AE.WhatCounts
+
+namespace AE.Unsaid
+
+/-- **As it was shown**: nothing passes that its owner didn't show it let go, nor against a condition that was shown and failed; and whatever was shown let go, with no such condition, passes. Then what somebody only meant doesn't come into it. -/
+theorem as_it_was_shown (let_go failed passes : Prop) (act : passes → let_go) (terms : passes → ¬ failed) (else_passes : let_go → ¬ failed → passes) (meant : Prop) : (passes ↔ let_go ∧ ¬ failed) ∧ ((passes ∧ meant) ∨ (passes ∧ ¬ meant) ↔ passes) :=
+  ⟨⟨fun p => ⟨act p, terms p⟩, fun h => else_passes h.1 h.2⟩, ⟨fun h => h.elim And.left And.left, fun p => (Classical.em meant).imp (⟨p, ·⟩) (⟨p, ·⟩)⟩⟩
+
+/-- **When a custom counts**: if a term holds between two exactly if each could tell that the other goes by it, a custom that only one of them knows is no term. -/
+theorem custom (one_knows other_knows term : Prop) (rule : term ↔ one_knows ∧ other_knows) (unknown : ¬ other_knows) : ¬ term := fun t => unknown (rule.1 t).2
+
+end AE.Unsaid
