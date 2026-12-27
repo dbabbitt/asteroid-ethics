@@ -997,7 +997,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #323 | used by | R1 + R25 + R33 + R38 + F1 + F3 | `one_never_taken`, `alike_so_none`, `a_mark_is_enough`, `seen_or_not` |
 | #324 | used by | R5 + R25 + R33 + R37 + F3 | `minimum_runs_out`, `newcomer_unmarks`, `marks_follow_use`, `only_unused_open`, `any_number_will_do` |
 | #325 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `need_alone_shuts`, `kind_alone_is_title`, `other_rules_mix`, `two_that_mix` |
-| #326 | used by | R5 + R7 + R7″ + R8 + R21 + R25 + R33 | `claim_takes_all`, `kept_back_still_owed`, `no_more_kept` |
+| #326 | used by | R5 + R7 + R7″ + R8 + R21 + R25 + R33 | `claim_takes_all`, `kept_back_still_owed`, `no_more_kept`, `begins_with_one_left`, `last_place_wrongs`, `last_place_still_owed`, `limit_never_more` |
 | #327 | used by | R14 + R20 + R25 + R33 + R39 + F3 | `no_chance_counts`, `heard_is_one_question`, `safe_for_nobody` |
 | #328 | used by | R15 + R25 + R33 + R39 + F3 | `some_time_it_breaks`, `beyond_the_longest`, `swap_secures_nothing` |
 | #329 | used by | R5 + R19 + R24 + R31 + R33 | `one_gives`, `somebody_has_two`, `idle_is_lawful` |

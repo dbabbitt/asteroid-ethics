@@ -253,6 +253,10 @@ impl World {
     fn harmed(&self, x: usize, p: usize) -> Option<usize> {
         self.guest[p].filter(|&g| g != x).or(self.owner[p].filter(|&o| o != x))
     }
+    /// Besides p, o has a place that no creditor is using. A creditor may begin on p only then (#326).
+    fn another(&self, o: usize, p: usize) -> bool {
+        (0..2).any(|q| q != p && self.owner[q] == Some(o) && self.guest[q].is_none())
+    }
     /// Do `e`: whom it wronged.
     fn act(&mut self, e: Ev) -> Option<usize> {
         let (doer, wronged) = match e {
@@ -271,7 +275,7 @@ impl World {
             }
             Ev::Meantime(x, _, true) => (x, None),
             Ev::Meantime(x, p, false) => (x, self.harmed(x, p)),
-            Ev::Answer(x, p) if self.owner[p].is_some_and(|o| o != x && self.owes[o][x] > 0) && self.guest[p].is_none_or(|g| g == x) => {
+            Ev::Answer(x, p) if self.owner[p].is_some_and(|o| o != x && self.owes[o][x] > 0 && (self.guest[p] == Some(x) || self.another(o, p))) && self.guest[p].is_none_or(|g| g == x) => {
                 let o = self.owner[p].unwrap();
                 self.owes[o][x] -= 1;
                 self.guest[p] = Some(x);
@@ -319,7 +323,9 @@ pub fn union_table() -> String {
     let evs = events();
     let find = |n: &str| evs.iter().find(|e| e.0 == n).unwrap().clone();
     let mut out = String::new();
-    for opening in [vec![], vec![find("uA0"), find("uB0"), find("uB0")]] {
+    let wronged_twice = vec![find("uA0"), find("uB0"), find("uB0")];
+    let with_both_places = [wronged_twice.clone(), vec![find("lA0"), find("uB0"), find("uB1")]].concat();
+    for opening in [vec![], wronged_twice, with_both_places] {
         let mut layer = vec![opening];
         for n in 0..3 {
             for h in &layer {
@@ -340,7 +346,8 @@ pub fn union_table() -> String {
 }
 
 /// The combined model over every state reachable in six events: title moves only by leaving and by the first use of an open place, a
-/// wrongdoer may be stopped at once, whoever acted rightly may not, a place nobody owns has no guest.
+/// wrongdoer may be stopped at once, whoever acted rightly may not, a place nobody owns has no guest, and a creditor that begins on a
+/// place leaves its debtor another.
 fn combined() -> Result<u64, String> {
     let evs = events();
     let mut seen = rustc_hash::FxHashSet::default();
@@ -364,6 +371,11 @@ fn combined() -> Result<u64, String> {
                     }
                     if t.owner[p].is_none() && t.guest[p].is_some() {
                         return Err(format!("a guest where nobody owns, after {name} from {w:?}"));
+                    }
+                }
+                if let Ev::Answer(x, p) = *e {
+                    if w.guest[p].is_none() && w.owner[p] == Some(1 - x) && wronged.is_none() && !t.another(1 - x, p) {
+                        return Err(format!("a debtor put out of its last place: {name} from {w:?}"));
                     }
                 }
                 if t.clone().act(Ev::Stop(1 - doer, doer)).is_none() != wronged.is_some() {
@@ -394,7 +406,7 @@ pub fn report() -> String {
         ("what is owed for an injury", "#119", injury),
         ("answers never exceed the wrong", "#114", answers),
         ("arbitration: when the victim can count on being whole", "#120", arbitration),
-        ("title, uses, claims, answers and force together", "#117", combined),
+        ("title, uses, claims, answers and force together", "#117, #326", combined),
     ];
     for (what, result, check) in checks {
         out += &match check() {

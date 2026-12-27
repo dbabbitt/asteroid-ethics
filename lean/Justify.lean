@@ -13700,6 +13700,68 @@ def verdicts (s : St Nat Nat) : List (Ev Nat Nat) → List (Option Nat)
 
 theorem story_told : verdicts start story = [none, none, some 1, none, some 1, none, some 1, none, none, none, none] := by decide
 
+/-! ### The debtor's last place, in the combined model (#326)
+
+A claim in goods leaves the debtor what it needs so as to live and be heard. Here that is a place that is its own and that no creditor is using. So a creditor may *begin* on a debtor's place only if the debtor has another such one; else its use is a use like any other, and wrongs whoever has the place. It is a layer over the model above: what it makes of a history is a history (`lawful`), so all that holds after every history holds here too. -/
+
+/-- Besides `p`, the debtor `o` has a place among these that no creditor is using. -/
+def another (places : List P) (s : St R P) (o : R) (p : P) : Bool := places.any fun q => decide (q ≠ p ∧ s.owner q = some o ∧ s.turn q = none)
+
+/-- An answer that would begin on the debtor's last place isn't one: it is a use in one's own right. -/
+def kept (places : List P) (s : St R P) : Ev R P → Ev R P
+  | .answer x p => match s.owner p with
+    | some o => if s.turn p = some x ∨ another places s o p = true then .answer x p else .use x p
+    | none => .answer x p
+  | e => e
+
+/-- A history with every such answer read as the use it is. -/
+def lawful (places : List P) : List (Ev R P) → List (Ev R P)
+  | [] => []
+  | e :: h => kept places (st (lawful places h)) e :: lawful places h
+
+/-- **A creditor that begins on a debtor's place leaves it another that it may use.** -/
+theorem begins_with_one_left (places : List P) (s : St R P) (x o : R) (p : P) (own : s.owner p = some o) (new : s.turn p ≠ some x)
+    (answers : pays s (kept places s (.answer x p)) x o = 1) :
+    ∃ q ∈ places, q ≠ p ∧ (step s (kept places s (.answer x p))).owner q = some o ∧ (step s (kept places s (.answer x p))).turn q = none := by
+  by_cases a : another places s o p = true
+  · have k : kept places s (.answer x p) = .answer x p := by simp [kept, own, a]
+    rw [k] at answers ⊢
+    have d : debtor s x p = some o := by
+      by_cases d : debtor s x p = some o
+      · exact d
+      · simp [pays, d] at answers
+    obtain ⟨q, m, c⟩ := List.any_eq_true.mp a
+    obtain ⟨ne, oq, tq⟩ := of_decide_eq_true c
+    refine ⟨q, m, ne, by simp [step, d, oq], ?_⟩
+    simp only [step, d]
+    split <;> simp [tq, ne]
+  · have k : kept places s (.answer x p) = .use x p := by simp [kept, own, new, a]
+    rw [k] at answers
+    simp [pays] at answers
+
+/-- **To begin on its last place wrongs somebody**, whatever is owed: the debtor, or another creditor that uses it already. -/
+theorem last_place_wrongs (places : List P) (s : St R P) (x o : R) (p : P) (own : s.owner p = some o) (other : o ≠ x) (new : s.turn p ≠ some x)
+    (last : another places s o p = false) : (wrongs s (kept places s (.answer x p))).isSome = true := by
+  have k : kept places s (.answer x p) = .use x p := by simp [kept, own, new, last]
+  rw [k]
+  simp only [wrongs, victim]
+  cases t : s.turn p with
+  | none => simp [own, other]
+  | some z =>
+    have : z ≠ x := fun e => new (by rw [t, e])
+    simp [this]
+
+/-- And what is owed to it stays owed. -/
+theorem last_place_still_owed (places : List P) (s : St R P) (x o : R) (p : P) (own : s.owner p = some o) (new : s.turn p ≠ some x)
+    (last : another places s o p = false) : s.due x o ≤ (step s (kept places s (.answer x p))).due x o := by
+  have k : kept places s (.answer x p) = .use x p := by simp [kept, own, new, last]
+  rw [k]
+  simp only [step, pays]
+  omega
+
+/-- What was found of the model above holds here: answers still never exceed the wrongs. -/
+theorem limit_never_more (places : List P) (v x : R) (h : List (Ev R P)) : answered v x (lawful places h) ≤ wronged v x (lawful places h) := never_more v x _
+
 end AE.Union
 
 /-! ## Necessity adopted, with doubt (#118)
