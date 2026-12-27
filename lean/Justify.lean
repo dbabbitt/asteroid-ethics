@@ -23965,3 +23965,29 @@ theorem any_number_will_do (few many : Nat) (some_ : 0 < few) (more : few < many
   ⟨fun has h => by omega, ⟨many, by omega⟩⟩
 
 end AE.MarkedMinimum
+
+namespace AE.OneMeasure
+
+/-- `tells k a b`: the loss of kind `k` (`true`: a use, `false`: a chance) that one with need `a` would have tells against a taking by one with need `b`. Let a rule go by need alone, so that the kind makes no difference, and let whoever uses the last it has keep it even from one that needs it as much. Then of two that need an unused thing as much as that neither may have it. -/
+theorem need_alone_shuts {N : Type} (tells : Bool → N → N → Prop) (last : N) (by_need : ∀ a b, tells true a b ↔ tells false a b) (kept : tells true last last) :
+    tells false last last := (by_need last last).1 kept
+
+/-- Let a rule go by the kind alone. If the last use counts, every use does. And if one of two may always have an unused thing, no lost chance counts. That is title. -/
+theorem kind_alone_is_title {N : Type} (tells : Bool → N → N → Prop) (last : N) (by_kind : ∀ k a b c d, tells k a b → tells k c d) (kept : tells true last last)
+    (never_shut : ∀ a b, ¬ (tells false a b ∧ tells false b a)) : (∀ a b, tells true a b) ∧ ∀ a b, ¬ tells false a b :=
+  ⟨fun a b => by_kind _ _ _ a b kept, fun a b t => never_shut a b ⟨t, by_kind _ _ _ b a t⟩⟩
+
+/-- So a rule that keeps the last use, never shuts an unused thing to both, and isn't title goes by need in one place and not in another: it goes neither by need alone nor by the kind alone. -/
+theorem other_rules_mix {N : Type} (tells : Bool → N → N → Prop) (last : N) (kept : tells true last last) (never_shut : ∀ a b, ¬ (tells false a b ∧ tells false b a))
+    (not_title : ¬ ((∀ a b, tells true a b) ∧ ∀ a b, ¬ tells false a b)) : (¬ ∀ a b, tells true a b ↔ tells false a b) ∧ ¬ ∀ k a b c d, tells k a b → tells k c d :=
+  ⟨fun by_need => never_shut last last ⟨need_alone_shuts tells last by_need kept, need_alone_shuts tells last by_need kept⟩,
+    fun by_kind => not_title (kind_alone_is_title tells last by_kind kept never_shut)⟩
+
+/-- Title with a limit, and need first until somebody has begun: both keep the last use and never shut an unused thing to both, and neither is title. (Need here is had, `true`, or not.) -/
+theorem two_that_mix : ∃ limit need_first : Bool → Bool → Bool → Prop, (∀ r, r = limit ∨ r = need_first → (∀ b, r true true b) ∧ (∀ a b, ¬ (r false a b ∧ r false b a))) ∧
+    ¬ limit true false false ∧ need_first false true false :=
+  ⟨fun k a _ => k = true ∧ a = true, fun k a b => k = true ∨ (a = true ∧ b = false), fun r h => by
+    rcases h with h | h <;> subst h <;> constructor <;> intro a <;> cases a <;> try decide
+    all_goals intro b; cases b <;> decide, by decide, by decide⟩
+
+end AE.OneMeasure

@@ -190,6 +190,7 @@ results proved in Lean, written a second time and tested over small cases
   why finish there                                 #322        holds in all 512 cases
   only the last one                                #323        holds in all 5370 cases
   a minimum with a mark                            #324        holds in all 32783 cases
+  one measure for a loss                           #325        holds in all 262144 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

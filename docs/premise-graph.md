@@ -319,6 +319,7 @@ on its own line.
 | Why finish there? (#322) | R14, R15, R25, R33, R37, F3 |
 | Only the last one? (#323) | argumentative justification, universality, closure, use, R3, R12, R19, R25, R33, R38, F1, F3, F4 |
 | A minimum with a mark (#324) | R5, R25, R33, R37, F3 |
+| One measure for a loss (#325) | R14, R20, R25, R33, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -672,6 +673,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #322 | result | Why finish there? |
 | #323 | result | Only the last one? |
 | #324 | result | A minimum with a mark |
+| #325 | result | One measure for a loss |
 
 ## The dependencies
 
@@ -975,6 +977,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #322 | used by | R14 + R15 + R25 + R33 + R37 + F3 | `some_loss_counts`, `use_and_want_shut`, `unsure_is_use`, `claimant_never_rests` |
 | #323 | used by | R1 + R25 + R33 + R38 + F1 + F3 | `one_never_taken`, `alike_so_none`, `a_mark_is_enough`, `seen_or_not` |
 | #324 | used by | R5 + R25 + R33 + R37 + F3 | `minimum_runs_out`, `newcomer_unmarks`, `marks_follow_use`, `only_unused_open`, `any_number_will_do` |
+| #325 | used by | R14 + R20 + R25 + R33 + F3 | `need_alone_shuts`, `kind_alone_is_title`, `other_rules_mix`, `two_that_mix` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

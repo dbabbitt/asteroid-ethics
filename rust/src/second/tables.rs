@@ -2971,3 +2971,36 @@ pub(super) fn a_marked_minimum() -> Check {
     }
     Ok(cases)
 }
+
+/// One measure for a loss (#325). Somebody would have a thing that another wants, or uses. The other then loses a chance, or a use, and so may the first if it is refused. Each may need the thing little, much, or as the last it has. A rule says for every kind of loss, and for how much either needs the thing, whether the loss tells against the taking.
+/// *Asked of every rule:* may one of two that want an unused thing always have it; and does whoever uses the last thing it has keep it, whoever else needs it? *Checked of those that pass:* a rule that goes by the need alone isn't among them, and one that goes by the kind alone is title.
+/// *Counted:* the rules; those that pass; and those of them that go by one measure.
+pub(super) fn one_measure() -> Check {
+    const NEEDS: usize = 3;
+    const LAST: usize = NEEDS - 1;
+    let bit = |kind: usize, loser: usize, taker: usize| 1u32 << (kind * NEEDS * NEEDS + loser * NEEDS + taker);
+    let (use_, chance) = (0, 1);
+    let one_kind = (1u32 << (NEEDS * NEEDS)) - 1;
+    let title = one_kind;
+    let (mut cases, mut pass, mut one) = (0u64, 0u32, 0u32);
+    for rule in 0..1u32 << (2 * NEEDS * NEEDS) {
+        cases += 1;
+        let tells = |kind, loser, taker| rule & bit(kind, loser, taker) > 0;
+        let never_shut = (0..NEEDS).all(|a| (0..NEEDS).all(|b| !(tells(chance, a, b) && tells(chance, b, a))));
+        let last_is_kept = (0..NEEDS).all(|taker| tells(use_, LAST, taker));
+        if !(never_shut && last_is_kept) {
+            continue;
+        }
+        pass += 1;
+        let by_need = rule & one_kind == rule >> (NEEDS * NEEDS);
+        let by_kind = [rule & one_kind, rule >> (NEEDS * NEEDS)].iter().all(|&k| k == 0 || k == one_kind);
+        if by_need || by_kind != (rule == title) {
+            return fail("one measure is title", rule);
+        }
+        one += u32::from(by_kind);
+    }
+    if (cases, pass, one) != (262144, 1728, 1) {
+        return fail("counts", (cases, pass, one));
+    }
+    Ok(cases)
+}
