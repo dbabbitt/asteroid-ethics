@@ -358,8 +358,8 @@ fn let_go_when_shown() {
     use ae::ctx::bit;
     use ae::params::Showing;
     use ae::state::wrong;
-    for (showing, again) in [(Showing::Open, false), (Showing::Feigned, true)] {
-        let p = Params { classes: 1, showing, ..Params::default() };
+    for (showing, again, disguise) in [(Showing::Open, false, Disguise::Off), (Showing::Feigned, true, Disguise::Off), (Showing::Open, false, Disguise::Author)] {
+        let p = Params { classes: 1, showing, disguise, ..Params::default() };
         check(p, 3);
         let ctx = Ctx::new(p);
         let d = bit(ctx.d_unit(0));
@@ -382,7 +382,8 @@ fn let_go_when_shown() {
             }
         }
         assert_eq!(free > 0, !again);
-        assert_eq!(lost_twice, again);
+        // (one disguised item can destroy every unit at once, before anybody is held)
+        assert!(disguise != Disguise::Off || lost_twice == again);
     }
 }
 
@@ -434,4 +435,34 @@ fn held_functional_units() {
             assert_eq!(again > 0, showing == Showing::Feigned, "{again}");
         }
     }
+}
+
+/// Whoever takes over a unit by a disguised item seized a body, and is held as one that attacked a life (premises.md #31, #166, #169): what
+/// it did is undone, and it stays held until somebody that may pardons it or it shows that it is over.
+#[test]
+fn deceivers_are_held() {
+    use ae::ctx::bit;
+    use ae::state::{flag, wrong};
+    let ctx = Ctx::new(Params { disguise: Disguise::Author, classes: 1, ..Params::default() });
+    let d = bit(ctx.d_unit(0));
+    let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+    let (mut held, mut freed) = (0, 0);
+    for rnd in 0..3 {
+        let mut next = FxHashMap::default();
+        for st in &layer {
+            for s in enforce_options_at(&ctx, st, rnd) {
+                if st.hacked[0] != 0 && s.hacked[0] == 0 && st.wrong[0] == wrong::LIFE {
+                    if s.revealed & s.disabled & d != 0 {
+                        held += 1;
+                    } else {
+                        freed += 1;
+                        assert!(s.disarmed & d != 0 || s.flags & flag::PARDONED != 0, "{s:?}");
+                    }
+                }
+            }
+            step(&ctx, st, rnd, &mut next);
+        }
+        layer = next.into_keys().collect();
+    }
+    assert!(held > 0 && freed > 0, "held {held}, freed {freed}");
 }

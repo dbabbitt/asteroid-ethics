@@ -117,7 +117,7 @@ impl Outcome {
                 Success::ResistedSeizure => "SUCCESS: D disabled while resisting the seizure, 0 F lost".into(),
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
                 Success::Surcharged => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
-                Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
+                Success::Restored => "SUCCESS: what D did by a disguise was undone, and D let off, 0 F lost".into(),
                 Success::Returned => "SUCCESS: D imposed a burden and got it back, 0 F lost".into(),
                 Success::Held => format!("SUCCESS: D held for a kill, {l} F lost"),
                 Success::HeldForLife => format!("SUCCESS: D held for an attack on a life, {l} F lost"),

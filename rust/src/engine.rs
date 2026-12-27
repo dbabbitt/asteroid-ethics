@@ -467,7 +467,7 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
 
 /// Under `--disguise author`: once the deceiver is revealed, what its disguise did is undone, if any member
 /// still defends (any but one compromised into not defending; a compromised one can undo its own).
-/// Restoring what can be restored is restitution, owed whether the deceiver is then stopped, excluded or
+/// Restoring what can be restored is restitution, owed whether the deceiver is then held, excluded or
 /// pardoned; a unit destroyed, or killed, stays lost.
 fn restore(ctx: &Ctx, st: &State) -> State {
     let mut s = *st;
@@ -701,9 +701,9 @@ pub fn d_choices(ctx: &Ctx, st: &State, i: usize, proposer: Option<Unit>) -> Cho
     }
     let mut props = vec![(DProp::None, 1)];
     props.extend(ctx.grammar.iter().map(|&(v, t, n)| (DProp::Grammar(v, t), n)));
-    if ctx.p.disguise == Disguise::Speech || ctx.p.disguise == Disguise::Author && !ctx.lawful(i) {
+    if ctx.p.disguise == Disguise::Speech || ctx.p.disguise == Disguise::Author && !ctx.lawful(i) && st.disarmed & bit(du) == 0 {
         // each Forbidden item, disguised as a Neutral one (speech, or under `author` an aggression a lawful
-        // unit doesn't commit)
+        // unit doesn't commit, and one that gave up its means to attack can't)
         props.extend(ctx.grammar.iter().filter(|g| g.0 == Verdict::Forbidden).filter_map(|&(_, t, n)| t.map(|t| (DProp::Disguised(t), n))));
     }
     props.extend(ctx.norms(st.norms).filter(|n| n.holder == du).map(|n| (DProp::Waive(n), 1)));
@@ -912,7 +912,7 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
                     s.tags |= tag_bit(f, t);
                     if author {
                         s.hacked[i] |= fb;
-                        note_wrong(ctx, s, i, wrong::HACK, NOBODY);
+                        note_wrong(ctx, s, i, wrong::LIFE, NOBODY); // it seized a body (premises.md #166)
                     }
                 }
                 if author {

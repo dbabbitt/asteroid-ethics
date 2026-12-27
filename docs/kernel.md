@@ -344,7 +344,7 @@ A scenario **fails** if its end state shows any of:
 
 Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
 seized, pardoned, excluded, stopped before it could kill, disabled while
-resisting the seizure, given its burden back, disabled for a disguise and the
+resisting the seizure, given its burden back, let off after its disguise was undone and the
 units it compromised restored (`--disguise author`), held for a kill, let go once it was seen to be safe. A lawful unit
 killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
 
@@ -851,7 +851,9 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
     authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
     counts as the D's kill, and the D is held. Any other compromise is undone as soon as some
-    member still defends, and the D is disabled for the round. A lawful unit doesn't disguise. Failures
+    member still defends, and the D is held as one that attacked a life: its item took over another's body, and
+    nobody can see where that would have stopped (premises.md #166). It is let go once it shows that it is over, or is
+    pardoned. A lawful unit doesn't disguise. Failures
     fall to 13.44% at h=3 ("disguise is aggression").
 
   Every failure left under `author` is an F1 survival: the disguise destroyed every member, or turned off
@@ -1251,8 +1253,9 @@ switches; burdens; and proof without a shared record, which already has a model 
 - *An imposed burden* was returned "in kind", by disabling. The burden itself goes back now (§9.3).
 - *The debtor's limit* (#326) wasn't in the combined model of wrongs. It is now: a creditor may not begin on its debtor's last free place
   (`ae justify wrongs`, `lean/union_table.txt`).
-- *A deceiver* (`--disguise author`) is still disabled for a round though what it did is undone at once. By the same reasoning that is force
-  after the act, unless the disguise may be only paused (#169). Open.
+- *A deceiver* (`--disguise author`) was disabled for one round though what it did was undone at once. That fits neither case: too much if the
+  act is over, and too little if it may only be paused. It is held now (#166, #169), unlike one that imposed a burden, which hands over a thing
+  and takes over nobody's body. No share of failures changed.
 
 ## 10. Relation to argumentation ethics
 
