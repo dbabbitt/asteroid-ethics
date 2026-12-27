@@ -24336,3 +24336,41 @@ theorem limit_is_silent {Act : Type} (doer other : Act → Prop) (either : ∀ a
   fun ⟨a, d, o⟩ => (either a).elim d o
 
 end AE.LastLoaf
+
+namespace AE.Walled
+
+variable {Place : Type}
+
+/-- What can be come to from a place by steps over what one may cross. -/
+inductive reach (next : Place → Place → Prop) (may : Place → Prop) (start : Place) : Place → Prop
+  | here : reach next may start start
+  | step {a b : Place} : reach next may start a → next a b → may b → reach next may start b
+
+/-- If one may cross nothing that borders on where one is, one gets nowhere. -/
+theorem shut_in (next : Place → Place → Prop) (may : Place → Prop) (start : Place) (wall : ∀ b, next start b → ¬ may b) : ∀ p, reach next may start p → p = start := by
+  intro p h
+  induction h with
+  | here => rfl
+  | step _ n m ih => subst ih; exact (wall _ n m).elim
+
+/-- Whoever may cross more gets as far at least. -/
+theorem more_ways (next : Place → Place → Prop) (few many : Place → Prop) (start : Place) (all : ∀ p, few p → many p) : ∀ p, reach next few start p → reach next many start p := by
+  intro p h
+  induction h with
+  | here => exact .here
+  | step _ n m ih => exact .step ih n (all _ m)
+
+/-- If the way one came by stays open to one, one can always go back to where one came from, whoever has the land since. -/
+theorem way_back (next : Place → Place → Prop) (both : ∀ a b, next a b → next b a) (came now : Place → Prop) (origin : Place) (first : came origin) (kept : ∀ p, came p → now p) :
+    ∀ p, reach next came origin p → came p ∧ reach next now p origin := by
+  have join : ∀ a b, reach next now a b → ∀ c, next c a → now a → reach next now c b := by
+    intro a b h
+    induction h with
+    | here => intro c n m; exact .step .here n m
+    | step _ n m ih => intro c n' m'; exact .step (ih c n' m') n m
+  intro p h
+  induction h with
+  | here => exact ⟨first, .here⟩
+  | step _ n m ih => exact ⟨m, join _ _ ih.2 _ (both _ _ n) (kept _ ih.1)⟩
+
+end AE.Walled

@@ -199,6 +199,7 @@ results proved in Lean, written a second time and tested over small cases
   old news                                         #335        holds in all 4289293 cases
   old clearances                                   #336        holds in all 15985 cases
   the last loaf                                    #337        holds in all 300 cases
+  walls and debts                                  #338        holds in all 3585000 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

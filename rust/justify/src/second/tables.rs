@@ -3803,3 +3803,102 @@ pub(super) fn last_loaf() -> Check {
     }
     Ok(cases)
 }
+
+/// #338: #329 with walls, debts and land that fails. Four places in a ring and a gate outside at the first; one lives as long as it has a
+/// place that hasn't failed. In two seasons two others do whatever they may, and one of them may be a creditor.
+pub(super) fn walled() -> Check {
+    const N: usize = 4;
+    const OPEN: u8 = 3;
+    // may the first (0) come to a place, from where it is (N is the gate)?
+    let reach = |own: &[u8; N], at: usize, trail: u8, ways: usize| -> [bool; N] {
+        let may = |p: usize| own[p] == OPEN || own[p] == 0 || ways == 1 && trail >> p & 1 == 1 || ways == 2;
+        let mut got = [false; N + 1];
+        got[at] = true;
+        for _ in 0..=N {
+            for p in 0..N {
+                let near = got[(p + 1) % N] || got[(p + N - 1) % N] || p == 0 && got[N];
+                got[p] |= near && may(p);
+            }
+            got[N] |= got[0];
+        }
+        std::array::from_fn(|p| got[p])
+    };
+    // counted by: how one may cross others' land (not, where one walked before, anywhere); settled or newly come
+    let mut dies = [[0u32; 2]; 3];
+    let mut beside_open = [[0u32; 2]; 3];
+    let (mut cases, mut debt_unlimited, mut debt_and_loss) = (0u64, 0u32, 0u32);
+    for code in 0..256usize {
+        let start: [u8; N] = std::array::from_fn(|p| (code >> (2 * p) & 3) as u8);
+        let mine: Vec<usize> = (0..N).filter(|&p| start[p] == 0).collect();
+        let settled = !mine.is_empty();
+        let at = mine.first().copied().unwrap_or(N);
+        let trail = (0..N).filter(|&p| settled && p <= at).fold(0u8, |m, p| m | 1 << p); // it came by the gate, along the ring
+        for (ways, fails, debt, limit) in (0..36).map(|i| (i % 3, i / 3 % 2 == 1, i / 6 % 3, i / 18 == 1)) {
+            if debt == 0 && !limit || debt > 0 && !settled {
+                continue; // without a debt the limit says nothing; whoever has nothing has nothing to take
+            }
+            let mut runs = vec![(start, at, true)];
+            for season in 0..2 {
+                let mut after = vec![];
+                for &(own, at, alive) in &runs {
+                    let mut own = own;
+                    if season == 0 {
+                        // the creditor takes what it may, the place one stands on last
+                        for _ in 0..debt {
+                            let have: Vec<usize> = (0..N).filter(|&p| own[p] == 0).collect();
+                            if have.len() > usize::from(limit) {
+                                own[*have.last().unwrap()] = 1;
+                            }
+                        }
+                    }
+                    let failed = |p: usize| fails && season == 1 && p == at;
+                    for one in 0..=N {
+                        for two in 0..=N {
+                            let mut g = own;
+                            for (who, take) in [(1u8, one), (2, two)] {
+                                if take < N && g[take] == OPEN {
+                                    g[take] = who;
+                                }
+                            }
+                            let (mut now, mut lives) = (at, alive);
+                            if alive && !(0..N).any(|p| g[p] == 0 && !failed(p)) {
+                                let can = reach(&g, at, trail, ways);
+                                match (0..N).find(|&p| g[p] == OPEN && can[p] && !failed(p)) {
+                                    Some(p) => (g[p], now) = (0, p),
+                                    None => lives = false,
+                                }
+                            }
+                            after.push((g, now, lives));
+                        }
+                    }
+                }
+                runs = after;
+            }
+            for (own, _, lives) in runs {
+                cases += 1;
+                if lives {
+                    continue;
+                }
+                let who = usize::from(!settled);
+                if settled && !fails && (debt == 0 || limit) {
+                    return fail("whoever has a place and keeps it lives, walls or debts", (start, ways, debt));
+                }
+                if debt == 0 {
+                    dies[ways][who] += 1;
+                    beside_open[ways][who] += u32::from((0..N).any(|p| own[p] == OPEN));
+                } else if !fails {
+                    debt_unlimited += 1;
+                } else if limit && mine.len() >= 2 {
+                    debt_and_loss += 1;
+                }
+            }
+        }
+    }
+    if (0..2).any(|w| !(dies[2][w] <= dies[1][w] && dies[1][w] <= dies[0][w])) {
+        return fail("more ways, no more deaths", dies);
+    }
+    if (cases, dies, beside_open, debt_unlimited, debt_and_loss) != (3585000, [[50040, 87966], [44538, 87966], [42704, 62420]], [[7336, 31142], [1834, 31142], [0, 0]], 283450, 178304) {
+        return fail("counts", (cases, dies, beside_open, debt_unlimited, debt_and_loss));
+    }
+    Ok(cases)
+}
