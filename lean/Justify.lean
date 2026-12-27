@@ -23921,3 +23921,22 @@ theorem claimant_never_rests (has : Nat → Bool) (goes_over : ∀ t, has (t + 1
   · rw [goes_over]; cases has t <;> decide
 
 end AE.FinishThere
+
+namespace AE.OnlyTheLast
+
+/-- Others may do together whatever each may do. If something that serves is to be left whichever lawful takings happen, then there is one that serves and that nobody may take. -/
+theorem one_never_taken {T : Type} (serves may : T → Prop) (left : ∀ took : T → Prop, (∀ t, took t → may t) → ∃ t, serves t ∧ ¬ took t) : ∃ t, serves t ∧ ¬ may t := left may fun _ m => m
+
+/-- And if the rule treats alike all that serve, then none of them may be taken: no "this one can be spared, since there are others". The things may be ten rooms, or the bread of every day to come. -/
+theorem alike_so_none {T : Type} (serves may : T → Prop) (left : ∀ took : T → Prop, (∀ t, took t → may t) → ∃ t, serves t ∧ ¬ took t)
+    (alike : ∀ t u, serves t → serves u → may t → may u) : ∀ t, serves t → ¬ may t := fun t s m =>
+  let ⟨u, su, n⟩ := one_never_taken serves may left; n (alike t u s su m)
+
+/-- The way out: mark one that nobody may take, and all the others may be open. -/
+theorem a_mark_is_enough {T : Type} (serves may : T → Prop) (marked : T) (s : serves marked) (kept : ¬ may marked) :
+    ∀ took : T → Prop, (∀ t, took t → may t) → ∃ t, serves t ∧ ¬ took t := fun _ lawful => ⟨marked, s, fun k => kept (lawful marked k)⟩
+
+/-- "Take one while another is left" works for takers that come one at a time and see what is left. For two that can't see each other it leaves nothing. -/
+theorem seen_or_not (have_ : Nat) (another : 2 ≤ have_) : 1 ≤ have_ - 1 ∧ (have_ = 2 → have_ - 1 - 1 = 0) := by omega
+
+end AE.OnlyTheLast

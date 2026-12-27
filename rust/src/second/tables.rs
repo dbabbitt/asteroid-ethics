@@ -2883,3 +2883,42 @@ pub(super) fn why_finish_there() -> Check {
     }
     Ok(cases)
 }
+
+/// Only the last one? (#323) One robot has some things, and can speak as long as one that serves is left to it. A rule says of each whether others may take it. Others may do at once whatever each may do.
+/// *Asked of every rule for up to six things, whichever of them serve:* is something that serves left, whichever of the lawful takings happen together? *Checked:* that is so exactly if one that serves may never be taken; and a rule that treats alike those that serve then leaves every one of them alone. *Asked of "take one if another is left":* takers come in groups that can't see one another. *Counted:* the cases; the rules that leave something; those of them that treat alike; and the starts from which groups leave nothing.
+pub(super) fn only_the_last_one() -> Check {
+    let (mut cases, mut leaves, mut alike_too, mut stripped) = (0u64, 0u32, 0u32, 0u32);
+    for n in 1..=6u32 {
+        for serves in 1..1u32 << n {
+            for may in 0..1u32 << n {
+                cases += 1;
+                let left = (0..1u32 << n).filter(|took| took & !may == 0).all(|took| serves & !took > 0);
+                if left != (serves & !may > 0) {
+                    return fail("one that may never be taken", (n, serves, may));
+                }
+                let alike = serves & may == 0 || serves & may == serves;
+                if left && alike && serves & may > 0 {
+                    return fail("alike, so none", (n, serves, may));
+                }
+                leaves += u32::from(left);
+                alike_too += u32::from(left && alike);
+            }
+        }
+        // each of a group sees the same things and takes one of its own while another is left
+        for group in 1..=6u32 {
+            cases += 1;
+            let mut have = n;
+            while have > 1 {
+                have -= group.min(have);
+            }
+            if group == 1 && have == 0 {
+                return fail("one at a time leaves the last", n);
+            }
+            stripped += u32::from(have == 0);
+        }
+    }
+    if (cases, leaves, alike_too, stripped) != (5370, 4368, 966, 20) {
+        return fail("counts", (cases, leaves, alike_too, stripped));
+    }
+    Ok(cases)
+}

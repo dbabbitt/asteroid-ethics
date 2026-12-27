@@ -346,6 +346,7 @@ digraph premises {
   "#320" [fillcolor="#dddddd", color="#555555", label=<<b>#320</b><br/>As many as possible>];
   "#321" [fillcolor="#dddddd", color="#555555", label=<<b>#321</b><br/>Weighed or not>];
   "#322" [fillcolor="#dddddd", color="#555555", label=<<b>#322</b><br/>Why finish there?>];
+  "#323" [fillcolor="#dddddd", color="#555555", label=<<b>#323</b><br/>Only the last one?>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2237,6 +2238,14 @@ digraph premises {
   "R37" -> j293 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j293 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j293 -> "#322" [color="#2b62b5", penwidth=1.3];
+  j294 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R1" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R38" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F3" -> j294 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j294 -> "#323" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
