@@ -348,6 +348,7 @@ on its own line.
 | Whose ward (#351) | R8, R9, R15, R20, R25, R31 |
 | Things in one table (#352) | R5, R7″, R18, R20, R21, R25, R31, R33 |
 | The layers in pairs (#353) | R5, R7″, R18, R19, R21, R25, R33 |
+| Rivals switched on (#354) | R7″, R15, R18, R20, R21, R25, R28, R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -731,6 +732,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #351 | result | Whose ward |
 | #352 | result | Things in one table |
 | #353 | result | The layers in pairs |
+| #354 | result | Rivals switched on |
 
 ## The dependencies
 
@@ -1063,6 +1065,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #351 | used by | R8 + R9 + R15 + R20 + R25 + R31 | `both_words`, `claim_carries`, `surely_not` |
 | #352 | used by | R5 + R7″ + R18 + R20 + R21 + R25 + R31 + R33 | `claim_and_hand` |
 | #353 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `never_lowered`, `has_another`, `opens_again`, `all_limits_kept` |
+| #354 | used by | R7″ + R15 + R18 + R20 + R21 + R25 + R28 + R31 + R33 | `something_has_to_go` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

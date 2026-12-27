@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#353; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#354; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 //!
 //! - `goods.rs`: whose a thing is, what a use needs, when it is over, and what a ledger can show;
@@ -7,7 +7,8 @@
 //! - `bodies.rs`: who counts, drones and their guardians, and whoever can't be asked;
 //! - `force.rs`: defence, holding, danger, threats, and what is owed after a wrong;
 //! - `arguing.rs`: what a claim is open to, what a norm must be like, rival norms side by side;
-//! - `tables.rs`: the joint checks: many rules put on the same situations, looking for two that disagree.
+//! - `tables.rs`: the joint checks: many rules put on the same situations, looking for two that disagree;
+//! - `variants.rs`: rivals of our choices, switched on in the two tables.
 
 mod goods;
 mod need;
@@ -15,8 +16,9 @@ mod bodies;
 mod force;
 mod arguing;
 mod tables;
+mod variants;
 
-use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*};
+use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, variants::*};
 use rustc_hash::FxHashSet;
 
 type Check = Result<u64, String>;
@@ -35,7 +37,7 @@ fn fail<T: std::fmt::Debug>(what: &str, case: T) -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 214] = [
+    let checks: [(&str, &str, fn() -> Check); 215] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -250,6 +252,7 @@ pub fn report() -> String {
         ("whose ward", "#351", whose_ward),
         ("things in one table", "#352", things_in_one_table),
         ("the layers in pairs", "#353", layers_in_pairs),
+        ("rivals switched on", "#354", variants),
     ];
     for (what, result, check) in checks {
         out += &match check() {

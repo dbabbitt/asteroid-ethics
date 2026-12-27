@@ -24752,3 +24752,12 @@ theorem all_limits_kept (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : Cove
     rwa [Nat.sub_sub] at this
 
 end AE.Full
+
+namespace AE.Variants
+
+/-- **Something has to go**: let every case have a rule that speaks of it, and all that speak say what the one verdict says. Then a rival that gives another verdict anywhere contradicts a rule there. -/
+theorem something_has_to_go {Case Rule : Type} (speaks : Rule → Case → Prop) (says : Rule → Case → Bool) (ours rival : Case → Bool)
+    (some_rule : ∀ c, ∃ r, speaks r c) (one : ∀ r c, speaks r c → says r c = ours c) (c : Case) (ne : rival c ≠ ours c) : ∃ r, speaks r c ∧ says r c ≠ rival c :=
+  let ⟨r, s⟩ := some_rule c; ⟨r, s, fun e => ne (e.symm.trans (one r c s))⟩
+
+end AE.Variants

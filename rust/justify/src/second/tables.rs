@@ -968,7 +968,7 @@ pub(super) fn one_rule(f: &Facts) -> bool {
 }
 
 /// Facts that go together, and are asked of such a case.
-fn fits(f: &Facts) -> bool {
+pub(super) fn fits(f: &Facts) -> bool {
     let Facts { on, guards, why, is, doing, stake, may_die, dies, worse, .. } = *f;
     let at = why == 1;
     !((guards && on != 1)
@@ -4776,27 +4776,27 @@ pub(super) fn whose_ward() -> Check {
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Thing {
     /// whose it is: 0 nobody's, 1 its holder's, 2 the asker's, 3 a third's, 4 nobody can tell
-    whose: u8,
+    pub(super) whose: u8,
     /// how its holder has it: 0 nobody has it in hand, 1 in its own right, or in good faith on old land, 2 by its own wrong, 3 in good faith from one that did wrong, 4 lent, and the leave is over, 5 a gift from one that owes the asker
-    how: u8,
+    pub(super) how: u8,
     /// 0 what is used up, a loaf; 1 a place; 2 a part that its holder argues with
-    kind: u8,
+    pub(super) kind: u8,
     /// 0 to use it so that nothing is spoiled and one gives way; 1 to have it; 2 to keep it for its owner
-    act: u8,
+    pub(super) act: u8,
     /// what the holder, or who gave it to the holder, owes the asker: 0 nothing, 1 for a wrong, 2 for a wrong by which the asker is in want now
-    debt: u8,
+    pub(super) debt: u8,
     /// it is its holder's last of the kind (of a part: it gave up its own for it); and, of a gift, it was its giver's last
-    last: bool,
-    givers_last: bool,
+    pub(super) last: bool,
+    pub(super) givers_last: bool,
     /// whoever it is asked for, the asker or its owner, can't live or be heard without it
-    want: bool,
+    pub(super) want: bool,
     /// it would be gone before its owner could have it
-    spoils: bool,
+    pub(super) spoils: bool,
     /// its holder is using it just now
-    busy: bool,
+    pub(super) busy: bool,
 }
 
-fn thing_fits(t: &Thing) -> bool {
+pub(super) fn thing_fits(t: &Thing) -> bool {
     let hows: &[u8] = [&[0][..], &[1, 5], &[0, 2, 3, 4], &[0, 2, 3], &[0, 1]][t.whose as usize];
     hows.contains(&t.how)
         && (t.how > 0 || !(t.last || t.busy || t.kind == 2))
@@ -4811,7 +4811,7 @@ fn thing_fits(t: &Thing) -> bool {
 }
 
 /// Every rule on having a thing: the result it comes from, and what it says of this case, if it speaks of it. `mended`: as the rules stand after #352.
-fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let (loaf, place, part) = (kind == 0, kind == 1, kind == 2);
     let own = whose == 2;
@@ -4890,7 +4890,7 @@ fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
 }
 
 /// The one rule on things.
-fn may_have(t: &Thing) -> bool {
+pub(super) fn may_have(t: &Thing) -> bool {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let own = whose == 2;
     let for_owner = (own || act == 2 && whose == 3) && want;
@@ -5073,3 +5073,4 @@ pub(super) fn layers_in_pairs() -> Check {
     }
     Ok(cases)
 }
+
