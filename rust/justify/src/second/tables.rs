@@ -1496,7 +1496,7 @@ pub(super) fn latest_together() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(113, 278), (113, 279), (187, 274), (188, 279), (246, 278), (246, 279), (248, 279)] || (cases, clashing) != (204, [35, 2]) {
+    if pairs != [(113, 278), (113, 279), (187, 274), (188, 279), (246, 278), (246, 279), (248, 279)] || (cases, clashing) != (204, [33, 2]) {
         return fail("which rules clash", (cases, pairs, clashing));
     }
     Ok(cases)

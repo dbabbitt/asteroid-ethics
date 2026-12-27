@@ -25,8 +25,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **An attack that may be only paused** | held until that is seen; no more (#169) | held (#188) |
 | **It is a danger by no wrong of its own, surely** | held or harmed, never killed (#163) | the same |
 | **It may be a danger** | nothing; it may be asked, and kept off what is others' (#156, #185) | held, where what is at stake can't be made good (#188) |
-| **It is at another's thing without leave, by its own wrong** | kept off or put out, if it is surely left no worse than without that act (#226, #246). If it may be left worse: only where a life is surely lost otherwise (#157) | as in the next row, since nothing a drone does is its own wrong |
-| **It is there without leave, by no wrong of its own** (it came in while the owner was away, was brought, or was washed in, #288) | put out when the owner needs the thing, if surely left no worse than without that act (#246, #247) | the same, but not by its guardian (#247) |
+| **It is at another's thing without leave, by its own wrong** | kept off, or put out, if it is surely left no worse than without that act (#226, #246). To be put out where it may die, or if it may be left worse: only where a life is surely lost otherwise (#157, #341) | as in the next row, since nothing a drone does is its own wrong |
+| **It is there without leave, by no wrong of its own** (it came in while the owner was away, was brought, or was washed in, #288) | put out when the owner needs the thing, if surely left no worse than without that act (#246, #247); where it may die, only if somebody else would surely be lost if it stayed (#341) | the same, but not by its guardian (#247) |
 | **It is there by the owner's act or leave** (a guest, one taken in, one born there) | put out only where it can live, and never struck for being there (#157) | the same; where somebody keeps it, too (#247) |
 | **For its own sake, when it can't be asked** | not against its word; it has to lose less by it (#181, #186) | the same, and what it says is no bar |
 | **By its guardian** | – | whatever costs it nothing lasting (#187); it may not keep others from bringing it to arguing where that surely costs the guardian nothing (#274) |
@@ -44,7 +44,9 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *When the owner needs the thing* means that a use of its own would be stopped, and not that it would gain by having it back (#287, #288).
 
-*The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and may be put out to die when the owner needs it, though it did nothing wrong (#246). So may one that a wave threw in, which did nothing at all (#288). So may a child that nobody guards and nobody there will take (#247).
+*To leave off, or to go (#341).* Whoever is told to leave off (another's bread, a door it hasn't come in by) has what it would have by doing nothing. Whoever is told to go may die of that. So the first may be asked for any use of the owner's, and the second only for somebody's life. Its leave has ended all the same: it owes for its stay, and goes as soon as it can live elsewhere.
+
+*The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and then its owner may be shut out of it for as long as there is nowhere to take the other, and perhaps never be paid (#341). Whoever is still at the door may be kept out, and die there. Where one of two can't live if the other stays, whoever has no leave to be there may be put out to die, though it did nothing wrong: one that a wave threw in, or a child that nobody guards and nobody there will take (#247, #288).
 
 ## Several at once (#249)
 

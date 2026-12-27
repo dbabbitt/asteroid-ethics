@@ -5,7 +5,7 @@ Whoever thinks that one is in the wrong place has to say what it has shown. Whic
 
 ## 1. Would reject the model as it stands
 
-**One, a `clash`, found on 27 December 2026:** an owner may put a castaway out to die (#288), and everybody is to be heard whatever others may do (R33). #341 shows that both can't be so, and proposes to amend #288. It stays here until that is decided. Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
+None that we know of. (One was found on 27 December 2026 and is repaired, part 4.) Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
 
 ## 2. Rivals at the same standard: to be set side by side
 
@@ -37,6 +37,7 @@ Whoever thinks that one is in the wrong place has to say what it has shown. Whic
 |---|---|---|
 | 6. The test forbids defence until it is amended | `clash`, in the first version | #160, #196 |
 | 12. Rights that shift with numbers | `clash` with lasting title | #138, #154 |
+| An owner may put a castaway out to die (criticism 2) | `clash` with being heard (R33) | #341, #342 |
 | The exception for hunger | none by itself; but it let a wrong get its doer a protection | withdrawn, #237 |
 
 ## 5. Changes nothing as it stands
