@@ -24684,3 +24684,71 @@ theorem never_lowered (l : Layer R P) (e : Ev R P) (q : P) (g : List R) (o : R) 
   unfold afterG; split <;> omega
 
 end AE.Full
+
+namespace AE.Full
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+/-- `p` is the only place that whoever has it has free. -/
+def onlyPlace (s : St R P) (p : P) : Prop := ∃ y, free s y p ∧ ∀ r, free s y r → r = p
+
+/-- **The hand waits** (#354): a creditor may follow a place only if it isn't the only one its holder has. The claim on it is as before. -/
+def mayH (l : Layer R P) (x : R) (g : List R) (o : R) (p : P) : Prop := may l x g o p ∧ ¬ onlyPlace l.s p
+
+noncomputable def ordinaryH (l : Layer R P) (e : Ev R P) : Layer R P := { ordinary l e with lien := afterG l (step (view l) e) }
+
+open Classical in
+/-- The combined model with the limits on debts. -/
+noncomputable def stepH (l : Layer R P) : EvL R P → Layer R P
+  | .old e => ordinaryH l e
+  | .follow x g o p => if mayH l x g o p then stepL l (.follow x g o p) else ordinaryH l (.use x p)
+
+open Classical in
+noncomputable def gotH (l : Layer R P) (g : List R) (o : R) : EvL R P → Nat
+  | .old e => pays (view l) e g o
+  | .follow x k y p => if mayH l x k y p then (if g = k ∧ o = y then 1 else 0) else 0
+
+omit [DecidableEq R] [DecidableEq P] in
+/-- **Whoever is put out of a place for a debt has another**, whosever debt it is. -/
+theorem has_another (l : Layer R P) (x : R) (g : List R) (o y : R) (p : P) (m : mayH l x g o p) (f : free l.s y p) : ∃ r, r ≠ p ∧ free l.s y r :=
+  Classical.byContradiction fun h => m.2 ⟨y, f, fun r fr => Classical.byContradiction fun ne => h ⟨r, ne, fr⟩⟩
+
+omit [DecidableEq R] [DecidableEq P] in
+/-- **And the claim opens again** as soon as its holder has another. -/
+theorem opens_again (l : Layer R P) (x : R) (g : List R) (o : R) (p : P) (m : may l x g o p) (other : ∀ y, free l.s y p → ∃ r, r ≠ p ∧ free l.s y r) : mayH l x g o p :=
+  ⟨m, fun ⟨y, f, only⟩ => let ⟨r, ne, fr⟩ := other y f; ne (only r fr)⟩
+
+theorem cover_stepH (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : CoverG l.s l.lien g o n) (e : EvL R P) : CoverG (stepH l e).s (stepH l e).lien g o (n - gotH l g o e) := by
+  have ord : ∀ e, CoverG (ordinaryH l e).s (ordinaryH l e).lien g o (n - pays (view l) e g o) := fun e => reach_kept l g o n c e
+  cases e with
+  | old e => exact ord e
+  | follow x k y p =>
+    simp only [stepH, gotH]
+    split
+    · next m =>
+      obtain ⟨a, b⟩ := c
+      simp only [stepL, m.1, ite_true]
+      refine ⟨?_, b.imp (fun h => h) fun ⟨q, m⟩ => ⟨q, ?_⟩⟩
+      · simp only; split <;> omega
+      · simp only
+        by_cases e : g = k ∧ o = y
+        · simp only [e, and_self, and_true, ite_true]; rw [e.1, e.2] at m; split <;> omega
+        · simp only [e, and_false, ite_false]; omega
+    · exact ord (.use x p)
+
+noncomputable def runH (l : Layer R P) : List (EvL R P) → Layer R P
+  | [] => l
+  | e :: h => stepH (runH l h) e
+
+noncomputable def collectedH (l : Layer R P) (g : List R) (o : R) : List (EvL R P) → Nat
+  | [] => 0
+  | e :: h => collectedH l g o h + gotH (runH l h) g o e
+
+/-- **After every history, with the limits on debts**: what a creditor could once reach, less what it has collected, is within its claim. -/
+theorem all_limits_kept (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : CoverG l.s l.lien g o n) : ∀ h : List (EvL R P), CoverG (runH l h).s (runH l h).lien g o (n - collectedH l g o h)
+  | [] => c
+  | e :: h => by
+    have := cover_stepH _ g o _ (all_limits_kept l g o n c h) e
+    rwa [Nat.sub_sub] at this
+
+end AE.Full
