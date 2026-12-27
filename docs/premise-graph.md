@@ -1070,7 +1070,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #352 | used by | R5 + R7″ + R18 + R20 + R21 + R25 + R31 + R33 | `claim_and_hand` |
 | #353 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `never_lowered`, `has_another`, `opens_again`, `all_limits_kept` |
 | #354 | used by | R7″ + R15 + R18 + R20 + R21 + R25 + R28 + R31 + R33 | `something_has_to_go` |
-| #355 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 | `held_only`, `till_undone`, `part_had_none` |
+| #355 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 | `who_pays`, `no_guardian_made`, `part_had_none` |
 | #356 | used by | R5 + R10 + R15 + R20 + R21 + R25 + R31 | `passes_only`, `slip` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |

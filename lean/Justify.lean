@@ -24764,13 +24764,14 @@ end AE.Variants
 
 namespace AE.HalfDone
 
-/-- **Held to finish, or free to stop**: nobody is held to what it only promised, nor where the other is left no worse than without what was begun, nor where somebody else will finish, nor where to finish costs it as much; and whoever is left worse by what was begun needn't suffer it otherwise. Then one rule is left. -/
-theorem held_only (begun worse other as_much held : Prop) (promise : held → begun) (harm : held → worse) (milder : held → ¬ other) (dear : held → ¬ as_much)
-    (else_held : begun → worse → ¬ other → ¬ as_much → held) : held ↔ begun ∧ worse ∧ ¬ other ∧ ¬ as_much :=
-  ⟨fun h => ⟨promise h, harm h, milder h, dear h⟩, fun h => else_held h.1 h.2.1 h.2.2.1 h.2.2.2⟩
+/-- **Who pays for the one that finishes**: nobody without a part, nor for what it couldn't help unless it had agreed to answer for that; and whoever wilfully left it, or had agreed, does. Then one rule is left. -/
+theorem who_pays (part wilful agreed owes : Prop) (no_part : owes → part ∨ agreed) (no_fault : owes → wilful ∨ agreed) (left : part → wilful → owes) (word : agreed → owes) : owes ↔ (part ∧ wilful) ∨ agreed :=
+  ⟨fun o => (no_part o).elim (fun p => (no_fault o).elim (fun w => Or.inl ⟨p, w⟩) Or.inr) Or.inr, fun h => h.elim (fun x => left x.1 x.2) word⟩
 
-/-- **It ends**: if whoever is held may stop once the other is no worse than without what was begun, it is held for no longer than it takes to undo that. -/
-theorem till_undone (without : Nat) (now : Nat → Nat) (held : Nat → Prop) (rule : ∀ t, held t → now t < without) (t : Nat) (back : without ≤ now t) : ¬ held t := fun h => by have := rule t h; omega
+
+/-- **A named patron, or its own word, or neither**: let whoever is asleep be touched only by its own word, by that of one it named, or as one that can't be asked and hasn't refused. Then without a word nobody may do it against what it said before. -/
+theorem no_guardian_made (word named unasked refused may : Prop) (rule : may ↔ word ∨ named ∨ (unasked ∧ ¬ refused)) (no_word : ¬ word) (none_named : ¬ named) (said_no : refused) : ¬ may :=
+  fun m => (rule.1 m).elim no_word fun h => h.elim none_named fun x => x.2 said_no
 
 /-- **Leave for the whole**: if leave was given for all of an act or for none of it, a part by itself had none. -/
 theorem part_had_none (whole part leave_part : Prop) (only : leave_part → whole) (stopped : part ∧ ¬ whole) : ¬ leave_part := fun l => stopped.2 (only l)

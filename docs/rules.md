@@ -54,7 +54,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *What is at stake* is, of one that does wrong, whatever its wrong leaves open: a burglar that is told to leave and doesn't may be after a life (#166). Of anybody else it is what surely is.
 
-*Half done (#355).* A promise holds nobody. Whoever has begun something with another may stop, unless the other is then left worse for good than without it. Then somebody else finishes, or its instruments are taken; and if nothing of that will do, and to finish costs it less, it may be held to finish, until that is undone and no longer.
+*Half done (#355).* Whoever walks out on a wound that it opened, or on the controls of a ship in flight, does harm by neglect, and kills if somebody dies of it. It isn't made to go on working. It owes what it costs somebody else to finish, and that one may ask it of the one that left, whatever the patient agreed to. Nobody may finish against the patient's own word. One that couldn't go on owes only what it had agreed to see to.
 
 *Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
 

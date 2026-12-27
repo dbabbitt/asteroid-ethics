@@ -216,7 +216,7 @@ results proved in Lean, written a second time and tested over small cases
   things in one table                              #352        holds in all 542 cases
   the layers in pairs                              #353        holds in all 123446 cases
   rivals switched on                               #354        holds in all 104146 cases
-  half done                                        #355        holds in all 180 cases
+  half done                                        #355        holds in all 96 cases
   deals in one table                               #356        holds in all 384 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which

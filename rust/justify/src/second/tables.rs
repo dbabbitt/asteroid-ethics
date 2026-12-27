@@ -5075,43 +5075,49 @@ pub(super) fn layers_in_pairs() -> Check {
 }
 
 
-/// Half done (#355): somebody has promised to do something for another, or has begun it, and wants to stop. A surgeon with a wound open, a pilot in the air, one that has pulled a swimmer half way.
-/// The other loses nothing for good by its stopping, a function, or its life; would have lost as much without the whole thing, or not; others stood back since it was seen to, or not; gave leave for the whole only, or not; somebody else can finish, or not; and to finish costs the one that began nothing for good, a function, or its life.
-/// May it be held to finish? Four rules: nobody is ever made to serve; whoever gave its word is held to it; whoever began is held if the other is worse off *now* than when finished; and whoever began is held if the other is left worse than without what was begun.
+/// Half done (#355). A surgeon stops with the wound open: it walks out, or can't go on. Before, the patient had said nothing, had refused any other surgeon, or had named a patron; now it says yes or no, or can't be asked.
+/// Another surgeon is there or isn't, and the first had agreed to see to a stand-in or not. May the other go on, and who owes it its sure cost: always the patient, always the first, or the first if it left of its own will or had agreed?
+/// Nobody is made to serve in any case. By the version before this one, the first might have been held to finish.
 pub(super) fn half_done() -> Check {
-    let mut cases = 0u64;
-    // made to serve though the other loses nothing by what was done to it; left to lose for good by it, though it might have been spared at less
-    let mut faults = [[0u32; 2]; 4];
-    let mut held = 0u32;
-    for code in 0..2 * 3 * 2 * 2 * 2 * 2 * 3u32 {
+    let (mut cases, mut goes_on, mut once_held) = (0u64, 0u32, 0u32);
+    // charged for what it couldn't help and hadn't agreed to; and the patient left to pay for what the first did
+    let mut faults = [[0u32; 2]; 3];
+    for code in 0..2 * 3 * 3 * 2 * 2 * 2u32 {
         let mut c = code;
         let mut next = |n: u32| {
             let d = c % n;
             c /= n;
             d
         };
-        let (begun, loses, anyway, stood_back, whole, other, cost) = (next(2) == 1, next(3), next(2) == 1, next(2) == 1, next(2) == 1, next(2) == 1, next(3));
-        // others can stand back, and leave be used, only where something was begun
-        if !begun && (stood_back || whole) {
+        let (walks, before, now, other, agreed, patron_yes) = (next(2) == 0, next(3), next(3), next(2) == 1, next(2) == 1, next(2) == 1);
+        if patron_yes && before != 2 {
             continue;
         }
         cases += 1;
-        // by what was begun: it would have been safe, or others would have seen to it, or its body was touched for the whole or not at all
-        let by_it = begun && loses > 0 && (!anyway || stood_back || whole);
-        let spared = !other && cost < loses;
-        let rules = [false, !other, begun && loses > 0 && spared, by_it && spared];
-        for (f, r) in faults.iter_mut().zip(rules) {
-            f[0] += u32::from(r && !by_it);
-            f[1] += u32::from(!r && by_it && spared);
+        once_held += u32::from(walks && !other);
+        // its own word now, then its patron's (#208), then help for one that can't be asked and hasn't refused (#181)
+        let may = match now {
+            0 => true,
+            1 => false,
+            _ if before == 2 => patron_yes,
+            _ => before == 0,
+        };
+        if !(may && other) {
+            continue;
         }
-        held += u32::from(rules[3]);
+        goes_on += 1;
+        let answers = walks || agreed;
+        for (f, first_pays) in faults.iter_mut().zip([false, true, answers]) {
+            f[0] += u32::from(first_pays && !answers);
+            f[1] += u32::from(!first_pays && answers);
+        }
     }
     if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {faults:?} held {held}");
+        println!("{cases}: goes on {goes_on}, once held {once_held}, {faults:?}");
     }
-    let good: Vec<usize> = (0..4).filter(|r| faults[*r] == [0; 2]).collect();
-    if good != [3] {
-        return fail("which rule is left", faults);
+    let good: Vec<usize> = (0..3).filter(|r| faults[*r] == [0; 2]).collect();
+    if good != [2] {
+        return fail("who pays the one that finishes", faults);
     }
     Ok(cases)
 }
