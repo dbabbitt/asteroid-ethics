@@ -89,6 +89,17 @@ It isn't put out where it can't live if holding whoever sent it would do. It may
 
 A robot may go, with what is its own, wherever nothing above permits it to be held. That it doesn't grant a norm is no reason to hold it, and none to let it go. A debt holds nobody. A drone goes where its guardian takes it.
 
+## Having a thing (#352)
+
+May one take a thing that another has, or that lies there? **A change to these goes into `thing_table` first,** in the same file.
+
+1. **Whose is it?** Nobody's: open to whoever comes. One's own: yes, from a thief, and from whoever has it in good faith. A third's: only to keep it for its owner, from one that surely has it without right. If nobody can tell: no (#223); but food that was found, and would be gone before its owner could have it, may be eaten (#346).
+2. **Is it owed?** Then from what the debtor has, and not its last (#326), unless one is in want by that very wrong, and then a thing that can be handed over (#337, #339). What a debtor gave away answers as far as one could have reached it before (#345), and goes on answering, also when it comes back to the debtor (#353).
+3. **Does somebody live in it, or speak with it, and have nothing else?** Then the claim stands and the hand waits: a place, unless whoever it is asked for couldn't be heard otherwise, and a guest's never (#157, #341); a voice, see the table above (#345). It is owed for from when its holder is told.
+4. **Only to use it, so that nothing is spoiled and one gives way:** yes, when nobody is using it (#113).
+
+Want by itself opens nothing (#237).
+
 ## Who answers for a harm (#289)
 
 | It came from | While it goes on | Afterwards |
