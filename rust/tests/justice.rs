@@ -39,8 +39,15 @@ fn kernel() {
     // a killer is held, so nobody is ever removed (premises.md #121)
     let (removed, disabled) = check(Params::default(), 3);
     assert!(removed == 0 && disabled > 0, "removed {removed}, disabled {disabled}");
-    let (removed, disabled) = check(Params { killer: Killer::Removed, ..Params::default() }, 3);
-    assert!(removed > 0 && disabled > 0, "removed {removed}, disabled {disabled}");
+}
+
+/// Removing a killer (`--killer removed`), the rule before #121, breaks E6 and nothing before it.
+#[test]
+fn removal_is_unjust() {
+    let caught = std::panic::catch_unwind(|| check(Params { killer: Killer::Removed, ..Params::default() }, 3));
+    let msg = caught.expect_err("a removal passed the justice checks");
+    let msg = msg.downcast_ref::<String>().cloned().unwrap_or_default();
+    assert!(msg.starts_with("E6"), "{msg}");
 }
 
 #[test]

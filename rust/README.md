@@ -52,6 +52,7 @@ cargo build --release
 ./target/release/ae reach --nf 3 --forget-promises  # the same with the promises left out of the state: closes for more units
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
+cargo run --release --example switches 1 --nf 2 --classes 1   # which switches depend on which (kernel.md §9.19)
 ./target/release/ae variation world                 # world, mistakes, deviations, sampled, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
@@ -117,7 +118,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `strangers` | three robots, degrees of force: whom an aggressor's exemption is against (`ae justify strangers`) |
 | `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
 | `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
-| `justice` | the justice properties E1–E5 the engine's steps must satisfy (docs/kernel.md §8.1) |
+| `justice` | the justice properties E1–E6 the engine's steps must satisfy (docs/kernel.md §8.1) |
 | `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
 
 ### What carries a claim

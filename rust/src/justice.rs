@@ -10,6 +10,9 @@
 //!   most what it owes, and no settlement takes it twice (`--surcharge`, a surcharge in goods, which the justification model
 //!   refutes under R7 and R7″ and permits only under R7′: outside the kernel's common ground, `ae justify compensation`). Goods are abstract in the engine, so a settlement that
 //!   exceeds the pledge shows only in its record (`flag::SURCHARGED`).
+//! - **E6, nobody is removed.** E2 looks at how grave the act was, and allows removal for a kill. On timing it is wrong all the
+//!   same: enforcement comes after the act, and a killer can be held (../docs/premises.md #121, #128). `Killer::Removed` is kept to
+//!   compare, and breaks this.
 //!
 //! In Lean (`AE.Justice` in ../lean/Justify.lean) E1–E3 hold at every length for an abstract step; the tests
 //! check, within three rounds, that the engine's steps are such steps.
@@ -56,6 +59,9 @@ pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), Strin
         if paid > owed {
             return Err(format!("E4: D{} paid {paid} from its pledge for {owed} owed", i + 1));
         }
+    }
+    if removed != 0 {
+        return Err(format!("E6: removed {removed:#b}, which could have been held"));
     }
     if after.flags & !before.flags & flag::SURCHARGED != 0 {
         return Err("E4: a settlement took back twice what was taken".into());

@@ -361,15 +361,16 @@ which functional units use force:
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
 | E5, mistakes repaid, never surcharged | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
+| E6, nobody is removed | enforcement comes after the act, and a killer can be held, so removal isn't the least that would do (premises.md #121, #128). E2 asks only how grave the act was. `--killer removed` breaks it, as it should. Checked, not proved in Lean |
 
 In Lean (`AE.Justice`), for an abstract step: E1 and E2 hold of every enforcement step that uses no more
 force than the response to what is proven (`e1`, `e2`, and within the force window `e2_window`), so of
 runs of every length; E3 holds in every reachable state, by induction on runs (`e3`), given that a removed
-unit's claims pass to its heir or lapse. E4 and E5 have no Lean counterpart. That the Rust steps are such steps
+unit's claims pass to its heir or lapse. E4, E5 and E6 have no Lean counterpart. That the Rust steps are such steps
 is what the tests check.
 The tests check them on every step reachable within three rounds: the kernel; without defence or
 evaluation; under every record; with visible preparation; pledges; disguises under both readings; drones under every
-custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
+custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes,
 disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation. With
 `--surcharge on` E4 fails, as it should: a surcharge is outside the kernel's common ground even where nothing fails (§9.12).
 
@@ -1223,6 +1224,36 @@ missing (under 3.2%), and nothing in the prepared and 3F worlds at h=2: what the
 rounds, or a mistake, to show. These
 are the engine's rules, not the readings: R1–R39 are how the justification models are defined, so leaving
 one out is a different model, which the ledger's §3 sets out by hand.
+
+### 9.19 Which switches depend on which (`rust/examples/switches.rs`)
+
+Can the model be split along its switches? The engine follows every course of every unit, so each setting has one set of outcomes, and
+it can be asked directly. The default (2F 1D, one class, h=2) against 50 single settings and 1,209 pairs of them.
+
+- **Kinds of outcome compose.** In 1,192 of 1,209 pairs every kind of failure and of ending is one that the default or one of the two
+  settings has by itself. The other 17 are few causes: force together with acts not seen by all; drones with drones' own switches, or
+  with harmful proposals; a unit without character with pre-emption; and three switches that are made for another (`consequence` for burdens,
+  `blows` for what is done to a killer, `preempt armed` for visible preparation).
+- **Shares don't.** In 164 pairs the share of failures is off by a point or more from what the two would add up to. So a split keeps
+  what *can* happen, and not how often.
+- **No failure is one switch's alone, but for two that go with the record.** "Undetected" needs the private record, and "unproven" one
+  of the two weaker ones. Every other failure has several causes. Endings are nearly the reverse: seven belong to one setting each, by
+  definition, since the switch adds the act that they name.
+- **17 settings do nothing alone at h=2.** Twelve wake with one other setting, such as every switch on drones when there is a drone.
+  `spread` shows from h=3 on. `transfer` and `custodians anyone` need drones and owners together; `price` changed no outcome here.
+
+**What could go.** `consequence` with contact is `burdens instrument`, line for line in all six worlds compared (§9.12). `estate victim` has the
+outcomes of `agreed` in every world compared, and is a rule given up (§3.3). **What could stand alone:** drones and their owners, eight
+switches; burdens; and proof without a shared record, which already has a model of its own (`evidence`). None needs the others to show what it shows.
+
+**Where the engine doesn't yet follow the decisions.**
+- *Removal.* E2 let a killer be removed, though #121 found no ground for it. Now E6 rejects it (§8.1). The default never did it.
+- *A taking proven by sight only* is answered by disabling the taker at once, while one seen by all is first asked to pay. By least
+  force (R28) both should be asked. Open.
+- *An imposed burden* is returned "in kind", after the act. Force on a body once the act is over isn't permitted elsewhere (R7, #119), unless
+  the burden still goes on. Open.
+- *The debtor's limit* (#326) isn't in the combined model (`ae justify wrongs`, `lean/union_table.txt`): there a creditor may use all its debtor's
+  places. Open.
 
 ## 10. Relation to argumentation ethics
 

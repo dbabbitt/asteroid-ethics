@@ -7,11 +7,24 @@ use crate::outcome::{Outcome, FAIL_TEXT};
 use crate::params::{Params, RULES};
 use crate::search::run;
 
-pub fn header() -> String {
-    let mut h: Vec<String> = ["nf", "nd", "nl", "defence", "surcharge", "disguise", "wills", "ostracism", "admission", "classes", "j3_order", "A8", "K2", "K7", "J3", "record", "prepared", "late", "slips", "pledge", "h", "outcome", "success", "lost", "gap", "mistake"]
-        .into_iter()
-        .map(String::from)
+/// Every setting with its value, in the order of `Params`: read off its `Debug` form, so that a new one can't be forgotten. The
+/// rules that can be off have a column each.
+fn settings(p: &Params) -> Vec<(String, String)> {
+    let text = format!("{p:?}");
+    let inner = text.trim_start_matches("Params { ").trim_end_matches(" }");
+    let mut v: Vec<(String, String)> = inner
+        .split(", ")
+        .map(|s| s.split_once(": ").expect("a setting and its value"))
+        .filter(|(k, _)| *k != "rules")
+        .map(|(k, v)| (k.to_string(), match v { "true" => "1".into(), "false" => "0".into(), _ => v.to_lowercase() }))
         .collect();
+    v.extend(RULES.iter().map(|r| (r.name().to_string(), b(p.rules.has(*r)))));
+    v
+}
+
+pub fn header() -> String {
+    let mut h: Vec<String> = settings(&Params::default()).into_iter().map(|(k, _)| k).collect();
+    h.extend(["h", "outcome", "success", "lost", "gap", "mistake"].map(String::from));
     h.extend((0..FAIL_TEXT.len()).map(|i| format!("fail{i}")));
     h.push("count".into());
     h.join("\t")
@@ -27,14 +40,28 @@ pub fn rows(p: &Params, h: usize) -> Vec<String> {
     v.sort();
     v.into_iter()
         .map(|(o, n)| {
-            let mut cols: Vec<String> = vec![p.nf.to_string(), p.nd.to_string(), p.nl.to_string(), p.defence.name().to_string()];
-            cols.extend([b(p.surcharge), format!("{:?}", p.disguise).to_lowercase(), b(p.wills), b(p.ostracism), b(p.admission), p.classes.to_string(), p.j3_order.to_string()]);
-            cols.extend(RULES.iter().map(|r| b(p.rules.has(*r))));
-            cols.extend([p.record.name().to_string(), b(p.prepared), b(p.late), p.slips.to_string(), p.pledge.to_string(), h.to_string()]);
+            let mut cols: Vec<String> = settings(p).into_iter().map(|(_, v)| v).collect();
+            cols.push(h.to_string());
             cols.extend([o.render(), o.success.map_or("-".into(), |s| format!("{s:?}")), o.lost.to_string(), b(o.gap), b(o.mistake)]);
             cols.extend((0..FAIL_TEXT.len()).map(|i| b(o.fails & (1 << i) != 0)));
             cols.push(n.to_string());
             cols.join("\t")
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Each row has a value for each column, and two settings that differ anywhere have different rows.
+    #[test]
+    fn every_setting_is_a_column() {
+        let args = |s: &str| Params::parse(&s.split_whitespace().map(String::from).collect::<Vec<_>>()).0;
+        let base = Params { classes: 1, ..Params::default() };
+        assert!(rows(&base, 1).iter().all(|r| r.split('\t').count() == header().split('\t').count()));
+        for s in ["--nd 2", "--burdens contact", "--strength 3", "--killer removed", "--showing off", "--preempt may", "--price on", "--without J3", "--staged on"] {
+            assert_ne!(settings(&args(s)), settings(&Params::default()), "{s}");
+        }
+    }
 }
