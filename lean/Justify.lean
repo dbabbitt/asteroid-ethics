@@ -24843,3 +24843,22 @@ namespace AE.WaitingClaim
 theorem debtor_first (wait debtor : Nat) : min wait debtor + (wait - debtor) = wait ∧ (wait ≤ debtor → wait - debtor = 0) := by omega
 
 end AE.WaitingClaim
+
+namespace AE.Neglect
+
+/-- **Neglect, in one rule**: nobody answers without a part, nor for what it couldn't tell or avert, nor for the danger that the other knew and came to; and whoever had a part, could, and wasn't met by such a choice, answers. What it agreed to answer for it answers for in any case. -/
+theorem neglect (part could chosen agreed answers : Prop) (no_part : answers → part ∨ agreed) (no_fault : answers → could ∨ agreed) (own_risk : answers → ¬ chosen ∨ agreed) (else_does : part → could → ¬ chosen → answers) (word : agreed → answers) : answers ↔ (part ∧ could ∧ ¬ chosen) ∨ agreed := by
+  constructor
+  · intro a
+    rcases no_part a with p | g
+    · rcases no_fault a with c | g
+      · rcases own_risk a with n | g
+        · exact Or.inl ⟨p, c, n⟩
+        · exact Or.inr g
+      · exact Or.inr g
+    · exact Or.inr g
+  · rintro (⟨p, c, n⟩ | g)
+    · exact else_does p c n
+    · exact word g
+
+end AE.Neglect

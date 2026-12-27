@@ -5373,3 +5373,62 @@ pub(super) fn who_bears_the_wait() -> Check {
     }
     Ok(cases)
 }
+
+/// Neglect in one table (#361). Somebody comes to harm, and one that could be asked for it stood by, promised to come, handed over a deposit for coming, keeps the thing it came from, is guardian, holds the harmed one, had opened its body by its leave, or had begun to help it unasked.
+/// It could tell and could have averted it, couldn't tell, or couldn't avert it. The harmed one knew nothing of the danger, or knew it and came, or knew it and it was let grow since. Without this one others would surely have helped, or may have, or surely not.
+/// Does it answer? As written some rules clash; mended one is left.
+pub(super) fn neglect() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Is { By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper }
+    use Is::*;
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut answers) = (0u64, 0u32, 0u32);
+    for is in [By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper] {
+        for why in 0..3u32 {
+            for knew in 0..3u32 {
+                for others in 0..3u32 {
+                    cases += 1;
+                    let part = !matches!(is, By | Promised | Deposit);
+                    let worse = others == 0; // unasked help leaves it surely worse only if others surely would have come
+                    let chosen = is == Keeper && knew == 1;
+                    let one = is == Deposit || (part && why == 0 && !chosen && (is != Helper || worse));
+                    answers += u32::from(one);
+                    for mended in [false, true] {
+                        let mut says: Vec<(u32, bool)> = vec![];
+                        if !part && is != Deposit { says.push((155, false)); }
+                        if part && why > 0 { says.push((155, false)); }
+                        if part && why == 0 && (!mended || (is != Helper || worse) && !chosen) { says.push((155, true)); }
+                        if is == Promised || (is == Deposit && !mended) { says.push((18, false)); }
+                        if is == Deposit { says.push((355, true)); }
+                        if is == Helper && (!mended || why == 0) { says.push((181, worse)); }
+                        if is == Opened && why == 0 { says.push((355, true)); }
+                        if is == Guardian && (!mended || why == 0) { says.push((188, true)); }
+                        if knew > 0 && (!mended || chosen) { says.push((182, false)); }
+                        if mended {
+                            if says.is_empty() || says.iter().any(|s| s.1 != one) {
+                                return fail("one rule", (is, why, knew, others, says));
+                            }
+                            continue;
+                        }
+                        let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+                        clashing += u32::from(!yes.is_empty() && !no.is_empty());
+                        for a in &yes {
+                            for b in &no {
+                                *clashes.entry((a.0, b.0)).or_default() += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases} answers {answers} clashing {clashing} {pairs:?}");
+    }
+    let expected = [((155, 181), 6), ((155, 182), 30), ((181, 155), 6), ((181, 182), 6), ((188, 155), 18), ((188, 182), 18), ((355, 18), 27), ((355, 182), 24)];
+    if (cases, answers, clashing) != (216, 63, 83) || pairs != expected {
+        return fail("which rules clash", (cases, answers, clashing, pairs));
+    }
+    Ok(cases)
+}
