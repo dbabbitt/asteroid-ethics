@@ -23940,3 +23940,28 @@ theorem a_mark_is_enough {T : Type} (serves may : T → Prop) (marked : T) (s : 
 theorem seen_or_not (have_ : Nat) (another : 2 ≤ have_) : 1 ≤ have_ - 1 ∧ (have_ = 2 → have_ - 1 - 1 = 0) := by omega
 
 end AE.OnlyTheLast
+
+namespace AE.MarkedMinimum
+
+/-- Whatever there is, and however small the minimum, there is a number of robots for whom it isn't enough. -/
+theorem minimum_runs_out (things minimum : Nat) (some_ : 0 < minimum) : ∃ robots, things < robots * minimum :=
+  ⟨things + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self things) (Nat.le_mul_of_pos_right _ some_)⟩
+
+/-- Let every thing be marked as safe for somebody that is here already. Then whatever a newcomer is given as its own, somebody loses that had it safe. -/
+theorem newcomer_unmarks {T R : Type} (before after : T → R) (newcomer : R) (all_marked : ∀ t, before t ≠ newcomer) (t : T) (given : after t = newcomer) : after t ≠ before t :=
+  fun same => all_marked t (same ▸ given)
+
+/-- Let the user move its marks, as many at a time as it uses things at a time. Then it can keep every thing marked while it uses it, whatever it goes on to use. -/
+theorem marks_follow_use {T : Type} (within : (T → Prop) → Prop) (uses : Nat → T → Prop) (never_more : ∀ n, within (uses n)) :
+    ∃ marks : Nat → T → Prop, (∀ n, within (marks n)) ∧ ∀ n t, uses n t → marks n t := ⟨uses, never_more, fun _ _ u => u⟩
+
+/-- So what is open under such a rule is never something in use. -/
+theorem only_unused_open {T : Type} (uses marks open_ : Nat → T → Prop) (safe : ∀ n t, marks n t → ¬ open_ n t) (covered : ∀ n t, uses n t → marks n t) (n : Nat) (t : T) (o : open_ n t) :
+    ¬ uses n t := fun u => safe n t (covered n t u) o
+
+/-- "So many are safe, and no more." Whatever the number, if it isn't none, whoever has something is left something. So being left able to speak doesn't choose between one number and another, though they differ on somebody. -/
+theorem any_number_will_do (few many : Nat) (some_ : 0 < few) (more : few < many) :
+    (∀ has : Nat, 0 < has → 0 < min has few ∧ 0 < min has many) ∧ ∃ has : Nat, min has few ≠ min has many :=
+  ⟨fun has h => by omega, ⟨many, by omega⟩⟩
+
+end AE.MarkedMinimum

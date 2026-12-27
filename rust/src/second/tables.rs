@@ -2922,3 +2922,52 @@ pub(super) fn only_the_last_one() -> Check {
     }
     Ok(cases)
 }
+
+/// A minimum with a mark (#324). *Newcomers:* some things, each marked as safe for one robot or for nobody, so that each robot has at least the minimum. One more comes. Can it be given the minimum without unmarking anybody's thing? And can it at all, if marks may be moved?
+/// *Who marks:* one robot uses some things now and others later, and may mark so many at a time. *Checked:* a mark set once covers both uses exactly if both together are within the number; marks that the user may move leave nothing open that it is using exactly if each is.
+/// *Counted:* the cases; those in which the newcomer has its minimum only if somebody loses a marked thing; those in which it can't have it at all; and the uses that are open under a mark set once and safe under one that is moved.
+pub(super) fn a_marked_minimum() -> Check {
+    let (mut cases, mut somebody_loses, mut none_for_it, mut moved_saves) = (0u64, 0u32, 0u32, 0u32);
+    for things in 1..=6u32 {
+        for robots in 1..=3u32 {
+            for minimum in 1..=3u32 {
+                for mut code in 0..(robots + 1).pow(things) {
+                    let mut has = [0u32; 4];
+                    for _ in 0..things {
+                        has[(code % (robots + 1)) as usize] += 1;
+                        code /= robots + 1;
+                    }
+                    if has[1..=robots as usize].iter().any(|&h| h < minimum) {
+                        continue;
+                    }
+                    cases += 1;
+                    let without_loss = has[0] >= minimum;
+                    let at_all = things >= minimum * (robots + 1);
+                    if without_loss && !at_all {
+                        return fail("enough for all", (things, robots, minimum));
+                    }
+                    somebody_loses += u32::from(at_all && !without_loss);
+                    none_for_it += u32::from(!at_all);
+                }
+            }
+        }
+    }
+    for now in 0..1u32 << 6 {
+        for later in 0..1u32 << 6 {
+            for number in 0..=6u32 {
+                cases += 1;
+                let covers = |used: u32| (0..1u32 << 6).any(|m: u32| m.count_ones() <= number && used & !m == 0);
+                let once = covers(now | later);
+                let moved = covers(now) && covers(later);
+                if once != ((now | later).count_ones() <= number) || moved != (now.count_ones().max(later.count_ones()) <= number) {
+                    return fail("covered", (now, later, number));
+                }
+                moved_saves += u32::from(moved && !once);
+            }
+        }
+    }
+    if (cases, somebody_loses, none_for_it, moved_saves) != (32783, 1053, 202, 3372) {
+        return fail("counts", (cases, somebody_loses, none_for_it, moved_saves));
+    }
+    Ok(cases)
+}
