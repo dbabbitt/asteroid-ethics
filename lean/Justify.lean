@@ -25047,3 +25047,15 @@ theorem r21_alone {R : Type} (after : Option R) (actor : R) : ∀ r, (none : Opt
   fun _ h => nomatch h
 
 end AE.OldAndNew
+
+namespace AE.ThreeConventions
+
+/-- **Nobody is handed a burden**: if one comes to owe, or to answer for a thing, only by one's own act, then what another puts into one's hands doesn't make one answer for it. -/
+theorem no_burden {R : Type} (giver receiver : R) (apart : giver ≠ receiver) (answers : Prop) (own : answers → giver = receiver) : ¬ answers :=
+  fun h => apart (own h)
+
+/-- **If a promise passes a thing on its day**, one that promised it to two for the same day has kept its word to one at most. -/
+theorem promised_twice {R : Type} (owner : R) (a b : R) (two : a ≠ b) : ¬ (owner = a ∧ owner = b) :=
+  fun h => two (h.1.symm.trans h.2)
+
+end AE.ThreeConventions

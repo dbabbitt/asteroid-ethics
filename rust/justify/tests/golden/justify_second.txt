@@ -236,6 +236,7 @@ results proved in Lean, written a second time and tested over small cases
   whose certainty counts                           #372        holds in all 1498 cases
   what older results ask before the tables         #373        holds in all 876 cases
   the later premises in the first test             #374        holds in all 5516676 cases
+  three conventions switched on                    #375        holds in all 96 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

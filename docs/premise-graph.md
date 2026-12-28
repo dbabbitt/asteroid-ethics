@@ -369,6 +369,7 @@ on its own line.
 | Whose certainty counts (#372) | R15, R25, R38 |
 | What older results ask before the tables (#373) | argumentative justification, universality, R17, R19, R21, R23, R25, F9 |
 | The later premises pass the first test (#374) | *core*, R21, R25, R31 |
+| Three conventions switched on (#375) | R5, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -773,6 +774,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #372 | result | Whose certainty counts |
 | #373 | result | What older results ask before the tables |
 | #374 | result | The later premises pass the first test |
+| #375 | result | Three conventions switched on |
 
 ## The dependencies
 
@@ -1126,6 +1128,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #372 | used by | R15 + R25 + R38 | `never_wrong`, `left_one_out`, `not_twice`, `shown_alike` |
 | #373 | used by | R19 + R21 + R24 + R25 | `nothing_old`, `leave_as_far` |
 | #374 | used by | R1 + R2 + R3 + R4 + R5 + R21 + R25 + R31 | `r5_covers`, `r21_alone` |
+| #375 | used by | R5 + R25 | `no_burden`, `promised_twice` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

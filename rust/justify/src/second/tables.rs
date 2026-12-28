@@ -6167,3 +6167,36 @@ pub(super) fn old_and_new() -> Check {
     counts(format!("wrongs {}, after a loan was called back {}, force that is right {}, that isn't {}", seen[0], seen[1], seen[2], seen[3]), "wrongs 154680, after a loan was called back 19380, force that is right 12708, that isn't 2641500")?;
     Ok(cases)
 }
+
+/// Three conventions switched on (#375): that a promise passes a thing on its day (C2), that nobody can give away what it argues by (C3), and that a gift passes only if its receiver takes it (C9). Something was handed over, promised for today, or promised and handed over; it is of use, costs its holder, or is the last its giver has of what it speaks with, or lives by;
+/// it was taken or put there unasked; its giver owes or not; and it had promised the same to another before, or not. Asked: whose is it, and who answers for it? The verdicts are ours, or those with one of the three turned round, and what each contradicts among the later results is counted.
+pub(super) fn three_conventions() -> Check {
+    let mut cases = 0u64;
+    // for each rival: cases that it changes; then what goes against it: a burden by another's act (#155, #369), a voice sold (#292), out of a creditor's reach (#129), two for one thing (#253)
+    let mut rows = [[0u32; 5]; 5];
+    for (given, what, taken, owes, twice) in (0..3 * 4 * 8u32).map(|c| (c % 3, c / 3 % 4, c / 12 % 2 == 1, c / 24 % 2 == 1, c / 48 == 1)) {
+        cases += 1;
+        let (handed, promised, burden, voice, loaf) = (given != 1, given > 0, what == 1, what == 2, what == 3);
+        let ours = handed && !voice && (taken || !burden);
+        let rivals = [
+            handed && (taken || !burden),                                            // C3: the voice one speaks with may be given away as well
+            handed && !voice,                                                        // a gift needs nobody to take it, whatever it costs
+            ours || (promised && !voice && (taken || !burden)),                      // C2
+            handed && (taken || !burden) && !voice && !loaf,                         // C3 the other way: nor the last that one lives by
+            handed && !voice && taken,                                               // C9, of all things
+        ];
+        for (row, r) in rows.iter_mut().zip(rivals) {
+            row[0] += u32::from(r != ours);
+            row[1] += u32::from(r && burden && !taken);
+            row[2] += u32::from(r && voice);
+            row[3] += u32::from(r && !handed && owes);
+            row[4] += u32::from(r && !handed && twice);
+        }
+    }
+    counts(format!("{rows:?}"), "[[16, 0, 16, 0, 0], [8, 8, 0, 0, 0], [20, 0, 0, 10, 10], [16, 0, 0, 0, 0], [16, 0, 0, 0, 0]]")?;
+    // a gift of what costs its holder and of a voice are settled by the later results; the others contradict none, or what they contradict can be mended by letting the claim go along and the first promise go first
+    if rows[0][2] == 0 || rows[1][1] == 0 || rows[2..].iter().any(|r| r[1] > 0 || r[2] > 0) || rows[3][1..] != [0; 4] || rows[4][1..] != [0; 4] {
+        return fail("what is settled", rows);
+    }
+    Ok(cases)
+}
