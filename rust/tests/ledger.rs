@@ -422,6 +422,29 @@ fn assurance_map_agrees_with_the_ledger() {
     assert!(bad.is_empty(), "theorems the assurance map names that its results don't cite: {bad:?}");
 }
 
+/// A row of docs/assurance.md on one result names the readings and conventions that the ledger names for it, but for
+/// R1–R3, which every row there has. Left out are cells that say what isn't used (#1, #61) or name alternatives (#3, #4, #21).
+#[test]
+fn assurance_names_the_ledgers_premises() {
+    let ledger: std::collections::BTreeMap<u32, BTreeSet<String>> = premise_columns().into_iter().collect();
+    let base = premise_ids("R1, R2, R3");
+    let (mut asked, mut bad) = (0, Vec::new());
+    for l in read("docs/assurance.md").lines().filter(|l| l.starts_with("| ")) {
+        let cells: Vec<&str> = l.trim_end_matches(" |").split(" | ").collect();
+        let results: Vec<u32> = cells[0].split('#').skip(1).filter_map(|s| s.split(|c: char| !c.is_ascii_digit()).next()?.parse().ok()).collect();
+        if cells.len() < 5 || results.len() != 1 || [1, 3, 4, 21, 61].contains(&results[0]) {
+            continue;
+        }
+        asked += 1;
+        let differ: Vec<String> = premise_ids(cells[4]).symmetric_difference(&ledger[&results[0]]).filter(|p| !base.contains(*p)).cloned().collect();
+        if !differ.is_empty() {
+            bad.push(format!("#{}: {}", results[0], differ.join(", ")));
+        }
+    }
+    assert!(asked > 300, "{asked} rows");
+    assert!(bad.is_empty(), "premises that only one of docs/assurance.md and docs/premises.md names: {bad:#?}");
+}
+
 /// Rust's title function and Lean's labelled title agree on every possible sequence of labelled events of two
 /// robots, 1 to 3 events long: lean/labelled_table.txt is Lean's output (reproduce.sh checks it).
 #[test]
