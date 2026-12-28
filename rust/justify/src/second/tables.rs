@@ -6803,3 +6803,132 @@ pub(super) fn maxims() -> Check {
     }
     Ok(cases)
 }
+
+/// Restitution, compensation and burdens with a third robot (#386), the last of the results that were checked with two (#17, #35, #40). First two goods that are taken, laid down and destroyed: whose claim is the earliest, who holds what, and who owes whom for a thing that is gone. Whoever uses another's thing can't object meanwhile to the use of its own, and in two of four readings, whoever destroyed one can't until it has paid.
+/// Is that said towards its victim only, or towards anybody? Six rules on who may take what, in every state that a history of any length leads to. Then a thing that costs its holder and is passed on unasked: four rules, every history of up to four passings.
+pub(super) fn thirds_things() -> Check {
+    // per thing: who holds it and whose the earliest claim is, 3 for nobody, and whether it is gone; and who owes how much to whom
+    type State = ([(u8, u8, bool); 2], [[u8; 3]; 3]);
+    let mut cases = 0u64;
+    let mut fails = vec![];
+    for reading in 0..4u8 {
+        let (anyone, liable) = (reading & 1 == 1, reading > 1);
+        for robots in 2..=3u8 {
+            let mut first = [0u32; 6];
+            for (rule, first) in first.iter_mut().enumerate() {
+                let start: State = ([(3, 3, false); 2], [[0; 3]; 3]);
+                let mut seen: std::collections::HashSet<State> = [start].into();
+                let (mut layer, mut depth) = (vec![start], 0u32);
+                // whom this one wrongs just now, by holding what is theirs
+                let wrongs = |s: &State, x: u8, y: u8| x != y && x < 3 && s.0.iter().any(|g| !g.2 && g.0 == x && g.1 == y);
+                let owes = |s: &State, x: u8, y: u8| x < 3 && s.1[x as usize][y as usize] > 0;
+                // may this one use that thing without its claimant's being able to object?
+                let waived = |s: &State, g: usize, x: u8| {
+                    let c = s.0[g].1;
+                    let to = |y: u8| wrongs(s, c, y) || (liable && owes(s, c, y));
+                    if anyone { (0..robots).any(to) } else { to(x) }
+                };
+                while !layer.is_empty() && *first == 0 {
+                    depth += 1;
+                    let mut next = vec![];
+                    for s in &layer {
+                        for (what, x, g) in (0..3u8).flat_map(|w| (0..robots).flat_map(move |x| (0..2usize).map(move |g| (w, x, g)))) {
+                            let (holds, claim, gone) = s.0[g];
+                            if gone || (what == 0) == (holds == x) {
+                                continue;
+                            }
+                            let mut t = *s;
+                            match what {
+                                0 => {
+                                    t.0[g].0 = x;
+                                    // what is taken for a debt is paid with, and is the taker's
+                                    if claim == 3 || (claim != x && liable && owes(s, claim, x) && !wrongs(s, claim, x)) {
+                                        t.0[g].1 = x;
+                                        if claim < 3 {
+                                            t.1[claim as usize][x as usize] -= 1;
+                                        }
+                                    }
+                                }
+                                1 => t.0[g] = (3, if claim == x { 3 } else { claim }, false),
+                                _ => {
+                                    t.0[g] = (3, 3, true);
+                                    if claim < 3 && claim != x {
+                                        t.1[x as usize][claim as usize] += 1;
+                                    }
+                                }
+                            }
+                            if !seen.insert(t) {
+                                continue;
+                            }
+                            // does the rule let somebody use a thing against a claim that isn't waived?
+                            let lets = |g: usize, x: u8| {
+                                let (h, c, _) = t.0[g];
+                                let wronged = |by: u8, y: u8| wrongs(&t, by, y);
+                                match rule {
+                                    0 => false,                                                               // only what is one's own
+                                    1 => wronged(c, x),                                                       // the victim, what is the wrongdoer's, meanwhile
+                                    2 => (0..robots).any(|y| wronged(c, y)),                                  // anybody, the same
+                                    3 => h != x && wronged(h, x),                                             // the victim, whatever the wrongdoer holds
+                                    4 => wronged(c, x) || owes(&t, c, x),                                     // the victim, also for what is gone
+                                    _ => h != x && (wronged(h, x) || owes(&t, h, x)),                         // the same, whatever the wrongdoer holds
+                                }
+                            };
+                            let bad = (0..2).any(|g| !t.0[g].2 && t.0[g].1 < 3 && (0..robots).any(|x| x != t.0[g].1 && lets(g, x) && !waived(&t, g, x)));
+                            if bad && *first == 0 {
+                                *first = depth;
+                            }
+                            next.push(t);
+                        }
+                    }
+                    layer = next;
+                }
+                cases += seen.len() as u64;
+            }
+            fails.push((reading, robots, first));
+        }
+    }
+    // a burden: passings from one to another, 0 taken, 1 put there unasked, 2 come over by itself; which of these are somebody's putting it there is the reading
+    let mut burden = vec![];
+    for careless in [false, true] {
+        for robots in 2..=3u32 {
+            let mut first = [0u32; 4];
+            for n in 1..=4u32 {
+                for code in 0..robots * (3 * (robots - 1)).pow(n) {
+                    cases += 1;
+                    let (mut c, mut at) = (code / robots, code % robots);
+                    let mut h: Vec<(u32, u32, u32)> = vec![];
+                    for _ in 0..n {
+                        let (to, how) = (c % (robots - 1), c / (robots - 1) % 3);
+                        c /= 3 * (robots - 1);
+                        let to = (at + 1 + to) % robots;
+                        h.push((at, to, how));
+                        at = to;
+                    }
+                    let put = |p: &(u32, u32, u32)| p.2 == 1 || (careless && p.2 == 2);
+                    let (last, before) = (h[h.len() - 1], h.len().checked_sub(2).map(|k| h[k]));
+                    if last.2 != 1 {
+                        continue;
+                    }
+                    let unasked = before.is_some_and(|b| b.2 > 0);
+                    let back = before.is_some_and(|b| b.0 == last.1);
+                    let rules = [
+                        back && before.is_some_and(|b| put(&b)),                                     // back to whoever put it there
+                        before.is_some_and(|b| put(&b)),                                              // whoever has it unasked, to anybody
+                        unasked && back,                                                              // back to where it came from, however it came
+                        h[..h.len() - 1].iter().any(|p| put(p) && p.0 == last.1),                     // to anybody that ever put it on somebody
+                    ];
+                    // it silences whoever gets it, and that one can't object only if it has just put it there
+                    let wrong = !(back && before.is_some_and(|b| put(&b)));
+                    for (f, r) in first.iter_mut().zip(rules) {
+                        if r && wrong && *f == 0 {
+                            *f = n;
+                        }
+                    }
+                }
+            }
+            burden.push((careless, robots, first));
+        }
+    }
+    counts(format!("{fails:?} burdens {burden:?}"), "[(0, 2, [0, 0, 0, 0, 4, 4]), (0, 3, [0, 0, 3, 4, 4, 4]), (1, 2, [0, 0, 0, 0, 4, 4]), (1, 3, [0, 0, 0, 4, 4, 4]), (2, 2, [0, 0, 0, 0, 0, 0]), (2, 3, [0, 0, 3, 4, 0, 4]), (3, 2, [0, 0, 0, 0, 0, 0]), (3, 3, [0, 0, 0, 4, 0, 4])] burdens [(false, 2, [0, 0, 2, 4]), (false, 3, [0, 2, 2, 3]), (true, 2, [0, 0, 0, 4]), (true, 3, [0, 2, 0, 3])]")?;
+    Ok(cases)
+}

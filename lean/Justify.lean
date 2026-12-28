@@ -25202,3 +25202,15 @@ theorem bound_isnt_leave {A : Type} (bound : A → Prop) (a : A) (h : bound a) :
   ⟨bound, fun _ => False, fun _ => id, fun _ => False.elim, h, id⟩
 
 end AE.Maxims
+
+namespace AE.ThirdsThings
+
+/-- **With two robots, "what the wrongdoer holds" and "what is the wrongdoer's" let the victim take the same**: whatever it holds is its own or the victim's. A third's thing in its hands is what tells them apart. -/
+theorem holds_or_has {T R : Type} (holds : T → Prop) (whose : T → R) (doer victim : R) (two : ∀ t, whose t = doer ∨ whose t = victim) (t : T) (h : holds t) : (whose t = doer ∨ whose t = victim) ↔ holds t :=
+  ⟨fun _ => h, fun _ => two t⟩
+
+/-- **A burden that nobody took may go back and nowhere else**: if one may put it only on somebody that put it there, then on one that did nothing it may not be put, whoever else did. -/
+theorem back_and_nowhere_else {R : Type} (did may : R → Prop) (rule : ∀ r, may r → did r) (r : R) (h : ¬ did r) : ¬ may r :=
+  fun m => h (rule r m)
+
+end AE.ThirdsThings
