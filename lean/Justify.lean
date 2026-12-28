@@ -25022,3 +25022,15 @@ theorem not_twice {K : Type} (borneOut : Nat → K → Prop) (openAt : Nat → K
 theorem shown_alike {C V : Type} (shown : C → V) (may : V → Prop) (a b : C) (same : shown a = shown b) : may (shown a) ↔ may (shown b) := by rw [same]
 
 end AE.SureOfWhat
+
+namespace AE.AskedBefore
+
+/-- **A question asked before the table takes nothing back where its answer is no**: where nothing bars it, one may what one might. -/
+theorem nothing_old {T : Type} (may now bars : T → Prop) (rule : ∀ t, now t ↔ may t ∧ ¬ bars t) (t : T) (n : ¬ bars t) : now t ↔ may t := by
+  rw [rule]; exact ⟨fun h => h.1, fun h => ⟨h, n⟩⟩
+
+/-- **An owner's leave goes as far as the owner might go itself**, and so it lifts none of the bars that hold for the owner too. -/
+theorem leave_as_far {T : Type} (owner byLeave given bars : T → Prop) (rule : ∀ t, byLeave t → given t ∧ owner t) (stops : ∀ t, bars t → ¬ owner t) (t : T) (b : bars t) : ¬ byLeave t :=
+  fun h => stops t b (rule t h).2
+
+end AE.AskedBefore

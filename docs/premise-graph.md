@@ -367,6 +367,7 @@ on its own line.
 | Who pays, in one table (#370) | R5, R7″, R21, R25, R31 |
 | Deals and things joined (#371) | R5, R7″, R20, R21, R25, R33 |
 | Whose certainty counts (#372) | R15, R25, R38 |
+| What older results ask before the tables (#373) | argumentative justification, universality, R17, R19, R21, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -769,6 +770,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #370 | result | Who pays, in one table |
 | #371 | result | Deals and things joined |
 | #372 | result | Whose certainty counts |
+| #373 | result | What older results ask before the tables |
 
 ## The dependencies
 
@@ -1120,6 +1122,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #370 | used by | R5 + R7″ + R21 + R25 + R31 | `falls_in_turn`, `price_of_a_lock`, `left_possible` |
 | #371 | used by | R5 + R7″ + R20 + R21 + R25 + R33 | `lent_out`, `in_its_shoes` |
 | #372 | used by | R15 + R25 + R38 | `never_wrong`, `left_one_out`, `not_twice`, `shown_alike` |
+| #373 | used by | R19 + R21 + R24 + R25 | `nothing_old`, `leave_as_far` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

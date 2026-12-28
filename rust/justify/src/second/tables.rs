@@ -6007,3 +6007,74 @@ pub(super) fn whose_certainty() -> Check {
     }
     Ok(cases)
 }
+
+/// What older results ask before the tables (#373). Seven facts that some older result turns on and neither table has. Of a thing: whoever asks ended the one that left it (#148, #152); it would stop a use that others have there (#87, #88, #231, #302); a claim is open that can be shown only by it as it is (#111);
+/// it is the last open room, where one is kept open (#140, R18′); an older claim on its debtor isn't met yet (#136); its owner gave leave (#24, #254). Of somebody that is held: nobody looks after the hold (#173), or its victim lets it go and all in danger are warned (#135).
+/// Put beside the tables as they are, some clash; asked before them nothing clashes, and where all the answers are no the tables say what they said.
+pub(super) fn asked_before() -> Check {
+    let mut cases = 0u64;
+    let mut clashes = [0u32; 8];
+    let (mut same, mut shut, mut opened) = (0u32, 0u32, 0u32);
+    for code in 0..5 * 6 * 3 * 3 * 3 * 32u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let t = Thing { whose: next(5), how: next(6), kind: next(3), act: next(3), debt: next(3), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
+        if !thing_fits(&t) {
+            continue;
+        }
+        let table = may_have(&t);
+        for asked in 0..64u32 {
+            let [ended, stops, evidence, last_room, older, leave] = [0, 1, 2, 3, 4, 5].map(|k| asked >> k & 1 == 1);
+            let open = t.whose == 0;
+            // each speaks of these cases only
+            let fits = (!ended || (open && t.act == 1)) && (!stops || open) && (!evidence || (open && t.act == 1)) && (!last_room || (open && t.kind == 1 && t.act == 1)) && (!older || (t.debt > 0 && t.act == 1)) && (!leave || (matches!(t.whose, 1 | 3) && t.how < 2 && t.act < 2));
+            if !fits {
+                continue;
+            }
+            cases += 1;
+            let mut says = vec![];
+            for (k, (on, yes)) in [(ended, false), (stops, false), (evidence, false), (last_room, false), (older, false), (leave, true)].into_iter().enumerate() {
+                if on {
+                    says.push((k, yes));
+                }
+            }
+            for (k, yes) in &says {
+                clashes[*k] += u32::from(*yes != table);
+            }
+            // what its owner might do with it: a claim older than the asker's bars the debt and not the leave
+            let one = if leave { t.kind != 2 } else { table && !(ended || stops || evidence || last_room || older) };
+            if asked == 0 {
+                same += u32::from(one == table);
+                if one != table {
+                    return fail("something old changed", t);
+                }
+            }
+            shut += u32::from(table && !one);
+            opened += u32::from(!table && one);
+            if says.iter().any(|s| s.1 != one) && !(leave && (older || t.kind == 2)) {
+                return fail("one rule", (t, asked, says));
+            }
+        }
+    }
+    // held on the doubt that its own wrong made
+    let mut held = [0u32; 3];
+    for (looked_after, let_go, force) in (0..8u8).map(|c| (c & 1 == 1, c & 2 == 2, c / 4)) {
+        cases += 1;
+        let table = one_rule(&Facts { on: 0, guards: false, why: 0, is: 1, doing: 0, stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force });
+        let one = table && looked_after && !let_go;
+        clashes[6] += u32::from(table && !looked_after);
+        clashes[7] += u32::from(table && let_go);
+        held[0] += u32::from(table);
+        held[1] += u32::from(one);
+        held[2] += u32::from(one && !table);
+    }
+    counts(format!("clashes {clashes:?} as before {same} shut {shut} opened {opened} held {held:?}"), "clashes [32, 34, 32, 16, 84, 82, 4, 4] as before 542 shut 122 opened 66 held [8, 2, 0]")?;
+    if clashes.contains(&0) {
+        return fail("a question that changes nothing", clashes);
+    }
+    Ok(cases)
+}
