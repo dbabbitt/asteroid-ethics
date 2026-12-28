@@ -6200,3 +6200,73 @@ pub(super) fn three_conventions() -> Check {
     }
     Ok(cases)
 }
+
+/// Threats and partners in the first test (#376). First, the four premises on what changes (#369) in worlds with a lie, credit, a threat and a ransom, each with the reading that such a handing over lets nothing go, and with the other.
+/// Then partners, for which that test has a robot too few: three robots, one thing, every history of up to five events. One uses it, lays it down, gives up its share, or gives its word that one of the others may join. Who has a share is told step by step, by what each act may change, and read off the whole history.
+/// Beside it a rule by which any one partner may let another in: how often does somebody's share shrink without an act of its own?
+pub(super) fn partners_and_threats() -> Check {
+    let rows = crate::justify::four_premises_and_readings();
+    counts(format!("{rows:?}"), "[(47988, 0, [true, false]), (47988, 0, [true, false]), (47988, 0, [true, false]), (14424, 0, [true, false])]")?;
+    if rows.iter().any(|r| r.1 > 0 || r.2 != [true, false]) {
+        return fail("the readings in the first test", rows);
+    }
+    let mut cases = rows.iter().map(|r| r.0 as u64).sum::<u64>();
+    // who, and what: 0 uses, 1 lays down, 2 gives up its share, 3 and 4 gives its word for one of the others
+    let events: Vec<(u32, u32)> = (0..15u32).map(|c| (c % 3, c / 3)).collect();
+    let (mut joins, mut shrinks, mut shared, mut stopped) = (0u32, 0u32, 0u32, 0u32);
+    for n in 1..=5u32 {
+        for code in 0..15usize.pow(n) {
+            cases += 1;
+            let h: Vec<(u32, u32)> = (0..n).map(|k| events[code / 15usize.pow(k) % 15]).collect();
+            let (mut has, mut uses, mut words) = (0u32, None::<u32>, [0u32; 3]);
+            for &(who, what) in &h {
+                let mine = has >> who & 1 == 1;
+                match what {
+                    0 if has == 0 => (has, uses) = (1 << who, Some(who)),
+                    0 if mine && uses.is_none_or(|u| u == who) => uses = Some(who),
+                    0 => stopped += 1,
+                    1 if uses == Some(who) => uses = None,
+                    2 if mine => {
+                        has &= !(1 << who);
+                        uses = uses.filter(|u| *u != who);
+                        words = if has == 0 { [0; 3] } else { words.map(|w| w & has) };
+                    }
+                    3 | 4 if mine => {
+                        let new = (who + what - 2) % 3;
+                        if has >> new & 1 == 0 {
+                            words[new as usize] |= 1 << who;
+                            shrinks += u32::from(has.count_ones() > 1 && words[new as usize] != has);
+                            if words[new as usize] == has {
+                                has |= 1 << new;
+                                words[new as usize] = 0;
+                                joins += 1;
+                                // whoever had a share has to say yes to the next one as well
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+                shared += u32::from(has.count_ones() > 1);
+            }
+            // off the whole: one has a share if it began on what nobody had, or all that had one then gave their word, each since it last joined; and it hasn't given it up since
+            fn share(h: &[(u32, u32)], r: u32) -> bool {
+                let Some((&(who, what), before)) = h.split_last() else { return false };
+                let had = share(before, r);
+                match what {
+                    0 => had || (who == r && (0..3).all(|q| !share(before, q))),
+                    2 => had && who != r,
+                    3 | 4 if (who + what - 2) % 3 == r && !had && share(before, who) => (0..3).filter(|q| *q != r && share(before, *q)).all(|q| {
+                        // its word for r stands: said while it had a share and r hadn't, and neither has changed since
+                        q == who || (0..before.len()).rev().take_while(|k| share(&h[..k + 1], q) && !share(&h[..k + 1], r)).any(|k| h[k].0 == q && h[k].1 >= 3 && (q + h[k].1 - 2) % 3 == r && share(&h[..k], q))
+                    }),
+                    _ => had,
+                }
+            }
+            if n == 5 && (0..3).any(|r| (has >> r & 1 == 1) != share(&h, r)) {
+                return fail("who has a share", (h, has));
+            }
+        }
+    }
+    counts(format!("joins {joins}, a share that would shrink without its owner's act {shrinks}, shared {shared}, not let {stopped}"), "joins 142812, a share that would shrink without its owner's act 20256, shared 278814, not let 162342")?;
+    Ok(cases)
+}

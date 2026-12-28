@@ -25059,3 +25059,15 @@ theorem promised_twice {R : Type} (owner : R) (a b : R) (two : a ≠ b) : ¬ (ow
   fun h => two (h.1.symm.trans h.2)
 
 end AE.ThreeConventions
+
+namespace AE.PartnersIn
+
+/-- **One more partner takes something from each that is there**, since each has to wait for one more; so, if nobody has less by another's act, all of them have to give their word. -/
+theorem all_have_to_agree {R : Type} (has : R → Prop) (agreed : R → Prop) (less : R → Prop) (joins : ∀ r, has r → less r) (r5 : ∀ r, less r → agreed r) : ∀ r, has r → agreed r :=
+  fun r h => r5 r (joins r h)
+
+/-- **With two robots nobody can tell a thing that both share from one that nobody has**: either of the two may take it up. It takes a stranger to tell. -/
+theorem takes_a_stranger {R : Type} (a b : R) (only : ∀ r, r = a ∨ r = b) (shared open_ : R → Prop) (s : ∀ r, shared r ↔ (r = a ∨ r = b)) (o : ∀ r, open_ r) : ∀ r, shared r ↔ open_ r :=
+  fun r => ⟨fun _ => o r, fun _ => (s r).mpr (only r)⟩
+
+end AE.PartnersIn
