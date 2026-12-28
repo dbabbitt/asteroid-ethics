@@ -253,6 +253,7 @@ results proved in Lean, written a second time and tested over small cases
   who sends whom elsewhere                         #389        holds in all 65552 cases
   holds on bodies in a ring                        #390        holds in all 2797 cases
   want counted without the thing                   #391        holds in all 1018 cases
+  whose loss counts after a taking                 #392        holds in all 1488 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

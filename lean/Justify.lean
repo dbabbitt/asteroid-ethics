@@ -25311,3 +25311,15 @@ theorem untold_is_title {W V : Type} (look : W → V) (spare : W → Prop) (aske
 theorem sooner_takes_the_store (days soon : Nat) (store : soon < days) : ∃ day, day ≤ days ∧ ¬ day ≤ soon := ⟨days, Nat.le_refl _, Nat.not_le.2 store⟩
 
 end AE.WantWithout
+
+namespace AE.KeptByAWrong
+
+/-- **What told against the taking tells against the keeping**: if an act is forbidden for whatever counts and tells against it, and the same loss goes on while the thing is kept, whoever might not take it may not keep it. -/
+theorem keeping_like_taking {A L : Type} (counts : L → Prop) (tells : L → A → Prop) (may : A → Prop) (grounds : ∀ a, may a ↔ ∀ l, counts l → ¬ tells l a) (take keep : A) (goes_on : ∀ l, tells l take → tells l keep) (not_take : ¬ may take) : ¬ may keep :=
+  fun m => not_take ((grounds take).2 fun l c t => (grounds keep).1 m l c (goes_on l t))
+
+/-- **And the taker's own loss doesn't count**, if a thing isn't to be shut to both: were its loss by giving back counted as well, it might neither keep the thing nor the other have it back. -/
+theorem taker_doesnt_count {A L : Type} (counts : L → Prop) (tells : L → A → Prop) (may : A → Prop) (grounds : ∀ a, may a ↔ ∀ l, counts l → ¬ tells l a) (keep give_back : A) (robbed taker : L) (r : counts robbed) (rk : tells robbed keep) (tg : tells taker give_back) (open_ : may keep ∨ may give_back) : ¬ counts taker :=
+  fun c => open_.elim (fun m => (grounds keep).1 m robbed r rk) fun m => (grounds give_back).1 m taker c tg
+
+end AE.KeptByAWrong

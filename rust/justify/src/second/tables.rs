@@ -7325,3 +7325,49 @@ pub(super) fn want_without() -> Check {
     }
     Ok(cases)
 }
+
+/// What tells against the taking tells against the keeping (#392). A thing is used, and taken from its user, again and again, by three robots. Whose loss counts? Of four sorts: begun when nothing that counts told against it, or when something did; and still having the thing, or put out of it: 16 rules, each by its own lights.
+/// Every row of up to five holders. Is the thing ever shut to everybody, or open to several that had it? May it be taken from one that began rightly? Does a loss count while one has the thing and not once one is put out, or the other way round?
+pub(super) fn kept_by_a_wrong() -> Check {
+    let mut cases = 0u64;
+    let mut faults = vec![];
+    for rule in 0..16u32 {
+        let counts_ = |right: bool, has: bool| rule >> (2 * u32::from(!right) + u32::from(!has)) & 1 == 1;
+        // shut to all; open to more than one of those that had it; taken by leave from whoever began rightly; and whoever began rightly may not have it again
+        let mut bad = [0u32; 4];
+        for n in 1..=5u32 {
+            for code in 0..3 * 2u32.pow(n - 1) {
+                cases += 1;
+                // who had it, one after the other
+                let mut row = vec![code % 3];
+                for k in 0..n - 1 {
+                    row.push((row[k as usize] + 1 + (code / 3 >> k & 1)) % 3);
+                }
+                // each one's latest use: did it begin rightly? whoever comes back to its own goes on
+                let mut right: [Option<bool>; 3] = [None; 3];
+                for (i, x) in row.iter().enumerate() {
+                    let holder = if i == 0 { None } else { Some(row[i - 1]) };
+                    let told = (0..3u32).any(|y| y != *x && right[y as usize].is_some_and(|r| counts_(r, holder == Some(y))));
+                    if i > 0 && !told && right[row[i - 1] as usize] == Some(true) && right[*x as usize] != Some(true) {
+                        bad[2] += 1;
+                    }
+                    if right[*x as usize] != Some(true) {
+                        right[*x as usize] = Some(!told);
+                    }
+                }
+                let holder = *row.last().unwrap();
+                let may = |x: u32| (0..3u32).all(|y| y == x || !right[y as usize].is_some_and(|r| counts_(r, y == holder)));
+                let had = (0..3u32).filter(|x| right[*x as usize].is_some());
+                bad[0] += u32::from((0..3).all(|x| !may(x)));
+                bad[1] += u32::from(had.filter(|x| may(*x)).count() > 1);
+                bad[3] += u32::from(!may(row[0]));
+            }
+        }
+        // the moment: the same loss, had or put out
+        let moment = counts_(true, true) != counts_(true, false) || counts_(false, true) != counts_(false, false);
+        faults.push((rule, bad, moment));
+    }
+    let clean: Vec<u32> = faults.iter().filter(|f| f.1 == [0; 4]).map(|f| f.0).collect();
+    counts(format!("{faults:?} clean {clean:?}"), "[(0, [0, 90, 156, 0], false), (1, [0, 30, 0, 30], true), (2, [30, 0, 90, 60], true), (3, [0, 0, 0, 0], false), (4, [0, 90, 156, 0], true), (5, [0, 0, 0, 60], true), (6, [30, 0, 90, 60], true), (7, [60, 0, 0, 60], true), (8, [0, 90, 156, 0], true), (9, [60, 24, 0, 66], true), (10, [66, 0, 90, 78], true), (11, [78, 0, 0, 78], true), (12, [0, 90, 156, 0], false), (13, [78, 0, 0, 90], true), (14, [66, 0, 90, 78], true), (15, [90, 0, 0, 90], false)] clean [3]")?;
+    Ok(cases)
+}
