@@ -376,6 +376,7 @@ on its own line.
 | Neglect and goods, in time (#379) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, F9 |
 | A third robot in the first test, and a fourth (#380) | *core*, R21 |
 | The two-robot results, with more robots (#381) | *core*, R21 |
+| One thing that would help, and two claims (#382) | R5, R7″, R21, R31, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -787,6 +788,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #379 | result | Neglect and goods, in time |
 | #380 | result | A third robot in the first test, and a fourth |
 | #381 | result | The two-robot results, with more robots |
+| #382 | result | One thing that would help, and two claims |
 
 ## The dependencies
 
@@ -1147,6 +1149,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #379 | used by | R5 + R21 + R24 + R25 + R31 | `only_the_unaware`, `stays_out` |
 | #380 | used by | R1 + R2 + R3 + R4 + R5 + R21 | `any_is_all`, `exactly_every_word` |
 | #381 | used by | R1 + R2 + R3 + R4 + R5 + R12 + R21 | `stays_refuted`, `earliest_keeps` |
+| #382 | used by | R5 + R7″ + R21 + R31 + R37 | `no_idle_turn`, `want_doesnt_tell` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -6593,3 +6593,85 @@ pub(super) fn more_robots() -> Check {
     counts(format!("{fails:?}"), "[(0, 2, [0, 4, 0, 3, 3, 2, 3]), (0, 3, [0, 4, 4, 3, 3, 2, 3]), (0, 4, [0, 4, 4, 3, 3, 2, 3]), (1, 2, [0, 4, 0, 3, 3, 2, 3]), (1, 3, [4, 4, 0, 3, 3, 2, 3]), (1, 4, [4, 4, 0, 3, 3, 2, 3]), (2, 2, [3, 3, 3, 0, 0, 2, 0]), (2, 3, [3, 3, 3, 0, 3, 2, 4]), (2, 4, [3, 3, 3, 0, 3, 2, 5]), (3, 2, [3, 3, 3, 0, 0, 2, 0]), (3, 3, [3, 3, 3, 3, 0, 2, 3]), (3, 4, [3, 3, 3, 3, 0, 2, 3]), (4, 2, [2, 2, 2, 2, 2, 0, 2]), (4, 3, [2, 2, 2, 2, 2, 0, 2]), (4, 4, [2, 2, 2, 2, 2, 0, 2])]")?;
     Ok(cases)
 }
+
+/// One thing that would help, and two claims (#382). A debtor owes two. Each has a common claim, or one and is in want that has nothing to do with it, or was wronged and is in no want, or is in danger by this very wrong, which the thing would turn away. It is the debtor's last; or there is something else as good for whoever only collects; or something else that is worth less.
+/// To turn the danger away uses the thing up, or gives it back whole; whoever only collects keeps it. One claim is older, or neither; nobody has begun, or one has. Who may have it now? The rule compares what each order leaves to whom, and is put beside a list of cases; as the older results say it some clash, and mended none.
+pub(super) fn two_claims() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut not_by_age, mut second, mut settled) = (0u64, 0u32, 0u32, 0u32, 0u32);
+    let rule = |kind: [u32; 2], stock: u32, comes_back: bool, older: u32, begun: u32| {
+        // the debtor's last is within reach only of whoever is in danger by its wrong
+        let can = kind.map(|k| stock > 0 || k == 3);
+        // who is served if this one has it now
+        let serves = |r: usize| {
+            let o = 1 - r;
+            let later = can[o] && kind[o] != 3 && (stock == 1 || (comes_back && kind[r] == 3));
+            [r == 0 || later, r == 1 || later]
+        };
+        [0usize, 1].map(|r| {
+            let o = 1 - r;
+            let more = |a: usize, b: usize| serves(a) != serves(b) && (0..2).all(|x| serves(a)[x] || !serves(b)[x]);
+            can[r] && (!can[o] || begun == r as u32 + 1 || (begun == 0 && !more(o, r) && (more(r, o) || older != o as u32)))
+        })
+    };
+    for code in 0..4 * 4 * 3 * 2 * 3 * 3u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d
+        };
+        // 0 a common claim, 1 the same and in want for another reason, 2 wronged and in no want, 3 in danger by this wrong
+        let kind = [next(4), next(4)];
+        // stock: 0 it is the last, 1 something else as good, 2 something else that is worth less; older: 0 the first, 1 the second, 2 neither; begun: 0 nobody, 1 the first, 2 the second
+        let (stock, comes_back, older, begun) = (next(3), next(2) == 1, next(3), next(3));
+        if begun > 0 && stock == 0 && kind[begun as usize - 1] != 3 {
+            continue;
+        }
+        cases += 1;
+        let one = rule(kind, stock, comes_back, older, begun);
+        // the same as a list
+        let list = [0usize, 1].map(|r| {
+            let o = 1 - r;
+            let (mine, others) = (kind[r] == 3, kind[o] == 3);
+            match () {
+                _ if begun > 0 => begun == r as u32 + 1,
+                _ if stock == 0 && !mine => false,
+                _ if stock == 0 && !others => true,
+                _ if mine != others && (stock == 1 || comes_back) => mine,
+                _ => older != o as u32,
+            }
+        });
+        // want for another reason, or having been wronged, changes nothing
+        let plain = rule(kind.map(|k| if k == 3 { 3 } else { 0 }), stock, comes_back, older, begun);
+        if list != one || plain != one || (begun == 0 && !one[0] && !one[1] && (stock > 0 || kind.contains(&3))) {
+            return fail("one rule and a list", (kind, stock, comes_back, older, begun, one, list));
+        }
+        if begun == 0 && kind.contains(&3) && kind != [3, 3] {
+            let r = usize::from(kind[1] == 3);
+            settled += u32::from(one[r] && !one[1 - r]);
+            second += u32::from(!one[r]);
+            not_by_age += u32::from(one[r] && !one[1 - r] && older == 1 - r as u32);
+        }
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![]; // may the first have it now?
+            let mut say = |n: u32, y: bool, bound: bool| if !mended || bound { says.push((n, y)) };
+            if older < 2 { say(136, older == 0, one[0] == (older == 0)); } // the older claim first
+            if stock == 0 && kind[0] != 3 { say(326, false, true); } // a debtor's last isn't for a common claim
+            if kind[0] == 3 { say(378, true, one[0]); } // whoever is in danger by it may use its things
+            if kind[1] == 3 { say(378, false, !one[0] || one[1]); }
+            if begun > 0 { say(24, begun == 1, true); } // a use that has begun goes on
+            if kind[0] == 1 && kind[1] != 1 { say(237, false, !one[0]); } // want is no title
+            if mended {
+                says.retain(|s| s.0 != 378 || one[0] != one[1]);
+                if says.iter().any(|s| s.1 != one[0]) {
+                    return fail("mended", (kind, stock, comes_back, older, begun, one, says));
+                }
+                continue;
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    counts(format!("{cases} clashing {clashing}; one in danger and one that collects: the first alone {settled}, against its age {not_by_age}, the other or either {second} {clashes:?}"), "720 clashing 312; one in danger and one that collects: the first alone 96, against its age 30, the other or either 6 {(24, 136): 72, (24, 237): 36, (24, 378): 54, (136, 24): 72, (136, 237): 44, (136, 326): 30, (136, 378): 66, (378, 24): 54, (378, 136): 66, (378, 378): 54}")?;
+    Ok(cases)
+}

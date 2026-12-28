@@ -25158,3 +25158,15 @@ theorem earliest_keeps {R : Type} (a : R) (steps : List ((R → Bool) × List R)
     exact ih _ (fun t ht => h t (by simp [ht]))
 
 end AE.MoreRobots
+
+namespace AE.TwoClaims
+
+/-- **An order that costs one and helps nobody has nothing for it**: if a way of going first counts only where it serves somebody that the other way leaves out, then where the other serves all that this one serves, and more, the other goes first. -/
+theorem no_idle_turn {R : Type} (served served' : R → Prop) (may : Prop) (rule : may → ∃ r, served r ∧ ¬ served' r) (all : ∀ r, served r → served' r) : ¬ may :=
+  fun m => let ⟨r, s, n⟩ := rule m; n (all r s)
+
+/-- **Where one of two goes without whoever is first, the older claim decides, and want doesn't**: if only the order in which the claims arose may tell two claimants apart, two cases with the same order have the same verdict, whoever is in want. -/
+theorem want_doesnt_tell {C : Type} (older : C → Prop) (first : C → Prop) (rule : ∀ c d, (older c ↔ older d) → (first c ↔ first d)) (c d : C) (o : older c) (o' : older d) : first c ↔ first d :=
+  rule c d ⟨fun _ => o', fun _ => o⟩
+
+end AE.TwoClaims
