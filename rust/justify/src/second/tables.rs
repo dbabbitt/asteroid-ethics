@@ -6483,3 +6483,113 @@ pub(super) fn third_robot() -> Check {
     counts(format!("{fails:?}"), "[(2, true, [0, 0, 0, 0, 0, 3]), (2, false, [2, 2, 2, 2, 2, 0]), (3, true, [0, 4, 0, 3, 4, 3]), (3, false, [2, 2, 2, 2, 2, 0]), (4, true, [0, 4, 8, 3, 4, 3]), (4, false, [2, 2, 2, 2, 2, 0])]")?;
     Ok(cases)
 }
+
+/// The two-robot results with more robots (#381). What two robots refute stays refuted; what passes with two may fail with three. Asked of a thing that is handed over with something still open: a price to come, a yes to come, a lie, a threat.
+/// A robot takes the thing up or takes it from another, lays it down, hands it over for good or with that open, settles what was open, or says that it isn't the owner's. Of claims that conflict the earliest counts, and once that one has lapsed counting starts afresh (#32): whoever holds the thing then argues from it.
+/// Five readings of when whoever handed over with something open has let go, and seven rules on whose the thing is, with two, three and four robots, in every state that a history of any length leads to.
+pub(super) fn more_robots() -> Check {
+    // who holds it, and whether it was taken from its owner; whose claim counts; what is open, giver and receiver; whose it is by the rule; and who says that it isn't
+    type State = (Option<u8>, bool, Option<u8>, Vec<(u8, u8)>, Option<u8>, u8);
+    let mut cases = 0u64;
+    // per reading and number of robots: how many events the shortest history has on which each rule fails; 0: none, of any length
+    let mut fails = vec![];
+    // let go: when it is settled; when settled, and to the one that settled if the thing was taken meanwhile; never; when the receiver hands it on to somebody else; at once
+    for reading in 0..5u8 {
+        for robots in 2..=4u8 {
+            let mut first = [0u32; 7];
+            for (rule, first) in first.iter_mut().enumerate() {
+                let start: State = (None, false, None, vec![], None, 0);
+                let mut seen: std::collections::HashSet<State> = [start.clone()].into();
+                let (mut layer, mut depth) = (vec![start], 0u32);
+                while !layer.is_empty() && *first == 0 {
+                    depth += 1;
+                    let mut next = vec![];
+                    for s in &layer {
+                        // 0 takes it, 1 lays it down, 2 for good, 3 with something open, 4 settles, 5 contests
+                        for (what, r, q) in (0..6u8).flat_map(|w| (0..robots).flat_map(move |r| (0..robots).map(move |q| (w, r, q)))) {
+                            if matches!(what, 2 | 3) == (r == q) || (matches!(what, 1..=3) && s.0 != Some(r)) || (what == 0 && s.0 == Some(r)) || (what == 5 && rule != 6) {
+                                continue;
+                            }
+                            let (mut holds, mut taken, mut claim, mut open, mut whose, mut against) = s.clone();
+                            let had = whose;
+                            match what {
+                                0 => {
+                                    holds = Some(r);
+                                    taken = claim.is_some_and(|c| c != r);
+                                }
+                                1 => {
+                                    (holds, taken) = (None, false);
+                                    claim = claim.filter(|c| *c != r);
+                                    whose = whose.filter(|w| *w != r);
+                                }
+                                2 | 3 => {
+                                    holds = Some(q);
+                                    // whoever handed it to this one with something open, if it doesn't go back there
+                                    let from = |g: u8| g != q && open.contains(&(g, r));
+                                    if claim == Some(r) && (what == 2 || reading == 4) || reading == 3 && claim.is_some_and(from) {
+                                        claim = None;
+                                    }
+                                    if whose == Some(r) && (what == 2 || rule == 5) || rule == 4 && whose.is_some_and(from) {
+                                        whose = Some(q);
+                                    }
+                                    taken &= Some(q) != claim;
+                                    // what comes back to whoever gave it leaves nothing open
+                                    open.retain(|o| o.0 != r && o.0 != q);
+                                    if what == 3 {
+                                        open.push((r, q));
+                                    }
+                                }
+                                4 => {
+                                    let of = |g: u8| open.contains(&(g, r));
+                                    if whose.is_some_and(of) {
+                                        whose = match rule {
+                                            0 => holds,                                 // whoever holds it
+                                            1 => Some(r),                               // the one that settled
+                                            2 => if taken { Some(r) } else { holds },   // that one, or whom it came to by being handed on
+                                            _ => whose,                                 // the giver, still
+                                        };
+                                    }
+                                    if reading < 2 && claim.is_some_and(of) {
+                                        claim = (reading == 1 && taken).then_some(r);
+                                    }
+                                    open.retain(|o| o.1 != r);
+                                }
+                                _ => {
+                                    if whose.is_some_and(|w| w != r) {
+                                        against |= 1 << r;
+                                        // what most robots say
+                                        if 2 * against.count_ones() > u32::from(robots) {
+                                            whose = None;
+                                        }
+                                    }
+                                }
+                            }
+                            // whoever holds it when no claim counts argues from it
+                            claim = claim.or(holds);
+                            whose = whose.or(holds);
+                            taken &= holds.is_some() && holds != claim;
+                            open.retain(|o| Some(o.0) == claim || Some(o.0) == whose);
+                            open.sort_unstable();
+                            if whose != had {
+                                against = 0;
+                            }
+                            let t = (holds, taken, claim, open, whose, against);
+                            if !seen.insert(t.clone()) {
+                                continue;
+                            }
+                            if *first == 0 && t.2.is_some() && t.4 != t.2 {
+                                *first = depth;
+                            }
+                            next.push(t);
+                        }
+                    }
+                    layer = next;
+                }
+                cases += seen.len() as u64;
+            }
+            fails.push((reading, robots, first));
+        }
+    }
+    counts(format!("{fails:?}"), "[(0, 2, [0, 4, 0, 3, 3, 2, 3]), (0, 3, [0, 4, 4, 3, 3, 2, 3]), (0, 4, [0, 4, 4, 3, 3, 2, 3]), (1, 2, [0, 4, 0, 3, 3, 2, 3]), (1, 3, [4, 4, 0, 3, 3, 2, 3]), (1, 4, [4, 4, 0, 3, 3, 2, 3]), (2, 2, [3, 3, 3, 0, 0, 2, 0]), (2, 3, [3, 3, 3, 0, 3, 2, 4]), (2, 4, [3, 3, 3, 0, 3, 2, 5]), (3, 2, [3, 3, 3, 0, 0, 2, 0]), (3, 3, [3, 3, 3, 3, 0, 2, 3]), (3, 4, [3, 3, 3, 3, 0, 2, 3]), (4, 2, [2, 2, 2, 2, 2, 0, 2]), (4, 3, [2, 2, 2, 2, 2, 0, 2]), (4, 4, [2, 2, 2, 2, 2, 0, 2])]")?;
+    Ok(cases)
+}

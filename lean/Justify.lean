@@ -25134,3 +25134,27 @@ theorem exactly_every_word {R : Type} (has may : R → Prop) (word : R → R →
   ⟨fun m p h => (alone p h q (fun e => out (e ▸ h)) m).resolve_left out, idle q out⟩
 
 end AE.ThirdRobot
+
+namespace AE.MoreRobots
+
+/-- **What two robots refute stays refuted**: if every history of the smaller world is one of the larger, and a rule fails there on whatever it fails on here, more robots save no rule. -/
+theorem stays_refuted {H K : Type} (as_in : H → K) (fails : H → Prop) (fails' : K → Prop) (same : ∀ h, fails h → fails' (as_in h)) (bad : ∃ h, fails h) : ∃ k, fails' k :=
+  let ⟨h, f⟩ := bad; ⟨as_in h, same h f⟩
+
+/-- Claims on a thing, the earliest first. At each step some are let go, and new ones come behind. -/
+def after {R : Type} (l : List R) (steps : List ((R → Bool) × List R)) : List R :=
+  steps.foldl (fun l s => l.filter s.1 ++ s.2) l
+
+/-- **Whoever has the earliest claim keeps it till that one is let go**, whatever counts as letting go, however many come and however long it goes on. -/
+theorem earliest_keeps {R : Type} (a : R) (steps : List ((R → Bool) × List R)) : ∀ l : List R, (∀ s ∈ steps, s.1 a = true) → ∃ m, after (a :: l) steps = a :: m := by
+  induction steps with
+  | nil => intro l _; exact ⟨l, rfl⟩
+  | cons s steps ih =>
+    intro l h
+    have hs : s.1 a = true := h s (by simp)
+    have e : after (a :: l) (s :: steps) = after (a :: (l.filter s.1 ++ s.2)) steps := by
+      simp [after, hs]
+    rw [e]
+    exact ih _ (fun t ht => h t (by simp [ht]))
+
+end AE.MoreRobots
