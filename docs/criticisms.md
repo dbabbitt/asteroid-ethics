@@ -31,7 +31,7 @@ The criticisms below are of the first three kinds.
 | words only: "derived", "contradicts himself", "the only standard", "proved" | 1, 3, 4, 5 and 7 for the rest; 10 and 11 |
 | what was changed since | 6, 12 |
 
-Nothing here reaches it by a clash or by a premise shown to be false, as far as we know. One that did would come before all others.
+How many of the premises and choices one has to hold at all is in [simplify.md](simplify.md). Nothing here reaches it by a clash or by a premise shown to be false, as far as we know. One that did would come before all others.
 
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|

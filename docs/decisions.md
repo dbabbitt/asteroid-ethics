@@ -44,12 +44,20 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 
 ## The rows by the rule they are cases of
 
-After a review of 28 December 2026. To reverse a row alone is possible where it stands alone (#354); a row that is a case of one of these goes with it.
+After two reviews of 28 December 2026. **To go through the decisions, start here.** Confirm or turn down the five rules, and the rows in the third column go with them: what was rejected there breaks the rule. The rows in the fourth column keep to the rule either way, and are choices of their own. This was sorted by reading; that the rules hold over the tables is checked where the last column says so.
 
-| Rule | Rows | Checked |
-|---|---|---|
-| On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #346 (3), #351, #372 | over the table of conduct (#385) |
-| A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own. To stop giving isn't to take | #349, #352 (1), #371 (2) | over the table of things (#385) |
-| What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #381, #383, #387 | in the table of deals (#368), and #383 |
-| A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3), #379, #382 | over the table of things (#385) |
-| Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #355, #363 (4), #378 | over the table of conduct (#385) |
+| | Rule | Goes with it | Still a choice | Checked |
+|---|---|---|---|---|
+| 1 | On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #351 | #346 (3): that a helper may hold two of whom one surely attacks. #372: who has to show it, where one struck | over the table of conduct (#385) |
+| 2 | A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own | #352 (1) | #349: that to stop giving isn't to take. #360: who owes for the wait. #371 (2): how a buyer that can't pay stands | over the table of things (#385) |
+| 3 | What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #383 | #381: when a price paid meanwhile counts. #387: that it is enough to have seen it with things of that kind | in the table of deals (#368), and #383 |
+| 4 | A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3) | #379: that a sale at its price puts a thing out of reach. #382: which of two claims goes first | over the table of things (#385) |
+| 5 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #378 | #363 (4): that whoever put somebody to sleep has to wake it | over the table of conduct (#385) |
+
+**Beside the rules.**
+- *A choice of its own:* #346 (6), found food; #347 (4), a default among equals; #370 (2) and (3), which are one: nobody has to guard against another's wrong, nor answers for it unless it helped it on; #377 (1), a wrong shuts its doer out of what the wrong opened, and out of nothing else; #377 (3), when a claim to evidence counts; #397, whose rival isn't adopted.
+- *Follows from what was decided before:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
+- *About method, or a count:* #373, #384.
+- *Reversed:* #355.
+
+So there are five rules and sixteen choices to look at, in place of thirty-seven rows. To reverse a row alone is possible where it stands alone (#354).

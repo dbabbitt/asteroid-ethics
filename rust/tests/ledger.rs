@@ -470,6 +470,54 @@ fn claim_ids_are_unique() {
     assert!(twice.is_empty(), "used twice: {twice:?}");
 }
 
+/// docs/simplify.md says how many results each set of premises carries. Counted here from the ledger's premise column and the page's own table of what follows.
+#[test]
+fn simplify_counts_match_the_ledger() {
+    let ids = |s: &str| -> BTreeSet<String> {
+        s.split(|c: char| !(c.is_alphanumeric() || "′″‴".contains(c)))
+            .filter(|w| w.starts_with(['R', 'C']) && w[1..].starts_with(|c: char| c.is_ascii_digit()))
+            .map(String::from)
+            .collect()
+    };
+    let results: Vec<BTreeSet<String>> = read("docs/premises.md")
+        .lines()
+        .filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit()))
+        .map(|l| l.split(" | ").nth(2).unwrap_or_default().to_string())
+        .map(|col| {
+            // "R1–R5" names all five
+            let mut all = ids(&col);
+            for (a, b) in col.match_indices('–').map(|(i, d)| (&col[..i], &col[i + d.len()..])) {
+                let from = a.rsplit('R').next().and_then(|n| n.parse::<u32>().ok());
+                let to = b.strip_prefix('R').and_then(|n| n.split(|c: char| !c.is_ascii_digit()).next()?.parse::<u32>().ok());
+                if let (Some(from), Some(to)) = (from, to) {
+                    all.extend((from..=to).map(|i| format!("R{i}")));
+                }
+            }
+            all
+        })
+        .collect();
+    let page = read("docs/simplify.md");
+    let row = |l: &str| -> Vec<String> { l.trim_matches('|').split('|').map(|c| c.trim().to_string()).collect() };
+    let part = |from: &str, to: &str| page.split(from).nth(1).unwrap().split(to).next().unwrap().lines().filter(|l| l.starts_with("| ")).skip(1).map(row).collect::<Vec<_>>();
+    let follows: Vec<(String, BTreeSet<String>, bool)> = part("## 2.", "## 3.").iter().map(|r| (r[0].clone(), ids(&r[1]), r[2].starts_with("in full"))).collect();
+    assert!(follows.len() > 10);
+    let count = |held: &BTreeSet<String>, partly: bool| {
+        let mut all = held.clone();
+        while let Some((new, ..)) = follows.iter().find(|(p, from, full)| (*full || partly) && !all.contains(p) && from.is_subset(&all)) {
+            all.insert(new.clone());
+        }
+        results.iter().filter(|r| r.is_subset(&all)).count().to_string()
+    };
+    let mut held = BTreeSet::new();
+    let (mut said, mut counted) = (vec![], vec![]);
+    for r in part("## 1.", "## 2.") {
+        held.extend(ids(&r[1]));
+        said.push((r[2].clone(), r[3].clone()));
+        counted.push((count(&held, false), count(&held, true)));
+    }
+    assert_eq!(said, counted, "docs/simplify.md, table 1");
+}
+
 /// The six questions on conduct are on the page as the checker has them, where they are asked of every situation (#396).
 #[test]
 fn the_page_has_the_six_questions() {

@@ -9,6 +9,8 @@ missing for goods. *There need has two consistent places left:* that arguing yie
 
 Refusing a premise "without contradiction" means that we have a rule or a reading that does without it and is consistent. The last column names it. That a premise *can* be refused doesn't show that it is wrong.
 
+How few of them one could do with is in [simplify.md](simplify.md).
+
 ## 1. Granted in the act of denying
 
 Whoever says "this is wrong" uses its body and stands somewhere while it says it (F1, F3). It can't deny *that*, nor that it may go on now, if it means to be saying something. That is the whole of what the act
