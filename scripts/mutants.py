@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Breaks the checks of `ae justify second` in thousands of small ways, one at a time, and lists the breaks that no check notices.
 
-    python3 scripts/mutants.py WORKDIR [JOBS]
+    python3 scripts/mutants.py WORKDIR [JOBS [NAMES]]
 
 WORKDIR is a new directory outside the repository, where an instrumented copy is built (nothing in the repository is changed). The breaks: a condition
 turned round, a conjunction made false, a disjunction made true, a count turned round. All are built in at once and switched on by number, so a run
 takes some five minutes. What is listed isn't always a gap: loosening an assertion that holds is never noticed, and those are only counted.
-docs/tests.md says what was found. (A break in one check only is charged to the checks that call it, and then to all of them.)
+docs/tests.md says what was found. NAMES, function names with commas between them, breaks only these, say after a gap in them was closed. (A break in one check only is charged to the checks that call it, and then to all of them.)
 """
 import collections, glob, json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.abspath(sys.argv[1]); JOBS = int(sys.argv[2]) if len(sys.argv) > 2 else max(1, (os.cpu_count() or 4) - 3)
+ONLY = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
 if os.path.commonpath([ROOT, WORK]) == ROOT or os.path.exists(WORK): sys.exit('WORKDIR has to be new, and outside the repository')
 shutil.copytree(ROOT + '/rust/justify/src', WORK + '/src'); os.chdir(WORK)
 if os.path.exists(ROOT + '/rust/Cargo.lock'): shutil.copy(ROOT + '/rust/Cargo.lock', 'Cargo.lock')
@@ -76,6 +77,9 @@ i=t.index('let checks: [('); i0=t.rindex('\n',0,t.rindex('let mut out',0,i)); j=
 body=t[t.index('= [',i)+2:j]
 t=t[:i0]+'\n    let checks: Vec<(&\'static str, &\'static str, fn() -> Check)> = vec!'+body.lstrip()+'    ];\n    checks\n}\n'
 open(base+'mod.rs','w').write(t)
+if ONLY is not None:
+    if ONLY - {m['fn'] for m in muts}: sys.exit('nothing to break in ' + ', '.join(ONLY - {m['fn'] for m in muts}))
+    muts = [m for m in muts if m['fn'] in ONLY]
 names=re.findall(r'^\s*\("(.*?)", "(.*?)", (\w+)\),',body,re.M)
 json.dump(dict(muts=muts,checks=names),open('muts.json','w'))
 p='src/lib.rs'; t=open(p).read()
