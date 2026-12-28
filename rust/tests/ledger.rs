@@ -557,6 +557,20 @@ fn the_small_model_uses_only_its_premises() {
     }
 }
 
+/// Wherever the papers say what the rules of force come to, they print the same six questions (#404).
+#[test]
+fn the_papers_print_six_questions() {
+    let start = "Is there something to stop, or to save?";
+    let mut seen = vec![];
+    for page in ["docs/paper-short.md", "docs/paper.md"] {
+        let text = read(page);
+        assert!(!text.contains("five questions"), "{page} still has five");
+        assert_eq!(text.matches("six questions. ").count() + text.matches("six questions (").count(), text.matches(start).count(), "{page}");
+        seen.extend(text.split(start).skip(1).map(|t| t.split_inclusive('?').take(5).collect::<String>()));
+    }
+    assert!(seen.len() >= 3 && seen.iter().all(|s| *s == seen[0]), "{seen:#?}");
+}
+
 /// Both papers print the same premises, word for word (#403).
 #[test]
 fn both_papers_print_the_same_premises() {
