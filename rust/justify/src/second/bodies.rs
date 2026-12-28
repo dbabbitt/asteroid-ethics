@@ -143,7 +143,7 @@ pub(super) fn cried_no() -> Check {
 /// What a guardian may do (#187): three things it could do, two ways things may be, two kinds of lasting loss, and every rule for what the guardian
 /// may choose. One rule meets the conditions, it leaves something to choose, and others may step in exactly where the guardian chooses what it may not.
 pub(super) fn keeper() -> Check {
-    let mut cases = 0;
+    let (mut cases, mut choices) = (0, [0u32; 4]);
     for (code, could) in (0..4096u32).flat_map(|c| (1..4u32).map(move |w| (c, w))) {
         cases += 1;
         let loses = |o: u32, w: u32| code >> (4 * o + 2 * w) & 3;
@@ -158,6 +158,7 @@ pub(super) fn keeper() -> Check {
         if rules.len() != 1 || rules[0] == 0 {
             return fail("one rule, with something to choose", (code, could, rules));
         }
+        choices[rules[0].count_ones() as usize] += 1;
         for k in 0..3 {
             // others go by #181, measured by what the keeper does
             let others = (0..3).any(|o| o != k && no_worse(o, k) && !no_worse(k, o));
@@ -166,13 +167,14 @@ pub(super) fn keeper() -> Check {
             }
         }
     }
+    counts(format!("{choices:?}"), "[0, 5661, 4617, 2010]")?;
     Ok(cases)
 }
 
 /// Robot, drone or good (#188): every way of putting the three in two classes with every rule by class; every run of five events in a guardianship between
 /// two robots; and every danger a drone may be.
 pub(super) fn three_kinds() -> Check {
-    let mut cases = 0;
+    let (mut cases, mut stopped) = (0, [0u32; 2]);
     for (class, operate, destroy) in (0..8u32).flat_map(|c| (0..4u32).flat_map(move |o| (0..4u32).map(move |d| (c, o, d)))) {
         cases += 1;
         let by = |rule: u32, kind: u32| rule >> (class >> kind & 1) & 1 == 1; // kinds: 0 robot, 1 drone, 2 good
@@ -208,10 +210,13 @@ pub(super) fn three_kinds() -> Check {
         // what may be done about a blameless person that surely is a danger, and on a doubt about a thing
         let person = clear && !milder && is == 0 && takes <= stake && force != 3;
         let thing = clear && !milder && force == 0 && (is == 0 || (is < 3 && stake > 0));
+        stopped[0] += u32::from(person);
+        stopped[1] += u32::from(thing);
         if (person || thing) && (force == 3 || (is != 0 && force != 0) || !clear || milder) {
             return fail("a drone that is a danger", (is, stake, milder, clear, force));
         }
     }
+    counts(format!("{stopped:?}"), "[6, 7]")?;
     Ok(cases)
 }
 

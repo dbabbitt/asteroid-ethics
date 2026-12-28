@@ -35,6 +35,27 @@ fn fail<T: std::fmt::Debug>(what: &str, case: T) -> Check {
     Err(format!("{what}: {case:?}"))
 }
 
+/// Rules that speak of one case, each with its answer: whether two pull apart, and which. Used by the tables that put older rules side by side.
+fn pull_apart(says: &[(u32, bool)], clashes: &mut std::collections::BTreeMap<(u32, u32), u32>) -> bool {
+    let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
+    for a in &yes {
+        for b in &no {
+            *clashes.entry((a.0, b.0)).or_default() += 1;
+        }
+    }
+    !yes.is_empty() && !no.is_empty()
+}
+
+/// The counts of a check. The texts quote them, so a change in one fails it; with `AE_SHOW=1` they are shown instead.
+fn counts(got: String, quoted: &str) -> Result<(), String> {
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{got}");
+    } else if got != quoted {
+        return Err(format!("counts: {got:?}, and not {quoted:?}"));
+    }
+    Ok(())
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
     let checks: [(&str, &str, fn() -> Check); 228] = [

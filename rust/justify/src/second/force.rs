@@ -181,7 +181,7 @@ pub(super) fn risk() -> Check {
     let milder = |m: &Opt, o: &Opt| m.1[0] <= o.1[0] && m.1[1] <= o.1[1] && m.1 != o.1;
     let as_good = |m: &Opt, o: &Opt| (0..2).all(|w| (m.0[w] || !o.0[w]) && m.2[w] <= o.2[w]);
     let permitted = |have: &[&Opt], o: &Opt| o.0 != [false; 2] && !have.iter().any(|m| milder(m, o) && as_good(m, o));
-    let mut cases = 0;
+    let (mut cases, mut used, mut tried_first) = (0, 0u32, 0u32);
     for a in &all {
         for b in &all {
             for c in &all {
@@ -194,9 +194,11 @@ pub(super) fn risk() -> Check {
             if a.0 == [true; 2] && a.2[0] <= b.2[0] && a.2[1] <= b.2[1] && milder(a, b) && permitted(&[a, b], b) {
                 return fail("stronger than what is sure", (a, b));
             }
+            used += u32::from(permitted(&[a, b], b));
             // first `a`, then `b` if `a` fails
             let less = a.1[0] < b.1[0] && a.1[1] < b.1[1] && (0..2).all(|w| !a.0[w] || a.2[w] <= b.2[w]);
             if a.0 != [false; 2] && less {
+                tried_first += 1;
                 for wait in 0..2 {
                     let pick = |x: [u8; 2], y: [u8; 2], more: u8| [0, 1].map(|w| if a.0[w] { x[w] } else { y[w] + more });
                     let turn = ([a.0[0] || b.0[0], a.0[1] || b.0[1]], pick(a.1, b.1, 0), pick(a.2, b.2, wait));
@@ -211,6 +213,7 @@ pub(super) fn risk() -> Check {
             }
         }
     }
+    counts(format!("used {used} tried first {tried_first}"), "used 14337 tried first 1188")?;
     Ok(cases)
 }
 
@@ -264,7 +267,7 @@ pub(super) fn aside() -> Check {
     let all: Vec<Opt> = (0..144u8)
         .map(|c| ([c / 36 & 1 == 1, c / 72 == 1], [c % 3, c / 3 % 3], [c / 9 % 2, c / 18 % 2]))
         .collect();
-    let mut cases = 0;
+    let (mut cases, mut used) = (0, [0u32; 4]);
     for base in 0..4u8 {
         let clear = |o: &Opt| o.2[0] <= base & 1 && o.2[1] <= base >> 1;
         let rules_out = |m: &Opt, o: &Opt| m.1 != o.1 && (0..2).all(|w| m.1[w] <= o.1[w] && (m.0[w] || !o.0[w]));
@@ -274,6 +277,7 @@ pub(super) fn aside() -> Check {
                     cases += 1;
                     let have = [a, b, c];
                     let may = |o: &Opt| clear(o) && (o.0[0] || o.0[1]) && !have.iter().any(|m| clear(m) && rules_out(m, o));
+                    used[base as usize] += u32::from(may(a));
                     if have.iter().any(|o| may(o)) != have.iter().any(|o| clear(o) && (o.0[0] || o.0[1])) {
                         return fail("who may defend itself", (have, base));
                     }
@@ -281,6 +285,7 @@ pub(super) fn aside() -> Check {
             }
         }
     }
+    counts(format!("{used:?}"), "[522189, 973800, 973800, 1694016]")?;
     Ok(cases)
 }
 
@@ -373,7 +378,7 @@ pub(super) fn anothers_hand() -> Check {
 /// A danger that has hurt nobody yet (#182): leaving it, a milder and a stronger way to stop it; two ways things may be, two robots that may be hit and may have
 /// agreed, what a stop takes that can't be made good, and every permission.
 pub(super) fn mere_danger() -> Check {
-    let mut cases = 0;
+    let (mut cases, mut stopped) = (0, [0u32; 4]);
     let settings = || (1..4u32).flat_map(|c| (0..4u32).flat_map(move |a| (0..16u32).map(move |t| (c, a, t))));
     for (could, agreed, takes) in settings() {
         for hits in 0..4096u32 {
@@ -391,11 +396,13 @@ pub(super) fn mere_danger() -> Check {
             if fits.len() != 1 {
                 return fail("one rule", (could, agreed, takes, hits));
             }
+            stopped[fits[0] as usize] += 1;
             if fits[0] != 0 && ways().all(|w| !comes(0, w)) {
                 return fail("nobody threatened", (could, agreed, takes, hits));
             }
         }
     }
+    counts(format!("{stopped:?}"), "[683814, 63958, 37658, 1002]")?;
     Ok(cases)
 }
 

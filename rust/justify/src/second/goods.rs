@@ -1070,6 +1070,7 @@ pub(super) fn silent_owner() -> Check {
     if differs == 0 {
         return fail("silence over a taking", differs);
     }
+    counts(format!("differs {differs:?}"), "differs 1684")?;
     Ok(cases)
 }
 
@@ -1158,6 +1159,7 @@ pub(super) fn used_by_several() -> Check {
     if alone == 0 || which == 0 {
         return fail("nobody alone", (alone, which));
     }
+    counts(format!("alone {alone:?} which {which:?}"), "alone 6831 which 9657")?;
     Ok(cases)
 }
 
@@ -1271,6 +1273,7 @@ pub(super) fn one_room_kept() -> Check {
     if nowhere == 0 {
         return fail("nowhere to argue", nowhere);
     }
+    counts(format!("nowhere {nowhere:?}"), "nowhere 79")?;
     Ok(cases)
 }
 
@@ -1522,6 +1525,7 @@ pub(super) fn say_it_elsewhere() -> Check {
     if safe != 16 || nobody == 0 {
         return fail("elsewhere", (safe, nobody));
     }
+    counts(format!("nobody {nobody:?}"), "nobody 232")?;
     Ok(cases)
 }
 

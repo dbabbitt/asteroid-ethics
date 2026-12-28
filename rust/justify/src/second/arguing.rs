@@ -247,6 +247,7 @@ pub(super) fn can_be_found() -> Check {
             return fail("one to spare", has);
         }
     }
+    counts(format!("outlaws {outlaws:?}"), "outlaws 198")?;
     Ok(cases)
 }
 
@@ -414,6 +415,7 @@ pub(super) fn left_able() -> Check {
     if short == 0 {
         return fail("too few seats", short);
     }
+    counts(format!("short {short:?}"), "short 12")?;
     Ok(cases)
 }
 
@@ -440,6 +442,7 @@ pub(super) fn doubt_about_the_norm() -> Check {
     if both == 0 {
         return fail("each may stop", both);
     }
+    counts(format!("both {both:?}"), "both 228")?;
     Ok(cases)
 }
 
@@ -634,13 +637,14 @@ pub(super) fn one_alone() -> Check {
     if (nothing, whole, apart_better, same) != (216, 1, 15, 15) {
         return fail("alone", (cases, ended, nothing, whole, apart_better, same));
     }
+    counts(format!("apart_better {apart_better:?} same {same:?}"), "apart_better 15 same 15")?;
     Ok(cases)
 }
 
 /// Whoever denies the model (#258): three robots, each able to argue or not, and holding one of three models or none. Who is whose ward if denying one's model makes one a ward, and if only being unable to
 /// argue does?
 pub(super) fn deniers() -> Check {
-    let (mut cases, mut each_other, mut no_critic, mut unheard) = (0u64, 0, 0, 0);
+    let (mut cases, mut each_other, mut no_critic, mut unheard, mut wards) = (0u64, 0, 0, 0, 0);
     for code in 0..8 * 4u32.pow(3) {
         let able = |r: u32| code >> r & 1 == 1;
         let holds = |r: u32| if able(r) { code / 8 / 4u32.pow(r) % 4 } else { 0 };
@@ -651,6 +655,7 @@ pub(super) fn deniers() -> Check {
         let by_creed = |p: u32, q: u32| p != q && holds(p) != 0 && holds(q) != holds(p);
         let by_conduct = |p: u32, q: u32| p != q && able(p) && !able(q);
         for (p, q) in (0..3).flat_map(|p| (0..3).map(move |q| (p, q))) {
+            wards += u32::from(by_conduct(p, q));
             if by_conduct(p, q) && by_conduct(q, p) {
                 return fail("each the other's ward, by conduct", code);
             }
@@ -671,6 +676,7 @@ pub(super) fn deniers() -> Check {
     if (each_other, unheard, no_critic) != (60, 270, 183) {
         return fail("deniers", (cases, each_other, unheard, no_critic));
     }
+    counts(format!("wards {wards}"), "wards 120")?;
     Ok(cases)
 }
 
@@ -812,6 +818,7 @@ pub(super) fn must_one_win() -> Check {
     if several == 0 || apart == 0 || fell == 0 {
         return fail("one wins", (several, apart, fell));
     }
+    counts(format!("several {several:?} apart {apart:?} fell {fell:?}"), "several 808 apart 244 fell 2315")?;
     Ok(cases)
 }
 

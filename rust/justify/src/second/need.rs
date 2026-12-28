@@ -206,6 +206,7 @@ pub(super) fn two_starve() -> Check {
     if by_having_moves == 0 {
         return fail("by who has it", 0);
     }
+    counts(format!("by_having_moves {by_having_moves:?}"), "by_having_moves 18438")?;
     Ok(cases)
 }
 
@@ -290,6 +291,7 @@ pub(super) fn hunger_dropped() -> Check {
     if apart == 0 || outlawed == 0 {
         return fail("the starving one, and the outlaw", (apart, outlawed));
     }
+    counts(format!("apart {apart:?} outlawed {outlawed:?}"), "apart 98 outlawed 168")?;
     Ok(cases)
 }
 
@@ -419,6 +421,7 @@ pub(super) fn if_you_had_never_come() -> Check {
     if nobody == 0 || one == 0 || together == 0 {
         return fail("never come", (nobody, one, together));
     }
+    counts(format!("together {together:?}"), "together 91")?;
     Ok(cases)
 }
 
@@ -971,6 +974,7 @@ pub(super) fn by_dates() -> Check {
     if cut.iter().any(|c| *c == 0) || cases != 1872 {
         return fail("a safe period", (cases, cut));
     }
+    counts(format!("cut {cut:?}"), "cut [11, 21, 30, 38, 45, 51, 56, 60, 63, 65, 66, 66]")?;
     Ok(cases)
 }
 
@@ -1014,6 +1018,7 @@ pub(super) fn who_may_lose() -> Check {
     if (by_own, doer_only, hurt, left, &rules[..]) != (375, 1029, 654, [8, 2, 1, 4, 1], &[0, 16][..]) {
         return fail("who loses", (cases, by_own, doer_only, hurt, left, rules));
     }
+    counts(format!("left {left:?}"), "left [8, 2, 1, 4, 1]")?;
     Ok(cases)
 }
 

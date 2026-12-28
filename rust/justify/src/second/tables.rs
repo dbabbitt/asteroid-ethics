@@ -4099,9 +4099,7 @@ pub(super) fn letting_go() -> Check {
     if stranded[0] + stranded[2] + bound[0] + bound[2] != 0 || stranded[1] == 0 || bound[1] == 0 || refused[2] >= refused[0] {
         return fail("only over one's own land", (refused, stranded, bound));
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{faults:?} refused {refused:?} stranded {stranded:?} bound {bound:?}");
-    }
+    counts(format!("{faults:?} refused {refused:?} stranded {stranded:?} bound {bound:?}"), "[[7089, 10486, 0], [1816, 4284, 11641], [3798, 8300, 8751], [0, 0, 0], [0, 0, 15435]] refused [12288, 5760, 8400] stranded [0, 3552, 0] bound [0, 5040, 0]")?;
     Ok(cases)
 }
 
@@ -4180,9 +4178,7 @@ pub(super) fn put_out_to_die() -> Check {
     if clash[0] == 0 || clash[0] != clash[1] || empty == 0 || slaves == 0 || pushed == 0 || changed[4] != 0 {
         return fail("counts", (clash, empty, slaves));
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("goes {goes} clash {clash:?} empty {empty} slaves {slaves} pushed {pushed} changed {changed:?} kept {kept}");
-    }
+    counts(format!("goes {goes} clash {clash:?} empty {empty} slaves {slaves} pushed {pushed} changed {changed:?} kept {kept}"), "goes 480 clash [40, 40] empty 1920 slaves 960 pushed 800 changed [20, 20, 20, 20, 0] kept 80")?;
     Ok(cases)
 }
 
@@ -4264,9 +4260,7 @@ pub(super) fn mend_beside() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {clashing} {clashes:?} fewer {fewer} still {still}");
-    }
+    counts(format!("{cases} {clashing} {clashes:?} fewer {fewer} still {still}"), "840 186 {(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)} fewer 6 still 6")?;
     let pairs: Vec<_> = clashes.into_iter().collect();
     if pairs != [(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)] {
         return fail("which rules clash", (cases, clashing, pairs));
@@ -4314,9 +4308,7 @@ pub(super) fn same_measure() -> Check {
             return fail("no less than the doer", (worse, last, want));
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} silenced {silenced} harsher {harsher} moved {moved:?}");
-    }
+    counts(format!("{cases} silenced {silenced} harsher {harsher} moved {moved:?}"), "58 silenced 3 harsher 2 moved [3, 2]")?;
     if silenced == 0 || harsher == 0 || moved != [silenced, harsher] {
         return fail("counts", (silenced, harsher, moved));
     }
@@ -4357,9 +4349,7 @@ pub(super) fn who_is_it() -> Check {
             return fail("a stranger", (who, says));
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} open {open:?} word {word:?} away {away:?} price {price} unasked {unasked}");
-    }
+    counts(format!("{cases} open {open:?} word {word:?} away {away:?} price {price} unasked {unasked}"), "60 open [2, 0, 0, 0] word [2, 2, 0, 0] away [0, 0, 6, 0] price 12 unasked 11")?;
     let good: Vec<usize> = (0..4).filter(|i| open[*i] + word[*i] + away[*i] == 0).collect();
     if good != [3] || price == 0 {
         return fail("which rule is left", (open, word, away, price));
@@ -4455,9 +4445,7 @@ pub(super) fn three_beside() -> Check {
             clashes.extend(against.iter().map(|r| (344, *r)));
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {clashing:?} {opened} {clashes:?}");
-    }
+    counts(format!("{cases} {clashing:?} {opened} {clashes:?}"), "172 [3, 32, 31] 1 {(343, 129), (343, 148), (343, 198), (343, 248), (344, 113), (344, 146), (344, 159), (344, 335), (344, 341)}")?;
     let pairs: Vec<_> = clashes.into_iter().collect();
     if pairs != [(343, 129), (343, 148), (343, 198), (343, 248), (344, 113), (344, 146), (344, 159), (344, 335), (344, 341)] || opened != 1 {
         return fail("which rules clash", (cases, clashing, opened, pairs));
@@ -4524,9 +4512,7 @@ pub(super) fn who_began() -> Check {
             if worse { kept += 1 } else { eaten += 1 }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: by what is seen {seen_wrongly} wrongly {seen_rightly} rightly; by what is sure 0 and {sure_rightly}; left {left}; sure though the other struck {sure_first}; food {eaten} {kept}");
-    }
+    counts(format!("{cases}: by what is seen {seen_wrongly} wrongly {seen_rightly} rightly; by what is sure 0 and {sure_rightly}; left {left}; sure though the other struck {sure_first}; food {eaten} {kept}"), "5275: by what is seen 860 wrongly 4260 rightly; by what is sure 0 and 2388; left 424; sure though the other struck 340; food 57 98")?;
     Ok(cases)
 }
 
@@ -4571,9 +4557,7 @@ pub(super) fn few_berths() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: one {one} several {several} no claims {none}; first come wrong {first_come_wrong}");
-    }
+    counts(format!("{cases}: one {one} several {several} no claims {none}; first come wrong {first_come_wrong}"), "480: one 360 several 104 no claims 16; first come wrong 174")?;
     Ok(cases)
 }
 
@@ -4614,9 +4598,7 @@ pub(super) fn last_gift() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: out of reach {out:?}, last answers {last:?}");
-    }
+    counts(format!("{cases}: out of reach {out:?}, last answers {last:?}"), "320: out of reach [127, 0], last answers [135, 0]")?;
     if out[0] == 0 || out[1] != 0 || last[0] == 0 || last[1] != 0 {
         return fail("counts", (out, last));
     }
@@ -4669,9 +4651,7 @@ pub(super) fn doing_nothing() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: hand and machine unlike {unlike:?}, forced to give {forced_to_give:?}, put out though it had longer {put_out:?}");
-    }
+    counts(format!("{cases}: hand and machine unlike {unlike:?}, forced to give {forced_to_give:?}, put out though it had longer {put_out:?}"), "300: hand and machine unlike [0, 45, 0], forced to give [50, 25, 0], put out though it had longer [0, 0, 0]")?;
     let good: Vec<usize> = (0..3).filter(|r| unlike[*r] + forced_to_give[*r] + put_out[*r] == 0).collect();
     if good != [2] {
         return fail("which reading is left", (unlike, forced_to_give, put_out));
@@ -4762,9 +4742,7 @@ pub(super) fn whose_ward() -> Check {
             f[2] += u32::from(act == 0 && !d && says[hand]);
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: either {:?} both {:?} in hand {:?} by kind {:?}", faults[0], faults[1], faults[2], faults[3]);
-    }
+    counts(format!("{cases}: either {:?} both {:?} in hand {:?} by kind {:?}", faults[0], faults[1], faults[2], faults[3]), "72: either [8, 6, 0] both [0, 18, 6] in hand [4, 12, 0] by kind [0, 0, 0]")?;
     let good: Vec<usize> = (0..4).filter(|r| faults[*r] == [0; 3]).collect();
     if good != [3] {
         return fail("which rule is left", faults);
@@ -5112,9 +5090,7 @@ pub(super) fn half_done() -> Check {
             f[1] += u32::from(!first_pays && answers);
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: goes on {goes_on}, once held {once_held}, {faults:?}");
-    }
+    counts(format!("{cases}: goes on {goes_on}, once held {once_held}, {faults:?}"), "96: goes on 24, once held 24, [[0, 18], [6, 0], [0, 0]]")?;
     let good: Vec<usize> = (0..3).filter(|r| faults[*r] == [0; 2]).collect();
     if good != [2] {
         return fail("who pays the one that finishes", faults);
@@ -5189,9 +5165,7 @@ pub(super) fn deals_in_one_table() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} keeps {keeps} clashing {clashing} {clashes:?}");
-    }
+    counts(format!("{cases} keeps {keeps} clashing {clashing} {clashes:?}"), "384 keeps 8 clashing 188 {(8, 14): 96, (8, 20): 48, (8, 82): 64, (8, 108): 24, (8, 186): 48, (8, 188): 72, (8, 292): 96, (180, 14): 36, (180, 82): 24, (180, 186): 18, (180, 188): 48, (180, 292): 36}")?;
     let pairs: Vec<_> = clashes.into_iter().collect();
     let expected = [((8, 14), 96), ((8, 20), 48), ((8, 82), 64), ((8, 108), 24), ((8, 186), 48), ((8, 188), 72), ((8, 292), 96), ((180, 14), 36), ((180, 82), 24), ((180, 186), 18), ((180, 188), 48), ((180, 292), 36)];
     if (cases, clashing, keeps) != (384, 188, 8) || pairs != expected {
@@ -5205,7 +5179,7 @@ pub(super) fn deals_in_one_table() -> Check {
 /// Whoever has to give the thing back claims what it paid from its seller, and through that one from whoever that one may claim it from. Who goes without in the end, if title passed at the first step, and if it didn't?
 pub(super) fn chains() -> Check {
     let mut cases = 0u64;
-    let (mut differ, mut alike) = (0u32, 0u32);
+    let (mut differ, mut alike, mut without) = (0u32, 0u32, [[0u32; 3]; 2]);
     for first in 0..6u32 {
         for later in 0..=2usize {
             for can in 0..4u32 {
@@ -5232,6 +5206,7 @@ pub(super) fn chains() -> Check {
                     if out.len() > 1 {
                         return fail("two go without for one wrong", (first, later, can));
                     }
+                    out.iter().for_each(|w| without[usize::from(passed)][*w] += 1);
                     outs.push(out);
                 }
                 if let [kept, gone] = &outs[..] {
@@ -5244,9 +5219,7 @@ pub(super) fn chains() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: matters {differ}, doesn't {alike}");
-    }
+    counts(format!("{cases}: matters {differ}, doesn't {alike}; goes without {without:?}"), "96: matters 12, doesn't 12; goes without [[0, 15, 5], [12, 0, 0]]")?;
     Ok(cases)
 }
 
@@ -5284,9 +5257,7 @@ pub(super) fn unseen() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}: kept to itself {kept_secret:?}, by theft {bound_by_theft:?}, beyond what was shown {unlike:?}");
-    }
+    counts(format!("{cases}: kept to itself {kept_secret:?}, by theft {bound_by_theft:?}, beyond what was shown {unlike:?}"), "52: kept to itself [2, 1, 0], by theft [0, 0, 0], beyond what was shown [2, 3, 0]")?;
     let good: Vec<usize> = (0..3).filter(|i| kept_secret[*i] + bound_by_theft[*i] + unlike[*i] == 0).collect();
     if good != [2] {
         return fail("which rule is left", (kept_secret, bound_by_theft, unlike));
@@ -5365,9 +5336,7 @@ pub(super) fn who_bears_the_wait() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {faults:?}");
-    }
+    counts(format!("{cases} {faults:?}"), "216 [[165, 0, 0], [125, 0, 75], [55, 0, 0], [0, 0, 0]]")?;
     let good: Vec<usize> = (0..4).filter(|r| faults[*r] == [0; 3]).collect();
     if good != [3] {
         return fail("who bears the wait", faults);
@@ -5412,22 +5381,14 @@ pub(super) fn neglect() -> Check {
                             }
                             continue;
                         }
-                        let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
-                        clashing += u32::from(!yes.is_empty() && !no.is_empty());
-                        for a in &yes {
-                            for b in &no {
-                                *clashes.entry((a.0, b.0)).or_default() += 1;
-                            }
-                        }
+                        clashing += u32::from(pull_apart(&says, &mut clashes));
                     }
                 }
             }
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} answers {answers} clashing {clashing} {pairs:?}");
-    }
+    counts(format!("{cases} answers {answers} clashing {clashing} {pairs:?}"), "216 answers 60 clashing 83 [((155, 181), 6), ((155, 182), 30), ((181, 155), 6), ((181, 182), 6), ((188, 155), 18), ((188, 182), 18), ((355, 18), 27), ((355, 182), 24)]")?;
     let expected = [((155, 181), 6), ((155, 182), 30), ((181, 155), 6), ((181, 182), 6), ((188, 155), 18), ((188, 182), 18), ((355, 18), 27), ((355, 182), 24)];
     if (cases, answers, clashing) != (216, 60, 83) || pairs != expected {
         return fail("which rules clash", (cases, answers, clashing, pairs));
@@ -5471,9 +5432,7 @@ pub(super) fn many_creditors() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} differ {differ} {better:?}");
-    }
+    counts(format!("{cases} differ {differ} {better:?}"), "135 differ 54 [[0, 36, 18, 0], [9, 0, 0, 45]]")?;
     if (differ, better) != (54, [[0, 36, 18, 0], [9, 0, 0, 45]]) {
         return fail("whom it falls on", (differ, better));
     }
@@ -5509,9 +5468,7 @@ pub(super) fn what_it_was_for() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {faults:?} back {back:?}");
-    }
+    counts(format!("{cases} {faults:?} back {back:?}"), "162 [[108, 144, 0], [54, 0, 18], [0, 0, 0]] back [2, 1, 1]")?;
     let good: Vec<usize> = (0..3).filter(|r| faults[*r] == [0; 3]).collect();
     if good != [2] {
         return fail("by the terms", faults);
@@ -5575,9 +5532,7 @@ pub(super) fn unsaid() -> Check {
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {faults:?}");
-    }
+    counts(format!("{cases} {faults:?}"), "90 [[56, 0, 3], [0, 6, 0], [0, 0, 0]]")?;
     if faults != [[56, 0, 3], [0, 6, 0], [0, 0, 0]] {
         return fail("what wasn't said", faults);
     }
@@ -5604,9 +5559,7 @@ pub(super) fn grounds() -> Check {
             kept += u32::from(forbidden);
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} idle {idle} kept {kept}");
-    }
+    counts(format!("{cases} idle {idle} kept {kept}"), "243 idle 36 kept 126")?;
     if (idle, kept) != (36, 126) {
         return fail("idle prohibitions", (idle, kept));
     }
@@ -5622,24 +5575,22 @@ pub(super) fn what_for() -> Check {
     for came in 0..4u32 {
         for said in 0..3u32 {
             let failed = came < 2;
-            let right = failed && said != 1;
+            let right = came == 1 || (came == 0 && said != 1); // "at once" passes over a late price, and not over a lie (#368)
             for creditor in [false, true] {
                 cases += 1;
                 // the last is what C1 and C8 allow between the two, but not towards the receiver's creditors
                 let rules = [failed && said == 2, came < 3, right, right && !creditor];
                 for (f, back) in faults.iter_mut().zip(rules) {
                     f[0] += u32::from(!creditor && !back && right);
-                    f[1] += u32::from(back && failed && said == 1);
+                    f[1] += u32::from(back && came == 0 && said == 1);
                     f[2] += u32::from(back && came == 2);
                     f[3] += u32::from(creditor && !back && right);
                 }
             }
         }
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases} {faults:?}");
-    }
-    if faults != [[2, 0, 0, 2], [0, 4, 6, 0], [0; 4], [0, 0, 0, 4]] {
+    counts(format!("{cases} {faults:?}"), "24 [[3, 0, 0, 3], [0, 2, 6, 0], [0, 0, 0, 0], [0, 0, 0, 5]]")?;
+    if faults[2] != [0; 4] || (0..4).any(|r| r != 2 && faults[r] == [0; 4]) {
         return fail("what it was for", faults);
     }
     Ok(cases)
