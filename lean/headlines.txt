@@ -651,6 +651,7 @@ theorem AE.Damage.both_iff : ∀ {W : Type} (lost : W → Nat) (possible : W →
 theorem AE.Damage.certain : ∀ {W : Type} (lost : W → Nat) (possible : W → Prop) (w : W), possible w → (∀ (v : W), possible v → lost w ≤ lost v) → ∀ (x : Nat), AE.Damage.NoSurcharge lost possible x ↔ x ≤ lost w
 theorem AE.Damage.fruits_return : ∀ (m : Nat) (h : List AE.Damage.Ev), (AE.Damage.state m h).fst + (AE.Damage.state m h).snd = (AE.Damage.state m (AE.Damage.strip h)).fst
 theorem AE.Damage.rounds_kept : ∀ {R : Type} [inst : DecidableEq R] (x y : R), y ≠ x → ∀ (n b : Nat) (h : List R), AE.Damage.kept x (List.replicate b x ++ (List.replicate n y ++ h)) = n + AE.Damage.kept x h
+theorem AE.DeathAdopted.never_short : ∀ (may_end_at : Nat → Prop) (gone lived : Nat), (∀ (d : Nat), may_end_at d → d ≤ gone) → may_end_at lived → lived ≤ gone
 theorem AE.DeathOwed.finishing_pays : ∀ (l : List Nat) (rounds : Nat), 0 < AE.DeathOwed.care l → 0 < rounds → 0 < AE.DeathOwed.care l * rounds
 theorem AE.DeathOwed.more_never_less : ∀ {l m : List Nat}, l.Sublist m → ∀ (rounds : Nat), AE.DeathOwed.care l * rounds ≤ AE.DeathOwed.care m * rounds
 theorem AE.Denies.none_counts : ∀ {R M : Type} (objects : R → M → Prop) (counts : R → Prop) (m : M), (∀ (r : R), objects r m → ¬counts r) → ¬∃ (r : R), objects r m ∧ counts r
