@@ -346,6 +346,7 @@ tool is `ae`.
 | [`inquiry/`](inquiry/README.md) | a small separate model: which criticisms of a proposed ethic count, and what each can change |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
+| [`docs/simplify.md`](docs/simplify.md) | how few of the premises and choices one has to hold, and what a smaller model would be |
 | [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |
 | [`docs/exceptions.md`](docs/exceptions.md) | what to ask before an exception is made, and what each one rests on |
 | [`docs/routes.md`](docs/routes.md) | twelve steps from "I may speak now" to "I may sell it", and where each argument stops |
