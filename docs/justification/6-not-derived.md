@@ -2,8 +2,7 @@
 
 ## 6. What isn't derived
 
-What the self-application test leaves to a reading, or to the parties, and what the model assumes without
-testing:
+What the self-application test leaves to a reading, or to the parties, and what the model assumes without testing (what later premises decide of it is in the table of [the index](../justification.md)):
 
 - **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
   dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
@@ -42,7 +41,7 @@ each here (literature ids from literature.md):
 | prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, any number of goods: `characteriseS`) |
 | a claim stays open to the indefinite community (S5, S7) | R1 counterfactual dialogues; openness (R13) | premised (R1), R4 derived from openness (#33) |
 | agreement not under threat of violence (S4) | duress, R10 | premised, with textual support |
-| truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention |
+| truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention as far as the test goes, and by later premises what was got by a lie goes back (#367) |
 | conflict-freedom (S10, S11) | the test, and one holder at a time (F4) | built in by F4, not used as a goal; that it needs a universal community beside it is Slenzok's point, and proved (S10, #23); what it gives without the test is #61 |
 | that one ought to settle disputes by argument | the bridge | a premise (§9, premises.md) |
 
@@ -74,9 +73,7 @@ language can't state it, so the model says nothing of it either way; this is not
 
 So the four modelled forms get these verdicts: an enforceable right to another's goods or acts is refuted
 in the forms above, and causation beyond the use of means is a convention. That is not every positive
-duty. A duty never enforced is outside the model, which tests what may be enforced; and rescue, care owed
-by a role, institutional duties, joint production, negligent omission, partial ability and several
-claimants at once are not modelled. The model's rules say who may use what, so a duty that isn't a use of
+duty. A duty never enforced is outside this model, which tests what may be enforced; and so are institutional duties, joint production and partial ability. Four others that were missing here have been worked out since: rescue (nobody owes it that had no part, #155; Gewirth's duty is consistent all the same, #214), care owed by a role (#187, #361), negligent omission (#361), and several claimants (#136, #382). The model's rules say who may use what, so a duty that isn't a use of
 means can be stated only through its enforcement. Neither verdict depends on outcomes: both follow from the
 test and the readings named.
 
@@ -108,9 +105,9 @@ test classifies it:
 
 | Principle | Replaces | Verdict |
 |---|---|---|
-| labour: dropping a good one worked on lets nothing go | P2, for worked goods | **consistent**: it passes the test too, so it is a convention (C7, `ae justify labour`) |
+| labour: dropping a good one worked on lets nothing go | P2, for worked goods | **consistent**: it passes the test too, so the test leaves it open (C7, `ae justify labour`); by now dropping a thing lets it go (#340, #384) |
 | declaration or discovery: title by claiming or seeing, without control | P1 | **refuted** given R5 (#8) |
-| need: title to what one lacks | P1 and P2 | **refuted**: need gives no title, and withholding read as prevention fails unless need yields to possession (#26, `never_held`) |
+| need: title to what one lacks | P1 and P2 | **refuted** where a claim ends only by its holder's act: need gives no title, and withholding read as prevention fails unless need yields to possession (#26, `never_held`). An account by which claims yield to need passes the test too (#142) |
 | common access: anyone may use a rivalrous good | P1 (no title ever, `title_needs_p1`) | **refuted** for rivalrous goods: a standard counting every dialogue leaves the proposer unguaranteed (`all_fails_every`, #2); for copies it is forced (#7) |
 | maintenance: title lapses when the holder stops using or holding | P2 | **refuted under openness**: "only while holding" passes the test as it stands and fails openness (#33, `openness_needed`) |
 | joint appropriation by agreement | P1, for co-owners | **refuted** as title: sharing is delivery (#28); goods taken up together are joint use (#59) |
@@ -132,7 +129,7 @@ theorem, and it fixes what the justification model can and can't express:
 | a right to use, or exclude from, a resource | yes | the core (#1–#4) |
 | a right split by kind of use (to read, not to burn) | no: one verdict per resource and history | the outcome layer below (Ashbach's bundles, AS1) |
 | a duty to act (rescue, care, service) | no: an omission records no use, so a world with the duty and one without share every history | only through its enforcement, which the test refutes (#6, above) |
-| a claim against a person (a debt, a price) | no: a claim is not a use of a resource | the engine's claims, held and owed by units (E3, kernel.md) |
+| a claim against a person (a debt, a price) | no: a claim is not a use of a resource | the engine's claims, held and owed by units (E3, kernel.md); and since #129 the results on debts |
 | a remedy (restitution, compensation) | only as a permission to take back | the engine's restitution (E4) and liability (R7″, #35) |
 | two robots' simultaneous rights over one resource | as joint use, not as two exclusive rights | #59, #60 |
 | an institution's power to change rights (legislation, adjudication) | no: no history records it | refuted where it claims to make title (#20) |

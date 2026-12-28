@@ -6,7 +6,7 @@ A result that is amended in the ledger may leave a sentence in the papers behind
 - *Corrected:* they said what no longer holds, or left out a bound that matters. After the colon stands what it was about.
 - *Not named there:* neither paper cites it. For these the papers were searched by topic, which is less than reading them for each.
 
-A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the ledger and fails if one is missing here. **Whoever adds a row has first read both papers for it.** Read by one reader; an amendment that isn't marked as one in the ledger isn't found.
+A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the ledger and fails if one is missing here. **Whoever adds a row has first read both papers for it.** [criticisms.md](criticisms.md) and the eleven parts of [justification.md](justification.md) were read in full the same day; what the parts leave open and has been decided since is in a table there. So a new row asks for those too. Read by one reader; an amendment that isn't marked as one in the ledger isn't found.
 
 | Result | Amended by | The papers |
 |---|---|---|

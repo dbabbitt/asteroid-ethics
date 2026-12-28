@@ -124,7 +124,7 @@ may use some unit. Whether that can be met depends on what the holder's counted 
 - *A surplus.* They conflict only if the holder's dialogues presuppose each particular unit it holds: by
   uniformity (R11) or duress (R10), or because the holder could argue from any one of them and each such
   dialogue counts with its own unit named, the one it uses (R16) (the reading "what it needs" of `ae justify necessity`). Then "at
-  no comparable cost" doesn't help, and the duty is refuted. But need alone doesn't name a unit where units
+  no comparable cost" doesn't help, and the duty is refuted on this account of claims (by his own premises it is consistent, #214). But need alone doesn't name a unit where units
   are substitutes (#4). If a dialogue presupposes only that *some* unit stays its robot's, there is room, and
   at such a point the two dialogues don't refute the duty. This is the case Gewirth has in mind: others can
   provide "out of their surplus while still preserving the bulk of their property" (1984, p. 242).

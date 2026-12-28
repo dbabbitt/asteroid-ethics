@@ -40,8 +40,7 @@ and every named rival rule is refuted by a concrete history.
    force up to the degree of its own act (proportionate defence), and can object to more. Forfeiture (any force against
    an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
    unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
-   reading that passes both, and it is also the one that survives (§4). Force beyond the act's degree
-   on a body (excess force, excessive defence) is refuted under every duration of the exemption; a surcharge in
+   reading that passes both, and it is also the one that survives (§4). The degree is a ceiling: since #118 no more may be used than the least that stops the act. Force beyond the act's degree on a body (excess force, excessive defence) is refuted under every duration of the exemption; a surcharge in
    goods is refuted under R7 and R7″ and passes under R7′ (#17, #35). Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
    the test alone doesn't select and F10 excludes (§4, #94). The kernel's two clocks follow: holding a killer in the round after the kill is
@@ -56,7 +55,7 @@ and every named rival rule is refuted by a concrete history.
 
 **Not derived:**
 - sales on credit: whether title passes on delivery or on payment. Both readings pass the test, and under
-  each the verdict is unique, so it is the parties' convention (§3);
+  each the verdict is unique, so the test leaves it to the parties (§3). Later premises answer it where they said nothing, with much else of this kind: see the table in [the index](../justification.md);
 - protection of agents who can't argue yet, such as drones: argument rules out protection that forbids
   operation (no robot could be made autonomous under it); custody over no protection follows if counterfactual
   dialogues are read as prevention, given that a strike prevents a drone's future dialogue and operation

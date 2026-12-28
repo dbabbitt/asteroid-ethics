@@ -2,6 +2,8 @@
 
 ## 3. Results (`ae justify`, 3 rounds; answerability gives the same at 4)
 
+Where this part says "a convention", the test allows either reading. What later premises decide is in the table of [the index](../justification.md).
+
 | Standard | 1. Bodies | 2. The good, with `reliance` | Named rules that survive |
 |---|---|---|---|
 | answerability | AE only | AE only | AE |
@@ -83,8 +85,7 @@ the receiver said something false (`f>`). Two readings of a gift obtained that w
 | delivery: the receiver's, like any delivered gift | AE, test passes | refuted at `[AAA f>AAB]` (A argues from round 0) |
 | informed consent: the giver's, which may take it back | refuted at `[AAA f>AAB]` (B argues from round 1) | survives, test passes |
 
-Both readings pass the self-application test, so whether fraud passes title is a convention (C8), like
-credit terms. Deception uses none of the giver's means: the giver delivers its own good, and arguing
+Both readings pass the self-application test, so as far as it goes whether fraud passes title is a convention (C8), like credit terms. (By later premises it doesn't pass, #367.) Deception uses none of the giver's means: the giver delivers its own good, and arguing
 doesn't presuppose that what others say is true. Duress is different. A threat to a held good decides the
 answer of a robot whose dialogue relies on that good (R10), so the speech reading of extortion is refuted
 (§4, threats). Rothbard and Kinsella treat fraud as implicit theft. Here it is a taking only under the informed
@@ -104,7 +105,7 @@ didn't choose it (`i>`). Two readings:
 | delivery: the receiver's, like any delivered gift | AE, test passes | refuted at `[AAA i>AAB]` (A argues from round 0) |
 | acceptance: the giver's, which may take it back | refuted at `[AAA i>AAB]` (B argues from round 1) | survives, test passes |
 
-Both readings pass the test, so whether a gift needs acceptance is a convention (C9). The result turns the
+Both readings pass the test, so whether a gift needs acceptance is a convention (C9). (For what costs its holder it is settled since: it passes only if it is taken, #375.) The result turns the
 usual motive around. Acceptance is meant to protect the receiver, but here it only lets the giver recall
 the good, and refutes the receiver's dialogue from it. Under delivery a receiver that doesn't want the good
 drops it, which lets it go (R5), so refusal costs nothing. That holds because every good in the model is
@@ -128,8 +129,7 @@ burden always costs its receiver a round of arguing. A passing the receiver didn
 Under the instrument reading the receiver's consent is required, not a convention: imposing a burden
 silences the receiver as a strike would. The imposed burden may be returned to its imposer, as restitution
 in kind. Without that, nothing answers the imposition. The round the receiver lost isn't restored, as a
-strike's isn't. Under the contact reading consent is a convention, as for goods of use (C9). Whether a holder
-answers for a hazard it didn't contain is a convention (C12), and the rule follows the reading. Need is
+strike's isn't. Under the contact reading consent is a convention, as for goods of use (C9). Whether a holder answers for a hazard it didn't contain is a convention (C12), and the rule follows the reading. (Since #155 it answers if it could tell and could have contained it.) Need is
 different (#38): there the holder of what another lacks never answers, because the lack is not its good's
 doing. Here the harm comes from the holder's own good, so answering is consistent on one reading.
 
@@ -174,7 +174,7 @@ fiduciary's tools are protected by its mandate (only authorised gifts pass), by 
 not by argument.
 
 Necessity is refuted: a rule that lets a robot without sustenance share (`[AAA]`: anyone) or claim (`B`)
-the holder's contradicts the holder's dialogue, which stands on it. Need gives no title against a holder.
+the holder's contradicts the holder's dialogue, which stands on it. Need gives no title against a holder, as long as a claim ends only by its holder's own act. (With need on the record the test also allows an account by which it yields, #142.)
 What protects a robot that never held sustenance is the dialogue it could begin; whether one it can't
 begin for lack of means, not for force, counts is the open part of the lifeboat case.
 
@@ -236,7 +236,7 @@ two robots (`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and 
 | joint and several: the taker's partner in that round's project answers too | refuted at `[ABCA BC+ABCB]` | consistent |
 | standing partnership: anyone ever the taker's partner answers | refuted at `[ABCA BC+ABCB]` | refuted at `[BC+ABCA ABCB]` |
 
-So joint liability for a partner's unordered act is a reading, C13, the same in kind as authorship (C5):
+So joint liability for a partner's unordered act is a reading, C13, the same in kind as authorship (C5), and since #370 one that didn't choose the act had no part in it. As far as the test goes it is
 consistent if a common project's acts are each partner's, refuted if only the hand acts. Neither reading
 lets it outlast the project. A robot that was once the taker's partner doesn't answer for a taking made
 outside their project.

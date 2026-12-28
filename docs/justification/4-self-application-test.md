@@ -228,8 +228,7 @@ the test and is enforceable (3 rounds), and against a robot that threatened:
 | nothing until it strikes (threats are speech) | unenforceable |
 | a strike against whoever could strike (pre-emption on capability), against a robot that did nothing | refuted after `[--]`: nothing survives |
 
-A threat may be met with a threat, or with anything less the defender chooses, never with a pre-emptive
-strike (Lean: `threat_answer`). Against a robot that has done nothing, no force survives, whatever it could
+A threat may be met with a threat, or with anything less the defender chooses, never with a pre-emptive strike (Lean: `threat_answer`). (Since #146 whoever is armed, was asked and didn't stand down may be struck where nothing less stops it, and by #150 without asking where waiting for the answer would clearly cost a life.) Against a robot that has done nothing, no force survives, whatever it could
 do (Lean: `capability_refuted`, for every exemption that leaves the innocent nothing). The engine stays within it: an armed D is asked to stand down, and one
 that refuses is disabled for the round (kernel.md §5.3). Without the duress reading a threat is speech: it
 violates nothing, and nothing may answer it before the strike. So whether threats may be answered at all
@@ -305,11 +304,9 @@ Three consequences hold without further premises:
   so custody can't wait for a settlement that doesn't come. That reading, not forced by the test, and
   R7‴ disagree exactly on the aggressor that can't pay.
 
-**The aggressor that can't pay.** An aggressor whose goods can't make its victims whole stays
-unsettled under R7‴, and may be held until they pardon it. Its body is never an asset: it can't be let
+**The aggressor that can't pay.** An aggressor whose goods can't make its victims whole stays unsettled under R7‴, and may be held until they pardon it. (The author has since kept that to attacks on a life, #131, and there only while it is open whether the attack is over, #169. Nobody is held for a debt.) Its body is never an asset: it can't be let
 go (R5, #8), so it can't be sold, and it can't be made to work for its victims: that uses its body beyond
-restraint, which R7‴ doesn't permit, and for good, which only R7′ would. Its
-goods go to its victims. Which victim first is not a matter of whose claim is older: liability is an
+restraint, which R7‴ doesn't permit, and for good, which only R7′ would. Its goods go to its victims, but for what it lives and speaks by (#326, #337). *Which victim goes first was answered otherwise later:* claims are met in the order they arose (#136, #382), as in no other full division a later claim takes nothing from an earlier one. On the reading used here it isn't a matter of whose claim is older: liability is an
 exemption (the aggressor can't object to the use of its goods), not a requirement held by a victim. So
 between two victims a good is held by whoever first argues from it in a dialogue that counts (R1), and a
 later victim taking it from that one is a taking. `ae justify --rounds 4 priority` (#56) checks this with
@@ -571,8 +568,7 @@ So once the robot is a fiduciary, *nemo dat* (no one gives what isn't theirs) is
 passes, and extortion passes nothing without any duress premise: a threat never carries the owner's
 authority. The duress rule alone is refuted under both readings, so duress isn't a separate principle for
 a fiduciary, but a case of authority. What remains a premise is the robot's status: principal or
-fiduciary is a fact about the robot, not something the test decides. A buyer that receives a good from a
-fiduciary acting without authority gets nothing, as at law.
+fiduciary is a fact about the robot, not something the test decides. A buyer that receives a good from a fiduciary acting without authority gets nothing, as at law; unless the owner let it be seen that the robot might make such a deal (#358).
 
 **Disputes without an arbiter** (`ae justify disputes`). Two robots disagree about who owns the good,
 and no third party judges. The robot not holding the good may contest the holder's title (`c`), with
@@ -663,8 +659,7 @@ In the witness, B takes A's good 2, destroys it, then takes up good 1, which nob
 and B argues anew from good 1, so under R7 A gets nothing for the good B destroyed. Devrim (2026,
 `criterion_clash`) is right that an exemption ending with the act refuses compensation for a destroyed good.
 But compensation doesn't select estoppel: liability permits it and still refutes a surcharge in goods. Whoever
-holds that compensation is owed gives up R7. The choice left, liability or the lasting exemption, is the
-dispute between restitution and retribution, and the model doesn't settle it. At 3 rounds compensation
+holds that compensation is owed gives up R7. The choice left, liability or the lasting exemption, is the dispute between restitution and retribution, and the test doesn't settle it. Liability has a ground since: on any other rule somebody that did no wrong bears part of the loss, or somebody gains by it (`else_innocent`, #124). At 3 rounds compensation
 passes even under R7, because taking and destroying use every round and nothing comes after the act.
 
 Liability lasts only as far as damage can be made good, and force against a body restores nothing. On
@@ -719,8 +714,7 @@ act it is open:
 | estoppel by anyone (strangers may use late force) | passes | refuted at `[- BrA -]` |
 | anyone stops it, the victim uses late force (Rothbard) | passes | passes |
 
-Both pass the test and are enforceable in both worlds, so whom a lasting exemption is against is a
-convention (C10). R7′ as stated lets strangers use late force; the victim-relative reading refutes that and keeps
+Both pass the test and are enforceable in both worlds, so whom a lasting exemption is against is a convention (C10). (For taking what is owed: others may, with the victim's leave, #114.) R7′ as stated lets strangers use late force; the victim-relative reading refutes that and keeps
 Rothbard's rule. Under R7 the question doesn't arise, since nothing outlasts the act.
 
 If force adds up (two restraints at once are a strike), the exemption bounds the force of all robots
@@ -741,10 +735,8 @@ different: B lacks the sustenance and no one's taking caused it. Three readings 
 | consequence: a taking that silences its victim is a strike | passes, enforceable |
 | need: also, holding the sustenance while B lacks it is a strike | refuted at `[A--]`: A took up a unit no one held, and is struck for it |
 
-A reading may grade aggressions, but whether a robot aggresses is possession's verdict. So proportion by
-consequences is a convention (C11): the Ultimate Law's "consequences included" is consistent for takings.
-It can't reach a need, which result 26 already excludes: withholding is not prevention. Harm to goods
-that cost their holder, and negligence (an omission whose consequence harms), are still not modelled.
+A reading may grade aggressions, but whether a robot aggresses is possession's verdict. So as far as the test goes proportion by consequences is a convention (C11; what bounds force now is the kinds of loss, #167): the Ultimate Law's "consequences included" is consistent for takings.
+It can't reach a need, which result 26 already excludes: withholding is not prevention. Burdens are in §3, and neglect in a table of its own (#361).
 
 **In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
 of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue

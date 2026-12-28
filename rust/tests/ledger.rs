@@ -603,7 +603,7 @@ fn the_papers_were_read_after_each_amendment() {
         })
         .collect();
     assert!(amended.len() > 80, "{}", amended.len());
-    assert_eq!(amended.difference(&read_for).collect::<Vec<_>>(), Vec::<&(u32, u32)>::new(), "read both papers for these, then add them to docs/papers-checked.md");
+    assert_eq!(amended.difference(&read_for).collect::<Vec<_>>(), Vec::<&(u32, u32)>::new(), "read both papers, docs/criticisms.md and the table in docs/justification.md for these, then add them to docs/papers-checked.md");
     assert_eq!(read_for.difference(&amended).collect::<Vec<_>>(), Vec::<&(u32, u32)>::new(), "no longer in the ledger");
 }
 

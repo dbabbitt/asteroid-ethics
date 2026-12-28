@@ -2,7 +2,7 @@
 
 ## 7. Assessment
 
-**What is shown.**
+**What is shown** by the test, and by the readings named beside it. *What has been decided since is in the table of [the index](../justification.md).*
 - Self-ownership follows from two parts of answerability, the standard the self-application test singles
   out, plus the facts of arguing. Possession of scarce goods follows if `reliance` holds,
   in every room there is (#154).
@@ -15,17 +15,17 @@
   every good, or given that a dialogue presupposes what it uses (R16, from publicity with proposals counted as acts, R17) and that any good can serve in arguing (F9).
 - With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
   defence up to the aggression's degree while it acts, no force beyond that degree, from the test and the
-  reading of enforceability, proven in Lean for every history. It is also the one that survives. Force
+  reading of enforceability, proven in Lean for every history. It is also the one that survives. (Up to that degree only the least that stops the act may be used, #118.) Force
   after the act up to its degree is a matter of the exemption's duration, which the test alone doesn't settle; given F10 it fails (#94).
 - Where goods can be copied, an exclusive right to every copy (IP) is refuted.
 - Delivered gifts pass title; title without delivery and voluntary slavery are refuted.
 - Abundance, remote bodies and more robots change nothing: by proof, by the model's form, and by an
   exhaustive check with three robots.
-- Property survives a reset; when title passes in a sale on credit is a convention; custody of
+- Property survives a reset; when title passes in a sale on credit the test leaves to the parties (what holds where they said nothing: [the index](../justification.md)); custody of
   drones follows from the prevention reading (survival selects it too), and agents that never argue
   get no protection.
 - The executable model is proved equal to the closed form at every length.
-- Contracts beyond delivery aren't derived, nor property in goods that can't be argued from without uniformity or duress, and the model names
+- Contracts beyond delivery aren't derived by the test (what later premises add: #356, #367, #368), nor property in goods that can't be argued from without uniformity or duress, and the model names
   what each would need.
 
 **What a critic can still press:**
