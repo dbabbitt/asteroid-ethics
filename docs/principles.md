@@ -32,7 +32,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | 3. Kept until handed over, taken for a debt or abandoned | same | #8, #17, #33 |
 | 3. Open possession by another may ripen into title | differs | A wrong moves nothing (`neglect_moves`, #81). The silence of an owner that knows and is free passes nothing either (`only_word`, #222). It lowers what is owed, and as proof fades the possessor is taken for the owner |
 | 4. Contracts pass title; mere promises bind to nothing | same | #18, #20. A thing sold on credit goes back if the price doesn't come, unless it was said to pass at once (#367, *adopted by Claude, to be reviewed*); the two may agree on something else (C1) |
-| 5. Compensation in proportion to the harm | same in part | The certain loss, in goods (#115) |
+| 5. Compensation in proportion to the harm | same in part | The certain loss, in goods (#115); for a death, the care for what the blow took (#399) |
 | 5. More for bad motives, for the loss as its victim feels it, and for the punishment it might have imposed | differs | None of the three counts (#149, #178, #218). More may be agreed on beforehand (#120) |
 | 6. Nobody can sell itself | same | #8; leave to touch a body can be taken back (#82) |
 | 7. Proportionate defence, as far as needed | same | #5, #118, #164, #171 |
@@ -52,7 +52,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | Law | Verdict | The model |
 |---|---|---|
 | Taxation, forced labour, obligations nobody took on | same | R31, `no_tribute` (#155, #197, #217) |
-| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in one case: whoever stands on another's place and couldn't live if put out, unless only a forbidden act brought it out of the like danger (#157, #237). It passes no title |
+| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in one case: whoever is in another's place and couldn't live if put out, unless it has no leave and somebody else couldn't be heard if it stayed (#157, #341). It passes no title |
 | Bans on substances and on arms; control of money | same | The model has no result on any of them by name. Whoever uses its own and stops nobody's use may not be stopped (R26, `no_tribute`). A dangerous thing falls under article 8 |
 | Intellectual property | same | #7 |
 | Reputation as property | same | Speech uses nothing of another's (#48), so to stop it needs a wrong it is part of (#180) |

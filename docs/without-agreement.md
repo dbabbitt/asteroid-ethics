@@ -18,8 +18,10 @@ grounded in its agreement, and the ground is named instead.
 | Nobody uninvolved is left worse off by a defence | whoever acts at its cost must be sure (R25) | `must_be_sure` (#174) |
 | Force on a body ends with the attack. Whoever attacked a life may be held while it is open whether that is over | being heard; the doubt is the attacker's (R15) | `late_unheard`, #169, #203 |
 | Nobody is killed over goods; whoever takes another's bread may be kept from it, also if it starves, and isn't shot for it | R18, R20, R21 | `goods` (#164), `put_back`, `shot` (#237) |
-| Nobody is put out where it can't live | to put it out there is to strike it | `put_out_only` (#157) |
-| Whoever did wrong owes the certain loss, in goods, and no more | a wrong changes nobody's entitlement but its doer's (R7″) | `falls_on_doer` (#115, #124) |
+| Nobody is put out where it can't live, also if it came without leave; but one without leave may be, where somebody else couldn't be heard if it stayed | to put it out there is to strike it; being heard (R33) | `put_out_only` (#157), `put_out_heard` (#341) |
+| Whoever did wrong owes the certain loss, in goods, and no more. For a death that is the care for what the blow took, until its victim would surely be gone. Where something that happened later may have ended the loss, it goes on | a wrong changes nobody's entitlement but its doer's (R7″); the doubt is the wrongdoer's (R15) | `falls_on_doer` (#115, #124), `never_short`, `tool_and_care` (#399, #405) |
+| Claims on too little go in the order they arose; but one in danger by the wrong goes first where that costs the older one's owner nothing | a later claim takes nothing from an earlier one | `turn_unique` (#136), `no_idle_turn` (#382) |
+| What was handed over for something that didn't come goes back: goods not paid for, a ring that isn't gold | it was handed over for what the other showed | #367, #368 |
 | Whoever had a part in another's silence owes it a hearing before anything is lost for good | #155, #182 | `minimum`, `in_time` (#208) |
 | A danger that has hurt nobody may be stopped on a doubt only in a way that can be undone and is made good; a person isn't held for being thought dangerous | in doubt, the loss that can be made good gives way | `stop_only`, `doubt_only_undoes` (#182, #185) |
 | Whoever uses force shows its ground; whoever holds a thing is taken for its owner until shown otherwise | R25 | #15, #156 |
@@ -49,16 +51,17 @@ An agreement works by handing something over or by giving leave, not by a promis
 | What was handed over under a threat | it moved nothing | #14, #176 |
 | Living somewhere, being rational or keeping silent isn't agreeing | whoever would be bound had it refused isn't bound by its word; an owner's silence over a taking passes nothing either, and only lowers what it is owed | `no_way_out`, `only_word` (#217, #222) |
 
-## 4. What strangers are left without
+## 4. Where nothing was said
 
-Where nothing was said and the premises don't decide, the model has no answer to give. These are the places where a word beforehand is worth most.
+The first model left fifteen questions to agreement (C1–C15), and this section used to list those that strangers were left without. Later results answer ten, and for the other five there is something that holds in silence (#384, *adopted by Claude, to be reviewed*). *A word beforehand can still change them.*
 
-- **A gift got by a lie,** and one its receiver never chose (C8, C9).
-- **Whether title passes on delivery or on payment** (C1), and what a gift of the very means to argue does (C3).
-- **Who may collect what a wrongdoer owes,** anybody or the victim alone (C10).
-- **When a thing long unused is let go** (C7), short of a word from its holder or of nobody being left (#227). A holder can name a time itself.
-- **Who goes first** where two came at once, or where there is too little for all (#64, `impartial_bars`).
+- **A gift got by a lie** goes back (C8, #367), but for a later buyer that paid and went by what the owner let be seen (#383). One its receiver never chose is the receiver's if it is of use, and not if it costs its holder something (C9, #375).
+- **A thing sold on credit** goes back if the price doesn't come, unless it was said to pass at once (C1, #367). A last loaf may be given away, and one's voice may not (C3, #345, #375). A promise passes nothing (C2, #356).
+- **What a wrongdoer owes** may be collected by the victim, and by others with its leave (C10, #114).
+- **A thing long unused** isn't let go by that, but by a word, by laying it down, or when nobody is left whose it is (C7, #227, #340). A holder can name a time itself.
 
-Conventions C5 (orders), C12 (neglect) and C15 (how far "some day" reaches) were left to agreement at first, and the author has since settled them for the cases named in premises.md.
+*What no premise decides:* who goes first where two came at once, or where there is too little for all (#64, `impartial_bars`). There whoever has the thing in hand may choose, a ship's berths say (#347, #405), and where nobody has it nobody may use force over it (#231).
+
+And what is left open are questions of fact and of price: what a use is worth, which change to a thing is idle, what both could tell.
 
 *What this page doesn't show:* that somebody who denies the premises is bound by them. Who may deny which, and what it costs, is in [criticisms.md](criticisms.md).
