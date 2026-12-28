@@ -18,7 +18,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | Ideas aren't resources | same | #7 |
 | Consent may be given by conduct, and presumed where one looks after another's affairs | same in part | Help without a word is right where it takes less than it saves and wasn't refused (#181). That isn't consent, so nothing is presumed. Living somewhere or keeping silent isn't consent (#69, #217) |
 | Aggression includes the "credible threat" of it | same in part | A threat voids what is handed over under it (`void_only`, #176). Force against it waits for an attack, and one asks first if there is time (#146) |
-| Aggression includes "fraudulent takings" | agreement | Whether a gift got by a lie passes is a convention (C8, #30) |
+| Aggression includes "fraudulent takings" | agreement | What is got by a lie goes back (#367), but for a later buyer that went by what the owner let be seen (#383). By the first test alone it is a convention (C8, #30). *Adopted by Claude, to be reviewed* |
 | Guardians act for whoever can't yet, in its interest, and answer for it | same | Restraint and care, and no risk of a lasting loss for nothing (#11, #187, #188); nor may a guardian bar others who would bring it to arguing at no cost to the guardian (#274). Whoever sees a breach may step in; no arbiter is needed for that |
 
 ## The thirteen articles
@@ -31,7 +31,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | 3. The first to demarcate, occupy or transform a thing owns it | same in part | First use gives title (#66, #194), to the uses made, and to the whole only where they fill it (`whole_refuses`, #112). A mark alone is no use |
 | 3. Kept until handed over, taken for a debt or abandoned | same | #8, #17, #33 |
 | 3. Open possession by another may ripen into title | differs | A wrong moves nothing (`neglect_moves`, #81). The silence of an owner that knows and is free passes nothing either (`only_word`, #222). It lowers what is owed, and as proof fades the possessor is taken for the owner |
-| 4. Contracts pass title; mere promises bind to nothing | same | #18, #20. When title passes in a sale on credit is left to agreement (C1) |
+| 4. Contracts pass title; mere promises bind to nothing | same | #18, #20. A thing sold on credit goes back if the price doesn't come, unless it was said to pass at once (#367, *adopted by Claude, to be reviewed*); the two may agree on something else (C1) |
 | 5. Compensation in proportion to the harm | same in part | The certain loss, in goods (#115) |
 | 5. More for bad motives, for the loss as its victim feels it, and for the punishment it might have imposed | differs | None of the three counts (#149, #178, #218). More may be agreed on beforehand (#120) |
 | 6. Nobody can sell itself | same | #8; leave to touch a body can be taken back (#82) |
