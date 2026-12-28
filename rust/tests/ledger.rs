@@ -470,6 +470,15 @@ fn claim_ids_are_unique() {
     assert!(twice.is_empty(), "used twice: {twice:?}");
 }
 
+/// The six questions on conduct are on the page as the checker has them, where they are asked of every situation (#396).
+#[test]
+fn the_page_has_the_six_questions() {
+    let page = read("docs/rules.md");
+    for (i, q) in ae_justify::second::SIX.iter().enumerate() {
+        assert!(page.lines().any(|l| l == format!("{}. {q}", i + 1)), "docs/rules.md doesn't have question {} as rust/justify/src/second/tables.rs has it", i + 1);
+    }
+}
+
 /// A decision that a later result amended says so in its own row, so that nobody confirms or reverses a sentence that no longer stands
 /// by itself (as the row of #348 did, until a review of 28 December 2026).
 #[test]

@@ -8,14 +8,18 @@ stand together, and not that they are right: what they rest on is in [premises.m
 
 ## Six questions
 
-An act that touches somebody, or somebody's thing, is permitted if the answer to each is yes.
+An act that touches somebody, or somebody's thing, is permitted if the answer to each is yes. `ae justify second` asks them of every situation, and they come to the table below in each (#396).
 
-1. **Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched.
-2. **Is that sure?** Whoever acts has to be sure, unless the other made the doubt by its own wrong (#156). On a doubt that nobody made by a wrong, only what can be made good may be done, and to no robot (#182, #185, #385). Two cases that this has to be read with. *Whoever struck somebody* may be held unless it is shown that it had to, or that by all it could tell it had to: that it struck is sure, and what is in doubt is its excuse (#372). *Of two that fight* one surely attacks, and a helper that can't tell which may hold both, alike, until it can ask (#346).
-3. **Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237).
+1. **Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186).
+2. **Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181).
+3. **Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181).
 4. **Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).
 5. **Is nobody uninvolved left worse off?** (#174)
-6. **To kill: is the danger its own wrong?** (#162, #163)
+6. **Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157).
+
+*Two acts are asked something else.* A guardian may hold its own ward if nobody uninvolved is left worse off, and may never put it out where it may die (#187, #247). Whoever only wants to use another's thing goes by the table of things.
+
+*Two cases that the second question has to be read with.* Whoever struck somebody may be held unless it is shown that it had to, or that by all it could tell it had to: that it struck is sure, and what is in doubt is its excuse (#372). Of two that fight one surely attacks, and a helper that can't tell which may hold both, alike, until it can ask (#346).
 
 ## The table
 

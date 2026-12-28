@@ -25380,3 +25380,15 @@ theorem room_for_all_that_take (store may_need takers each : Nat) (one_fits : ma
 theorem it_stands (days a_day in_care taken : Nat) : ∃ store, days * a_day * (1 + in_care) + taken ≤ store := ⟨_, Nat.le_refl _⟩
 
 end AE.GreatStore
+
+namespace AE.Summary
+
+/-- **When a list of questions says what a rule says**: exactly if whatever the rule permits passes each question, and whatever it forbids fails one. The first half alone is a bound, and the second alone may forbid too much; a summary has to be asked both. -/
+theorem says_the_same {A Q : Type} (rule : A → Prop) (passes : Q → A → Prop) : (∀ a, rule a ↔ ∀ q, passes q a) ↔ (∀ a q, rule a → passes q a) ∧ ∀ a, ¬ rule a → ∃ q, ¬ passes q a :=
+  ⟨fun h => ⟨fun a q r => (h a).1 r q, fun a n => Classical.byContradiction fun e => n ((h a).2 fun q => Classical.byContradiction fun k => e ⟨q, k⟩)⟩,
+   fun h a => ⟨fun r q => h.1 a q r, fun p => Classical.byContradiction fun n => let ⟨q, k⟩ := h.2 a n; k (p q)⟩⟩
+
+/-- **A question is needed** if some act fails it and no other: leave it out, and that act passes all that are left. -/
+theorem needed {A Q : Type} (passes : Q → A → Prop) (q : Q) (a : A) (fails : ¬ passes q a) (others : ∀ p, p ≠ q → passes p a) : (∀ p, p ≠ q → passes p a) ∧ ¬ ∀ p, passes p a := ⟨others, fun h => fails (h q)⟩
+
+end AE.Summary

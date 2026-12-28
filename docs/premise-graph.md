@@ -390,6 +390,7 @@ on its own line.
 | Every way to refuse "let me finish" (#393) | R15, R17, R19, R25, R33, R37 |
 | Being put out interrupts a use (#394) | R5, R7″, R13, R21, R23, R25, R36, R37 |
 | Great stores, and who can tell (#395) | R15, R17, R19, R25, R31 |
+| The six questions, asked of the table (#396) | R15, R21, R25, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -815,6 +816,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #393 | result | Every way to refuse "let me finish" |
 | #394 | result | Being put out interrupts a use |
 | #395 | result | Great stores, and who can tell |
+| #396 | result | The six questions, asked of the table |
 
 ## The dependencies
 
@@ -1189,6 +1191,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #393 | used by | R15 + R17 + R19 + R25 + R33 + R37 | `idle_unless`, `who_ends_names_a_loss`, `term_cuts_its_defence`, `finish_what_one_needs` |
 | #394 | used by | R5 + R13 + R21 + R23 + R25 + R36 + R37 + R7″ | `only_a_wrong_ends`, `goes_by_the_refusal`, `no_price_surely_enough` |
 | #395 | used by | R15 + R17 + R19 + R25 + R31 | `enough_owners`, `others_in_its_care`, `room_for_all_that_take`, `it_stands` |
+| #396 | used by | R15 + R21 + R25 + R28 + R31 | `says_the_same`, `needed` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

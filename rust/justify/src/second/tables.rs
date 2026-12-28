@@ -7546,3 +7546,80 @@ pub(super) fn great_stores() -> Check {
     }
     Ok(cases)
 }
+
+/// The six questions of docs/rules.md, word for word: a test in rust/tests/ledger.rs asks that the page has them so, and `six_questions` that they come to the one rule.
+/// Whoever changes a question changes it here, and in `six` below, or the build fails.
+pub const SIX: [&str; 6] = [
+    "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186).",
+    "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181).",
+    "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181).",
+    "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
+    "**Is nobody uninvolved left worse off?** (#174)",
+    "**Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157).",
+];
+
+/// What the six questions answer (`mended`), and what they did as they were worded till #396. Not asked of a guardian that holds its ward, nor of whoever only wants to use another's thing.
+fn six(f: &Facts, mended: bool) -> [bool; 6] {
+    let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
+    let (drone, sure, hold, at, sake) = (on == 1, is == 0, force == 0, why == 1, why == 2);
+    let own = doing == 0 || (why == 0 && doing == 2);
+    let body = [0, 3, 2, 3][force as usize];
+    let takes = body.max(if at && (worse > 0 || (dies && doing == 1) || (mended && told_to_go)) { 3 } else { 0 });
+    if !mended {
+        return [is != 3 && (!sake || stake > 0), sure || (is == 1 && own) || (on != 0 && takes == 0), takes <= stake, !milder, clear, force != 3 || own];
+    }
+    let if_not_sure = match (on, why) {
+        (2, _) => stake > 0 && !barred,
+        (_, 0) => (is == 1 && own && !drone && force < 2) || (drone && hold && stake > 0),
+        (_, 1) => is == 1,
+        _ => takes == 0,
+    };
+    let most = if at { doing == 0 || (hold && worse == 0 && !(dies && doing == 1)) } else { force != 3 || (own && !drone) };
+    [is != 3 && !(sake && barred && !drone), sure || if_not_sure, if sake { takes < stake } else { takes <= stake }, !milder, clear, most]
+}
+
+/// The six questions, asked of the table (#396). `one_rule` is what the table comes to, and the page puts it to a reader in six questions. Do they come to the same? As they were worded they didn't.
+pub(super) fn six_questions() -> Check {
+    let mut cases = 0u64;
+    let (mut lax, mut strict, mut guest) = (0, 0, 0);
+    let mut alone = [0u32; 6];
+    for code in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let (on, guards, why, is, doing) = (next(3), next(2) == 1, next(3), next(4), next(3));
+        let (stake, may_die, dies, worse) = ([0, 2, 3][next(3) as usize], next(2) == 1, next(2) == 1, next(3));
+        let f = Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4), told_to_go: next(2) == 1 };
+        if !fits(&f) || (on == 2 && why == 1) {
+            continue;
+        }
+        cases += 1;
+        let one = one_rule(&f);
+        // a guardian and its ward: held if nobody else is left worse off, and never put out where it may die
+        if guards && (f.force == 0 || dies) {
+            if one != (!dies && f.clear) {
+                return fail("a guardian and its ward", (f, one));
+            }
+            continue;
+        }
+        let asked = six(&f, true);
+        if one != asked.iter().all(|yes| *yes) {
+            return fail("the six questions and the one rule", (f, asked, one));
+        }
+        if let [q] = (0..6).filter(|q| !asked[*q]).collect::<Vec<_>>()[..] {
+            alone[q] += 1;
+        }
+        let before = six(&f, false).iter().all(|yes| *yes);
+        lax += u32::from(before && !one);
+        strict += u32::from(!before && one);
+        guest += u32::from(before && !one && why == 1 && doing == 1);
+    }
+    counts(format!("forbidden by one question alone {alone:?}; as worded before, permitted against the table {lax}, of a guest {guest}, and forbidden against it {strict}"), "forbidden by one question alone [23, 152, 273, 238, 238, 191]; as worded before, permitted against the table 167, of a guest 29, and forbidden against it 20")?;
+    if alone.contains(&0) {
+        return fail("a question that nothing needs", alone);
+    }
+    Ok(cases)
+}
