@@ -7766,3 +7766,69 @@ pub(super) fn death_beside() -> Check {
     }
     Ok(cases)
 }
+
+/// The choices against one another (#400). Fifteen choices, each with the rivals it was made against (0 is ours), and twelve things that older results hold, each a condition on what the choices say together. Which combinations keep them all?
+/// And if one of the twelve is given up, which choices are open again?
+pub(super) fn choices_joined() -> Check {
+    const CHOICES: [(&str, u8); 15] = [("#346(3)", 2), ("#372", 3), ("#349", 3), ("#360", 3), ("#371(2)", 3), ("#379", 3), ("#382", 3), ("#381", 3), ("#387", 3), ("#363(4)", 2), ("#346(6)", 2), ("#347(4)", 3), ("#370", 3), ("#377(1)", 3), ("#377(3)", 2)];
+    const OLDER: [&str; 12] = ["R21", "R31", "R37", "#124", "#136", "#149", "#157", "#180", "#208", "#290", "#314", "#365"];
+    // what each of the older ones asks of a combination
+    let keeps = |older: usize, c: &[u8; 15]| {
+        let [both, shows, giving, wait, buyer, sold, two, price, idle, asleep, found, berth, guard, share, evidence] = *c;
+        match OLDER[older] {
+            // a wrong gives its doer nothing: a liar keeps nothing by it, a thief isn't left what a lock would have saved, or a price that was paid to another; a killer has no more, and loses no more, by it
+            "R21" => buyer != 2 && price != 1 && guard != 1 && share == 0,
+            // nobody answers for what it had no part in: a supply isn't owed for ever, a buyer that couldn't tell keeps what it paid for, to stand at a door is no act on a thing
+            "R31" => giving != 2 && sold != 1 && berth != 2,
+            // only what tells against an act counts: "I am older", a change that no use of the kind minds, a loaf that would be gone anyway
+            "R37" => two != 1 && idle != 1 && found != 1,
+            // a loss falls on the wrongdoer first, and its claim goes along with what it gives away or sells to one that can tell
+            "#124" => wait == 0 && sold != 2,
+            // claims in their turn, and want isn't a title
+            "#136" => two != 2,
+            // whoever may have meant it is held until it is shown, and one that is shown not to have been able to tell isn't. Of two that fight each has surely struck, so if that is the rule both may be held
+            "#149" => shows == 0 && !(shows == 0 && both == 1),
+            // whoever is there by the owner's leave isn't put out to die
+            "#157" => buyer != 1,
+            // a tool or a hand is its user's means
+            "#180" => giving != 1,
+            // whoever has made another unable to object owes it a hearing first
+            "#208" => asleep == 0,
+            // another's act in between ends it
+            "#290" => guard != 2,
+            // a word shuts nothing
+            "#314" => idle != 2 && evidence == 0,
+            // what both could tell is the term
+            _ => price != 2,
+        }
+    };
+    let mut cases = 0u64;
+    let mut open = [[0u8; 15]; 13]; // which answers are left to each choice: with all twelve, and without each
+    let mut left = 0u32;
+    let mut c = [0u8; 15];
+    loop {
+        cases += 1;
+        let fails: u32 = (0..12).filter(|o| !keeps(*o, &c)).map(|o| 1 << o).sum();
+        if fails == 0 {
+            left += 1;
+        }
+        if fails.count_ones() <= 1 {
+            for (k, o) in open.iter_mut().enumerate() {
+                if fails == 0 || (k > 0 && fails == 1 << (k - 1)) {
+                    o.iter_mut().zip(c).for_each(|(o, x)| *o |= 1 << x);
+                }
+            }
+        }
+        // the next combination
+        let Some(i) = (0..15).find(|i| c[*i] + 1 < CHOICES[*i].1) else { break };
+        c[..i].fill(0);
+        c[i] += 1;
+    }
+    let free = |o: &[u8; 15]| CHOICES.iter().zip(o).filter(|(_, x)| x.count_ones() > 1).map(|(c, _)| c.0).collect::<Vec<_>>();
+    let without: Vec<_> = OLDER.iter().zip(&open[1..]).map(|(name, o)| (*name, free(o).into_iter().filter(|x| !free(&open[0]).contains(x)).collect::<Vec<_>>())).collect();
+    counts(format!("{left} of {cases} left, open {:?}; opened by giving up {without:?}", free(&open[0])).replace('"', "'"), "2 of 2834352 left, open ['#347(4)']; opened by giving up [('R21', ['#371(2)', '#381', '#370', '#377(1)']), ('R31', ['#349', '#379']), ('R37', ['#382', '#387', '#346(6)']), ('#124', ['#360', '#379']), ('#136', ['#382']), ('#149', ['#346(3)', '#372']), ('#157', ['#371(2)']), ('#180', ['#349']), ('#208', ['#363(4)']), ('#290', ['#370']), ('#314', ['#387', '#377(3)']), ('#365', ['#381'])]")?;
+    if open[0].iter().any(|o| o & 1 == 0) || without.iter().any(|(_, opened)| opened.is_empty()) {
+        return fail("ours keeps all twelve, and each of them does something", (left, without));
+    }
+    Ok(cases)
+}

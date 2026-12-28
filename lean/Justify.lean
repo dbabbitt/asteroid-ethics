@@ -25452,3 +25452,15 @@ theorem still_open {R : Type} (may_take_up : R → Prop) (killer other : R) (h :
   ⟨(h other).2 o, fun k => (h killer).1 k rfl⟩
 
 end AE.DeathAdopted
+
+namespace AE.Choices
+
+/-- **What is forced isn't chosen**: if every rival to a choice denies something that is held already, whoever holds that has only the one answer left. -/
+theorem forced {O : Type} (denies : O → Prop) (ours : O) (others : ∀ o, o ≠ ours → denies o) (o : O) (keeps : ¬ denies o) : o = ours :=
+  Classical.byContradiction fun n => keeps (others o n)
+
+/-- **And one that denies nothing is left**: a choice with a rival that denies nothing held isn't forced by it. -/
+theorem still_free {O : Type} (denies : O → Prop) (ours rival : O) (differ : rival ≠ ours) (a : ¬ denies ours) (b : ¬ denies rival) : ¬ ∃ only, ∀ o, ¬ denies o ↔ o = only :=
+  fun ⟨_, h⟩ => differ (((h rival).1 b).trans ((h ours).1 a).symm)
+
+end AE.Choices
