@@ -25428,3 +25428,27 @@ theorem any_two : (∃ k d : Prop, ¬ k ∧ (¬ k → d)) ∧ (∃ k d : Prop, �
 theorem kidney_too {A : Type} (to_save_itself spared : A → Prop) (h : ∀ a, to_save_itself a → spared a) (for_a_kidney : A) (w : to_save_itself for_a_kidney) : spared for_a_kidney := h _ w
 
 end AE.BlamelessDanger
+
+namespace AE.DeathAdopted
+
+open AE.DeathOwed (care)
+
+/-- **"As long as it would surely have lived" comes to nothing**: if it may have died at once in any case, no time is so short that it would have lived that long in every way things may have gone. -/
+theorem surely_is_nothing (may_end_at : Nat → Prop) (any_moment : may_end_at 0) (sure : Nat) (h : ∀ d, may_end_at d → sure ≤ d) : sure = 0 := Nat.le_zero.1 (h 0 any_moment)
+
+/-- **Until it would surely be gone** leaves nobody short: however long it would have lived, that is within every time by which it would surely be gone. -/
+theorem never_short (may_end_at : Nat → Prop) (gone lived : Nat) (h : ∀ d, may_end_at d → d ≤ gone) (l : may_end_at lived) : lived ≤ gone := h lived l
+
+/-- **Each for what it took**: if one took some functions and another the rest, what the two owe is what one blow would have been owed. -/
+theorem each_its_own (l m : List Nat) (rounds : Nat) : care l * rounds + care m * rounds = care (l ++ m) * rounds := by
+  rw [← Nat.add_mul]
+  congr 1
+  induction l with
+  | nil => simp [care]
+  | cons a l ih => simp [care, ← ih, Nat.add_assoc]
+
+/-- **A friend can't forgive it**: if whoever isn't the killer may take up a claim that was left to nobody, one that lets it go leaves it open to all the others. -/
+theorem still_open {R : Type} (may_take_up : R → Prop) (killer other : R) (h : ∀ r, may_take_up r ↔ r ≠ killer) (o : other ≠ killer) : may_take_up other ∧ ¬ may_take_up killer :=
+  ⟨(h other).2 o, fun k => (h killer).1 k rfl⟩
+
+end AE.DeathAdopted

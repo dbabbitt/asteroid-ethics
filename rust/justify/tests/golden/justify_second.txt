@@ -260,6 +260,7 @@ results proved in Lean, written a second time and tested over small cases
   the six questions and the table                  #396        holds in all 14240 cases
   what a death is owed                             #397        holds in all 1280 cases
   a guardian's leave to kill                       #398        holds in all 4096 cases
+  a death, beside the older rules                  #399        holds in all 348 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

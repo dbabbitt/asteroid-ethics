@@ -423,6 +423,7 @@ digraph premises {
   "#396" [fillcolor="#dddddd", color="#555555", label=<<b>#396</b><br/>The six questions,<br/>asked of the table>];
   "#397" [fillcolor="#dddddd", color="#555555", label=<<b>#397</b><br/>What a death is<br/>owed: a rival>];
   "#398" [fillcolor="#dddddd", color="#555555", label=<<b>#398</b><br/>A guardian's leave<br/>to kill: two rivals>];
+  "#399" [fillcolor="#dddddd", color="#555555", label=<<b>#399</b><br/>A death is owed<br/>what the blow took>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2876,6 +2877,13 @@ digraph premises {
   "R21" -> j369 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R28" -> j369 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j369 -> "#398" [color="#2b62b5", penwidth=1.3];
+  j370 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7″" -> j370 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j370 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j370 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j370 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j370 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j370 -> "#399" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

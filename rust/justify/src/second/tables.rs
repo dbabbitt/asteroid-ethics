@@ -7696,3 +7696,73 @@ pub(super) fn guardians_leave() -> Check {
     }
     Ok(cases)
 }
+
+/// The rule on a death beside the older ones (#399). How it came to die, and whether whoever is asked owes the care for what was lost in the rounds after. Then: two that each took a part, and one that kills; how long the care is owed, where nobody knows how long
+/// it would have lived; and who may let the killer off.
+pub(super) fn death_beside() -> Check {
+    let mut cases = 0u64;
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    // 0 by a wrong, 1 by mistake, 2 in lawful defence, 3 a bystander, hit by one defending itself, 4 by a neglect it answers for, 5 one stood by, 6 by its own leave, 7 maimed, and gone later by nobody's act, 8 maimed, and killed later by another
+    for how in 0..9u32 {
+        cases += 1;
+        let one = matches!(how, 0 | 1 | 3 | 4 | 8);
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let mut say = |n: u32, y: bool, when: bool, holds: bool| if when && (!mended || holds) { says.push((n, y)) };
+            say(397, true, how <= 4 || how == 6, one); // what a blow took is owed as if its victim had lived
+            say(119, false, how == 2, true); // permitted force owes nothing
+            say(119, false, matches!(how, 0 | 1 | 3 | 4), false); // a life has no certain price
+            say(178, false, how != 2 && how != 5 && how != 6, how == 7); // a death ends the rounds
+            say(115, true, how <= 1, true); // whether it was meant or not
+            say(174, true, how == 3, true); // a bystander is left no worse
+            say(361, how == 4, how == 4 || how == 5, true); // whoever had a part and could tell
+            say(363, false, how == 6, true); // what it agreed to isn't done to it by a wrong
+            say(295, true, how == 8, true); // no claim ends by another's act
+            if mended {
+                if says.is_empty() || says.iter().any(|s| s.1 != one) {
+                    return fail("one rule", (how, says));
+                }
+            } else {
+                pull_apart(&says, &mut clashes);
+            }
+        }
+    }
+    // each of three functions was lacking from the start (0), or taken by the first (1), or left; the second then kills. Does each owe for what it took, and do the two together owe what was taken?
+    let mut parts = [[0u32; 2]; 3];
+    for had in (0..27u32).map(|c| [c % 3, c / 3 % 3, c / 9]) {
+        let took = |who: u32| had.iter().filter(|f| **f == who).count();
+        let (first, second) = (took(1), took(2));
+        for (rule, f) in parts.iter_mut().enumerate() {
+            cases += 1;
+            let (a, b) = [(first, second), (0, 3), (0, second)][rule]; // each its own; the killer all; the killer its own and the first nothing any more
+            f[0] += u32::from(a + b != first + second);
+            f[1] += u32::from(a > first || b > second);
+        }
+    }
+    // it would have lived till some round between the least and the most that can't be ruled out: is what is owed less than one that lived on would have had, or more than any would?
+    let mut length = [[0u32; 2]; 3];
+    for (least, most) in (0..7u32).flat_map(|l| (l..7).map(move |m| (l, m))) {
+        for lived in least..=most {
+            for (rule, f) in length.iter_mut().enumerate() {
+                cases += 1;
+                let owed = [least, (least + most) / 2, most][rule]; // surely lived; somewhere in the middle; until it would surely be gone
+                f[0] += u32::from(owed < lived);
+                f[1] += u32::from(owed > most);
+            }
+        }
+    }
+    // the claim was left to somebody, or to nobody; whoever has it now, one that was named, a friend of the killer or a stranger, lets the killer off. Is the killer free, though its victim chose nobody that would do that?
+    let mut let_off = [0u32; 2];
+    for (named, has) in [(true, 0), (false, 1), (false, 2)] {
+        for (rule, f) in let_off.iter_mut().enumerate() {
+            cases += 1;
+            let free = rule == 0 || named; // it ends the claim, whoever says so; or only the word of one that was named does, and else the claim is open again
+            *f += u32::from(free && !named && has > 0);
+        }
+    }
+    counts(format!("clashes {clashes:?}; two that took a part {parts:?}; how long {length:?}; let off {let_off:?}"), "clashes {(115, 119): 2, (115, 178): 2, (174, 119): 1, (174, 178): 1, (295, 178): 1, (361, 119): 1, (361, 178): 1, (397, 119): 5, (397, 178): 4, (397, 363): 1}; two that took a part [[0, 0], [19, 26], [19, 0]]; how long [[56, 0], [34, 0], [0, 0]]; let off [2, 0]")?;
+    if parts[0] != [0; 2] || length[2] != [0; 2] || parts[1..].contains(&[0; 2]) || length[..2].contains(&[0; 2]) {
+        return fail("one rule for each", (parts, length));
+    }
+    Ok(cases)
+}
