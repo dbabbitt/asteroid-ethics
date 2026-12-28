@@ -19,8 +19,8 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 | Gap | Why it matters | First step |
 |---|---|---|
-| Several goods, and a third robot, in the first test | #374 and #376 have the rest | one more robot, two rounds |
-| The joined tables in time | deals, things, neglect and conduct are joined by pairs (#371, #378), each for one moment | a neglect that is made up for half way, and goods used for it that were sold meanwhile |
+| Results checked with two robots only | a rule may pass for want of somebody that it wrongs: "most partners may let another in" is refuted only with a fourth robot (#380) | the reports of the first model that name two, asked which rule a third would refute |
+| The joined tables in time | #379 has one thing that is sold, given and used while a harm goes on; the rest are joined for one moment only | a debtor that owes two, one of them in danger, and has one thing that would help |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
 | 22 results with a program and no proof, 79 with a proof and no program | the second pair of eyes is missing; 70 of the 79 are older than #150 | those that the short paper cites |
 | The 132 | most sit in clauses that say what another clause says already | the list, from the top |

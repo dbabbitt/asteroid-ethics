@@ -25,7 +25,7 @@ Force is another road, with its own premises (R6, R15, R18, R20, R28, R33: #198)
 
 | Road | Reaches | Stops at |
 |---|---|---|
-| The first test, by self-application (R1–R5, R11, R16) | 2, and 5 to 7 for what is argued from; 10 for gifts | it takes title for granted where arguing uses the thing (criticism 1). The later premises give the same title there (#374), and where a lie, credit or a threat comes in, the test allows either reading (#376) |
+| The first test, by self-application (R1–R5, R11, R16) | 2, and 5 to 7 for what is argued from; 10 for gifts | it takes title for granted where arguing uses the thing (criticism 1). The later premises give the same title there (#374), and where a lie, credit or a threat comes in, the test allows either reading (#376). On sharing it takes a third robot to refute that any partner may let another in, and a fourth that a majority may (#380) |
 | From objections, "let me finish" (R5, R17, R19, R21, R23, R37) | 7 | 8 needs a fact about the thing |
 | "Say it elsewhere" (R13(a), R15, R19, R21, R25, R33) | 6, for what one has argued from in one's own right, or said is one's own | things about which nobody has said anything; need at the first taking |
 | What may change somebody's standing (R5, R21, R25, R31) | 10 and 11, *once somebody has something* | it doesn't say how anybody comes to have the first thing |
