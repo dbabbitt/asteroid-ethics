@@ -6675,3 +6675,60 @@ pub(super) fn two_claims() -> Check {
     counts(format!("{cases} clashing {clashing}; one in danger and one that collects: the first alone {settled}, against its age {not_by_age}, the other or either {second} {clashes:?}"), "720 clashing 312; one in danger and one that collects: the first alone 96, against its age 30, the other or either 6 {(24, 136): 72, (24, 237): 36, (24, 378): 54, (136, 24): 72, (136, 237): 44, (136, 326): 30, (136, 378): 66, (378, 24): 54, (378, 136): 66, (378, 378): 54}")?;
     Ok(cases)
 }
+
+/// The later buyer (#383), the question that C1 and C8 were left with. A thing left its owner by theft, under a threat, on loan, by a slip of the owner's machine, unpaid, for a lie, or for good. The owner let others see nothing; or that the thing was sold; or that it was sold and something is still open.
+/// It is asked for by the owner against the receiver, a creditor of the receiver's, a later buyer that paid and could tell no more than it was let see, one that knew better, or one that got it for nothing. Does the owner go without? As the older results say it some clash; mended one rule is left. Beside it: may a slip and a lie that looked the same come out differently?
+pub(super) fn later_buyer() -> Check {
+    // left: 0 theft, 1 threat, 2 loan, 3 slip, 4 unpaid, 5 lie, 6 for good; seen: 0 nothing, 1 sold, 2 sold and something open; who: 0 receiver, 1 its creditor, 2 a buyer that couldn't tell, 3 one that knew, 4 for nothing
+    let own_act = |left: u32| left >= 3;
+    let one = |left: u32, seen: u32, who: u32| left == 6 || (own_act(left) && seen == 1 && who == 2) || (left == 3 && seen == 1 && who < 2);
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut keeps) = (0u64, 0u32, 0u32);
+    // what each of three rules costs: a buyer loses what the owner let it take for sold; an owner loses what it let be seen as open, or never let be seen as sold
+    let mut costs = [[0u32; 2]; 3];
+    let mut unlike = [0u32; 3];
+    for (left, seen, who) in (0..7 * 3 * 5u32).map(|c| (c % 7, c / 7 % 3, c / 21)) {
+        // nobody lets a theft, a threat or a loan be seen as a sale; a slip is one that others took for a sale
+        if (left < 3 && seen > 0) || (left == 3 && seen != 1) {
+            continue;
+        }
+        cases += 1;
+        let v = one(left, seen, who);
+        keeps += u32::from(v);
+        // the rule; title is kept, for whoever asks; title passes, for whoever asks
+        let rules = [v, left == 6 || left == 3 && who != 3 && who != 4, own_act(left)];
+        for (i, r) in rules.iter().enumerate() {
+            costs[i][0] += u32::from(own_act(left) && seen == 1 && who == 2 && !r);
+            costs[i][1] += u32::from(left != 6 && seen != 1 && *r);
+            // the same sale to be seen, and a buyer that could see no more
+            unlike[i] += u32::from((left == 4 || left == 5) && seen == 1 && who == 2 && *r != [one(3, 1, 2), true, true][i]);
+        }
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let mut say = |n: u32, y: bool, bound: bool| if !mended || bound { says.push((n, y)) };
+            if left == 0 && who >= 2 { say(20, false, true); } // nobody passes on what it hasn't got
+            if (left == 4 || left == 5) && who >= 2 { say(20, false, !v); }
+            if left == 1 { say(14, false, true); }
+            if left == 2 { say(82, false, true); }
+            if left == 3 { say(356, true, v); } // a slip binds its owner
+            if left == 4 || left == 5 { say(367, false, !v); } // it goes back
+            if seen == 1 { say(358, true, v); } // as others were let see
+            if seen == 2 && left != 6 { say(365, false, true); } // a condition others could tell
+            if who == 1 { say(129, true, v); } // a claim reaches what its debtor has
+            if who == 4 && left != 6 { say(345, false, true); } // what was given away stays within reach
+            if left == 6 { say(8, true, true); }
+            if mended {
+                if says.iter().any(|s| s.1 != v) {
+                    return fail("one rule", (left, seen, who, v, says));
+                }
+                continue;
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    counts(format!("{cases} clashing {clashing} the owner goes without in {keeps}; costs {costs:?}, a slip and a lie unlike {unlike:?}; {clashes:?}"), "65 clashing 17 the owner goes without in 20; costs [[0, 0], [2, 0], [0, 20]], a slip and a lie unlike [0, 2, 0]; {(129, 14): 1, (129, 82): 1, (129, 365): 2, (129, 367): 6, (356, 345): 1, (358, 20): 6, (358, 345): 3, (358, 367): 10}")?;
+    if costs[0] != [0, 0] || unlike[0] > 0 {
+        return fail("costs", (costs, unlike));
+    }
+    Ok(cases)
+}

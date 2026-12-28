@@ -25170,3 +25170,15 @@ theorem want_doesnt_tell {C : Type} (older : C → Prop) (first : C → Prop) (r
   rule c d ⟨fun _ => o', fun _ => o⟩
 
 end AE.TwoClaims
+
+namespace AE.LaterBuyer
+
+/-- **What others were let see decides for a slip and for a lie alike**: if a verdict between an owner and a buyer turns only on what the owner let others see, then two sales that looked the same have the same verdict, whatever went wrong behind them. -/
+theorem looked_the_same {D V : Type} (seen : D → V) (keeps : D → Prop) (rule : ∀ d e, seen d = seen e → (keeps d ↔ keeps e)) (slip lie : D) (same : seen slip = seen lie) (k : keeps slip) : keeps lie :=
+  (rule slip lie same).mp k
+
+/-- **The owner can always keep it from coming to that, and by itself**: if a buyer keeps a thing only where the owner let it be seen as sold and didn't let it be seen that something is open, then an owner that shows what is open, or shows no sale, loses nothing to any buyer. -/
+theorem owner_can_show {D : Type} (keeps sold open_ : D → Prop) (rule : ∀ d, keeps d → sold d ∧ ¬ open_ d) (d : D) (h : open_ d ∨ ¬ sold d) : ¬ keeps d :=
+  fun k => h.elim (rule d k).2 (fun n => n (rule d k).1)
+
+end AE.LaterBuyer

@@ -407,6 +407,7 @@ digraph premises {
   "#380" [fillcolor="#dddddd", color="#555555", label=<<b>#380</b><br/>A third robot in the<br/>first test, and a fourth>];
   "#381" [fillcolor="#dddddd", color="#555555", label=<<b>#381</b><br/>The two-robot results,<br/>with more robots>];
   "#382" [fillcolor="#dddddd", color="#555555", label=<<b>#382</b><br/>One thing that would<br/>help, and two claims>];
+  "#383" [fillcolor="#dddddd", color="#555555", label=<<b>#383</b><br/>The later buyer>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2745,6 +2746,13 @@ digraph premises {
   "R31" -> j353 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R37" -> j353 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j353 -> "#382" [color="#2b62b5", penwidth=1.3];
+  j354 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j354 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R10" -> j354 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j354 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j354 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j354 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j354 -> "#383" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
