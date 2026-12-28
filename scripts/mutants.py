@@ -5,7 +5,7 @@
 
 WORKDIR is a new directory outside the repository, where an instrumented copy is built (nothing in the repository is changed). The breaks: a condition
 turned round, a conjunction made false, a disjunction made true, a count turned round. All are built in at once and switched on by number, so a run
-takes about two minutes. What is listed isn't always a gap: loosening an assertion that holds is never noticed, and those are only counted.
+takes some five minutes. What is listed isn't always a gap: loosening an assertion that holds is never noticed, and those are only counted.
 docs/tests.md says what was found. (A break in one check only is charged to the checks that call it, and then to all of them.)
 """
 import collections, glob, json, os, re, shutil, subprocess, sys, time

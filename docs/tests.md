@@ -4,7 +4,7 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 ## How it was looked at
 
-- **By breaking them.** `python3 scripts/mutants.py WORKDIR` makes 3,799 small changes, one at a time, in the checks of `ae justify second` (#107–#369) and lists those that no check notices. It takes about two minutes. *Noticed: 3,386.* Another 281 loosen an assertion that holds, which nothing can notice. *Not noticed: 132,* some 200 before this review.
+- **By breaking them.** `python3 scripts/mutants.py WORKDIR` makes 3,799 small changes, one at a time, in the checks of `ae justify second` (#107–#369) and lists those that no check notices. It takes some five minutes. Run again after #375: 3,978 changes, 138 not noticed, six of them in the checks of #370–#375 and none of these in a verdict. *Noticed: 3,386.* Another 281 loosen an assertion that holds, which nothing can notice. *Not noticed: 132,* some 200 before this review.
 - **By counting the ledger.** Which premises each result names, and which kind of evidence it has.
 - Not looked at in this way: the older reports (`ae justify` without `second`), the engine and the simulation. The first two have golden files.
 
