@@ -25095,3 +25095,30 @@ theorem things_not_body {X : Type} (body : X → Prop) (owes : Prop) (mayTake : 
   rw [rule]; exact ⟨fun h => h.2, fun h => ⟨o, h⟩⟩
 
 end AE.ConductAndNeglect
+
+namespace AE.HelpInTime
+
+/-- What may happen to a thing that is needed to turn a neglect away: it is sold at its price to one that couldn't tell what it was needed for, sold to one that could, or given away. -/
+inductive Ev | unaware | aware | gift
+
+/-- Whether it may still be used for that: a buyer that paid and couldn't tell ends it, and no other deal does. -/
+def step : Bool → Ev → Bool
+  | _, .unaware => false
+  | b, _ => b
+
+/-- **Only a buyer that paid and couldn't tell puts the thing out of reach**: through any number of deals, whoever makes them. -/
+theorem only_the_unaware (l : List Ev) : ∀ b, l.foldl step b = true ↔ b = true ∧ Ev.unaware ∉ l := by
+  induction l with
+  | nil => intro b; simp
+  | cons e l ih =>
+    intro b
+    rw [List.foldl_cons, ih]
+    cases e <;> simp [step]
+
+/-- **To give it back doesn't put it back in reach**: once such a buyer has it, no later deal lets it be used again, one with somebody that knows included. -/
+theorem stays_out (l : List Ev) : l.foldl step false = false := by
+  cases h : l.foldl step false with
+  | false => rfl
+  | true => exact absurd ((only_the_unaware l false).mp h).1 (by decide)
+
+end AE.HelpInTime

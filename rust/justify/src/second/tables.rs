@@ -6357,3 +6357,53 @@ pub(super) fn neglect_and_conduct() -> Check {
     }
     Ok(cases)
 }
+
+/// Neglect and goods, in time (#379): every history of up to six events on one thing that would turn a harm away. Its holder sells it at its price to one that couldn't tell what it is needed for, or to one that could, or gives it away; its first owner walks out on somebody it answers for; the one in danger, or a helper, takes the thing up; the danger ends.
+/// May it be used for the one in danger, against its holder's word? Told step by step, and off the whole history. Beside it two rivals: that a deal always puts it out of reach, and that none does.
+pub(super) fn help_in_time() -> Check {
+    let (mut cases, mut may, mut saved) = (0u64, 0u32, 0u32);
+    // by the first rival, one that neglects gets rid of what it owes by a gift or to a friend; by the second, one that paid and couldn't tell goes without
+    let (mut slips, mut innocent) = (0u32, 0u32);
+    for n in 0..=6u32 {
+        for code in 0..6u32.pow(n) {
+            cases += 1;
+            let h: Vec<u32> = (0..n).map(|k| code / 6u32.pow(k) % 6).collect();
+            // whose: the first owner still; reach: may be used; begun: is being used; and the rivals
+            let (mut first, mut need, mut reach, mut begun, mut never, mut always) = (true, false, false, false, false, false);
+            for &e in &h {
+                match e {
+                    0..=2 => {
+                        first = false;
+                        if e == 0 && !begun {
+                            reach = false;
+                        }
+                        never = never && begun;
+                    }
+                    3 if !need => {
+                        need = true;
+                        (reach, never, always) = (first, first, first);
+                    }
+                    4 => begun |= reach,
+                    5 => (need, reach, begun, never, always) = (false, false, false, false, false),
+                    _ => {}
+                }
+            }
+            // off the whole: the danger that is on began while the thing was its first owner's, and since then no such buyer came before the help did
+            let from = (0..h.len()).rev().take_while(|k| h[*k] != 5).filter(|k| h[*k] == 3).min();
+            let whole = from.is_some_and(|s| {
+                let first_buyer = (s..h.len()).find(|k| h[*k] == 0).unwrap_or(h.len());
+                h[..s].iter().all(|e| *e > 2) && h[s..first_buyer].contains(&4) || h[..s].iter().all(|e| *e > 2) && first_buyer == h.len()
+            });
+            if reach != whole {
+                return fail("may it be used", (h, reach, whole));
+            }
+            may += u32::from(reach);
+            saved += u32::from(reach && !first);
+            // nobody that paid and couldn't tell stands in the way, and still it is out of reach
+            slips += u32::from(reach && !never);
+            innocent += u32::from(always && !reach);
+        }
+    }
+    counts(format!("may {may}, of them in another's hands {saved}; if every deal ends it, lost {slips}; if none does, taken from one that couldn't tell {innocent}"), "may 4162, of them in another's hands 3619; if every deal ends it, lost 2188; if none does, taken from one that couldn't tell 2888")?;
+    Ok(cases)
+}

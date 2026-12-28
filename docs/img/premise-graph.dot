@@ -403,6 +403,7 @@ digraph premises {
   "#376" [fillcolor="#dddddd", color="#555555", label=<<b>#376</b><br/>Threats and partners<br/>in the first test>];
   "#377" [fillcolor="#dddddd", color="#555555", label=<<b>#377</b><br/>The eight questions<br/>with one another>];
   "#378" [fillcolor="#dddddd", color="#555555", label=<<b>#378</b><br/>Neglect and<br/>conduct joined>];
+  "#379" [fillcolor="#dddddd", color="#555555", label=<<b>#379</b><br/>Neglect and<br/>goods, in time>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2710,6 +2711,13 @@ digraph premises {
   "R31" -> j349 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R35" -> j349 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j349 -> "#378" [color="#2b62b5", penwidth=1.3];
+  j350 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j350 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j350 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j350 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j350 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j350 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j350 -> "#379" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
