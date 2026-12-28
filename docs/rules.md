@@ -115,10 +115,14 @@ Want by itself opens nothing (#237).
 | a robot that is dead | – | what it left goes to its victims first, then to its heirs |
 | a drone | held, or harmed, never killed | its guardian owes it; with no guardian, nobody |
 | several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes what its own act brought, and the whole where the harm has no parts or they chose it together; the victim gets it once (#297, #300) |
-| a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't |
+| a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't; if another did a wrong with it, only if it saw that coming |
 | a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
 
 *Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
+
+*In what order (#370).* The wrongdoer pays first. If the victim can't have it from that one, or not yet, it has it from whoever had a part and did no wrong: a hand that was duped, the guardian of a drone that another sent, a defender that hit a bystander, somebody that lives in what a debtor gave away. These have it back from the wrongdoer. What is left the victim bears, and never a stranger.
+
+*Nobody has to guard against another's wrong (#370).* Whoever left its door open is owed the whole. Only what a wrong grows into afterwards, by itself, is owed no further than its victim could have stopped it for (#133). And whoever left its knife lying about owes nothing for what a thief does with it, unless it saw that coming and helped it on, or had taken it on to answer.
 
 *What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does (#300). Whoever wants a fire put out has to show that it does harm.
 

@@ -12,14 +12,13 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 1. **Four checks could have passed for nothing.** Those of #171, #174, #182 and a part of #188 said that nothing forbidden is permitted, and would have held if nothing at all were. They now count what is permitted. *The results stand.*
 2. **Counts that the texts quote weren't checked.** In some thirty checks they were only printed. Now a change in one fails the check (`counts`). None of the texts was found wrong.
-3. **Checks that their rule couldn't fail.** In #355, #358, #360, #363, #365 and #367 a fault is partly defined as differing from the rule that was chosen. They show what the rivals cost, and not that the rule is right. The test that was missing puts those on deals beside the older rules (#368). It found a real fault in #367. *Those of #355 and #360 have no such test yet.*
+3. **Checks that their rule couldn't fail.** In #355, #358, #360, #363, #365 and #367 a fault is partly defined as differing from the rule that was chosen. They show what the rivals cost, and not that the rule is right. The test that was missing puts those on deals beside the older rules (#368). It found a real fault in #367. *Those of #355 and #360 got theirs in #370:* both hold, and two older rules on who pays were found too wide.
 4. **The first results and the later ones had never met.** 42 name two or more of R1–R4, 249 name one of R25, R28, R31, R33, R35 or R38, and none does both. #369 has a first test of the two together, for one thing.
 
 ## What is still missing
 
 | Gap | Why it matters | First step |
 |---|---|---|
-| Who pays (#289–#291, #355, #360, #361) isn't in one table | #355 and #360 are checked only against rivals made for them | a table of harms: source, part, who can pay, who finishes |
 | Old and new together, with gifts, loans and force | #369 has only uses and letting go | the standards of `justify.rs` beside `may_have` (#352) |
 | The tables beside each other | conduct (#248), things (#352), deals (#368) and neglect (#361) each stand alone; a deal decides whose a thing is, and the table of things takes that as given | feed the answer of the one into the other |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
