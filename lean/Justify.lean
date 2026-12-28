@@ -25601,3 +25601,30 @@ theorem by_turns : ∃ has : Nat → Bool, ∀ t b, ∃ s, t ≤ s ∧ s ≤ t +
       rcases Nat.mod_two_eq_zero_or_one t with e | e <;> cases b <;> simp_all [Nat.add_mod]⟩
 
 end AE.HardLoans
+
+namespace AE.SameState
+variable {D S V : Type}
+
+/-- **One state, one verdict**: a rule that goes by how things stand says the same of any two descriptions of one state. So where two descriptions of one state get two verdicts, the rule goes by the description, and not by the state. -/
+theorem one_state_one_verdict (state : D → S) (verdict : D → V) (d e : D) (same : state d = state e) (two : verdict d ≠ verdict e) : ¬ ∃ rule : S → V, ∀ d, verdict d = rule (state d) :=
+  fun ⟨_, h⟩ => two ((h d).trans ((congrArg _ same).trans (h e).symm))
+
+/-- **No turn is owed**: if whoever has given the part back stands as one that never had it, and that one may not have it against its owner's will, then neither may the first. So "by turns" is to lend again, or it is a claim that the loan didn't give. -/
+theorem no_turn_owed (state : D → S) (may : S → Prop) (gave_back never_had : D) (same : state gave_back = state never_had) (not_owed : ¬ may (state never_had)) : ¬ may (state gave_back) := same ▸ not_owed
+
+/-- **Two are both heard in time**, one in each round, exactly if not both have to be heard at once. -/
+theorem both_in_time (a b : Nat) : (∃ s t : Nat, s ≠ t ∧ s ≤ a ∧ t ≤ b) ↔ ¬ (a = 0 ∧ b = 0) := by
+  constructor
+  · rintro ⟨s, t, n, h, k⟩ ⟨rfl, rfl⟩
+    omega
+  · intro h
+    by_cases e : a = 0
+    · exact ⟨0, 1, by omega, by omega, by omega⟩
+    · exact ⟨1, 0, by omega, by omega, by omega⟩
+
+/-- **When the part goes back.** If nothing is lost for good by giving it back it goes back; if something is, it stays, unless its owner would lose something for good meanwhile and that is the holder's doing. These leave one rule. What the holder did, or hid, matters only in the last case. -/
+theorem goes_back_iff (back holder_loses owner_loses own_doing : Prop) (nothing_lost : ¬ holder_loses → back) (waits : holder_loses → ¬ owner_loses → ¬ back) (its_doing : holder_loses → owner_loses → own_doing → back)
+    (no_part : holder_loses → owner_loses → ¬ own_doing → ¬ back) : back ↔ ¬ holder_loses ∨ (owner_loses ∧ own_doing) := by
+  by_cases a : holder_loses <;> by_cases b : owner_loses <;> by_cases c : own_doing <;> simp_all
+
+end AE.SameState

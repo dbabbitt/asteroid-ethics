@@ -54,7 +54,9 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #284 | #285 | not named there |
 | #286 | #341 | kept up |
 | #288 | #341 | kept up |
+| #292 | #408 | not named there |
 | #298 | #343, #345 | not named there |
+| #298 | #408 | not named there |
 | #304 | #307 | kept up |
 | #322 | #323, #393 | kept up |
 | #325 | #327 | kept up |
@@ -64,9 +66,11 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #339 | #343, #345 | kept up |
 | #341 | #342, #349 | *corrected:* what an owner need not supply |
 | #343 | #345 | not named there |
+| #343 | #408 | not named there |
 | #344 | #345 | kept up |
 | #346 | #359 | kept up |
 | #345 | #407 | *corrected:* who goes without, in P1 |
+| #345 | #408 | *corrected:* who goes without, in P1 |
 | #347 | #405 | not named there |
 | #352 | #360, #371, #373 | not named there |
 | #355 | #363 | not named there |
@@ -91,3 +95,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #402 | #406 | *corrected:* who goes without, in P1 |
 | #403 | #406 | *corrected:* who goes without, in P1 |
 | #406 | #407 | *corrected:* who goes without, in P1 |
+| #407 | #408 | *corrected:* who goes without, in P1 |

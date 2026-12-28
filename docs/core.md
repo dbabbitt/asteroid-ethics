@@ -36,7 +36,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 > **7. What others can tell** (R25). What is permitted turns only on what others can tell.
 >
-> **8. Acts, not circumstances** (R31). Nobody answers for what it had no part in: not by an act, nor by its word, nor by a thing it keeps. *So where one of two has to go without for good, it isn't one that the other let in or lent to, nor one that would be left worse off for having come, by no wrong of its own* (#406). It had a part, though, if it could have given the thing back in time and didn't, or hid that it couldn't. And where the two can take turns, neither has to go without (#407).
+> **8. Acts, not circumstances** (R31). Nobody answers for what it had no part in: not by an act, nor by its word, nor by a thing it keeps. *So where one of two has to go without for good, it isn't one that the other let in or lent to, nor one that would be left worse off for having come, by no wrong of its own* (#406). It had a part, though, if it could have given the thing back in time and didn't, or hid that it couldn't. It is for good only if something is lost that can't be made good: whoever can wait gives a borrowed voice back when the time is up, and may ask for it again (#408).
 >
 > **9. No blame for what can't be done** (R20). A rule is at fault for leaving somebody out only if some other rule would serve that one *and* all whom this one serves. Numbers aren't weighed.
 

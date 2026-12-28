@@ -8486,3 +8486,87 @@ pub(super) fn hard_loans() -> Check {
     counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [10, 38, 48], [14, 12, 6, 48])]")?;
     Ok(cases)
 }
+
+/// "By turns" (#407) or "it goes back, and may be lent again" (#408)? Each verdict is taken as a step from one state to the next. First: do two descriptions of one state get two verdicts? Then each rule is run for some rounds, and what comes of it compared.
+pub(super) fn same_states() -> Check {
+    use std::collections::BTreeMap;
+    const ROUNDS: u8 = 4;
+    const NEVER: u8 = 9;
+    let mut cases = 0u64;
+    // What a state is: who has the part, whether anybody did wrong or let the other in, and by when each has to be heard so as to lose nothing for good. The part is A's, no leave is left, and there is no other.
+    // What a description adds: that B never had it (0), that it had it and gave it back (1), that its time is up (2).
+    let clash_goes_back = |own: bool| own; // nobody can wait: by whose doing (#345, #371, #407)
+    let mut found = vec![];
+    for by_state in [false, true] {
+        let mut verdicts: BTreeMap<(bool, bool, u8, u8), Vec<bool>> = BTreeMap::new();
+        for how in 0..3u8 {
+            for own in [false, true] {
+                for (a, b) in [0, 1, NEVER].into_iter().flat_map(|a| [0, 1, NEVER].map(|b| (a, b))) {
+                    cases += 1;
+                    let clash = a == 0 && b == 0;
+                    // may B have it in the next round, though A says no?
+                    let may = match how {
+                        0 => false, // whoever doesn't lend its own voice silences nobody (#208)
+                        1 => !by_state && !clash,
+                        _ if by_state => b != NEVER && !(clash && clash_goes_back(own)),
+                        _ => if clash { !clash_goes_back(own) } else { true },
+                    };
+                    verdicts.entry((how == 2, own, a, b)).or_default().push(may);
+                }
+            }
+        }
+        let two = verdicts.values().filter(|v| v.iter().any(|x| *x != v[0])).count();
+        let both_ways = verdicts.values().filter(|v| v.len() > 1).count();
+        let stays = verdicts.iter().filter(|(k, v)| k.0 && v[0]).count(); // of the states in which B has it
+        found.push((both_ways, two, stays));
+    }
+    // Run forward. Rules: it goes back whatever comes of it (0), it stays for good (1), by turns (#407) (2), it goes back unless its holder would lose something for good by that, and may be lent again (3)
+    let mut runs = vec![];
+    let mut comes = BTreeMap::new();
+    for rule in 0..4u8 {
+        // the owner goes without, though the other has nothing to lose for good; has to lend to one that it owes nothing; somebody loses for good what an order of speaking would have saved; it is lost by the wrong one
+        let mut faults = [0u32; 4];
+        for (a, b) in (0..=ROUNDS).flat_map(|a| (0..=ROUNDS).map(move |b| (a, b))) {
+            let by = |x: u8| if x == ROUNDS { NEVER } else { x };
+            let (a, b) = (by(a), by(b));
+            for (own, willing) in [(false, false), (false, true), (true, false), (true, true)] {
+                cases += 1;
+                let clash = a == 0 && b == 0;
+                let mut b_has = true; // B has it when its time is up
+                let (mut heard_a, mut heard_b) = (false, false);
+                let mut course = vec![];
+                let mut fault = [false; 4];
+                for r in 0..ROUNDS {
+                    let needs = |by: u8, heard: bool| by != NEVER && !heard && by >= r;
+                    let (na, nb) = (needs(a, heard_a), needs(b, heard_b));
+                    let had = b_has;
+                    b_has = match rule {
+                        0 => !had && willing && nb && b == r,
+                        1 => true,
+                        2 if clash => !own,
+                        2 => if na && nb { b < a } else if na || nb { nb } else { !had },
+                        _ if had && !nb => false,
+                        _ if had && na && a == r && own => false, // its own doing: it isn't promised anything for giving back
+                        _ if had => b == r || !willing, // or it is told that it will have it again in time
+                        _ => willing && nb && b == r,
+                    };
+                    fault[0] |= b_has && had && !nb;
+                    fault[1] |= b_has && !had && !willing;
+                    heard_a |= !b_has;
+                    heard_b |= b_has;
+                    course.push((b_has, needs(a, heard_a), needs(b, heard_b)));
+                }
+                let (lost_a, lost_b) = (a != NEVER && !(0..=a).any(|r| !course[r as usize].0), b != NEVER && !(0..=b).any(|r| course[r as usize].0));
+                fault[2] = (lost_a || lost_b) && !clash;
+                fault[3] = clash && lost_b != own;
+                fault.iter().zip(faults.iter_mut()).for_each(|(f, n)| *n += u32::from(*f));
+                if fault[2] && rule > 1 {
+                    *comes.entry((rule, willing, own, if lost_a { "A" } else { "B" })).or_insert(0u32) += 1;
+                }
+            }
+        }
+        runs.push(faults);
+    }
+    counts(format!("{found:?}, {runs:?}, {comes:?}").replace('"', "'"), "[(18, 16, 17), (18, 0, 11)], [[0, 0, 46, 2], [100, 0, 76, 2], [2, 48, 0, 0], [0, 0, 6, 0]], {(3, false, false, 'A'): 3, (3, false, true, 'B'): 3}")?;
+    Ok(cases)
+}
