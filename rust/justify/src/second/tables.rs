@@ -7376,7 +7376,7 @@ pub(super) fn kept_by_a_wrong() -> Check {
 /// How many are left if the verdict turns on who loses what; if somebody that can't spare a thing isn't cut off for a mere wish; if want is told without the thing (#391); and if more loss never helps the user? And which of the ways to refuse P3 falls where?
 pub(super) fn refusing_p3() -> Check {
     // what has come about; only want brings a loss that the wish for the thing didn't bring already
-    const WHAT: [&str; 7] = ["nothing", "taken", "asked", "term", "vote", "lot", "want"];
+    // 0 nothing, 1 taken, 2 asked for, 3 a term, 4 a vote, 5 a lot, 6 want
     let mut cases = 0u64;
     let mut left = [0u32; 5];
     let mut last = vec![];
