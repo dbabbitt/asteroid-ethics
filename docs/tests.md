@@ -20,7 +20,8 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 | Gap | Why it matters | First step |
 |---|---|---|
 | Old and new together, with gifts, loans and force | #369 has only uses and letting go | the standards of `justify.rs` beside `may_have` (#352) |
-| The tables beside each other | conduct (#248), things (#352), deals (#368) and neglect (#361) each stand alone; a deal decides whose a thing is, and the table of things takes that as given | feed the answer of the one into the other |
+| The tables beside each other | deals (#368) and things (#352) are joined (#371); conduct (#248) and neglect (#361) still stand alone | whether whoever answers for neglect may be stopped by what the table of conduct allows |
+| Tables beside older results | #352 had left out what #132 knew, and no clash showed it | go through the results that no table names |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
 | 22 results with a program and no proof, 79 with a proof and no program | the second pair of eyes is missing; 70 of the 79 are older than #150 | those that the short paper cites |
 | C2, C3 and C9 | hardly anything later asks how it would come out under the other reading | switch them on as rivals ([variants.md](variants.md)) |
