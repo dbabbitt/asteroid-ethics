@@ -25263,3 +25263,27 @@ theorem you_could_go {R P : Type} (mayUse : R → P → Prop) (p : P) (open_ : �
   fun none => none p (open_ sender)
 
 end AE.WhoGivesWay
+
+namespace AE.ThreeInARing
+
+/-- **Three that each hold the next**: if a hold is right just when the one that is held is doing wrong, there is no telling which of the three is right. Two robots can't show that. -/
+theorem no_verdict (a b c : Prop) (h₁ : a ↔ ¬ b) (h₂ : b ↔ ¬ c) (h₃ : c ↔ ¬ a) : False := by
+  by_cases h : a
+  · exact (h₁.1 h) (h₂.2 fun k => (h₃.1 k) h)
+  · exact h (h₁.2 fun k => (h₂.1 k) (h₃.2 h))
+
+/-- **By order there is always one verdict**: if a hold is right just when it answers a wrong that was there before it, then every hold is right or wrong, whoever holds whom and however many there are. -/
+theorem one_verdict (answers : Nat → Nat → Prop) : (∃ right : Nat → Prop, ∀ n, right n ↔ ∃ m, m < n ∧ answers n m ∧ ¬ right m) ∧
+    ∀ r r' : Nat → Prop, (∀ n, r n ↔ ∃ m, m < n ∧ answers n m ∧ ¬ r m) → (∀ n, r' n ↔ ∃ m, m < n ∧ answers n m ∧ ¬ r' m) → ∀ n, r n ↔ r' n := by
+  constructor
+  · refine ⟨fun n => Nat.lt_wfRel.wf.fix (C := fun _ => Prop) (fun n rec => ∃ m, ∃ h : m < n, answers n m ∧ ¬ rec m h) n, fun n => ?_⟩
+    dsimp only
+    rw [WellFounded.fix_eq]
+    exact ⟨fun ⟨m, h, a, k⟩ => ⟨m, h, a, k⟩, fun ⟨m, h, a, k⟩ => ⟨m, h, a, k⟩⟩
+  · intro r r' h h' n
+    induction n using Nat.strongRecOn with
+    | _ n ih =>
+      rw [h, h']
+      exact ⟨fun ⟨m, l, a, k⟩ => ⟨m, l, a, fun x => k ((ih m l).2 x)⟩, fun ⟨m, l, a, k⟩ => ⟨m, l, a, fun x => k ((ih m l).1 x)⟩⟩
+
+end AE.ThreeInARing

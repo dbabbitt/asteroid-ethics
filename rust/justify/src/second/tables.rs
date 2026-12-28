@@ -7167,3 +7167,52 @@ pub(super) fn sent_elsewhere() -> Check {
     }
     Ok(cases)
 }
+
+/// Holds on bodies, with a third robot and a fourth (#390). Each robot holds one other or nobody, and the holds began in some order. When is a hold right? By what each does just now: right if the one that is held is wronging somebody by a hold of its own. Or by order: right if it answers a wrong that was there when it began, and that lasts.
+/// For two, three and four robots, every way to hold and every order: how many verdicts does each leave? And where the first leaves one, does the second say the same?
+pub(super) fn three_in_a_ring() -> Check {
+    let mut cases = 0u64;
+    let mut out = vec![];
+    for robots in 2..=4usize {
+        // ways to tell right from wrong by what each does now: none, one, or more; and where one, how many differ from the other rule
+        let (mut none, mut one, mut more, mut differ) = (0u32, 0u32, 0u32, 0u32);
+        // a hold that turns right by what the held one does later
+        let mut cured = 0u32;
+        for code in 0..robots.pow(robots as u32) {
+            // whom each holds; itself: nobody
+            let holds: Vec<usize> = (0..robots).map(|r| code / robots.pow(r as u32) % robots).collect();
+            let who: Vec<usize> = (0..robots).filter(|r| holds[*r] != *r).collect();
+            let mut orders = vec![vec![]];
+            for _ in 0..who.len() {
+                orders = orders.into_iter().flat_map(|o: Vec<usize>| who.iter().filter(|w| !o.contains(w)).map(|w| [o.clone(), vec![*w]].concat()).collect::<Vec<_>>()).collect();
+            }
+            for order in orders {
+                cases += 1;
+                let fits: Vec<u32> = (0..1u32 << robots)
+                    .filter(|right| right >> robots == 0 && (0..robots).all(|r| if who.contains(&r) { (right >> r & 1 == 1) == (who.contains(&holds[r]) && right >> holds[r] & 1 == 0) } else { right >> r & 1 == 0 }))
+                    .collect();
+                // by order, one after the other
+                let mut right = 0u32;
+                for (i, r) in order.iter().enumerate() {
+                    right |= u32::from(order[..i].contains(&holds[*r]) && right >> holds[*r] & 1 == 0) << r;
+                }
+                match fits.len() {
+                    0 => none += 1,
+                    1 => {
+                        one += 1;
+                        differ += u32::from(fits[0] != right);
+                        cured += u32::from(fits[0] & !right != 0);
+                    }
+                    _ => more += 1,
+                }
+                // whoever is held rightly does wrong, and began first
+                if order.iter().any(|r| right >> r & 1 == 1 && (right >> holds[*r] & 1 == 1 || order.iter().position(|x| x == r) < order.iter().position(|x| *x == holds[*r]))) {
+                    return fail("by order", (holds, order, right));
+                }
+            }
+        }
+        out.push((robots, none, one, more, differ, cured));
+    }
+    counts(format!("{out:?}"), "[(2, 0, 3, 2, 0, 0), (3, 12, 25, 42, 6, 6), (4, 624, 493, 1596, 216, 216)]")?;
+    Ok(cases)
+}
