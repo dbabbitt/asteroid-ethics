@@ -25323,3 +25323,24 @@ theorem taker_doesnt_count {A L : Type} (counts : L → Prop) (tells : L → A �
   fun c => open_.elim (fun m => (grounds keep).1 m robbed r rk) fun m => (grounds give_back).1 m taker c tg
 
 end AE.KeptByAWrong
+
+namespace AE.Unless
+
+/-- **An "unless" that brings nobody a loss ends nothing**: if a verdict turns only on which losses tell against going on, and what has come about adds none and takes none away, whoever might go on before may go on after. A term that ran out, a vote, a drawn lot and a word are such. -/
+theorem idle_unless {S L : Type} (against : S → L → Prop) (ok : (L → Prop) → Prop) (may : S → Prop) (grounds : ∀ s, may s ↔ ok (against s)) (before after : S) (adds_nothing : ∀ l, against after l ↔ against before l) (m : may before) : may after := by
+  rw [grounds] at m ⊢
+  rwa [show against after = against before from funext fun l => propext (adds_nothing l)]
+
+/-- **So whoever ends a use has a loss to name** that wasn't there while it might go on, or one that is gone. -/
+theorem who_ends_names_a_loss {S L : Type} (against : S → L → Prop) (ok : (L → Prop) → Prop) (may : S → Prop) (grounds : ∀ s, may s ↔ ok (against s)) (before after : S) (m : may before) (n : ¬ may after) : ∃ l, ¬ (against after l ↔ against before l) :=
+  Classical.byContradiction fun no => n (idle_unless against ok may grounds before after (fun l => Classical.byContradiction fun c => no ⟨l, c⟩) m)
+
+/-- **A term cuts off its own defence**: whoever says that a thing may be argued from for so long and no longer, and that a claim is to answer whatever is brought against it, one thing after another, has set a time in which some defence of that very term can't be finished. -/
+theorem term_cuts_its_defence (term : Nat) (takes : Nat → Nat) (each_takes_some : ∀ objections, objections ≤ takes objections) : ∃ objections, ¬ takes objections ≤ term :=
+  ⟨term + 1, fun h => Nat.not_succ_le_self term (Nat.le_trans (each_takes_some _) h)⟩
+
+/-- **"Let me finish", but for what can surely be spared**: if a loss that counts tells against going on only where the user can spare the thing, whoever can't may go on, whatever has come about. -/
+theorem finish_what_one_needs {S L : Type} (counts : L → Prop) (against : S → L → Prop) (may spare : S → Prop) (grounds : ∀ s, may s ↔ ∀ l, counts l → ¬ against s l) (only : ∀ s l, counts l → against s l → spare s) (s : S) (needs : ¬ spare s) : may s :=
+  (grounds s).2 fun l c a => needs (only s l c a)
+
+end AE.Unless

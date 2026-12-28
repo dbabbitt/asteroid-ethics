@@ -7371,3 +7371,85 @@ pub(super) fn kept_by_a_wrong() -> Check {
     counts(format!("{faults:?} clean {clean:?}"), "[(0, [0, 90, 156, 0], false), (1, [0, 30, 0, 30], true), (2, [30, 0, 90, 60], true), (3, [0, 0, 0, 0], false), (4, [0, 90, 156, 0], true), (5, [0, 0, 0, 60], true), (6, [30, 0, 90, 60], true), (7, [60, 0, 0, 60], true), (8, [0, 90, 156, 0], true), (9, [60, 24, 0, 66], true), (10, [66, 0, 90, 78], true), (11, [78, 0, 0, 78], true), (12, [0, 90, 156, 0], false), (13, [78, 0, 0, 90], true), (14, [66, 0, 90, 78], true), (15, [90, 0, 0, 90], false)] clean [3]")?;
     Ok(cases)
 }
+
+/// P3 refused (#393). Somebody rightly began to use a thing, and another would like it. Then nothing comes about, or: that other takes it, asks for it, a term runs out, all the others vote, a lot is drawn, or the other comes to be in want. The user can surely spare the thing, or not. May it go on, or go back to it? Every rule there is: 16384.
+/// How many are left if the verdict turns on who loses what; if somebody that can't spare a thing isn't cut off for a mere wish; if want is told without the thing (#391); and if more loss never helps the user? And which of the ways to refuse P3 falls where?
+pub(super) fn refusing_p3() -> Check {
+    // what has come about; only want brings a loss that the wish for the thing didn't bring already
+    const WHAT: [&str; 7] = ["nothing", "taken", "asked", "term", "vote", "lot", "want"];
+    let mut cases = 0u64;
+    let mut left = [0u32; 5];
+    let mut last = vec![];
+    // a rule: for each of 14 cases, whether the use is ended
+    for rule in 0..1u32 << 14 {
+        cases += 1;
+        let ends = |what: usize, spare: bool| rule >> (2 * what + usize::from(spare)) & 1 == 1;
+        left[0] += 1;
+        // the same losses, the same verdict
+        if (1..6).any(|w| [false, true].iter().any(|s| ends(w, *s) != ends(0, *s))) {
+            continue;
+        }
+        left[1] += 1;
+        // a mere wish ends no use that its user can't spare, or whatever anybody would like is shut to all
+        if ends(0, false) {
+            continue;
+        }
+        left[2] += 1;
+        // two that would both be in want without it are alike, and the thing stays
+        if ends(6, false) {
+            continue;
+        }
+        left[3] += 1;
+        // what a wish ends, want ends
+        if ends(0, true) && !ends(6, true) {
+            continue;
+        }
+        left[4] += 1;
+        last.push([ends(0, false), ends(6, false), ends(0, true), ends(6, true)]);
+    }
+    // ways to refuse P3 that have been held: which cases does each end, and at which step does it fall?
+    let ways: [(&str, fn(usize, bool) -> bool); 11] = [
+        ("title", |_, _| false),
+        ("whoever has it", |w, _| w == 1),
+        ("all are asked", |w, _| w == 2),
+        ("a term", |w, _| w == 3),
+        ("a vote", |w, _| w == 4),
+        ("a lot", |w, _| w == 5),
+        ("anybody at any time", |_, _| true),
+        ("want", |w, _| w == 6),
+        ("want, against what can be spared", |w, s| w == 6 && s),
+        ("only what being heard takes", |_, s| s),
+        ("a wish for what can be spared, but not want", |w, s| w != 6 && s),
+    ];
+    let falls: Vec<(&str, u32)> = ways
+        .iter()
+        .map(|(name, ends)| {
+            cases += 1;
+            let step = if (1..6).any(|w| [false, true].iter().any(|s| ends(w, *s) != ends(0, *s))) {
+                1
+            } else if ends(0, false) {
+                2
+            } else if ends(6, false) {
+                3
+            } else if ends(0, true) && !ends(6, true) {
+                4
+            } else {
+                0
+            };
+            (*name, step)
+        })
+        .collect();
+    // where nobody can tell what is to spare, nothing is spared: how many verdicts do those that are left still share with title?
+    let shared: Vec<usize> = last.iter().map(|e| (0..14).filter(|c| !e[2 * (c % 2) + usize::from(c / 2 == 6)]).count()).collect();
+    // a term, and a defence of it that answers one objection a round: for terms up to six, the first number of objections that it can't answer
+    let mut cut = vec![];
+    for term in 1..=6u32 {
+        cases += 1;
+        cut.push((1..).find(|n| (0..*n).fold(0, |used, _| used + 1) > term).unwrap());
+    }
+    counts(format!("rules left {left:?}, which end a use that can't be spared, for a wish or want, and one that can {last:?}, of 14 cases as title {shared:?}; falls at {falls:?}; a term's defence is cut at {cut:?}").replace('"', "'"), "rules left [16384, 16, 8, 4, 3], which end a use that can't be spared, for a wish or want, and one that can [[false, false, false, false], [false, false, false, true], [false, false, true, true]], of 14 cases as title [14, 13, 7]; falls at [('title', 0), ('whoever has it', 1), ('all are asked', 1), ('a term', 1), ('a vote', 1), ('a lot', 1), ('anybody at any time', 2), ('want', 3), ('want, against what can be spared', 0), ('only what being heard takes', 0), ('a wish for what can be spared, but not want', 4)]; a term's defence is cut at [2, 3, 4, 5, 6, 7]")?;
+    if left[4] != 3 {
+        return fail("three are left", last);
+    }
+    Ok(cases)
+}
