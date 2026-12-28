@@ -485,7 +485,7 @@ with one unit striking once.
 
 **Striking the armed** (`--preempt armed`, with `--prepared on`): every unit seen preparing a kill is struck
 down at once, instead of being asked to stand down. This is pre-emption against a threat, which the
-justification model refutes (`threat_answer`: a threat may be met with a threat, never a strike). It also
+justification model refutes (`threat_answer`: a threat may be met with a threat, never a strike). By the later premises an armed one may be struck, but only if it was asked, didn't stand down and nothing less stops it (premises.md #146), or if waiting for the answer would clearly cost a life (#150); this setting asks nobody. It also
 breaks E2, which allows removal only for a kill, and E6. Where nobody errs it costs nothing: nothing fails, and the
 D is stopped before its kill. With one honest mistake that looks like a preparation (W8), 12.69% of the
 scenarios fail. A functional unit is struck down for what it never meant, while asking it to stand down
@@ -1281,13 +1281,13 @@ longer is defence in doubt (premises.md #169, §5.3).
 - restitution and seizure for a debt (proportionate force against the body is derived, above; restitution
   in kind is required, and seizure is consistent given a reading of the exemption: `ae justify restitution`);
 - contracts as transfers of title, so that a breach costs the pledge and nothing more. A delivered gift
-  passes title; in a sale on credit, title on delivery and title on payment are both consistent, so the
-  parties choose;
+  passes title; in a sale on credit, title on delivery and title on payment are both consistent, so the parties choose (where they said nothing it goes back if the price doesn't come, premises.md #367);
 - claims passing by will, and a killer's estate to its victim's heir;
 - the victim's (or heir's) right to pardon, and holding a killer until then,
   consistent under restraint until settlement (R7‴), and for attacks on a life derived as defence in doubt (premises.md #169, §5.3);
-- the burden of proof on whoever uses force, and with it the demand to stand down before force against a
-  threat.
+- the burden of proof on whoever uses force, and with it the demand to stand down before force against a threat.
+
+*These are conventions by the first test.* Later premises give several of them a ground: liability (premises.md #124), the burden of proof (#156), the demand to stand down (#146), and that others may collect with the victim's leave (#114). That a claim passes by will is still a convention (#137).
 
 **Modelling choices AE does not fix:** every will names the next unit; how much proof a unit waits for
 (unanimous own sight, §5.6); the character of functional units (§6); the grammar of proposals.
@@ -1407,8 +1407,7 @@ strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a te
 certainty is the only lever. The loss beyond return that would deter a D that acts for free, p/(1−p), is
 small where coverage is high (0.005–0.02 at a tenth missed) and above 1 where a private act goes unseen and
 only one's own sight counts. Under liability it needn't be a surcharge: if what enforcement cost the victims
-(their time, the search, the collection) counts as damage, a premise the model doesn't check, they may
-recover it, and where those costs exceed p/(1−p) of the gain they deter even a D that acts for free. Then
+(their time, the search, the collection) counts as damage, they may recover it (since then: whoever refuses what it surely owes also owes what fetching it surely cost, premises.md #289, #291), and where those costs exceed p/(1−p) of the gain they deter even a D that acts for free. Then
 full costs can close the cycle of aggression and bare return. A D with nothing beyond what it
 took can pay no costs; for it only certainty deters, and incapacitation until settlement (R7‴, premises.md
 #52) stops its next act. Criminology finds certainty deters more than severity (Nagin 2013); here severity
