@@ -539,11 +539,13 @@ fn decisions_name_what_amended_them() {
         }
     }
     let decisions = read("docs/decisions.md");
+    let sorted = decisions.split("## The rows by the rule").nth(1).expect("the rows are sorted by rule");
     let mut missing = vec![];
     let mut rows = 0;
     for row in decisions.lines().take_while(|l| !l.starts_with("## The rows by the rule")).filter(|l| l.starts_with("| #")) {
         rows += 1;
         let n = number(&row[3..]);
+        assert!(sorted.split('#').skip(1).any(|r| number(r) == n), "#{n} isn't sorted under a rule, or beside them");
         for by in amended.get(&n).into_iter().flatten() {
             if !row.split('#').skip(1).any(|r| number(r) == *by) {
                 missing.push(format!("#{n} by #{by}"));

@@ -54,4 +54,4 @@ What has to stay in is what the premises cost: a castaway has no place of its ow
 
 ## 4. The decisions
 
-By the table in [decisions.md](decisions.md): one row was reversed, two are about method and not about what is right, and two follow from what was decided before. Of the others, some are cases of a rule, so that whoever turns them down turns down the rule. What is left is a choice of its own. *Nothing is confirmed by being sorted.* The rules are to be confirmed as well, and there are five of them.
+By the table in [decisions.md](decisions.md): one row was reversed, three are about method, wording or a count, and three follow from what was decided before. Of the others, some are cases of a rule, so that whoever turns them down turns down the rule. What is left is a choice of its own. *Nothing is confirmed by being sorted.* The rules are to be confirmed as well. That makes five rules and sixteen choices, in place of thirty-five rows.
