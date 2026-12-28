@@ -25194,3 +25194,11 @@ theorem no_feud {R Q V : Type} (holds holds' : R → Q → V) (agreed : Q → Op
   rw [rule, rule]
 
 end AE.WhatIsLeft
+
+namespace AE.Maxims
+
+/-- **A bound isn't a leave**: whatever a maxim only bounds, two rules may both keep to it and still answer one case differently. So a maxim that says "no more than this" can stand over a table and can't take its place. -/
+theorem bound_isnt_leave {A : Type} (bound : A → Prop) (a : A) (h : bound a) : ∃ r r' : A → Prop, (∀ x, r x → bound x) ∧ (∀ x, r' x → bound x) ∧ r a ∧ ¬ r' a :=
+  ⟨bound, fun _ => False, fun _ => id, fun _ => False.elim, h, id⟩
+
+end AE.Maxims

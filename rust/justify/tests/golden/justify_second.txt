@@ -246,6 +246,7 @@ results proved in Lean, written a second time and tested over small cases
   one thing that would help, and two claims        #382        holds in all 720 cases
   the later buyer                                  #383        holds in all 65 cases
   what is left of the fifteen conventions          #384        holds in all 624704 cases
+  maxims over the tables                           #385        holds in all 7488 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

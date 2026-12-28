@@ -6743,3 +6743,63 @@ pub(super) fn what_is_left() -> Check {
     }
     Ok(states)
 }
+
+/// Four maxims over the tables (#385). A review proposed to read the many rows as cases of a few maxims. Each that speaks of the tables of conduct (#248) and of things (#352) is asked of every case there, first as it was put and then as mended: where does the table say something else?
+pub(super) fn maxims() -> Check {
+    let mut cases = 0u64;
+    // on a doubt that no wrong made: by "do what can be undone", per robot, drone and thing: the maxim lets it and the table doesn't, and the other way round; then where the mended one is broken
+    let (mut undone, mut mended_doubt) = ([[0u32; 2]; 3], 0u32);
+    // whoever does nothing that could be stopped, and is touched as a danger all the same
+    let mut made_to_act = 0u32;
+    for code in 0..3 * 4 * 3 * 3 * 2 * 2 * 2 * 4u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let (on, is, doing, stake, dies, barred, milder, force) = (next(3), next(4), next(3), [0, 2, 3][next(3) as usize], next(2) == 1, next(2) == 1, next(2) == 1, next(4));
+        cases += 1;
+        let table = one_rule(&Facts { on, guards: false, why: 0, is, doing, stake, may_die: false, dies, worse: 0, told_to_go: false, barred, milder, clear: true, force });
+        if is == 2 && !milder {
+            let maxim = force == 0 && stake > 0 && !(barred && on == 2);
+            undone[on as usize][0] += u32::from(maxim && !table);
+            undone[on as usize][1] += u32::from(table && !maxim);
+            // what can be made good, and to no robot
+            mended_doubt += u32::from(table && !(on == 2 || (on == 1 && force == 0)));
+        }
+        made_to_act += u32::from(is == 3 && on < 2 && table);
+    }
+    // what is there isn't taken from one that has nothing else, unless whoever it is for can't live without it either, or is in want by that one's wrong: broken, for a loaf, a place and a voice; and as mended
+    let (mut last, mut mended_last) = ([0u32; 3], 0u32);
+    // a claim reaches what its debtor could spare, and a gift as far as its giver could
+    let mut claim = 0u32;
+    for code in 0..5 * 5 * 3 * 2 * 3 * 2 * 2 * 2 * 2u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let t = Thing { whose: next(5), how: 1 + next(5), kind: next(3), act: 1 + next(2), debt: next(3), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: false };
+        // nobody's thing is in nobody's hands; what was given by a debtor, or is its holder's own, is its holder's
+        if t.whose == 0 || (t.whose == 1) != matches!(t.how, 1 | 5) && t.how != 1 {
+            continue;
+        }
+        cases += 1;
+        let table = may_have(&t);
+        if t.last && table && !t.want && t.debt < 2 {
+            last[t.kind as usize] += 1;
+            // bread that isn't its holder's goes back; a place and a voice wait; and a gift may be somebody's last loaf
+            mended_last += u32::from(t.kind > 0 || (t.whose == 1 && t.how != 5));
+        }
+        if t.whose == 1 && t.act == 1 && t.kind == 0 && t.debt > 0 {
+            claim += u32::from(table != (t.debt == 2 || !if t.how == 5 { t.givers_last } else { t.last }));
+        }
+    }
+    counts(format!("on a doubt {undone:?}, mended {mended_doubt}; its last {last:?}, mended {mended_last}; claims {claim}; made to act {made_to_act}"), "on a doubt [[24, 0], [0, 0], [0, 36]], mended 0; its last [50, 0, 0], mended 0; claims 0; made to act 0")?;
+    if mended_doubt + mended_last + claim + made_to_act > 0 {
+        return fail("a maxim as mended", (mended_doubt, mended_last, claim, made_to_act));
+    }
+    Ok(cases)
+}

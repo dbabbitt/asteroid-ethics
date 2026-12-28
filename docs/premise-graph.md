@@ -379,6 +379,7 @@ on its own line.
 | One thing that would help, and two claims (#382) | R5, R7″, R21, R31, R37 |
 | The later buyer (#383) | R5, R10, R21, R25, R31 |
 | What is left of the fifteen conventions (#384) | R5, R7″, R21, R25, R31 |
+| Maxims over the tables (#385) | R15, R21, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -793,6 +794,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #382 | result | One thing that would help, and two claims |
 | #383 | result | The later buyer |
 | #384 | result | What is left of the fifteen conventions |
+| #385 | result | Maxims over the tables |
 
 ## The dependencies
 
@@ -1156,6 +1158,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #382 | used by | R5 + R7″ + R21 + R31 + R37 | `no_idle_turn`, `want_doesnt_tell` |
 | #383 | used by | R5 + R10 + R21 + R25 + R31 | `looked_the_same`, `owner_can_show` |
 | #384 | used by | R5 + R7″ + R21 + R25 + R31 | `one_answer`, `no_feud` |
+| #385 | used by | R15 + R21 + R25 + R31 | `bound_isnt_leave` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
