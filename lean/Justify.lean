@@ -25414,3 +25414,17 @@ theorem finishing_pays (l : List Nat) (rounds : Nat) (some_ : 0 < care l) (time 
 theorem no_fixed_price (price : Nat) : ∃ l rounds, price < care l * rounds := ⟨[price + 1], 1, by simp [care]⟩
 
 end AE.DeathOwed
+
+namespace AE.BlamelessDanger
+
+/-- **Three demands, and one has to go.** Somebody is in danger from one that does no wrong, and nothing but killing that one would save it. *Nobody is lawfully killed for what isn't its own wrong. Whoever is about to be killed unlawfully may be defended, by killing if nothing less will do. Nobody may be killed for saving its own life from the one it kills.* -/
+theorem one_goes (may_kill_it may_defend : Prop) (none_blameless : ¬ may_kill_it) (defended : ¬ may_kill_it → may_defend) (spared : ¬ may_defend) : False := spared (defended none_blameless)
+
+/-- **Any two can be had together**, so each of the three can be given up alone, and each rule that does so is consistent. -/
+theorem any_two : (∃ k d : Prop, ¬ k ∧ (¬ k → d)) ∧ (∃ k d : Prop, ¬ k ∧ ¬ d) ∧ ∃ k d : Prop, (¬ k → d) ∧ ¬ d :=
+  ⟨⟨False, True, id, fun _ => trivial⟩, ⟨False, False, id, id⟩, ⟨True, False, fun h => h trivial, id⟩⟩
+
+/-- **Want alone spares too many**: if nobody may be killed that acts to save its own life, then neither may one that comes for another's kidney, whatever that other had to do with its want. -/
+theorem kidney_too {A : Type} (to_save_itself spared : A → Prop) (h : ∀ a, to_save_itself a → spared a) (for_a_kidney : A) (w : to_save_itself for_a_kidney) : spared for_a_kidney := h _ w
+
+end AE.BlamelessDanger

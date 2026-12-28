@@ -7668,3 +7668,31 @@ pub(super) fn death_owed() -> Check {
     }
     Ok(cases)
 }
+
+/// A guardian's leave to kill (#398). Somebody would kill another to save its own life. The other is the danger, by no wrong of its own; or a bystander whose kidney would do; or the danger by its own wrong. It may be stopped by itself, its guardian or a stranger,
+/// by holding, or, where that won't do, by killing. A rule says of each of the three others whether it may be killed, and whether whoever tries may be killed for it by each of the three. All 4096 are asked four things.
+pub(super) fn guardians_leave() -> Check {
+    let mut cases = 0u64;
+    let mut left: std::collections::BTreeMap<u32, Vec<(u32, u32)>> = Default::default();
+    for rule in 0..4096u32 {
+        cases += 1;
+        // who is killed: 0 a danger by no wrong of its own, 1 a bystander, 2 a danger by its own wrong
+        let may_kill = |other: u32| rule >> other & 1 == 1;
+        let may_defend = |other: u32, by: u32| rule >> (3 + other * 3 + by) & 1 == 1;
+        // whoever may stop a wrong, anybody may (#190); what is permitted nobody stops; a danger by its own wrong may be killed (#162); and a kidney is nobody's but its bearer's
+        let as_anyone = (0..3).all(|o| (1..3).all(|by| may_defend(o, by) == may_defend(o, 0)));
+        let no_clash = (0..3).all(|o| !may_kill(o) || !(0..3).any(|by| may_defend(o, by)));
+        if !as_anyone || !no_clash || !may_kill(2) || may_kill(1) || !may_defend(1, 0) {
+            continue;
+        }
+        let blameless = !may_kill(0);
+        let defended = may_kill(0) || may_defend(0, 0);
+        let spared = !may_defend(0, 0);
+        left.entry(u32::from(blameless) | u32::from(defended) << 1 | u32::from(spared) << 2).or_default().push((u32::from(may_kill(0)), u32::from(may_defend(0, 1))));
+    }
+    counts(format!("which of the three demands (1 none blameless, 2 defended, 4 spared), and may it be killed, may its guardian kill for it: {left:?}"), "which of the three demands (1 none blameless, 2 defended, 4 spared), and may it be killed, may its guardian kill for it: {3: [(0, 1)], 5: [(0, 0)], 6: [(1, 0)]}")?;
+    if left.contains_key(&7) || left.len() != 3 || left.values().any(|v| v.len() != 1) {
+        return fail("each rule gives up one of the three", left);
+    }
+    Ok(cases)
+}

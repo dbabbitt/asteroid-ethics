@@ -392,6 +392,7 @@ on its own line.
 | Great stores, and who can tell (#395) | R15, R17, R19, R25, R31 |
 | The six questions, asked of the table (#396) | R15, R21, R25, R28, R31 |
 | What a death is owed: a rival (#397) | R7″, R21, R25 |
+| A guardian's leave to kill: two rivals (#398) | R7, R18, R20, R21, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -819,6 +820,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #395 | result | Great stores, and who can tell |
 | #396 | result | The six questions, asked of the table |
 | #397 | result | What a death is owed: a rival |
+| #398 | result | A guardian's leave to kill: two rivals |
 
 ## The dependencies
 
@@ -1195,6 +1197,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #395 | used by | R15 + R17 + R19 + R25 + R31 | `enough_owners`, `others_in_its_care`, `room_for_all_that_take`, `it_stands` |
 | #396 | used by | R15 + R21 + R25 + R28 + R31 | `says_the_same`, `needed` |
 | #397 | used by | R7″ + R21 + R25 | `more_never_less`, `finishing_pays`, `no_fixed_price` |
+| #398 | used by | R7 + R18 + R20 + R21 + R28 | `one_goes`, `any_two`, `kidney_too` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
