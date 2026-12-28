@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 2209 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2209 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -72,9 +72,8 @@ prose, the results built on it say something else too:
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 19,500 words.
-2. [premises.md](premises.md): every premise, named. R1–R39 are readings of what arguing presupposes; C1–C15
-   conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 20,000 words.
+2. [premises.md](premises.md): every premise, named. R1–R39 are readings of what arguing presupposes; C1–C15 conventions, most of them answered since (#384); F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
@@ -167,6 +166,7 @@ in a way the proofs can't show:
 | A blameless danger to a life may be harmed where nothing milder stops it, and never killed | #177 | Why stop at killing, if it may be maimed? Or why maim one that did nothing wrong? |
 | For pain, relief is owed for each round it hurt, on the victim's word; its word on what that was worth isn't taken | #178 | Is the cost of relief the right measure, or only one that has a ceiling? |
 | What a deadly blow took is owed for as if its victim had lived, until it would surely be gone | #397, #399 | Is care owed for that nobody will need? Or is the number of blows no reason to owe less? |
+| Where something seen only may have ended the loss (half of those aboard were saved), the loss goes on, for a death as for a kept tool | #405 | A killer may pay for one that would have drowned. Is that the wrongdoer's doubt, or a guess at what would have been? |
 | What the wrongdoer had itself offered for leave to do a harm, and was refused, is owed at least | #178 | Should one that asked first owe more than one that never asked? |
 | A wrong changes nobody's entitlement but its doer's, in doubts as in losses, so whoever did wrong bears the doubt it made | #179 | Is a doubt something a wrong can take from its victim, as a loss is? |
 | Whoever chooses a loss through a hand that can't tell does it itself | #180 | Is a person ever another's means in the sense a tool is? Then why does the hand answer when it knew? |

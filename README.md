@@ -242,8 +242,7 @@ Honesty is the point, so here are the limits:
 - **The bridge from "passes the test" to "is right".** This is a stated premise, not a result. It follows
   from publicity, that a justified rule permits its own advocacy by everyone it applies to, but that is a
   premise too.
-- **Several "how long" questions.** For example, how long an aggressor stays answerable. The model maps
-  the readings and what each permits; it doesn't pick one.
+- **That the test alone settles everything.** How long an aggressor stays answerable, for example, it leaves open. We answer that on further premises, which are named and can be refused.
 - **Large worlds.** These are checked by sampling, which can find problems but can't rule them out.
 - **Rights for those who never argue.** A robot that will argue gets custody; one that never will is
   unprotected by the argument. That is where the argument stops, not a verdict about them.

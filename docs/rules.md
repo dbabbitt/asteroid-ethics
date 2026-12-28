@@ -116,7 +116,7 @@ Want by itself opens nothing (#237).
 
 | It came from | While it goes on | Afterwards |
 |---|---|---|
-| a robot, by its own wrong | the table above | it owes the certain loss, from what it has now or later. *For a death (#399):* the care for what the blow took, round by round, until its victim would surely be gone |
+| a robot, by its own wrong | the table above | it owes the certain loss, from what it has now or later. *For a death (#399):* the care for what the blow took, round by round, until its victim would surely be gone. Where something seen only may have ended that, it goes on, as for a tool that is kept (#405) |
 | a robot, by mistake or by a fault | held or harmed, never killed | the same |
 | a robot that is dead | – | what it left goes to its victims first, then to its heirs |
 | a drone | held, or harmed, never killed | its guardian owes it; with no guardian, nobody |

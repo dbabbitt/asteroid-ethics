@@ -65,10 +65,11 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Hurry** (#150): that waiting for the answer would, for all others can tell, cost a life, by what the other is about to do of its own accord. Then one may strike without asking, where less won't do.
 - **Floor** (#146): what everyone owes everyone without a contract: no force on whoever may argue, respect for holdings, defence only while an attack lasts, repair of the certain loss. Contracts add to it.
 - **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. A life is the ability to argue (#148). It is the line at which the kernel holds an attacker.
-- **Hold** (#128): restrain an attacker while what is seen leaves it open that its attack goes on, and nothing less would do (#169). It ends when it is seen to be over, or before that if its victim, or the victim's heir, agrees and nobody else is put at risk without warning (#135).
-- **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and no more than averting it would have cost (#133).
+- **Hold** (#128): restrain an attacker while what is seen leaves it open that its attack goes on, and nothing less would do (#169). It ends when it is seen to be over, or before that if its victim, or the victim's heir, agrees and nobody else is put at risk without warning (#135), or if nobody looks after the one that is held (#173, #373).
+- **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and of what grew by itself no more than averting it would have cost (#133). Where something that happened later may have ended the loss, that doubt is the wrongdoer's, and the loss goes on (#405).
 - **Follow** (#129): a claim follows a debtor's goods when whoever gets them answers for the part the debtor can no longer cover.
-- **In turn** (#136): claims on too few goods are met in the order they arose.
+- **In turn** (#136): claims on too few goods are met in the order they arose; but a claimant in danger by the wrong goes first where that costs the older one nothing (#382).
+- **Care for a death** (#399, #405): what is owed for one that was killed: what would have stood in for what the blow took, round by round, until its victim would surely be gone. A claim left to nobody is had only as far as somebody collected it.
 - **Gone for good** (#134): of an owner that could, for all others can tell, never come back. Until then its use may be only paused, and title lasts (F11).
 - **Leaving enough** (#143): the proviso that a taking leaves a unit for each robot then in need. It is what is left of "the needy first" once nothing is forbidden idly.
 - **Account of claims** (#142): with which rounds a claim begins and with which it ends. The test leaves one verdict for each account and chooses none.
@@ -76,11 +77,11 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue. Asked for by R18′, which a community may adopt; the model no longer does (#154).
 - **Equal standing in argument** (#161): everyone a rule binds may propose it, after any history. The model's test puts this in terms of means. It is a normative premise (the universality in publicity), and not something a speaker denies on pain of contradiction.
 - **Precedent** (#168): somebody that looked so turned out to be able to argue. Only then does a doubt whether one will ever argue protect.
-- **Losses that count** (#167): those that no goods can answer, namely the ability to argue, a function of the body that nothing gives back, and great pain. No force may take one of them that the wrong wouldn't.
+- **Losses that count** (#167): those that no goods can answer, namely the ability to argue, a function of the body that nothing gives back, and great pain. No force may take one of them that the wrong, or the danger, wouldn't.
 - **Regain** (#160): to have back a use one was permitted, which a wrong has taken away. It is what defence does.
 - **Seizure** (#166): taking hold of another's body against its will with no limit in sight. The victim may treat it as an attack on its life.
 - **Intuition** (#165): a judgement on a case. It counts for or against the premises that give the verdict, taken together, if it passes the four conditions in criticisms.md §9. It never refutes a proof.
-- **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, and never killed.
+- **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, harmed where nothing milder stops it (#177), and never killed.
 - **Shared ledger** (#158): a record of first uses and signed transfers, kept by those that joined it. It shows whose a thing is and doesn't make it so. Joining takes a deposit, which holds a member to the duties it took on.
 - **Banishment** (#158): leave to be on the members' land, withdrawn. It takes nothing that is the banished one's own.
 - **Sure** (#156): true in every way things may be, for all others can tell. A doubt counts if some finding could settle it. Whoever acts against another has to be sure, unless the other made the doubt by its own wrong.
