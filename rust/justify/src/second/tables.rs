@@ -8570,3 +8570,92 @@ pub(super) fn same_states() -> Check {
     counts(format!("{found:?}, {runs:?}, {comes:?}").replace('"', "'"), "[(18, 16, 17), (18, 0, 11)], [[0, 0, 46, 2], [100, 0, 76, 2], [2, 48, 0, 0], [0, 0, 6, 0]], {(3, false, false, 'A'): 3, (3, false, true, 'B'): 3}")?;
     Ok(cases)
 }
+
+/// Whoever has a place or a voice in good faith and gave up its own for it stays (#409): the table of things asks that of a voice, and not of a place.
+fn may_have_since(t: &Thing, worse: bool) -> bool {
+    may_have(t) && !(t.kind == 1 && t.act > 0 && t.how == 3 && t.last && worse)
+}
+
+/// One act in two tables (#409): to get somebody out of one's place, or one's voice back from whoever speaks with it, is a taking for the table of things (#352) and something done to a robot for that of conduct (#248). And to use what somebody else left is in both as well. Do they say the same of it?
+/// Then: may whoever had to give a thing up take it back?
+pub(super) fn one_act_two_tables() -> Check {
+    use std::collections::BTreeMap;
+    let mut cases = 0u64;
+    let mut apart: [BTreeMap<(u8, u8, bool, bool), u32>; 2] = Default::default(); // as they stand, and with the question asked: kind, how it is held, whether the owner can't do without, whether its holder is left worse
+    let [mut asked, mut out] = [0u32; 2];
+    let mut unlike = 0u32; // a place and a voice, told alike
+    for (how, want, last, worse) in (2..5u8).flat_map(|h| (0..8u8).map(move |b| (h, b & 1 == 1, b & 2 > 0, b & 4 > 0))) {
+        // who has no other loses something for good (#408); left worse than without the act that brought it there is one that gave up its own for it, and none that has another; one that was let in is asked no such thing
+        if worse && (!last || how == 4) {
+            continue;
+        }
+        let f = Facts { on: 0, guards: false, why: 1, is: 0, doing: [0, 2, 1][how as usize - 2], stake: if want { 3 } else { 0 }, may_die: false, dies: last, worse: if worse { 2 } else { 0 }, told_to_go: last, barred: false, milder: false, clear: true, force: 0 };
+        if !fits(&f) {
+            return fail("no such case of conduct", f);
+        }
+        let done = one_rule(&f);
+        let mut both = vec![];
+        for kind in [1, 2u8] {
+            // of a voice the table asks only whether one gave up its own for it; that one has no other is taken for granted there
+            if kind == 2 && !last {
+                continue;
+            }
+            let t = Thing { whose: 2, how, kind, act: 1, debt: 0, last: if kind == 2 { worse } else { last }, givers_last: false, want, spoils: false, busy: true };
+            if !thing_fits(&t) {
+                return fail("no such case of things", t);
+            }
+            cases += 1;
+            asked += 1;
+            let now = may_have_since(&t, worse);
+            out += u32::from(now);
+            both.push(now);
+            for (k, v) in [may_have(&t), now].into_iter().enumerate() {
+                if v != done {
+                    *apart[k].entry((kind, how, want, worse)).or_default() += 1;
+                }
+            }
+        }
+        unlike += u32::from(both.iter().any(|v| *v != both[0]));
+    }
+    // what somebody else left, or is at: read by who is there and may come back only (0), and with what would be gone before that counted as what nobody comes back for (1)
+    let mut left = [0u32; 3];
+    for i in 0..5 * 6 * 3 * 2u32 {
+        let (whose, how, kind, act) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90) as u8);
+        for b in 0..4u8 {
+            let (spoils, busy) = (b & 1 == 1, b & 2 > 0);
+            let t = Thing { whose, how, kind, act, debt: 0, last: false, givers_last: false, want: false, spoils, busy };
+            if matches!(whose, 1 | 2) || !thing_fits(&t) || kind == 2 {
+                continue;
+            }
+            cases += 1;
+            left[2] += 1;
+            for read in 0..2usize {
+                let is = if whose == 0 || (read == 1 && spoils && how == 0) { 3 } else if busy { 0 } else { 2 };
+                let f = Facts { on: 2, guards: false, why: 1, is, doing: 0, stake: 0, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: act };
+                left[read] += u32::from(!fits(&f) || one_rule(&f) != may_have(&t));
+            }
+        }
+    }
+    // back and forth: somebody has it from its holder, and then has it in its own right, or keeps it for a third. May the other have it back, in want or not?
+    let mut back = [0u32; 2];
+    for i in 0..5 * 6 * 3 * 2 * 3u32 {
+        let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 2) as u8 + 1, (i / 180) as u8);
+        for b in 0..32u8 {
+            let bit = |k: u8| b >> k & 1 == 1;
+            let t = Thing { whose, how, kind, act, debt, last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
+            if how == 0 || !thing_fits(&t) || !may_have(&t) {
+                continue;
+            }
+            for (want, last) in [(false, false), (false, true), (true, false), (true, true)] {
+                let then = Thing { whose: if act == 2 { 3 } else { 1 }, how: if act == 2 { 4 } else { 1 }, kind, act: 1, debt: 0, last, givers_last: false, want, spoils: false, busy: kind == 2 };
+                if thing_fits(&then) {
+                    cases += 1;
+                    back[0] += 1;
+                    back[1] += u32::from(may_have(&then));
+                }
+            }
+        }
+    }
+    counts(format!("{asked} {out} {apart:?} {unlike}, {left:?}, {back:?}"), "26 12 [{(1, 3, true, true): 1}, {}] 0, [2, 0, 36], [516, 0]")?;
+    Ok(cases)
+}

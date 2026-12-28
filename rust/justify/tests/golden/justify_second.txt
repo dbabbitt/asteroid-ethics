@@ -270,6 +270,7 @@ results proved in Lean, written a second time and tested over small cases
   the questions of the small model                 #406        holds in all 7326 cases
   a voice that two need                            #407        holds in all 192 cases
   one state, two descriptions                      #408        holds in all 508 cases
+  one act in two tables                            #409        holds in all 578 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

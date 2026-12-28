@@ -25628,3 +25628,17 @@ theorem goes_back_iff (back holder_loses owner_loses own_doing : Prop) (nothing_
   by_cases a : holder_loses <;> by_cases b : owner_loses <;> by_cases c : own_doing <;> simp_all
 
 end AE.SameState
+
+namespace AE.OneAct
+
+/-- **One rule for a place and a voice.** Whoever loses nothing for good by it gives back what is another's. Whoever does stays, unless the owner would lose something for good as well, and that is the holder's doing, or the holder came by it without leave and is only put back where it was. -/
+theorem goes_out_iff (out loses owner_loses own_doing leave worse : Prop) (nothing_lost : ¬ loses → out) (waits : loses → ¬ owner_loses → ¬ out) (its_doing : loses → owner_loses → own_doing → out)
+    (put_back : loses → owner_loses → ¬ leave → ¬ worse → out) (no_part : loses → owner_loses → ¬ own_doing → leave ∨ worse → ¬ out) :
+    out ↔ ¬ loses ∨ (owner_loses ∧ (own_doing ∨ (¬ leave ∧ ¬ worse))) := by
+  by_cases a : loses <;> by_cases b : owner_loses <;> by_cases c : own_doing <;> by_cases d : leave <;> by_cases e : worse <;> simp_all
+
+/-- **No back and forth**: if whoever may take a thing has it in its own right from then on, and nobody may take what another has so, then nobody may take back what it had to give up. -/
+theorem no_back_and_forth {R : Type} (may own_right_then : R → R → Prop) (settles : ∀ a b, may a b → own_right_then a b) (safe : ∀ a b, own_right_then a b → ¬ may b a) (a b : R) (h : may a b) : ¬ may b a :=
+  safe a b (settles a b h)
+
+end AE.OneAct
