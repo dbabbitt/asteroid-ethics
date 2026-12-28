@@ -6,9 +6,9 @@ Result numbers (#n) and premise ids are those of premises.md, the ledger, whose 
 map for reviewers. The citation lint checks that every Lean theorem a row names is cited by the result the
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
-**Last full reproduction:** `./reproduce.sh --all` at commit 30d8653 (2026-12-28, Lean 4.36.0, rustc
-1.93.1), from a clone with nothing uncommitted (not a fresh one, so its build was partly reused) in one run: all the Lean theorems (2133 then; the file now has 2158 in all) checked with standard axioms only, every
-test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #375. The run used the stricter
+**Last full reproduction:** `./reproduce.sh --all` at commit bbeffbb (2026-12-28, Lean 4.36.0, rustc
+1.93.1), from a clone with nothing uncommitted (not a fresh one, so its build was partly reused) in one run: all the Lean theorems (2143 then; the file now has 2158 in all) checked with standard axioms only, every
+test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #380. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
