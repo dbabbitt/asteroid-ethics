@@ -91,7 +91,7 @@ second half of the project: a coordination kernel whose acts are proved just.
 
 ### 1.1 The argument from openness
 
-This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length, and takes the same steps. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
+This is the first of two arguments, and the one that asks least. paper-short.md gives it by itself, and appendix A gives its steps on goods and force in full. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
 
 1. **A claim is open to criticism.** Whoever says that a rule is *right*, and not only that it suits it, makes a claim, and relies on its errors coming to light. We take that to mean that the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed (R13(a), #202). Somebody may have
    an objection that nobody else has: what was done to it, what it saw, whether it agrees. All of them come out, whatever they are, exactly if everyone is heard (`everyone_needed`). So the master, who may speak, still can't claim that slavery is right. *Who may refuse:* whoever holds that it is enough to answer what
@@ -505,6 +505,112 @@ result is a fact about a rule, and the step to what is justified is one premise,
 engine the same order deters only through the certainty of detection, since severity beyond return is
 not common ground. Every result is tied to its premises in a ledger, so a critic knows exactly where to aim.
 
+## Appendix A. The first argument on goods and force, in full
+
+*This was sections 4 and 5 of the short paper until it was shortened, and it is kept here as it stood. It takes the same steps as §1.1, with the details. P1 is R33, on the ground of R13; P2 is R37; P3 is R17 with R19; P4 is R23 and R21; P3′ is R35; P5 is R39. P1 says that a claim that a rule is right is open only if the rule itself keeps nobody who may have an objection from putting it, now, whatever others may lawfully do.*
+
+### A.1 Goods: why may I not do this?
+
+Being heard isn't enough here. A rule may let everyone speak and be moved by nothing: "you have been heard, and it stays forbidden" (`heard_unmoved`). Suppose therefore
+
+> (P2) what a rule says of an act turns only on what tells against the act, and on whether one could object by it.
+
+This is impartiality asked of acts: the same grounds, the same verdict. By itself it lets a rule forbid everything (`all_shut`). With P1 it doesn't. If something one could argue by were forbidden though nothing tells against it, then so would be all that is like it,
+and with that every way to object that is left. So **every prohibition needs an answer** (`answers_follow`), and the burden is on whoever forbids, with no presumption of liberty supposed. A critic may let something tell *for* an act as well, that it is the only way left to object, and
+permit just that (`only_that`). That is consistent, and gives everybody a place to speak from and nothing more.
+
+Which answers count settles which rule it is (`answered_iff_tight`, `grounds_fix`). So the dispute over property is a dispute over answers.
+
+One answer drops out. "Your use keeps me from it" is true of everybody's use of whatever one at a time can use, and tells against whoever gives it as much as against anyone. If it counts, the thing is shut to all
+(`shut_out`). A mere wish is no answer. So a thing that nobody has touched, before anything has happened that might tell against using it, is open to whoever comes first.
+
+What when something has been done with it, or has happened? Here a second thing does the work that everybody who argues asks for: to be let finish.
+
+> (P3) whoever may begin to argue from a thing may finish, whatever happens meanwhile, and nobody else may use it till then.
+
+Whoever leaves a claim open invites others to argue with it, and an argument that may be cut off can be begun and not made. P3 says nothing of property, of first users or of need. It takes one's place and tools as part of the argument one makes with them, since that argument is made from there.
+
+**"Finish it elsewhere"** is the reply to expect. Nobody can say that of a body (`no_elsewhere`), so Hoppe's step from bodies to all scarce goods (1989: 160) isn't immediate. Said of things every time, it lets nobody finish (`never_said`). So for whatever one may need to speak, P3 comes near to following from P1 and P2: somebody has to be left something to speak from, so some loss of a thing counts (`some_loss_counts`), and where others can't tell what is needed, that covers every use (`unsure_is_use`). "You have others" doesn't help, since those may be taken for the same reason (`alike_so_none`). A minimum marked beforehand *for each* doesn't stay safe as others come (`newcomer_unmarks`), so what lasts of it is title with a limit, and arguing gives no number for one. "Let me *begin* here" isn't the same claim: if beginning went before finishing, nobody would finish.
+
+P3 speaks of arguing. That it reaches other uses takes one thing more:
+
+> (P4) whose a thing is doesn't turn on who happens to be arguing, nor on what somebody did that it might not do.
+
+*Who is arguing:* people argue to find out what a rule says, so the answer shouldn't change with the asking. Murphy and Callahan's "only while arguing" denies this for things, and consistently. The shortest reply is "then tell me before you take it": if a leave to take survives being told, and whoever is told may answer, there is no leave against the silent (`no_secret_leave`). *What was forbidden:* if a taking changed whose the thing is, force would settle what words are for.
+
+*And what merely happens?* A drought comes, or an illness, or want. Once somebody has begun, P3 lets it finish all the same. Suppose the want comes first. What the one in want loses is the same whether the other begins or goes on. So by P2, unless something tells against beginning that doesn't tell against going on, the beginning is open too (`from_going_on`), and whoever thinks otherwise has to name it (`names_the_moment`).
+
+Say last what letting go is: it leaves a thing as if one hadn't used it. Then **first possession is the only rule** (`only_title`, `title_from_grounds`). On any record of acts and of whatever else happens, what nobody has is open to all, and what somebody rightly began to use is its alone until it lets go. The rules it is chosen from may look at anything, want included, and none of the conditions names an answer, a first user or need. Whoever refuses the conclusion has to refuse one of them.
+
+**The start.** Why should what nobody has be open to whoever comes? Somebody may hold a word against it, a journey, or want. One question goes to all three: what does my using the thing bring you (P2)?
+- *A word:* "I told first that it is there" (after Kirzner 1978: 201). That the thing is gone my using it brings to all alike, and you have every use you had before (`word_loses_no_use`). So **a thing is shut to one by what others do with it, and not by what they say about it.** The rival contradicts nothing, but by it one look at the sky closes every rock in it, and nobody uses any (`one_look`).
+- *A journey:* "I set out first." To have flown for nothing is to lose a chance, and whichever of us lands, the other loses it. What counts is a use, and a use of a place begins when one can no longer turn away from it and others can tell. Begun on setting out, a slow ship could hold a place at will (`slow_holds`).
+- *Want:* what nobody has goes to those in want first, and is title once it is taken up (`need_first_meets`). Provisos since Locke are about this (Nozick 1974: 178; Otsuka 2003: 24). Let one unit be left, and two in want. Whoever takes it, one of them is left without; so what tells against a stranger's taking tells against theirs, and by P2 it is shut to all three (`chance_shuts_all`). If going by the count is to avoid this, it has to refuse going on along with beginning (`refused_before_and_after`), and gives up P3. What is left is that the same loss bars a beginning and doesn't end a use (`only_the_moment`).
+
+**One measure.** Need may be pressed at the start, against whoever has begun, or both. All of it can be put as one question: which losses count? A loss can be told by its kind, a use that ends or a chance that is gone, or by the need of whoever has it. Suppose
+
+> (P5) whichever it is, one measure holds throughout.
+
+The result above doesn't need this. It shows where need has to part from it. Ask two things that don't mention title: whoever uses the last thing it has keeps it, or else it isn't heard; and of two that want a thing nobody uses, one may have it. *Need alone won't do.* If the last use is kept even from one that needs it as much, then by the same measure neither of two in the same want may begin (`need_alone_shuts`). *The kind alone is title:* if the last use counts, every use does, and if one lost chance doesn't, none does (`kind_alone_is_title`). Every other rule that goes by these two mixes them (`other_rules_mix`). It tells the starving newcomer that need is no reason, and the owner that it has enough; or it lets another's need bar the first to come, and not one that began a moment before. That contradicts nothing. It has to say why.
+
+One rival keeps to a single question and isn't title: *only a loss that ends a hearing counts* (`heard_is_one_question`). Beyond what one needs so as to live and be heard, nothing is then safe for anybody, the poor one it was given to no more than the rich one it was taken from (`safe_for_nobody`), and nobody can sell or lend it (`swap_secures_nothing`). Where no longest life is known, whatever is worth any bread may be needed some day, and the rival comes to title (`some_time_it_breaks`). For mortals it opens great fortunes, as far as they are surely more than their holder could ever need.
+
+**Need at its best** has the same border: *who lacks may take what is surely more than its holder could need.* Without that border everybody may take from everybody (`always_yields`), or whoever saves is drained (`drained`). Where a bad harvest may come and nobody knows how many, no set store is surely enough (`no_set_exemption`), and nothing may be taken. This form is steady, and nothing here refutes it. It is against P5, and against saying that nobody owes anything for what it had no part in. An equal start, and title after it, is steady too, and leaves whoever comes a day later with nothing (`by_arrival`).
+
+**The price** is plain, and we have looked for it. Three robots were followed through every permitted course, first with fields that last, then with seed to be kept and harvests that may fail. In the first search one that begins with a field, and keeps it, never dies, whatever the others do, and that holds as well where it is walled in or in debt. *One that comes with nothing may die though a field for it stands idle, and nobody has done anything that may be stopped* (`idle_is_lawful`). It may die beside land that is still open, if what lies between is another's, so "there is open land" is no answer to it. One gift is enough to prevent it (`one_gives`), and nobody owes it. In the second, need at its best kept every saver alive that title does, and at times one that came with nothing. How many survive isn't a measure that arguing supplies, since one has to say whose survival, and a number doesn't see who was lost (`replaced_counts_alike`). So this tells what the rule may cost, and not that it is wrong. A reader may still refuse P3, P4 or P5 on account of it.
+
+What can be said to whoever feels the pull of the last water hole (Waldron 1992: 24) is that thirst may be nobody's act, but moving its loss is somebody's, who then has to make it good (`must_repay`). And if want alone gives a claim on strangers, whoever can bring another to want can end a third one's claim (`want_alone`).
+
+**Two more rivals** contradict nothing.
+- *All in common:* "not everyone has agreed" shuts what nobody has used to everybody. Without exception it shuts the places people would agree from, and P1 excludes it (`unagreed_silences`). With those left free, ask who has to agree. If those there on the first day, coming first counts after all. If whoever has come, each newcomer ends what others rightly began (`coming_ends`), against P3.
+- *Tenure by the act:* one has let go as soon as the act is over. Read letting go so, and the same conditions give a title that lasts as long as the act.
+
+**When has somebody let go?** The second is the serious one, and it can be narrowed. Whoever ends another's claim has to be sure that the use is over (`one_standard`), and short of its user's word whatever is seen might be a
+pause. So a sign that never calls a use over too soon shows only with that word (`only_word`), and that is title; any other sign would, in some case, cut off somebody who wasn't finished (`some_cut`). Nor need a thing lie idle: another may use it meanwhile, if it gives way on return (`meanwhile_open`), and then the rival permits more only when both
+want the thing at once (`only_on_return`). If whoever comes back begins a new use, the other's first reply ends the use an argument is made from (`reply_ends`).
+
+**The same rule from the answer that counts.** Suppose that the one answer to "why may I not use this?" is
+
+> (P3′) you would stop a use that was begun when nothing told against it, and wasn't let go.
+
+Then first possession is the only rule (`title_only`), and P3 isn't needed, so whoever holds that an argument can be finished anywhere may still meet it here. But P3′ is close to its conclusion, and openness doesn't choose it (`floor`). It can be traded for four conditions that name no answer (`four_conditions`), and follows for whoever asks to be let alone with what it has (`let_alone_title`).
+
+**Pay or be seized.** One gap is left by section 3 of the short paper. If it is enough to have some conduct that ends the force, a tribute is in order: whoever is seized unless it pays can end it by paying (`tribute_open`). P3 and P4 close it. Each began to use its body before anybody else could. That it didn't pay, or didn't serve, is one more thing that happened, and nobody else may use its body for that (`idle_or_not`).
+Does that shield an attacker too, whose attack is also something that happened? No: section 3 of the short paper lets force fall on an act that uses another's means, for as long as it goes on. Whoever sits idle uses nobody's means but its own, so there is no such act to stop. By P3′ the same comes out in one step (`stopped_iff`, `no_tribute`). Nor has such a one agreed by living here (`no_way_out`). So there is no forced labour, no tax on what is one's own, and no enforceable duty to rescue. A surgeon that stops half way isn't made to serve either. It gives back what it was paid for finishing, and does harm by neglect if it leaves the patient asleep, so that this one can't call another.
+
+*Can one be made to serve as long as one may object?* Friedman (1988) puts it that we owe others all our time but for defending that rule. If whoever objects may be stopped, that is against P1. If objecting is free as well, others can't tell when it is over, and only one that says so can be made to serve (`only_the_willing`).
+
+Let need go before P3, and tribute to need is back, in goods and in labour alike (`need_returns`).
+
+**How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing else, title is to uses: a robot owns the whole of a thing exactly when any use by another would stop one of its
+own (`whole_iff`). Whoever has worked all of it meets that (`work_fills`); whoever uses a corner owns the corner (`corner`). This is less than ownership of land is often taken to mean. Whoever walked a way before the land was taken may go on walking it until it gives that up (`never_closed`; so Hoppe 2011 of a village's path), and by the way one came one gets out again (`way_back`). Newcomers have nothing by this.
+
+**A place to stand.** Lasting title in every place might leave a newcomer none. But whoever is made has a place from its maker (`maker_supplies`). Nobody may be deprived of a place to argue that it has and doesn't part with (R18), which title already gives (`place_kept`). *The price:*
+one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no part in (`disaster`). A community has good reason to agree on keeping one room open (`one_left`). Without that it may still use a room that stands empty. When the owner needs it, its leave ends, and it owes for staying on; but by P1 it isn't put out to die, unless somebody else couldn't be heard if it stayed (`put_out_heard`). Whoever is there by the owner's own act isn't put out even then (`put_out_only`). To say that it is left no worse than if it had never come won't do, since by that measure the rescued might be enslaved (`as_good_as_dead`). One at the door, or at another's bread, is told only to leave off, which leaves it what doing nothing would (`leave_off`). So an owner may be shut out for a time by somebody it never wronged. That the castaway may be the ship's owner, or its captain's creditor, gives it a hearing and not a berth, since anybody might own anything.
+
+**Land that was stolen once.** Most land was seized at some time, and a title that never lapses may seem to condemn whoever holds it now. But whoever takes a thing back must be sure that it takes it from nobody whose it is, so as evidence fades fewer may (`who_may_reclaim`, `time_narrows`), and a holder that had no part in the wrong goes on until a claim is shown. *The price:* a people that surely was robbed gets nothing if it can't show who its heirs are.
+
+### A.2 When force may be used
+
+**How much.** Nobody may be deprived of what it argues from (R18), unless every choice would deprive somebody (R20). So killing answers only a wrong that would itself deprive someone of arguing, and never one against goods (`lethal_ceiling`). Force may
+take no kind of loss that counts and that the wrong wouldn't cause (`proportion`); we count what no goods can make up for, so a thief may be held and not maimed. What force takes is told without the forbidden act: somebody that starves may be kept from another's bread, since that puts it back where it would have been (`put_back`), and may not be shot for it (`shot`). The price is that somebody may starve beside a full store, and its owner has wronged nobody. Within that, something milder rules out what is stronger if it does as well in every way things may be, for the defender too (`sure_rules_out`).
+
+**An argument carried on during an attack** isn't protected as a use of its own: a forbidden act changes no permitted use (R21), and the attacker can keep its arguing by stopping, as its victim can't (`attack_unshielded`).
+
+**Doubt.** Whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). It goes by what it can tell itself, and others by what is shown to them. So one that was sure and wrong owes what it took, and isn't held if it shows that it couldn't tell. The price: whoever defends itself where nobody sees it, and can show nothing, answers as if it had attacked. So whoever attacked a life may be held while it is open whether the attack is over or only paused, and no longer (`hold_only`, `shown_ends`).
+Where nothing would show that it has stopped, P1 yields, and the doubt is its own making (`somebody_left`). One may strike first only at one that is armed, was asked, didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`). Whoever comes upon a fight sees who strikes and not who began, so it may kill neither (`late_may_kill_none`), unless one strikes somebody that has stopped (`stopped_is_stopped`). And before what can't be undone one asks, if there is time: whoever doesn't answers as if it had been told (`not_asking_saves_nothing`).
+
+**The rules together.** Put on one situation, some of these clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it be only paused, by the attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is idle (`bounds`, `none_idle`). A hard consequence: an attacker in a crowd may often not be shot at.
+
+All of them stand in one table (`docs/rules.md`), asked of 14,336 cases. As stated here nothing clashes, which doesn't show that they are right. One measure runs through it: *however things may be, an act takes no more than it saves* (`may_bars`).
+
+**Where nobody did wrong.** To wait until a danger is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). So what may cost something that can't be made good may be stopped in a way that can be undone, at the cost of whoever stops it (`stop_only`). No person is touched for being the danger (`doubt_only_undoes`).
+
+**Where many do a little.** A thousand small fires make somebody ill, and none of them does. What counts against each is what its act brought, with what was there before (`parts_make_the_whole`). So whoever lights one while there is room may go on, whoever comes when the air is full has to stop, and the harm never comes (`never_reached`). The price: the late may not burn, and the early may.
+
+**What is owed.** A loss that is over stops no use any more, so compensation doesn't follow from section 4 of the short paper. It needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on someone who did no wrong (`else_innocent`), if what is one's own includes what one is
+entitled to and not only the thing. Owed is what the victim lost however things would have gone (`certain`), and, of what the loss grew into afterwards by itself, no more than stopping that would have cost it (`cap_least`). Nobody has to guard against another's wrong beforehand: a thief doesn't owe the price of a lock. A life has no price others can be sure of (`no_price`), a hard consequence. A debtor is left what it needs so as to live and be heard, and the rest stays owed. One exception stands: where its victim is in want by that very wrong, and one of the two has to go without, it is the debtor. What it gives away takes the claim along as far as a creditor could have reached it before (`as_far_as_before`).
+
 ## Reproducibility
 
 `./reproduce.sh` (at the top of the repository) runs every step below and regenerates every reported
@@ -525,9 +631,11 @@ Each entry's details, how it was read and whether they were checked against a pr
 
 - Gewirth, A. (1978). *Reason and Morality.* Chicago: University of Chicago Press. (read in part)
 - Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70. (read)
+- Kirzner, I. (1978). "Entrepreneurship, Entitlement, and Economic Justice." In P. Vallentyne and H. Steiner (eds.), *Left-Libertarianism and Its Critics.* Basingstoke: Palgrave, 2000, 191–213.
 - Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books. (read in part)
 - Enoch, D. (2006). "Agency, Shmagency: Why Normativity Won't Come from What Is Constitutive of Action."
   *Philosophical Review* 115(2). (read; the pages cited are those of a copy that runs from p. 31)
+- Otsuka, M. (2003). *Libertarianism without Inequality.* Oxford: Oxford University Press.
 - Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
   University of Chicago Press. (read)
 - Guerrero, A. A. (2007). "Don't Know, Don't Kill: Moral Ignorance, Culpability, and Caution." *Philosophical Studies*

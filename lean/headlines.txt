@@ -1,4 +1,8 @@
+case AE.AE.Reach.Reach.base : ∀ {U : Type} {direct : U → Prop} {needs : U → U → Prop} {u : U}, direct u → AE.AE.Reach.Reach direct needs u
+case AE.AE.Reach.Reach.step : ∀ {U : Type} {direct : U → Prop} {needs : U → U → Prop} {u v : U}, AE.AE.Reach.Reach direct needs u → needs u v → AE.AE.Reach.Reach direct needs v
 case AE.Aboard.Fair.mk : ∀ {f : Bool → Bool → Bool → Bool}, (∀ (livable : Bool), f true livable false = false) → (∀ (leave : Bool), f leave false false = false) → f false true false = true → (∀ (leave livable : Bool), f leave livable true = true) → AE.Aboard.Fair f
+case AE.Ahead.Doomed.mine : ∀ {S : Type} {own : S → Prop} {move ok : S → S → Prop} (s : S), own s → (∀ (t : S), move s t → ok s t → AE.Ahead.Doomed own move ok t) → AE.Ahead.Doomed own move ok s
+case AE.Ahead.Doomed.others : ∀ {S : Type} {own : S → Prop} {move ok : S → S → Prop} (s : S), ¬own s → (∃ (t : S), move s t) → (∀ (t : S), move s t → AE.Ahead.Doomed own move ok t) → AE.Ahead.Doomed own move ok s
 case AE.Aided.Case.mk : AE.Together.Sit → AE.Aided.On → Bool → AE.Aided.Case
 case AE.Aided.On.helped : AE.Aided.On
 case AE.Aided.On.person : AE.Aided.On
@@ -14,12 +18,31 @@ case AE.Asked.LetAlone.mk : ∀ {R : Type} {whose : List (AE.Asked.Act R) → Op
 case AE.Begun.E.happens : {R C : Type} → C → AE.Begun.E R C
 case AE.Begun.E.quit : {R C : Type} → R → AE.Begun.E R C
 case AE.Begun.E.use : {R C : Type} → R → AE.Begun.E R C
+case AE.Blameless.Fair.mk : ∀ {hold kill : Bool → Bool → Bool → Bool}, (∀ (d h : Bool), kill false d h = false) → (∀ (w h : Bool), hold w false h = false ∧ kill w false h = false) → (∀ (w d : Bool), kill w d true = false) → (∀ (w d : Bool), hold w d false = false) → (∀ (w : Bool), hold w true true = true) → kill true true false = true → AE.Blameless.Fair hold kill
+case AE.Burdens.P.accepted : AE.Burdens.P
+case AE.Burdens.P.imposed : AE.Burdens.P
+case AE.Burdens.P.none : AE.Burdens.P
+case AE.Burdens.P.spread : AE.Burdens.P
+case AE.Claims.Act.mk : {R : Type} → R → R → Nat → Bool → R → Bool → Option Nat → AE.Claims.Act R
+case AE.Commons.Ev.agree : {R T : Type} → R → T → R → T → AE.Commons.Ev R T
+case AE.Commons.Ev.use : {R T : Type} → R → T → AE.Commons.Ev R T
 case AE.Counts.Plain.mk : ∀ {R : Type} {L : List (AE.Why.Ev R) → R → Prop}, (∀ (y : R), L [] y) → (∀ (h : List (AE.Why.Ev R)) (x : R), L h x → ∀ (y : R), L (AE.Why.Ev.use x :: h) y ↔ y = x) → (∀ (h : List (AE.Why.Ev R)) (x : R), L h x → ∀ (y : R), L (AE.Why.Ev.quit x :: h) y) → (∀ (h : List (AE.Why.Ev R)) (x : R), ¬L h x → ∀ (y : R), (L (AE.Why.Ev.use x :: h) y ↔ L h y) ∧ (L (AE.Why.Ev.quit x :: h) y ↔ L h y)) → AE.Counts.Plain L
+case AE.Damage.Ev.add : Nat → AE.Damage.Ev
+case AE.Damage.Ev.grow : AE.Damage.Ev
+case AE.Damage.Ev.take : Nat → AE.Damage.Ev
+case AE.Elsewhere.Step.claim : {R T : Type} → R → T → AE.Elsewhere.Step R T
+case AE.Elsewhere.Step.close : {R T : Type} → R → T → AE.Elsewhere.Step R T
+case AE.Elsewhere.Step.other : {R T : Type} → AE.Elsewhere.Step R T
 case AE.Endpoint.Base.mk : ∀ {R : Type} {L : AE.Endpoint.Law R}, (∀ (y : R), L [] y) → (∀ (h : List (AE.Endpoint.Ev R)) (x : R), L h x → ∀ (y : R), L (AE.Endpoint.Ev.use x false :: h) y ↔ y = x) → (∀ (h : List (AE.Endpoint.Ev R)) (x : R) (b : Bool), ¬L h x → ∀ (y : R), L (AE.Endpoint.Ev.use x b :: h) y ↔ L h y) → (∀ (h : List (AE.Endpoint.Ev R)) (x : R), L h x → ∀ (y : R), L (AE.Endpoint.Ev.quit x :: h) y) → (∀ (h : List (AE.Endpoint.Ev R)) (x : R), ¬L h x → ∀ (y : R), L (AE.Endpoint.Ev.quit x :: h) y ↔ L h y) → AE.Endpoint.Base L
 case AE.Endpoint.Ev.quit : {R : Type} → R → AE.Endpoint.Ev R
 case AE.Endpoint.Ev.use : {R : Type} → R → Bool → AE.Endpoint.Ev R
 case AE.Endpoint.Kind.quit : {R : Type} → R → AE.Endpoint.Kind R
 case AE.Endpoint.Kind.use : {R : Type} → R → Bool → Bool → AE.Endpoint.Kind R
+case AE.Ev.deliver : {R : Type} → R → AE.Ev R
+case AE.Ev.keep : {R : Type} → AE.Ev R
+case AE.Ev.release : {R : Type} → AE.Ev R
+case AE.Ev.seize : {R : Type} → R → AE.Ev R
+case AE.Ev.takeUp : {R : Type} → R → AE.Ev R
 case AE.Exec.Kind.body : AE.Exec.Robot → AE.Exec.Kind
 case AE.Exec.Kind.good : AE.Exec.Kind
 case AE.Exec.Order.all : AE.Exec.Order
@@ -29,8 +52,60 @@ case AE.Exec.Order.later : AE.Exec.Order
 case AE.Exec.Order.neither : AE.Exec.Order
 case AE.Exec.Std.mk : String → AE.Exec.Order → Bool → Bool → Bool → AE.Exec.Std
 case AE.Exec.Vals.mk : Bool → Bool → Bool → Bool → Bool → AE.Exec.Vals
+case AE.ExecN.Vals.mk : {k : Nat} → (Fin k → Bool) → Bool → Bool → AE.ExecN.Vals k
+case AE.Follow.Deal.mk : {R : Type} → R → R → Nat → AE.Follow.Deal R
+case AE.Follow.St.mk : {R : Type} → (R → Nat) → (R → Nat) → AE.Follow.St R
+case AE.Force.Aggression.kill : AE.Force.Aggression
+case AE.Force.Aggression.resist : AE.Force.Aggression
+case AE.Force.Aggression.take : AE.Force.Aggression
+case AE.Force.Aggression.threat : AE.Force.Aggression
+case AE.Form.Directed.mk : {P A T : Type} → (P → P → A → T → Prop) → AE.Form.Directed P A T
+case AE.Full.Ev.admit : {R P : Type} → R → List R → R → P → AE.Full.Ev R P
+case AE.Full.Ev.allow : {R P : Type} → R → R → Bool → AE.Full.Ev R P
+case AE.Full.Ev.answer : {R P : Type} → R → List R → P → AE.Full.Ev R P
+case AE.Full.Ev.fetch : {R P : Type} → R → P → AE.Full.Ev R P
+case AE.Full.Ev.leave : {R P : Type} → R → P → AE.Full.Ev R P
+case AE.Full.Ev.lend : {R P : Type} → R → R → P → AE.Full.Ev R P
+case AE.Full.Ev.meantime : {R P : Type} → R → P → Bool → AE.Full.Ev R P
+case AE.Full.Ev.stop : {R P : Type} → R → R → Nat → AE.Full.Ev R P
+case AE.Full.Ev.use : {R P : Type} → R → P → AE.Full.Ev R P
+case AE.Full.Layer.mk : {R P : Type} → AE.Full.St R P → (P → List R → R → Nat) → (P → Option (List R × R)) → AE.Full.Layer R P
+case AE.Full.St.mk : {R P : Type} → (P → Bool) → (P → List R) → (P → Option R) → (P → Option (List R)) → (List R → R → Nat) → (R → R → Bool) → (R → Bool) → AE.Full.St R P
+case AE.Guarded.Means.harm : AE.Guarded.Means
+case AE.Guarded.Means.hold : AE.Guarded.Means
+case AE.Guarded.Means.sender : AE.Guarded.Means
+case AE.Guarded.Order.mk : ∀ {does may : AE.Guarded.Means → Prop}, (∀ (a : AE.Guarded.Means), may a → does a) → (∀ (a b : AE.Guarded.Means), may a → AE.Guarded.rank b < AE.Guarded.rank a → ¬does b) → ((∃ (a : AE.Guarded.Means), does a) → ∃ (a : AE.Guarded.Means), may a) → AE.Guarded.Order does may
 case AE.Holding.Fair.mk : ∀ {W S : Type} {seen : W → S} {goes : W → Prop} {wrong less hold : S → Prop}, (∀ (s : S), ¬wrong s → ¬hold s) → (∀ (s : S), less s → ¬hold s) → (∀ (s : S), (∀ (w : W), seen w = s → ¬goes w) → ¬hold s) → (∀ (w : W), goes w → wrong (seen w) → ¬less (seen w) → hold (seen w)) → AE.Holding.Fair seen goes wrong less hold
+case AE.Idle.Rest.mk : ∀ {R : Type} {L : AE.Settled.Law R}, (∀ (h : AE.Hist R) (x : R), L h x → ∀ (y : R), L (some x :: h) y ↔ y = x) → (∀ (h : AE.Hist R) (x : R), ¬L h x → ∀ (y : R), L (some x :: h) y ↔ L h y) → (∀ (h : AE.Hist R) (x : R), AE.holder h = some x → L h x → ∀ (y : R), L (none :: h) y) → (∀ (h : AE.Hist R), (∀ (x : R), AE.holder h = some x → ¬L h x) → ∀ (y : R), L (none :: h) y ↔ L h y) → AE.Idle.Rest L
+case AE.Joint.Ev.admit : {R : Type} → R → R → AE.Joint.Ev R
+case AE.Joint.Ev.quit : {R : Type} → R → AE.Joint.Ev R
+case AE.Joint.Ev.stop : {R : Type} → R → AE.Joint.Ev R
+case AE.Joint.Ev.use : {R : Type} → R → AE.Joint.Ev R
+case AE.Joint.St.mk : {R : Type} → List R → Option R → AE.Joint.St R
+case AE.Justice.Reach.enforce : ∀ {n : Nat} {s t : AE.Justice.St n}, AE.Justice.Reach s → (∀ (i : Fin n), AE.Justice.force s t i ≤ AE.Justice.allowed s i) → t.claims = AE.Justice.settle t s.claims → AE.Justice.Reach t
+case AE.Justice.Reach.init : ∀ {n : Nat} {s : AE.Justice.St n}, s.claims = [] → AE.Justice.Reach s
+case AE.Justice.Reach.other : ∀ {n : Nat} {s t : AE.Justice.St n} (new : List (Fin n × Fin n)), AE.Justice.Reach s → (∀ (c : Fin n × Fin n), c ∈ new → t.alive c.fst = true ∧ t.alive c.snd = true) → t.claims = AE.Justice.settle t s.claims ++ new → AE.Justice.Reach t
+case AE.Justice.St.mk : {n : Nat} → (Fin n → Bool) → (Fin n → Bool) → (Fin n → Option AE.Force.Aggression) → (Fin n → Option (Fin n)) → List (Fin n × Fin n) → AE.Justice.St n
 case AE.Keeper.Keep.mk : ∀ {W O L : Type} {could : W → Prop} {loses : O → W → L → Prop} {can may : O → Prop}, (∀ (o : O), may o → can o) → (∀ (o m : O), can m → AE.Keeper.Better could loses m o → ¬may o) → (∀ (o : O), can o → (∀ (m : O), can m → ¬AE.Keeper.Better could loses m o) → may o) → AE.Keeper.Keep could loses can may
+case AE.Ledger.Entry.hands : {R : Type} → R → R → AE.Ledger.Entry R
+case AE.Ledger.Entry.lets : {R : Type} → R → AE.Ledger.Entry R
+case AE.Ledger.Entry.took : {R : Type} → R → AE.Ledger.Entry R
+case AE.Ledger.Logs.first : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)} (x : R), AE.Ledger.Logs l h → AE.Whole.title h = none → AE.Ledger.Logs (AE.Ledger.Entry.took x :: l) (AE.Whole.Step.use x :: h)
+case AE.Ledger.Logs.gives : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)} (x z : R), AE.Ledger.Logs l h → AE.Whole.ctrl h = some x → AE.Ledger.Logs (AE.Ledger.Entry.hands x z :: l) (AE.Whole.Step.give z :: h)
+case AE.Ledger.Logs.later : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)} (x : R), AE.Ledger.Logs l h → AE.Whole.title h ≠ none → AE.Ledger.Logs (AE.Ledger.Entry.took x :: l) (AE.Whole.Step.use x :: h)
+case AE.Ledger.Logs.lets : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)} (x : R), AE.Ledger.Logs l h → AE.Whole.ctrl h = some x → AE.Ledger.Logs (AE.Ledger.Entry.lets x :: l) (AE.Whole.Step.leave :: h)
+case AE.Ledger.Logs.nil : ∀ {R : Type} [inst : DecidableEq R], AE.Ledger.Logs [] []
+case AE.Ledger.Logs.unseen : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)} (x : R), AE.Ledger.Logs l h → AE.Whole.title h ≠ none → AE.Ledger.Logs l (AE.Whole.Step.use x :: h)
+case AE.Lethal.Fair.mk : ∀ {A : Type} {may grave less kill : A → Prop}, (∀ (a : A), may a → ¬kill a) → (∀ (a : A), ¬may a → grave a → ¬less a → kill a) → (∀ (a : A), less a → ¬kill a) → (∀ (a : A), kill a → grave a) → AE.Lethal.Fair may grave less kill
+case AE.Loan.Ev.fetch : {R : Type} → R → AE.Loan.Ev R
+case AE.Loan.Ev.lend : {R : Type} → R → R → AE.Loan.Ev R
+case AE.Loan.Ev.quit : {R : Type} → R → AE.Loan.Ev R
+case AE.Loan.Ev.use : {R : Type} → R → AE.Loan.Ev R
+case AE.Peace.Settled.mk : ∀ {R : Type} {L : AE.Peace.Law R}, AE.Peace.Free L [] → (∀ (h : AE.Hist R), AE.Peace.Free L h → AE.Peace.Free L (none :: h)) → (∀ (h : AE.Hist R) (x : R), AE.Peace.Only L h x → AE.holder h = some x → AE.Peace.Free L (none :: h)) → (∀ (h : AE.Hist R) (x : R), L h x → AE.Peace.Only L (some x :: h) x) → (∀ (h : AE.Hist R) (x : R) (g : Option R), AE.Peace.Only L h x → ¬(AE.holder h = some x ∧ g = none) → AE.Peace.Only L (g :: h) x) → AE.Peace.Settled L
+case AE.Pressed.Ev.drop : AE.Pressed.Ev
+case AE.Pressed.Ev.press : AE.Pressed.Ev
+case AE.Pressed.Ev.silence : AE.Pressed.Ev
+case AE.Pressed.Ev.walk : AE.Pressed.Ev
 case AE.Proof.Standard.mk : ∀ {W : Type} {could g made : W → Prop} {P : Prop}, (∀ (w : W), could w → ¬g w → ¬made w → ¬P) → ((∀ (w : W), could w → ¬g w) → ¬P) → ((∀ (w : W), could w → g w ∨ made w) → (∃ (w : W), could w ∧ g w) → P) → AE.Proof.Standard could g made P
 case AE.Records.Round.mk : {R : Type} → Option R → (R → Prop) → (R → Prop) → AE.Records.Round R
 case AE.Risk.Opt.mk : {W : Type} → (W → Prop) → (W → Nat) → (W → Nat) → AE.Risk.Opt W
@@ -39,11 +114,25 @@ case AE.Scope.Ev.use : {R U : Type} → R → U → AE.Scope.Ev R U
 case AE.Scope.Path.close : AE.Scope.Path
 case AE.Scope.Path.keep : AE.Scope.Path
 case AE.Scope.Path.pass : AE.Scope.Path
+case AE.Settled.Conditions.mk : ∀ {R : Type} {L : AE.Settled.Law R}, (∀ (y : R), L [] y) → (∀ (h : AE.Hist R) (x : R), L h x → ∀ (y : R), L (some x :: h) y ↔ y = x) → (∀ (h : AE.Hist R) (x : R), ¬L h x → ∀ (y : R), L (some x :: h) y ↔ L h y) → (∀ (h : AE.Hist R) (x : R), AE.holder h = some x → L h x → ∀ (y : R), L (none :: h) y) → (∀ (h : AE.Hist R), (∀ (x : R), AE.holder h = some x → ¬L h x) → ∀ (y : R), L (none :: h) y ↔ L h y) → AE.Settled.Conditions L
 case AE.Silent.Res.body : {R K : Type} → R → AE.Silent.Res R K
 case AE.Silent.Res.good : {R K : Type} → K → AE.Silent.Res R K
+case AE.Standing.Event.breach : {R : Type} → AE.Standing.Event R
+case AE.Standing.Event.hands : {R : Type} → R → Bool → AE.Standing.Event R
+case AE.Standing.Event.nothing : {R : Type} → AE.Standing.Event R
+case AE.Standing.Event.takes : {R : Type} → R → AE.Standing.Event R
 case AE.Standing.Kind.drone : AE.Standing.Kind
 case AE.Standing.Kind.good : AE.Standing.Kind
 case AE.Standing.Kind.robot : AE.Standing.Kind
+case AE.Status.Ev.ended : {R : Type} → Option R → AE.Status.Ev R
+case AE.Status.Ev.given : {R : Type} → R → AE.Status.Ev R
+case AE.Status.Ev.taken : {R : Type} → R → AE.Status.Ev R
+case AE.Status.Ev.wakes : {R : Type} → AE.Status.Ev R
+case AE.Status.St.agent : {R : Type} → AE.Status.St R
+case AE.Status.St.free : {R : Type} → AE.Status.St R
+case AE.Status.St.owned : {R : Type} → R → AE.Status.St R
+case AE.Threats.Fair.mk : ∀ {A : Type} {may void : A → Prop}, (∀ (a : A), may a → ¬void a) → (∀ (a : A), ¬may a → void a) → AE.Threats.Fair may void
+case AE.TitleRule.mk : ∀ {R : Type} [inst : DecidableEq R] {f : AE.Hist R → AE.Holder R}, f [] = none → (∀ (g : AE.Holder R) (h : AE.Hist R), f h = none → f (g :: h) = g) → (∀ (g : AE.Holder R) (h : AE.Hist R) (y : R), f h = some y → f (g :: h) = if AE.holder h = some y ∧ g = none then none else some y) → AE.TitleRule f
 case AE.Together.Cause.either : AE.Together.Cause
 case AE.Together.Cause.fault : AE.Together.Cause
 case AE.Together.Cause.own : AE.Together.Cause
@@ -60,7 +149,18 @@ case AE.Told.S.contests : AE.Told.S
 case AE.Told.S.silent : AE.Told.S
 case AE.Told.S.told : AE.Told.S
 case AE.Tribute.Both.mk : ∀ {C : Type} {G : (C → Prop) → Prop} {may stopped : C → Prop}, (AE.Why.Answered (fun (g : C → Unit → Prop) => ∃ (k : C → Prop), G k ∧ g = fun (c : C) (x : Unit) => k c) fun (c : C) (x : Unit) => may c) → (AE.Why.Answered (fun (g : C → Unit → Prop) => g = fun (c : C) (x : Unit) => may c) fun (c : C) (x : Unit) => stopped c) → AE.Tribute.Both G may stopped
+case AE.Truce.Deal.mk : {R G : Type} → R → G → R → AE.Truce.Deal R G
+case AE.Unasked.Unasked.mk : ∀ {W O L : Type} {could : W → Prop} {loses : O → W → L → Prop} {milder : O → O → Prop} {rest : O} {refused may : O → Prop}, (∀ (o : O), refused o → ¬may o) → (∀ (o : O), ¬AE.Unasked.NoWorse could loses o rest → ¬may o) → (∀ (o m : O), milder m o → AE.Unasked.NoWorse could loses m o → ¬may o) → (∀ (o : O), ¬refused o → AE.Unasked.NoWorse could loses o rest → (∀ (m : O), milder m o → ¬AE.Unasked.NoWorse could loses m o) → may o) → AE.Unasked.Unasked could loses milder rest refused may
 case AE.Undo.Stop.mk : ∀ {W O R : Type} {could : W → Prop} {hits : O → W → R → Prop} {agreed : R → Prop} {takes : O → W → Prop} {milder : O → O → Prop} {may : O → Prop}, (∀ (o : O) (w : W), could w → takes o w → ¬may o) → (∀ (o m : O), milder m o → AE.Undo.AsSafe could hits agreed m o → ¬may o) → (∀ (o : O), (∀ (w : W), could w → ¬takes o w) → (∀ (m : O), milder m o → ¬AE.Undo.AsSafe could hits agreed m o) → may o) → AE.Undo.Stop could hits agreed takes milder may
+case AE.Union.Ev.answer : {R P : Type} → R → P → AE.Union.Ev R P
+case AE.Union.Ev.leave : {R P : Type} → R → P → AE.Union.Ev R P
+case AE.Union.Ev.meantime : {R P : Type} → R → P → Bool → AE.Union.Ev R P
+case AE.Union.Ev.stop : {R P : Type} → R → R → AE.Union.Ev R P
+case AE.Union.Ev.use : {R P : Type} → R → P → AE.Union.Ev R P
+case AE.Union.St.mk : {R P : Type} → (P → Option R) → (P → Option R) → (R → R → Nat) → (R → Bool) → AE.Union.St R P
+case AE.Verdict.anyone : {R : Type} → AE.Verdict R
+case AE.Verdict.noOne : {R : Type} → AE.Verdict R
+case AE.Verdict.to : {R : Type} → R → AE.Verdict R
 case AE.Walled.reach.here : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start : Place}, AE.Walled.reach next may start start
 case AE.Walled.reach.step : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start a b : Place}, AE.Walled.reach next may start a → next a b → may b → AE.Walled.reach next may start b
 case AE.WhatChanges.Change.mk : Bool → AE.WhatChanges.Whose → Bool → Bool → AE.WhatChanges.Change
@@ -84,6 +184,10 @@ case AE.Whole.Step.use : {R : Type} → R → AE.Whole.Step R
 case AE.Whole.Use.mk : {P : Type} → (P → Prop) → (P → Prop) → AE.Whole.Use P
 case AE.Why.Ev.quit : {R : Type} → R → AE.Why.Ev R
 case AE.Why.Ev.use : {R : Type} → R → AE.Why.Ev R
+case AE.Within.Act.cut : AE.Within.Act
+case AE.Within.Act.leave : AE.Within.Act
+case AE.Within.Act.stay : AE.Within.Act
+case AE.Word.Alone.mk : ∀ {R : Type} {owe : (R → Prop) → R → Nat} {l : Nat}, (∀ (x : R), owe (fun (y : R) => y = x) x = l) → (∀ (x : R), owe (fun (x : R) => False) x = 0) → (∀ (S T : R → Prop) (x : R), (S x ↔ T x) → owe S x = owe T x) → AE.Word.Alone owe l
 def AE.Aided.doubt : AE.Aided.doubt AE.Together.When.paused = true
 def AE.Aided.doubt : AE.Aided.doubt AE.Together.When.unsure = true
 def AE.Aided.doubt : ∀ (x : AE.Together.When), (x = AE.Together.When.paused → False) → (x = AE.Together.When.unsure → False) → AE.Aided.doubt x = false
@@ -99,9 +203,37 @@ def AE.Begun.holder : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (h : List 
 def AE.Begun.holder : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (h : List (AE.Begun.E R R)), AE.Begun.holder (AE.Begun.E.use x_1 :: h) = match AE.Begun.holder h with | some z => some z | none => if AE.Begun.E.happens x_1 ∈ h ∨ ∀ (z : R), ¬AE.Begun.E.happens z ∈ h then some x_1 else none
 def AE.Begun.holder : ∀ {R : Type} [inst : DecidableEq R], AE.Begun.holder [] = none
 def AE.Begun.needFirst : ∀ {R : Type} [inst : DecidableEq R] (x : R → Prop) (h : List (AE.Begun.E R R)) (y : R), AE.Begun.needFirst x h y = match AE.Begun.holder h with | some z => y = z | none => AE.Begun.E.happens y ∈ h ∨ ∀ (z : R), ¬AE.Begun.E.happens z ∈ h
+def AE.Blind.arguingOnly : ∀ {R J : Type} (s : J → Option R) (arg : R → Prop) (j : J) (y : R), AE.Blind.arguingOnly s arg j y = (s j = some y ∨ ∀ (x : R), s j = some x → ¬arg x)
+def AE.Burdens.consent : AE.Burdens.consent = AE.Burdens.returns
+def AE.Burdens.imposed : ∀ (neg : Bool) (h : List (Nat × AE.Burdens.P)), AE.Burdens.imposed neg h = match AE.Burdens.unaccepted h with | some (f, t, s) => if (!s || neg) = true then some (f, t) else none | none => none
+def AE.Burdens.returns : ∀ (neg : Bool) (x_1 : Nat × AE.Burdens.P) (h : List (Nat × AE.Burdens.P)), AE.Burdens.returns neg (x_1 :: h) = match AE.Burdens.unaccepted (x_1 :: h), AE.Burdens.imposed neg h with | some (g, r, false), some (g0, r0) => g == r0 && r == g0 | x, x_2 => false
+def AE.Burdens.returns : ∀ (neg : Bool), AE.Burdens.returns neg [] = false
+def AE.Burdens.unaccepted : ∀ (t f : Nat) (snd : AE.Burdens.P) (tail : List (Nat × AE.Burdens.P)), AE.Burdens.unaccepted ((t, AE.Burdens.P.imposed) :: (f, snd) :: tail) = some (f, t, false)
+def AE.Burdens.unaccepted : ∀ (t f : Nat) (snd : AE.Burdens.P) (tail : List (Nat × AE.Burdens.P)), AE.Burdens.unaccepted ((t, AE.Burdens.P.spread) :: (f, snd) :: tail) = some (f, t, true)
+def AE.Burdens.unaccepted : ∀ (x : List (Nat × AE.Burdens.P)), (∀ (t f : Nat) (snd : AE.Burdens.P) (tail : List (Nat × AE.Burdens.P)), x = (t, AE.Burdens.P.imposed) :: (f, snd) :: tail → False) → (∀ (t f : Nat) (snd : AE.Burdens.P) (tail : List (Nat × AE.Burdens.P)), x = (t, AE.Burdens.P.spread) :: (f, snd) :: tail → False) → AE.Burdens.unaccepted x = none
 def AE.Causes.capped : ∀ (averts : Bool) (l c : Nat), AE.Causes.capped averts l c = AE.Causes.lost averts l c - AE.Causes.owes true l c
 def AE.Causes.lost : ∀ (averts : Bool) (l c : Nat), AE.Causes.lost averts l c = if averts = true then c else l
 def AE.Causes.owes : ∀ (own : Bool) (l c : Nat), AE.Causes.owes own l c = if own = true then min l c else l
+def AE.Claims.feudAct : ∀ {R : Type} (x y : R) (k : Nat), AE.Claims.feudAct x y k 0 = { doer := x, target := y, size := k, stop := false, victim := x, leave := false, names := none }
+def AE.Claims.feudAct : ∀ {R : Type} (x y : R) (k n : Nat), AE.Claims.feudAct x y k n.succ = if n % 2 = 0 then { doer := y, target := x, size := k, stop := false, victim := y, leave := false, names := some n } else { doer := x, target := y, size := k, stop := false, victim := x, leave := false, names := some n }
+def AE.Claims.feudH : ∀ {R : Type} (x y : R) (k : Nat), AE.Claims.feudH x y k 0 = []
+def AE.Claims.feudH : ∀ {R : Type} (x y : R) (k n : Nat), AE.Claims.feudH x y k n.succ = AE.Claims.feudAct x y k n :: AE.Claims.feudH x y k n
+def AE.Claims.judged : ∀ {R : Type} [inst : DecidableEq R] (a : AE.Claims.Act R) (h : List (AE.Claims.Act R)), AE.Claims.judged (a :: h) = (a, AE.Claims.ok (AE.Claims.judged h) a) :: AE.Claims.judged h
+def AE.Claims.judged : ∀ {R : Type} [inst : DecidableEq R], AE.Claims.judged [] = []
+def AE.Claims.nth : ∀ {A : Type} (x : Nat) (a : A) (h : List A), AE.Claims.nth (a :: h) x = if x = h.length then some a else AE.Claims.nth h x
+def AE.Claims.nth : ∀ {A : Type} (x : Nat), AE.Claims.nth [] x = none
+def AE.Claims.ok : ∀ {R : Type} [inst : DecidableEq R] (J : List (AE.Claims.Act R × Bool)) (a : AE.Claims.Act R), AE.Claims.ok J a = (a.stop || match a.names with | none => false | some j => match AE.Claims.nth J j with | none => false | some (b, g) => decide (g = false ∧ b.doer = a.target ∧ b.target = a.victim ∧ (a.doer = a.victim ∨ a.leave = true) ∧ AE.Claims.used J j + a.size ≤ b.size))
+def AE.Claims.used : ∀ {R : Type} (x : Nat) (a : AE.Claims.Act R) (g : Bool) (h : List (AE.Claims.Act R × Bool)), AE.Claims.used ((a, g) :: h) x = if g = true ∧ a.stop = false ∧ a.names = some x then AE.Claims.used h x + a.size else AE.Claims.used h x
+def AE.Claims.used : ∀ {R : Type} (x : Nat), AE.Claims.used [] x = 0
+def AE.Damage.kept : ∀ {R : Type} [inst : DecidableEq R] (x : R) (h : List R), AE.Damage.kept x h = (List.filter (fun (y : R) => decide (y ≠ x)) h).length
+def AE.Damage.state : ∀ (m : Nat) (h : List AE.Damage.Ev), AE.Damage.state m (AE.Damage.Ev.grow :: h) = (m * (AE.Damage.state m h).fst, m * (AE.Damage.state m h).snd)
+def AE.Damage.state : ∀ (m : Nat), AE.Damage.state m [] = (0, 0)
+def AE.Damage.state : ∀ (m k : Nat) (h : List AE.Damage.Ev), AE.Damage.state m (AE.Damage.Ev.take k :: h) = ((AE.Damage.state m h).fst - k, (AE.Damage.state m h).snd + min k (AE.Damage.state m h).fst)
+def AE.Damage.state : ∀ (m n : Nat) (h : List AE.Damage.Ev), AE.Damage.state m (AE.Damage.Ev.add n :: h) = ((AE.Damage.state m h).fst + n, (AE.Damage.state m h).snd)
+def AE.Damage.strip : AE.Damage.strip [] = []
+def AE.Damage.strip : ∀ (h : List AE.Damage.Ev), AE.Damage.strip (AE.Damage.Ev.grow :: h) = AE.Damage.Ev.grow :: AE.Damage.strip h
+def AE.Damage.strip : ∀ (k : Nat) (h : List AE.Damage.Ev), AE.Damage.strip (AE.Damage.Ev.take k :: h) = AE.Damage.strip h
+def AE.Damage.strip : ∀ (n : Nat) (h : List AE.Damage.Ev), AE.Damage.strip (AE.Damage.Ev.add n :: h) = AE.Damage.Ev.add n :: AE.Damage.strip h
 def AE.Dominance.run : ∀ (b : Bool) (bs : List Bool) (t d : Int), AE.Dominance.run (b :: bs) (t, d) = AE.Dominance.run bs (if b = true then (t - 1, d + 1) else (t, d))
 def AE.Dominance.run : ∀ (x : Int × Int), AE.Dominance.run [] x = x
 def AE.Dropped.loss : ∀ (without left : Nat), AE.Dropped.loss without left = without - left
@@ -115,6 +247,7 @@ def AE.Endpoint.law : ∀ {R : Type} (keep : Bool) (x x_2 : R) (h : List (AE.End
 def AE.Endpoint.law : ∀ {R : Type} (keep : Bool) (x x_2 : R) (last : Bool) (h : List (AE.Endpoint.Ev R)), AE.Endpoint.law keep (AE.Endpoint.Ev.use x_2 last :: h) x = (AE.Endpoint.law keep h x_2 ∧ (x = x_2 ∨ last = true ∧ keep = false) ∨ ¬AE.Endpoint.law keep h x_2 ∧ AE.Endpoint.law keep h x)
 def AE.Endpoint.look : ∀ {R : Type} (x_1 : R) (last : Bool), AE.Endpoint.look (AE.Endpoint.Ev.use x_1 last) = AE.Endpoint.Ev.use x_1 false
 def AE.Endpoint.look : ∀ {R : Type} (x_1 : R), AE.Endpoint.look (AE.Endpoint.Ev.quit x_1) = AE.Endpoint.Ev.quit x_1
+def AE.Enough.enough : ∀ (n k : Nat), AE.Enough.enough n k = (k < n)
 def AE.Exec.Vals.empty : ∀ (v : AE.Exec.Vals), v.empty = !(v.a || v.b || v.c || v.free || v.none)
 def AE.Exec.Vals.inter : ∀ (u v : AE.Exec.Vals), u.inter v = { a := u.a && v.a, b := u.b && v.b, c := u.c && v.c, free := u.free && v.free, none := u.none && v.none }
 def AE.Exec.Vals.top : AE.Exec.Vals.top = { a := true, b := true, c := true, free := true, none := true }
@@ -132,6 +265,7 @@ def AE.Exec.last : ∀ (H : AE.Exec.Track), AE.Exec.last H = List.length H - 1
 def AE.Exec.later : AE.Exec.later = { name := "later", order := AE.Exec.Order.later, anyTime := true, exclusive := true, reliance := true }
 def AE.Exec.mask : ∀ (st : AE.Exec.Std) (x : AE.Exec.Robot), AE.Exec.mask st x = if st.exclusive = true then AE.Exec.only x else have __src := AE.Exec.only x; { a := __src.a, b := __src.b, c := __src.c, free := true, none := __src.none }
 def AE.Exec.neither : AE.Exec.neither = { name := "neither", order := AE.Exec.Order.neither, anyTime := true, exclusive := true, reliance := true }
+def AE.Exec.noStanding : AE.Exec.noStanding = { name := "no reliance", order := AE.Exec.Order.earlier, anyTime := true, exclusive := true, reliance := false }
 def AE.Exec.only : ∀ (x : AE.Exec.Robot), AE.Exec.only x = { a := x == 0, b := x == 1, c := x == 2, free := false, none := false }
 def AE.Exec.points : ∀ (H : AE.Exec.Track), AE.Exec.points H = List.map (fun (x : Nat) => x + 1) (List.range (AE.Exec.last H))
 def AE.Exec.present : ∀ (st : AE.Exec.Std) (x : AE.Exec.Track) (x_1 : AE.Exec.Robot) (x_2 : Nat) (o : AE.Exec.Robot), AE.Exec.present st (AE.Exec.Kind.body o) x x_1 x_2 = (x_1 == o && (st.anyTime || x_2 == AE.Exec.last x && AE.Exec.get x x_2 == some o))
@@ -141,18 +275,132 @@ def AE.Exec.shared : AE.Exec.shared = { name := "shared", order := AE.Exec.Order
 def AE.Exec.wAB : ∀ (t : AE.Exec.Track), AE.Exec.wAB t = [none, some 0, some 1] ++ t
 def AE.Exec.wBA : ∀ (t : AE.Exec.Track), AE.Exec.wBA t = [none, some 1, some 0] ++ t
 def AE.Exec.wL : ∀ (n : Nat), AE.Exec.wL n = [none, some 0] ++ List.replicate (n + 1) (some 1)
+def AE.ExecN.Vals.empty : ∀ {k : Nat} (v : AE.ExecN.Vals k), v.empty = !((List.finRange k).any v.has || v.free || v.none)
+def AE.ExecN.Vals.inter : ∀ {k : Nat} (u v : AE.ExecN.Vals k), u.inter v = { has := fun (x : Fin k) => u.has x && v.has x, free := u.free && v.free, none := u.none && v.none }
+def AE.ExecN.Vals.top : ∀ {k : Nat}, AE.ExecN.Vals.top = { has := fun (x : Fin k) => true, free := true, none := true }
+def AE.ExecN.admit : ∀ {k : Nat} (H : AE.ExecN.Track k) (c : List (Fin k × Nat)) (d : Fin k × Nat), AE.ExecN.admit H c d = (AE.ExecN.points H).all fun (m : Nat) => !AE.ExecN.covers H d m || !((AE.ExecN.acc H c m).inter (AE.ExecN.only d.fst)).empty
+def AE.ExecN.alive : ∀ {k : Nat} (H : AE.ExecN.Track k) (x : Fin k) (s m : Nat), AE.ExecN.alive H x s m = (List.range (m - s)).all fun (j : Nat) => !AE.ExecN.released H x (s + 1 + j)
+def AE.ExecN.counted : ∀ {k : Nat} (H : AE.ExecN.Track k), AE.ExecN.counted H = AE.ExecN.grow H (AE.ExecN.upTo H (AE.ExecN.last H + 1))
+def AE.ExecN.covers : ∀ {k : Nat} (H : AE.ExecN.Track k) (d : Fin k × Nat) (m : Nat), AE.ExecN.covers H d m = (decide (d.snd ≤ m) && AE.ExecN.alive H d.fst d.snd m)
+def AE.ExecN.grow : ∀ {k : Nat} (H : AE.ExecN.Track k) (l : List (Fin k × Nat)), AE.ExecN.grow H l = List.foldl (fun (c : List (Fin k × Nat)) (d : Fin k × Nat) => if AE.ExecN.admit H c d = true then c ++ [d] else c) [] l
+def AE.ExecN.only : ∀ {k : Nat} (x : Fin k), AE.ExecN.only x = { has := fun (y : Fin k) => y == x, free := false, none := false }
+def AE.ExecN.points : ∀ {k : Nat} (H : AE.ExecN.Track k), AE.ExecN.points H = List.map (fun (x : Nat) => x + 1) (List.range (AE.ExecN.last H))
+def AE.ExecN.pre : ∀ {k : Nat} (H : AE.ExecN.Track k) (n : Nat), AE.ExecN.pre H n.succ = AE.ExecN.get H (n + 1) :: AE.ExecN.pre H n
+def AE.ExecN.pre : ∀ {k : Nat} (H : AE.ExecN.Track k), AE.ExecN.pre H 0 = []
+def AE.ExecN.released : ∀ {k : Nat} (H : AE.ExecN.Track k) (x : Fin k) (i : Nat), AE.ExecN.released H x i = (AE.ExecN.get H (i - 1) == some x && AE.ExecN.get H i == none)
+def AE.ExecN.upTo : ∀ {k : Nat} (H : AE.ExecN.Track k) (s : Nat), AE.ExecN.upTo H s = List.filter (fun (d : Fin k × Nat) => AE.ExecN.get H d.snd == some d.fst) (List.flatMap (fun (s : Nat) => List.map (fun (x : Fin k) => (x, s)) (List.finRange k)) (List.range s))
+def AE.Follow.passes : ∀ (b a n : Nat), AE.Follow.passes b a n = AE.Follow.reach b a - (a - n)
+def AE.Follow.reach : ∀ (b a : Nat), AE.Follow.reach b a = min b a
+def AE.Force.Aggression.response : AE.Force.Aggression.kill.response = 3
+def AE.Force.Aggression.response : AE.Force.Aggression.resist.response = 1
+def AE.Force.Aggression.response : AE.Force.Aggression.take.response = 1
+def AE.Force.Aggression.response : AE.Force.Aggression.threat.response = 1
 def AE.Force.defence : AE.Force.defence [] = 0
 def AE.Force.defence : ∀ (k : Nat) (tail : List Nat), AE.Force.defence (k :: tail) = k
 def AE.Force.estoppel : ∀ (ks : List Nat), AE.Force.estoppel ks = List.foldr max 0 ks
+def AE.Force.incap : AE.Force.incap = AE.Force.untilS
 def AE.Force.nowS : ∀ (l : List (Nat × Bool)), AE.Force.nowS l = AE.Force.defence (List.map Prod.fst l)
+def AE.Force.outlaw : ∀ (top : Nat) (ks : List Nat), AE.Force.outlaw top ks = if (ks.any fun (x : Nat) => decide (x ≥ top)) = true then AE.Force.estoppel ks else AE.Force.defence ks
+def AE.Force.stepN : ∀ {n : Nat} (f : Nat → Nat) (perm : Fin n → Nat) (act : Fin n → Fin n × Nat), AE.Force.stepN f perm act = (fun (i : Fin n) => if (act i).snd > perm (act i).fst then (act i).snd else 0, fun (i : Fin n) => f ((fun (i : Fin n) => if (act i).snd > perm (act i).fst then (act i).snd else 0) i))
+def AE.Force.stepW : ∀ (f : Nat → Nat) (perm act : Nat × Nat), AE.Force.stepW f perm act = ((if act.fst > perm.snd then act.fst else 0, if act.snd > perm.fst then act.snd else 0), f (if act.fst > perm.snd then act.fst else 0), f (if act.snd > perm.fst then act.snd else 0))
+def AE.Force.traceN : ∀ {n : Nat} (f : Nat → Nat) (x : Fin n → Nat) (a : Fin n → Fin n × Nat) (h : List (Fin n → Fin n × Nat)), AE.Force.traceN f x (a :: h) = AE.Force.stepN f x a :: AE.Force.traceN f (AE.Force.stepN f x a).snd h
+def AE.Force.traceN : ∀ {n : Nat} (f : Nat → Nat) (x : Fin n → Nat), AE.Force.traceN f x [] = []
+def AE.Force.traceW : ∀ (f : Nat → Nat) (x : Nat × Nat), AE.Force.traceW f x [] = []
+def AE.Force.traceW : ∀ (f : Nat → Nat) (x a : Nat × Nat) (h : List (Nat × Nat)), AE.Force.traceW f x (a :: h) = AE.Force.stepW f x a :: AE.Force.traceW f (AE.Force.stepW f x a).snd h
 def AE.Force.unsettled : AE.Force.unsettled [] = 0
 def AE.Force.unsettled : ∀ (k : Nat) (l : List (Nat × Bool)), AE.Force.unsettled ((k, false) :: l) = max k (AE.Force.unsettled l)
 def AE.Force.unsettled : ∀ (k : Nat) (tail : List (Nat × Bool)), AE.Force.unsettled ((k, true) :: tail) = k
 def AE.Force.untilS : ∀ (l : List (Nat × Bool)), AE.Force.untilS l = max (AE.Force.nowS l) (min 1 (AE.Force.unsettled l))
+def AE.Force.untilU : ∀ (l : List (Nat × Bool)), AE.Force.untilU l = max (AE.Force.nowS l) (AE.Force.unsettled l)
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (g : List R) (p : P), (AE.Full.Ev.answer x_1 g p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P) (ok : Bool), (AE.Full.Ev.meantime x_1 p ok).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Full.Ev.fetch x_1 p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Full.Ev.leave x_1 p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Full.Ev.use x_1 p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 : R) (signed : List R) (y : R) (p : P), (AE.Full.Ev.admit x_1 signed y p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 y : R) (over : Nat), (AE.Full.Ev.stop x_1 y over).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 y : R) (p : P), (AE.Full.Ev.lend x_1 y p).doer = x_1
+def AE.Full.Ev.doer : ∀ {R P : Type} (x_1 z : R) (yes : Bool), (AE.Full.Ev.allow x_1 z yes).doer = x_1
+def AE.Full.adds : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (e : AE.Full.Ev R P) (g : List R) (x : R), AE.Full.adds s e g x = if AE.Full.wrongs s e = some g ∧ e.doer = x then AE.Full.size e else 0
+def AE.Full.base : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.base s x p = if s.guest p = some x ∨ s.owners p = [] then none else if x ∈ s.owners p then Option.map (fun (z : R) => [z]) (s.guest p) else some (s.owners p)
+def AE.Full.debtor : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x : R) (g : List R) (p : P), AE.Full.debtor s x g p = match s.owners p with | [o] => if s.common p = false ∧ s.guest p = none ∧ g ≠ [] ∧ ¬o ∈ g ∧ 0 < s.due g o ∧ (s.turn p = none ∨ s.turn p = some g) ∧ ∀ (m : R), m ∈ g → m = x ∨ s.leaves m x = true then some o else none | x => none
+def AE.Full.follows : ∀ {R P : Type} (l : AE.Full.Layer R P) (p : P), AE.Full.follows l p = match l.on p with | some (g, o) => if 0 < l.lien p g o ∧ 0 < l.s.due g o then some g else none | none => none
+def AE.Full.onAccount : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.onAccount s x p = match s.turn p with | some g => decide (x ∈ g) | none => false
+def AE.Full.pays : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (e : AE.Full.Ev R P) (g : List R) (x : R), (∀ (y : R) (k : List R) (p : P), e = AE.Full.Ev.answer y k p → False) → AE.Full.pays s e g x = 0
+def AE.Full.pays : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (g : List R) (x y : R) (k : List R) (p : P), AE.Full.pays s (AE.Full.Ev.answer y k p) g x = if k = g ∧ AE.Full.debtor s y k p = some x then 1 else 0
+def AE.Full.signedBy : ∀ {R P : Type} (s : AE.Full.St R P) (signed : List R) (y : R) (p : P), AE.Full.signedBy s signed y p = (s.owners p ≠ [] ∧ (∀ (o : R), o ∈ s.owners p → o ∈ signed) ∧ ¬y ∈ s.owners p ∧ s.guest p = none ∧ s.turn p = none)
+def AE.Full.size : ∀ {R P : Type} (x : AE.Full.Ev R P), (∀ (x_1 y : R) (over : Nat), x = AE.Full.Ev.stop x_1 y over → False) → AE.Full.size x = 1
+def AE.Full.size : ∀ {R P : Type} (x_1 y : R) (over : Nat), AE.Full.size (AE.Full.Ev.stop x_1 y over) = over
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (e : AE.Full.Ev R P), (∀ (x : R) (p : P), e = AE.Full.Ev.use x p → False) → (∀ (x : R) (signed : List R) (y : R) (p : P), e = AE.Full.Ev.admit x signed y p → False) → (∀ (x y : R) (p : P), e = AE.Full.Ev.lend x y p → False) → (∀ (x : R) (p : P), e = AE.Full.Ev.fetch x p → False) → (∀ (x : R) (g : List R) (p : P), e = AE.Full.Ev.answer x g p → False) → (∀ (x : R) (p : P), e = AE.Full.Ev.leave x p → False) → (∀ (x z : R) (b : Bool), e = AE.Full.Ev.allow x z b → False) → AE.Full.step s e = { common := s.common, owners := s.owners, guest := s.guest, turn := s.turn, due := fun (g : List R) (x : R) => s.due g x + AE.Full.adds s e g x - AE.Full.pays s e g x, leaves := s.leaves, bad := fun (z : R) => if z = e.doer then (AE.Full.wrongs s e).isSome else match e with | AE.Full.Ev.stop x y over => if z = y then false else s.bad z | x => s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (g : List R) (p : P), (∀ (x_1 : R) (g_1 : List R) (p_1 : P), AE.Full.Ev.answer x g p = AE.Full.Ev.answer x_1 g_1 p_1 → False) → AE.Full.step s (AE.Full.Ev.answer x g p) = { common := s.common, owners := s.owners, guest := s.guest, turn := match (motive := Option R → P → Option (List R)) AE.Full.debtor s x g p with | some o => if s.due g o = 1 then fun (q : P) => if s.turn q = some g ∧ s.owners q = [o] then none else s.turn q else fun (q : P) => if q = p then some g else s.turn q | none => s.turn, due := fun (g_1 : List R) (x_1 : R) => s.due g_1 x_1 + AE.Full.adds s (AE.Full.Ev.answer x g p) g_1 x_1 - AE.Full.pays s (AE.Full.Ev.answer x g p) g_1 x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.answer x g p).doer then (AE.Full.wrongs s (AE.Full.Ev.answer x g p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (g : List R) (p : P), AE.Full.step s (AE.Full.Ev.answer x g p) = { common := s.common, owners := if (AE.Full.debtor s x g p).isSome = true then s.owners else AE.Full.takes s x p, guest := s.guest, turn := match (motive := Option R → P → Option (List R)) AE.Full.debtor s x g p with | some o => if s.due g o = 1 then fun (q : P) => if s.turn q = some g ∧ s.owners q = [o] then none else s.turn q else fun (q : P) => if q = p then some g else s.turn q | none => s.turn, due := fun (g_1 : List R) (x_1 : R) => s.due g_1 x_1 + AE.Full.adds s (AE.Full.Ev.answer x g p) g_1 x_1 - AE.Full.pays s (AE.Full.Ev.answer x g p) g_1 x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.answer x g p).doer then (AE.Full.wrongs s (AE.Full.Ev.answer x g p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (p : P), (∀ (x_1 : R) (p_1 : P), AE.Full.Ev.leave x p = AE.Full.Ev.leave x_1 p_1 → False) → AE.Full.step s (AE.Full.Ev.leave x p) = { common := s.common, owners := s.owners, guest := fun (q : P) => if q = p ∧ (s.guest p = some x ∨ s.owners p = [x]) then none else s.guest q, turn := fun (q : P) => if q = p ∧ (AE.Full.onAccount s x p = true ∨ x ∈ s.owners p) then none else s.turn q, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.leave x p) g x_1 - AE.Full.pays s (AE.Full.Ev.leave x p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.leave x p).doer then (AE.Full.wrongs s (AE.Full.Ev.leave x p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (p : P), (∀ (x_1 : R) (p_1 : P), AE.Full.Ev.leave x p = AE.Full.Ev.leave x_1 p_1 → False) → AE.Full.step s (AE.Full.Ev.leave x p) = { common := s.common, owners := s.owners, guest := s.guest, turn := fun (q : P) => if q = p ∧ (AE.Full.onAccount s x p = true ∨ x ∈ s.owners p) then none else s.turn q, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.leave x p) g x_1 - AE.Full.pays s (AE.Full.Ev.leave x p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.leave x p).doer then (AE.Full.wrongs s (AE.Full.Ev.leave x p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.step s (AE.Full.Ev.fetch x p) = { common := s.common, owners := s.owners, guest := fun (q : P) => if q = p ∧ x ∈ s.owners p then none else s.guest q, turn := s.turn, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.fetch x p) g x_1 - AE.Full.pays s (AE.Full.Ev.fetch x p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.fetch x p).doer then (AE.Full.wrongs s (AE.Full.Ev.fetch x p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.step s (AE.Full.Ev.leave x p) = { common := s.common, owners := fun (q : P) => if q = p ∧ AE.Full.onAccount s x p = false ∧ s.guest p ≠ some x then List.filter (fun (o : R) => decide (o ≠ x)) (s.owners q) else s.owners q, guest := fun (q : P) => if q = p ∧ (s.guest p = some x ∨ s.owners p = [x]) then none else s.guest q, turn := fun (q : P) => if q = p ∧ (AE.Full.onAccount s x p = true ∨ x ∈ s.owners p) then none else s.turn q, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.leave x p) g x_1 - AE.Full.pays s (AE.Full.Ev.leave x p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.leave x p).doer then (AE.Full.wrongs s (AE.Full.Ev.leave x p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.step s (AE.Full.Ev.use x p) = { common := s.common, owners := AE.Full.takes s x p, guest := s.guest, turn := s.turn, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.use x p) g x_1 - AE.Full.pays s (AE.Full.Ev.use x p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.use x p).doer then (AE.Full.wrongs s (AE.Full.Ev.use x p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x : R) (signed : List R) (y : R) (p : P), AE.Full.step s (AE.Full.Ev.admit x signed y p) = { common := s.common, owners := fun (q : P) => if q = p ∧ AE.Full.signedBy s signed y p then y :: s.owners q else s.owners q, guest := s.guest, turn := s.turn, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.admit x signed y p) g x_1 - AE.Full.pays s (AE.Full.Ev.admit x signed y p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.admit x signed y p).doer then (AE.Full.wrongs s (AE.Full.Ev.admit x signed y p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x y : R) (p : P), AE.Full.step s (AE.Full.Ev.lend x y p) = { common := s.common, owners := s.owners, guest := fun (q : P) => if q = p ∧ s.owners p = [x] ∧ y ≠ x ∧ s.turn p = none ∧ s.guest p = none then some y else s.guest q, turn := s.turn, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.lend x y p) g x_1 - AE.Full.pays s (AE.Full.Ev.lend x y p) g x_1, leaves := s.leaves, bad := fun (z : R) => if z = (AE.Full.Ev.lend x y p).doer then (AE.Full.wrongs s (AE.Full.Ev.lend x y p)).isSome else s.bad z }
+def AE.Full.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Full.St R P) (x z : R) (b : Bool), AE.Full.step s (AE.Full.Ev.allow x z b) = { common := s.common, owners := s.owners, guest := s.guest, turn := s.turn, due := fun (g : List R) (x_1 : R) => s.due g x_1 + AE.Full.adds s (AE.Full.Ev.allow x z b) g x_1 - AE.Full.pays s (AE.Full.Ev.allow x z b) g x_1, leaves := fun (a c : R) => if a = x ∧ c = z then b else s.leaves a c, bad := fun (z_1 : R) => if z_1 = (AE.Full.Ev.allow x z b).doer then (AE.Full.wrongs s (AE.Full.Ev.allow x z b)).isSome else s.bad z_1 }
+def AE.Full.victims : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x : R) (p : P), AE.Full.victims s x p = if s.common p = true then none else match s.turn p with | some g => if x ∈ g then AE.Full.base s x p else some g | none => AE.Full.base s x p
+def AE.Full.view : ∀ {R P : Type} (l : AE.Full.Layer R P), AE.Full.view l = { common := l.s.common, owners := l.s.owners, guest := l.s.guest, turn := fun (q : P) => (l.s.turn q).or (AE.Full.follows l q), due := l.s.due, leaves := l.s.leaves, bad := l.s.bad }
+def AE.Full.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x : AE.Full.Ev R P), (∀ (x_1 : R) (p : P), x = AE.Full.Ev.use x_1 p → False) → (∀ (x_1 : R) (p : P) (ok : Bool), x = AE.Full.Ev.meantime x_1 p ok → False) → (∀ (x_1 : R) (g : List R) (p : P), x = AE.Full.Ev.answer x_1 g p → False) → (∀ (x_1 y : R) (over : Nat), x = AE.Full.Ev.stop x_1 y over → False) → AE.Full.wrongs s x = none
+def AE.Full.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x_1 : R) (g : List R) (p : P), AE.Full.wrongs s (AE.Full.Ev.answer x_1 g p) = if (AE.Full.debtor s x_1 g p).isSome = true then none else AE.Full.victims s x_1 p
+def AE.Full.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x_1 : R) (p : P) (ok : Bool), AE.Full.wrongs s (AE.Full.Ev.meantime x_1 p ok) = if ok = true then none else AE.Full.victims s x_1 p
+def AE.Full.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x_1 : R) (p : P), AE.Full.wrongs s (AE.Full.Ev.use x_1 p) = AE.Full.victims s x_1 p
+def AE.Full.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Full.St R P) (x_1 y : R) (over : Nat), AE.Full.wrongs s (AE.Full.Ev.stop x_1 y over) = if s.bad y = true ∧ over = 0 then none else some [y]
+def AE.Guarded.rank : AE.Guarded.rank AE.Guarded.Means.harm = 2
+def AE.Guarded.rank : AE.Guarded.rank AE.Guarded.Means.hold = 0
+def AE.Guarded.rank : AE.Guarded.rank AE.Guarded.Means.sender = 1
+def AE.Joint.st : ∀ {R : Type} [inst : DecidableEq R] (e : AE.Joint.Ev R) (h : List (AE.Joint.Ev R)), AE.Joint.st (e :: h) = AE.Joint.step e (AE.Joint.st h)
+def AE.Joint.st : ∀ {R : Type} [inst : DecidableEq R], AE.Joint.st [] = { owners := [], user := none }
+def AE.Joint.step : ∀ {R : Type} [inst : DecidableEq R] (x : AE.Joint.St R) (x_2 y : R), AE.Joint.step (AE.Joint.Ev.admit x_2 y) x = if x.owners = [x_2] ∧ y ≠ x_2 then { owners := [x_2, y], user := x.user } else x
+def AE.Joint.step : ∀ {R : Type} [inst : DecidableEq R] (x : AE.Joint.St R) (z : R), AE.Joint.step (AE.Joint.Ev.quit z) x = { owners := x.owners.erase z, user := if x.user = some z then none else x.user }
+def AE.Joint.step : ∀ {R : Type} [inst : DecidableEq R] (x : AE.Joint.St R) (z : R), AE.Joint.step (AE.Joint.Ev.stop z) x = if x.user = some z then { owners := x.owners, user := none } else x
+def AE.Joint.step : ∀ {R : Type} [inst : DecidableEq R] (x : AE.Joint.St R) (z : R), AE.Joint.step (AE.Joint.Ev.use z) x = if x.owners = [] then { owners := [z], user := some z } else if x.user = none ∧ z ∈ x.owners then { owners := x.owners, user := some z } else x
+def AE.Justice.settle : ∀ {n : Nat} (t : AE.Justice.St n) (cs : List (Fin n × Fin n)), AE.Justice.settle t cs = List.filterMap (fun (c : Fin n × Fin n) => match AE.Justice.successor t c.fst, AE.Justice.successor t c.snd with | some h, some d => if h = d then none else some (h, d) | x, x_1 => none) cs
+def AE.Keys.truly : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (l : List (R × AE.Ledger.Entry R)) (x_3 : R), AE.Keys.truly ((x_1, AE.Ledger.Entry.lets x_3) :: l) = if x_1 = AE.Ledger.signer (AE.Ledger.Entry.lets x_3) then if AE.Keys.truly l = some x_3 then none else AE.Keys.truly l else AE.Keys.truly l
+def AE.Keys.truly : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (l : List (R × AE.Ledger.Entry R)) (x_3 : R), AE.Keys.truly ((x_1, AE.Ledger.Entry.took x_3) :: l) = if x_1 = AE.Ledger.signer (AE.Ledger.Entry.took x_3) then if AE.Keys.truly l = none then some x_3 else AE.Keys.truly l else AE.Keys.truly l
+def AE.Keys.truly : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (l : List (R × AE.Ledger.Entry R)) (x_3 z : R), AE.Keys.truly ((x_1, AE.Ledger.Entry.hands x_3 z) :: l) = if x_1 = AE.Ledger.signer (AE.Ledger.Entry.hands x_3 z) then if AE.Keys.truly l = none ∨ AE.Keys.truly l = some x_3 then some z else AE.Keys.truly l else AE.Keys.truly l
+def AE.Keys.truly : ∀ {R : Type} [inst : DecidableEq R], AE.Keys.truly [] = none
+def AE.Ledger.reads : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (l : List (AE.Ledger.Entry R)), AE.Ledger.reads (AE.Ledger.Entry.lets x_1 :: l) = if AE.Ledger.reads l = some x_1 then none else AE.Ledger.reads l
+def AE.Ledger.reads : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (l : List (AE.Ledger.Entry R)), AE.Ledger.reads (AE.Ledger.Entry.took x_1 :: l) = if AE.Ledger.reads l = none then some x_1 else AE.Ledger.reads l
+def AE.Ledger.reads : ∀ {R : Type} [inst : DecidableEq R] (x_1 z : R) (l : List (AE.Ledger.Entry R)), AE.Ledger.reads (AE.Ledger.Entry.hands x_1 z :: l) = if AE.Ledger.reads l = none ∨ AE.Ledger.reads l = some x_1 then some z else AE.Ledger.reads l
+def AE.Ledger.reads : ∀ {R : Type} [inst : DecidableEq R], AE.Ledger.reads [] = none
+def AE.Ledger.signer : ∀ {R : Type} (x_1 : R), AE.Ledger.signer (AE.Ledger.Entry.lets x_1) = x_1
+def AE.Ledger.signer : ∀ {R : Type} (x_1 : R), AE.Ledger.signer (AE.Ledger.Entry.took x_1) = x_1
+def AE.Ledger.signer : ∀ {R : Type} (x_1 z : R), AE.Ledger.signer (AE.Ledger.Entry.hands x_1 z) = x_1
+def AE.LeftOut.Given : ∀ (keeps : Bool → Bool → Prop), AE.LeftOut.Given keeps = (keeps false true ∧ ¬keeps true true)
 def AE.LetFinish.acts : ∀ {R C : Type} (c : C) (h : List (AE.Begun.E R C)), AE.LetFinish.acts (AE.Begun.E.happens c :: h) = AE.LetFinish.acts h
 def AE.LetFinish.acts : ∀ {R C : Type} (x_1 : R) (h : List (AE.Begun.E R C)), AE.LetFinish.acts (AE.Begun.E.quit x_1 :: h) = AE.Why.Ev.quit x_1 :: AE.LetFinish.acts h
 def AE.LetFinish.acts : ∀ {R C : Type} (x_1 : R) (h : List (AE.Begun.E R C)), AE.LetFinish.acts (AE.Begun.E.use x_1 :: h) = AE.Why.Ev.use x_1 :: AE.LetFinish.acts h
 def AE.LetFinish.acts : ∀ {R C : Type}, AE.LetFinish.acts [] = []
+def AE.Liberty.needL : ∀ {R : Type} [inst : DecidableEq R] (N : R → Prop) [inst_1 : DecidablePred N] (h : AE.Hist R) (y : R), AE.Liberty.needL N h y = (AE.Liberty.tN N h = some y ∨ AE.Liberty.tN N h = none ∧ N y)
+def AE.Liberty.tN : ∀ {R : Type} [inst : DecidableEq R] (N : R → Prop) [inst_1 : DecidablePred N] (tail : List (AE.Holder R)) (x_1 : R), AE.Liberty.tN N (some x_1 :: tail) = match AE.Liberty.tN N tail with | none => if N x_1 then some x_1 else none | some o => if AE.holder tail = some o ∧ some x_1 = none then none else some o
+def AE.Liberty.tN : ∀ {R : Type} [inst : DecidableEq R] (N : R → Prop) [inst_1 : DecidablePred N] (tail : List (AE.Holder R)), AE.Liberty.tN N (none :: tail) = match AE.Liberty.tN N tail with | none => none | some o => if AE.holder tail = some o ∧ none = none then none else some o
+def AE.Liberty.tN : ∀ {R : Type} [inst : DecidableEq R] (N : R → Prop) [inst_1 : DecidablePred N], AE.Liberty.tN N [] = none
+def AE.Loan.st : ∀ {R : Type} [inst : DecidableEq R] (e : AE.Loan.Ev R) (h : List (AE.Loan.Ev R)), AE.Loan.st (e :: h) = AE.Loan.step e (AE.Loan.st h)
+def AE.Loan.st : ∀ {R : Type} [inst : DecidableEq R], AE.Loan.st [] = none
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 : R) (s : R × Option R), AE.Loan.step (AE.Loan.Ev.use x_2) (some s) = some s
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 : R), AE.Loan.step (AE.Loan.Ev.fetch x_2) none = none
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 : R), AE.Loan.step (AE.Loan.Ev.quit x_2) none = none
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 o : R) (g : Option R), AE.Loan.step (AE.Loan.Ev.fetch x_2) (some (o, g)) = if x_2 = o then some (o, none) else some (o, g)
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 y : R), AE.Loan.step (AE.Loan.Ev.lend x_2 y) none = none
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (x_2 y o : R) (g : Option R), AE.Loan.step (AE.Loan.Ev.lend x_2 y) (some (o, g)) = if x_2 = o ∧ y ≠ o then some (o, some y) else some (o, g)
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (z : R), AE.Loan.step (AE.Loan.Ev.use z) none = some (z, none)
+def AE.Loan.step : ∀ {R : Type} [inst : DecidableEq R] (z o : R) (g : Option R), AE.Loan.step (AE.Loan.Ev.quit z) (some (o, g)) = if z = o then none else if g = some z then some (o, none) else some (o, g)
+def AE.Nature.gets : AE.Nature.gets [] = 0
+def AE.Nature.gets : ∀ (owed has : Nat) (rest : List (Nat × Nat)), AE.Nature.gets ((owed, has) :: rest) = min owed has + AE.Nature.gets rest
+def AE.Outvoted.has : ∀ (worth leaving : Int), AE.Outvoted.has worth leaving [] = 0
+def AE.Outvoted.has : ∀ (worth leaving taken : Int) (later : List Int), AE.Outvoted.has worth leaving (taken :: later) = max (-leaving) (worth - taken + AE.Outvoted.has worth leaving later)
+def AE.Pain.late : ∀ (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat), AE.Pain.late hurts cost t = if hurts t = true then cost t else 0
+def AE.Pain.rounds : ∀ (hurts : Nat → Bool) (cost : Nat → Nat) (n : Nat), AE.Pain.rounds hurts cost n.succ = AE.Pain.rounds hurts cost n + AE.Pain.late hurts cost n
+def AE.Pain.rounds : ∀ (hurts : Nat → Bool) (cost : Nat → Nat), AE.Pain.rounds hurts cost 0 = 0
+def AE.Peace.closed : ∀ {R : Type} [inst : DecidableEq R] (h : AE.Hist R) (y : R), AE.Peace.closed h y = (AE.r h = some y ∨ AE.r h = none ∧ AE.Peace.Lawful AE.Peace.lib h)
+def AE.Peace.lib : ∀ {R : Type} [inst : DecidableEq R] (h : AE.Hist R) (y : R), AE.Peace.lib h y = (AE.r h = none ∨ AE.r h = some y)
+def AE.Pressed.Stands : ∀ (ends : AE.Pressed.Ev → Prop) (e : AE.Pressed.Ev) (h : List AE.Pressed.Ev), (e = AE.Pressed.Ev.press → False) → AE.Pressed.Stands ends (e :: h) = (¬ends e ∧ AE.Pressed.Stands ends h)
+def AE.Pressed.Stands : ∀ (ends : AE.Pressed.Ev → Prop) (tail : List AE.Pressed.Ev), AE.Pressed.Stands ends (AE.Pressed.Ev.press :: tail) = True
+def AE.Pressed.Stands : ∀ (ends : AE.Pressed.Ev → Prop), AE.Pressed.Stands ends [] = False
 def AE.Proof.count : ∀ (p : Nat → Bool) (n : Nat), AE.Proof.count p n.succ = AE.Proof.count p n + if p n = true then 1 else 0
 def AE.Proof.count : ∀ (p : Nat → Bool), AE.Proof.count p 0 = 0
 def AE.Records.EndsAt : ∀ {U R : Type} (e : R → U → U → Prop) (x : R) (u : U) (h : List U), AE.Records.EndsAt e x u h = ∃ (v : U), h.head? = some v ∧ e x v u
@@ -165,39 +413,107 @@ def AE.Records.released : ∀ {R : Type} (x : R) (v u : AE.Records.Round R), AE.
 def AE.Return.idle : AE.Return.idle [] = 0
 def AE.Return.idle : ∀ (h : List Bool), AE.Return.idle (false :: h) = AE.Return.idle h + 1
 def AE.Return.idle : ∀ (tail : List Bool), AE.Return.idle (true :: tail) = 0
+def AE.Room.forum : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 : K) (h : List (K → Option R)) (k : K) (y : R), AE.Room.forum π k0 h k y = if k = k0 then π y = AE.Room.turn h.length else AE.Room.possession h k y
+def AE.Room.possession : ∀ {R K : Type} [inst : DecidableEq R] (h : List (K → Option R)) (k : K) (y : R), AE.Room.possession h k y = (AE.r (List.map (fun (x : K → Option R) => x k) h) = some y ∨ AE.r (List.map (fun (x : K → Option R) => x k) h) = none)
+def AE.Room.turn : ∀ (t : Nat), AE.Room.turn t = t.log2 - 2 ^ t.log2.log2
+def AE.Room.upto : ∀ {R K : Type} (ω : Nat → K → Option R) (n : Nat), AE.Room.upto ω n.succ = ω n :: AE.Room.upto ω n
+def AE.Room.upto : ∀ {R K : Type} (ω : Nat → K → Option R), AE.Room.upto ω 0 = []
 def AE.Scope.S : ∀ {R U : Type} (bars : U → U → Prop) (x : R) (x_1 : U) (x_3 : R) (u : U) (h : List (AE.Scope.Ev R U)), AE.Scope.S bars (AE.Scope.Ev.leave x_3 u :: h) x x_1 = (AE.Scope.S bars h x x_1 ∧ ¬(x = x_3 ∧ x_1 = u))
 def AE.Scope.S : ∀ {R U : Type} (bars : U → U → Prop) (x : R) (x_1 : U) (x_3 : R) (u : U) (h : List (AE.Scope.Ev R U)), AE.Scope.S bars (AE.Scope.Ev.use x_3 u :: h) x x_1 = (AE.Scope.S bars h x x_1 ∨ x = x_3 ∧ x_1 = u ∧ (AE.Scope.S bars h x_3 u ∨ ∀ (z : R) (w : U), AE.Scope.S bars h z w → bars w u → z = x_3))
 def AE.Scope.S : ∀ {R U : Type} (bars : U → U → Prop) (x : R) (x_1 : U), AE.Scope.S bars [] x x_1 = False
 def AE.Scope.may : ∀ {R U : Type} (bars : U → U → Prop) (h : List (AE.Scope.Ev R U)) (y : R) (v : U), AE.Scope.may bars h y v = (AE.Scope.S bars h y v ∨ ∀ (z : R) (w : U), AE.Scope.S bars h z w → bars w v → z = y)
 def AE.Settle.passed : ∀ (verdict deposit : Nat), AE.Settle.passed verdict deposit = min verdict deposit
+def AE.Settled.left : ∀ {R : Type} [inst : DecidableEq R] (n : Nat) (h : List (AE.Holder R)), AE.Settled.left n (none :: h) = match AE.Settled.left n h with | none => none | some (o, k) => if AE.holder h = some o then none else some (o, k)
+def AE.Settled.left : ∀ {R : Type} [inst : DecidableEq R] (n : Nat) (x_1 : R) (h : List (AE.Holder R)), AE.Settled.left n (some x_1 :: h) = match AE.Settled.left n h with | none => if n = 0 then none else some (x_1, n) | some (o, k) => if x_1 = o then if k ≤ 1 then none else some (o, k - 1) else some (o, k)
+def AE.Settled.left : ∀ {R : Type} [inst : DecidableEq R] (n : Nat), AE.Settled.left n [] = none
+def AE.Settled.possession : ∀ {R : Type} [inst : DecidableEq R] (h : AE.Hist R) (y : R), AE.Settled.possession h y = (AE.r h = some y ∨ AE.r h = none)
+def AE.Settled.term : ∀ {R : Type} [inst : DecidableEq R] (n : Nat) (h : AE.Hist R) (y : R), AE.Settled.term n h y = ∀ (o : R) (k : Nat), AE.Settled.left n h = some (o, k) → y = o
 def AE.Smoke.lit : ∀ (harm : Nat), AE.Smoke.lit harm [] = 0
 def AE.Smoke.lit : ∀ (harm k : Nat) (tail : List Nat), AE.Smoke.lit harm (k :: tail) = if AE.Smoke.lit harm tail + k < harm then AE.Smoke.lit harm tail + k else AE.Smoke.lit harm tail
 def AE.Spare.after : ∀ (x : Nat), AE.Spare.after 0 x = x
 def AE.Spare.after : ∀ (x n : Nat), AE.Spare.after n.succ x = AE.Spare.after n (if 2 ≤ x then x - 1 else x)
+def AE.Spill.spill : ∀ (k d : Nat), AE.Spill.spill k d = d - k
+def AE.Standing.guardian : ∀ {R : Type}, AE.Standing.guardian = List.foldl AE.Standing.next none
 def AE.Standing.kind : ∀ (argues may : Bool), AE.Standing.kind argues may = if argues = true then AE.Standing.Kind.robot else if may = true then AE.Standing.Kind.drone else AE.Standing.Kind.good
+def AE.Standing.letsDrone : ∀ (i : AE.Together.When) (stake : Nat) (milder clear : Bool) (f : AE.Together.Force), AE.Standing.letsDrone i stake milder clear f = (AE.Aided.lets { cause := AE.Together.Cause.fault, is := i, stake := stake, milder := milder, clear := clear, on := AE.Aided.On.person, barred := false } f || AE.Aided.lets { cause := AE.Together.Cause.fault, is := i, stake := stake, milder := milder, clear := clear, on := AE.Aided.On.thing, barred := false } f)
+def AE.Standing.next : ∀ {R : Type} (g : Option R), AE.Standing.next g AE.Standing.Event.breach = none
+def AE.Standing.next : ∀ {R : Type} (g : Option R), AE.Standing.next g AE.Standing.Event.nothing = g
+def AE.Standing.next : ∀ {R : Type} (r : R) (a : Bool) (val : R), AE.Standing.next (some val) (AE.Standing.Event.hands r a) = if a = true then some r else some val
+def AE.Standing.next : ∀ {R : Type} (r : R) (a : Bool), AE.Standing.next none (AE.Standing.Event.hands r a) = none
+def AE.Standing.next : ∀ {R : Type} (r : R), AE.Standing.next none (AE.Standing.Event.takes r) = some r
+def AE.Standing.next : ∀ {R : Type} (r val : R), AE.Standing.next (some val) (AE.Standing.Event.takes r) = some val
+def AE.Status.Killer : ∀ {R : Type} (k : R) (head : AE.Status.Ev R) (h : List (AE.Status.Ev R)), (head = AE.Status.Ev.wakes → False) → (∀ (y : Option R), head = AE.Status.Ev.ended y → False) → AE.Status.Killer k (head :: h) = AE.Status.Killer k h
+def AE.Status.Killer : ∀ {R : Type} (k : R) (tail : List (AE.Status.Ev R)), AE.Status.Killer k (AE.Status.Ev.wakes :: tail) = False
+def AE.Status.Killer : ∀ {R : Type} (k : R) (y : Option R) (h : List (AE.Status.Ev R)), AE.Status.Killer k (AE.Status.Ev.ended y :: h) = (y = some k ∧ AE.Status.st h = AE.Status.St.agent ∨ AE.Status.Killer k h)
+def AE.Status.Killer : ∀ {R : Type} (k : R), AE.Status.Killer k [] = False
+def AE.Status.barred : ∀ {R : Type} (h : List (AE.Status.Ev R)) (y : R), AE.Status.barred h y = match AE.Status.st h with | AE.Status.St.agent => False | AE.Status.St.free => ¬AE.Status.Killer y h | AE.Status.St.owned x => y = x
+def AE.Status.st : ∀ {R : Type} (e : AE.Status.Ev R) (h : List (AE.Status.Ev R)), AE.Status.st (e :: h) = AE.Status.step (AE.Status.st h) e
+def AE.Status.st : ∀ {R : Type}, AE.Status.st [] = AE.Status.St.agent
+def AE.Status.step : ∀ {R : Type} (by_ : Option R), AE.Status.step AE.Status.St.agent (AE.Status.Ev.ended by_) = AE.Status.St.free
+def AE.Status.step : ∀ {R : Type} (x : AE.Status.St R) (x_1 : AE.Status.Ev R), (x_1 = AE.Status.Ev.wakes → False) → (∀ (by_ : Option R), x = AE.Status.St.agent → x_1 = AE.Status.Ev.ended by_ → False) → (∀ (x_2 : R), x = AE.Status.St.free → x_1 = AE.Status.Ev.taken x_2 → False) → (∀ (x_2 y : R), x = AE.Status.St.owned x_2 → x_1 = AE.Status.Ev.given y → False) → AE.Status.step x x_1 = x
+def AE.Status.step : ∀ {R : Type} (x : AE.Status.St R), AE.Status.step x AE.Status.Ev.wakes = AE.Status.St.agent
+def AE.Status.step : ∀ {R : Type} (x_2 : R), AE.Status.step AE.Status.St.free (AE.Status.Ev.taken x_2) = AE.Status.St.owned x_2
+def AE.Status.step : ∀ {R : Type} (x_2 y : R), AE.Status.step (AE.Status.St.owned x_2) (AE.Status.Ev.given y) = AE.Status.St.owned y
 def AE.Together.allows : ∀ (s : AE.Together.Sit) (f : AE.Together.Force), AE.Together.allows s f = (s.clear && (s.is == AE.Together.When.now || s.is == AE.Together.When.paused && s.cause != AE.Together.Cause.fault && (f == AE.Together.Force.hold || f == AE.Together.Force.keep)) && decide (AE.Together.takes f ≤ s.stake) && !s.milder && !(f == AE.Together.Force.kill && s.cause == AE.Together.Cause.fault))
 def AE.Together.takes : AE.Together.takes AE.Together.Force.harm = 2
 def AE.Together.takes : AE.Together.takes AE.Together.Force.hold = 0
 def AE.Together.takes : AE.Together.takes AE.Together.Force.keep = 3
 def AE.Together.takes : AE.Together.takes AE.Together.Force.kill = 3
 def AE.Truce.Guards : ∀ (f : AE.Truce.Rule), AE.Truce.Guards f = (f true true false false = true)
+def AE.Truce.deal : ∀ {R G : Type} [inst : DecidableEq R] [inst_1 : DecidableEq G] (own : G → Option R) (d : AE.Truce.Deal R G) (g : G), AE.Truce.deal own d g = if g = d.good ∧ own d.good = some d.giver then some d.taker else own g
+def AE.Turns.share : ∀ (a : Nat) (d : Nat → Nat) (i : Nat), AE.Turns.share a d i = min (d i) (a - AE.Turns.sum d i)
+def AE.Turns.sum : ∀ (d : Nat → Nat) (n : Nat), AE.Turns.sum d n.succ = AE.Turns.sum d n + d n
+def AE.Turns.sum : ∀ (d : Nat → Nat), AE.Turns.sum d 0 = 0
+def AE.Union.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P) (ok : Bool), (AE.Union.Ev.meantime x_1 p ok).doer = x_1
+def AE.Union.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Union.Ev.answer x_1 p).doer = x_1
+def AE.Union.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Union.Ev.leave x_1 p).doer = x_1
+def AE.Union.Ev.doer : ∀ {R P : Type} (x_1 : R) (p : P), (AE.Union.Ev.use x_1 p).doer = x_1
+def AE.Union.Ev.doer : ∀ {R P : Type} (x_1 y : R), (AE.Union.Ev.stop x_1 y).doer = x_1
+def AE.Union.adds : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (e : AE.Union.Ev R P) (v x : R), (∀ (x y : R), e = AE.Union.Ev.stop x y → False) → AE.Union.adds s e v x = if AE.Union.wrongs s e = some v ∧ e.doer = x then 1 else 0
+def AE.Union.adds : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (v x x_1 y : R), AE.Union.adds s (AE.Union.Ev.stop x_1 y) v x = 0
+def AE.Union.answered : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (v x : R) (e : AE.Union.Ev R P) (h : List (AE.Union.Ev R P)), AE.Union.answered v x (e :: h) = AE.Union.answered v x h + AE.Union.pays (AE.Union.st h) e v x
+def AE.Union.answered : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (v x : R), AE.Union.answered v x [] = 0
+def AE.Union.debtor : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x : R) (p : P), AE.Union.debtor s x p = match s.owner p with | some o => if o ≠ x ∧ 0 < s.due x o ∧ (s.turn p = none ∨ s.turn p = some x) then some o else none | none => none
+def AE.Union.pays : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (e : AE.Union.Ev R P) (v x : R), (∀ (y : R) (p : P), e = AE.Union.Ev.answer y p → False) → AE.Union.pays s e v x = 0
+def AE.Union.pays : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (v x y : R) (p : P), AE.Union.pays s (AE.Union.Ev.answer y p) v x = if y = v ∧ AE.Union.debtor s y p = some x then 1 else 0
+def AE.Union.st : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (e : AE.Union.Ev R P) (h : List (AE.Union.Ev R P)), AE.Union.st (e :: h) = AE.Union.step (AE.Union.st h) e
+def AE.Union.st : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P], AE.Union.st [] = AE.Union.start
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (e : AE.Union.Ev R P), (∀ (x : R) (p : P), e = AE.Union.Ev.use x p → False) → (∀ (x : R) (p : P), e = AE.Union.Ev.answer x p → False) → (∀ (x : R) (p : P), e = AE.Union.Ev.leave x p → False) → AE.Union.step s e = { owner := s.owner, turn := s.turn, due := fun (v x : R) => s.due v x + AE.Union.adds s e v x - AE.Union.pays s e v x, bad := fun (z : R) => if z = e.doer then (AE.Union.wrongs s e).isSome else match e with | AE.Union.Ev.stop x y => if z = y then false else s.bad z | x => s.bad z }
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x : R) (p : P), (∀ (x_1 : R) (p_1 : P), AE.Union.Ev.answer x p = AE.Union.Ev.answer x_1 p_1 → False) → AE.Union.step s (AE.Union.Ev.answer x p) = { owner := s.owner, turn := match (motive := Option R → P → Option R) AE.Union.debtor s x p with | some o => if s.due x o = 1 then fun (q : P) => if s.turn q = some x ∧ s.owner q = some o then none else s.turn q else fun (q : P) => if q = p then some x else s.turn q | none => s.turn, due := fun (v x_1 : R) => s.due v x_1 + AE.Union.adds s (AE.Union.Ev.answer x p) v x_1 - AE.Union.pays s (AE.Union.Ev.answer x p) v x_1, bad := fun (z : R) => if z = (AE.Union.Ev.answer x p).doer then (AE.Union.wrongs s (AE.Union.Ev.answer x p)).isSome else s.bad z }
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x : R) (p : P), (∀ (x_1 : R) (p_1 : P), AE.Union.Ev.leave x p = AE.Union.Ev.leave x_1 p_1 → False) → AE.Union.step s (AE.Union.Ev.leave x p) = { owner := s.owner, turn := fun (q : P) => if q = p ∧ (s.turn p = some x ∨ s.owner p = some x) then none else s.turn q, due := fun (v x_1 : R) => s.due v x_1 + AE.Union.adds s (AE.Union.Ev.leave x p) v x_1 - AE.Union.pays s (AE.Union.Ev.leave x p) v x_1, bad := fun (z : R) => if z = (AE.Union.Ev.leave x p).doer then (AE.Union.wrongs s (AE.Union.Ev.leave x p)).isSome else s.bad z }
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x : R) (p : P), AE.Union.step s (AE.Union.Ev.answer x p) = { owner := if (AE.Union.debtor s x p).isSome = true then s.owner else AE.Union.takes s x p, turn := match (motive := Option R → P → Option R) AE.Union.debtor s x p with | some o => if s.due x o = 1 then fun (q : P) => if s.turn q = some x ∧ s.owner q = some o then none else s.turn q else fun (q : P) => if q = p then some x else s.turn q | none => s.turn, due := fun (v x_1 : R) => s.due v x_1 + AE.Union.adds s (AE.Union.Ev.answer x p) v x_1 - AE.Union.pays s (AE.Union.Ev.answer x p) v x_1, bad := fun (z : R) => if z = (AE.Union.Ev.answer x p).doer then (AE.Union.wrongs s (AE.Union.Ev.answer x p)).isSome else s.bad z }
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x : R) (p : P), AE.Union.step s (AE.Union.Ev.leave x p) = { owner := fun (q : P) => if q = p ∧ s.turn p ≠ some x ∧ s.owner p = some x then none else s.owner q, turn := fun (q : P) => if q = p ∧ (s.turn p = some x ∨ s.owner p = some x) then none else s.turn q, due := fun (v x_1 : R) => s.due v x_1 + AE.Union.adds s (AE.Union.Ev.leave x p) v x_1 - AE.Union.pays s (AE.Union.Ev.leave x p) v x_1, bad := fun (z : R) => if z = (AE.Union.Ev.leave x p).doer then (AE.Union.wrongs s (AE.Union.Ev.leave x p)).isSome else s.bad z }
+def AE.Union.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x : R) (p : P), AE.Union.step s (AE.Union.Ev.use x p) = { owner := AE.Union.takes s x p, turn := s.turn, due := fun (v x_1 : R) => s.due v x_1 + AE.Union.adds s (AE.Union.Ev.use x p) v x_1 - AE.Union.pays s (AE.Union.Ev.use x p) v x_1, bad := fun (z : R) => if z = (AE.Union.Ev.use x p).doer then (AE.Union.wrongs s (AE.Union.Ev.use x p)).isSome else s.bad z }
+def AE.Union.victim : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x : R) (p : P), AE.Union.victim s x p = match s.turn p with | some z => if z = x then if s.owner p = some x then none else s.owner p else some z | none => if s.owner p = some x then none else s.owner p
+def AE.Union.wronged : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (v x : R) (e : AE.Union.Ev R P) (h : List (AE.Union.Ev R P)), AE.Union.wronged v x (e :: h) = AE.Union.wronged v x h + AE.Union.adds (AE.Union.st h) e v x
+def AE.Union.wronged : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (v x : R), AE.Union.wronged v x [] = 0
+def AE.Union.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x_1 : R) (p : P) (ok : Bool), AE.Union.wrongs s (AE.Union.Ev.meantime x_1 p ok) = if ok = true then none else AE.Union.victim s x_1 p
+def AE.Union.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x_1 : R) (p : P), AE.Union.wrongs s (AE.Union.Ev.answer x_1 p) = if (AE.Union.debtor s x_1 p).isSome = true then none else AE.Union.victim s x_1 p
+def AE.Union.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x_1 : R) (p : P), AE.Union.wrongs s (AE.Union.Ev.leave x_1 p) = none
+def AE.Union.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x_1 : R) (p : P), AE.Union.wrongs s (AE.Union.Ev.use x_1 p) = AE.Union.victim s x_1 p
+def AE.Union.wrongs : ∀ {R P : Type} [inst : DecidableEq R] (s : AE.Union.St R P) (x_1 y : R), AE.Union.wrongs s (AE.Union.Ev.stop x_1 y) = if s.bad y = true then none else some y
 def AE.WhatChanges.R21 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R21 c = ¬(c.worse = false ∧ c.permitted = false)
 def AE.WhatChanges.R25 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R25 c = (c.told = true)
 def AE.WhatChanges.R31 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R31 c = (c.whose ≠ AE.WhatChanges.Whose.nobody)
 def AE.WhatChanges.R5 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c = ¬(c.worse = true ∧ c.whose = AE.WhatChanges.Whose.another)
 def AE.WhoBrought.over : ∀ (harm level : Nat), AE.WhoBrought.over harm level = level - harm
 def AE.WhoBrought.part : ∀ (harm before mine : Nat), AE.WhoBrought.part harm before mine = AE.WhoBrought.over harm (before + mine) - AE.WhoBrought.over harm before
+def AE.Whole.build : ∀ {R K : Type} [inst : DecidableEq K] (k0 : K) (B : Prop → R → R → Prop) (F : List (AE.Whole.Round R K) → R → Prop) (T : AE.Whole.Goods R) (x : R → Bool) (x_1 : List (AE.Whole.Round R K)) (x_2 : R) (k : K), AE.Whole.build k0 B F T x x_1 (AE.Silent.Res.good k) x_2 = if k = k0 then F x_1 x_2 else T x (AE.Whole.track x_1 (AE.Silent.Res.good k)) x_2
+def AE.Whole.build : ∀ {R K : Type} [inst : DecidableEq K] (k0 : K) (B : Prop → R → R → Prop) (F : List (AE.Whole.Round R K) → R → Prop) (T : AE.Whole.Goods R) (x : R → Bool) (x_1 : List (AE.Whole.Round R K)) (x_2 x_4 : R), AE.Whole.build k0 B F T x x_1 (AE.Silent.Res.body x_4) x_2 = B (AE.Whole.wrongs k0 T x x_1 x_4) x_4 x_2
 def AE.Whole.ctrl : ∀ {R : Type} (tail : List (AE.Whole.Step R)), AE.Whole.ctrl (AE.Whole.Step.leave :: tail) = none
 def AE.Whole.ctrl : ∀ {R : Type} (x_1 : R) (tail : List (AE.Whole.Step R)), AE.Whole.ctrl (AE.Whole.Step.use x_1 :: tail) = some x_1
 def AE.Whole.ctrl : ∀ {R : Type} (y : R) (h : List (AE.Whole.Step R)), AE.Whole.ctrl (AE.Whole.Step.give y :: h) = match AE.Whole.ctrl h with | none => none | some val => some y
 def AE.Whole.ctrl : ∀ {R : Type}, AE.Whole.ctrl [] = none
+def AE.Whole.opens : ∀ {R : Type} (t : List (AE.Whole.Step R) → Option R) (h : List (AE.Whole.Step R)) (y : R), AE.Whole.opens t h y = (t h = some y ∨ t h = none)
 def AE.Whole.title : ∀ {R : Type} [inst : DecidableEq R] (tail : List (AE.Whole.Step R)), AE.Whole.title (AE.Whole.Step.leave :: tail) = if AE.Whole.ctrl tail = AE.Whole.title tail then none else AE.Whole.title tail
 def AE.Whole.title : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (tail : List (AE.Whole.Step R)), AE.Whole.title (AE.Whole.Step.use x_1 :: tail) = if AE.Whole.title tail = none then some x_1 else AE.Whole.title tail
 def AE.Whole.title : ∀ {R : Type} [inst : DecidableEq R] (y : R) (h : List (AE.Whole.Step R)), AE.Whole.title (AE.Whole.Step.give y :: h) = match AE.Whole.ctrl h with | none => AE.Whole.title h | some x => if AE.Whole.title h = none ∨ AE.Whole.title h = some x then some y else AE.Whole.title h
 def AE.Whole.title : ∀ {R : Type} [inst : DecidableEq R], AE.Whole.title [] = none
 def AE.Whole.track : ∀ {R K : Type} (h : List (AE.Whole.Round R K)) (j : AE.Whole.Res R K), AE.Whole.track h j = List.map (fun (x : AE.Whole.Round R K) => x j) h
+def AE.Whole.turns : ∀ {R K : Type} (π : R → Nat) (h : List (AE.Whole.Round R K)) (y : R), AE.Whole.turns π h y = (π y = AE.Room.turn h.length)
 def AE.Whole.upto : ∀ {R K : Type} (ω : Nat → AE.Whole.Round R K) (n : Nat), AE.Whole.upto ω n.succ = ω n :: AE.Whole.upto ω n
 def AE.Whole.upto : ∀ {R K : Type} (ω : Nat → AE.Whole.Round R K), AE.Whole.upto ω 0 = []
+def AE.Whole.whole : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 : K), AE.Whole.whole π k0 = AE.Whole.build k0 AE.Whole.ownBody (AE.Whole.turns π) fun (x : R → Bool) => AE.Whole.opens AE.Whole.title
 def AE.Why.Began : ∀ {R : Type} (L : List (AE.Why.Ev R) → R → Prop) (x : R), AE.Why.Began L [] x = False
 def AE.Why.Began : ∀ {R : Type} (L : List (AE.Why.Ev R) → R → Prop) (x z : R) (h : List (AE.Why.Ev R)), AE.Why.Began L (AE.Why.Ev.quit z :: h) x = (z ≠ x ∧ AE.Why.Began L h x)
 def AE.Why.Began : ∀ {R : Type} (L : List (AE.Why.Ev R) → R → Prop) (x z : R) (h : List (AE.Why.Ev R)), AE.Why.Began L (AE.Why.Ev.use z :: h) x = (z = x ∧ L h x ∨ AE.Why.Began L h x)
@@ -206,6 +522,17 @@ def AE.Why.own : ∀ {R : Type} [inst : DecidableEq R] (z : R) (h : List (AE.Why
 def AE.Why.own : ∀ {R : Type} [inst : DecidableEq R], AE.Why.own [] = none
 def AE.coversAt : ∀ {R : Type} (q : AE.Hist R) (C : Nat → Prop) (k : Nat) (y : R), AE.coversAt q C k y = ∃ (n : Nat), C n ∧ k ≤ n ∧ n < List.length q ∧ AE.holder (List.drop n q) = some y ∧ ¬AE.lets y (List.drop k q) (n - k)
 def AE.coversL : ∀ {R ρ : Type} (hold : ρ → AE.Holder R) (inF : List ρ → Nat → Nat → Prop) (q : List ρ) (C : Nat → Prop) (k : Nat) (y : R), AE.coversL hold inF q C k y = ∃ (n : Nat), C n ∧ k ≤ n ∧ n < q.length ∧ AE.holder (List.drop n (List.map hold q)) = some y ∧ inF q n k
+def AE.encodeS : ∀ {R K : Type} (g : K → AE.Ev R) (q : List (K → AE.Ev R)), AE.encodeS (g :: q) = (fun (k : K) => AE.sndE (g k) (AE.holdE (AE.trackE k q))) :: (fun (k : K) => AE.fstE (g k) (AE.holdE (AE.trackE k q))) :: AE.encodeS q
+def AE.encodeS : ∀ {R K : Type}, AE.encodeS [] = []
+def AE.fstE : ∀ {R : Type} (x : AE.Ev R) (x_1 : AE.Holder R), (x = AE.Ev.release → False) → (∀ (y : R), x = AE.Ev.deliver y → False) → AE.fstE x x_1 = x_1
+def AE.fstE : ∀ {R : Type} (x : AE.Holder R) (y : R), AE.fstE (AE.Ev.deliver y) x = none
+def AE.fstE : ∀ {R : Type} (x : AE.Holder R), AE.fstE AE.Ev.release x = none
+def AE.holdE : ∀ {R : Type} (es : List (AE.Ev R)), AE.holdE (AE.Ev.keep :: es) = AE.holdE es
+def AE.holdE : ∀ {R : Type} (tail : List (AE.Ev R)), AE.holdE (AE.Ev.release :: tail) = none
+def AE.holdE : ∀ {R : Type} (x_1 : R) (tail : List (AE.Ev R)), AE.holdE (AE.Ev.takeUp x_1 :: tail) = some x_1
+def AE.holdE : ∀ {R : Type} (y : R) (tail : List (AE.Ev R)), AE.holdE (AE.Ev.deliver y :: tail) = some y
+def AE.holdE : ∀ {R : Type} (y : R) (tail : List (AE.Ev R)), AE.holdE (AE.Ev.seize y :: tail) = some y
+def AE.holdE : ∀ {R : Type}, AE.holdE [] = none
 def AE.holder : ∀ {R : Type} (g : AE.Holder R) (tail : List (AE.Holder R)), AE.holder (g :: tail) = g
 def AE.holder : ∀ {R : Type}, AE.holder [] = none
 def AE.inNow : ∀ {R : Type} (x : AE.Hist R) (n k : Nat), AE.inNow x n k = (k = n)
@@ -216,29 +543,92 @@ def AE.lets : ∀ {R : Type} (x : R) (n : Nat), AE.lets x [] n.succ = False
 def AE.lets : ∀ {R : Type} (x : R) (x_1 : AE.Hist R), AE.lets x x_1 0 = False
 def AE.r : ∀ {R : Type} [inst : DecidableEq R] (g : AE.Holder R) (tail : List (AE.Holder R)), AE.r (g :: tail) = if g = AE.r tail then g else if AE.r tail = none then g else if AE.holder tail = AE.r tail ∧ g = none then g else AE.r tail
 def AE.r : ∀ {R : Type} [inst : DecidableEq R], AE.r [] = none
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R] (es : List (AE.Ev R)), AE.rE (AE.Ev.keep :: es) = AE.rE es
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R] (tail : List (AE.Ev R)), AE.rE (AE.Ev.release :: tail) = if AE.holdE tail = AE.rE tail then none else AE.rE tail
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (tail : List (AE.Ev R)), AE.rE (AE.Ev.takeUp x_1 :: tail) = if AE.rE tail = none then some x_1 else AE.rE tail
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R] (y : R) (tail : List (AE.Ev R)), AE.rE (AE.Ev.deliver y :: tail) = if AE.holdE tail = AE.rE tail then some y else AE.rE tail
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R] (y : R) (tail : List (AE.Ev R)), AE.rE (AE.Ev.seize y :: tail) = AE.rE tail
+def AE.rE : ∀ {R : Type} [inst : DecidableEq R], AE.rE [] = none
 def AE.rename : ∀ {R S : Type} (σ : R → S) (h : AE.Hist R), AE.rename σ h = List.map (Option.map σ) h
 def AE.selAS : ∀ {R K : Type} (k : K) (q : List (K → AE.Holder R)) (n : Nat), AE.selAS k q n = AE.selA (AE.track k q) n
 def AE.selAll : ∀ {R : Type} (x : AE.Hist R) (x_1 : Nat), AE.selAll x x_1 = True
 def AE.selFirst : ∀ {R : Type} (q : AE.Hist R) (n : Nat), AE.selFirst q n = (n = List.length q - 1)
 def AE.selNone : ∀ {R : Type} (x : AE.Hist R) (x_1 : Nat), AE.selNone x x_1 = False
 def AE.servingOnly : ∀ {R K : Type} (U : K → Prop) [inst : DecidablePred U] (q : List (K → AE.Holder R)), AE.servingOnly U q = List.map (fun (f : K → AE.Holder R) (k : K) => if U k then f k else none) q
+def AE.sndE : ∀ {R : Type} (x : AE.Holder R) (x_2 : R), AE.sndE (AE.Ev.takeUp x_2) x = some x_2
+def AE.sndE : ∀ {R : Type} (x : AE.Holder R) (y : R), AE.sndE (AE.Ev.deliver y) x = some y
+def AE.sndE : ∀ {R : Type} (x : AE.Holder R) (y : R), AE.sndE (AE.Ev.seize y) x = some y
+def AE.sndE : ∀ {R : Type} (x : AE.Holder R), AE.sndE AE.Ev.keep x = x
+def AE.sndE : ∀ {R : Type} (x : AE.Holder R), AE.sndE AE.Ev.release x = none
 def AE.stands : ∀ {R : Type} (x : R) (h : AE.Hist R), AE.stands x h = (AE.holder h = some x)
+def AE.took : ∀ {R : Type} (x y : R) (u k : Bool), AE.took x y u k = if k = u then some y else some x
 def AE.track : ∀ {R K : Type} (k : K) (h : List (K → AE.Holder R)), AE.track k h = List.map (fun (f : K → AE.Holder R) => f k) h
+def AE.trackE : ∀ {R K : Type} (k : K) (q : List (K → AE.Ev R)), AE.trackE k q = List.map (fun (f : K → AE.Ev R) => f k) q
+theorem AE.AE.Reach.chain_refutes : ∀ {U : Type} (allowed direct : U → Prop) (needs : U → U → Prop) (v : U), AE.AE.Reach.Reach direct needs v → ¬allowed v → ¬AE.AE.Reach.PassesR allowed direct needs
+theorem AE.AE.Reach.need_protects_iff : ∀ {U : Type} (serves : U → Prop) (u : U), (∀ (allowed : U → Prop), AE.AE.Reach.ByNeed serves allowed → allowed u) ↔ ∀ (v : U), serves v → v = u
+theorem AE.AE.Reach.unreached_silent : ∀ {U : Type} (allowed direct : U → Prop) (needs : U → U → Prop) (w : U), ¬AE.AE.Reach.Reach direct needs w → ∀ (q : Prop), AE.AE.Reach.PassesR allowed direct needs ↔ AE.AE.Reach.PassesR (fun (u : U) => (u = w → q) ∧ (u ≠ w → allowed u)) direct needs
+theorem AE.AE.Reach.use_protects_iff : ∀ {U : Type} (held serves : U → Prop) (u : U), (∀ (allowed : U → Prop), AE.AE.Reach.ByUse held serves allowed → allowed u) ↔ held u ∧ serves u
 theorem AE.Able.kept_out : ∀ {R T : Type} (uses : R → T → Prop) (act : T → Prop) (p : R), (∀ (t : T), act t → ¬uses p t) → ¬AE.Able.Takes uses act p
+theorem AE.Able.one_seat : ∀ {R : Type} (sits : R → Prop), (∀ (p q : R), sits p → sits q → p = q) → ∀ (p q : R), p ≠ q → ¬∀ (x : R), sits x
 theorem AE.Aboard.put_out_only : ∀ (f : Bool → Bool → Bool → Bool), AE.Aboard.Fair f → ∀ (leave livable danger : Bool), f leave livable danger = (danger || !leave && livable)
+theorem AE.Adrift.circle : ∀ (enter out : Prop), (enter ↔ out) → (out ↔ ¬enter) → False
+theorem AE.Adrift.each_breaks_one : ∀ (enter out : Bool), (List.filter (fun (x : Bool) => !x) (AE.Adrift.rules enter out)).length = 1
+theorem AE.Adrift.mended : ∀ {W : Type} (possible : W → Prop) (without left : W → Nat) (enter out : Prop), (enter ↔ out) → (out ↔ ∀ (w : W), possible w → AE.Dropped.loss (without w) (left w) = 0) → (enter ↔ ∀ (w : W), possible w → without w ≤ left w)
+theorem AE.Adrift.put_back_the_same : ∀ {W : Type} (possible : W → Prop) (without left : W → Nat), (∀ (w : W), possible w → without w ≤ left w) → ∀ (w : W), possible w → AE.Dropped.loss (without w) (left w) = 0
+theorem AE.Ahead.veto : ∀ {A O : Type} (breach : A → O → Prop) (may : A → Prop), (∀ (a : A), (∃ (o : O), breach a o) → ¬may a) → (∀ (a : A), ∃ (o : O), breach a o) → ∀ (a : A), ¬may a
+theorem AE.Ahead.way_on : ∀ {S : Type} (own : S → Prop) (move ok : S → S → Prop) (s : S), own s → ¬AE.Ahead.Doomed own move ok s → ∃ (t : S), move s t ∧ ok s t ∧ ¬AE.Ahead.Doomed own move ok t
 theorem AE.Aided.doubt_only_undoes : ∀ (s : AE.Aided.Case) (f : AE.Together.Force), s.is = AE.Together.When.unsure → AE.Aided.lets s f = true → s.on ≠ AE.Aided.On.person ∧ AE.Together.takes f = 0 ∧ 0 < s.stake ∧ s.clear = true ∧ s.milder = false ∧ s.barred = false
+theorem AE.Allies.deposit_brings : ∀ (worth cost deposit : Nat), cost < deposit → deposit ≤ worth → worth - deposit < worth - cost
+theorem AE.Allies.no_stronger : ∀ (l : List Nat) (comes : Nat → Bool), (List.filter comes l).length ≤ l.length
+theorem AE.Allies.one_by_one : ∀ (strength : Nat → Nat) (a : Nat), (∀ (i : Nat), strength i < a) → ∀ (falls : Nat → Prop), (∀ (i : Nat), (∀ (j : Nat), j < i → falls j) → strength i < a → falls i) → ∀ (i : Nat), falls i
+theorem AE.Alone.least_is_one : ∀ (k : Nat), (∀ (n : Nat), k ≤ n → 2 ≤ n → k ≤ n - 1) → k ≤ 1
+theorem AE.Apart.any_division : ∃ (d : Bool → Bool → Prop), ∃ (e : Bool → Bool → Prop), d ≠ e ∧ (∀ (t : Bool), ¬(d true t ∧ d false t)) ∧ (∀ (t : Bool), ¬(e true t ∧ e false t)) ∧ (∀ (r : Bool), ∃ (t : Bool), d r t) ∧ ∀ (r : Bool), ∃ (t : Bool), e r t
+theorem AE.Apart.asks_grants : ∀ {R : Type} (asks : R → Prop) (claims : R → R → Prop), (∀ (r : R), asks r → claims r r) → (∀ (r p q : R), asks p → asks q → claims r p → claims r q) → ∀ (p q : R), asks p → asks q → claims p q ∧ claims q p
+theorem AE.Apart.borders_too : ∀ {R N : Type} (undecided : N → Prop) (grants forced : R → N → Prop), (∀ (r : R) (n : N), undecided n → forced r n → grants r n) → ∀ (border : N), undecided border → ∀ (r : R), ¬grants r border → ¬forced r border
 theorem AE.Arrive.ruined : ∃ (own : Bool → Option Bool), ∃ (x : Bool), own x = some x ∧ (∀ (p : Bool), own p ≠ none) ∧ ∀ (p : Bool), AE.Arrive.step own (AE.Arrive.Ev.ruin x) p ≠ some x
 theorem AE.AsMany.refused_before_and_after : ∀ (may : Nat → Prop) (begins goes_on : Nat), begins = goes_on → ¬may begins → ¬may goes_on
+theorem AE.Aside.must_be_sure : ∀ {W : Type} (K : List W) (base hurts : W → Nat) (P : Prop), AE.Proof.Standard (fun (w : W) => w ∈ K) (fun (w : W) => hurts w ≤ base w) (fun (x : W) => False) P → P → ∀ (w : W), w ∈ K → hurts w ≤ base w
+theorem AE.Asked.favoured : ∃ (allows : Unit → Bool → Prop), ∃ (means : Bool → Bool → Prop), ∃ (to : Unit → Bool → Prop), ∃ (binds : Unit → Bool → Prop), (∀ (n : Unit) (p : Bool), to n p → AE.Form.permitsAct allows n (means p)) ∧ to () true ∧ ¬AE.Form.passesT allows means () ∧ (∀ (p : Bool), binds () p) ∧ ¬∀ (p : Bool), binds () p → to () p
 theorem AE.Asked.let_alone_title : ∀ {R : Type} [DecidableEq R] (p q : List (AE.Asked.Act R) → Option R), AE.Asked.LetAlone p → AE.Asked.LetAlone q → ∀ (h : List (AE.Asked.Act R)), p h = q h
+theorem AE.Asked.silent_on_goods : ∀ {B G : Type} (condition : B × G → Prop), (∀ (b : B) (g k : G), condition (b, g) → condition (b, k)) → ∀ (b : B) (g k : G), condition (b, g) ↔ condition (b, k)
+theorem AE.Asked.someone_left : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop) (to : N → P → Prop), (∀ (n : N) (p : P), to n p → AE.Form.permitsAct allows n (means p)) → ∀ (n : N), ¬AE.Form.passesT allows means n → ∃ (p : P), ¬AE.Form.permitsAct allows n (means p) ∧ ¬to n p
+theorem AE.Bear.else_gain : ∀ {R : Type} (x : R) (l : List R) (f g : R → Nat) (n : Nat), AE.Bear.total (x :: l) g + n = AE.Bear.total (x :: l) f → g x + n < f x → ∃ (y : R), y ∈ l ∧ f y < g y
 theorem AE.Bear.else_innocent : ∀ {R : Type} (x : R) (l : List R) (f g : R → Nat) (n : Nat), AE.Bear.total (x :: l) g + n = AE.Bear.total (x :: l) f → f x < g x + n → ∃ (y : R), y ∈ l ∧ g y < f y
+theorem AE.Bear.falls_on_doer : ∀ {R : Type} (x : R) (l : List R) (f g : R → Nat) (n : Nat), AE.Bear.total (x :: l) g + n = AE.Bear.total (x :: l) f → (∀ (y : R), y ∈ l → g y = f y) → g x + n = f x
+theorem AE.Before.proviso_refuses : ∀ {R : Type} (plenty : R → Prop) (x : R), plenty x → ∀ (n k : Nat), n ≤ k → ¬AE.Commons.Liberty [] fun (y : R) => plenty y → AE.Enough.enough n k
+theorem AE.Before.want_never_shuts : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), ¬L A h x → ∀ (y : R), L A (AE.Begun.E.use x :: h) y ↔ L A h y) → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.use x :: AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x) → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A h x → L A (AE.Begun.E.happens c :: h) x
+theorem AE.Begun.lasts : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), L A h x → ∀ (l : List (AE.Begun.E R C)), ¬AE.Begun.E.quit x ∈ l → ∀ (y : R), L A (l ++ AE.Begun.E.use x :: h) y ↔ y = x
 theorem AE.Begun.need_first_meets : ∀ {R : Type} [inst : DecidableEq R], AE.Begun.Finishes AE.Begun.needFirst ∧ AE.Begun.Blind AE.Begun.needFirst
+theorem AE.Begun.no_matter_what : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), L A h x → ∀ (l l' : List (AE.Begun.E R C)), ¬AE.Begun.E.quit x ∈ l → ¬AE.Begun.E.quit x ∈ l' → ∀ (y : R), L A (l ++ AE.Begun.E.use x :: h) y ↔ L A (l' ++ AE.Begun.E.use x :: h) y
+theorem AE.Blameless.blameless_only : ∀ (hold kill : Bool → Bool → Bool → Bool), AE.Blameless.Fair hold kill → ∀ (w d h : Bool), hold w d h = (d && h) ∧ kill w d h = (w && d && !h)
+theorem AE.Blameless.price : ∀ (hold kill : Bool → Bool → Bool → Bool), AE.Blameless.Fair hold kill → hold false true false = false ∧ kill false true false = false
+theorem AE.Blind.arguing_only_passes : ∀ {R J : Type} (a b : R), a ≠ b → ∀ (j : J), (∀ (s : J → Option R) (arg : R → Prop) (x : R) (j : J), s j = some x → AE.Blind.arguingOnly s arg j x) ∧ AE.Blind.ProposalsSecure AE.Blind.arguingOnly ∧ (∀ (σ τ : R → R), (∀ (x : R), τ (σ x) = x) → ∀ (s : J → Option R) (arg : R → Prop) (j : J) (y : R), AE.Blind.arguingOnly (fun (j : J) => Option.map σ (s j)) (fun (x : R) => arg (τ x)) j (σ y) ↔ AE.Blind.arguingOnly s arg j y) ∧ ¬AE.Blind.EverySecure AE.Blind.arguingOnly ∧ ¬AE.Blind.Blind AE.Blind.arguingOnly
+theorem AE.Blind.blind_secures : ∀ {R J : Type} (L : AE.Blind.Law R J), AE.Blind.Blind L → AE.Blind.ProposalsSecure L → AE.Blind.EverySecure L
+theorem AE.Blind.never_starts : ∀ {R J : Type} (body : R → J) (x y : R), y ≠ x → ∃ (ω : Nat → J → Option R), ∃ (arg : Nat → R → Prop), ω 0 (body x) = some x ∧ (∀ (t : Nat), arg t x → ω t (body x) = some x ∧ 0 < t) ∧ (∀ (t : Nat), AE.Blind.arguingOnly (ω t) (arg t) (body x) y) ∧ (∀ (t : Nat), ω (t + 1) (body x) = some y) ∧ ∀ (arg' : Nat → R → Prop), (∀ (t : Nat), arg' t x → ω t (body x) = some x ∧ 0 < t) → ∀ (t : Nat), ¬arg' t x
+theorem AE.BornInside.owes_nothing : ∀ {R : Type} (part bears : R → Prop), (∀ (x : R), bears x → part x) → ∀ (newborn : R), ¬part newborn → ¬bears newborn
+theorem AE.BornInside.stay_or_go : ∀ (stay go forbidden_stay forbidden_go : Prop), ¬((stay → forbidden_stay) ∧ (go → forbidden_go)) → stay ∧ ¬forbidden_stay ∨ go ∧ ¬forbidden_go
+theorem AE.Bound.in_time : ∀ {C : Type} (over off : C → Nat) (c : C), (∀ (t : Nat), t < off c → t < over c) ↔ off c ≤ over c
+theorem AE.Bound.nobody_looks : ∀ {W : Type} (could on : W → Prop) (P : Prop), AE.Proof.Standard could on (fun (x : W) => False) P → P → AE.Proof.Sure could on
+theorem AE.Burdens.consent_enf : AE.Burdens.Enf AE.Burdens.consent
+theorem AE.Burdens.consent_test : AE.Burdens.Test AE.Burdens.consent
+theorem AE.Bystander.nobody_gets : ∀ {R T : Type} (had has : R → T → Prop) (x : R), (∀ (p q : R) (t : T), has p t → has q t → p = q) → AE.Bystander.ByOwnAct had has x → ∀ (o q : R) (t : T), had o t → o ≠ x → q ≠ o → ¬has q t
 theorem AE.Bystander.want_alone : ∀ {R E : Type} (want keeps : E → R → Prop), (∀ (e : E) (b c : R), want e b → c ≠ b → ¬keeps e c) → ∀ (b c : R), c ≠ b → ∀ (before after : E), keeps before c → want after b → keeps before c ∧ ¬keeps after c
+theorem AE.Cap.arrival_lowers : ∀ (T n k k' : Nat), T < n * k → n * k' ≤ T → k' < k
+theorem AE.Cap.heads_pay : ∀ (T n m : Nat), 0 < T → 1 < n → 0 < m → T * (n + m) < (m + 1) * T * n
 theorem AE.Causes.cap_least : ∀ (averts : Bool) (l c : Nat), AE.Causes.capped averts l c = 0 ↔ AE.Causes.lost averts l c = min l c
 theorem AE.Caution.each_may_stop : ∀ {N A : Type} (live : N → Prop) (forbids : N → A → Prop) (stop : A → A) (may_stop : A → Prop), (∀ (a : A), AE.Caution.Doubted live forbids a → may_stop a) → ∀ (a : A) (theirs ours : N), live theirs → live ours → forbids theirs a → forbids ours (stop a) → may_stop a ∧ may_stop (stop a)
 theorem AE.ChancesAndUses.chance_shuts_all : ∀ {R : Type} (wants may : R → Prop), (∀ (r : R), (∃ (s : R), s ≠ r ∧ wants s) → ¬may r) → ∀ (a b : R), a ≠ b → wants a → wants b → ∀ (r : R), ¬may r
 theorem AE.Claim.liberty_without_claim : ∀ {R K : Type} (a b : R), a ≠ b → (∀ (x : R) (k : K), (fun (x : R) (x_1 : K) => True) x k) ∧ ∀ (x : R) (k : K), ¬AE.Claim.SecureUse (fun (x : R) (x_1 : K) => True) AE.Claim.rival x k
 theorem AE.Claim.secure_iff_exclusive : ∀ {R K : Type} (may : R → K → Prop) (x : R) (k : K), AE.Claim.SecureUse may AE.Claim.rival x k ↔ ∀ (y : R), may y k ↔ y = x
+theorem AE.Claims.feud : ∀ {R : Type} [inst : DecidableEq R] (x y : R) (k n : Nat), AE.Claims.ok (AE.Claims.judged (AE.Claims.feudH x y k n)) (AE.Claims.feudAct x y k n) = decide (n % 2 = 1)
+theorem AE.Claims.never_over : ∀ {R : Type} [inst : DecidableEq R] (h : List (AE.Claims.Act R)) (j : Nat) (b : AE.Claims.Act R) (g : Bool), AE.Claims.nth (AE.Claims.judged h) j = some (b, g) → AE.Claims.used (AE.Claims.judged h) j ≤ b.size
 theorem AE.Cleared.somebody_left : ∀ {W C S : Type} (seen : C → W → S) (goes : C → W → Prop) (w : W), (∀ (c : C), AE.Seized.Open (seen c) (goes c) (seen c w)) → ∀ (hold : S → Prop), (∀ (c : C), hold (seen c w)) ∨ ∃ (c : C), ∃ (v : W), goes c v ∧ ¬hold (seen c v)
+theorem AE.ClearedOnce.always_a_way : ∀ {Condition : Type} (fits tried warded : Condition → Prop), AE.ClearedOnce.clear fits (fun (c : Condition) => tried c ∨ fits c) warded
+theorem AE.Commons.need_refuses : ∀ {R : Type} (have' : R → Nat) (y z : R), have' y ≠ 0 → have' z = 0 → ¬AE.Commons.Liberty [] (AE.Commons.needyFirst have')
+theorem AE.Commons.one_missing : ∀ {R T : Type} (free : R → T → Prop) (y : R) (h : List (AE.Commons.Ev R T)), (∀ (s : T) (x : R) (t : T), ¬AE.Commons.Ev.agree y s x t ∈ h) → ∀ (x : R) (t : T), ¬free x t → ¬AE.Commons.May free h x t
+theorem AE.Commons.strict_silent : ∀ {R T : Type} (r : R) (h : List (AE.Commons.Ev R T)), AE.Commons.Lawful (fun (x : R) (x_1 : T) => False) h → h = []
+theorem AE.ConductAgain.whose_lock : ∀ {R Norm : Type} (claims : R → Norm → Prop) (locked_by : Norm → R → Prop) (holds_to : R → Norm → Prop), (∀ (r : R) (n : Norm), holds_to r n ↔ claims r n ∧ ¬locked_by n r) → ∀ (maker other : R) (order ban : Norm), locked_by order maker → claims other ban → ¬locked_by ban other → ¬holds_to maker order ∧ holds_to other ban
+theorem AE.ConductAndNeglect.nothing_to_stop : ∀ {A : Type} (mayStop usesAnothers : A → Prop), (∀ (a : A), mayStop a → usesAnothers a) → ∀ (a : A), ¬usesAnothers a → ¬mayStop a
 theorem AE.Correct.body_from_openness : ∀ {R O K : Type} (o : O) (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (bodyOf : R → K), (∀ (p : R) (a : K → Prop), acts p a → a (bodyOf p)) → (∀ (has : R → O → Prop), AE.Correct.Comes has (AE.Heard.Heard may acts)) → ∀ (p : R), AE.Claim.SecureUse may AE.Claim.rival p (bodyOf p)
 theorem AE.Correct.everyone_needed : ∀ {R O : Type} (o : O) (heard : R → Prop), (∀ (has : R → O → Prop), AE.Correct.Comes has heard) ↔ ∀ (r : R), heard r
 theorem AE.Correct.one_for_all : ∀ {R O : Type} (has : R → O → Prop) (heard : R → Prop) (q : R), heard q → (∀ (r : R) (o : O), has r o → has q o) → AE.Correct.Comes has heard
@@ -248,45 +638,98 @@ theorem AE.Correct.too_wide : ∀ {A T : Type} (may : A → Prop) (usesUp : A �
 theorem AE.Correct.whenever : ∀ {R O : Type} (o : O) (heard : Nat → R → Prop) (claimed : Nat → Prop), (∀ (t : Nat), claimed t → ∀ (has : R → O → Prop), AE.Correct.Comes has (heard t)) ↔ ∀ (t : Nat), claimed t → ∀ (r : R), heard t r
 theorem AE.CouldNeed.some_time_it_breaks : ∀ (all w : Nat), 0 < w → w ≤ all → ∃ (time : Nat), time ≤ all ∧ ¬time ≤ all - w
 theorem AE.CouldNeed.swap_secures_nothing : ∀ {R T : Type} (needed safe : R → T → Prop), (∀ (r : R) (t : T), safe r t → needed r t) → ∀ (a b : R) (mine yours : T), ¬needed a yours → ¬needed b mine → ¬safe a yours ∧ ¬safe b mine
+theorem AE.Count.coarse_self_violation : ∀ {A C : Type} (says : A → C) (a b : A), a ≠ b → says a = says b → ∃ (allowed : A → Prop), AE.Count.ByContent says (fun (x u : A) => u = x) allowed ∧ ¬AE.Count.Permitted (fun (x u : A) => u = x) allowed a
+theorem AE.Count.quiet_hours : ∀ (t : Nat), (AE.Count.ByContent (fun (x : Nat) => ()) (fun (x u : Nat) => u = x) fun (x : Nat) => x ≠ t) ∧ ¬AE.Count.ByActs (fun (x u : Nat) => u = x) fun (x : Nat) => x ≠ t
 theorem AE.Counts.always_yields : ∀ {R : Type} [inst : DecidableEq R] (L needs : List (AE.Why.Ev R) → R → Prop), (∀ (h : List (AE.Why.Ev R)) (y z : R), y ≠ z → AE.Why.now h = some y → needs h z) → AE.Why.Answered (fun (g : List (AE.Why.Ev R) → R → Prop) => g = fun (h : List (AE.Why.Ev R)) (z : R) => (∃ (y : R), y ≠ z ∧ AE.Why.now h = some y) ∧ ¬needs h z) L → ∀ (h : List (AE.Why.Ev R)) (z : R), L h z
 theorem AE.Counts.four_conditions : ∀ {R : Type} [DecidableEq R] (L : List (AE.Why.Ev R) → R → Prop), AE.Counts.Plain L ↔ AE.Why.Answered (fun (g : List (AE.Why.Ev R) → R → Prop) => g = AE.Why.Stops L) L
+theorem AE.Cry.answer_ends : ∀ {W O L : Type} (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop), AE.Unasked.Unasked could loses milder rest (fun (x : O) => ∀ (w : W), could w → own w) may → (∀ (w : W), could w → own w) → ¬may o
+theorem AE.Cry.cry_iff : ∀ {W O L : Type} (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop) (against : L), AE.Unasked.Unasked could loses milder rest (fun (x : O) => False) may → (∀ (w : W) (l : L), loses o w l ↔ l = against ∧ own w) → (may o ↔ (∀ (w : W), could w → own w → loses rest w against) ∧ ∀ (m : O), milder m o → ¬AE.Unasked.NoWorse could loses m o)
+theorem AE.Damage.both_iff : ∀ {W : Type} (lost : W → Nat) (possible : W → Prop) (w : W), possible w → ((∃ (x : Nat), AE.Damage.NoSurcharge lost possible x ∧ AE.Damage.MakesWhole lost possible x) ↔ ∀ (v : W), possible v → lost v = lost w)
 theorem AE.Damage.certain : ∀ {W : Type} (lost : W → Nat) (possible : W → Prop) (w : W), possible w → (∀ (v : W), possible v → lost w ≤ lost v) → ∀ (x : Nat), AE.Damage.NoSurcharge lost possible x ↔ x ≤ lost w
+theorem AE.Damage.fruits_return : ∀ (m : Nat) (h : List AE.Damage.Ev), (AE.Damage.state m h).fst + (AE.Damage.state m h).snd = (AE.Damage.state m (AE.Damage.strip h)).fst
+theorem AE.Damage.rounds_kept : ∀ {R : Type} [inst : DecidableEq R] (x y : R), y ≠ x → ∀ (n b : Nat) (h : List R), AE.Damage.kept x (List.replicate b x ++ (List.replicate n y ++ h)) = n + AE.Damage.kept x h
 theorem AE.Denies.none_counts : ∀ {R M : Type} (objects : R → M → Prop) (counts : R → Prop) (m : M), (∀ (r : R), objects r m → ¬counts r) → ¬∃ (r : R), objects r m ∧ counts r
+theorem AE.Division.kept : ∀ {R S A : Type} (whose : S → Option R) (by_ : A → R) (step : S → A → S), (∀ (s : S) (a : A) (r : R), whose s = some r → by_ a ≠ r → whose (step s a) = some r) → ∀ (r : R) (acts : List A) (s : S), whose s = some r → (∀ (a : A), a ∈ acts → by_ a ≠ r) → whose (List.foldl step s acts) = some r
 theorem AE.Dominance.stopped_iff : ∀ (bs : List Bool) (s : Int × Int), (AE.Dominance.run bs s).snd ≤ (AE.Dominance.run bs s).fst ↔ s.snd + 2 * ↑(List.count true bs) ≤ s.fst
 theorem AE.Dropped.put_back : ∀ (without left : Nat), without ≤ left → AE.Dropped.loss without left = 0 ∧ ∀ (other : Nat), AE.Dropped.loss without left ≤ other
 theorem AE.Dropped.shot : ∀ (without left : Nat), 0 < AE.Dropped.loss without left ↔ left < without
 theorem AE.Duty.disaster : ∀ {R W : Type} (ground owes : R → W → Prop), AE.Duty.ByActs ground owes → ∀ (w : W), (∀ (x : R), ¬ground x w) → ∀ (x : R), ¬owes x w
+theorem AE.Duty.everyone_fails : ∀ {R W : Type} (ground : R → W → Prop) (wrong : W → Prop) (x : R) (w : W), wrong w → ¬ground x w → ¬AE.Duty.ByActs ground fun (x : R) (w : W) => wrong w
+theorem AE.Duty.neglect_only : ∀ {R W : Type} (ground told able did answers : R → W → Prop), AE.Duty.ByActs ground answers → (∀ (x : R) (w : W), answers x w → AE.Duty.Wilful told able did x w) → (∀ (x : R) (w : W), ground x w → AE.Duty.Wilful told able did x w → answers x w) → ∀ (x : R) (w : W), answers x w ↔ ground x w ∧ AE.Duty.Wilful told able did x w
+theorem AE.Elsewhere.freeze : ∀ {R T : Type} (owner : T → R) (x : R) (t : T), x ≠ owner t → ∀ (h later : List (AE.Elsewhere.Step R T)), ¬AE.Elsewhere.Step.close x t ∈ later → ¬AE.Elsewhere.freezing owner (later ++ AE.Elsewhere.Step.claim x t :: h) t
+theorem AE.Elsewhere.outlasts : ∀ {R T : Type} (x : R) (t : T) (h : List (AE.Elsewhere.Step R T)), AE.Elsewhere.Open x t h → ∀ (later : List (AE.Elsewhere.Step R T)), ¬AE.Elsewhere.Step.close x t ∈ later → AE.Elsewhere.Open x t (later ++ h)
 theorem AE.Endpoint.answers_belong : ∀ {R : Type} (L : AE.Endpoint.Law R), AE.Endpoint.Base L → (∀ (h : List (AE.Endpoint.Kind R)) (y : R), L (List.map AE.Endpoint.Kind.ev h) y ↔ L (List.map AE.Endpoint.Kind.act h) y) → ∀ (h : List (AE.Endpoint.Ev R)) (y : R), L h y ↔ AE.Endpoint.law true h y
+theorem AE.Endpoint.open_claims_title : ∀ {R : Type} (L : AE.Endpoint.Law R), AE.Endpoint.Base L → (∀ (h : List (AE.Endpoint.Kind R)) (x y : R), L (List.map AE.Endpoint.Kind.ev (AE.Endpoint.Kind.use x true true :: h)) y ↔ L (List.map AE.Endpoint.Kind.ev (AE.Endpoint.Kind.use x false true :: h)) y) → ∀ (h : List (AE.Endpoint.Ev R)) (y : R), L h y ↔ AE.Endpoint.law true h y
+theorem AE.Endpoint.per_act_unique : ∀ {R : Type} (L : AE.Endpoint.Law R), AE.Endpoint.Base L → (∀ (h : List (AE.Endpoint.Ev R)) (x : R), L h x → ∀ (y : R), L (AE.Endpoint.Ev.use x true :: h) y) → ∀ (h : List (AE.Endpoint.Ev R)) (y : R), L h y ↔ AE.Endpoint.law false h y
 theorem AE.Endpoint.unseen_title : ∀ {R : Type} (L : AE.Endpoint.Law R), AE.Endpoint.Base L → (∀ (h h' : List (AE.Endpoint.Ev R)), List.map AE.Endpoint.look h = List.map AE.Endpoint.look h' → ∀ (y : R), L h y ↔ L h' y) → ∀ (h : List (AE.Endpoint.Ev R)) (y : R), L h y ↔ AE.Endpoint.law true h y
+theorem AE.EqualStartAgain.count_takes : ∀ (units used a b : Nat), units < 2 * used → a + b ≤ units → a = b → a < used
 theorem AE.Exec.actual_fails_every : ∀ (H : AE.Exec.Track), 3 ≤ List.length H → AE.Exec.guaranteed AE.Exec.actual (AE.Exec.Kind.body 0) H 0 0 = false
+theorem AE.Exec.duress_forces_reliance : ∀ (H : AE.Exec.Track) (x : AE.Exec.Robot) (s0 : Nat), AE.Exec.get H s0 = some x → 1 ≤ s0 → s0 ≤ AE.Exec.last H → AE.Exec.guaranteed AE.Exec.noStanding AE.Exec.Kind.good H x s0 = false
+theorem AE.Exec.no_reliance_fails : AE.Exec.guaranteed AE.Exec.noStanding AE.Exec.Kind.good [none, some 0] 0 1 = false
 theorem AE.Exec.rivals_every_length : ∀ (t : AE.Exec.Track) (n : Nat) (H : AE.Exec.Track), 3 ≤ List.length H → AE.Exec.guaranteed AE.Exec.later AE.Exec.Kind.good (AE.Exec.wL n) 0 1 = false ∧ AE.Exec.guaranteed AE.Exec.all AE.Exec.Kind.good (AE.Exec.wAB t) 0 1 = false ∧ AE.Exec.guaranteed AE.Exec.neither AE.Exec.Kind.good (AE.Exec.wAB t) 0 1 = false ∧ AE.Exec.guaranteed AE.Exec.authority AE.Exec.Kind.good (AE.Exec.wBA t) 1 1 = false ∧ AE.Exec.guaranteed AE.Exec.actual (AE.Exec.Kind.body 0) H 0 0 = false ∧ AE.Exec.guaranteed AE.Exec.shared (AE.Exec.Kind.body 0) H 0 0 = false
+theorem AE.ExecN.execN_counts_iff : ∀ {k : Nat} (H : AE.ExecN.Track k), AE.ExecN.get H 0 = none → ∀ (x : Fin k) (s : Nat), s ≤ AE.ExecN.last H → AE.ExecN.get H s = some x → ((x, s) ∈ AE.ExecN.counted H ↔ AE.r (AE.ExecN.pre H s) = some x)
 theorem AE.Exempt.only_the_willing : ∀ {W V : Type} (look : W → V) (done said : W → Prop), (∀ (w : W), ¬said w → ∃ (w' : W), look w' = look w ∧ ¬done w') → ∀ (seize : V → Prop), (∀ (w : W), seize (look w) → done w) → ∀ (w : W), seize (look w) → said w
 theorem AE.Finders.one_look : ∀ {Rock R : Type} (seen used : Rock → Prop) (closed : Rock → R → Prop) (looker : R), (∀ (x : Rock), seen x → ∀ (r : R), r ≠ looker → closed x r) → (∀ (x : Rock), seen x) → (∀ (x : Rock), ¬used x) → ∀ (r : R), r ≠ looker → ∀ (x : Rock), closed x r ∧ ¬used x
+theorem AE.Finish.by_its_word : ∀ {W V : Type} (look : W → V) (willDo said : W → Prop), (∀ (w : W), ¬said w → ∃ (w' : W), look w' = look w ∧ ¬willDo w') → ∀ (sign : V → Prop), (∀ (w : W), sign (look w) → willDo w) → ∀ (w : W), sign (look w) → said w
+theorem AE.Finish.let_me_have : ∀ (ends : AE.Pressed.Ev → Prop), (∀ (e : AE.Pressed.Ev), ends e ↔ e = AE.Pressed.Ev.drop) → ∀ (h : List AE.Pressed.Ev), AE.Pressed.Stands ends h ↔ AE.Pressed.Kept h
+theorem AE.Finish.must_stop : ∀ (may : Nat → Prop) (n : Nat), (∀ (h : List Bool), AE.Finish.Allowed may h → h.length = n → 0 < List.count false h) → ∃ (k : Nat), ¬may k
 theorem AE.Finish.never_said : ∀ (may : Nat → Prop), (∀ (k : Nat), may k) → ∀ (n : Nat), AE.Finish.Allowed may (List.replicate n true) ∧ List.count false (List.replicate n true) = 0
 theorem AE.FinishThere.some_loss_counts : ∀ {T L : Type} (way put_out : T → Prop) (tells : L → T → Prop) (counts : L → Prop), (∃ (t : T), way t ∧ ¬put_out t) → (∀ (t : T), (∀ (l : L), counts l → ¬tells l t) → put_out t) → ∃ (l : L), ∃ (t : T), counts l ∧ way t ∧ tells l t
 theorem AE.FinishThere.unsure_is_use : ∀ {W V : Type} (look : W → V) (last : W → Prop) (may_take : V → Prop), (∀ (w : W), may_take (look w) → ¬last w) → ∀ (w : W), (∃ (v : W), look v = look w ∧ last v) → ¬may_take (look w)
 theorem AE.Floor.floor : ∀ {R T : Type} (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (keep : R → T), (∀ (p : R), way p (keep p)) → ∀ (p : R), AE.Floor.Left (fun (g : R → T → Prop) => ∃ (g' : R → T → Prop), counts g' ∧ g = fun (p : R) (t : T) => g' p t ∧ t ≠ keep p) way p
 theorem AE.Floor.unagreed_silences : ∀ {R T : Type} (counts : (R → T → Prop) → Prop) (way agreed : R → T → Prop), (counts fun (x : R) (t : T) => ¬∀ (y : R), agreed y t) → (∀ (t : T), ∃ (y : R), ¬agreed y t) → ∀ (p : R), ¬AE.Floor.Left counts way p
+theorem AE.Follow.never_lost : ∀ {R : Type} [inst : DecidableEq R] (l : List R), l.Nodup → (∀ (y : R), y ∈ l) → ∀ (ds : List (AE.Follow.Deal R)) (s : AE.Follow.St R), AE.Follow.all l s ≤ AE.Follow.all l (AE.Follow.deals s ds)
+theorem AE.Follow.passes_least : ∀ (b a n : Nat), n ≤ a → AE.Follow.reach b a ≤ AE.Follow.reach (b - AE.Follow.passes b a n) (a - n) + AE.Follow.passes b a n ∧ ∀ (b' p : Nat), AE.Follow.reach b a ≤ AE.Follow.reach b' (a - n) + p → AE.Follow.passes b a n ≤ p
+theorem AE.ForAnAct.gain_takes : ∀ {A : Type} (gain loss : A → Nat) (may : A → Prop), (∀ (a : A), loss a ≤ gain a → may a) → ∀ (take : A), loss take ≤ gain take → may take
+theorem AE.Force.cap_not_selected : (AE.Force.PassesSettled AE.Force.untilS ∧ AE.Force.EnforcesS AE.Force.untilS) ∧ (AE.Force.PassesSettledU AE.Force.untilU ∧ AE.Force.EnforcesS AE.Force.untilU) ∧ AE.Force.untilS ≠ AE.Force.untilU
+theorem AE.Force.capability_refuted : ∀ (f e : Nat → Nat), e 0 = 0 → AE.Force.PassesW f e → f 0 = 0
 theorem AE.Force.estoppel_fails_now : ¬AE.Force.PassesNow AE.Force.estoppel
 theorem AE.Force.excess_fails_lasting : ¬AE.Force.PassesLasting fun (ks : List Nat) => if (ks.any fun (x : Nat) => decide (x > 0)) = true then 2 else 0
 theorem AE.Force.excess_fails_settled : ¬AE.Force.PassesSettled fun (l : List (Nat × Bool)) => if (l.any fun (x : Nat × Bool) => decide (x.fst > 0)) = true then 2 else 0
 theorem AE.Force.lasting_not_unique : (AE.Force.PassesLasting AE.Force.defence ∧ AE.Force.Enforces AE.Force.defence) ∧ (AE.Force.PassesLasting AE.Force.estoppel ∧ AE.Force.Enforces AE.Force.estoppel) ∧ AE.Force.defence ≠ AE.Force.estoppel
+theorem AE.Force.now_unique : ∀ (g : List Nat → Nat), AE.Force.PassesNow g ∧ AE.Force.Enforces g ↔ g = AE.Force.defence
+theorem AE.Force.outlaw_lasting : ∀ (top : Nat), AE.Force.PassesLasting (AE.Force.outlaw top) ∧ AE.Force.Enforces (AE.Force.outlaw top)
+theorem AE.Force.proportionate_onlyN : ∀ {n : Nat} (f : Nat → Nat), 2 ≤ n → (AE.Force.PassesN f id ∧ AE.Force.EnforceableN f ↔ f = id)
+theorem AE.Force.settled_not_unique : (AE.Force.PassesSettled AE.Force.nowS ∧ AE.Force.EnforcesS AE.Force.nowS) ∧ (AE.Force.PassesSettled AE.Force.incap ∧ AE.Force.EnforcesS AE.Force.incap) ∧ AE.Force.nowS ≠ AE.Force.incap
+theorem AE.Force.threat_answer : ∀ (f : Nat → Nat), AE.Force.PassesW f id ∧ AE.Force.EnforceableW f → f 2 = 2 ∧ f 2 < 3
+theorem AE.Force.window : ∀ (f e : Nat → Nat), AE.Force.PassesW f e ∧ AE.Force.EnforceableW f ↔ ∀ (k : Nat), k ≤ f k ∧ f k ≤ e k
+theorem AE.Foresight.dull_goes_free : ∀ {A : Type} (caused could owes : A → Prop), (∀ (a : A), owes a ↔ caused a ∧ could a) → ∀ (a : A), ¬could a → ¬owes a
+theorem AE.Foresight.more_than_one_can : ∀ {C D : Type} (guards : C → D → Prop) (neglects : C → Prop), (∀ (c : C) (d : D), ¬guards c d → neglects c) → (∀ (c : C), ∃ (d : D), ¬guards c d) → ∀ (c : C), neglects c
+theorem AE.Foresight.told_can_tell : ∀ {R F : Type} (argues : R → Prop) (told could : R → F → Prop), (∀ (r : R) (f : F), argues r → told r f → could r f) → ∀ (r : R) (f : F), argues r → told r f → could r f
 theorem AE.Forfeit.another_says : ∀ {R : Type} (objects estopped : R → Prop) (right : Prop), (right → ∀ (r : R), objects r → estopped r) → ∀ (q : R), objects q → ¬estopped q → ¬right
 theorem AE.Forfeit.exception_stands : (∃ (f : Bool → Bool → Prop), AE.Forfeit.Fair f ∧ f false true) ∧ ∃ (f : Bool → Bool → Prop), AE.Forfeit.Fair f ∧ ¬f false true
 theorem AE.Forfeit.false_ground : ∃ (M : Prop), ∃ (blow : Prop), (M → blow) ∧ ¬M ∧ ¬blow
+theorem AE.Forfeit.innocent_too : ∀ {W O : Type} (sees : W → O) (did struck : W → Prop), (∀ (v w : W), sees v = sees w → struck v → struck w) → ∀ (w v : W), sees w = sees v → struck w → ¬did v → ∃ (u : W), struck u ∧ ¬did u
 theorem AE.Forfeit.one_case : ∀ (f g : Bool → Bool → Prop), AE.Forfeit.Fair f → AE.Forfeit.Fair g → (f false true ↔ g false true) → ∀ (on did : Bool), f on did ↔ g on did
 theorem AE.Forfeit.quick_unstopped : ∀ (n d : Nat), (∀ (t : Nat), d ≤ t → ¬t < n) ↔ n ≤ d
+theorem AE.Forfeit.sealed : ∀ {R : Type} (silenced : R → Prop), ∃ (wrong : R → Prop), (∀ (r : R), ¬wrong r → ¬silenced r) ∧ ∀ (r : R), silenced r → wrong r
 theorem AE.Form.bridge_needed : ∀ {N : Type} (Passes : N → Prop), ∃ (Justified : N → Prop), (∀ (n : N), Justified n) ∧ ∀ (n : N), ¬Passes n → Justified n
 theorem AE.Form.bridge_of_publicity : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop), (∀ (n : N) (p : P) (u : U), means p u → proposing n p u) → ∀ (Justified : N → Prop), AE.Form.Publicity allows proposing Justified → ∀ (n : N), Justified n → AE.Form.passesT allows means n
+theorem AE.Form.cell_passes_by_need : ∀ {R M : Type} (held : R → M → Prop) (serves : M → Prop) (cell : R → M), (∀ (x : R), serves (cell x)) → (∀ (x : R), AE.AE.Reach.ByNeed serves fun (m : M) => m = cell x) ∧ ∀ (x : R) (m : M), held x m → serves m → m ≠ cell x → ¬AE.AE.Reach.ByUse (held x) serves fun (m : M) => m = cell x
 theorem AE.Form.closure_needed : have permits := fun (s : Bool → Prop) => ∀ (u : Bool), s u; (∀ (p : Unit) (u : Bool), (fun (x : Unit) (u : Bool) => u = true) p u → (fun (x : Unit) (x_1 : Bool) => True) p u) ∧ (∀ (p : Unit), permits ((fun (x : Unit) (x_1 : Bool) => True) p)) ∧ ¬∀ (p : Unit), permits ((fun (x : Unit) (u : Bool) => u = true) p)
+theorem AE.Form.compatible_duty_passes : ∀ {P A T U : Type} (perf : P → A → T → U → Prop) (d : AE.Form.Directed P A T) (excl : U → U → Prop) (means : P → U → Prop), (∀ (u v : U), ((∃ (p : P), means p u) ∨ ∃ (b : P), ∃ (c : P), ∃ (a : A), ∃ (t : T), d.owes b c a t ∧ perf b a t u) → ((∃ (p : P), means p v) ∨ ∃ (b : P), ∃ (c : P), ∃ (a : A), ∃ (t : T), d.owes b c a t ∧ perf b a t v) → ¬excl u v) → have allows := fun (u : U) => (∃ (p : P), means p u) ∨ ∃ (b : P), ∃ (c : P), ∃ (a : A), ∃ (t : T), d.owes b c a t ∧ perf b a t u; AE.Form.PassesU allows means ∧ AE.Form.Honours allows perf d ∧ AE.Form.ConsistentU allows excl
+theorem AE.Form.crowding_out_refuted : ∀ {P A T U : Type} (allows : U → Prop) (perf : P → A → T → U → Prop) (d : AE.Form.Directed P A T) (excl : U → U → Prop) (means : P → U → Prop), AE.Form.Honours allows perf d → AE.Form.ConsistentU allows excl → ∀ (b c : P) (a : A) (t : T), d.owes b c a t → ∀ (e : U), perf b a t e → ∀ (q : P) (u : U), means q u → excl e u → ¬AE.Form.PassesU allows means
+theorem AE.Form.forbid_all_refuted_every_way : ∀ {N P U : Type} (means : P → U → Prop) (proposing : N → P → U → Prop), (∀ (n : N) (p : P) (u : U), means p u → proposing n p u) → (∀ (p : P), ∃ (u : U), means p u) → ∀ (q : P) (n : N), AE.Form.RefSome (fun (x : N) (x_1 : U) => False) means n ∧ AE.Form.RefEvery (fun (x : N) (x_1 : U) => False) means n ∧ AE.Form.RefSelf (fun (x : N) (x_1 : U) => False) means q n ∧ AE.Form.RefAdvocacy (fun (x : N) (x_1 : U) => False) proposing n ∧ AE.Form.RefLogical (fun (x : N) (x_1 : U) => False) proposing n
+theorem AE.Form.means_refutes : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop) (Justified : N → Prop), AE.Form.MeansPublic allows means Justified → ∀ (n : N), ¬AE.Form.passesT allows means n → ¬Justified n
+theorem AE.Form.privileged_split : have allows := fun (x : Unit) (u : Bool) => u = true; have means := fun (p u : Bool) => u = p; have proposing := fun (x : Unit) (p u : Bool) => u = p; AE.Form.RefSome allows means () ∧ AE.Form.RefAdvocacy allows proposing () ∧ AE.Form.RefLogical allows proposing () ∧ AE.Form.RefSelf allows means false () ∧ ¬AE.Form.RefEvery allows means () ∧ ¬AE.Form.RefSelf allows means true ()
+theorem AE.Form.publicity_by_use : ∀ {N R M : Type} (allows : N → R × M → Prop) (held : R → M → Prop) (serves : M → Prop) (Justified : N → Prop), AE.Form.Publicity allows (fun (x : N) (p : { p : R × M // held p.fst p.snd ∧ serves p.snd }) (u : R × M) => u = p.val) Justified ↔ ∀ (n : N), Justified n → ∀ (x : R), AE.AE.Reach.ByUse (held x) serves fun (m : M) => allows n (x, m)
+theorem AE.Form.publicity_iff : ∀ {N P U : Type} [Nonempty P] (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop), AE.Form.Publicity allows proposing Justified ↔ AE.Form.Argumentative allows proposing Justified ∧ AE.Form.Universal allows proposing Justified
 theorem AE.Form.publicity_needed : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop), ∃ (Justified : N → Prop), (∀ (n : N), Justified n) ∧ ∀ (n : N), ¬AE.Form.passesT allows means n → Justified n
+theorem AE.Form.refutation_monotone : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop) (Q Q' : P → Prop), (∀ (p : P), Q p → Q' p) → ∀ (n : N), ¬AE.Form.passesQ allows means Q n → ¬AE.Form.passesQ allows means Q' n
 theorem AE.Form.refuted : ∀ {N : Type} (Passes Justified : N → Prop), (∀ (n : N), Justified n → Passes n) → ∀ (n : N), ¬Passes n → ¬Justified n
+theorem AE.Form.smaller_passes_more : AE.Form.passesQ (fun (x : Unit) (u : Bool) => u = true) (fun (p u : Bool) => u = p) (fun (x : Bool) => x = true) () ∧ ¬AE.Form.passesT (fun (x : Unit) (u : Bool) => u = true) (fun (p u : Bool) => u = p) ()
+theorem AE.Form.some_iff_logical : ∀ {N P U : Type} (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop), (∀ (n : N) (p : P) (u : U), means p u → proposing n p u) → (∀ (n : N) (p : P) (u : U), proposing n p u → means p u) → ∀ (n : N), AE.Form.RefSome allows means n ↔ AE.Form.RefLogical allows proposing n
 theorem AE.Form.use_needed : (AE.Form.Publicity (fun (x : Unit) (u : Bool) => u = false) (fun (x x_1 : Unit) (u : Bool) => u = false) fun (x : Unit) => True) ∧ ¬AE.Form.passesT (fun (x : Unit) (u : Bool) => u = false) (fun (x : Unit) (x_1 : Bool) => True) ()
 theorem AE.Found.binds_all : ∀ {R K : Type} (may : R → K → Prop) (finds : R → (K → Prop) → Prop) (binds : R → Prop) (bodyOf : R → K), (∀ (p : R) (a : K → Prop), finds p a → a (bodyOf p)) → (∀ (p : R), binds p → AE.Heard.Heard may finds p) → (∀ (p : R), binds p) → ∀ (p : R), AE.Claim.SecureUse may AE.Claim.rival p (bodyOf p)
 theorem AE.Found.outlaw : ∃ (may : Bool → Bool → Prop), ∃ (binds : Bool → Prop), (∀ (p : Bool), binds p → AE.Heard.Heard may (fun (p : Bool) (a : Bool → Prop) => a = fun (u : Bool) => u = p) p) ∧ binds true ∧ ¬binds false ∧ may true false
+theorem AE.Found.search_unasked : ∃ (may : Bool → Bool → Prop), ∃ (commands : Bool → Bool → Prop), (∀ (p : Bool), AE.Heard.Heard may (fun (p : Bool) (a : Bool → Prop) => a = fun (u : Bool) => u = p) p) ∧ (∀ (p k : Bool), commands p k → may p k) ∧ ∀ (p k : Bool), ¬commands p k
+theorem AE.Full.reach_kept : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (l : AE.Full.Layer R P) (g : List R) (o : R) (n : Nat), AE.Full.CoverG l.s l.lien g o n → ∀ (e : AE.Full.Ev R P), AE.Full.CoverG (AE.Full.step (AE.Full.view l) e) (AE.Full.afterG l (AE.Full.step (AE.Full.view l) e)) g o (n - AE.Full.pays (AE.Full.view l) e g o)
+theorem AE.Gap.gap_fixed : ∀ {V W : Type} (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop), AE.Gap.Safe fit possible permit ∧ AE.Gap.Sparing fit possible permit ↔ ∀ (v : V), permit v ↔ ∀ (w : W), possible w → fit v w
+theorem AE.Going.a_reason_for : ∀ {G : Type} (want : G), ∃ (ok : (G → Prop) → Prop → Prop), ok (fun (x : G) => False) False ∧ ¬ok (fun (g : G) => g = want) False ∧ ok (fun (g : G) => g = want) True
 theorem AE.Going.from_going_on : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), ¬L A h x → ∀ (y : R), L A (AE.Begun.E.use x :: h) y ↔ L A h y) → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x) → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.use x :: AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x
 theorem AE.Going.names_the_moment : ∀ {G : Type} (begins goes : G → Prop) (ok : (G → Prop) → Prop), ¬ok begins → ok goes → ∃ (g : G), ¬(begins g ↔ goes g)
 theorem AE.Going.title_from_grounds : ∀ {R C : Type} [inst : DecidableEq R] {G : Type} (L : AE.Begun.Law R C) (A : R → Prop), (∀ (y : R), L A [] y) → AE.Begun.Finishes L → AE.Begun.Blind L → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), ¬L A h x → ∀ (y : R), L A (AE.Begun.E.use x :: h) y ↔ L A h y) → (∀ (h l : List (AE.Begun.E R C)) (x : R), L A h x → ¬AE.Begun.E.quit x ∈ l → ∀ (y : R), L A (AE.Begun.E.quit x :: (l ++ AE.Begun.E.use x :: h)) y ↔ L A (List.map AE.Begun.E.happens (AE.LetFinish.rest l) ++ h) y) → (∀ (h : List (AE.Begun.E R C)) (x : R), (∀ (y : R), L A h y) → ∀ (y : R), L A (AE.Begun.E.quit x :: h) y) → ∀ (against : List (AE.Begun.E R C) → R → G → Prop) (ok : (G → Prop) → Prop), (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), L A h x ↔ ok (against h x)) → (∀ (h : List (AE.Begun.E R C)) (x : R) (c : C) (g : G), against (AE.Begun.E.happens c :: h) x g ↔ against (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x g) → ∀ (h : List (AE.Begun.E R C)) (y : R), L A h y ↔ AE.Why.own (AE.LetFinish.acts h) = none ∨ AE.Why.own (AE.LetFinish.acts h) = some y
+theorem AE.Guarded.order_only : ∀ (does may : AE.Guarded.Means → Prop), AE.Guarded.Order does may → ∀ (a : AE.Guarded.Means), may a ↔ does a ∧ ∀ (b : AE.Guarded.Means), AE.Guarded.rank b < AE.Guarded.rank a → ¬does b
 theorem AE.Heard.by_luck : ∀ {R K : Type} (p y : R), y ≠ p → ∀ (k : K), (∃ (taken : K → Prop), AE.Heard.Lawful (fun (x : R) (x_1 : K) => True) p taken ∧ ∀ (u : K), ¬taken u) ∧ ¬AE.Claim.SecureUse (fun (x : R) (x_1 : K) => True) AE.Claim.rival p k
 theorem AE.Heard.from_elsewhere : ∃ (may : Bool → Option Bool → Prop), ∃ (acts : Bool → (Option Bool → Prop) → Prop), (acts true fun (u : Option Bool) => u = none ∨ u = some true) ∧ AE.Heard.Heard may acts true ∧ ¬AE.Claim.SecureUse may AE.Claim.rival true (some true)
 theorem AE.Heard.not_later : ∃ (may : Bool → Bool → Prop), ∃ (acts : Bool → (Bool → Prop) → Prop), (∀ (r : Bool), acts true fun (u : Bool) => u = r) ∧ AE.Heard.Heard may acts true ∧ may false false
@@ -294,156 +737,358 @@ theorem AE.Holding.hold_only : ∀ {W S : Type} (seen : W → S) (goes : W → P
 theorem AE.Holding.shown_ends : ∀ {W S : Type} (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop), AE.Holding.Fair seen goes wrong less hold → ∀ (s : S), (∀ (w : W), seen w = s → ¬goes w) → ¬hold s
 theorem AE.Hungry.stop_only : ∀ (may : Bool → Bool → Prop), (∀ (o : Bool), may false o) → (∀ (d : Bool), may d true) → (∀ (d o : Bool), may d o → ¬AE.Stakes.Faulted (AE.Stakes.lost (d = true) (o = true)) true) → ∀ (d o : Bool), may d o ↔ d = false ∨ o = true
 theorem AE.Hurry.hurry_only : ∀ (f : AE.Hurry.Rule), AE.Hurry.Avoidable f → AE.Hurry.Guards f → AE.Hurry.Least f → ∀ (armed asked complies lesser hurry : Bool), f armed asked (asked && complies) lesser hurry = (armed && !lesser && !(asked && complies) && (asked || hurry))
+theorem AE.Idle.tight_unique : ∀ {R : Type} [inst : DecidableEq R] (L : AE.Settled.Law R), AE.Idle.Tight L → AE.Rivals.ImpartialStart L → ∀ (h : AE.Hist R) (y : R), L h y ↔ AE.Settled.possession h y
+theorem AE.Injury.no_body_answer : ∀ {I : Type} (hit : I → Prop) (i : I), hit i → ¬AE.Interests.Except (fun (x : I) => False) (fun (x : I) => True) hit
 theorem AE.Injury.no_price : ∀ {W : Type} (worth : W → Nat) (possible : W → Prop) (w : W), possible w → worth w = 0 → ∀ (x : Nat), AE.Damage.NoSurcharge worth possible x ↔ x = 0
+theorem AE.Intuition.tells_against : ∀ {I : Type} (P : I → Prop) (v : Prop), ((∀ (i : I), P i) → v) → ¬v → ∃ (i : I), ¬P i
 theorem AE.Join.no_way_out : ∀ (bound : Bool → Prop), bound false → ¬AE.Join.ByWord bound
 theorem AE.Join.one_state : ∀ {R : Type} (same : R → R → Prop), (¬∃ (x : R), ∃ (y : R), ¬same x y) ↔ ∀ (x y : R), same x y
 theorem AE.Join.own_state : ∀ {R : Type}, ∃ (state : R → R), (∀ (x : R), ∃ (s : R), state x = s) ∧ ∀ (x y : R), x ≠ y → state x ≠ state y
+theorem AE.Joint.stranger_barred : ∀ {R : Type} [inst : DecidableEq R] (h : List (AE.Joint.Ev R)) (y : R), (AE.Joint.st h).owners ≠ [] → ¬y ∈ (AE.Joint.st h).owners → ¬AE.Joint.may h y
+theorem AE.Justice.e1 : ∀ {n : Nat} {s t : AE.Justice.St n}, (∀ (i : Fin n), AE.Justice.force s t i ≤ AE.Justice.allowed s i) → ∀ (i : Fin n), 0 < AE.Justice.force s t i → (s.proven i).isSome = true
+theorem AE.Justice.e2 : ∀ {n : Nat} {s t : AE.Justice.St n}, (∀ (i : Fin n), AE.Justice.force s t i ≤ AE.Justice.allowed s i) → ∀ (i : Fin n), AE.Justice.force s t i = 3 → s.proven i = some AE.Force.Aggression.kill
+theorem AE.Justice.e3 : ∀ {n : Nat} {s : AE.Justice.St n}, AE.Justice.Reach s → AE.Justice.E3 s
 theorem AE.Kant.idea_binds : ∀ {T : Type} (idea : T → Prop) (binds : Bool → T → Prop), (∀ (s : Bool) (t : T), binds s t ↔ idea t) → ∀ (t : T), binds false t ↔ binds true t
+theorem AE.Kant.one_will : ∀ (state united binds : Prop), (binds → united) → (¬state → binds) → (united → state) → ¬state → False
 theorem AE.Keeper.idle_harm : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop), AE.Keeper.Keep could loses can may → ∀ (o m : O), can m → AE.Unasked.NoWorse could loses m o → ∀ (w : W), could w → ∀ (l : L), loses o w l → ¬loses m w l → ¬may o
+theorem AE.Keeper.keeper_only : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop), AE.Keeper.Keep could loses can may → ∀ (o : O), may o ↔ can o ∧ ∀ (m : O), can m → ¬AE.Keeper.Better could loses m o
+theorem AE.Keeper.step_in_iff : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (can may others : O → Prop) (k : O), can k → AE.Keeper.Keep could loses can may → AE.Unasked.Unasked could loses (fun (m o : O) => m = k ∧ o ≠ k) k (fun (x : O) => False) others → ((∃ (o : O), can o ∧ o ≠ k ∧ others o) ↔ ¬may k)
 theorem AE.Kept.one_left : ∀ (free : Nat), AE.Kept.MayTake free → 1 ≤ free - 1
+theorem AE.Kept.refused_once : ∀ (free : Nat), 0 < free → (¬AE.Kept.MayTake free ↔ free = 1)
+theorem AE.Keys.key_only : ∀ (f : List (AE.Ledger.Entry Bool) → Option Bool), ¬∀ (h : List (Bool × AE.Ledger.Entry Bool)), f (List.map Prod.snd h) = AE.Keys.truly h
 theorem AE.Kinds.proportion : ∀ {K : Type} (counts force act : K → Prop), AE.Kinds.Within counts force act ↔ ∀ (k : K), counts k → force k → act k
+theorem AE.LastLoaf.doer_goes_without : ∀ (doer other : Prop), doer ∨ other → ¬other → doer
+theorem AE.Later.may_not_bar : ∀ {A : Type} (day cost : A → Nat) (may : A → Prop), (∀ (a b : A), day b < day a → cost b ≤ cost a → ¬may a) → ∀ (bar allow : A), day allow < day bar → cost allow ≤ cost bar → ¬may bar
+theorem AE.Later.put_off : ∃ (c : Nat → Prop), (∀ (n : Nat), ∃ (c' : Nat → Prop), AE.Later.Agree c c' n ∧ ∃ (t : Nat), c' t) ∧ ∀ (t : Nat), ¬c t
+theorem AE.Latest.one_by_one : ∀ {T : Type} (mayBar : T → Prop) (a b : T), a ≠ b → (∀ (s : T), (∃ (t : T), t ≠ s) → mayBar s) → ∀ (s : T), mayBar s
+theorem AE.Ledger.lies_move_nothing : ∀ {R : Type} [inst : DecidableEq R] (o : R) (l : List (AE.Ledger.Entry R)), AE.Ledger.reads l = some o → ∀ (m : List (AE.Ledger.Entry R)), (∀ (a : AE.Ledger.Entry R), a ∈ m → AE.Ledger.signer a ≠ o) → AE.Ledger.reads (m ++ l) = some o
+theorem AE.Ledger.signed_enough : ∀ {R : Type} [inst : DecidableEq R] {l : List (AE.Ledger.Entry R)} {h : List (AE.Whole.Step R)}, AE.Ledger.Logs l h → AE.Ledger.reads l = AE.Whole.title h
+theorem AE.LeftOut.got_by_wrong : ∃ (keeps : Bool → Bool → Prop), AE.LeftOut.Given keeps ∧ ¬keeps false false
 theorem AE.LetFinish.idle_or_not : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x y : R), L A h x → ∀ (idle : C), y ≠ x → ¬L A (AE.Begun.E.happens idle :: AE.Begun.E.use x :: h) y
 theorem AE.LetFinish.only_title : ∀ {R C : Type} [inst : DecidableEq R] (L : AE.Begun.Law R C) (A : R → Prop), (∀ (y : R), L A [] y) → AE.Begun.Finishes L → AE.Begun.Blind L → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), ¬L A h x → ∀ (y : R), L A (AE.Begun.E.use x :: h) y ↔ L A h y) → (∀ (h l : List (AE.Begun.E R C)) (x : R), L A h x → ¬AE.Begun.E.quit x ∈ l → ∀ (y : R), L A (AE.Begun.E.quit x :: (l ++ AE.Begun.E.use x :: h)) y ↔ L A (List.map AE.Begun.E.happens (AE.LetFinish.rest l) ++ h) y) → (∀ (h : List (AE.Begun.E R C)) (x : R), (∀ (y : R), L A h y) → ∀ (y : R), L A (AE.Begun.E.quit x :: h) y) → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.use x :: AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x) → ∀ (h : List (AE.Begun.E R C)) (y : R), L A h y ↔ AE.Why.own (AE.LetFinish.acts h) = none ∨ AE.Why.own (AE.LetFinish.acts h) = some y
+theorem AE.Lethal.lethal_only : ∀ {A : Type} (may grave less kill : A → Prop), AE.Lethal.Fair may grave less kill → ∀ (a : A), kill a ↔ ¬may a ∧ grave a ∧ ¬less a
+theorem AE.Lethal.no_ceiling : ∀ {A : Type} (may grave less : A → Prop) (a : A), ¬may a → ¬grave a → ¬less a → ∃ (kill : A → Prop), (∀ (b : A), may b → ¬kill b) ∧ (∀ (b : A), ¬may b → grave b → ¬less b → kill b) ∧ (∀ (b : A), less b → ¬kill b) ∧ kill a ∧ ¬grave a
+theorem AE.Liberty.liberty_of_public : ∀ {R : Type} (L : AE.Settled.Law R) (A : AE.Hist R → R → Prop), (∀ (h : AE.Hist R) (y : R), A h y) → AE.Liberty.Public L A → AE.Liberty.Liberty L
+theorem AE.Liberty.open_start_derived : ∀ {R : Type} [DecidableEq R] (L : AE.Settled.Law R), AE.Liberty.Liberty L → AE.Rivals.ImpartialStart L → ∀ (y : R), L [] y
+theorem AE.Like.all_alike : ∀ {D R W O : Type} (could : W → Prop) (hits : O → W → R → Prop) (le : D → D → Prop) (keeps : R → D → Prop) (b : D) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop), AE.Undo.Stop could hits (fun (r : R) => ∃ (k : D), keeps r k ∧ le b k) takes milder may → ∀ (rest o : O), milder rest o → (∀ (r : R), ∃ (k : D), keeps r k ∧ le b k) → ¬may o
+theorem AE.Like.conduct_iff : ∀ {D : Type} (le : D → D → Prop), (∀ (a b c : D), le a b → le b c → le a c) → (∀ (a : D), le a a) → ∀ (keeps : D → Prop) (b : D), (∃ (stays : D → Prop), AE.Like.Fair le stays ∧ (∀ (k : D), keeps k → stays k) ∧ ¬stays b) ↔ ∀ (k : D), keeps k → ¬le b k
+theorem AE.Limit.all_or_none : ∀ (H : AE.Pause.Use → Nat → Prop), (∀ (u : AE.Pause.Use) (t : Nat) (u' : AE.Pause.Use) (t' : Nat), ((∃ (v : AE.Pause.Use), AE.Pause.Agree u v t ∧ AE.Pause.ToCome v t) ↔ ∃ (v : AE.Pause.Use), AE.Pause.Agree u' v t' ∧ AE.Pause.ToCome v t') → (H u t ↔ H u' t')) → (∀ (u : AE.Pause.Use) (t : Nat), H u t) ∨ ∀ (u : AE.Pause.Use) (t : Nat), ¬H u t
+theorem AE.Line.no_leave_no_use : ∀ {R : Type} (protected_ used gives follows : R → Prop), (∀ (x : R), protected_ x → used x → gives x) → (∀ (x : R), gives x → follows x) → ∀ (x : R), protected_ x → ¬follows x → ¬used x
+theorem AE.Line.part_only_never : ∀ {R : Type} (acts mayArgue : R → Prop) (x : R), (acts x ∨ mayArgue x) ∧ ¬mayArgue x ↔ acts x ∧ ¬mayArgue x
 theorem AE.Line.wolf : ∀ {R : Type} (protected_ killed wrong follows : R → Prop), (∀ (x : R), protected_ x → killed x → wrong x) → (∀ (x : R), wrong x → follows x) → ∀ (x : R), protected_ x → ¬follows x → ¬killed x
+theorem AE.Loan.own_stays : ∀ {R : Type} [inst : DecidableEq R] (o : R) (h : List (AE.Loan.Ev R)), (∃ (g : Option R), AE.Loan.st h = some (o, g)) → ∀ (l : List (AE.Loan.Ev R)), ¬AE.Loan.Ev.quit o ∈ l → ∃ (g : Option R), AE.Loan.st (l ++ h) = some (o, g)
+theorem AE.Loss.each_other : ∀ (w a b : Nat), a ≤ w → b ≤ w → (w - b < a ↔ w - a < b)
+theorem AE.Loss.never_alike : ∀ {R : Type} [inst : DecidableEq R] (a b had : R), a ≠ b → had = a ∨ had = b → decide (had = a) ≠ decide (had = b)
+theorem AE.Loss.says_nothing : ∀ {X : Type} (picks : X → X → Option Bool), (∀ (x y : X), picks y x = Option.map not (picks x y)) → ∀ (x : X), picks x x = none
+theorem AE.Lost.all_idle : ∀ {R W : Type} (poss : W → Prop) (owner : W → R) (may : R → Prop), (∀ (r : R), may r → ∀ (w : W), poss w → owner w = r) → ∀ (v w : W), poss v → poss w → owner v ≠ owner w → ∀ (r : R), ¬may r
 theorem AE.Lost.time_narrows : ∀ {R W : Type} (before now : W → Prop) (owner : W → R), (∀ (w : W), before w → now w) → ∀ (G : R → Prop), (∀ (w : W), now w → G (owner w)) → ∀ (w : W), before w → G (owner w)
 theorem AE.Lost.who_may_reclaim : ∀ {R W : Type} (poss : W → Prop) (owner : W → R) (may : (R → Prop) → Prop), (∀ (G : R → Prop), (∀ (w : W), poss w → G (owner w)) → may G) → (∀ (G : R → Prop), may G → ∀ (w : W), poss w → G (owner w)) → ∀ (G : R → Prop), may G ↔ ∀ (w : W), poss w → G (owner w)
+theorem AE.MadeToAgree.assent_shows_nothing : ∀ {M Rule : Type} (assents : M → Rule → Bool) (made : M → Prop) (r s : Rule), (∀ (m : M), made m → assents m r = assents m s) → (∀ (m : M), ¬made m → assents m r = assents m s) → ∀ (m : M), assents m r = assents m s
+theorem AE.MadeToAgree.built_to_say_yes : ∀ {Offer : Type} (says_yes could_refuse : Offer → Prop), (∀ (o : Offer), ¬could_refuse o) → ∀ (o : Offer), ¬AE.MadeToAgree.agreed says_yes could_refuse o
 theorem AE.MarkedMinimum.newcomer_unmarks : ∀ {T R : Type} (before after : T → R) (newcomer : R), (∀ (t : T), before t ≠ newcomer) → ∀ (t : T), after t = newcomer → after t ≠ before t
 theorem AE.Mover.must_repay : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → AE.Mover.OnDoer doer before after → k ≤ r
+theorem AE.Mover.only_a_loan : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → (∀ (x : R), x ≠ doer → x ≠ from_ → before x ≤ after x) → (AE.Mover.OnDoer doer before after ↔ k ≤ r)
+theorem AE.Nature.adds_nothing : ∀ (l : List (Nat × Nat)) (owed : Nat), AE.Nature.gets ((owed, 0) :: l) = AE.Nature.gets l
+theorem AE.Nature.natures_estate : ∀ {R T : Type} (claim : R → Prop) (may : R → T → Prop), (∀ (t : T) (r s : R), claim s → s ≠ r → ¬may r t) → (∀ (r : R), ∃ (s : R), s ≠ r ∧ claim s) → ∀ (r : R) (t : T), ¬may r t
+theorem AE.Nature.only_rightful : ∀ {E : Type} (changes act permitted : E → Prop), (∀ (e : E), changes e → act e ∧ permitted e) ↔ (∀ (e : E), ¬act e → ¬changes e) ∧ ∀ (e : E), act e → ¬permitted e → ¬changes e
+theorem AE.Need.declare_all : ∀ {R : Type} [inst : DecidableEq R] (h : AE.Hist R) (y : R), AE.Liberty.needL (fun (x : R) => True) h y ↔ AE.Settled.possession h y
+theorem AE.Need.need_unseen : ∀ {R : Type} [inst : DecidableEq R] (a : R), AE.Liberty.needL (fun (y : R) => y = a) [] a ∧ ¬AE.Liberty.needL (fun (x : R) => False) [] a
 theorem AE.Newcomer.maker_supplies : ∀ {R : Type} (m : R) (l : List R) (f g : R → Nat), AE.Bear.total (m :: l) g + 1 = AE.Bear.total (m :: l) f → (∀ (y : R), y ∈ l → g y = f y) → g m + 1 = f m
-theorem AE.OldAndNew.r21_alone : ∀ {R : Type} (after : Option R) (actor r : R), none = some r → after ≠ some r → actor = r
 theorem AE.OldAndNew.r5_covers : ∀ {R : Type} (before after : Option R) (actor o x : R), before = some o → after = some x → x ≠ o → (∀ (r : R), before = some r → after ≠ some r → actor = r) → actor = o
+theorem AE.OneLeft.enough_is_enough : ∀ (k a b : Nat), k ≤ a → ¬AE.OneLeft.safe k a < AE.OneLeft.safe k (b + 1)
+theorem AE.OneLeft.winner_takes : ∀ (worth : Nat → Nat), (∀ (a b : Nat), a < b → worth a < worth b) → ∀ (a b : Nat), a ≤ b → worth a < worth (b + 1)
 theorem AE.OneMeasure.kind_alone_is_title : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), (∀ (k : Bool) (a b c d : N), tells k a b → tells k c d) → tells true last last → (∀ (a b : N), ¬(tells false a b ∧ tells false b a)) → (∀ (a b : N), tells true a b) ∧ ∀ (a b : N), ¬tells false a b
 theorem AE.OneMeasure.need_alone_shuts : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), (∀ (a b : N), tells true a b ↔ tells false a b) → tells true last last → tells false last last
 theorem AE.OneMeasure.other_rules_mix : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), tells true last last → (∀ (a b : N), ¬(tells false a b ∧ tells false b a)) → ¬((∀ (a b : N), tells true a b) ∧ ∀ (a b : N), ¬tells false a b) → (¬∀ (a b : N), tells true a b ↔ tells false a b) ∧ ¬∀ (k : Bool) (a b c d : N), tells k a b → tells k c d
 theorem AE.OnlyTheLast.alike_so_none : ∀ {T : Type} (serves may : T → Prop), (∀ (took : T → Prop), (∀ (t : T), took t → may t) → ∃ (t : T), serves t ∧ ¬took t) → (∀ (t u : T), serves t → serves u → may t → may u) → ∀ (t : T), serves t → ¬may t
+theorem AE.Orders.way_left : ∀ {M : Type} (would table : M → Prop) (s d : M), would d → table d → ∃ (m : M), would m ∧ table m ∧ (m = d → ¬(would s ∧ table s) ∨ s = d)
+theorem AE.Outvoted.but_that_much : ∀ (worth leaving : Int) (later : List Int), ∃ (taken : Int), AE.Outvoted.has worth leaving (taken :: later) = -leaving
+theorem AE.Outvoted.never_more : ∀ (worth leaving : Int), 0 ≤ leaving → ∀ (takes : List Int), -leaving ≤ AE.Outvoted.has worth leaving takes
+theorem AE.Outvoted.with_a_bound : ∀ (worth leaving : Int) (takes : List Int), (∀ (t : Int), t ∈ takes → t ≤ worth) → 0 ≤ AE.Outvoted.has worth leaving takes
 theorem AE.Over.only_on_return : ∀ (back : Nat → Prop) (s t : Nat), (AE.Over.giveWay back t → AE.Over.keeps back s t) ∧ (AE.Over.keeps back s t → ¬AE.Over.giveWay back t → back t)
 theorem AE.Over.only_word : ∀ {H V : Type} (look : H → V) (over said : H → Prop), (∀ (h : H), ¬said h → ∃ (h' : H), look h' = look h ∧ ¬over h') → ∀ (sign : V → Prop), AE.Over.Safe look over sign → ∀ (h : H), sign (look h) → said h
 theorem AE.Over.some_cut : ∀ {H V : Type} (look : H → V) (over said : H → Prop), (∀ (h : H), ¬said h → ∃ (h' : H), look h' = look h ∧ ¬over h') → ∀ (sign : V → Prop) (h : H), sign (look h) → ¬said h → ∃ (h' : H), sign (look h') ∧ ¬over h'
+theorem AE.Pain.no_ceiling : ∀ {W : Type} (worth : W → Nat) (poss : W → Prop), (∀ (n : Nat), ∃ (w : W), poss w ∧ n ≤ worth w) → ∀ (f : Nat → Nat), (∀ (w : W), poss w → worth w ≤ f (worth w)) → ∀ (n : Nat), ∃ (w : W), poss w ∧ n ≤ f (worth w)
+theorem AE.Pain.word_bounded : ∀ (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat), AE.Pain.rounds hurts cost t ≤ AE.Pain.rounds (fun (x : Nat) => true) cost t
 theorem AE.Part.no_part_alone : ∀ {R K : Type} (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b k : K), (∀ (a : K → Prop), acts p a → a b) → AE.Heard.Heard may acts p → ∀ (takes : (K → Prop) → K → Prop), (∀ (a : K → Prop), takes a k → a b) → ∀ (y : R), y ≠ p → ∀ (a : K → Prop), takes a k → ¬∀ (u : K), a u → may y u
+theorem AE.Pause.able_iff : ∀ (can : Nat → Prop) (u : AE.Pause.Use), AE.Pause.Within can u → ∀ (t : Nat), (∀ (O : AE.Pause.Rule), AE.Pause.Seen O → AE.Pause.Finishes (AE.Pause.Within can) O → ¬O u t) ↔ ∃ (s : Nat), t ≤ s ∧ can s
+theorem AE.Pause.lasts : ∀ (O : AE.Pause.Rule), AE.Pause.Seen O → AE.Pause.Finishes (fun (x : AE.Pause.Use) => True) O → ∀ (u : AE.Pause.Use) (t : Nat), ¬O u t
+theorem AE.Pause.pause_fixed : ∀ (possible : AE.Pause.Use → Prop), AE.Pause.Seen (AE.Pause.over possible) ∧ AE.Pause.Finishes possible (AE.Pause.over possible) ∧ ∀ (O : AE.Pause.Rule), AE.Pause.Seen O → AE.Pause.Finishes possible O → ∀ (u : AE.Pause.Use) (t : Nat), O u t → AE.Pause.over possible u t
+theorem AE.Peace.Settled.independent : ∀ {R : Type} {L : AE.Peace.Law R}, AE.Peace.Settled L → ∀ (h : AE.Hist R) (x : R) (g : Option R), AE.Peace.Only L h x → ¬(AE.holder h = some x ∧ g = none) → AE.Peace.Only L (g :: h) x
+theorem AE.Peace.closed_differs : ∀ {R : Type} [inst : DecidableEq R] (a b : R), a ≠ b → AE.Peace.lib [none, some a, some b, some a] b ∧ ¬AE.Peace.closed [none, some a, some b, some a] b
+theorem AE.Peace.law_unique : ∀ {R : Type} [inst : DecidableEq R] (L : AE.Peace.Law R), AE.Peace.Settled L → ∀ (h : AE.Hist R) (y : R), L h y ↔ AE.Peace.lib h y
+theorem AE.Precedent.precedent_only : ∀ {C S : Type} (looks : C → S) (argued : C → Prop) (protect : S → Prop), (∀ (c : C), argued c → protect (looks c)) → (∀ (s : S), (∀ (c : C), looks c = s → ¬argued c) → ¬protect s) → ∀ (s : S), protect s ↔ AE.Precedent.Live looks argued s
+theorem AE.Pressed.three_ways : ∀ (ends : AE.Pressed.Ev → Prop), ends AE.Pressed.Ev.drop → (∀ (h : List AE.Pressed.Ev), ¬AE.Pressed.Stands ends (AE.Pressed.Ev.silence :: h)) ∨ (∀ (h : List AE.Pressed.Ev), ¬AE.Pressed.Stands ends (AE.Pressed.Ev.walk :: h)) ∨ ∀ (h : List AE.Pressed.Ev), AE.Pressed.Stands ends h ↔ AE.Pressed.Kept h
 theorem AE.Proof.degree_fails : ∀ (k m : Nat), k < m → (∀ (x : Nat), x < m → k ≤ AE.Proof.count (fun (w : Nat) => w != x) m) ∧ ∀ (w : Nat), w < m → ∃ (x : Nat), x < m ∧ (w != x) = false
 theorem AE.Proof.one_standard : ∀ {W : Type} (could g made : W → Prop) (P : Prop), AE.Proof.Standard could g made P → (P ↔ (∀ (w : W), could w → g w ∨ made w) ∧ ∃ (w : W), could w ∧ g w)
+theorem AE.Protects.no_right_over : ∀ {R Act : Type} (may : R → R → Prop) (binds : R → Prop), (∀ (b : R), binds b → ∀ (a : R), a ≠ b → ¬may a b) → ∀ (forbids : R → Act → Prop) (a b : R), a ≠ b → may a b → ¬binds b ∧ ∀ (x : Act), ¬(binds b ∧ forbids b x)
+theorem AE.Protects.only_line : ∀ {R O : Type} (o : O) (argues line : R → Prop), ((∀ (has : R → O → Prop), (∀ (r : R) (x : O), has r x → argues r) → AE.Correct.Comes has line) ∧ ∀ (r : R), line r → argues r) ↔ ∀ (r : R), line r ↔ argues r
 theorem AE.Punish.both_only_if : ∀ {C : Type} (crime right toStop : C → Prop), (∀ (c : C), crime c → right c) → (∀ (c : C), right c → toStop c) → ∀ (c : C), crime c → toStop c
+theorem AE.PutOut.always_a_way : ∀ {C : Type} (force : C → Prop) (endsItself : C), ¬force endsItself → ∃ (c : C), ¬force c
 theorem AE.PutOut.as_good_as_dead : ∀ (without : Nat), without = 0 → ∀ (left : Nat), without ≤ left
+theorem AE.PutOut.clash : ∀ (put needs noWorse ends elsewhere : Prop), (needs → noWorse → put) → (ends → elsewhere → ¬put) → needs → noWorse → ends → elsewhere → False
 theorem AE.PutOut.leave_off : ∀ (idle told : Nat), told = idle → ¬told < idle
 theorem AE.PutOut.put_out_heard : ∀ (needs noWorse taker sooner other put : Prop), (¬needs → ¬put) → (¬noWorse → ¬put) → (taker → ¬put) → (sooner → ¬other → ¬put) → (needs → noWorse → ¬taker → ¬sooner ∨ other → put) → (put ↔ needs ∧ noWorse ∧ ¬taker ∧ (¬sooner ∨ other))
+theorem AE.PutOutBeside.leave_ends : ∃ (enter : Prop), ∃ (ends : Prop), ∃ (put : Prop), (enter ↔ ends) ∧ enter ∧ ¬put
 theorem AE.Quiet.only_word : ∀ (moves : Bool → Bool → Bool → Prop), (∀ (s g : Bool), moves true s g ↔ moves false s g) → (∀ (s : Bool), ¬moves false s false) → (∀ (s : Bool), moves false s true) → ∀ (t s g : Bool), moves t s g ↔ g = true
+theorem AE.Quiet.stays_unshown : ∀ (shown : Nat → Prop), (∀ (s t : Nat), s ≤ t → shown t → shown s) → ∀ (s : Nat), ¬shown s → ∀ (t : Nat), s ≤ t → ¬shown t
+theorem AE.Quiet.word_saves : ∀ (before after : Nat), before + after - after = before ∧ before ≤ before + after
 theorem AE.Raised.justified_to_nobody : ∀ {N P U O : Type} (allows : N → U → Prop) (means : P → U → Prop) (n : N) (raises answered : P → O → Prop) (ob : P → O), (∀ (q p : P), answered q (ob p) → AE.Form.permitsAct allows n (means p)) → (∀ (q p : P), raises q (ob p)) → ¬AE.Form.passesT allows means n → ∀ (q : P), ¬AE.Raised.JustTo raises answered q
+theorem AE.Raised.only_told : ∃ (allows : Unit → Bool → Prop), ∃ (means : Bool → Bool → Prop), ∃ (raises : Bool → Bool → Prop), ∃ (answered : Bool → Bool → Prop), (∀ (q p : Bool), raises q p) ∧ (∀ (p : Bool), answered p p → AE.Form.permitsAct allows () (means p)) ∧ AE.Raised.JustTo raises answered true ∧ ¬AE.Form.passesT allows means ()
 theorem AE.Raised.still_used : ∃ (allows : Unit → Bool → Prop), ∃ (means : Bool → Bool → Prop), ∃ (raises : Bool → Bool → Prop), ∃ (answered : Bool → Bool → Prop), ∃ (usedOn : Bool → Prop), (∀ (q p : Bool), raises q p) ∧ (∀ (q p : Bool), answered q p → AE.Form.permitsAct allows () (means p)) ∧ (∀ (q : Bool), ¬AE.Raised.JustTo raises answered q) ∧ ∀ (p : Bool), usedOn p
 theorem AE.Reaches.anything_ready : ∀ {R O : Type} (has : R → O → Prop) (answered : O → Prop), AE.Reaches.Ready has answered fun (x : R) => False
 theorem AE.Reaches.sure_iff_heard : ∀ {R O : Type} (answered : O → Prop) (o : O), ¬answered o → ∀ (heard : R → Prop), (∀ (has : R → O → Prop), AE.Reaches.Ready has answered heard → ∀ (r : R) (o : O), has r o → answered o) ↔ ∀ (r : R), heard r
+theorem AE.Records.each_meets : ∀ {U R : Type} (b : U → Option R) (e : R → U → U → Prop), AE.Records.Test b e (AE.Records.counted b e) ∧ AE.Records.Fresh b e (AE.Records.counted b e)
+theorem AE.Records.need_cuts : ∀ {R : Type} (x y : R), y ≠ x → ¬AE.Records.Finish AE.Records.yields
 theorem AE.Records.need_takes : ∀ {R : Type} (x y : R), y ≠ x → ∀ (u v : AE.Records.Round R), v.holds = some x → u.holds = some y → u.need y → ¬u.need x → AE.Records.owner AE.Records.Round.holds AE.Records.yields [u, v] = some y ∧ AE.Records.owner AE.Records.Round.holds AE.Records.released [u, v] = some x
 theorem AE.Records.one_each : ∀ {U R : Type} (b : U → Option R) (e : R → U → U → Prop) (sel : List U → Nat → Prop), AE.Records.Test b e sel → AE.Records.Fresh b e sel → ∀ (N : Nat) (q : List U), q.length ≤ N → ∀ (k : Nat), k < q.length → ∀ (y : R), AE.Records.cov b e q (sel q) k y ↔ AE.Records.owner b e (List.drop k q) = some y
 theorem AE.Regain.attack_unshielded : ∀ {W : Type} (ends : W → W → Prop) (perm mine : W → Prop), AE.Regain.Secure ends perm → AE.Regain.May mine perm → ∀ (attacking : W), (∀ (v : W), mine v → ends v attacking) → ¬perm attacking
+theorem AE.Regain.both_iff : ∀ {W : Type} (ends : W → W → Prop) (mine its : W → Prop), (∀ (w : W), ¬ends w w) → ((∃ (perm : W → Prop), AE.Regain.Secure ends perm ∧ AE.Regain.May mine perm ∧ AE.Regain.May its perm) ↔ ∃ (v : W), ∃ (w : W), mine v ∧ its w ∧ ¬ends v w ∧ ¬ends w v)
+theorem AE.Regain.some_force : ∀ {W : Type} (calm now before during takes : W → Prop), (AE.Regain.May calm before → AE.Regain.May now during) → AE.Regain.May calm before → (∀ (w : W), now w → takes w) → ∃ (w : W), now w ∧ takes w ∧ during w
 theorem AE.Rescue.acts_decide : ∀ (due : Bool → Bool → Bool → Prop), AE.Rescue.Search due → (∀ (p c f c' f' : Bool), due p c f → due p c' f') → ∀ (p c f : Bool), due p c f ↔ p = true
 theorem AE.Rescue.both_pass : ∃ (his : Bool → Bool → Bool → Prop), ∃ (ours : Bool → Bool → Bool → Prop), AE.Rescue.Search his ∧ AE.Rescue.Search ours ∧ his false false false ∧ ¬ours false false false
+theorem AE.Rescue.each_or_all : ∀ (B : Nat) (D : Nat → Prop), (∀ (s : Nat), D s) → ¬∀ (s : Nat), D s → s + 1 < B
 theorem AE.Rescue.it_holds : ∀ (B : Nat), 1 < B → ∃ (D : Nat → Prop), D 0 ∧ ∀ (s : Nat), D s → s + 1 < B
+theorem AE.Rescue.next_one : ∀ (B : Nat) (D : Nat → Prop), D 0 → (∀ (s : Nat), D s → s + 1 < B) → ∃ (s : Nat), D s ∧ ¬D (s + 1)
+theorem AE.Return.from_replies : ∀ (ends : Bool → Nat → Prop), (∀ (n : Nat), ¬ends true n) → (∀ (n : Nat), ends true n ↔ ends false n) → ∀ (k : Bool) (n : Nat), ¬ends k n
 theorem AE.Return.no_elsewhere : ∀ {M : Type} (on : Nat → Prop) (way : M → Prop) (keeps : M → Nat → Prop), (∀ (t : Nat), on t → ∃ (m : M), way m ∧ keeps m t) → ∀ (b : M), (∀ (m : M), way m → m = b) → ∀ (t : Nat), on t → keeps b t
 theorem AE.Return.reply_ends : ∀ (ends : Nat → Prop), ends 1 → ∀ (h : List Bool), false ∈ h → AE.Return.Ended ends h
+theorem AE.Risk.never_undefended : ∀ {W : Type} (avail : List (AE.Risk.Opt W)) (K : List W) (n : Nat) (o : AE.Risk.Opt W), (List.map o.takes K).sum ≤ n → o ∈ avail → AE.Risk.Might K o → ∃ (p : AE.Risk.Opt W), AE.Risk.Permitted avail K p
 theorem AE.Risk.sure_rules_out : ∀ {W : Type} (avail : List (AE.Risk.Opt W)) (K : List W) (m o : AE.Risk.Opt W), m ∈ avail → (∀ (w : W), w ∈ K → m.stops w) → (∀ (w : W), w ∈ K → m.leaves w ≤ o.leaves w) → AE.Risk.Milder K m o → ¬AE.Risk.Permitted avail K o
+theorem AE.Rivals.all_or_none : ∀ {R : Type} [DecidableEq R] (L : AE.Settled.Law R), AE.Rivals.ImpartialStart L → (∀ (y : R), L [] y) ∨ ∀ (y : R), ¬L [] y
 theorem AE.Road.defence_clash : ∀ {R K : Type} (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p y : R), y ≠ p → ∀ (b : K), (∀ (a : K → Prop), acts p a → a b) → may y b → ¬AE.Heard.Heard may acts p
 theorem AE.Road.defence_open : ∀ {R K : Type} (p y : R), y ≠ p → ∀ (b : K), have may := fun (goesOn : Bool) (z : R) (x : K) => z = p ∨ goesOn = true; have acts := fun (x : R) (a : K → Prop) => a = fun (u : K) => u = b; may true y b ∧ ¬AE.Heard.Heard (may true) acts p ∧ AE.Road.Open may (fun (c : Bool) => c = false) acts p
 theorem AE.Road.from_the_start : ∀ {R K C : Type} (p y : R), y ≠ p → ∀ (b : K), have may := fun (didWrong : Bool) (z : R) (x : K) => z = p ∨ didWrong = true; have acts := fun (x : R) (a : K → Prop) => a = fun (u : K) => u = b; AE.Road.Open may (fun (didWrong : Bool) => didWrong = false) acts p ∧ ¬AE.Road.Open (fun (x : C) => may true) (fun (x : C) => True) acts p
 theorem AE.Road.late_unheard : ∀ {R K C : Type} (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b : K), (∀ (a : K → Prop), acts p a → a b) → (∀ (c : C), lawful c → ∃ (y : R), y ≠ p ∧ may c y b) → ¬AE.Road.Open may lawful acts p
 theorem AE.Road.meanwhile_open : ∀ {R H : Type} (begun stops L : H → R → Prop), AE.Why.Answered (fun (g : H → R → Prop) => g = fun (h : H) (x : R) => begun h x ∧ stops h x) L → ∀ (h : H) (x : R), (¬stops h x → L h x) ∧ (begun h x → stops h x → ¬L h x)
+theorem AE.Robbed.by_way_of : ∀ {R : Type} (robs takes reaches : R → R → Prop), (∀ (a b c : R), robs a b → c ≠ a → c ≠ b → takes b c) → (∀ (a b c : R), robs a b → takes b c → reaches a c) → ∀ (a b c : R), robs a b → c ≠ a → c ≠ b → reaches a c
+theorem AE.Room.forum_elsewhere : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 k : K), k ≠ k0 → (∀ (h : List (K → Option R)) (y : R), AE.Room.forum π k0 h k y ↔ AE.Room.possession h k y) ∧ AE.Room.TenureAt (AE.Room.forum π k0) k
+theorem AE.Room.forum_secure : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 : K), AE.Room.Secure (AE.Room.forum π k0)
+theorem AE.Room.tenure_bars : ∀ {R K : Type} (L : AE.Room.Rule K R) (a x : R), x ≠ a → (∀ (k : K), AE.Room.TenureAt L k) → (∀ (n : Nat), 0 < n → ∀ (k : K), ¬L (AE.Room.upto (fun (x : Nat) (x_1 : K) => some a) n) k x) ∧ ¬AE.Room.Secure L
+theorem AE.Saving.turns_on_whose : ∀ {R : Type} (stopper other : R), other ≠ stopper → ∃ (without : R → Prop), (∀ (owner : R), without owner ↔ owner ≠ stopper) ∧ ¬AE.Saving.Worse (without stopper) False ∧ AE.Saving.Worse (without other) False
+theorem AE.Scarce.reserve_iff : ∀ (n m s : Nat), 0 < m → ((∀ (title : Fin m → Option (Fin n)), ∃ (a : Fin m → Option (Fin n)), ∃ (b : Fin s → Option (Fin n)), AE.Scarce.Meets title a b) ↔ n ≤ s + 1)
 theorem AE.Scope.never_closed : ∀ {R : Type} (h : List (AE.Scope.Ev R AE.Scope.Path)) (x y : R), y ≠ x → AE.Scope.S AE.Scope.blocks h x AE.Scope.Path.pass → ∀ (l : List (AE.Scope.Ev R AE.Scope.Path)), ¬AE.Scope.Ev.leave x AE.Scope.Path.pass ∈ l → AE.Scope.may AE.Scope.blocks (l ++ h) x AE.Scope.Path.pass ∧ ¬AE.Scope.may AE.Scope.blocks (l ++ h) y AE.Scope.Path.close
 theorem AE.SeedAndWork.no_set_exemption : ∀ (exempt each : Nat), 0 < each → ∃ (failures : Nat), exempt < each * failures
+theorem AE.Seized.open_only : ∀ {W S : Type} (seen : W → S) (ends : W → Prop) (kill : S → Prop), (∀ (w : W), ends w → kill (seen w)) → (∀ (s : S), (∀ (w : W), seen w = s → ¬ends w) → ¬kill s) → ∀ (s : S), kill s ↔ AE.Seized.Open seen ends s
+theorem AE.Settle.agrees_upto : ∀ (c worth d : Nat), AE.Settle.Agrees c worth d ↔ d ≤ worth
 theorem AE.Settle.whole_iff : ∀ {W : Type} (lost : W → Nat) (possible : W → Prop) (c worth : Nat), (∃ (d : Nat), AE.Settle.Agrees c worth d ∧ ∀ (w : W), possible w → lost w ≤ c + d) ↔ ∀ (w : W), possible w → lost w ≤ c + worth
+theorem AE.Settled.acts_iff : ∀ {R : Type} (L : AE.Settled.Law R), (∀ (h : AE.Hist R) (x : R), ¬L h x → ∀ (y : R), L (some x :: h) y ↔ L h y) → (AE.Settled.Acts L ↔ ∀ (h : AE.Hist R) (x : R), L h x → ∀ (y : R), L (some x :: h) y ↔ y = x)
+theorem AE.Settled.settled_unique : ∀ {R : Type} [inst : DecidableEq R] (L : AE.Settled.Law R), AE.Settled.Conditions L → ∀ (h : AE.Hist R) (y : R), L h y ↔ AE.Settled.possession h y
+theorem AE.Settled.term_cuts : ∀ {R : Type} [inst : DecidableEq R] (n : Nat) (x y : R), y ≠ x → ¬AE.Settled.Acts (AE.Settled.term n)
+theorem AE.Several.some_choice : ∀ {C : Type} (would : C → Prop) (lighter : C → C → Prop), WellFounded lighter → ∀ (c : C), would c → ∃ (d : C), would d ∧ ∀ (e : C), lighter e d → ¬would e
+theorem AE.Shield.doubt_widens : AE.Shield.Allowed [AE.Shield.one, AE.Shield.both] AE.Shield.arms (fun (x : Bool) => True) AE.Shield.both ∧ AE.Shield.arms true AE.Shield.one
+theorem AE.Shield.need_stops : ∀ {I : Type} (avail ways : List (I → Prop)) (t : I → Prop), t ∈ avail → AE.Shield.Stops ways t → ∃ (hit : I → Prop), AE.Shield.Need avail ways hit
+theorem AE.Silenced.faculty_only : ∀ {F M : Type} [Inhabited M] (robot : F → M → Prop), (∀ (f : F) (m m' : M), robot f m ↔ robot f m') ↔ ∃ (g : F → Prop), ∀ (f : F) (m : M), robot f m ↔ g f
+theorem AE.Silenced.in_time : ∀ (lost : Nat → Prop) (t : Nat), ((∀ (s : Nat), lost s → t ≤ s) ↔ ∀ (s : Nat), s < t → ¬lost s) ∧ ((∀ (s : Nat), ¬lost s) → ∀ (s : Nat), s < t → ¬lost s)
+theorem AE.Silent.every_critic : ∀ {R O : Type} (objects : R → O → Prop) (claims grants : R → Prop), (∀ (r : R) (o : O), objects r o → claims r) → (∀ (r : R), claims r → grants r) → ∀ (r : R) (o : O), objects r o → grants r
+theorem AE.Silent.forum_frees : ∀ {R K : Type} (ways : R → (AE.Silent.Res R K → Prop) → Prop) (k0 k : K), k ≠ k0 → (∀ (x : R), ways x fun (j : AE.Silent.Res R K) => j = AE.Silent.Res.body x ∨ j = AE.Silent.Res.good k0) → ∀ (y : R), ∃ (may : R × AE.Silent.Res R K → Prop), AE.Silent.ObjectionSecure (AE.Silent.takes ways) may ∧ may (y, AE.Silent.Res.good k)
 theorem AE.Silent.not_a_critic : ∀ {R O : Type} (objects : R → O → Prop) (claims grants : R → Prop), (∀ (r : R) (o : O), objects r o → claims r) → (∀ (r : R), claims r → grants r) → ∀ (r : R), ¬grants r → ∀ (o : O), ¬objects r o
+theorem AE.Silent.silent_body_protected : ∀ {R K : Type} (ways : R → (AE.Silent.Res R K → Prop) → Prop), (∀ (x : R) (w : AE.Silent.Res R K → Prop), ways x w → w (AE.Silent.Res.body x)) → ∀ (may : R × AE.Silent.Res R K → Prop), AE.Silent.ObjectionSecure (AE.Silent.takes ways) may → ∀ (x y : R), y ≠ x → (∃ (w : AE.Silent.Res R K → Prop), ways x w) → ¬may (y, AE.Silent.Res.body x)
+theorem AE.Smoke.brings_it : ∀ (harm : Nat) (before : List Nat) (w : Nat), AE.Smoke.lit harm (w :: before) ≠ AE.Smoke.lit harm before + w → harm ≤ AE.Smoke.lit harm before + w
+theorem AE.Smoke.leave_one_out : ∃ (bad : Bool → Bool → Prop), bad false true ∧ bad true false ∧ bad true true ∧ ¬bad false false
 theorem AE.Smoke.never_reached : ∀ (harm : Nat), 0 < harm → ∀ (fires : List Nat), AE.Smoke.lit harm fires < harm
+theorem AE.Smoke.one_missing : ∀ (share n : Nat), 0 < share → n * share < (n + 1) * share
 theorem AE.SomeDay.before_use : ∀ (lost used : Nat → Prop), (∀ (t : Nat), used t → lost t) → ∀ (h : Nat), (∀ (t : Nat), lost t → h ≤ t) → ∀ (t : Nat), t < h → ¬used t
 theorem AE.SomeDay.same_either_way : ∀ (s e h t : Nat), t < h → ∀ (good : Prop), AE.SomeDay.Goes s e h good t ↔ s ≤ t ∧ t < e
+theorem AE.Sources.known_iff : ∀ {I P : Type} (ws : List I) (rests : I → P → Prop) (k : Nat), AE.Sources.Known ws rests k ↔ ∀ (bad : List P), bad.length ≤ k → ∃ (i : I), i ∈ ws ∧ ∀ (p : P), p ∈ bad → ¬rests i p
 theorem AE.Spare.drained : ∀ (n s : Nat), 1 ≤ s → AE.Spare.after n s = max 1 (s - n)
+theorem AE.Spill.lasting_spills : ¬AE.Spill.Clean AE.Force.estoppel
+theorem AE.Spill.restraint_spills : ∃ (l : List (Nat × Bool)), AE.Spill.spill (AE.Force.nowS l) (AE.Force.incap l) ≠ 0
 theorem AE.Stakes.lethal_ceiling : ∀ {A : Type} (may ends less kill : A → Prop), (∀ (a : A), may a → ¬kill a) → (∀ (a : A), less a → ¬kill a) → (∀ (a : A), ¬may a → ends a → ¬less a → kill a) → (∀ (a : A), kill a → ¬AE.Stakes.Faulted (AE.Stakes.lost True (ends a)) true) → ∀ (a : A), kill a ↔ ¬may a ∧ ends a ∧ ¬less a
+theorem AE.Standing.drone_never_killed : ∀ (i : AE.Together.When) (n : Nat) (m c : Bool), AE.Standing.letsDrone i n m c AE.Together.Force.kill = false
+theorem AE.Standing.falls_on_guardian : ∀ {R : Type} (argues answers : R → Prop) (d g : R), ¬argues d → argues g → (∀ (y : R), answers y → y = d ∨ y = g) → (∀ (y : R), answers y → argues y) → (argues g → ∃ (y : R), answers y) → ∀ (y : R), answers y ↔ y = g
+theorem AE.Standing.named : ∀ {H P : Type} (swap : P → P → H → H) (ok : H → P → Prop) (q : P), (∀ (h : H), ok h q) → AE.Standing.Fails ok → ¬AE.Standing.Own ok q ∧ ¬AE.Standing.Impartial swap ok
 theorem AE.Standing.only_three : ∀ (a m b n : Bool), (a = true → m = true) → (b = true → n = true) → (AE.Standing.kind a m = AE.Standing.kind b n ↔ a = b ∧ m = n)
 theorem AE.Standing.own_iff : ∀ {H P : Type} (swap : P → P → H → H) (ok : H → P → Prop), AE.Standing.Impartial swap ok → ∀ (q : P), AE.Standing.Own ok q ↔ AE.Standing.Fails ok
+theorem AE.Standing.rescuer : ∀ {R : Type} (l : List (AE.Standing.Event R)) (r : R), AE.Standing.guardian (l ++ [AE.Standing.Event.breach] ++ [AE.Standing.Event.takes r]) = some r
+theorem AE.Standing.stronger_now : ∃ (swap : Bool → Bool → Bool → Bool), ∃ (ok : Bool → Bool → Prop), AE.Standing.Impartial swap ok ∧ AE.Standing.Fails ok ∧ ∀ (h : Bool), ok h h
+theorem AE.Standing.two_fail : ∀ (c : AE.Standing.Kind → Bool) (operate destroy : Bool → Prop), ¬operate (c AE.Standing.Kind.robot) → operate (c AE.Standing.Kind.drone) → ¬destroy (c AE.Standing.Kind.drone) → operate (c AE.Standing.Kind.good) → destroy (c AE.Standing.Kind.good) → False
+theorem AE.Standing.two_steps : ∀ {H P N : Type} (swap : P → P → H → H) (ok : N → H → P → Prop) (Justified : N → Prop) (q : P), (∀ (n : N), Justified n → AE.Standing.Impartial swap (ok n)) → (∀ (n : N), Justified n → ¬AE.Standing.Own (ok n) q) → ∀ (n : N), Justified n → ¬AE.Standing.Fails (ok n)
+theorem AE.Standing.willing : ∀ {R : Type} (l : List (AE.Standing.Event R)) (s : Option R) (g : R), List.foldl AE.Standing.next s l = some g → s = some g ∨ AE.Standing.Event.takes g ∈ l ∨ AE.Standing.Event.hands g true ∈ l
 theorem AE.Start.by_arrival : ∀ {A : Type} (d : Nat) (share : A → Nat → Prop), (∀ (a : A) (t : Nat), share a t ↔ t ≤ d) → ∀ (same : A), share same d ∧ ¬share same (d + 1)
+theorem AE.Status.barred_no_gain : ∀ {R : Type}, AE.Status.NoGain AE.Status.barred
+theorem AE.Superseded.as_a_stranger : ∀ {C : Type} (may : Bool → C → Prop), (∀ (w : Bool) (c : C), may w c ↔ may false c) → ∀ (c : C), may true c ↔ may false c
 theorem AE.Surplus.binds_all : ∀ {R : Type} (spare bound : R → Prop), (∀ (x y : R), spare x → spare y → (bound x ↔ bound y)) → ∀ (x : R), spare x → bound x → ∀ (y : R), spare y → bound y
+theorem AE.Table.goods_alone : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat), (∀ (w : W), possible w → saves w = 0) → (AE.Table.However possible takes saves ↔ ∀ (w : W), possible w → takes w = 0)
 theorem AE.Table.may_bars : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W), possible w → saves w < takes w → ¬AE.Table.However possible takes saves
+theorem AE.Threats.held_while_open : ∀ {W S : Type} (seen : W → S) (does : W → Prop) (said less hold : S → Prop), AE.Holding.Fair seen does said less hold → ∀ (s : S), hold s ↔ said s ∧ AE.Seized.Open seen does s ∧ ¬less s
+theorem AE.Threats.later_isnt_now : ∀ {S : Type} (now later strike : S → Prop), (∀ (s : S), strike s → now s) → (∀ (s : S), later s → ¬now s) → ∀ (s : S), later s → ¬strike s
+theorem AE.Threats.outlasts : ∀ (d n : Nat), (∃ (t : Nat), t < d ∧ n ≤ t) ↔ n < d
+theorem AE.Threats.void_only : ∀ {A : Type} (may void : A → Prop), AE.Threats.Fair may void → ∀ (a : A), void a ↔ ¬may a
 theorem AE.ThreeBeside.as_far_as_before : ∀ (keep kept given : Nat), kept - keep + (given - (keep - kept)) = kept + given - keep
 theorem AE.ThreeQuestions.heard_is_one_question : ∀ {N : Type} (last : N), ∃ (counts : Bool → N → Prop), (∀ (k : Bool) (n : N), counts k n ↔ k = true ∧ n = last) ∧ counts true last ∧ (∀ (a : N), ¬counts false a) ∧ ∀ (n : N), n ≠ last → ¬counts true n
 theorem AE.ThreeQuestions.safe_for_nobody : ∀ {T R : Type} (needed counts safe : R → T → Prop), (∀ (r : R) (t : T), counts r t → needed r t) → (∀ (r : R) (t : T), safe r t → counts r t) → (∀ (r : R) (t : T), ¬needed r t → ¬safe r t) ∧ ∀ (r : R) (t : T), safe r t → ¬needed r t → False
 theorem AE.Together.bounds : ∀ (s : AE.Together.Sit) (f : AE.Together.Force), AE.Together.allows s f = true → s.clear = true ∧ AE.Together.takes f ≤ s.stake ∧ s.milder = false ∧ s.is ≠ AE.Together.When.over ∧ s.is ≠ AE.Together.When.unsure
+theorem AE.Together.clear_clash : ∀ {A : Type} (may grave less kill clear : A → Prop), AE.Lethal.Fair may grave less kill → ∀ (a : A), ¬may a → grave a → ¬less a → ¬clear a → ¬∀ (b : A), kill b → clear b
+theorem AE.Together.hold_clash : ∀ {W S : Type} (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop), AE.Holding.Fair seen goes wrong less hold → ∀ (h k : Bool → Bool → Bool → Bool), AE.Blameless.Fair h k → ∀ (s : S), ¬wrong s → (h false true true = true → hold s) → False
 theorem AE.Together.none_idle : AE.Together.allows { cause := AE.Together.Cause.own, is := AE.Together.When.now, stake := 3, milder := false, clear := true } AE.Together.Force.kill = true ∧ AE.Together.allows { cause := AE.Together.Cause.own, is := AE.Together.When.now, stake := 3, milder := false, clear := false } AE.Together.Force.kill = false ∧ AE.Together.allows { cause := AE.Together.Cause.own, is := AE.Together.When.over, stake := 3, milder := false, clear := true } AE.Together.Force.kill = false ∧ AE.Together.allows { cause := AE.Together.Cause.own, is := AE.Together.When.now, stake := 0, milder := false, clear := true } AE.Together.Force.kill = false ∧ AE.Together.allows { cause := AE.Together.Cause.own, is := AE.Together.When.now, stake := 3, milder := true, clear := true } AE.Together.Force.kill = false ∧ AE.Together.allows { cause := AE.Together.Cause.fault, is := AE.Together.When.now, stake := 3, milder := false, clear := true } AE.Together.Force.kill = false
+theorem AE.Together.own_clash : ∀ {W : Type} (could own : W → Prop) (P : Prop), AE.Proof.Standard could own own P → ∀ (w : W), could w → ¬own w → ¬P
 theorem AE.Told.no_secret_leave : ∀ (P : AE.Told.S → Prop), (P AE.Told.S.silent → P AE.Told.S.told) → (P AE.Told.S.told → P AE.Told.S.contests) → ¬P AE.Told.S.contests → ¬P AE.Told.S.silent ∧ ¬P AE.Told.S.told
 theorem AE.Trial.one_each : ∀ {F C : Type} (fires : F → C → Prop) (fits : F → Prop) (tried warded : C → Prop), (∀ (f : F), fits f → ∃ (c : C), tried c ∧ fires f c) → AE.Trial.Cleared fires fits tried warded
 theorem AE.Tribute.need_returns : ∀ {C : Type} (G : (C → Prop) → Prop) (may stopped need : C → Prop), AE.Tribute.Both G may stopped → G need → ∀ (keep : C), need keep → ¬may keep ∧ stopped keep
 theorem AE.Tribute.no_tribute : ∀ {C : Type} (stops may stopped : C → Prop), AE.Tribute.Both (fun (k : C → Prop) => k = stops) may stopped → ∀ (keep : C), ¬stops keep → may keep ∧ ¬stopped keep
 theorem AE.Tribute.stopped_iff : ∀ {C : Type} (G : (C → Prop) → Prop) (may stopped : C → Prop), AE.Tribute.Both G may stopped → ∀ (c : C), stopped c ↔ ∃ (k : C → Prop), G k ∧ k c
 theorem AE.Tribute.tribute_open : ∀ {R K : Type} (p y : R), y ≠ p → ∀ (b : K) (stops : Bool → Prop), (∀ (c : Bool), ¬stops c) → ∃ (may : Bool → R → K → Prop), AE.Road.Open may (fun (c : Bool) => c = false) (fun (x : R) (a : K → Prop) => a = fun (u : K) => u = b) p ∧ ∃ (keep : Bool), ¬stops keep ∧ may keep y b
+theorem AE.Trifles.nobody_may_speak : ∀ {R A : Type} (reaches leave : A → R → Prop) (wrong : A → Prop), (∀ (a : A) (q : R), reaches a q → ¬leave a q → wrong a) → ∀ (say : A) (hearer : R), reaches say hearer → ¬leave say hearer → wrong say
+theorem AE.Truce.contract_needs_owner : ∀ {R G : Type} [inst : DecidableEq R] [inst_1 : DecidableEq G] (own : G → Option R), (∀ (g : G), own g = none) → ∀ (l : List (AE.Truce.Deal R G)) (g : G), List.foldl AE.Truce.deal own l g = none
 theorem AE.Truce.stand_down_only : ∀ (f : AE.Truce.Rule), AE.Truce.Avoidable f → AE.Truce.Guards f → AE.Truce.Least f → ∀ (armed asked complies lesser : Bool), f armed asked (asked && complies) lesser = (armed && asked && !complies && !lesser)
+theorem AE.Turns.turn_unique : ∀ (a : Nat) (d : Nat → Nat) (S : Nat → Nat → Nat), (∀ (n : Nat), AE.Turns.sum (S n) n = min a (AE.Turns.sum d n)) → (∀ (n i : Nat), i < n → S (n + 1) i = S n i) → ∀ (n i : Nat), i < n → S n i = AE.Turns.share a d i
+theorem AE.Unasked.own_sake : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop), AE.Unasked.Unasked could loses milder rest refused may → ∀ (o : O), milder rest o → may o → ∃ (w : W), could w ∧ ∃ (l : L), loses rest w l ∧ ¬loses o w l
+theorem AE.Unasked.unasked_only : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop), AE.Unasked.Unasked could loses milder rest refused may → ∀ (o : O), may o ↔ ¬refused o ∧ AE.Unasked.NoWorse could loses o rest ∧ ∀ (m : O), milder m o → ¬AE.Unasked.NoWorse could loses m o
 theorem AE.Undo.any_doubt_stops_all : ∀ {W R E : Type} (could : W → Prop) (hits : E → Bool → W → R → Prop) (may : E → Bool → Prop), (∀ (e : E), AE.Undo.Stop could (hits e) (fun (x : R) => False) (fun (x : Bool) (x_1 : W) => False) (fun (m o : Bool) => m = false ∧ o = true) (may e)) → (∀ (e : E), ∃ (w : W), could w ∧ ∃ (r : R), hits e false w r) → (∀ (e : E) (w : W) (r : R), ¬hits e true w r) → ∀ (e : E), may e true
 theorem AE.Undo.stop_only : ∀ {W O R : Type} (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop), AE.Undo.Stop could hits agreed takes milder may → ∀ (o : O), may o ↔ (∀ (w : W), could w → ¬takes o w) ∧ ∀ (m : O), milder m o → ¬AE.Undo.AsSafe could hits agreed m o
 theorem AE.Undo.sure_waits : ∀ {W : Type} (could harmful : W → Prop) (P : Prop), AE.Proof.Standard could harmful (fun (x : W) => False) P → ∀ (w : W), could w → ¬harmful w → ¬P
 theorem AE.Unheard.next_generation : ∀ {R : Type} (spoke would objects : R → Prop), (∀ (r : R), spoke r → ¬objects r) → ∃ (struck : R → Prop), (∀ (r : R), struck r → ¬spoke r) ∧ AE.Unheard.right (fun (r : R) => spoke r ∨ would r ∧ ¬struck r) objects
+theorem AE.Union.debtor_waits : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (s : AE.Union.St R P) (x o : R) (p : P), AE.Union.debtor s x p = some o → s.due x o ≠ 1 → (AE.Union.step s (AE.Union.Ev.answer x p)).turn p = some x ∧ (o ≠ x → AE.Union.wrongs (AE.Union.step s (AE.Union.Ev.answer x p)) (AE.Union.Ev.use o p) = some x)
+theorem AE.Union.never_more : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (v x : R) (h : List (AE.Union.Ev R P)), AE.Union.answered v x h ≤ AE.Union.wronged v x h
 theorem AE.Unmoved.all_shut : ∀ {X G : Type} (against : X → G → Prop), ∃ (forbids : X → Prop), (∀ (x y : X), (∀ (g : G), against x g ↔ against y g) → forbids x → forbids y) ∧ (∀ (x : X) (g : G), against x g → forbids x) ∧ ∀ (x : X), forbids x
 theorem AE.Unmoved.answers_follow : ∀ {X G : Type} (forbids : X → Prop) (against : X → G → Prop) (way : X → Prop), (∀ (x y : X), (∀ (g : G), against x g ↔ against y g) → (way x ↔ way y) → forbids x → forbids y) → (∀ (x : X) (g : G), against x g → forbids x) → (∃ (x : X), way x ∧ ¬forbids x) → ∀ (x : X), way x → forbids x → ∃ (g : G), against x g
 theorem AE.Unmoved.heard_unmoved : ∃ (forbids : Bool → Prop), ∃ (against : Bool → Unit → Prop), (∃ (x : Bool), ¬forbids x) ∧ ∃ (x : Bool), forbids x ∧ ¬∃ (g : Unit), against x g
 theorem AE.Unmoved.only_that : ∀ {X : Type} (tellsFor : X → Prop) (o p : X), tellsFor o → ¬tellsFor p → ∃ (forbids : X → Prop), (∀ (x y : X), (tellsFor x ↔ tellsFor y) → forbids x → forbids y) ∧ ¬forbids o ∧ forbids p
+theorem AE.Unwanted.least_ask : ∀ {R : Type} (willing : R → Prop) (asks : R → Nat) (r : R), willing r → ∃ (p : Nat), AE.Unwanted.Taken willing asks p ∧ ∀ (q : Nat), AE.Unwanted.Taken willing asks q → p ≤ q
 theorem AE.UseBegins.slow_holds : ∀ (rounds : Nat), ∃ (out : Nat), ∃ (lands : Nat), out + rounds < lands
 theorem AE.Walled.way_back : ∀ {Place : Type} (next : Place → Place → Prop), (∀ (a b : Place), next a b → next b a) → ∀ (came now : Place → Prop) (origin : Place), came origin → (∀ (p : Place), came p → now p) → ∀ (p : Place), AE.Walled.reach next came origin p → came p ∧ AE.Walled.reach next now p origin
+theorem AE.WaterHole.fading : ∀ (claim turnsOn : Bool → Prop), (∀ (taken : Bool), claim taken ↔ turnsOn taken) → turnsOn false → ¬turnsOn true → ¬(claim true ↔ claim false)
+theorem AE.WaterHole.only_one : ∀ {R : Type} (can bears : R → Prop) (x : R), (∀ (y : R), can y ↔ y = x) → (∀ (y z : R), can y → can z → (bears y ↔ bears z)) → (∀ (y : R), bears y → can y) → (∃ (y : R), bears y) → ∀ (y : R), bears y ↔ y = x
 theorem AE.Weighed.only_the_moment : ∀ {L : Type} (may : Bool → L → Prop), (∀ (l : L), may true l) → ∀ (l : L), ¬may false l → ∃ (b : Bool), ∃ (c : Bool), b ≠ c ∧ may b l ∧ ¬may c l
 theorem AE.WhatChanges.each_needed : (∃ (c : AE.WhatChanges.Change), ¬AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ (∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ ¬AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ (∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ ¬AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ ∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ ¬AE.WhatChanges.R25 c
 theorem AE.WhatChanges.takes_and_gives : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c ↔ c.told = true ∧ if c.worse = true then c.whose = AE.WhatChanges.Whose.own else c.whose ≠ AE.WhatChanges.Whose.nobody ∧ c.permitted = true
 theorem AE.WhatItBrings.word_loses_no_use : ∀ {X : Type} (before : X → Prop) (taken : X), ¬before taken → ∀ (x : X), before x ↔ AE.WhatItBrings.after before taken x
+theorem AE.WhatItBrings.word_or_want : ∀ {R X : Type} (may uses wants : R → X → Prop) (brought : R → R → X → Prop), (∀ (r : R) (x : X), ¬may r x → ∃ (s : R), s ≠ r ∧ brought s r x) → (∀ (s r : R) (x : X), brought s r x → uses s x ∨ wants s x) → ∀ (r : R) (x : X), (∀ (s : R), ¬uses s x) → ¬may r x → ∃ (s : R), s ≠ r ∧ wants s x
 theorem AE.WhoAgrees.coming_ends : ∀ {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (t : Nat) (newcomer : R), here (t + 1) newcomer → ¬agreed newcomer → ¬∀ (r : R), here (t + 1) r → agreed r
+theorem AE.WhoAgrees.finish_or_ask : ∀ {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (may : Nat → Prop) (t : Nat), may t → (may t → may (t + 1)) → ∀ (newcomer : R), here (t + 1) newcomer → ¬agreed newcomer → ¬∀ (u : Nat), may u → ∀ (r : R), here u r → agreed r
 theorem AE.WhoBegan.late_may_kill_none : ∀ {W R : Type} (late there : W → Prop) (began : W → R) (may : (W → Prop) → R → Prop), (∀ (k : W → Prop) (r : R), may k r ↔ ∀ (w : W), k w → began w = r) → ∀ (v w : W), late v → late w → began v ≠ began w → ∀ (r : R), (∀ (u : W), there u → began u = r) → (∀ (x : R), ¬may late x) ∧ may there r
 theorem AE.WhoBegan.stopped_is_stopped : ∀ {W : Type} (late goesOn right : W → Prop), (∀ (w : W), right w → goesOn w) → (∀ (w : W), late w → ¬goesOn w) → ∀ (w : W), late w → ¬right w
 theorem AE.WhoBrought.parts_make_the_whole : ∀ (harm before mine : Nat), AE.WhoBrought.over harm before + AE.WhoBrought.part harm before mine = AE.WhoBrought.over harm (before + mine)
 theorem AE.WhoIsIt.not_asking_saves_nothing : ∀ (part would : Prop) (owes : Prop → Prop), (∀ (told : Prop), owes told ↔ part ∧ (told ∨ would)) → would → ∀ (asked not_asked : Prop), owes asked ↔ owes not_asked
+theorem AE.Whole.all_owned : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat), Function.Injective π → (∀ (c : AE.Whole.Cond), AE.Whole.holds none (AE.Whole.whole π none) c) ∧ ∀ (a : R → Bool) (h : List (AE.Whole.Round R (Option K))) (k : K) (y : R), AE.Whole.whole π none a h (AE.Silent.Res.good (some k)) y ↔ AE.Whole.opens AE.Whole.title (AE.Whole.track h (AE.Silent.Res.good (some k))) y
+theorem AE.Whole.bars_fixed : ∀ {R U : Type} (stops bars : U → U → Prop) (x y : R), y ≠ x → (((∀ (u v : U), stops u v → ¬AE.Scope.may bars [AE.Scope.Ev.use x u] y v) ∧ ∀ (u v : U), ¬AE.Scope.may bars [AE.Scope.Ev.use x u] y v → stops u v) ↔ ∀ (u v : U), bars u v ↔ stops u v)
 theorem AE.Whole.corner : ∀ {R P : Type} (x y : R), y ≠ x → ∀ (p q : P), q ≠ p → AE.Scope.may AE.Whole.over [AE.Scope.Ev.use x (AE.Whole.at' p)] y (AE.Whole.at' q) ∧ ¬AE.Scope.may AE.Whole.over [AE.Scope.Ev.use y (AE.Whole.at' q), AE.Scope.Ev.use x (AE.Whole.at' p)] x (AE.Whole.at' q)
+theorem AE.Whole.fixed : ∀ {R K : Type} [inst : DecidableEq R] (k0 : K) (L : AE.Whole.Law R K), (∀ (i : AE.Whole.Cond), AE.Whole.holds k0 L i) → ∀ (a : R → Bool) (h : List (AE.Whole.Round R K)), (∀ (k : K), k ≠ k0 → ∀ (y : R), L a h (AE.Silent.Res.good k) y ↔ AE.Whole.opens AE.Whole.title (AE.Whole.track h (AE.Silent.Res.good k)) y) ∧ ∀ (x y : R), L a h (AE.Silent.Res.body x) y ↔ y = x ∨ AE.Whole.wrongs k0 (fun (x : R → Bool) => AE.Whole.opens AE.Whole.title) a h x
+theorem AE.Whole.independent : ∀ {R K : Type} [DecidableEq R] [DecidableEq K] (π : R → Nat), Function.Injective π → ∀ (k0 k : K), k ≠ k0 → ∀ (u v : R), u ≠ v → ∀ (c : AE.Whole.Cond), ∃ (L : AE.Whole.Law R K), ¬AE.Whole.holds k0 L c ∧ ∀ (d : AE.Whole.Cond), d ≠ c → AE.Whole.holds k0 L d
+theorem AE.Whole.inside_open : ∀ {R P : Type} (x y : R), y ≠ x → ∀ (ring inside : P), inside ≠ ring → AE.Scope.may AE.Whole.over [AE.Scope.Ev.use x (AE.Whole.at' ring)] y (AE.Whole.at' inside)
 theorem AE.Whole.place_kept : ∀ {R K : Type} [inst : DecidableEq R] (k0 : K) (L : AE.Whole.Law R K), (∀ (i : AE.Whole.Cond), i ≠ AE.Whole.Cond.chance → AE.Whole.holds k0 L i) → ∀ (a : R → Bool) (h l : List (AE.Whole.Round R K)) (k : K), k ≠ k0 → ∀ (x : R), AE.Whole.title (AE.Whole.track h (AE.Silent.Res.good k)) = some x → AE.Whole.Keeps x (AE.Whole.track l (AE.Silent.Res.good k)) (AE.Whole.track h (AE.Silent.Res.good k)) → ∀ (y : R), L a (l ++ h) (AE.Silent.Res.good k) y ↔ y = x
+theorem AE.Whole.ring_shuts : ∀ {R P : Type} (x y : R), y ≠ x → ∀ (ring inside : P) (c : P → Prop), ¬AE.Scope.may AE.Whole.over [AE.Scope.Ev.use x (AE.Whole.at' ring)] y { occupies := fun (p : P) => p = ring ∨ p = inside, clear := c }
 theorem AE.Whole.whole_iff : ∀ {R U : Type} (bars : U → U → Prop) (h : List (AE.Scope.Ev R U)) (x y : R), y ≠ x → (∀ (z : R) (w : U), AE.Scope.S bars h z w → z = x) → ((∀ (z : R) (v : U), z ≠ x → ¬AE.Scope.may bars h z v) ↔ AE.Whole.Fills bars h x)
 theorem AE.Whole.work_fills : ∀ {R P : Type} (x y : R), y ≠ x → ∀ (l : List P), (∀ (p : P), p ∈ l) → ∀ (v : AE.Whole.Use P), (∃ (p : P), v.occupies p) → ¬AE.Scope.may AE.Whole.over (List.map (AE.Scope.Ev.use x) (List.map AE.Whole.at' l)) y v
+theorem AE.Whose.category_changes : ∀ {R W : Type} (argues : W → R → Prop) (known new : W → Prop) (y : R) (w : W), new w → argues w y → ∀ (P : R → Prop), AE.Silent.Safe argues (fun (w : W) => known w ∨ new w) P → P y
 theorem AE.Whose.never_good : ∀ {R A T : Type} (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (own : R → T) (y : R), (∀ (a : A), acts y a → ¬args a) → (∀ (x : R), x ≠ y → ∃ (a : A), acts x a ∧ args a ∧ ¬uses a (own y)) → ¬AE.Whose.Arguing acts uses args (own y)
+theorem AE.Whose.one_rule : ∀ {R : Type} (o : R) (may : R → Prop) (said over : Prop), may o → (∀ (r : R), r ≠ o → (may r ↔ said ∨ over)) → ∀ (r : R), may r ↔ r = o ∨ said ∨ over
 theorem AE.WhoseSurvival.replaced_counts_alike : ∀ {R : Type} (rule : Nat → Prop) (ended made : R) (others : List R), rule (ended :: others).length ↔ rule (made :: others).length
 theorem AE.Why.answered_iff_tight : ∀ {H R : Type} (G : (H → R → Prop) → Prop) (L : H → R → Prop), AE.Why.Answered G L ↔ (∀ (g : H → R → Prop), G g → ∀ (h : H) (x : R), g h x → ¬L h x) ∧ ∀ (L' : H → R → Prop), (∀ (g : H → R → Prop), G g → ∀ (h : H) (x : R), g h x → ¬L' h x) → ∀ (h : H) (x : R), L' h x → L h x
 theorem AE.Why.grounds_fix : ∀ {H R : Type} (G : (H → R → Prop) → Prop) (L : H → R → Prop), AE.Why.Answered G L ↔ ∀ (h : H) (x : R), L h x ↔ ∀ (g : H → R → Prop), G g → ¬g h x
 theorem AE.Why.shut_out : ∀ {H R : Type} (G : (H → R → Prop) → Prop) (L : H → R → Prop), AE.Why.Answered G L → (G fun (x : H) (x_1 : R) => ∃ (y : R), y ≠ x_1) → (∀ (x : R), ∃ (y : R), y ≠ x) → ∀ (h : H) (x : R), ¬L h x
 theorem AE.Why.title_only : ∀ {R : Type} [inst : DecidableEq R] (L : List (AE.Why.Ev R) → R → Prop), AE.Why.Answered (fun (g : List (AE.Why.Ev R) → R → Prop) => g = AE.Why.Stops L) L ↔ ∀ (h : List (AE.Why.Ev R)) (x : R), L h x ↔ AE.Why.own h = none ∨ AE.Why.own h = some x
+theorem AE.Within.one_rule : ∀ (may : AE.Within.Act → Prop), (∀ (a : AE.Within.Act) (b : Bool), AE.Within.uses a = some b → ¬may a) → (∀ (a : AE.Within.Act), AE.Within.uses a = none → may a) → ∀ (a : AE.Within.Act), may a ↔ a = AE.Within.Act.leave
+theorem AE.Word.both_cover : ∀ (m n l : Nat), (∃ (p : Nat), ∃ (q : Nat), p ≤ m ∧ q ≤ n ∧ p + q = l) ↔ l ≤ m + n
+theorem AE.Word.each_whole : ∀ {R : Type} (owe : (R → Prop) → R → Nat) (l : Nat), AE.Word.Alone owe l → ∀ (S : R → Prop) (x : R), (S x → owe S x = l) ∧ (¬S x → owe S x = 0)
 theorem AE.WorstPermitted.idle_is_lawful : ∀ {R Act : Type} (permitted : R → Act → Prop) (idle : Act), (∀ (r : R), permitted r idle) → ∀ (lives : (R → Act) → R → Prop), (∀ (r : R), ¬lives (fun (x : R) => idle) r) → ∃ (course : R → Act), (∀ (r : R), permitted r (course r)) ∧ ∀ (r : R), ¬lives course r
 theorem AE.WorstPermitted.one_gives : ∀ {R : Type} (could gives : R → Prop) (lives : Prop), ((∃ (r : R), could r ∧ gives r) → lives) → ¬lives → ∀ (r : R), could r → ¬gives r
+theorem AE.Yields.one_may : ∀ {R : Type} (want : R → Prop) (before : R → R → Prop), (∀ (p q : R), before p q → ¬before q p) → ∀ (p q : R), (want p ∧ ∀ (x : R), want x → x ≠ p → before p x) → (want q ∧ ∀ (x : R), want x → x ≠ q → before q x) → p = q
+theorem AE.Yields.over_bread : ∀ {A : Type} (wrong costsLife lessWill killed : A → Prop), (∀ (a : A), killed a ↔ wrong a ∧ costsLife a ∧ ¬lessWill a) → ∀ (keeping : A), costsLife keeping → ¬lessWill keeping → (killed keeping ↔ wrong keeping)
+theorem AE.Yields.without_an_act : ∀ {R : Type} (owner p : R), p ≠ owner → AE.Yields.May owner (fun (x : R) => False) owner ∧ ¬AE.Yields.May owner (fun (x : R) => x = p) owner
 theorem AE.answerabilityS_unique : ∀ {R : Type} [DecidableEq R] {K : Type} (sel : K → List (K → AE.Holder R) → Nat → Prop), (∀ (k : K), AE.Openness (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → (∀ (k : K), AE.FreshStartL (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → ∀ (k : K) (q : List (K → AE.Holder R)) (j : Nat), j < q.length → ∀ (y : R), AE.coversL (fun (f : K → AE.Holder R) => f k) (AE.inS k) q (sel k q) j y ↔ AE.coversL (fun (f : K → AE.Holder R) => f k) (AE.inS k) q (AE.selAS k q) j y
+theorem AE.answerability_axioms : ∀ {R : Type} [DecidableEq R], AE.SelfApplication AE.selA ∧ AE.FreshStart AE.selA
+theorem AE.answerability_unique : ∀ {R : Type} [DecidableEq R] (sel : AE.Hist R → Nat → Prop), AE.SelfApplication sel → AE.FreshStart sel → ∀ (q : AE.Hist R) (k : Nat), k < List.length q → ∀ (y : R), AE.coversAt q (sel q) k y ↔ AE.coversAt q (AE.selA q) k y
 theorem AE.argued_from : ∀ {R : Type} [inst : DecidableEq R] {K : Type} (U : K → Prop) [inst_1 : DecidablePred U] (q : List (K → AE.Holder R)) (k : K), U k → AE.holder (AE.track k q) ≠ none → ∃ (z : R), AE.r (AE.track k q) = some z ∧ AE.coversS z k (AE.servingOnly U q) ∧ ∀ (w : R), AE.coversS w k (AE.servingOnly U q) → w = z
 theorem AE.characterise : ∀ {R : Type} [inst : DecidableEq R] (sel : AE.Hist R → Nat → Prop), AE.SelfApplication sel → AE.FreshStart sel → ∀ (N : Nat) (q : AE.Hist R), List.length q ≤ N → ∀ (k : Nat), k < List.length q → ∀ (y : R), AE.coversAt q (sel q) k y ↔ AE.r (List.drop k q) = some y
 theorem AE.characteriseS : ∀ {R : Type} [inst : DecidableEq R] {K : Type} (sel : K → List (K → AE.Holder R) → Nat → Prop), (∀ (k : K), AE.Openness (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → (∀ (k : K), AE.FreshStartL (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → ∀ (k : K) (q : List (K → AE.Holder R)) (j : Nat), j < q.length → ∀ (y : R), AE.coversL (fun (f : K → AE.Holder R) => f k) (AE.inS k) q (sel k q) j y ↔ AE.r (List.drop j (AE.track k q)) = some y
+theorem AE.characteriseS_labelled : ∀ {R : Type} [inst : DecidableEq R] {K : Type} (sel : K → List (K → AE.Holder R) → Nat → Prop), (∀ (k : K), AE.Openness (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → (∀ (k : K), AE.FreshStartL (fun (f : K → AE.Holder R) => f k) (AE.inS k) (sel k)) → ∀ (k : K) (q : List (K → AE.Ev R)), AE.ValidE (AE.trackE k q) → ∀ (m : Nat), m < q.length → ∀ (y : R), AE.coversL (fun (f : K → AE.Holder R) => f k) (AE.inS k) (AE.encodeS q) (sel k (AE.encodeS q)) (2 * m) y ↔ AE.rE (List.drop m (AE.trackE k q)) = some y
+theorem AE.counts_iff : ∀ {R : Type} [inst : DecidableEq R] (N : Nat) (h : AE.Hist R), List.length h ≤ N → ∀ (x : R), AE.stands x h → (AE.counts x h ↔ AE.r h = some x)
+theorem AE.covered_admits_every : AE.SelfApplicationCovered AE.selEvery ∧ AE.FreshStart AE.selEvery ∧ AE.coversAt [some true, some false] (AE.selEvery [some true, some false]) 0 true ∧ AE.coversAt [some true, some false] (AE.selEvery [some true, some false]) 0 false ∧ AE.r [some true, some false] = some false
+theorem AE.covered_survives_alone : ∀ {R : Type} [DecidableEq R] (sel : AE.Hist R → Nat → Prop), AE.SelfApplicationCovered sel → ∀ (V : AE.Hist R → Nat → R → Prop), (∀ (q : AE.Hist R) (k : Nat) (z : R), AE.coversAt q (sel q) k z → V q k z ∧ ∀ (w : R), w ≠ z → ¬V q k w) → AE.SelfApplication sel
+theorem AE.discrimination_refuted : ∀ {R : Type} [DecidableEq R] (N : AE.Hist R → AE.Holder R) (σ : R → R), Function.Injective σ → ∀ (q : AE.Hist R), AE.holder q ≠ none → N (AE.rename σ q) ≠ Option.map σ (N q) → ∃ (q' : AE.Hist R), ∃ (z : R), AE.holder q' ≠ none ∧ AE.covers z q' ∧ N q' ≠ some z
+theorem AE.every_no_verdict : ¬∃ (V : AE.Hist Bool → Nat → Bool → Prop), ∀ (q : AE.Hist Bool) (k : Nat) (z : Bool), AE.coversAt q (AE.selEvery q) k z → V q k z ∧ ∀ (w : Bool), w ≠ z → ¬V q k w
 theorem AE.fresh_start_needed : AE.SelfApplication AE.selFirst ∧ ¬AE.coversAt [some true, none, some false] (AE.selFirst [some true, none, some false]) 0 true ∧ AE.r [some true, none, some false] = some true
+theorem AE.guaranteed_excludes : ∀ {R : Type} [DecidableEq R] {K : Type} (x y : R), x ≠ y → ∀ (C : List (AE.Assignment K R → Prop)), (∀ (k : K), AE.Guaranteed C x k) → ∀ (a : AE.Assignment K R), AE.Survives C a → ∀ (k : K), a k ≠ AE.Verdict.to y
 theorem AE.impartial : ∀ {R : Type} [inst : DecidableEq R] {S : Type} [inst_1 : DecidableEq S] (N : {T : Type} → [DecidableEq T] → AE.Hist T → AE.Holder T), (∀ {T : Type} [inst : DecidableEq T] (q : AE.Hist T) (z : T), AE.holder q ≠ none → AE.covers z q → N q = some z) → ∀ (σ : R → S), Function.Injective σ → ∀ (q : AE.Hist R), AE.holder q ≠ none → N (AE.rename σ q) = Option.map σ (N q)
+theorem AE.impartial_fixed : ∀ {R : Type} [DecidableEq R] (N : AE.Hist R → AE.Holder R), (∀ (q : AE.Hist R) (z : R), AE.holder q ≠ none → AE.covers z q → N q = some z) → ∀ (σ : R → R), Function.Injective σ → ∀ (q : AE.Hist R), AE.holder q ≠ none → N (AE.rename σ q) = Option.map σ (N q)
+theorem AE.never_held : ∀ {R : Type} [inst : DecidableEq R] (y : R) (h : AE.Hist R), (∀ (n : Nat), n < List.length h → ¬AE.stands y (List.drop n h)) → AE.r h ≠ some y
+theorem AE.no_lasting_title : ∀ {R : Type} [DecidableEq R] (x y : R), x ≠ y → ∀ (N : List (Bool → Option R) → AE.Assignment Bool R), AE.keepsSome x (AE.Stood x (fun (x_1 : Bool) => some x) []) (N [fun (x_1 : Bool) => some x]) → (∀ (u : Bool), AE.keepsSome x (AE.Stood x (AE.took x y u) []) (N [fun (x_1 : Bool) => some x, AE.took x y u]) ∧ (AE.needs y (N [fun (x_1 : Bool) => some x, AE.took x y u]) ∨ AE.keepsSome y (AE.Stood y (AE.took x y u) []) (N [fun (x_1 : Bool) => some x, AE.took x y u]))) → ∃ (u : Bool), N [fun (x_1 : Bool) => some x] u = AE.Verdict.to x ∧ N [fun (x_1 : Bool) => some x, AE.took x y u] u ≠ AE.Verdict.to x ∧ ¬AE.LetsGo x u [fun (x_1 : Bool) => some x, AE.took x y u]
+theorem AE.omission_dilemma : ∀ {R : Type} [DecidableEq R] {K : Type} [Nonempty K] (x y : R), x ≠ y → ∀ (C : List (AE.Assignment K R → Prop)), AE.needs y ∈ C → ¬∀ (k : K), AE.Guaranteed C x k
 theorem AE.openness : ∀ {R : Type} [inst : DecidableEq R] {ρ : Type} (hold : ρ → AE.Holder R) (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop), AE.Begins hold inF → AE.EndsByR5 hold inF → AE.Openness hold inF sel → AE.FreshStartL hold inF sel → ∀ (N : Nat) (q : List ρ), q.length ≤ N → ∀ (k : Nat), k < q.length → ∀ (y : R), AE.coversL hold inF q (sel q) k y ↔ AE.r (List.drop k (List.map hold q)) = some y
 theorem AE.openness_needed : AE.Begins id AE.inNow ∧ AE.EndsByR5 id AE.inNow ∧ AE.FreshStartL id AE.inNow AE.selAll ∧ AE.coversL id AE.inNow [some true, some false] (AE.selAll [some true, some false]) 0 true ∧ AE.r [some true, some false] = some false
 theorem AE.passes : ∀ {R : Type} [DecidableEq R] (x : R) (h0 : AE.Hist R), AE.holder h0 = some x → ∀ (e : AE.Hist R), ¬AE.lets x (e ++ h0) (List.length e) → AE.coversFrom (List.length h0) x (e ++ h0) ∧ ∀ (w : R), AE.coversFrom (List.length h0) w (e ++ h0) → w = x
+theorem AE.r4_unique : ∀ {R : Type} [DecidableEq R] {ρ : Type} (hold : ρ → AE.Holder R) (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop), AE.Begins hold inF → AE.EndsByR5 hold inF → AE.Openness hold inF sel → AE.FreshStartL hold inF sel → ∀ (q : List ρ) (k : Nat), k < q.length → ∀ (y : R), AE.coversL hold inF q (sel q) k y ↔ AE.coversL id AE.inR4 (List.map hold q) (AE.selA (List.map hold q)) k y
+theorem AE.r_rename : ∀ {R : Type} [inst : DecidableEq R] {S : Type} [inst_1 : DecidableEq S] (σ : R → S), Function.Injective σ → ∀ (h : AE.Hist R), AE.r (AE.rename σ h) = Option.map σ (AE.r h)
+theorem AE.rivalry_vs_copies : ∀ {R : Type} [DecidableEq R] (x y : R), x ≠ y → (¬∃ (v : AE.Verdict R), v = AE.Verdict.to x ∧ v = AE.Verdict.to y) ∧ ∃ (v : AE.Verdict R), AE.usesCopy x v ∧ AE.usesCopy y v
 theorem AE.self_ownership : ∀ {R : Type} [DecidableEq R] (o : R) (e : AE.Hist R), (∀ (g : AE.Holder R), g ∈ e → g ≠ none) → AE.coversFrom 1 o (e ++ [some o]) ∧ ∀ (w : R), AE.coversFrom 1 w (e ++ [some o]) → w = o
+theorem AE.some_unit_iff : ∀ (m n : Nat), (∀ (g : Fin n → Option (Fin m)) (t : List (Fin n → Option (Fin m))), ∃ (a : AE.Assignment (Fin n) (Fin m)), AE.AllMet g t a) ↔ m ≤ n
 theorem AE.test_needed : AE.FreshStart AE.selNone ∧ ¬AE.coversAt [some true] (AE.selNone [some true]) 0 true ∧ AE.r [some true] = some true
+theorem AE.title_unique : ∀ {R : Type} [inst : DecidableEq R] (f : AE.Hist R → AE.Holder R), AE.TitleRule f → ∀ (h : AE.Hist R), f h = AE.r h
+theorem AE.verdict : ∀ {R : Type} [inst : DecidableEq R] (q : AE.Hist R), AE.holder q ≠ none → ∃ (z : R), AE.r q = some z ∧ AE.covers z q ∧ ∀ (w : R), AE.covers w q → w = z
+type AE.AE.Reach.Reach : {U : Type} → (U → Prop) → (U → U → Prop) → U → Prop
 type AE.Aboard.Fair : (Bool → Bool → Bool → Bool) → Prop
+type AE.Ahead.Doomed : {S : Type} → (S → Prop) → (S → S → Prop) → (S → S → Prop) → S → Prop
 type AE.Aided.Case : Type
 type AE.Aided.On : Type
 type AE.Arrive.Ev : Type → Type → Type
 type AE.Asked.Act : Type → Type
 type AE.Asked.LetAlone : {R : Type} → (List (AE.Asked.Act R) → Option R) → Prop
 type AE.Begun.E : Type → Type → Type
+type AE.Blameless.Fair : (Bool → Bool → Bool → Bool) → (Bool → Bool → Bool → Bool) → Prop
+type AE.Burdens.P : Type
+type AE.Claims.Act : Type → Type
+type AE.Commons.Ev : Type → Type → Type
 type AE.Counts.Plain : {R : Type} → (List (AE.Why.Ev R) → R → Prop) → Prop
+type AE.Damage.Ev : Type
+type AE.Elsewhere.Step : Type → Type → Type
 type AE.Endpoint.Base : {R : Type} → AE.Endpoint.Law R → Prop
 type AE.Endpoint.Ev : Type → Type
 type AE.Endpoint.Kind : Type → Type
+type AE.Ev : Type → Type
 type AE.Exec.Kind : Type
 type AE.Exec.Order : Type
 type AE.Exec.Std : Type
 type AE.Exec.Vals : Type
+type AE.ExecN.Vals : Nat → Type
+type AE.Follow.Deal : Type → Type
+type AE.Follow.St : Type → Type
+type AE.Force.Aggression : Type
+type AE.Form.Directed : Type → Type → Type → Type
+type AE.Full.Ev : Type → Type → Type
+type AE.Full.Layer : Type → Type → Type
+type AE.Full.St : Type → Type → Type
+type AE.Guarded.Means : Type
+type AE.Guarded.Order : (AE.Guarded.Means → Prop) → (AE.Guarded.Means → Prop) → Prop
 type AE.Holding.Fair : {W S : Type} → (W → S) → (W → Prop) → (S → Prop) → (S → Prop) → (S → Prop) → Prop
+type AE.Idle.Rest : {R : Type} → AE.Settled.Law R → Prop
+type AE.Joint.Ev : Type → Type
+type AE.Joint.St : Type → Type
+type AE.Justice.Reach : {n : Nat} → AE.Justice.St n → Prop
+type AE.Justice.St : Nat → Type
 type AE.Keeper.Keep : {W O L : Type} → (W → Prop) → (O → W → L → Prop) → (O → Prop) → (O → Prop) → Prop
+type AE.Ledger.Entry : Type → Type
+type AE.Ledger.Logs : {R : Type} → [DecidableEq R] → List (AE.Ledger.Entry R) → List (AE.Whole.Step R) → Prop
+type AE.Lethal.Fair : {A : Type} → (A → Prop) → (A → Prop) → (A → Prop) → (A → Prop) → Prop
+type AE.Loan.Ev : Type → Type
+type AE.Peace.Settled : {R : Type} → AE.Peace.Law R → Prop
+type AE.Pressed.Ev : Type
 type AE.Proof.Standard : {W : Type} → (W → Prop) → (W → Prop) → (W → Prop) → Prop → Prop
 type AE.Records.Round : Type → Type
 type AE.Risk.Opt : Type → Type
 type AE.Scope.Ev : Type → Type → Type
 type AE.Scope.Path : Type
+type AE.Settled.Conditions : {R : Type} → AE.Settled.Law R → Prop
 type AE.Silent.Res : Type → Type → Type
+type AE.Standing.Event : Type → Type
 type AE.Standing.Kind : Type
+type AE.Status.Ev : Type → Type
+type AE.Status.St : Type → Type
+type AE.Threats.Fair : {A : Type} → (A → Prop) → (A → Prop) → Prop
+type AE.TitleRule : {R : Type} → [DecidableEq R] → (AE.Hist R → AE.Holder R) → Prop
 type AE.Together.Cause : Type
 type AE.Together.Force : Type
 type AE.Together.Sit : Type
 type AE.Together.When : Type
 type AE.Told.S : Type
 type AE.Tribute.Both : {C : Type} → ((C → Prop) → Prop) → (C → Prop) → (C → Prop) → Prop
+type AE.Truce.Deal : Type → Type → Type
+type AE.Unasked.Unasked : {W O L : Type} → (W → Prop) → (O → W → L → Prop) → (O → O → Prop) → O → (O → Prop) → (O → Prop) → Prop
 type AE.Undo.Stop : {W O R : Type} → (W → Prop) → (O → W → R → Prop) → (R → Prop) → (O → W → Prop) → (O → O → Prop) → (O → Prop) → Prop
+type AE.Union.Ev : Type → Type → Type
+type AE.Union.St : Type → Type → Type
+type AE.Verdict : Type → Type
 type AE.Walled.reach : {Place : Type} → (Place → Place → Prop) → (Place → Prop) → Place → Place → Prop
 type AE.WhatChanges.Change : Type
 type AE.WhatChanges.Whose : Type
@@ -451,3 +1096,5 @@ type AE.Whole.Cond : Type
 type AE.Whole.Step : Type → Type
 type AE.Whole.Use : Type → Type
 type AE.Why.Ev : Type → Type
+type AE.Within.Act : Type
+type AE.Word.Alone : {R : Type} → ((R → Prop) → R → Nat) → Nat → Prop

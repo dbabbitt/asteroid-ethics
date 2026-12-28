@@ -1,12 +1,12 @@
 #!/bin/sh
-# Prints what the theorems that the short paper and the README cite say, and every definition of ours that they use, as Lean reads them.
+# Prints what the theorems that the two papers and the README cite say, and every definition of ours that they use, as Lean reads them.
 # headlines.txt is its output, and reproduce.sh checks that it still is. So a change that weakens a cited theorem, or a definition under it,
 # shows up as a changed line there, to be read before it is committed. (Other theorems are checked for being proved, not for what they say.)
 set -eu
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -r "$tmp"' EXIT
-grep -o '`[A-Za-z_.0-9'"'"']*`' ../docs/paper-short.md ../README.md -h | tr -d '`' | sed 's/.*\.//' | grep . | sort -u > "$tmp/cited.txt"
+grep -o '`[A-Za-z_.0-9'"'"']*`' ../docs/paper-short.md ../docs/paper.md ../README.md -h | tr -d '`' | sed 's/.*\.//' | grep . | sort -u > "$tmp/cited.txt"
 { echo "import Lean"; cat Justify.lean; } > "$tmp/Headlines.lean"
 cat >> "$tmp/Headlines.lean" <<LEAN
 

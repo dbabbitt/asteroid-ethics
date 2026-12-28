@@ -288,7 +288,7 @@ fn results_name_the_premises_their_theorems_assume() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-/// `lean/headlines.txt` holds what each theorem cited in the short paper and the README says. A newly cited theorem has to be added
+/// `lean/headlines.txt` holds what each theorem cited in the two papers and the README says. A newly cited theorem has to be added
 /// (`sh lean/headlines.sh > lean/headlines.txt`); that the file is what Lean prints is checked by reproduce.sh.
 #[test]
 fn cited_theorems_are_pinned() {
@@ -297,7 +297,7 @@ fn cited_theorems_are_pinned() {
     let pinned = read("lean/headlines.txt");
     let pinned: BTreeSet<&str> = pinned.lines().filter_map(|l| l.strip_prefix("theorem ")).map(|l| l.split(" : ").next().unwrap().rsplit('.').next().unwrap()).collect();
     let mut cited = 0;
-    for page in ["docs/paper-short.md", "README.md"] {
+    for page in ["docs/paper-short.md", "docs/paper.md", "README.md"] {
         for name in read(page).split('`').skip(1).step_by(2).map(|n| n.rsplit('.').next().unwrap()).filter(|n| theorems.contains(n)) {
             cited += 1;
             assert!(pinned.contains(name), "{page} cites `{name}`, which lean/headlines.txt doesn't have");
