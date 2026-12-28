@@ -1953,3 +1953,62 @@ mod job_names {
         assert_eq!(names.len(), n);
     }
 }
+
+/// Whose the good is, told by the four premises on what changes (#369) and nothing else: one has less only by one's own act (R5), more only by a permitted one (R21), as others can tell (R25), and never by what nobody did (R31).
+/// An act is one's own where it was free and what it was for came: not under a threat, nor for a lie, nor before the price is paid. `W`: 1 leaves out R5, so that what another takes is lost to one; 2 leaves out R21 as well, so that the taker has it.
+fn by_changes<const W: u8>(h: &[Sym], r: usize) -> u8 {
+    if r != GOOD {
+        return r as u8;
+    }
+    let (mut whose, mut in_hand, mut on_credit) = (0u8, 0u8, 0u8);
+    for x in h {
+        let before = in_hand;
+        in_hand = x.g;
+        if whose != 0 && before == whose && in_hand != whose {
+            let own_act = in_hand == 0 || matches!(x.ev, EV_GIFT | EV_IMPOSE);
+            on_credit = if x.ev == EV_CREDIT { in_hand } else { 0 };
+            if own_act {
+                whose = in_hand;
+                continue;
+            }
+        } else if x.ev == EV_PAY && on_credit != 0 && in_hand == on_credit {
+            // the price came: what it was handed over for
+            whose = on_credit;
+            on_credit = 0;
+            continue;
+        }
+        if whose != 0 && in_hand != 0 && in_hand != whose && W > 0 {
+            whose = if W == 2 { in_hand } else { 0 };
+        } else if whose == 0 {
+            whose = in_hand;
+        }
+    }
+    holder(whose)
+}
+
+/// The four premises of the later results as a standard in the first test (#374): in worlds with gifts, threats, lies, credit, promises and things put in one's hands, does what they say of the good pass where each robot argues from what it has? And without R5, or R5 and R21?
+/// Per world: histories, verdicts that differ from the first model's title under the same reading, and whether each of the three passes.
+pub(crate) fn four_premises_in_the_test() -> Result<(u64, Vec<(usize, u32, [bool; 3])>), String> {
+    let base = Opts::default();
+    let base = Opts { rounds: 3, ..base };
+    let worlds = [
+        base,
+        Opts { gifts: true, ..base },
+        Opts { gifts: true, fraud: true, informed: true, ..base },
+        Opts { credit: true, retain: true, ..base },
+        Opts { gifts: true, promises: true, ..base },
+        Opts { gifts: true, impose: true, ..base },
+    ];
+    let rows: Vec<(usize, u32, [bool; 3])> = worlds
+        .par_iter()
+        .map(|o| {
+            let pb = build(o);
+            let passes = [by_changes::<0> as fn(&[Sym], usize) -> u8, by_changes::<1>, by_changes::<2>].map(|f| check(&pb, &Rule { name: "", ae: false, f }).is_ok());
+            let title = title_of(o);
+            let differ = pb.sp.points.iter().filter(|h| by_changes::<0>(h, GOOD) != ae_with(h, GOOD, title)).count() as u32;
+            (pb.sp.points.len(), differ, passes)
+        })
+        .collect();
+    let cases = rows.iter().map(|r| r.0 as u64).sum();
+    Ok((cases, rows))
+}
