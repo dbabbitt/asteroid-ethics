@@ -470,6 +470,33 @@ fn claim_ids_are_unique() {
     assert!(twice.is_empty(), "used twice: {twice:?}");
 }
 
+/// A decision that a later result amended says so in its own row, so that nobody confirms or reverses a sentence that no longer stands
+/// by itself (as the row of #348 did, until a review of 28 December 2026).
+#[test]
+fn decisions_name_what_amended_them() {
+    let number = |s: &str| s.chars().take_while(char::is_ascii_digit).collect::<String>();
+    let mut amended: std::collections::BTreeMap<String, Vec<String>> = Default::default();
+    for row in read("docs/premises.md").lines().filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit())) {
+        if let Some(by) = row.split("*Amended by ").nth(1).and_then(|r| r.split('*').next()) {
+            amended.insert(number(&row[2..]), by.split('#').skip(1).map(number).collect());
+        }
+    }
+    let decisions = read("docs/decisions.md");
+    let mut missing = vec![];
+    let mut rows = 0;
+    for row in decisions.lines().take_while(|l| !l.starts_with("## The rows by the rule")).filter(|l| l.starts_with("| #")) {
+        rows += 1;
+        let n = number(&row[3..]);
+        for by in amended.get(&n).into_iter().flatten() {
+            if !row.split('#').skip(1).any(|r| number(r) == *by) {
+                missing.push(format!("#{n} by #{by}"));
+            }
+        }
+    }
+    assert!(rows > 25, "{rows} rows");
+    assert!(missing.is_empty(), "docs/decisions.md doesn't say that these were amended: {missing:?}");
+}
+
 /// The ledger stays short: what a result says is at most 130 words there, and the rest is in docs/results/. Every link to a full text
 /// leads to one, and every full text has a row that links to it.
 #[test]
