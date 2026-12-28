@@ -63,6 +63,10 @@ case AE.Tribute.Both.mk : ∀ {C : Type} {G : (C → Prop) → Prop} {may stoppe
 case AE.Undo.Stop.mk : ∀ {W O R : Type} {could : W → Prop} {hits : O → W → R → Prop} {agreed : R → Prop} {takes : O → W → Prop} {milder : O → O → Prop} {may : O → Prop}, (∀ (o : O) (w : W), could w → takes o w → ¬may o) → (∀ (o m : O), milder m o → AE.Undo.AsSafe could hits agreed m o → ¬may o) → (∀ (o : O), (∀ (w : W), could w → ¬takes o w) → (∀ (m : O), milder m o → ¬AE.Undo.AsSafe could hits agreed m o) → may o) → AE.Undo.Stop could hits agreed takes milder may
 case AE.Walled.reach.here : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start : Place}, AE.Walled.reach next may start start
 case AE.Walled.reach.step : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start a b : Place}, AE.Walled.reach next may start a → next a b → may b → AE.Walled.reach next may start b
+case AE.WhatChanges.Change.mk : Bool → AE.WhatChanges.Whose → Bool → Bool → AE.WhatChanges.Change
+case AE.WhatChanges.Whose.another : AE.WhatChanges.Whose
+case AE.WhatChanges.Whose.nobody : AE.WhatChanges.Whose
+case AE.WhatChanges.Whose.own : AE.WhatChanges.Whose
 case AE.Whole.Cond.blind : AE.Whole.Cond
 case AE.Whole.Cond.body : AE.Whole.Cond
 case AE.Whole.Cond.bodySecure : AE.Whole.Cond
@@ -177,6 +181,10 @@ def AE.Together.takes : AE.Together.takes AE.Together.Force.hold = 0
 def AE.Together.takes : AE.Together.takes AE.Together.Force.keep = 3
 def AE.Together.takes : AE.Together.takes AE.Together.Force.kill = 3
 def AE.Truce.Guards : ∀ (f : AE.Truce.Rule), AE.Truce.Guards f = (f true true false false = true)
+def AE.WhatChanges.R21 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R21 c = ¬(c.worse = false ∧ c.permitted = false)
+def AE.WhatChanges.R25 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R25 c = (c.told = true)
+def AE.WhatChanges.R31 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R31 c = (c.whose ≠ AE.WhatChanges.Whose.nobody)
+def AE.WhatChanges.R5 : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c = ¬(c.worse = true ∧ c.whose = AE.WhatChanges.Whose.another)
 def AE.WhoBrought.over : ∀ (harm level : Nat), AE.WhoBrought.over harm level = level - harm
 def AE.WhoBrought.part : ∀ (harm before mine : Nat), AE.WhoBrought.part harm before mine = AE.WhoBrought.over harm (before + mine) - AE.WhoBrought.over harm before
 def AE.Whole.ctrl : ∀ {R : Type} (tail : List (AE.Whole.Step R)), AE.Whole.ctrl (AE.Whole.Step.leave :: tail) = none
@@ -302,6 +310,8 @@ theorem AE.Lost.who_may_reclaim : ∀ {R W : Type} (poss : W → Prop) (owner : 
 theorem AE.MarkedMinimum.newcomer_unmarks : ∀ {T R : Type} (before after : T → R) (newcomer : R), (∀ (t : T), before t ≠ newcomer) → ∀ (t : T), after t = newcomer → after t ≠ before t
 theorem AE.Mover.must_repay : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → AE.Mover.OnDoer doer before after → k ≤ r
 theorem AE.Newcomer.maker_supplies : ∀ {R : Type} (m : R) (l : List R) (f g : R → Nat), AE.Bear.total (m :: l) g + 1 = AE.Bear.total (m :: l) f → (∀ (y : R), y ∈ l → g y = f y) → g m + 1 = f m
+theorem AE.OldAndNew.r21_alone : ∀ {R : Type} (after : Option R) (actor r : R), none = some r → after ≠ some r → actor = r
+theorem AE.OldAndNew.r5_covers : ∀ {R : Type} (before after : Option R) (actor o x : R), before = some o → after = some x → x ≠ o → (∀ (r : R), before = some r → after ≠ some r → actor = r) → actor = o
 theorem AE.OneMeasure.kind_alone_is_title : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), (∀ (k : Bool) (a b c d : N), tells k a b → tells k c d) → tells true last last → (∀ (a b : N), ¬(tells false a b ∧ tells false b a)) → (∀ (a b : N), tells true a b) ∧ ∀ (a b : N), ¬tells false a b
 theorem AE.OneMeasure.need_alone_shuts : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), (∀ (a b : N), tells true a b ↔ tells false a b) → tells true last last → tells false last last
 theorem AE.OneMeasure.other_rules_mix : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), tells true last last → (∀ (a b : N), ¬(tells false a b ∧ tells false b a)) → ¬((∀ (a b : N), tells true a b) ∧ ∀ (a b : N), ¬tells false a b) → (¬∀ (a b : N), tells true a b ↔ tells false a b) ∧ ¬∀ (k : Bool) (a b c d : N), tells k a b → tells k c d
@@ -372,6 +382,8 @@ theorem AE.Unmoved.only_that : ∀ {X : Type} (tellsFor : X → Prop) (o p : X),
 theorem AE.UseBegins.slow_holds : ∀ (rounds : Nat), ∃ (out : Nat), ∃ (lands : Nat), out + rounds < lands
 theorem AE.Walled.way_back : ∀ {Place : Type} (next : Place → Place → Prop), (∀ (a b : Place), next a b → next b a) → ∀ (came now : Place → Prop) (origin : Place), came origin → (∀ (p : Place), came p → now p) → ∀ (p : Place), AE.Walled.reach next came origin p → came p ∧ AE.Walled.reach next now p origin
 theorem AE.Weighed.only_the_moment : ∀ {L : Type} (may : Bool → L → Prop), (∀ (l : L), may true l) → ∀ (l : L), ¬may false l → ∃ (b : Bool), ∃ (c : Bool), b ≠ c ∧ may b l ∧ ¬may c l
+theorem AE.WhatChanges.each_needed : (∃ (c : AE.WhatChanges.Change), ¬AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ (∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ ¬AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ (∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ ¬AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c) ∧ ∃ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ ¬AE.WhatChanges.R25 c
+theorem AE.WhatChanges.takes_and_gives : ∀ (c : AE.WhatChanges.Change), AE.WhatChanges.R5 c ∧ AE.WhatChanges.R21 c ∧ AE.WhatChanges.R31 c ∧ AE.WhatChanges.R25 c ↔ c.told = true ∧ if c.worse = true then c.whose = AE.WhatChanges.Whose.own else c.whose ≠ AE.WhatChanges.Whose.nobody ∧ c.permitted = true
 theorem AE.WhatItBrings.word_loses_no_use : ∀ {X : Type} (before : X → Prop) (taken : X), ¬before taken → ∀ (x : X), before x ↔ AE.WhatItBrings.after before taken x
 theorem AE.WhoAgrees.coming_ends : ∀ {R : Type} (here : Nat → R → Prop) (agreed : R → Prop) (t : Nat) (newcomer : R), here (t + 1) newcomer → ¬agreed newcomer → ¬∀ (r : R), here (t + 1) r → agreed r
 theorem AE.WhoBegan.late_may_kill_none : ∀ {W R : Type} (late there : W → Prop) (began : W → R) (may : (W → Prop) → R → Prop), (∀ (k : W → Prop) (r : R), may k r ↔ ∀ (w : W), k w → began w = r) → ∀ (v w : W), late v → late w → began v ≠ began w → ∀ (r : R), (∀ (u : W), there u → began u = r) → (∀ (x : R), ¬may late x) ∧ may there r
@@ -433,6 +445,8 @@ type AE.Told.S : Type
 type AE.Tribute.Both : {C : Type} → ((C → Prop) → Prop) → (C → Prop) → (C → Prop) → Prop
 type AE.Undo.Stop : {W O R : Type} → (W → Prop) → (O → W → R → Prop) → (R → Prop) → (O → W → Prop) → (O → O → Prop) → (O → Prop) → Prop
 type AE.Walled.reach : {Place : Type} → (Place → Place → Prop) → (Place → Prop) → Place → Place → Prop
+type AE.WhatChanges.Change : Type
+type AE.WhatChanges.Whose : Type
 type AE.Whole.Cond : Type
 type AE.Whole.Step : Type → Type
 type AE.Whole.Use : Type → Type

@@ -13,15 +13,14 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 1. **Four checks could have passed for nothing.** Those of #171, #174, #182 and a part of #188 said that nothing forbidden is permitted, and would have held if nothing at all were. They now count what is permitted. *The results stand.*
 2. **Counts that the texts quote weren't checked.** In some thirty checks they were only printed. Now a change in one fails the check (`counts`). None of the texts was found wrong.
 3. **Checks that their rule couldn't fail.** In #355, #358, #360, #363, #365 and #367 a fault is partly defined as differing from the rule that was chosen. They show what the rivals cost, and not that the rule is right. The test that was missing puts those on deals beside the older rules (#368). It found a real fault in #367. *Those of #355 and #360 got theirs in #370:* both hold, and two older rules on who pays were found too wide.
-4. **The first results and the later ones had never met.** 42 name two or more of R1–R4, 249 name one of R25, R28, R31, R33, R35 or R38, and none does both. #369 has a first test of the two together, for one thing, and #374 puts the later premises into the first test itself: they pass, and give the same title.
+4. **The first results and the later ones had never met.** 42 name two or more of R1–R4, 249 name one of R25, R28, R31, R33, R35 or R38, and none does both. #369 has a first test of the two together, for one thing, and #374 puts the later premises into the first test itself: they pass, and give the same title, where a lie, credit or a threat is read as letting nothing go (#376).
 
 ## What is still missing
 
 | Gap | Why it matters | First step |
 |---|---|---|
-| Threats, joint owners and several goods in the first test | #374 has the rest together | the world with a held body (#14) |
-| The tables beside each other | deals (#368) and things (#352) are joined (#371); conduct (#248) and neglect (#361) still stand alone | whether whoever answers for neglect may be stopped by what the table of conduct allows |
-| The eight questions of #373 with one another | each was tried beside the tables | a killer that is also a creditor; a thing left to a partner |
+| Several goods, and a third robot, in the first test | #374 and #376 have the rest | one more robot, two rounds |
+| The joined tables in time | deals, things, neglect and conduct are joined by pairs (#371, #378), each for one moment | a neglect that is made up for half way, and goods used for it that were sold meanwhile |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
 | 22 results with a program and no proof, 79 with a proof and no program | the second pair of eyes is missing; 70 of the 79 are older than #150 | those that the short paper cites |
 | The 132 | most sit in clauses that say what another clause says already | the list, from the top |
