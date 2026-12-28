@@ -1956,16 +1956,18 @@ mod job_names {
 
 /// Whose the good is, told by the four premises on what changes (#369) and nothing else: one has less only by one's own act (R5), more only by a permitted one (R21), as others can tell (R25), and never by what nobody did (R31).
 /// An act is one's own where it was free and what it was for came: not under a threat, nor for a lie, nor before the price is paid. `W`: 1 leaves out R5, so that what another takes is lost to one; 2 leaves out R21 as well, so that the taker has it.
-fn by_changes<const W: u8>(h: &[Sym], r: usize) -> u8 {
+fn by_changes<const W: u8, const RANSOM: bool>(h: &[Sym], r: usize) -> u8 {
     if r != GOOD {
         return r as u8;
     }
     let (mut whose, mut in_hand, mut on_credit) = (0u8, 0u8, 0u8);
-    for x in h {
+    for (last, x) in std::iter::once(&START).chain(h).copied().zip(h) {
         let before = in_hand;
         in_hand = x.g;
         if whose != 0 && before == whose && in_hand != whose {
-            let own_act = in_hand == 0 || matches!(x.ev, EV_GIFT | EV_IMPOSE);
+            // one whose body the other holds, now or in the round before, gives nothing freely
+            let held = RANSOM && in_hand != 0 && coerced(last, *x, whose - 1);
+            let own_act = in_hand == 0 || (matches!(x.ev, EV_GIFT | EV_IMPOSE) && !held);
             on_credit = if x.ev == EV_CREDIT { in_hand } else { 0 };
             if own_act {
                 whose = in_hand;
@@ -2003,12 +2005,34 @@ pub(crate) fn four_premises_in_the_test() -> Result<(u64, Vec<(usize, u32, [bool
         .par_iter()
         .map(|o| {
             let pb = build(o);
-            let passes = [by_changes::<0> as fn(&[Sym], usize) -> u8, by_changes::<1>, by_changes::<2>].map(|f| check(&pb, &Rule { name: "", ae: false, f }).is_ok());
+            let passes = [by_changes::<0, false> as fn(&[Sym], usize) -> u8, by_changes::<1, false>, by_changes::<2, false>].map(|f| check(&pb, &Rule { name: "", ae: false, f }).is_ok());
             let title = title_of(o);
-            let differ = pb.sp.points.iter().filter(|h| by_changes::<0>(h, GOOD) != ae_with(h, GOOD, title)).count() as u32;
+            let differ = pb.sp.points.iter().filter(|h| by_changes::<0, false>(h, GOOD) != ae_with(h, GOOD, title)).count() as u32;
             (pb.sp.points.len(), differ, passes)
         })
         .collect();
     let cases = rows.iter().map(|r| r.0 as u64).sum();
     Ok((cases, rows))
+}
+
+/// What the first test leaves open (#376): in worlds with a lie, credit, a threat to the good and a body that is held for ransom, whether the four premises pass under the reading that such a handing over lets nothing go, and under the other. Per world: histories, verdicts that differ from the first model's title, and the two answers.
+pub(crate) fn four_premises_and_readings() -> Vec<(usize, u32, [bool; 2])> {
+    let base = Opts { rounds: 3, ..Opts::default() };
+    let gifts = Opts { gifts: true, ..base };
+    type Reads = fn(&[Sym], usize) -> u8;
+    let worlds: [(Opts, Opts, Reads); 4] = [
+        (Opts { fraud: true, informed: true, ..gifts }, Opts { fraud: true, ..gifts }, by_changes::<0, false>),
+        (Opts { credit: true, retain: true, ..base }, Opts { credit: true, ..base }, by_changes::<0, false>),
+        (Opts { threats: true, duress: true, ..gifts }, Opts { threats: true, ..gifts }, by_changes::<0, true>),
+        (Opts { duress: true, ..gifts }, gifts, by_changes::<0, true>),
+    ];
+    worlds
+        .par_iter()
+        .map(|(ours, other, f)| {
+            let rule = Rule { name: "", ae: false, f: *f };
+            let (a, b) = (build(ours), build(other));
+            let differ = a.sp.points.iter().filter(|h| f(h, GOOD) != ae_with(h, GOOD, title_of(ours))).count() as u32;
+            (a.sp.points.len(), differ, [check(&a, &rule).is_ok(), check(&b, &rule).is_ok()])
+        })
+        .collect()
 }
