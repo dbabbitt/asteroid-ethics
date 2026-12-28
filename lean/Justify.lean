@@ -24940,3 +24940,34 @@ theorem at_once (late lied said_at_once back : Prop) (rule : back ↔ (late ∧ 
   rw [rule]; exact ⟨fun h => h.elim (fun x => absurd s x.2) id, Or.inr⟩
 
 end AE.DealsAgain
+
+namespace AE.WhatChanges
+
+/-- How somebody's standing changes: whether it has less or owes more, or has more; by its own act, another's, or nobody's; whether the act was permitted; and whether others can tell. -/
+inductive Whose | own | another | nobody
+deriving DecidableEq
+structure Change where
+  worse : Bool
+  whose : Whose
+  permitted : Bool
+  told : Bool
+
+/-- What one has isn't lost by another's act (R5). -/
+def R5 (c : Change) : Prop := ¬ (c.worse = true ∧ c.whose = .another)
+/-- A forbidden act gives nobody anything (R21). -/
+def R21 (c : Change) : Prop := ¬ (c.worse = false ∧ c.permitted = false)
+/-- What nobody did changes nothing (R31). -/
+def R31 (c : Change) : Prop := c.whose ≠ .nobody
+/-- Nor does what others can't tell (R25). -/
+def R25 (c : Change) : Prop := c.told = true
+
+/-- **What takes and what gives**: under the four together one comes to have less, or to owe, only by one's own act, and to have more only by somebody's permitted act, and both only where others can tell. -/
+theorem takes_and_gives (c : Change) : (R5 c ∧ R21 c ∧ R31 c ∧ R25 c) ↔ c.told = true ∧ (if c.worse then c.whose = .own else c.whose ≠ .nobody ∧ c.permitted = true) := by
+  obtain ⟨w, o, p, t⟩ := c
+  cases w <;> cases o <;> cases p <;> cases t <;> simp [R5, R21, R31, R25]
+
+/-- **None follows from the others**: for each of the four there is a change that only it shuts out. -/
+theorem each_needed : (∃ c, ¬ R5 c ∧ R21 c ∧ R31 c ∧ R25 c) ∧ (∃ c, R5 c ∧ ¬ R21 c ∧ R31 c ∧ R25 c) ∧ (∃ c, R5 c ∧ R21 c ∧ ¬ R31 c ∧ R25 c) ∧ (∃ c, R5 c ∧ R21 c ∧ R31 c ∧ ¬ R25 c) :=
+  ⟨⟨⟨true, .another, true, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .own, false, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .nobody, true, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .own, true, false⟩, by simp [R5, R21, R31, R25]⟩⟩
+
+end AE.WhatChanges

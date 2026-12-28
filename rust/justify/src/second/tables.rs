@@ -5650,3 +5650,68 @@ pub(super) fn deals_again() -> Check {
     counts(format!("{cases} clashing {clashing} pairs {} keeps {keeps:?} open {open} among the new {new:?}", clashes.len()), "1620 clashing 1410 pairs 37 keeps [30, 30, 30] open 18 among the new [((129, 365), 180), ((129, 367), 120), ((358, 365), 108), ((358, 367), 72), ((367, 365), 180)]")?;
     Ok(cases)
 }
+
+/// What takes and what gives (#369): every way to let some of twenty sorts of change count and others not (more or less; by one's own act, another's permitted or forbidden, or nobody's; told or untold). The four premises that most results share (R5, R21, R25, R31) leave four sorts, and without any one of them there are more.
+/// Beside it a history of up to six events on one thing, by three robots: whoever follows the four sorts has, at each step, what the first model has (#1, #3: the first to use a thing has it until it lets go).
+pub(super) fn takes_and_gives() -> Check {
+    let mut cases = 0u64;
+    let sorts: Vec<(bool, u8, bool, bool)> = (0..24u8).map(|c| (c & 1 == 1, c / 2 % 3, c / 6 % 2 == 1, c / 12 == 1)).filter(|s| s.1 < 2 || s.2).collect();
+    let shut = |p: usize, (worse, whose, permitted, told): (bool, u8, bool, bool)| match p {
+        0 => worse && whose == 1,       // R5
+        1 => !worse && !permitted,      // R21
+        2 => !told,                     // R25
+        _ => whose == 2,                // R31
+    };
+    let left = |without: usize| sorts.iter().filter(|s| (0..4).all(|p| p == without || !shut(p, **s))).count();
+    cases += sorts.len() as u64;
+    let more: Vec<usize> = (0..4).map(left).collect();
+    let counted = |s: (bool, u8, bool, bool)| (0..4).all(|p| !shut(p, s));
+    // events: who acts (0..3, or 3 for the weather) and what it does: uses, lets go, says that it is its own where nobody hears it
+    let mut kept_through = 0u32;
+    for n in 0..=6u32 {
+        for code in 0..10u32.pow(n) {
+            cases += 1;
+            let (mut now, mut first): (Option<u32>, Option<u32>) = (None, None);
+            for t in 0..n {
+                let e = code / 10u32.pow(t) % 10;
+                let (who, what) = (e / 3, e % 3);
+                if e == 9 {
+                    // a storm carries it off to somebody: nobody's act
+                    if counted((true, 2, true, true)) {
+                        now = None;
+                    }
+                    kept_through += u32::from(now.is_some());
+                    continue;
+                }
+                match what {
+                    0 => {
+                        let permitted = now.is_none_or(|o| o == who);
+                        if let Some(o) = now.filter(|o| *o != who) {
+                            // the owner would have less, by another's act
+                            if counted((true, 1, permitted, true)) && o != who {
+                                now = None;
+                            }
+                        }
+                        if now.is_none() && counted((false, 0, permitted, true)) {
+                            now = Some(who);
+                        }
+                    }
+                    1 if now == Some(who) && counted((true, 0, true, true)) => now = None,
+                    2 if now.is_none() && counted((false, 0, true, false)) => now = Some(who),
+                    _ => {}
+                }
+                // the first model, by itself: whoever used it first since it was last let go
+                first = match (what, first) {
+                    (0, None) => Some(who),
+                    (1, Some(o)) if o == who => None,
+                    (_, f) => f,
+                };
+            }
+            if now != first {
+                return fail("not what the first model has", (code, n, now, first));
+            }
+        }
+    }
+    counts(format!("{} sorts, left {}, without R5, R21, R25, R31 {more:?}; through a storm {kept_through}", sorts.len(), sorts.iter().filter(|s| counted(**s)).count()), "20 sorts, left 4, without R5, R21, R25, R31 [6, 6, 8, 6]; through a storm 292905")?;
+    Ok(cases)
+}
