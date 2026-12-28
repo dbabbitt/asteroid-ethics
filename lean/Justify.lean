@@ -25214,3 +25214,15 @@ theorem back_and_nowhere_else {R : Type} (did may : R → Prop) (rule : ∀ r, m
   fun m => h (rule r m)
 
 end AE.ThirdsThings
+
+namespace AE.IdleChange
+
+/-- **Two uses that look alike to others are spoiled by the same changes**, if what may be done to a thing turns only on what others can tell of its use: what an owner needs and lets nobody see bars nothing. -/
+theorem same_look {U C V : Type} (look : U → V) (may : U → C → Prop) (rule : ∀ u v c, look u = look v → (may u c ↔ may v c)) (u v : U) (c : C) (h : look u = look v) : may u c ↔ may v c :=
+  rule u v c h
+
+/-- **More that was seen permits more**: what uses of one kind were seen to go on across, wherever that was, includes what this one was; so to look at the kind takes away no leave that the thing's own record gives. -/
+theorem kind_includes {U C : Type} (seen : U → C → Prop) (kind : U → Prop) (u : U) (h : kind u) (c : C) (s : seen u c) : ∃ v, kind v ∧ seen v c :=
+  ⟨u, h, s⟩
+
+end AE.IdleChange

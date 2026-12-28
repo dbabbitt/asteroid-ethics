@@ -6932,3 +6932,71 @@ pub(super) fn thirds_things() -> Check {
     counts(format!("{fails:?} burdens {burden:?}"), "[(0, 2, [0, 0, 0, 0, 4, 4]), (0, 3, [0, 0, 3, 4, 4, 4]), (1, 2, [0, 0, 0, 0, 4, 4]), (1, 3, [0, 0, 0, 4, 4, 4]), (2, 2, [0, 0, 0, 0, 0, 0]), (2, 3, [0, 0, 3, 4, 0, 4]), (3, 2, [0, 0, 0, 0, 0, 0]), (3, 3, [0, 0, 0, 4, 0, 4])] burdens [(false, 2, [0, 0, 2, 4]), (false, 3, [0, 2, 2, 3]), (true, 2, [0, 0, 0, 4]), (true, 3, [0, 2, 0, 3])]")?;
     Ok(cases)
 }
+
+/// Which changes to a thing are idle? (#387) Somebody would leave a mark on a thing that is another's and isn't in use just now. It will be put back in time, or it lasts. Uses were seen to go on across such a change, of this very thing, or of others used as this one is, or never. The owner let it be seen that its use needs more, or not.
+/// It is away; or it was asked, and says nothing, or names a use it has begun that this would stop, or only says no. May it be done? As the older results say it some clash; mended one rule is left. Beside it: two uses that others can't tell apart, one of which needs more in secret; and three rivals.
+pub(super) fn idle_change() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut yes) = (0u64, 0u32, 0u32);
+    // per rule: refused though nobody could name anything against it; let though others could tell of something against it
+    let mut faults = [[0u32; 2]; 4];
+    for code in 0..2 * 3 * 2 * 4u32 {
+        cases += 1;
+        // seen: 0 never, 1 of uses like this one, 2 of this very thing; word: 0 away, 1 asked and silent, 2 names a use, 3 only says no
+        let (back, seen, notice, word) = (code % 2 == 1, code / 2 % 3, code / 6 % 2 == 1, code / 12);
+        let one = word != 2 && (back || seen == 2 || (seen == 1 && !notice));
+        yes += u32::from(one);
+        // others can tell that something is against it: a use that is named, a notice, or that nothing like it was ever seen to do no harm
+        let against = word == 2 || (!back && (seen == 0 || (notice && seen < 2)));
+        let rules = [
+            one,
+            word != 2 && (back || seen == 2), // only what this very thing was seen to bear
+            word != 2 && word != 3 && (back || seen > 0) && !notice, // the owner's word bars it
+            word != 2, // whatever nobody has named anything against
+        ];
+        for (f, r) in faults.iter_mut().zip(rules) {
+            f[0] += u32::from(!r && !against);
+            f[1] += u32::from(r && against);
+        }
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let mut say = |n: u32, y: bool, bound: bool| if !mended || bound { says.push((n, y)) };
+            if back { say(113, true, one); } // what spoils nothing and gives way
+            say(127, seen == 2, (seen == 2) == one); // as this use has been seen to go on
+            if word == 2 { say(194, false, true); } // it would stop a use that was begun
+            if word == 3 { say(112, true, one); } // a wish bars nothing
+            if notice { say(358, false, !one); } // as others were let see
+            if seen > 0 { say(365, true, one); } // what both could tell
+            if word == 1 { say(222, false, !one); } // silence isn't leave
+            if mended {
+                if says.iter().any(|s| s.1 != one) {
+                    return fail("one rule", (back, seen, notice, word, one, says));
+                }
+                continue;
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    // three things that may be so or not of how a thing is left; what a use needs is any set of these eight ways. Two uses look alike; each is seen in some ways, and has gone on in these
+    let (mut pairs, mut thin, mut hidden) = (0u32, 0u32, 0u32);
+    for needs in 0..256u32 {
+        for others in 0..256u32 {
+            cases += 1;
+            // this one was seen in one way only, the one it was found in; the like of it in all ways it goes on in
+            let found = needs & needs.wrapping_neg();
+            if needs == 0 || others & found == 0 {
+                continue;
+            }
+            pairs += 1;
+            // ways to leave it that a use of its kind goes on in, and that its own short record refuses
+            thin += u32::from(others & needs & !found != 0);
+            // and ways that its kind goes on in and it doesn't: a need that nobody was let see
+            hidden += u32::from(others & !needs != 0);
+        }
+    }
+    counts(format!("clashing {clashing} may {yes} faults {faults:?}, of {pairs} pairs that look alike its own record refuses too much in {thin}, a need is hidden in {hidden} {clashes:?}"), "clashing 38 may 27 faults [[0, 0], [3, 0], [17, 0], [0, 9]], of 32640 pairs that look alike its own record refuses too much in 26335, a need is hidden in 29360 {(112, 127): 8, (112, 358): 6, (113, 127): 16, (113, 194): 6, (113, 222): 6, (113, 358): 12, (127, 194): 4, (127, 222): 4, (127, 358): 8, (365, 127): 16, (365, 194): 8, (365, 222): 8, (365, 358): 16}")?;
+    if faults[0] != [0, 0] {
+        return fail("faults", faults);
+    }
+    Ok(cases)
+}

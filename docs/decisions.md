@@ -39,6 +39,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #382 | The older claim gives way to one in danger only where that costs its owner nothing | the older claim always goes first; or whoever is in danger always does | the last bandage, taken for an old debt that a week later would have been paid all the same |
 | #383 | A later buyer that paid keeps what its owner let be seen as sold, with nothing open; otherwise it goes back | the owner always has it back; or the later buyer always keeps it; or a convention, as #357 and #367 had it | an owner that was lied to about the very thing the buyer would have seen, had it asked |
 | #384 | Ten of the fifteen conventions count as answered, and the other five have an answer where nothing was said | they stay fifteen open choices, as the first test leaves them | two strangers that each could tell how the other reads a promise, and differ |
+| #387 | A change to another's thing is idle if uses of that kind were seen to go on across it, unless the owner let it be seen that its own needs more | only what this very thing was seen to bear; or the owner's word | a delicate use that looks like any other, begun a moment ago, with no time to put up a notice |
 
 ## The rows by the rule they are cases of
 
@@ -48,6 +49,6 @@ After a review of 28 December 2026. To reverse a row alone is possible where it 
 |---|---|---|
 | On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #346 (3), #351, #372 | over the table of conduct (#385) |
 | A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own. To stop giving isn't to take | #349, #352 (1), #371 (2) | over the table of things (#385) |
-| What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #381, #383 | in the table of deals (#368), and #383 |
+| What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #381, #383, #387 | in the table of deals (#368), and #383 |
 | A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3), #379, #382 | over the table of things (#385) |
 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #355, #363 (4), #378 | over the table of conduct (#385) |
