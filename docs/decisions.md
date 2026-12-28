@@ -43,16 +43,17 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #392 | "Let me finish" holds against what others do, and not only against what happens. What else would end a use is asked in #393, and only a wrongdoer's refusal is left for whoever denies this (#394) | a use ends when somebody puts its user out, though that is a wrong (present possession) | a wrong so old that nobody alive had a use of the thing before it |
 | #396 | The six questions on conduct are worded so that they come to the table in every case | the table is brought to the questions as they were; or the questions stay a rough guide | a case in which the words of a question and the code beside it mean two things |
 | #399 | The care for a death is owed until its victim would surely be gone; and whoever took up a claim left to nobody can let it go, and not end it | for as long as the victim would surely have lived, which is no time at all; or a friend of the killer may forgive for good | a robot that nothing wears out, whose killer pays for ever; several that take up one claim at once |
+| #402 | Being heard (R33) is read as #154 reads R18: no act of another's ends the way to object that one has, and nobody has to provide one | a rule leaves everybody a way, provided if need be: a community that keeps a room open (R18′) | somebody that nobody ever wronged, and that has nowhere to speak from |
 
 ## The rows by the rule they are cases of
 
-After two reviews of 28 December 2026. **To go through the decisions, start here.** Confirm or turn down the five rules, and the rows in the third column go with them: what was rejected there breaks the rule. The rows in the fourth column keep to the rule either way. They looked like choices of their own, *and each follows from an older result* (#400): its rivals deny that one. So for these ask whether the older result is right.
+After two reviews of 28 December 2026. **To go through the decisions, start here.** *The five rules follow from older results themselves* (#401), and the rows in the third column go with them: what was rejected there breaks the rule. So whoever turns one down turns down one of its grounds: for the first #167, #183, #210 and R15; for the second R33, R20 and #341; for the third R5, R25 and #372; for the fourth #129, R30 and R33; for the fifth R28 and #124. The rows in the fourth column keep to the rule either way. They looked like choices of their own, *and each follows from an older result* (#400): its rivals deny that one. So for these ask whether the older result is right.
 
 | | Rule | Goes with it | Follows from an older result | Checked |
 |---|---|---|---|---|
 | 1 | On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #351 | #372: who has to show it, where one struck (#149). #346 (3): a helper may hold both that fight, since each has surely struck (#372) | over the table of conduct (#385) |
 | 2 | A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own | #352 (1) | #349: to stop giving isn't to take (#155, #180). #360: who owes for the wait (#124). #371 (2): a buyer that can't pay (R21, #157) | over the table of things (#385) |
-| 3 | What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #383 | #381: a price paid meanwhile (R21, and this rule). #387: seen with things of that kind (R37, #314) | in the table of deals (#368), and #383 |
+| 3 | What was shown to the other is due, and may be taken as far as others can tell it too. What was only meant isn't a term (#401) | #356, #358 (5), #365, #367, #368, #383 | #381: a price paid meanwhile (R21, and this rule). #387: seen with things of that kind (R37, #314) | in the table of deals (#368), and #383 |
 | 4 | A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3) | #379: a sale at its price puts a thing out of reach, unless the buyer could tell (#124, #155). #382: which of two claims goes first (R37, #136) | over the table of things (#385) |
 | 5 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #378 | #363 (4): whoever put somebody to sleep has to wake it (#208) | over the table of conduct (#385) |
 
@@ -64,4 +65,6 @@ After two reviews of 28 December 2026. **To go through the decisions, start here
 - *About method or wording, or a count:* #373, #384, #396.
 - *Reversed:* #355.
 
-**So five rules, one convention and two mends are left to decide,** in place of thirty-six rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).
+- *How a premise is read, and the wording of a draft:* #402. Nobody's way to object is ended by another, and none is provided, as #154 has it for places.
+
+**So one convention, two mends and one reading are left to decide,** in place of thirty-seven rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

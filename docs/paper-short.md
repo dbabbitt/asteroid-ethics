@@ -30,7 +30,9 @@ somebody may criticise, but that whoever may have one can put it:
 
 > (P1) a claim that a rule is right is open only if the rule itself keeps nobody who may have an objection from putting it, now, whatever others may lawfully do.
 
-The reason is that a claim that something is so relies on its errors coming to light, and a rule that lets objectors be silenced takes away the means. It is the rule that has to be tested, and it is the rule that shuts the critic up. Can't
+"Keeps nobody from" is meant. P1 lets nobody's act end the way to object that one has, and promises no way to whoever has lost its own by nobody's act. Read as a promise it would be against title as soon as every place is owned (`owned_leaves_none`); a community that keeps one room open has taken it so.
+
+The reason for P1 is that a claim that something is so relies on its errors coming to light, and a rule that lets objectors be silenced takes away the means. It is the rule that has to be tested, and it is the rule that shuts the critic up. Can't
 somebody else say it? Only where one that is heard surely has every objection that the others have (`one_for_all`). Others can't rule out that somebody has one of its own: what was done to it, what it saw, whether it agrees. Then all objections come out,
 whatever they are, exactly if everyone is heard (`everyone_needed`).
 
@@ -71,7 +73,7 @@ Being heard isn't enough here. A rule may let everyone speak and be moved by not
 
 > (P2) what a rule says of an act turns only on what tells against the act, and on whether one could object by it.
 
-This is impartiality asked of acts: the same grounds, the same verdict. By itself it lets a rule forbid everything (`all_shut`). With P1 it doesn't. If something one could argue by were forbidden though nothing tells against it, then so would be all that is like it, and with that every way to object that is left. So **every prohibition needs an answer** (`answers_follow`), and the burden is on whoever forbids, with no presumption of liberty supposed. A critic may let something tell *for* an act as well, that it is the only way left to object, and permit just that (`only_that`). That is consistent, and gives everybody a place to speak from and nothing more.
+This is impartiality asked of acts: the same grounds, the same verdict. By itself it lets a rule forbid everything (`all_shut`). With P1 it doesn't. If something one could argue by were forbidden though nothing tells against it, then so would be all that is like it, and with that every way to object that is left. So **every prohibition needs an answer** (`answers_follow`; it is enough that one could object in some situation where nobody has yet done anything, `answers_everywhere`), and the burden is on whoever forbids, with no presumption of liberty supposed. A critic may let something tell *for* an act as well, that it is the only way left to object, and permit just that (`only_that`). That is consistent, and gives everybody a place to speak from and nothing more.
 
 So the dispute over property is a dispute over which answers count (`grounds_fix`). One drops out. "Your use keeps me from it" is true of everybody's use of whatever one at a time can use, and if it counts, the thing is shut to all (`shut_out`). A mere wish is no answer. So a thing that nobody has touched, before anything has happened that might tell against using it, is open to whoever comes first.
 
