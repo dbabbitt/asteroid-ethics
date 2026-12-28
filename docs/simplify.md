@@ -2,7 +2,7 @@
 
 A review of the assumptions and the decisions (28 December 2026) that asks one thing: *how much of this does one have to hold?* It changes no verdict. [premises.md](premises.md) has the reasons for each premise, [roots.md](roots.md) what seven conclusions rest on, and [decisions.md](decisions.md) the choices.
 
-**The answer in short.** Seven premises give title. Thirteen carry 226 of the 402 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December one convention, two mends and one reading are left to decide.
+**The answer in short.** Seven premises give title. Thirteen carry 226 of the 402 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December one convention and two mends are left to decide.
 
 ## 1. The premises, by what they add
 
@@ -54,4 +54,4 @@ What has to stay in is what the premises cost: a castaway has no place of its ow
 
 ## 4. The decisions
 
-First they came down to five rules and sixteen choices. *The choices were then set against one another (#400).* The author has decided one. Of the other fifteen fourteen follow from older results, and one, which of two equals gets the last berth, nothing can decide. *Then the five rules were asked the same (#401), and they follow too.* So what is left to decide of thirty-seven rows is one convention, two mends of a rule that the author adopted (#399), and how one premise is read (#402). The table is in [decisions.md](decisions.md). *Nothing is confirmed by that.* It says where to look: at the older results that force the rest.
+First they came down to five rules and sixteen choices. *The choices were then set against one another (#400).* The author has decided one. Of the other fifteen fourteen follow from older results, and one, which of two equals gets the last berth, nothing can decide. *Then the five rules were asked the same (#401), and they follow too.* So what is left to decide of thirty-seven rows is one convention, and two mends of a rule that the author adopted (#399). How the first premise is read (#402) the author has confirmed. The table is in [decisions.md](decisions.md). *Nothing else is confirmed by that.* It says where to look: at the older results that force the rest.
