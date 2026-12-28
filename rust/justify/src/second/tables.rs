@@ -5932,3 +5932,78 @@ pub(super) fn deals_and_things() -> Check {
     }
     Ok(cases)
 }
+
+/// Whose certainty (#372). Somebody struck another, and says that it had to. It had to or not; it was sure that it had to, wasn't sure, or was sure that it hadn't. Later it is shown whether it had to, or never; and it is shown whether it had been sure, or never.
+/// Two questions are asked by others: does it owe the loss, and may it be held? Each may go by how things were, by what the doer saw, or by what was shown of either, with what can't be shown laid on the doer or on whoever asks. All 49 pairs of readings are tried.
+/// Then the table of conduct (#248): of what it permits, how often is somebody hit for nothing if it was sure and wrong, and what of that can be made good?
+pub(super) fn whose_certainty() -> Check {
+    let mut cases = 0u64;
+    // had to; saw: 0 sure that it had to, 1 not sure, 2 sure that it hadn't; what was shown of the one and of the other: 0 yes, 1 no, 2 never
+    let all: Vec<(bool, u8, u8, u8)> = (0..36u8)
+        .map(|c| (c % 2 == 1, c / 2 % 3, if c / 6 % 2 == 0 { 2 } else { u8::from(c % 2 == 0) }, if c / 12 % 2 == 0 { 2 } else { u8::from(c / 2 % 3 > 0) }))
+        .take(24)
+        .collect();
+    let to_answer = |by: usize, (had, saw, shown, seen): (bool, u8, u8, u8)| match by {
+        0 => !had,
+        1 => saw > 0,
+        2 => shown != 0, // it shows that it had to, or answers
+        3 => shown == 1, // the other shows that it hadn't
+        4 => seen != 0,
+        5 => seen == 1,
+        _ => shown != 0 && seen != 0, // either of the two clears it
+    };
+    let mut left = vec![];
+    let mut faults = [[0u32; 5]; 49];
+    for (pair, f) in faults.iter_mut().enumerate() {
+        let (owes_by, held_by) = (pair / 7, pair % 7);
+        for a in &all {
+            cases += 1;
+            let (owes, held) = (to_answer(owes_by, *a), to_answer(held_by, *a));
+            // others would treat two alike cases differently, though the same was shown to them of both
+            f[0] += u32::from(all.iter().any(|b| (a.2, a.3) == (b.2, b.3) && (owes, held) != (to_answer(owes_by, *b), to_answer(held_by, *b))));
+            // one that was struck for nothing, as was shown, is left with the loss
+            f[1] += u32::from(a.2 == 1 && !owes);
+            // held, though it was shown that it did what it had to by all that it could tell
+            f[2] += u32::from(a.3 == 0 && held);
+            // to strike where nobody sees it, and say that one had to, costs nothing
+            f[3] += u32::from((a.2, a.3) == (2, 2) && !(owes && held));
+            // held for what was shown to be no wrong
+            f[4] += u32::from(a.2 == 0 && held);
+        }
+        if *f == [0; 5] {
+            left.push((owes_by, held_by));
+        }
+    }
+    let of = |o: usize, h: usize| faults[o * 7 + h];
+    // struck, had to, and nothing can ever be shown: it answers all the same
+    let alone = all.iter().filter(|a| a.0 && a.1 == 0 && (a.2, a.3) == (2, 2)).count();
+    counts(format!("left {left:?}; by the truth {:?}, by what the doer saw {:?}, all by what was shown to have been so {:?}, whoever asks shows it {:?}; defended itself unseen {alone}", of(0, 0), of(1, 1), of(2, 2), of(3, 5)), "left [(2, 6)]; by the truth [12, 0, 2, 3, 0], by what the doer saw [12, 2, 0, 2, 4], all by what was shown to have been so [0, 0, 3, 0, 0], whoever asks shows it [0, 0, 0, 6, 2]; defended itself unseen 1")?;
+    // by what is: sure, a doubt of the other's making, a doubt of nobody's; then: nothing lasting is lost, a function of the body, life or speech
+    let mut hit = [[0u32; 3]; 3];
+    let mut told = 0u32;
+    for code in 0..3 * 2 * 3 * 3 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let f = Facts { on: next(3), guards: next(2) == 1, why: next(3), is: next(3), doing: next(3), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: next(3), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4), told_to_go: next(2) == 1 };
+        if f.on == 2 || !fits(&f) || !one_rule(&f) {
+            continue;
+        }
+        cases += 1;
+        // it wasn't so: may it be done?
+        if one_rule(&Facts { is: 3, ..f }) {
+            told += 1; // its guardian may in any case
+            continue;
+        }
+        let takes = [0, 2, 1, 2][f.force as usize].max(if f.dies { 2 } else { 0 });
+        hit[f.is as usize][takes] += 1;
+    }
+    counts(format!("hit for nothing {hit:?}, all the same {told}"), "hit for nothing [[43, 18, 51], [39, 3, 46], [8, 0, 0]], all the same 114")?;
+    if left != [(2, 6)] {
+        return fail("which readings are left", (left, faults));
+    }
+    Ok(cases)
+}

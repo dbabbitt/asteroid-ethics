@@ -25003,3 +25003,22 @@ theorem in_its_shoes {T : Type} (back last reach back' reach' : T → Prop) (r :
   fun t => by rw [r, r', same]
 
 end AE.InDebtorsShoes
+
+namespace AE.SureOfWhat
+
+/-- **Whoever can't rule out how things are can't be sure and wrong**: if the way things are is among those that one hasn't ruled out, what holds in all of these holds. -/
+theorem never_wrong {W : Type} (open_ : W → Prop) (now : W) (seen : open_ now) (P : W → Prop) (sure : ∀ w, open_ w → P w) : P now := sure now seen
+
+/-- So **whoever was sure and wrong had left out a way things may be**, one that it held not to count. -/
+theorem left_one_out {W : Type} (counts : W → Prop) (now : W) (P : W → Prop) (sure : ∀ w, counts w → P w) (wrong : ¬ P now) : ¬ counts now :=
+  fun c => wrong (sure now c)
+
+/-- **The same mistake isn't sure twice**: once a doubt of some kind was borne out it counts from then on, and nobody is sure while one of that kind is open. -/
+theorem not_twice {K : Type} (borneOut : Nat → K → Prop) (openAt : Nat → K → Prop) (sure : Nat → Prop) (lasts : ∀ s t k, s < t → borneOut s k → borneOut t k)
+    (rule : ∀ t, sure t ↔ ∀ k, openAt t k → ¬ borneOut t k) (s t : Nat) (k : K) (later : s < t) (found : borneOut s k) (again : openAt t k) : ¬ sure t :=
+  fun h => (rule t).mp h k again (lasts s t k later found)
+
+/-- **What others do can't turn on what only the doer saw**: where the same was shown to them, one who saw and one who didn't are treated alike. -/
+theorem shown_alike {C V : Type} (shown : C → V) (may : V → Prop) (a b : C) (same : shown a = shown b) : may (shown a) ↔ may (shown b) := by rw [same]
+
+end AE.SureOfWhat
