@@ -25519,3 +25519,16 @@ theorem stops_is_enough (may stops : R → Prop) (x : R) (mine : may x) (none_st
 theorem printed_owes_nothing (mayTake : Bool → Prop) (printed : mayTake true ↔ mayTake false) (before : ¬ mayTake false) : ¬ mayTake true := fun h => before (printed.1 h)
 
 end AE.PapersWording
+
+namespace AE.ForceWording
+variable {A : Type}
+
+/-- **Two sentences on a doubt**: "whoever acts has to be sure" and "what may cost what can't be made good may be stopped in a way that can be undone" can't both be said of the same act on a doubt. -/
+theorem sure_and_stop_clash (may sure costly undone : A → Prop) (be_sure : ∀ a, may a → sure a) (stop : ∀ a, costly a → undone a → may a) (a : A) (doubt : ¬ sure a) (c : costly a) (u : undone a) : False :=
+  doubt (be_sure a (stop a c u))
+
+/-- **Said of robots and of things** they fit: the one binds what is done to a robot, the other allows what is done to a thing. -/
+theorem told_apart (robot sure costly undone : A → Prop) : ∃ may : A → Prop, (∀ a, robot a → may a → sure a) ∧ ∀ a, ¬ robot a → costly a → undone a → may a :=
+  ⟨fun a => ¬ robot a, fun _ r m => absurd r m, fun _ n _ _ => n⟩
+
+end AE.ForceWording

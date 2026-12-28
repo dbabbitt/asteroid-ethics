@@ -8210,3 +8210,105 @@ pub(super) fn papers_wording() -> Check {
     counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 6, {}, [((3, true), 2, 3, 2, 1, 0), ((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0), ((4, true), 3, 3, 2, 2, 0)])]; one answer [[26, 0, 0], [0, 62, 0]]; one measure [14, 0, 0]")?;
     Ok(cases)
 }
+
+/// What the papers' section on force says of an act (#404), as printed or as mended: each sentence by its place there. Of robots and things; drones the section leaves out.
+fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
+    let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
+    let (robot, danger, at) = (on == 0, why == 0, why == 1);
+    let own = doing == 0 || (danger && doing == 2);
+    let body = [0, 3, 2, 3][force as usize];
+    let least = clear && !milder;
+    let mut says = vec![];
+    // 1: nobody is deprived of what it argues from, unless every choice deprives somebody
+    let ends = robot && why < 2 && stake < 3 && (force == 3 || (at && dies && told_to_go));
+    if ends {
+        says.push((1, false));
+    }
+    // 2: no kind of loss that the wrong wouldn't cause; printed of a wrong, though a danger may be nobody's wrong
+    if robot && why < 2 && (body > stake || (!mended && danger && doing == 1 && body > 0)) {
+        says.push((2, false));
+    }
+    // 3: whoever is only put back where it would have been has lost nothing (of whoever is told to leave off, as mended)
+    if robot && at && is < 2 && least && dies && worse == 0 && doing != 1 && force == 0 && !(mended && told_to_go && stake < 3) {
+        says.push((3, true));
+    }
+    // 4: something milder rules it out; 5: be sure, unless the other's wrong made the doubt. 6: a doubt that nobody made by a wrong, printed of anything that may cost what can't be made good
+    if milder {
+        says.push((4, false));
+    }
+    let unsure = is == 2 || (is == 1 && !own && !(mended && at)); // one that is at a thing and may be only pausing goes on as before
+    let undone = (is == 1 || is == 2) && stake > 0 && force == 0 && !(mended && (robot || barred));
+    if why < 2 && !(at && on == 2) && (is == 3 || (unsure && !(mended && undone && !robot))) {
+        says.push((5, false));
+    }
+    if danger && unsure && undone && least {
+        says.push((6, true));
+    }
+    // 7: whoever attacked may be held while it is open whether it is over
+    if robot && danger && is == 1 && own && force == 0 && least && (mended || stake == 3) {
+        says.push((7, true));
+    }
+    // 8: the questions, all of them yes
+    if why < 2 && !(at && on == 2) {
+        let five = clear && (is == 0 || (is == 1 && own && force == 0)) && body <= stake && !milder && !(force == 3 && doing == 1);
+        let yes = if mended { six(f, true).iter().all(|q| *q) } else { five };
+        if yes {
+            says.push((8, true));
+        } else if mended {
+            says.push((8, false));
+        }
+    }
+    says
+}
+
+/// The papers' sentences on force, as printed and as mended (#404): do they clash, and do they deny what the table of conduct says? And what they say of a debtor's last.
+pub(super) fn force_wording() -> Check {
+    use std::collections::BTreeMap;
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for mended in [false, true] {
+        let mut clashes = BTreeMap::new();
+        let mut against: BTreeMap<(u32, bool), u32> = BTreeMap::new();
+        let mut five: BTreeMap<(u8, u8, u8), u32> = BTreeMap::new(); // what the questions permit against the table, by what is touched, why, and by whose doing it is there
+        let [mut asked, mut clash, mut denied, mut silent] = [0u32; 4];
+        for i in 0..2 * 2 * 4 * 3 * 3 * 3 * 4u32 {
+            let (on, why, is, doing) = ((i % 2 * 2) as u8, (i / 2 % 2) as u8, (i / 4 % 4) as u8, (i / 16 % 3) as u8);
+            let (s, worse, force) = (i / 48 % 3, (i / 144 % 3) as u8, (i / 432) as u8);
+            for b in 0..64u8 {
+                let bit = |k: u8| b >> k & 1 == 1;
+                let f = Facts { on, guards: false, why, is, doing, stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse, told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force };
+                if !fits(&f) || (on == 2 && why == 1) {
+                    continue;
+                }
+                cases += 1;
+                asked += 1;
+                let table = one_rule(&f);
+                let says = force_as_printed(&f, mended);
+                clash += u32::from(pull_apart(&says, &mut clashes));
+                silent += u32::from(says.is_empty());
+                let wrong: Vec<_> = says.iter().filter(|s| s.1 != table).collect();
+                denied += u32::from(!wrong.is_empty());
+                for w in wrong {
+                    *against.entry(*w).or_default() += 1;
+                    if w.0 == 8 {
+                        *five.entry((on, why, doing)).or_default() += 1;
+                    }
+                }
+            }
+        }
+        found.push((asked, clash, denied, silent, clashes, against, five));
+    }
+    // a debtor's last, towards one that is in want by its wrong: printed, "what it needs"; mended, a thing that can be handed over
+    let mut last = [0u32; 2];
+    for kind in 0..3u8 {
+        for debt in 1..3u8 {
+            let t = Thing { whose: 1, how: 1, kind, act: 1, debt, last: true, givers_last: false, want: debt == 2, spoils: false, busy: kind == 2 };
+            cases += 1;
+            let table = may_have(&t);
+            last[0] += u32::from((debt == 2) != table);
+            last[1] += u32::from((debt == 2 && kind == 0) != table);
+        }
+    }
+    counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 24, (6, true): 16, (8, true): 139}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 59, (2, 0, 0): 4, (2, 0, 2): 4}), (6304, 0, 0, 0, {}, {}, {})]; its last [2, 0]")?;
+    Ok(cases)
+}
