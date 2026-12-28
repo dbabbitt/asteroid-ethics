@@ -6276,6 +6276,7 @@ pub(super) fn partners_and_threats() -> Check {
 pub(super) fn questions_together() -> Check {
     let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut yes) = (0u64, 0u32, [0u32; 2]);
+    let mut said = [0usize; 2];
     for code in 0..4 * 3 * 2 * 2 * 3 * 2u32 {
         let mut c = code;
         let mut next = |n: u32| {
@@ -6300,9 +6301,11 @@ pub(super) fn questions_together() -> Check {
             if had == 1 { say(88, true, one); } // a partner that is left has all of it
             if had == 2 && !rest { say(152, true, one); say(136, !older, older || one); } // what it had a claim to before
             if use_there { say(231, false, !one && had != 1 || rest); }
-            if shows > 0 { say(111, false, !one && shows == 1 && (rest || had != 1)); } // nothing alters it while a claim is open
+            if shows > 0 { say(111, false, !one && shows == 1); } // nothing alters it while a claim is open
             if shows == 2 { say(314, true, one); } // a word shuts nothing
             if ended == 3 { say(21, true, one); } // only a forbidden act gives nothing
+            // how much the older results say, as written and as mended
+            said[usize::from(mended)] += says.len();
             if mended {
                 if says.is_empty() || says.iter().any(|s| s.1 != one) {
                     return fail("one rule", (ended, had, older, use_there, shows, rest, one, says));
@@ -6312,7 +6315,7 @@ pub(super) fn questions_together() -> Check {
             clashing += u32::from(pull_apart(&says, &mut clashes));
         }
     }
-    counts(format!("{cases} clashing {clashing} yes {yes:?} {clashes:?}"), "240 clashing 231 yes [56, 24] {(21, 111): 40, (21, 136): 6, (21, 148): 60, (21, 231): 30, (88, 111): 64, (88, 148): 72, (88, 231): 48, (136, 111): 16, (136, 148): 18, (136, 231): 12, (137, 111): 96, (137, 148): 108, (137, 231): 72, (152, 111): 32, (152, 136): 24, (152, 148): 36, (152, 231): 24, (314, 111): 80, (314, 136): 8, (314, 148): 60, (314, 231): 40}")?;
+    counts(format!("{cases} clashing {clashing} yes {yes:?} said {said:?} {clashes:?}"), "240 clashing 231 yes [56, 24] said [936, 410] {(21, 111): 40, (21, 136): 6, (21, 148): 60, (21, 231): 30, (88, 111): 64, (88, 148): 72, (88, 231): 48, (136, 111): 16, (136, 148): 18, (136, 231): 12, (137, 111): 96, (137, 148): 108, (137, 231): 72, (152, 111): 32, (152, 136): 24, (152, 148): 36, (152, 231): 24, (314, 111): 80, (314, 136): 8, (314, 148): 60, (314, 231): 40}")?;
     Ok(cases)
 }
 
@@ -6686,7 +6689,7 @@ pub(super) fn later_buyer() -> Check {
     let (mut cases, mut clashing, mut keeps) = (0u64, 0u32, 0u32);
     // what each of three rules costs: a buyer loses what the owner let it take for sold; an owner loses what it let be seen as open, or never let be seen as sold
     let mut costs = [[0u32; 2]; 3];
-    let mut unlike = [0u32; 3];
+    let (mut alike, mut unlike, mut said) = (0u32, [0u32; 3], [0usize; 2]);
     for (left, seen, who) in (0..7 * 3 * 5u32).map(|c| (c % 7, c / 7 % 3, c / 21)) {
         // nobody lets a theft, a threat or a loan be seen as a sale; a slip is one that others took for a sale
         if (left < 3 && seen > 0) || (left == 3 && seen != 1) {
@@ -6701,7 +6704,9 @@ pub(super) fn later_buyer() -> Check {
             costs[i][0] += u32::from(own_act(left) && seen == 1 && who == 2 && !r);
             costs[i][1] += u32::from(left != 6 && seen != 1 && *r);
             // the same sale to be seen, and a buyer that could see no more
-            unlike[i] += u32::from((left == 4 || left == 5) && seen == 1 && who == 2 && *r != [one(3, 1, 2), true, true][i]);
+            let same = (left == 4 || left == 5) && seen == 1 && who == 2;
+            alike += u32::from(same);
+            unlike[i] += u32::from(same && *r != [one(3, 1, 2), true, true][i]);
         }
         for mended in [false, true] {
             let mut says: Vec<(u32, bool)> = vec![];
@@ -6717,6 +6722,8 @@ pub(super) fn later_buyer() -> Check {
             if who == 1 { say(129, true, v); } // a claim reaches what its debtor has
             if who == 4 && left != 6 { say(345, false, true); } // what was given away stays within reach
             if left == 6 { say(8, true, true); }
+            // how much the older results say, as written and as mended
+            said[usize::from(mended)] += says.len();
             if mended {
                 if says.iter().any(|s| s.1 != v) {
                     return fail("one rule", (left, seen, who, v, says));
@@ -6726,7 +6733,7 @@ pub(super) fn later_buyer() -> Check {
             clashing += u32::from(pull_apart(&says, &mut clashes));
         }
     }
-    counts(format!("{cases} clashing {clashing} the owner goes without in {keeps}; costs {costs:?}, a slip and a lie unlike {unlike:?}; {clashes:?}"), "65 clashing 17 the owner goes without in 20; costs [[0, 0], [2, 0], [0, 20]], a slip and a lie unlike [0, 2, 0]; {(129, 14): 1, (129, 82): 1, (129, 365): 2, (129, 367): 6, (356, 345): 1, (358, 20): 6, (358, 345): 3, (358, 367): 10}")?;
+    counts(format!("{cases} clashing {clashing} the owner goes without in {keeps}; costs {costs:?}, a slip and a lie unlike {unlike:?} of {alike}, {said:?} said; {clashes:?}"), "65 clashing 17 the owner goes without in 20; costs [[0, 0], [2, 0], [0, 20]], a slip and a lie unlike [0, 2, 0] of 6, [134, 109] said; {(129, 14): 1, (129, 82): 1, (129, 365): 2, (129, 367): 6, (356, 345): 1, (358, 20): 6, (358, 345): 3, (358, 367): 10}")?;
     if costs[0] != [0, 0] || unlike[0] > 0 {
         return fail("costs", (costs, unlike));
     }
@@ -6748,9 +6755,9 @@ pub(super) fn what_is_left() -> Check {
 pub(super) fn maxims() -> Check {
     let mut cases = 0u64;
     // on a doubt that no wrong made: by "do what can be undone", per robot, drone and thing: the maxim lets it and the table doesn't, and the other way round; then where the mended one is broken
-    let (mut undone, mut mended_doubt) = ([[0u32; 2]; 3], 0u32);
+    let (mut undone, mut mended_doubt) = ([[0u32; 2]; 3], [0u32; 2]);
     // whoever does nothing that could be stopped, and is touched as a danger all the same
-    let mut made_to_act = 0u32;
+    let mut made_to_act = [0u32; 2];
     for code in 0..3 * 4 * 3 * 3 * 2 * 2 * 2 * 4u32 {
         let mut c = code;
         let mut next = |n: u32| {
@@ -6766,14 +6773,17 @@ pub(super) fn maxims() -> Check {
             undone[on as usize][0] += u32::from(maxim && !table);
             undone[on as usize][1] += u32::from(table && !maxim);
             // what can be made good, and to no robot
-            mended_doubt += u32::from(table && !(on == 2 || (on == 1 && force == 0)));
+            let bars = !(on == 2 || (on == 1 && force == 0));
+            mended_doubt[0] += u32::from(bars);
+            mended_doubt[1] += u32::from(bars && table);
         }
-        made_to_act += u32::from(is == 3 && on < 2 && table);
+        made_to_act[0] += u32::from(is == 3 && on < 2);
+        made_to_act[1] += u32::from(is == 3 && on < 2 && table);
     }
     // what is there isn't taken from one that has nothing else, unless whoever it is for can't live without it either, or is in want by that one's wrong: broken, for a loaf, a place and a voice; and as mended
-    let (mut last, mut mended_last) = ([0u32; 3], 0u32);
+    let (mut last, mut mended_last) = ([0u32; 3], [0u32; 2]);
     // a claim reaches what its debtor could spare, and a gift as far as its giver could
-    let mut claim = 0u32;
+    let mut claim = [0u32; 2];
     for code in 0..5 * 5 * 3 * 2 * 3 * 2 * 2 * 2 * 2u32 {
         let mut c = code;
         let mut next = |n: u32| {
@@ -6788,17 +6798,22 @@ pub(super) fn maxims() -> Check {
         }
         cases += 1;
         let table = may_have(&t);
+        // bread that isn't its holder's goes back; a place and a voice wait; and a gift may be somebody's last loaf
+        let waits = t.kind > 0 || (t.whose == 1 && t.how != 5);
+        if t.last && !t.want && t.debt < 2 {
+            mended_last[0] += u32::from(waits);
+        }
         if t.last && table && !t.want && t.debt < 2 {
             last[t.kind as usize] += 1;
-            // bread that isn't its holder's goes back; a place and a voice wait; and a gift may be somebody's last loaf
-            mended_last += u32::from(t.kind > 0 || (t.whose == 1 && t.how != 5));
+            mended_last[1] += u32::from(waits);
         }
         if t.whose == 1 && t.act == 1 && t.kind == 0 && t.debt > 0 {
-            claim += u32::from(table != (t.debt == 2 || !if t.how == 5 { t.givers_last } else { t.last }));
+            claim[0] += 1;
+            claim[1] += u32::from(table != (t.debt == 2 || !if t.how == 5 { t.givers_last } else { t.last }));
         }
     }
-    counts(format!("on a doubt {undone:?}, mended {mended_doubt}; its last {last:?}, mended {mended_last}; claims {claim}; made to act {made_to_act}"), "on a doubt [[24, 0], [0, 0], [0, 36]], mended 0; its last [50, 0, 0], mended 0; claims 0; made to act 0")?;
-    if mended_doubt + mended_last + claim + made_to_act > 0 {
+    counts(format!("on a doubt {undone:?}, mended {mended_doubt:?}; its last {last:?}, mended {mended_last:?}; claims {claim:?}; made to act {made_to_act:?}"), "on a doubt [[24, 0], [0, 0], [0, 36]], mended [252, 0]; its last [50, 0, 0], mended [464, 0]; claims [64, 0]; made to act [576, 0]")?;
+    if mended_doubt[1] + mended_last[1] + claim[1] + made_to_act[1] > 0 {
         return fail("a maxim as mended", (mended_doubt, mended_last, claim, made_to_act));
     }
     Ok(cases)
@@ -6810,6 +6825,8 @@ pub(super) fn thirds_things() -> Check {
     // per thing: who holds it and whose the earliest claim is, 3 for nobody, and whether it is gone; and who owes how much to whom
     type State = ([(u8, u8, bool); 2], [[u8; 3]; 3]);
     let mut cases = 0u64;
+    // how often a claim is paid with what is taken; and how many burdens each rule lets pass
+    let (mut paid, mut lets) = (0u32, [0u32; 4]);
     let mut fails = vec![];
     for reading in 0..4u8 {
         let (anyone, liable) = (reading & 1 == 1, reading > 1);
@@ -6845,6 +6862,7 @@ pub(super) fn thirds_things() -> Check {
                                     if claim == 3 || (claim != x && liable && owes(s, claim, x) && !wrongs(s, claim, x)) {
                                         t.0[g].1 = x;
                                         if claim < 3 {
+                                            paid += 1;
                                             t.1[claim as usize][x as usize] -= 1;
                                         }
                                     }
@@ -6919,7 +6937,8 @@ pub(super) fn thirds_things() -> Check {
                     ];
                     // it silences whoever gets it, and that one can't object only if it has just put it there
                     let wrong = !(back && before.is_some_and(|b| put(&b)));
-                    for (f, r) in first.iter_mut().zip(rules) {
+                    for ((f, r), l) in first.iter_mut().zip(rules).zip(&mut lets) {
+                        *l += u32::from(r);
                         if r && wrong && *f == 0 {
                             *f = n;
                         }
@@ -6929,7 +6948,7 @@ pub(super) fn thirds_things() -> Check {
             burden.push((careless, robots, first));
         }
     }
-    counts(format!("{fails:?} burdens {burden:?}"), "[(0, 2, [0, 0, 0, 0, 4, 4]), (0, 3, [0, 0, 3, 4, 4, 4]), (1, 2, [0, 0, 0, 0, 4, 4]), (1, 3, [0, 0, 0, 4, 4, 4]), (2, 2, [0, 0, 0, 0, 0, 0]), (2, 3, [0, 0, 3, 4, 0, 4]), (3, 2, [0, 0, 0, 0, 0, 0]), (3, 3, [0, 0, 0, 4, 0, 4])] burdens [(false, 2, [0, 0, 2, 4]), (false, 3, [0, 2, 2, 3]), (true, 2, [0, 0, 0, 4]), (true, 3, [0, 2, 0, 3])]")?;
+    counts(format!("{fails:?} burdens {burden:?} paid {paid} let {lets:?}"), "[(0, 2, [0, 0, 0, 0, 4, 4]), (0, 3, [0, 0, 3, 4, 4, 4]), (1, 2, [0, 0, 0, 0, 4, 4]), (1, 3, [0, 0, 0, 4, 4, 4]), (2, 2, [0, 0, 0, 0, 0, 0]), (2, 3, [0, 0, 3, 4, 0, 4]), (3, 2, [0, 0, 0, 0, 0, 0]), (3, 3, [0, 0, 0, 4, 0, 4])] burdens [(false, 2, [0, 0, 2, 4]), (false, 3, [0, 2, 2, 3]), (true, 2, [0, 0, 0, 4]), (true, 3, [0, 2, 0, 3])] paid 348 let [852, 1626, 1136, 1560]")?;
     Ok(cases)
 }
 
@@ -6937,7 +6956,7 @@ pub(super) fn thirds_things() -> Check {
 /// It is away; or it was asked, and says nothing, or names a use it has begun that this would stop, or only says no. May it be done? As the older results say it some clash; mended one rule is left. Beside it: two uses that others can't tell apart, one of which needs more in secret; and three rivals.
 pub(super) fn idle_change() -> Check {
     let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
-    let (mut cases, mut clashing, mut yes) = (0u64, 0u32, 0u32);
+    let (mut cases, mut clashing, mut yes, mut said) = (0u64, 0u32, 0u32, [0usize; 2]);
     // per rule: refused though nobody could name anything against it; let though others could tell of something against it
     let mut faults = [[0u32; 2]; 4];
     for code in 0..2 * 3 * 2 * 4u32 {
@@ -6968,6 +6987,8 @@ pub(super) fn idle_change() -> Check {
             if notice { say(358, false, !one); } // as others were let see
             if seen > 0 { say(365, true, one); } // what both could tell
             if word == 1 { say(222, false, !one); } // silence isn't leave
+            // how much the older results say, as written and as mended
+            said[usize::from(mended)] += says.len();
             if mended {
                 if says.iter().any(|s| s.1 != one) {
                     return fail("one rule", (back, seen, notice, word, one, says));
@@ -6994,7 +7015,7 @@ pub(super) fn idle_change() -> Check {
             hidden += u32::from(others & !needs != 0);
         }
     }
-    counts(format!("clashing {clashing} may {yes} faults {faults:?}, of {pairs} pairs that look alike its own record refuses too much in {thin}, a need is hidden in {hidden} {clashes:?}"), "clashing 38 may 27 faults [[0, 0], [3, 0], [17, 0], [0, 9]], of 32640 pairs that look alike its own record refuses too much in 26335, a need is hidden in 29360 {(112, 127): 8, (112, 358): 6, (113, 127): 16, (113, 194): 6, (113, 222): 6, (113, 358): 12, (127, 194): 4, (127, 222): 4, (127, 358): 8, (365, 127): 16, (365, 194): 8, (365, 222): 8, (365, 358): 16}")?;
+    counts(format!("clashing {clashing} may {yes} faults {faults:?}, said {said:?}, of {pairs} pairs that look alike its own record refuses too much in {thin}, a need is hidden in {hidden} {clashes:?}"), "clashing 38 may 27 faults [[0, 0], [3, 0], [17, 0], [0, 9]], said [164, 104], of 32640 pairs that look alike its own record refuses too much in 26335, a need is hidden in 29360 {(112, 127): 8, (112, 358): 6, (113, 127): 16, (113, 194): 6, (113, 222): 6, (113, 358): 12, (127, 194): 4, (127, 222): 4, (127, 358): 8, (365, 127): 16, (365, 194): 8, (365, 222): 8, (365, 358): 16}")?;
     if faults[0] != [0, 0] {
         return fail("faults", faults);
     }
@@ -7155,13 +7176,13 @@ pub(super) fn sent_elsewhere() -> Check {
     // verdicts that every such rule gives alike: that whoever is there stays
     let settled = rests.iter().filter(|n| **n == 0).count();
     // the eight of #388: whose it is, in its hand or in nobody's, and whether the second has come to be in want. Whether they have another isn't told there, so a verdict is settled if it is for either
-    let (mut like, mut apart) = (0u32, 0u32);
+    let (mut like, mut apart) = ([0u32; 2], 0u32);
     for (_whose, _hand, want) in (0..8u32).map(|c| (c % 2, c / 2 % 2, c / 4 == 1)) {
         cases += 1;
         let same = (0..2usize).all(|x| rests[4 * x + (x | if want { 2 } else { 0 })] == 0);
-        if same { like += 1 } else { apart += 1 }
+        if same { like[usize::from(want)] += 1 } else { apart += 1 }
     }
-    counts(format!("speaks of need where the place is {needs:?}; rules {finish}, by pairs only {by_pairs}, settled {settled} of 16, whoever has nothing else keeps it {keeps_last}, no rank {ranks_none}, by one thing {by_one:?}; of the eight {like} settled and {apart} open"), "speaks of need where the place is [2]; rules 543, by pairs only 729, settled 4 of 16, whoever has nothing else keeps it 144, no rank 1, by one thing [3, 3]; of the eight 4 settled and 4 open")?;
+    counts(format!("speaks of need where the place is {needs:?}; rules {finish}, by pairs only {by_pairs}, settled {settled} of 16, whoever has nothing else keeps it {keeps_last}, no rank {ranks_none}, by one thing {by_one:?}; of the eight {like:?} settled, without want and with it, and {apart} open"), "speaks of need where the place is [2]; rules 543, by pairs only 729, settled 4 of 16, whoever has nothing else keeps it 144, no rank 1, by one thing [3, 3]; of the eight [4, 0] settled, without want and with it, and 4 open")?;
     if settled != 4 || (0..4).any(|x| rests[5 * x] > 0) {
         return fail("two that are alike", rests);
     }
