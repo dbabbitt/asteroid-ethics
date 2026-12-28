@@ -8350,17 +8350,16 @@ pub(super) fn last_three() -> Check {
             }
         }
     }
-    // some claims that nobody can tell apart, and as many berths or fewer: every way to fill them. Does anybody that is left out have something to say against it that couldn't be said of every other way?
-    let mut berths = [0u32; 3];
+    // some claims that nobody can tell apart, and as many berths or fewer: every way to fill them. Of how many can somebody say "you passed me over"?
+    let mut berths = [0u32; 2];
     for (n, room) in (2..6u32).flat_map(|n| (1..=n).map(move |r| (n, r))) {
         let ways: Vec<u32> = (0..1u32 << n).filter(|w| w.count_ones() == room).collect();
         for w in &ways {
             cases += 1;
             berths[0] += 1;
             berths[1] += u32::from(w.count_ones() < n); // "you passed me over"
-            berths[2] += u32::from(w.count_ones() < n && ways.iter().any(|v| v.count_ones() == n)); // a way of which nobody could say it
         }
     }
-    counts(format!("against older results {denies:?}, apart {apart}; let off {let_off:?}; berths {berths:?}"), "against older results [[5, 0, 0], [5, 0, 0], [5, 0, 0]], apart 12; let off [[4, 0, 0, 4], [0, 0, 0, 4], [4, 0, 0, 0], [0, 0, 0, 0]]; berths [56, 52, 0]")?;
+    counts(format!("against older results {denies:?}, apart {apart}; let off {let_off:?}; berths {berths:?}"), "against older results [[5, 0, 0], [5, 0, 0], [5, 0, 0]], apart 12; let off [[4, 0, 0, 4], [0, 0, 0, 4], [4, 0, 0, 0], [0, 0, 0, 0]]; berths [56, 52]")?;
     Ok(cases)
 }

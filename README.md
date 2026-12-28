@@ -190,7 +190,7 @@ justified to the master either: a rule that lets somebody be silenced is justifi
   claims.
 - **Readings, not verdicts by fiat.** Where the argument leaves a question open (how long an aggressor
   stays answerable, credit terms, labour as title), the model maps the readings that pass and calls the
-  choice a convention.
+  choice a convention. Later premises answer most of these (#384).
 - **Hard cases are modelled, not waved away:** children (custody, never ownership), conjoined twins
   (including partial control as fractional shares), necessity, positive duties, intellectual property.
 - **For reviewers:** [`docs/review-guide.md`](docs/review-guide.md) names the definitions that carry the
