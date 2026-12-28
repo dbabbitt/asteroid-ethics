@@ -35,7 +35,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 |---|---|
 | **It is surely about to do harm** | stopped (#160) |
 | **It may do harm** | stopped where what is at stake can't be made good, and nobody at risk agreed to it or does the like (#182, #184) |
-| **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). Not by one that may then be left worse for having come (#246) |
+| **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). *It spoils nothing* if uses of that kind were seen to go on with the thing left so, unless the owner lets it be seen that its own needs more; what comes of it is owed for all the same (#387). Not by one that may then be left worse for having come (#246) |
 | **It is another's, who needs it or would find it used up** | left alone (#194) |
 | **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
 | **It was lent, and somebody argues with it as with a part of itself** | given back as soon as something else at hand will do, and paid for till then (#292) |

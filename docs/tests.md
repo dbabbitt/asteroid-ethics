@@ -4,7 +4,7 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 ## How it was looked at
 
-- **By breaking them.** `python3 scripts/mutants.py WORKDIR` makes 3,799 small changes, one at a time, in the checks of `ae justify second` (#107–#369) and lists those that no check notices. It takes some five minutes. Run again after #380: 4,078 changes, 138 not noticed, one of them in the checks of #376–#380, in a clause and not in a verdict. After #375 there were 3,978, and 138 not noticed, six of them in the checks of #370–#375 and none of these in a verdict. *Noticed: 3,386.* Another 281 loosen an assertion that holds, which nothing can notice. *Not noticed: 132,* some 200 before this review.
+- **By breaking them.** `python3 scripts/mutants.py WORKDIR` makes 3,799 small changes, one at a time, in the checks of `ae justify second` (#107–#369) and lists those that no check notices. It takes some five minutes. Run again after #385: 4,239 changes, 148 not noticed, ten of them in the checks of #383 and #385. After #380: 4,078 changes, 138 not noticed, one of them in the checks of #376–#380, in a clause and not in a verdict. After #375 there were 3,978, and 138 not noticed, six of them in the checks of #370–#375 and none of these in a verdict. *Noticed: 3,386.* Another 281 loosen an assertion that holds, which nothing can notice. *Not noticed: 132,* some 200 before this review.
 - **By counting the ledger.** Which premises each result names, and which kind of evidence it has.
 - Not looked at in this way: the older reports (`ae justify` without `second`), the engine and the simulation. The first two have golden files.
 
@@ -19,7 +19,7 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 | Gap | Why it matters | First step |
 |---|---|---|
-| Results checked with two robots only | a rule may pass for want of somebody that it wrongs: "most partners may let another in" is refuted only with a fourth robot (#380) | done for handing over (#381) and sharing (#380); left are those with force or two goods: #17, #35, #40 |
+| Results checked with two robots only | a rule may pass for want of somebody that it wrongs: "most partners may let another in" is refuted only with a fourth robot (#380) | done: handing over (#381), sharing (#380), restitution, compensation and burdens (#386); left are three goods or more, and force on bodies with three |
 | The joined tables in time | #379 has one thing that is sold, given and used while a harm goes on; the rest are joined for one moment only | done for one moment (#382); the same over time |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
 | 22 results with a program and no proof, 79 with a proof and no program | the second pair of eyes is missing; 70 of the 79 are older than #150 | those that the short paper cites |
