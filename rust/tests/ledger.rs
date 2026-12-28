@@ -470,22 +470,21 @@ fn claim_ids_are_unique() {
     assert!(twice.is_empty(), "used twice: {twice:?}");
 }
 
-/// docs/simplify.md says how many results each set of premises carries. Counted here from the ledger's premise column and the page's own table of what follows.
-#[test]
-fn simplify_counts_match_the_ledger() {
-    let ids = |s: &str| -> BTreeSet<String> {
-        s.split(|c: char| !(c.is_alphanumeric() || "′″‴".contains(c)))
-            .filter(|w| w.starts_with(['R', 'C']) && w[1..].starts_with(|c: char| c.is_ascii_digit()))
-            .map(String::from)
-            .collect()
-    };
-    let results: Vec<BTreeSet<String>> = read("docs/premises.md")
+/// The premises and conventions that a text names.
+fn premise_ids(s: &str) -> BTreeSet<String> {
+    s.split(|c: char| !(c.is_alphanumeric() || "′″‴".contains(c)))
+        .filter(|w| w.starts_with(['R', 'C']) && w[1..].starts_with(|c: char| c.is_ascii_digit()))
+        .map(String::from)
+        .collect()
+}
+
+/// Every result's number and what its premise column names; "R1–R5" names all five.
+fn premise_columns() -> Vec<(u32, BTreeSet<String>)> {
+    read("docs/premises.md")
         .lines()
-        .filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit()))
-        .map(|l| l.split(" | ").nth(2).unwrap_or_default().to_string())
-        .map(|col| {
-            // "R1–R5" names all five
-            let mut all = ids(&col);
+        .filter_map(|l| Some((l.strip_prefix("| ")?.split(' ').next()?.parse().ok()?, l.split(" | ").nth(2)?.to_string())))
+        .map(|(n, col): (u32, String)| {
+            let mut all = premise_ids(&col);
             for (a, b) in col.match_indices('–').map(|(i, d)| (&col[..i], &col[i + d.len()..])) {
                 let from = a.rsplit('R').next().and_then(|n| n.parse::<u32>().ok());
                 let to = b.strip_prefix('R').and_then(|n| n.split(|c: char| !c.is_ascii_digit()).next()?.parse::<u32>().ok());
@@ -493,29 +492,69 @@ fn simplify_counts_match_the_ledger() {
                     all.extend((from..=to).map(|i| format!("R{i}")));
                 }
             }
-            all
+            (n, all)
         })
-        .collect();
+        .collect()
+}
+
+/// The rows of the tables between two headings of docs/simplify.md, without their heads.
+fn simplify_table(from: &str, to: &str) -> Vec<Vec<String>> {
     let page = read("docs/simplify.md");
-    let row = |l: &str| -> Vec<String> { l.trim_matches('|').split('|').map(|c| c.trim().to_string()).collect() };
-    let part = |from: &str, to: &str| page.split(from).nth(1).unwrap().split(to).next().unwrap().lines().filter(|l| l.starts_with("| ")).skip(1).map(row).collect::<Vec<_>>();
-    let follows: Vec<(String, BTreeSet<String>, bool)> = part("## 2.", "## 3.").iter().map(|r| (r[0].clone(), ids(&r[1]), r[2].starts_with("in full"))).collect();
+    let part = page.split(from).nth(1).unwrap().split(to).next().unwrap();
+    part.lines().filter(|l| l.starts_with("| ")).skip(1).map(|l| l.trim_matches('|').split('|').map(|c| c.trim().to_string()).collect()).collect()
+}
+
+/// What is given with some premises, by docs/simplify.md: what follows in full, and if `partly` what follows for the uses it has here.
+fn given_with(held: &BTreeSet<String>, partly: bool) -> BTreeSet<String> {
+    let follows: Vec<_> = simplify_table("## 2.", "## 3.").iter().map(|r| (r[0].clone(), premise_ids(&r[1]), r[2].starts_with("in full"))).collect();
     assert!(follows.len() > 10);
+    let mut all = held.clone();
+    while let Some((new, ..)) = follows.iter().find(|(p, from, full)| (*full || partly) && !all.contains(p) && from.is_subset(&all)) {
+        all.insert(new.clone());
+    }
+    all
+}
+
+/// docs/simplify.md says how many results each set of premises carries. Counted here from the ledger's premise column and the page's own table of what follows.
+#[test]
+fn simplify_counts_match_the_ledger() {
+    let results = premise_columns();
     let count = |held: &BTreeSet<String>, partly: bool| {
-        let mut all = held.clone();
-        while let Some((new, ..)) = follows.iter().find(|(p, from, full)| (*full || partly) && !all.contains(p) && from.is_subset(&all)) {
-            all.insert(new.clone());
-        }
-        results.iter().filter(|r| r.is_subset(&all)).count().to_string()
+        let all = given_with(held, partly);
+        results.iter().filter(|r| r.1.is_subset(&all)).count().to_string()
     };
     let mut held = BTreeSet::new();
     let (mut said, mut counted) = (vec![], vec![]);
-    for r in part("## 1.", "## 2.") {
-        held.extend(ids(&r[1]));
+    for r in simplify_table("## 1.", "## 2.") {
+        held.extend(premise_ids(&r[1]));
         said.push((r[2].clone(), r[3].clone()));
         counted.push((count(&held, false), count(&held, true)));
     }
     assert_eq!(said, counted, "docs/simplify.md, table 1");
+}
+
+/// The small model cites only results that use none but its own premises, or what follows from them, and only theorems that there are.
+#[test]
+fn the_small_model_uses_only_its_premises() {
+    let page = read("docs/core.md");
+    let part = |from: &str, to: &str| page.split(from).nth(1).unwrap().split(to).next().unwrap().to_string();
+    let held = premise_ids(&part("## 2.", "## 3."));
+    let first: BTreeSet<String> = simplify_table("## 1.", "## 2.").iter().take(3).flat_map(|r| premise_ids(&r[1])).collect();
+    assert_eq!(held, first, "the premises of docs/core.md are the first twelve of docs/simplify.md");
+    let given = given_with(&held, true);
+    let columns: std::collections::BTreeMap<_, _> = premise_columns().into_iter().collect();
+    let mut cited = 0;
+    for n in part("## 3.", "## 6.").split('#').skip(1).filter_map(|w| w.split(|c: char| !c.is_ascii_digit()).next()?.parse::<u32>().ok()) {
+        cited += 1;
+        let more: Vec<_> = columns[&n].difference(&given).collect();
+        assert!(more.is_empty(), "docs/core.md cites #{n}, which uses {more:?} too");
+    }
+    assert!(cited > 25, "only {cited} results cited");
+    let lean = read("lean/Justify.lean");
+    let theorems: BTreeSet<&str> = lean.lines().filter_map(|l| l.strip_prefix("theorem ")).map(|l| l.split([' ', ':', '(', '{', '[']).next().unwrap()).collect();
+    for name in page.split('`').skip(1).step_by(2).filter(|n| n.contains('_') && n.chars().all(|c| c.is_ascii_lowercase() || c == '_')) {
+        assert!(theorems.contains(name), "docs/core.md cites `{name}`, which isn't a theorem");
+    }
 }
 
 /// The six questions on conduct are on the page as the checker has them, where they are asked of every situation (#396).
