@@ -26,8 +26,8 @@ The criticisms below are of the first three kinds.
 
 | Reaches | Entries |
 |---|---|
-| the claim as it stands, by a rival at the same standard | 1 (what can surely be spared; whoever has it in hand), 2, 7, 9 (the line at arguing) |
-| what the claim covers, by a case that it leaves open | 8; 9 (a death that is owed nothing, a guardian's leave to kill, for which nobody has brought a rival yet) |
+| the claim as it stands, by a rival at the same standard | 1 (what can surely be spared; whoever has it in hand), 2, 7, 9 (the line at arguing; a death that is owed nothing, #397; a guardian's leave to kill, #398) |
+| what the claim covers, by a case that it leaves open | 8 |
 | words only: "derived", "contradicts himself", "the only standard", "proved" | 1, 3, 4, 5 and 7 for the rest; 10 and 11 |
 | what was changed since | 6, 12 |
 
@@ -700,8 +700,8 @@ What people find wrong is our guess here; no survey was consulted.
 | **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full**, for whoever surely never will; far fewer than it seems, since silence doesn't show it (#168) | the line at arguing, R27, R30; whoever doubts the line has a reason to spare it, and no leave to force others to (#244) |
 | **A castaway whose ship fails has no claim** to a place on an asteroid that is all owned (#154) | it has | **against** | **yes, in full** | R18 as against R18′, R31; it may live in any room that stands empty, and isn't put out of it to die for the owner's use (#246, #341) |
 | **Somebody starves beside a full store, and its owner has wronged nobody** (#237) | it has | **against** | **yes, in full** | R31, and that force is measured without the forbidden act |
-| **Pain that nothing would have relieved is owed nothing, and so is a death** (#115, #119). Until #178 this held for all past pain | something is | **against** | **yes, in full**; killing outright can even cost less than maiming (`killing_cheaper`) | that only the certain loss is owed |
-| **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full** | #162 and #163 together |
+| **Pain that nothing would have relieved is owed nothing, and so is a death** (#115, #119). Until #178 this held for all past pain | something is | **against** | **yes, in full**; killing outright can even cost less than maiming (`killing_cheaper`). *There is a rival now (#397):* what the blow took is owed for as if its victim had lived. It lets what was done decide, and not in how many blows, and owes for care that nobody will need | that only the certain loss is owed |
+| **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full**. *Side by side with two rivals (#398):* of three demands that meet here one has to go, and the one we give up is the only one that no premise of ours asks for | #162 and #163 together |
 | Nobody blameless may be killed; nobody may be left helpless (#163) | both | one for, one against | not both, since nothing meets the two (`not_both`). The author keeps the first, because a right is lost only by one's own wrong | #163 |
 | Quiet hours that rest on nobody's title are fine | they are | against | in part: most real cases rest on a title | R17 |
 

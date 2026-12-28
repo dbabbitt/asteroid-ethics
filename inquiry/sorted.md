@@ -19,6 +19,8 @@ None that we know of. (One was found on 27 December 2026 and is repaired, part 4
 | Need of what somebody can surely spare | P3 (R17, R19), where every bound is known (criticisms 1, 7) | yes, #391, #393 and #395 |
 | Whoever has a thing in hand, however it came by it | that being put out interrupts a use (criticism 1) | yes, #392 and #394; it has to deny liability as well |
 | Some that never argue are protected, by a further mark | R30 (criticism 9) | yes, #334 |
+| What a deadly blow took is owed for as if its victim had lived | that only the certain loss is owed (criticism 9) | yes, #397 |
+| Nobody may be killed for saving itself from a blameless danger | #162 and #163 together (criticism 9) | yes, #398 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
 | Claims that count only while somebody is there to press them | R23 (criticism 5) | yes, #245 |
 | Forfeiture, for whoever surely did wrong | R33 (criticism 6, criticism 9) | yes, #220 |
@@ -49,7 +51,7 @@ Kept, since it may show where to look. It moves up as soon as something is shown
 | Criticism | Why nothing | What would move it |
 |---|---|---|
 | 8. The law runs out where disputes begin | `hole`, and we don't say that every case is covered | a case where two of our rules answer differently (`clash`) |
-| 9. The five cases that seem wrong: a conscious human who will never argue; a castaway; a death or pain past relief that is owed nothing; a guardian's leave to kill; somebody who starves beside a full store | that a verdict seems wrong shows nothing about the premises by itself | a rival that gives the other verdict; three of the five have one, in part 2. For the death and for the guardian none has been brought at the same standard |
+| 9. The five cases that seem wrong: a conscious human who will never argue; a castaway; a death or pain past relief that is owed nothing; a guardian's leave to kill; somebody who starves beside a full store | that a verdict seems wrong shows nothing about the premises by itself | a rival that gives the other verdict; each of the five has one now, in part 2 |
 | 11. One author chose the premises and the labels | who chose them shows nothing | a rival or a premise that was left out |
 
 ## 6. Open questions
