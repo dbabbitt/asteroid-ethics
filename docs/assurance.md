@@ -72,7 +72,7 @@ result needs of it.
 | with impartiality, the presumption of liberty (R26) gives the open start; title and the lottery meet it, "none" fails it (#95) | `open_start_derived`, `possession_liberty`, `lottery_liberty`, `none_fails` | none | none | R26 |
 | force in steps: the least force that stops the act spills under a step and nothing after the act, and exact proportion fails unless the step divides the degree; through a shield no defence passes (#96) | `least_stops`, `least_least`, `least_spill`, `least_exact`, `lumpy_conflict`, `least_after`, `shield_spills`, `shield_bars` | none | none | R6, F10 |
 | with F10, the presumption of liberty permits force that takes only the act, to anyone; with the test that is proportionate defence alone, and permitting none fails R26 (#97) | `liberty_enforces`, `liberty_defence`, `none_unfree` | none | none | R26, F10 |
-| in the merged model everyone gets to argue; on #71's steps #71's conditions fix it; a loan can't be read off permissions; loans and partners don't follow from the conditions for rooms (#98) | `m_argues`, `m_fixed_plain`, `loan_needs_record`, `keep_meets`, `loans_apart`, `partners_apart` | none | none | R5, R18′, R19, R21, R24, R25 |
+| in the merged model everyone gets to argue; on #71's steps #71's conditions fix it; a loan can't be read off permissions; loans and partners don't follow from the conditions for rooms (#98) | `m_argues`, `m_fixed_plain`, `loan_needs_record`, `keep_meets`, `loans_apart`, `partners_apart` | none | none | R5, R6, R7, R18′, R19, R21, R24, R25 |
 | all owners together may admit another, and passing a share takes nothing from partners; bodies, force and the open room meet their conditions for any rule for rooms, which covers the merged model and title to uses (#99) | `c_join`, `join_unanimous`, `c_pass`, `f_chance`, `merged_frame`, `uses_fixed` | none | none | R5, R6, R7, R18′, R19, R21, R24 |
 | unlimited publicity clashes with security; giving way only to security, with F9, it is the presumption of liberty, which title meets and which fails without F9 (#100) | `public_all_clashes`, `liberty_of_public`, `possession_public`, `none_public` | none | none | R19, R27, F9 |
 | a shove passes F10 only where the act is all the body does; read through F7 restraint while the act lasts passes at any degree, and after it fails (#101) | `shove_spills`, `shove_clean_iff`, `shove_conflict`, `restraint_passes`, `restraint_any_degree`, `restraint_after_fails` | none | none | R6, F7, F10 |
@@ -385,9 +385,9 @@ result needs of it.
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
 | proportionate defence, unique while the aggressor acts; more force on a body refuted however long the exemption lasts (#5) | `window`, `windowN`, `proportionate_only(N)`, `forfeiture_fails` | `ae justify force`, 3 rounds | `ae justify force` and `AE.Force` encode the waiver separately | R4, enforceability (R6), the exemption while it acts (R7) |
 | force after the act (Kinsella's estoppel) holds only under the lasting exemption (#24) | `now_unique`, `estoppel_fails_now`, `lasting_not_unique`, `excess_fails_lasting` | `ae justify force`, 3 rounds | as above | R4, R6; R7 or R7′, which the test doesn't choose between |
-| a surcharge in goods refuted under R7 and R7″ (#17, #35) | — | `ae justify restitution`, `compensation` | — | R7 or R7″, C4 for seizure |
+| a surcharge in goods refuted under R7 and R7″ (#17, #35) | — | `ae justify restitution`, `compensation` | — | R4, R5; R7 or R7″ (under R7′ a surcharge is consistent); C4 for seizure |
 | robots that will argue get custody; those that never will are unprotected (#11) | `commissioning`, `prevention_selects_custody`, `prevention_thresholds` | `ae justify drones` | as for #1 | R8, R9, F7 |
-| disagreements between readings: own readings feud, common ground doesn't, R15 puts the dispute on the aggressor (#51, #53) | `AE.Mixed`: `common_never_grows`, `own_feud`, `owed_dilemma`, `common_leaves_owed`, `risk_run` | `ae variation mixed`, `ae variation resolutions`, 2–3 robots, h=4 | the mixed model is a separate small model; it has no degrees or goods | W3, R15 (premised; selected among three resolutions by a weaker premise), that each reading leaves the parties' prior choice to them |
+| disagreements between readings: own readings feud, common ground doesn't, R15 puts the dispute on the aggressor (#51, #53) | `AE.Mixed`: `common_never_grows`, `own_feud`, `owed_dilemma`, `common_leaves_owed`, `risk_run` | `ae variation mixed`, `ae variation resolutions`, 2–3 robots, h=4 | the mixed model is a separate small model; it has no degrees or goods | W3; the readings that differ: C1–C13, R7, R7′, R7″, R7‴; R15 (premised; selected among three resolutions by a weaker premise), that each reading leaves the parties' prior choice to them |
 
 ## The kernel engine
 
@@ -402,7 +402,7 @@ result needs of it.
 
 ## What is assumed rather than checked
 
-- **The premise columns.** Which premises a result uses is written by hand in premises.md, and a test checks that a row on one result here names the same ones. Where a
+- **The premise columns.** Which premises a result uses is written by hand in premises.md, and a test checks that a row here names the same ones. (A row is on the results in the last brackets of its claim; others that it mentions are what it speaks about.) Where a
   premise is a hypothesis of a Lean theorem (the test, fresh start, openness, R5, publicity), Lean lists it
   (`lean/premise_map.sh`) and a test checks that every result citing the theorem names it; when added, the
   check found #10 (resets) omitting fresh start and openness, since fixed: #10 now names R12 and R13. Premises that are part of a theorem's definitions rather

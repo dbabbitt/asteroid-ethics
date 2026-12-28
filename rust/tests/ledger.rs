@@ -408,11 +408,11 @@ fn assurance_map_agrees_with_the_ledger() {
         if cells.len() < 3 {
             continue;
         }
-        let results: Vec<String> = cells[0].split('#').skip(1).map(|s| s.chars().take_while(|c| c.is_ascii_digit()).collect::<String>()).filter(|s| !s.is_empty()).collect();
+        let results = covered(cells[0]);
         if results.is_empty() {
             continue;
         }
-        let cited: String = results.iter().map(|n| row_of(n)).collect();
+        let cited: String = results.iter().map(|n| row_of(&n.to_string())).collect();
         for name in cells[1].split('`').skip(1).step_by(2).filter(|n| !n.contains('*') && !n.contains('.') && !n.contains(' ')) {
             if !cited.contains(&format!("`{name}`")) {
                 bad.push(format!("{name} (row: {})", &cells[0][2..cells[0].len().min(60)]));
@@ -422,7 +422,15 @@ fn assurance_map_agrees_with_the_ledger() {
     assert!(bad.is_empty(), "theorems the assurance map names that its results don't cite: {bad:?}");
 }
 
-/// A row of docs/assurance.md on one result names the readings and conventions that the ledger names for it, but for
+/// The results that a row of docs/assurance.md is on: those in the last brackets of its claim.
+fn covered(claim: &str) -> Vec<u32> {
+    let last = claim.rsplit_once('(').map_or("", |(_, last)| last.split(')').next().unwrap_or(""));
+    let results: Vec<u32> = last.split('#').skip(1).filter_map(|s| s.split(|c: char| !c.is_ascii_digit()).next()?.parse().ok()).collect();
+    assert!(!results.is_empty() || !claim.contains('#'), "no result in the last brackets of: {claim}");
+    results
+}
+
+/// A row of docs/assurance.md names the readings and conventions that the ledger names for its results, but for
 /// R1–R3, which every row there has. Left out are cells that say what isn't used (#1, #61) or name alternatives (#3, #4, #21).
 #[test]
 fn assurance_names_the_ledgers_premises() {
@@ -431,14 +439,14 @@ fn assurance_names_the_ledgers_premises() {
     let (mut asked, mut bad) = (0, Vec::new());
     for l in read("docs/assurance.md").lines().filter(|l| l.starts_with("| ")) {
         let cells: Vec<&str> = l.trim_end_matches(" |").split(" | ").collect();
-        let results: Vec<u32> = cells[0].split('#').skip(1).filter_map(|s| s.split(|c: char| !c.is_ascii_digit()).next()?.parse().ok()).collect();
-        if cells.len() < 5 || results.len() != 1 || [1, 3, 4, 21, 61].contains(&results[0]) {
+        let results = covered(cells[0]);
+        if cells.len() < 5 || results.is_empty() || [1, 3, 4, 21, 61].contains(&results[0]) {
             continue;
         }
         asked += 1;
-        let differ: Vec<String> = premise_ids(cells[4]).symmetric_difference(&ledger[&results[0]]).filter(|p| !base.contains(*p)).cloned().collect();
+        let differ: Vec<String> = premise_ids(cells[4]).symmetric_difference(&results.iter().flat_map(|n| ledger[n].clone()).collect()).filter(|p| !base.contains(*p)).cloned().collect();
         if !differ.is_empty() {
-            bad.push(format!("#{}: {}", results[0], differ.join(", ")));
+            bad.push(format!("#{results:?}: {}", differ.join(", ")));
         }
     }
     assert!(asked > 300, "{asked} rows");
