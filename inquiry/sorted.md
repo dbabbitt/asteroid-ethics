@@ -1,6 +1,6 @@
 # The criticisms of Asteroid Ethics, sorted by Inquiry
 
-What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026, and gone through again on 27 December; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
+What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026, and gone through again on 27 and 28 December; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
 Whoever thinks that one is in the wrong place has to say what it has shown. Which of them hit every alternative as well is sorted in [common.md](common.md).
 
 ## 1. Would reject the model as it stands
@@ -16,6 +16,8 @@ None that we know of. (One was found on 27 December 2026 and is repaired, part 4
 | Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | yes, #241; as a doubt about the line, #244 |
 | Only a loss that ends a hearing counts | R39's use against need (criticisms 1, 5, 7) | yes, #327, #328 and #330 |
 | Need at the first taking, and title after it | R31, R39 (criticism 7) | yes, #275, #283, #321 and #325 |
+| Need of what somebody can surely spare | P3 (R17, R19), where every bound is known (criticisms 1, 7) | yes, #391, #393 and #395 |
+| Whoever has a thing in hand, however it came by it | that being put out interrupts a use (criticism 1) | yes, #392 and #394; it has to deny liability as well |
 | Some that never argue are protected, by a further mark | R30 (criticism 9) | yes, #334 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
 | Claims that count only while somebody is there to press them | R23 (criticism 5) | yes, #245 |
@@ -25,7 +27,7 @@ None that we know of. (One was found on 27 December 2026 and is repaired, part 4
 
 | Criticism | Shown | Correction |
 |---|---|---|
-| 1. The test already contains first possession | `gap`, against "derived" | made: the roads that remain name their premises |
+| 1. The test already contains first possession | `gap`, against "derived" | made: the roads that remain name their premises, and how much of the conclusion each holds has been counted (#388, #393). What is left of it are rivals, in part 2 |
 | 3. From using to having a right | `gap` | made: filled by named premises (R19, R23) |
 | 4. It isn't the speaker's contradiction | `gap`, for some rules | made: said only of impartial rules (#161) |
 | 7. "The only standard" | `rival` + `says-only` | made again on 25 December 2026: the README said that a robot *can't* argue against the rules, and strategy.md that *every* rival standard fails. Both now say on which premises |

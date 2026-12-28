@@ -22,6 +22,17 @@ A small model of its own works out what each kind can achieve, from what a criti
 
 The criticisms below are of the first three kinds.
 
+**What each can reach.** The project claims something conditional: *whoever claims a rule to be right for all has granted so much, and title to goods takes these further premises.* Some entries reach that claim, and some reach only a stronger one that the project has given up. (After a review of 28 December 2026.)
+
+| Reaches | Entries |
+|---|---|
+| the claim as it stands, by a rival at the same standard | 1 (what can surely be spared; whoever has it in hand), 2, 7, 9 (the line at arguing) |
+| what the claim covers, by a case that it leaves open | 8; 9 (a death that is owed nothing, a guardian's leave to kill, for which nobody has brought a rival yet) |
+| words only: "derived", "contradicts himself", "the only standard", "proved" | 1, 3, 4, 5 and 7 for the rest; 10 and 11 |
+| what was changed since | 6, 12 |
+
+Nothing here reaches it by a clash or by a premise shown to be false, as far as we know. One that did would come before all others.
+
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test, whose own demand settles 24 of 26 kinds of case, and not of the road by being let finish, where no premise settles more than 8 (#388), and 4 of these need only that somebody can finish, the other 4 being the dispute with need (#389); that whoever begins may finish is a premise only for what it can surely spare, if being put out doesn't end a use (#393); a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |

@@ -182,7 +182,7 @@ go through what the ethics that may be right permit. What all of them say can be
 
 **A minimal norm, in three parts.**
 
-1. **Nobody may hinder the search by force** (`no_leave_to_hinder`). All of them forbid it. The dead look for nothing, so killing whoever may look for it is the plainest case, one as well as a whole people. It needs no reckoning of what the victim would have found.
+1. **Nobody may hinder the search by force** (`no_leave_to_hinder`). All of them forbid it. The dead look for nothing, so killing whoever may look for it is the plainest case, one as well as a whole people. It needs no reckoning of what the victim would have found. *Whoever tries to prove that there is no such ethic is searching too,* and is covered in the same way: a norm that let it be silenced would bind people whom it had kept from checking.
 2. **To look for it is wrong by none of them** (`looking_is_never_wrong`), in ways that use nothing of others. An ethic that forbids looking could be found only by breaking it, so it binds nobody.
 3. **Whoever saw that there may be such a norm, could have looked, and didn't, has no excuse** (`looking_excuses`). To look doesn't make one answer for more than one could have found anyway, listening to others included, and not to look may (`not_listening`; *corrected*, see [exchange.md](exchange.md)). Whoever couldn't have found it, for want of means or of wit, doesn't answer for it, nor does one to whom it never occurred that there was something to look for (`never_saw`).
    This part is disputed. Some hold that one answers for one's ignorance only if one *knew* that not looking was wrong ([literature](literature.md)). For them it is a proposal and not a result.
