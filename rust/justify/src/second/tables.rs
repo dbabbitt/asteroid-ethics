@@ -7453,3 +7453,52 @@ pub(super) fn refusing_p3() -> Check {
     }
     Ok(cases)
 }
+
+/// Put out (#394). A use is broken off, and its user comes back. What had happened: it only paused; it let another reply; a flood drove it off; a passer-by used the thing and gives way; a thief took it and gives it back when asked; a thief took it and won't. Which of these end the use? All 64 rules.
+/// How many are left as one grants, one after the other, what is asked for arguing, for other uses, for what merely happens, and for what others may do? Then, for those that are left, with liability and without: who has the thing in the end, and what is owed, if others can't tell what it was worth to its user?
+pub(super) fn put_out() -> Check {
+    let mut cases = 0u64;
+    let mut left = [0u32; 6];
+    let mut last = vec![];
+    // the rivals that have been held, and how many of the grants each makes before it stops
+    let rivals: [(&str, u32); 6] = [("title", 0), ("tenure by the act", 0b111111), ("only arguing keeps", 0b111101), ("whoever is there", 0b111100), ("whoever another drove off", 0b110000), ("a thief that won't", 0b100000)];
+    let grants = |rule: u32| {
+        let ends = |k: u32| rule >> k & 1 == 1;
+        // a reply doesn't end it; nor a pause, as arguing is a use like others; nor a flood; nor a passer-by; nor whoever gives way
+        [ends(1), ends(0), ends(2), ends(3), ends(4)].iter().position(|e| *e).unwrap_or(5)
+    };
+    for rule in 0..64u32 {
+        cases += 1;
+        let g = grants(rule);
+        for l in left.iter_mut().take(g + 1) {
+            *l += 1;
+        }
+        if g == 5 {
+            last.push(rule);
+        }
+    }
+    let held: Vec<(&str, usize)> = rivals.iter().map(|(n, r)| (*n, grants(*r))).collect();
+    // the thief won't give way. The thing was worth something to its user, that only the user can tell; the thief names a price
+    let mut ends = vec![];
+    for rule in &last {
+        for liable in [false, true] {
+            // the thing goes back; its user surely has no less than before; and how often it has less, over what it may have been worth and what is paid
+            let (mut back, mut short, mut all) = (0u32, 0u32, 0u32);
+            for worth in 1..=5u32 {
+                for price in 0..=5u32 {
+                    cases += 1;
+                    all += 1;
+                    let gets = if *rule == 0 { worth } else if liable { price } else { 0 };
+                    back += u32::from(*rule == 0);
+                    short += u32::from(gets < worth);
+                }
+            }
+            ends.push((*rule, liable, back, short, all));
+        }
+    }
+    counts(format!("rules left {left:?}, {last:?}; held {held:?}; the thing back, its user short, of {ends:?}").replace('"', "'"), "rules left [64, 32, 16, 8, 4, 2], [0, 32]; held [('title', 5), ('tenure by the act', 0), ('only arguing keeps', 1), ('whoever is there', 2), ('whoever another drove off', 4), ('a thief that won't', 5)]; the thing back, its user short, of [(0, false, 30, 0, 30), (0, true, 30, 0, 30), (32, false, 0, 30, 30), (32, true, 0, 15, 30)]")?;
+    if last != [0, 0b100000] {
+        return fail("two are left", last);
+    }
+    Ok(cases)
+}

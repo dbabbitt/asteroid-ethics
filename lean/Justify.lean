@@ -25344,3 +25344,19 @@ theorem finish_what_one_needs {S L : Type} (counts : L → Prop) (against : S �
   (grounds s).2 fun l c a => needs (only s l c a)
 
 end AE.Unless
+
+namespace AE.PutOut
+
+/-- **Only a wrong would end another's use**: if no pause, nothing that merely happens and nothing that others may do ends a use, and something that isn't its user's act does, then it is something that others may not do. Whoever says that a use ends when its user is put out gives that power to nobody but wrongdoers. -/
+theorem only_a_wrong_ends {E : Type} (ends own happens permitted : E → Prop) (kinds : ∀ e, own e ∨ happens e ∨ permitted e ∨ ¬ permitted e) (h : ∀ e, happens e → ¬ ends e) (p : ∀ e, permitted e → ¬ ends e) (e : E) (en : ends e) (no : ¬ own e) : ¬ permitted e :=
+  (kinds e).elim (fun o => absurd o no) fun r => r.elim (fun x => absurd en (h e x)) fun r => r.elim (fun x => absurd en (p e x)) id
+
+/-- **What tells the thief from the passer-by is its will**: if two gaps in a use are alike but for whether the other gives way when asked, a rule by which the use ends in the one and not in the other goes by that alone. -/
+theorem goes_by_the_refusal {G V : Type} (ends : G → Prop) (look : G → V) (refuses : G → Prop) (by_these : ∀ g g', look g = look g' → (refuses g ↔ refuses g') → (ends g ↔ ends g')) (g g' : G) (alike : look g = look g') (e : ends g) (n : ¬ ends g') : ¬ (refuses g ↔ refuses g') :=
+  fun r => n ((by_these g g' alike r).1 e)
+
+/-- **Nothing surely makes it good but the thing**: where nobody but its user can tell what a thing is worth to it, and it might be worth more than any price that is named, no price is surely enough. -/
+theorem no_price_surely_enough {W V : Type} (look : W → V) (worth : W → Nat) (hidden : ∀ w price, ∃ w', look w' = look w ∧ price < worth w') (price : V → Nat) (w : W) : ¬ ∀ w', look w' = look w → worth w' ≤ price (look w) :=
+  fun all => let ⟨w', e, l⟩ := hidden w (price (look w)); Nat.not_le.2 l (all w' e)
+
+end AE.PutOut
