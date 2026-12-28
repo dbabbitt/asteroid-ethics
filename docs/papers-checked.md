@@ -66,6 +66,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #343 | #345 | not named there |
 | #344 | #345 | kept up |
 | #346 | #359 | kept up |
+| #345 | #407 | *corrected:* who goes without, in P1 |
 | #347 | #405 | not named there |
 | #352 | #360, #371, #373 | not named there |
 | #355 | #363 | not named there |
@@ -89,3 +90,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |
 | #403 | #406 | *corrected:* who goes without, in P1 |
+| #406 | #407 | *corrected:* who goes without, in P1 |

@@ -8411,3 +8411,78 @@ pub(super) fn core_questions() -> Check {
     counts(format!("{found:?}, {left:?}").replace('"', "'"), "[[0, 92, 6], [0, 0, 0]], {('a life for a life, by its own wrong', 'silent'): [0, 32], ('a life for a life, by no wrong', 'silent'): [12, 0], ('a life for less', 'silent'): [48, 0], ('a place or a voice', 'against'): [6, 0]}")?;
     Ok(cases)
 }
+
+/// Somebody argues with a part that is another's, there is no second one, and its owner is silent without it (#407). Who has it? The table of things (#352) asks how the holder has it and whether it gave up its own for it. Here also: could it have given the part back while it still had another way,
+/// did it hide that it couldn't, was it the only one that its lender had, could the holder tell that, and can the two take turns. 0: it stays, 1: it goes back, 2: by turns.
+pub(super) fn hard_loans() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for mended in [false, true] {
+        let mut clashes = std::collections::BTreeMap::new();
+        let mut verdicts = [0u32; 3];
+        let mut gloss = [0u32; 4]; // the reading of #406, "not one that it was lent to, nor one that is left worse off", is wrong: by what it did, by what it hid, by a lender's only voice, by turns
+        // how: lent and the time is up (0), in good faith from a thief (1), it came by it itself and by no wrong (2). could: it surely couldn't have given it back in time (0), perhaps (1), surely (2)
+        for (how, could) in (0..3u8).flat_map(|h| (0..3u8).map(move |c| (h, c))) {
+            for b in 0..32u8 {
+                let [worse, hid, only, told, turns] = [0, 1, 2, 3, 4].map(|k| b >> k & 1 == 1);
+                if (how > 0 && (hid || only)) || (told && !only) {
+                    continue;
+                }
+                cases += 1;
+                let mut says: Vec<(u32, u8)> = vec![];
+                let relied = worse && !told; // it gave up its own for a voice of which it couldn't tell that it was its lender's only one
+                let doing = could == 2 || hid;
+                let never = only && !relied;
+                if turns {
+                    says.push((208, 2)); // each is heard in time, and nobody has to go without
+                }
+                if !(mended && turns) {
+                    if how == 0 && !(mended && (doing || never)) {
+                        says.push((292, 0)); // what was agreed stands
+                    }
+                    if how > 0 && !(mended && doing && worse) {
+                        says.push((345, u8::from(!worse)));
+                    }
+                    if could == 2 {
+                        says.push((371, 1)); // it could and wouldn't: like a thief
+                    }
+                    if could == 1 && !(mended && (hid || never || (how > 0 && !worse))) {
+                        says.push((210, 0)); // on a doubt that no wrong made, what is for good waits
+                    }
+                    if hid {
+                        says.push((358, 1)); // leave reaches as far as was shown
+                    }
+                    if only && !(mended && relied) {
+                        says.push((267, 1)); // the last thing one speaks with isn't let go by lending it
+                    }
+                    if only && relied {
+                        says.push((361, if mended && doing { 1 } else { 0 })); // it bears no danger that it couldn't tell
+                    }
+                }
+                let one = if turns { 2 } else { u8::from(doing || never || (how > 0 && !worse)) };
+                let mut apart = false;
+                for (i, x) in says.iter().enumerate() {
+                    for y in &says[i + 1..] {
+                        if x.1 != y.1 {
+                            *clashes.entry((x.0, y.0)).or_insert(0u32) += 1;
+                            apart = true;
+                        }
+                    }
+                }
+                if mended {
+                    verdicts[one as usize] += 1;
+                    if apart || says.is_empty() || says[0].1 != one {
+                        return fail("one rule for a voice that two need", (how, could, b, says));
+                    }
+                    let by_406 = u8::from(how > 0 && !worse);
+                    if by_406 != one {
+                        gloss[if turns { 3 } else if could == 2 { 0 } else if hid { 1 } else { 2 }] += 1;
+                    }
+                }
+            }
+        }
+        found.push((clashes, verdicts, gloss));
+    }
+    counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [10, 38, 48], [14, 12, 6, 48])]")?;
+    Ok(cases)
+}

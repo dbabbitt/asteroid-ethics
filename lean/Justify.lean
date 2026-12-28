@@ -25579,3 +25579,25 @@ theorem who_goes_without {H : Type} (spared : H → Prop) (lacks : Prop) (l : la
   ⟨fun _ _ _ => l, fun _ no yes h => ⟨fun m s => no h s m, yes h l⟩⟩
 
 end AE.CoreQuestions
+
+namespace AE.HardLoans
+
+/-- **When a voice goes back, though its holder has no other and its owner none either**: by the holder's own wrong or neglect; or because it was never let go; or because nothing is lost by it. These conditions leave one rule. -/
+theorem goes_back_from (back leave own_doing never_let_go relied worse : Prop) (doing : own_doing → back) (last : never_let_go → ¬ relied → back) (put_back : ¬ leave → ¬ worse → back)
+    (stands : leave → ¬ own_doing → (never_let_go → relied) → ¬ back) (innocent : ¬ leave → worse → ¬ own_doing → (never_let_go → relied) → ¬ back) :
+    back ↔ own_doing ∨ (never_let_go ∧ ¬ relied) ∨ (¬ leave ∧ ¬ worse) := by
+  by_cases a : own_doing <;> by_cases b : never_let_go <;> by_cases c : relied <;> by_cases d : leave <;> by_cases e : worse <;> simp_all
+
+/-- **Whose word holds.** A word that would leave its giver without a voice binds nobody. The lender had another when it lent, and the borrower has none when it is to give back: so the leave holds, and the promise doesn't, as long as that is so. -/
+theorem whose_word_holds {R : Type} (binds left_a_voice : R → Prop) (last : ∀ r, binds r ↔ left_a_voice r) (lender borrower : R) (had : left_a_voice lender) (none_ : ¬ left_a_voice borrower) :
+    binds lender ∧ ¬ binds borrower := ⟨(last lender).2 had, fun b => none_ ((last borrower).1 b)⟩
+
+/-- **By turns nobody goes without for good**: one voice, two robots, and each has it again in the next round at the latest. -/
+theorem by_turns : ∃ has : Nat → Bool, ∀ t b, ∃ s, t ≤ s ∧ s ≤ t + 1 ∧ has s = b :=
+  ⟨fun n => n % 2 == 0, fun t b => by
+    by_cases h : ((t % 2 == 0) = b)
+    · exact ⟨t, Nat.le_refl t, Nat.le_succ t, h⟩
+    · refine ⟨t + 1, Nat.le_succ t, Nat.le_refl _, ?_⟩
+      rcases Nat.mod_two_eq_zero_or_one t with e | e <;> cases b <;> simp_all [Nat.add_mod]⟩
+
+end AE.HardLoans
