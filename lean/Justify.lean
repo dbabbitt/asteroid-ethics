@@ -24971,3 +24971,22 @@ theorem each_needed : (∃ c, ¬ R5 c ∧ R21 c ∧ R31 c ∧ R25 c) ∧ (∃ c,
   ⟨⟨⟨true, .another, true, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .own, false, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .nobody, true, true⟩, by simp [R5, R21, R31, R25]⟩, ⟨⟨false, .own, true, false⟩, by simp [R5, R21, R31, R25]⟩⟩
 
 end AE.WhatChanges
+
+namespace AE.WhoPays
+
+/-- **In what order a loss falls**, on the one whose wrong it was (`w`, which has `hasW`), on one with a part and no wrong (`p`, which has `hasP`) and on the victim (`v`): if nobody with a part is short while the wrongdoer has something left, and the victim isn't while either has, there is one way to divide it. -/
+theorem falls_in_turn (loss hasW hasP w p v : Nat) (all : w + p + v = loss) (cw : w ≤ hasW) (cp : p ≤ hasP)
+    (part_last : 0 < p → w = hasW) (victim_last : 0 < v → w = hasW ∧ p = hasP) :
+    w = min loss hasW ∧ p = min (loss - w) hasP ∧ v = loss - w - p := by
+  omega
+
+/-- **If a loss that could have been guarded against were owed only up to the cost of the guard**, whoever takes a thing that is worth more than its lock is left with a gain; so, if a wrong leaves its doer none, what is owed is all. -/
+theorem price_of_a_lock (thing lock owed : Nat) (dear : lock < thing) :
+    (owed = min thing lock → 0 < thing - owed) ∧ (thing - owed = 0 → owed ≤ thing → owed = thing) := by
+  omega
+
+/-- **Nobody has to guard against another's wrong, for itself or for others**: if one answers for another's wrong exactly where it chose it, then to have left it possible is not enough. -/
+theorem left_possible {R : Type} (answers chose possible : R → Prop) (rule : ∀ r, answers r ↔ chose r) (r : R) (_ : possible r) (n : ¬ chose r) : ¬ answers r :=
+  fun a => n ((rule r).mp a)
+
+end AE.WhoPays

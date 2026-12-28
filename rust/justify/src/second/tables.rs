@@ -5715,3 +5715,112 @@ pub(super) fn takes_and_gives() -> Check {
     counts(format!("{} sorts, left {}, without R5, R21, R25, R31 {more:?}; through a storm {kept_through}", sorts.len(), sorts.iter().filter(|s| counted(**s)).count()), "20 sorts, left 4, without R5, R21, R25, R31 [6, 6, 8, 6]; through a storm 292905")?;
     Ok(cases)
 }
+
+/// Who pays, in one table (#370). Somebody was harmed, and one is asked for it that broke or struck something itself, set off by its own act what weather or animals did, keeps the thing it came from, gave the word, is guardian of the drone that did it, left its patient asleep, couldn't go on with a surgery,
+/// took a deposit for answering, lives in what its debtor gave away, hit a bystander in defending itself, or stood by. It saw the harm coming, would have been told had it asked, or couldn't tell. Another's own wrong came in between, or none did.
+/// The harmed one had no part; knew of the danger and came; let the loss grow afterwards; had left the thing unguarded; or could have given in to a threat. Asked: does this one owe anything, does it owe the whole, and has it that back from the other?
+/// Then in what order those concerned are to bear a loss: all 24 orders, for all amounts up to three.
+pub(super) fn who_pays_table() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Is { Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By }
+    use Is::*;
+    let mut clashes: std::collections::BTreeMap<(usize, u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut yes, mut open) = (0u64, 0u32, [0u32; 3], 0u32);
+    for is in [Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By] {
+        for (sees, other, victim) in (0..3 * 2 * 5u32).map(|c| (c % 3, c / 3 % 2 == 1, c / 6)) {
+            // a threat takes somebody that makes it; the friend's debtor and the defender's attacker are always there
+            if (victim == 4 && !(other || matches!(is, Hand | Word))) || (matches!(is, Friend | Defends) && !other) {
+                continue;
+            }
+            let (saw, could, came, grew) = (sees == 0, sees < 2, victim == 1, victim == 2);
+            let itself = matches!(is, Hand | Guardian | Defends); // its own act, or its drone's, on what is another's
+            let through = matches!(is, Remote | Keeper | Word);
+            let owes = match is {
+                _ if itself => true,
+                Remote | Keeper | Word if other => saw,
+                Remote | Keeper => could && !came,
+                Word | Left | Friend => could,
+                Deposit => true,
+                _ => false,
+            };
+            // whoever chose a wrong together with others has nothing back by any rule of ours, and nothing against it either
+            let no_wrong = matches!(is, Deposit | Friend | Defends) || !saw;
+            for asked in 0..3 {
+                if asked > 0 && !owes || asked == 2 && !other {
+                    continue;
+                }
+                cases += 1;
+                let one = match asked {
+                    0 => Some(owes),
+                    1 => Some(!grew),
+                    _ => no_wrong.then_some(true),
+                };
+                open += u32::from(one.is_none());
+                yes[asked] += u32::from(one == Some(true));
+                for mended in [false, true] {
+                    let mut says: Vec<(u32, bool)> = vec![];
+                    let mut say = |n: u32, y: bool, bound: bool| if !mended || bound { says.push((n, y)) };
+                    match asked {
+                        0 => {
+                            if matches!(is, Hand | Defends) { say(115, true, true); }
+                            if is == Remote { say(290, could, one == Some(could)); }
+                            if is == Keeper { say(155, could, one == Some(could)); }
+                            if is == By || is == CantGoOn { say(155, false, true); }
+                            if through && other { say(290, false, !saw); } // others' acts in between end it
+                            // whoever chose it owes the whole and nobody else anything; it chose what it helped to bring about and could tell
+                            if other && is != By && is != CantGoOn { say(180, could, one == Some(could)); }
+                            if is == Word && !other { say(180, could, true); }
+                            if is == Guardian { say(188, true, true); }
+                            if is == Defends { say(174, true, true); }
+                            if is == Left { say(355, could, true); }
+                            if is == Deposit { say(155, true, true); }
+                            if is == Friend { say(360, saw, sees != 1); } // from when it was told
+                            if is == Friend { say(290, could, true); } // would have been told had it asked
+                            if came && matches!(is, Remote | Keeper | Guardian | Left | Hand) { say(182, false, !owes); }
+                        }
+                        1 => {
+                            say(124, true, !grew);
+                            if victim >= 2 { say(133, false, grew); } // it could have averted it
+                        }
+                        _ => {
+                            if no_wrong { say(124, true, true); } // a wrong changes nobody's standing but its doer's
+                            if is == Defends { say(174, true, true); }
+                            if is == Friend { say(360, true, true); }
+                        }
+                    }
+                    if mended {
+                        if one.is_none() != says.is_empty() || says.iter().any(|s| Some(s.1) != one) {
+                            return fail("one rule", (is, sees, other, victim, asked, says));
+                        }
+                        continue;
+                    }
+                    let mut here: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+                    clashing += u32::from(pull_apart(&says, &mut here));
+                    here.into_iter().for_each(|(k, n)| *clashes.entry((asked, k.0, k.1)).or_default() += n);
+                }
+            }
+        }
+    }
+    counts(format!("{cases} clashing {clashing} yes {yes:?} open {open} {:?}", clashes.iter().map(|(k, n)| (*k, *n)).collect::<Vec<_>>()), "538 clashing 169 yes [164, 128, 65] open 30 [((0, 115, 180), 10), ((0, 115, 182), 6), ((0, 155, 180), 5), ((0, 155, 182), 4), ((0, 155, 290), 10), ((0, 174, 180), 5), ((0, 180, 182), 10), ((0, 180, 290), 30), ((0, 180, 360), 5), ((0, 188, 180), 5), ((0, 188, 182), 6), ((0, 290, 182), 4), ((0, 290, 290), 10), ((0, 290, 360), 5), ((0, 355, 182), 4), ((1, 124, 133), 96)]")?;
+    // 0 the wrongdoer, 1 one with a part and no wrong, 2 the victim, 3 one without a part
+    let orders: Vec<[usize; 4]> = (0..256usize).map(|c| [c % 4, c / 4 % 4, c / 16 % 4, c / 64]).filter(|o| (0..4).all(|k| o.contains(&k))).collect();
+    let mut faults = vec![[0u32; 3]; orders.len()];
+    for (order, f) in orders.iter().zip(faults.iter_mut()) {
+        for (loss, has) in (0..3 * 4 * 4 * 4u32).map(|c| (1 + c % 3, [c / 3 % 4, c / 12 % 4, 3, c / 48])) {
+            cases += 1;
+            let mut left = loss;
+            let mut bears = [0u32; 4];
+            for k in order {
+                bears[*k] = left.min(has[*k]);
+                left -= bears[*k];
+            }
+            f[0] += u32::from(bears[3] > 0); // whoever had no part
+            f[1] += u32::from(bears[2] > 0 && (0..2).any(|k| bears[k] < has[k])); // the victim, while one with a part has something
+            f[2] += u32::from(bears[1] > 0 && bears[0] < has[0]); // one that did no wrong, while the one that did has something
+        }
+    }
+    let good: Vec<_> = orders.iter().zip(&faults).filter(|(_, f)| **f == [0; 3]).map(|(o, _)| *o).collect();
+    let of = |o: [usize; 4]| faults[orders.iter().position(|x| *x == o).unwrap_or(0)];
+    counts(format!("{} orders, left {good:?}; the victim first {:?}, whoever has a part first {:?}", orders.len(), of([2, 0, 1, 3]), of([1, 0, 2, 3])), "24 orders, left [[0, 1, 2, 3]]; the victim first [0, 180, 0], whoever has a part first [0, 0, 92]")?;
+    Ok(cases)
+}

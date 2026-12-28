@@ -364,6 +364,7 @@ on its own line.
 | What it was handed over for (#367) | R5, R10, R21, R25, R31 |
 | The later rules on deals, beside the older ones (#368) | R5, R10, R21, R25, R31 |
 | What takes and what gives (#369) | R5, R21, R25, R31 |
+| Who pays, in one table (#370) | R5, R7″, R21, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -763,6 +764,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #367 | result | What it was handed over for |
 | #368 | result | The later rules on deals, beside the older ones |
 | #369 | result | What takes and what gives |
+| #370 | result | Who pays, in one table |
 
 ## The dependencies
 
@@ -1111,6 +1113,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #367 | used by | R5 + R10 + R21 + R25 + R31 | `goes_back`, `creditor_too` |
 | #368 | used by | R5 + R10 + R21 + R25 + R31 | `at_once` |
 | #369 | used by | R5 + R21 + R25 + R31 | `takes_and_gives`, `each_needed` |
+| #370 | used by | R5 + R7″ + R21 + R25 + R31 | `falls_in_turn`, `price_of_a_lock`, `left_possible` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
