@@ -292,7 +292,7 @@ What would select the last is the premise that an act states its author's view a
 - **What the test leaves to convention.** Whether title in a sale passes on delivery or on payment; whether a gift obtained by a false statement lets go; whether consent can give away sustenance (the body can never be given); whether a gift
   needs acceptance; whether dropping a good one worked on lets it go. Both readings pass in each case. Deception uses none of the giver's means, so fraud is implicit theft (Rothbard 1982; Kinsella
   2003) only if the parties read consent as informed; then the giver may take its good back, and nothing more.
-- **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults, and three repairs end them (`ae justify together`, #153).
+- **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults, and three repairs end them (`ae justify together`, #153). Later premises answer ten of the fifteen, and give the other five an answer where nothing was said (#384).
 - **Without a contract.** Strangers owe each other the core all the same: no force on whoever may argue, respect for holdings, repair of certain losses. Property can't begin with a contract, since a contract
   hands over what its giver owns (`contract_needs_owner`, #146). Nor does anyone owe anything over what it had no part in, by an act, its word or a thing it keeps (R31, #155). So nobody owes for a disaster,
   a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`).

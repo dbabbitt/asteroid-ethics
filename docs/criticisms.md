@@ -31,7 +31,7 @@ The criticisms below are of the first three kinds.
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70); for the things one speaks from, finishing there follows from being heard, as long as others can't tell that they aren't needed (#322) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what a trial has shown stays shown, so holds don't come back for old faults (#336); what is left rests on R21, R28 and on who bears a doubt (R15) |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); need has two consistent places left: arguing yields to it, or the moment at which somebody began decides (#320, #321); and one rival limits title by what being heard takes (#327) |
-| 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
+| 8 | The law runs out where disputes begin | usefulness as a legal theory | narrowed: ten of the fifteen conventions have an answer now, by premises that ask more than the test does (R25, R31), and the other five have one where nothing was said (#383, #384); the rules stand in joint tables (#248, #352, #368, #371, #378). It holds for what is a matter of fact and price: which change to a thing is idle, what a use is worth, what both could tell; and for its hard verdicts. *Most of the answers are adopted by Claude, to be reviewed* |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); a rival that protects them by a further mark is consistent, costs R30 alone and leaves title standing, and no condition here chooses its mark (#334); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and five count against the model (#165) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
@@ -83,6 +83,8 @@ the acts that don't fit into it, whatever it is (`term_cuts`).
 - *Why does a prohibition need an answer at all (#204)?* Being heard doesn't give it: one may be heard and nothing come of it (`heard_unmoved`). But if what a rule says of an act turns only on what tells against it, a rule that forbids one thing for nothing forbids every way of objecting (`answers_follow`). A critic can let something tell *for* an act as well, and permit just what is needed to object (`only_that`).
 - *Does openness choose the answer that counts (#205)?* No. It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object (`wish_silences`, `unagreed_silences`). It stops need at the body (`need_silences`), and title at the castaway with no place of its own (`title_silences`). Above that floor any answer passes (`floor`), and "you have one to spare" passes without having to be bounded (`spare_leaves`). So the criticism stands where it stood: that a rightful use would be stopped is the answer that counts is a premise.
 - *Tested (#201).* If any pause ends a use, the other's first reply ends the one an argument is made from (`reply_ends`). If replies are let pass and arguing is treated like other uses (R23), no pause ends any (`from_replies`). So the reading comes to R13(b), and the rival's one way out is the second route's: the argument goes on, and its place doesn't (`elsewhere`).
+
+**How many robots the test needs (#380, #381).** On sharing, the test with two robots passes five rules. With four, only one is left: a newcomer needs every partner's word. That makes the claim of uniqueness sharper and answers nothing here: the test still allows that a word binds nobody, and what chooses there is what others can tell (R25), which isn't the test.
 
 **What remains.** On the third route, that reading and the choice of what counts as an answer. On the second, that derivation counts proposals as acts (R17). Whoever counts them by content can say that a speaker who is cut off here may go on elsewhere, and then a set
 time stands, with no denial of priority, exclusivity or openness to criticism. Nor is R17 enough. Let a thing be its user's until the act it is used for is over, and then open to all.
@@ -227,6 +229,8 @@ Under R18′ the result is *first possession, except for one room open to all*. 
 holder lasting title. That is an exception made by a premise, not something the test finds.
 
 **The best reply to the change.** A rule owes people permission and not opportunity. But here permission is the very thing that is missing.
+
+**What the accepted price comes to.** One adrift may use an empty room and isn't put out of it to die (#341). It may not be pumped out either. But the owner may stop what it supplies, so where the air or the bread is the owner's to give, it dies there (#349). With too few berths, whoever has the ship chooses among equal claims (#347). And one may die beside open land that it can't get to (#338). Whoever wants an owner to keep a supply running has to name a duty that the model doesn't have (#155), as for bread (#237).
 
 **What remains open under R18′.**
 - *Why the demand binds.* That everyone needs a secure chance is a premise. It isn't proved here, only priced.
@@ -574,11 +578,13 @@ verdict on this account of claims", and name the account.
 
 ### 8. The law runs out where disputes begin
 
-**The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the model
-reports conventions (C1–C15) or rival readings (R7 and its variants).
+**The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the first model reports conventions (C1–C15) or rival readings (R7 and its variants). Two strangers have agreed on nothing, and it has nothing to tell them.
 
-**Why it is valid.** Each convention passes "in its own job". Put on one history, in all 1024 combinations of ten of them, they showed three faults, which three small repairs end (#153); other faults weren't looked for. Force on common ground is a sound
-fallback, but it needs a further premise (R15) to deal with aggressors, the same one that liability needs (#179). Two more gaps matter in practice:
+**What has been done.** The first test asks for little, and the later premises ask for more: that a verdict turn on what others can tell (R25), and that nobody owe for what it had no part in (R31). With them ten of the fifteen are answered (#384). The last was a later buyer that paid and could tell nothing. It keeps the thing if the owner let it be seen as sold with nothing open, by the same rule as for a slip of the owner's machine (#383). *Five are left,* and each has an answer where nothing was said: a promise passes nothing till it is handed over (C2), a last loaf may be given (C3), a thing of use that was delivered is its receiver's (C9), a taking that names no claim answers none (C14), and doubt protects (C15). So two that read a question differently, and agreed on nothing, are under one verdict (`no_feud`). Set so, ten of them on one history show none of the faults of #153, once unnamed takings are mended as there.
+
+*The joint check that this entry asked for* exists by now: conduct in one table (#248), things in another (#352), deals beside the older rules (#368), and deals, debts and neglect joined to these (#371, #378). Each found clashes, and each clash was mended or named.
+
+**Why it is still valid.** *Who chose the answers?* Most were adopted by Claude and not yet reviewed ([decisions.md](decisions.md)). *The test chooses none of them,* so whoever grants only the test keeps all fifteen open. And these gaps matter in practice:
 - *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
   whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
   and nothing else (#113). What spoils a use is leaving the thing in a state in which that use hasn't been seen to go on (`fit_iff`, #127), up to differences everyone can
@@ -598,17 +604,16 @@ fallback, but it needs a further premise (R15) to deal with aggressors, the same
 - *Help unasked.* One that can't be asked may be helped, by the least that does, if however things may be it ends no worse off than if left alone (`unasked_only`, #181). It is a reading made for this case, though its measure is #174's. One that would have refused and never said so is saved against its will. A "no" cried out in panic makes the rescuer be sure of the danger (`cry_iff`, #186), and is never doubted for what it refuses, or no refusal would be left (`content_empties`). A child is a drone: its guardian may choose whatever doesn't risk a lasting loss for nothing, and others may step in exactly where it chooses otherwise (`step_in_iff`, #187).
 - *Mere danger.* A danger that has hurt nobody yet may be stopped in a way that can be undone, by one who makes it good, for those that didn't agree to it (`stop_only`, #182). That doubt falls where it can be made good follows from the comparison that bounds force, if what may come counts there (`falls_there`, #183). Whoever judges acts and letting be by two measures isn't refuted. The one stopped in vain may be left short, since only certain loss is owed. Whoever does the like to others can't object while it does, since "mine may stay and yours must go" fits no impartial rule (`conduct_iff`, #184). What is the like is a reading: no more in any respect that counts.
 - *Several wrongdoers.* Each answers for what its act added to the loss when it was done, and not for what others wrongly do later (`turns_unique`, #123). Whether a victim is owed for a loss it could
-  have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`). The author adopted that one (#133): the lesser of the loss and the cost of averting it is owed.
+  have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`). The author adopted that one (#133), and it reaches less far than it sounds (#370): only what a wrong grows into afterwards, by itself, is owed no further than its victim could have stopped it for. Nobody has to guard against another's wrong beforehand, so an unlocked door takes nothing from what is owed.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
   be sure of, so for pain nothing would have relieved, or a death, the certain loss may be nothing. For pain that something would have relieved, what that relief would have cost is owed for each round it hurt, on the victim's word (#178, the author's decision). A death ends the rounds, so killing can cost less than maiming (`killing_cheaper`). Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, but
   as a rule its members agree to beforehand; an outsider that kills would still owe only what is certain.
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are. An owner's silence doesn't mend them (#222). What does in practice is proof: whoever holds a thing is taken for its owner until another title is shown (#15), and for most old seizures none can be (`stays_unshown`). So few holders have to leave. *Worked out in #223:* a thing may be taken back by those among whom its owner surely is, acting together (`who_may_reclaim`), and as less can be told fewer may (`time_narrows`). The rule condemns no title by itself. Where several had uses in one place, each that is sure of its own may have the fence down alone (`own_enough`, #228), and nobody can sell it for the others. Its price is that a people that surely was robbed gets nothing if it can't show its heirs.
 
-**The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
-supports a *framework*, and doesn't show that the detailed libertarian code is justified.
+**The best reply.** What is left are mostly questions of fact and of price, which any law has: what both could tell, whether a change is idle, what a use is worth in other goods. A law has to say who bears it when they can't be answered, and this one does (R15, #156). That some verdicts are hard, a ruinous lie that leads to no wrong among them, is a cost, and it is listed.
 
-**What would settle it.** A joint check with more goods, more events and faults not thought of here, and an account of which changes to a thing are idle. (Titles whose history is lost have one since, #223.)
+**What would settle it.** An account of which changes to a thing are idle; a review of the answers that were adopted; and faults not thought of here, looked for in the joined tables over time (#379 has begun with one thing).
 
 ### 9. Who is left out
 
@@ -718,7 +723,9 @@ reason: the theorem is correct.
 Nor do the engine's results bear on justification. They show what follows if most agents obey, force works and records are shared. The
 move from robots to people is an inventory of differences, not a proof ([§11](justification/11-transfer.md)).
 
-**The best reply.** Formalising forces every premise into the open, and it has exposed errors, this page's among them. That is a real
+*The project has its own examples.* Two layers were each proved, and together they let nine places out of a creditor's reach (#348). Ten results that pass with two robots were found to hide a choice that only a third shows (#381). Two maxims that sounded like the rules weren't (#385). A theorem on one layer isn't one about the join.
+
+**The best reply.** Each rule is written once and asked of every case that its words reach, beside the older ones and with enough parties, and a clash is mended or named. That goes for the results that are in the joint tables. For one that is only in its own file the criticism stands as it is. Formalising forces every premise into the open, and it has exposed errors, this page's among them. That is a real
 gain in clarity, not in support.
 
 **What would settle it.** Lead with the handful of premises, and mention the number of theorems last. The short paper now does: four premises carry it, each with the rival left if it goes.
@@ -733,7 +740,9 @@ in its standards form. R16 was described as needing no further premise until R17
 specialist, and the drafting and much of the internal criticism, this page included, were done with AI models, which can share blind
 spots and can be too agreeable.
 
-**The best reply.** Everything is public and rerunnable, rivals are searched exhaustively within bounds, and corrections are recorded. That
+*Since 27 December 2026 this weighs more.* The author lets Claude adopt what it recommends, to be reviewed later, and nobody has confirmed those choices yet. Many verdicts on deals, debts and neglect rest on them.
+
+**The best reply.** Everything is public and rerunnable, rivals are searched exhaustively within bounds, and corrections are recorded. Each choice that Claude adopted is a row in [decisions.md](decisions.md), with its rival and what would tell against it, and is a commit that can be taken back. That
 makes the work checkable. It doesn't make it checked.
 
 **What would settle it.** Reviews by a Lean expert on the definitions and by a philosopher unsympathetic to argumentation ethics, with the
