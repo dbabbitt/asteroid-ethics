@@ -6315,3 +6315,45 @@ pub(super) fn questions_together() -> Check {
     counts(format!("{cases} clashing {clashing} yes {yes:?} {clashes:?}"), "240 clashing 231 yes [56, 24] {(21, 111): 40, (21, 136): 6, (21, 148): 60, (21, 231): 30, (88, 111): 64, (88, 148): 72, (88, 231): 48, (136, 111): 16, (136, 148): 18, (136, 231): 12, (137, 111): 96, (137, 148): 108, (137, 231): 72, (152, 111): 32, (152, 136): 24, (152, 148): 36, (152, 231): 24, (314, 111): 80, (314, 136): 8, (314, 148): 60, (314, 231): 40}")?;
     Ok(cases)
 }
+
+/// Neglect and conduct joined (#378). Whoever answers for a neglect (#361) is put to the tables of conduct (#248) and of things (#352), while the harm can still be turned away: may it be held, harmed or made to go on; may the harmed one be helped; may the thing that does the harm be stopped; and may its goods be used for that, against its will?
+/// Beside it the rival by which a neglect is an attack that goes on.
+pub(super) fn neglect_and_conduct() -> Check {
+    let mut cases = 0u64;
+    // of those that answer, and of those that don't: touched; helped; the thing stopped; goods used; and by the rival: touched
+    let mut may = [[0u32; 5]; 2];
+    let mut n = [0u32; 2];
+    // stood by, promised, took a deposit, keeps the thing, guards, holds, opened, began to help
+    for (is, why, knew, others) in (0..8 * 27u32).map(|c| (c % 8, c / 8 % 3, c / 24 % 3, c / 72)) {
+        let part = is > 2;
+        let answers = is == 2 || (part && why == 0 && !(is == 3 && knew == 1) && (is != 7 || others == 0) && (is != 6 || others < 2));
+        for (stake, last, refuses) in (0..12u32).map(|c| ([0, 2, 3][(c % 3) as usize], c / 3 % 2 == 1, c / 6 == 1)) {
+            cases += 1;
+            let row = &mut may[usize::from(!answers)];
+            n[usize::from(!answers)] += 1;
+            let f = |on: u8, why: u8, is: u8, doing: u8, force: u8| Facts { on, guards: false, why, is, doing, stake, may_die: false, dies: false, worse: 0, told_to_go: false, barred: refuses && why == 2, milder: false, clear: true, force };
+            // it does nothing to anybody: there is nothing to stop
+            let touched = (0..4).any(|force| one_rule(&f(0, 0, 3, 0, force)));
+            // the harmed one, for its own sake: a grip takes nothing that lasts
+            let helped = one_rule(&f(0, 2, 0, 1, 0));
+            // the thing that does it, if it keeps one
+            let thing = is == 3 && one_rule(&f(2, 0, 0, 1, 0));
+            // its goods: it owes, and the harmed one is in want by this very wrong if a life or a limb is at stake
+            // whoever took a deposit answers with that, and with nothing else
+            let debt = if !answers || is == 2 { 0 } else if stake > 0 { 2 } else { 1 };
+            let goods = may_have(&Thing { whose: 1, how: 1, kind: 0, act: 1, debt, last, givers_last: false, want: stake > 0, spoils: false, busy: false });
+            let rival = answers && (0..4).any(|force| one_rule(&f(0, 0, 0, 0, force)));
+            for (m, yes) in row.iter_mut().zip([touched, helped, thing, goods, rival]) {
+                *m += u32::from(yes);
+            }
+            if goods != (answers && is != 2 && (stake > 0 || !last)) {
+                return fail("its goods", (is, why, knew, others, stake, last));
+            }
+        }
+    }
+    counts(format!("{n:?} {may:?}"), "[720, 1872] [[0, 240, 72, 330, 720], [0, 624, 252, 0, 0]]")?;
+    if may[0][0] + may[1][0] + may[1][3] > 0 || may[0][4] == 0 {
+        return fail("who may be touched, and whose goods may be used", may);
+    }
+    Ok(cases)
+}

@@ -25083,3 +25083,15 @@ theorem claim_shuts_all {R T : Type} (claims : R → T → Prop) (may : R → T 
   fun t h => rule r t h q other (all t)
 
 end AE.QuestionsTogether
+
+namespace AE.ConductAndNeglect
+
+/-- **To leave uses nobody's means**: if one may be stopped only in an act that uses what is another's, whoever merely leaves something undone may not be touched for it. -/
+theorem nothing_to_stop {A : Type} (mayStop usesAnothers : A → Prop) (rule : ∀ a, mayStop a → usesAnothers a) (a : A) (leaves : ¬ usesAnothers a) : ¬ mayStop a :=
+  fun h => leaves (rule a h)
+
+/-- **Its things may be reached and it may not**: if what one owes for a want one made may be taken from one's goods and never from one's body, then whoever answers for a neglect pays in things and is left alone itself. -/
+theorem things_not_body {X : Type} (body : X → Prop) (owes : Prop) (mayTake : X → Prop) (rule : ∀ x, mayTake x ↔ owes ∧ ¬ body x) (o : owes) (x : X) : mayTake x ↔ ¬ body x := by
+  rw [rule]; exact ⟨fun h => h.2, fun h => ⟨o, h⟩⟩
+
+end AE.ConductAndNeglect
