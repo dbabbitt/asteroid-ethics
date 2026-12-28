@@ -24990,3 +24990,16 @@ theorem left_possible {R : Type} (answers chose possible : R → Prop) (rule : �
   fun a => n ((rule r).mp a)
 
 end AE.WhoPays
+
+namespace AE.InDebtorsShoes
+
+/-- **If a claim reaches only what its debtor has in hand**, a debtor that lends out all it has keeps every title and leaves its creditor nothing. -/
+theorem lent_out {T : Type} (mine inHand reach : T → Prop) (rule : ∀ t, reach t ↔ mine t ∧ inHand t) (lends : ∀ t, mine t → ¬ inHand t) : ∀ t, ¬ reach t :=
+  fun t h => lends t ((rule t).mp h).1 ((rule t).mp h).2
+
+/-- **If a creditor stands where its debtor stands**, but for the debtor's last, then whose hands a thing is in changes what it reaches only as far as it changes what the debtor itself could have back. -/
+theorem in_its_shoes {T : Type} (back last reach back' reach' : T → Prop) (r : ∀ t, reach t ↔ back t ∧ ¬ last t) (r' : ∀ t, reach' t ↔ back' t ∧ ¬ last t)
+    (same : ∀ t, back t ↔ back' t) : ∀ t, reach t ↔ reach' t :=
+  fun t => by rw [r, r', same]
+
+end AE.InDebtorsShoes

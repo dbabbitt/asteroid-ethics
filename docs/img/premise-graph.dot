@@ -395,6 +395,7 @@ digraph premises {
   "#368" [fillcolor="#dddddd", color="#555555", label=<<b>#368</b><br/>The later rules on deals,<br/>beside the older ones>];
   "#369" [fillcolor="#dddddd", color="#555555", label=<<b>#369</b><br/>What takes<br/>and what gives>];
   "#370" [fillcolor="#dddddd", color="#555555", label=<<b>#370</b><br/>Who pays, in one table>];
+  "#371" [fillcolor="#dddddd", color="#555555", label=<<b>#371</b><br/>Deals and<br/>things joined>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2648,6 +2649,14 @@ digraph premises {
   "R25" -> j341 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j341 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j341 -> "#370" [color="#2b62b5", penwidth=1.3];
+  j342 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7″" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j342 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j342 -> "#371" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

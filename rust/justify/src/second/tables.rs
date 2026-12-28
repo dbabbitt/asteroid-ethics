@@ -5824,3 +5824,111 @@ pub(super) fn who_pays_table() -> Check {
     counts(format!("{} orders, left {good:?}; the victim first {:?}, whoever has a part first {:?}", orders.len(), of([2, 0, 1, 3]), of([1, 0, 2, 3])), "24 orders, left [[0, 1, 2, 3]]; the victim first [0, 180, 0], whoever has a part first [0, 0, 92]")?;
     Ok(cases)
 }
+
+/// The table of deals and the table of things, one feeding the other (#371). A thing was given, paid for, sold on credit "yours at once", sold for a price that its buyer can't pay or won't, got by a lie, by a lie and "yours at once", by a threat, handed over in a panic, bought from a thief, or lent till now.
+/// It is a loaf, a place, or a part one speaks with; it is its holder's last or not, and was its giver's last or not; whoever it is asked for can't do without it, or can. The one that asks is the giver (or whose it was), a creditor of the giver's, a creditor of the holder's, or somebody that would fetch it for its owner.
+/// The rules on deals say whose it is and how its holder has it; `may_have` (#352) says what may be done. As written the sentences on deals clash with those on things; mended they agree with what `may_have` says of the thing as the deal left it.
+/// Then a debtor with four things that keeps, lends or gives away each: what does its creditor reach?
+pub(super) fn deals_and_things() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Deal { Gift, Paid, Credit, CantPay, WontPay, Lie, LieAtOnce, Threat, Panic, FromThief, Lent }
+    use Deal::*;
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut yes, mut waits, mut shoes) = (0u64, 0u32, [0u32; 4], [0u32; 3], 0u32);
+    for deal in [Gift, Paid, Credit, CantPay, WontPay, Lie, LieAtOnce, Threat, Panic, FromThief, Lent] {
+        for code in 0..3 * 2 * 2 * 2 * 4u32 {
+            let (kind, last, givers_last, want, asks) = ((code % 3) as u8, code / 3 % 2 == 1, code / 6 % 2 == 1, code / 12 % 2 == 1, code / 24);
+            let passed = matches!(deal, Gift | Paid | Credit);
+            if givers_last && (asks != 1 || kind == 2) {
+                continue;
+            }
+            cases += 1;
+            // how its holder has it now: by its own wrong, in good faith, or by a leave that is over
+            let how = match deal {
+                Gift | Paid | Credit => 1,
+                WontPay | Lie | LieAtOnce | Threat => 2,
+                Panic | FromThief => 3,
+                CantPay | Lent => 4,
+            };
+            let thing = |whose: u8, how: u8, act: u8, debt: u8, want: bool| Thing { whose, how, kind, act, debt, last, givers_last: givers_last && how == 5, want, spoils: false, busy: kind == 2 };
+            let t = match (asks, passed) {
+                (0, true) => thing(1, 1, 1, u8::from(deal == Credit), want),
+                (0, false) => thing(2, how, 1, 0, want),
+                // the giver's creditor: a claim goes along with a gift; else it stands where its debtor stands, but for want, which isn't the debtor's
+                (1, true) => thing(1, if deal == Gift { 5 } else { 1 }, 1, u8::from(deal == Gift), want),
+                (1, false) => thing(2, how, 1, 0, false),
+                (2, true) => thing(1, 1, 1, 1, want),
+                (2, false) => thing(3, how, 1, 0, want),
+                (_, true) => thing(1, 1, 2, 0, want),
+                (_, false) => thing(3, how, 2, 0, want),
+            };
+            let one = if asks == 3 && passed { false } else { may_have(&t) && !(asks == 1 && !passed && givers_last) };
+            yes[asks as usize] += u32::from(one);
+            // it goes back by the deal, and the hand waits: only ever for somebody's only place or voice
+            if asks == 0 && !passed && !one {
+                if !(last && kind == 1 || kind == 2) {
+                    return fail("it doesn't go back, and nobody is silenced by that", (deal, t));
+                }
+                waits[if how == 2 { 0 } else if how == 3 { 1 } else { 2 }] += 1;
+            }
+            if asks == 1 && !passed && one {
+                shoes += 1; // reached by standing where the debtor stands; by #352 as written, not reached
+            }
+            for mended in [false, true] {
+                let mut says: Vec<(u32, bool)> = vec![];
+                let mut say = |n: u32, y: bool| if !mended || one == y { says.push((n, y)) };
+                match asks {
+                    0 => match deal {
+                        Gift | Paid => say(356, false),
+                        Credit => { say(356, false); say(115, true); }
+                        CantPay | WontPay => say(367, true),
+                        Lie => say(367, true),
+                        LieAtOnce => say(368, true),
+                        Threat => say(14, true),
+                        Panic => say(186, true),
+                        FromThief => say(20, true),
+                        Lent => say(82, true),
+                    },
+                    1 => match deal {
+                        Gift => say(129, true),
+                        Paid | Credit => say(129, false), // a fair exchange moves nothing
+                        _ => { say(17, true); say(223, false); } // it reaches what is its debtor's; and that another was robbed is no title
+                    },
+                    2 => if passed { say(17, true) } else { say(367, false) }, // what has to go back isn't the debtor's
+                    _ => if passed { say(356, false) } else { say(74, true); if how == 4 { say(223, false) } }, // unasked, only from one that surely has it by a wrong or through one
+                }
+                let fits = !(asks == 3 && passed) && thing_fits(&t);
+                if fits {
+                    says.extend(thing_table(&t, true).into_iter().filter(|s| (!mended || s.1 == one) && [326, 341, 345, 157, 145].contains(&s.0)));
+                }
+                if asks == 1 && givers_last { says.push((345, false)); }
+                if mended {
+                    if says.is_empty() || says.iter().any(|s| s.1 != one) {
+                        return fail("one rule", (deal, asks, one, t, says));
+                    }
+                    continue;
+                }
+                clashing += u32::from(pull_apart(&says, &mut clashes));
+            }
+        }
+    }
+    counts(format!("{cases} clashing {clashing} yes {yes:?} the hand waits {waits:?} in its debtor's shoes {shoes} {clashes:?}"), "616 clashing 286 yes [68, 54, 12, 52] the hand waits [12, 8, 12] in its debtor's shoes 48 {(14, 341): 1, (14, 345): 2, (17, 145): 12, (17, 157): 8, (17, 223): 160, (17, 326): 18, (17, 341): 30, (17, 345): 108, (20, 341): 1, (20, 345): 3, (74, 223): 24, (74, 341): 6, (74, 345): 14, (82, 157): 2, (82, 345): 4, (115, 145): 4, (115, 326): 6, (115, 341): 2, (115, 345): 4, (115, 356): 12, (129, 145): 4, (129, 341): 4, (129, 345): 20, (186, 341): 1, (186, 345): 3, (367, 157): 2, (367, 341): 2, (367, 345): 8, (368, 341): 1, (368, 345): 2}")?;
+    // four things, each kept, lent out or given away; the debtor's last in value is left to it. What the claim reaches: what is in the debtor's hand and what was given; or what the debtor could have back as well
+    let mut short = [0u32; 2];
+    for (code, claim) in (0..81u32).flat_map(|c| (1..=3u32).map(move |k| (c, k))) {
+        cases += 1;
+        let of = |k: u32| (0..4).filter(|i| code / 3u32.pow(*i) % 3 == k).count() as u32;
+        let (kept, lent) = (of(0), of(1));
+        let given = 4 - kept - lent;
+        for (s, own) in short.iter_mut().zip([kept, kept + lent]) {
+            // it keeps one, of its own if there is one
+            let reach = given.min(3) + own.saturating_sub(1);
+            *s += u32::from(reach < claim);
+        }
+    }
+    counts(format!("short {short:?}"), "short [93, 0]")?;
+    if short[1] != 0 {
+        return fail("lending puts something out of reach", short);
+    }
+    Ok(cases)
+}
