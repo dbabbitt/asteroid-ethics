@@ -25499,3 +25499,23 @@ theorem answers_everywhere (forbids : S → X → Prop) (against : S → X → G
 theorem could_have_stopped : ∃ (stops : Bool) (shot heard : Bool → Bool), (∀ c, shot c = !heard c) ∧ heard stops = true ∧ shot (!stops) = true := ⟨true, fun c => !c, id, fun _ => rfl, rfl, rfl⟩
 
 end AE.CoreJoined
+
+namespace AE.PapersWording
+variable {R E : Type}
+
+/-- **P4 needs only this**: a use that somebody might not make changes nothing for anybody else, and gains its doer nothing. Then it changes nothing in who may use the thing, which is what `title_from_grounds` asks. What the wrong costs its doer elsewhere is left open. -/
+theorem no_gain_is_enough (L : List E → R → Prop) (use : R → E) (others : ∀ h x, ¬ L h x → ∀ y, y ≠ x → (L (use x :: h) y ↔ L h y)) (no_gain : ∀ h x, ¬ L h x → L (use x :: h) x → L h x)
+    (h : List E) (x : R) (n : ¬ L h x) (y : R) : L (use x :: h) y ↔ L h y := by
+  by_cases e : y = x
+  · subst e
+    exact ⟨no_gain h y n, fun k => absurd k n⟩
+  · exact others h x n y e
+
+/-- **P3 needs only this**: nobody may use a thing so that somebody that rightly began can't finish. Where one at a time can use it, that is nobody else at all; where another's use stops nothing, it isn't forbidden. -/
+theorem stops_is_enough (may stops : R → Prop) (x : R) (mine : may x) (none_stops : ∀ y, y ≠ x → stops y → ¬ may y) (one_at_a_time : ∀ y, y ≠ x → stops y) (y : R) : may y ↔ y = x :=
+  ⟨fun m => Classical.byContradiction fun n => none_stops y n (one_at_a_time y n) m, fun e => e ▸ mine⟩
+
+/-- **As printed P4 lets nobody owe**: if whose a thing is turns on nothing that was done and wasn't permitted, a robber with a full store owes its victim none of it. -/
+theorem printed_owes_nothing (mayTake : Bool → Prop) (printed : mayTake true ↔ mayTake false) (before : ¬ mayTake false) : ¬ mayTake true := fun h => before (printed.1 h)
+
+end AE.PapersWording

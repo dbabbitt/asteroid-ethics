@@ -8111,3 +8111,102 @@ pub(super) fn core_joined() -> Check {
     counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 50], [7, 172], [23, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 46, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [6, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [6, 0], {})]")?;
     Ok(cases)
 }
+
+/// What P1 to P4 of the papers say of a thing (#403), as they were printed or as mended; P5 is no sentence on a case, and is asked of pairs of cases.
+fn papers_on_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+    let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
+    let own = whose == 2;
+    let takes = act > 0;
+    let mut says = vec![];
+    // P1: no hand ends a hearing. Printed without the clause that it yields where somebody goes without whatever is done, which the text adds later
+    let hand = takes && (kind == 2 || (last && (kind == 1 || (whose == 1 && how == 1))));
+    let yields = want && (own || (act == 2 && whose == 3) || (debt == 2 && kind == 0)) && !(kind == 2 && whose == 1);
+    let first = hand && !(mended && yields);
+    if first {
+        says.push((1, false));
+    }
+    if mended && first {
+        return says; // P1 goes before what is said of goods
+    }
+    let gone = how == 0 && kind == 0 && spoils; // found, and gone before its owner could have it: taking it stops nothing
+    // P2: nothing tells against it
+    if (whose == 0 && act < 2) || (whose != 0 && !own && act == 0 && !busy) || (whose >= 3 && act == 1 && gone) {
+        says.push((2, true));
+    }
+    // P3: whoever rightly began may finish, and nobody else may use the thing; mended: may use it so as to stop that
+    let stops = (act == 1 && !gone) || (act == 0 && busy);
+    if own {
+        says.push((3, true));
+    } else if whose != 0 && act < 2 && if mended { stops && (debt == 0 || act == 0) } else { true } {
+        says.push((3, false));
+    }
+    // P4: whose it is doesn't turn on what somebody did that it might not do; mended: nobody gains by that, or loses by another's
+    if act == 2 && whose == 3 && (how == 2 || how == 3) {
+        says.push((4, true));
+    }
+    if whose == 1 && act == 1 && debt > 0 {
+        let owed = if how == 5 { !givers_last || debt == 2 } else { !last || debt == 2 };
+        says.push((4, mended && owed));
+    }
+    says
+}
+
+/// The one answer of P3′: you would stop a use that was rightly begun and not let go. Whatever has no such answer against it is open.
+fn one_answer_on_things(t: &Thing) -> bool {
+    let gone = t.how == 0 && t.kind == 0 && t.spoils;
+    let thief = t.act == 2 && t.whose == 3 && (t.how == 2 || t.how == 3);
+    t.whose == 0 || t.whose == 2 || thief || !((t.act > 0 && !(gone && t.act == 1)) || t.busy)
+}
+
+/// P1 to P5 as the papers print them (#403), asked of every case in the table of things (#352): do they clash with one another, do they deny what the table says, and does the table keep to P5?
+pub(super) fn papers_wording() -> Check {
+    use std::collections::BTreeMap;
+    let mut cases = 0u64;
+    let mut found = vec![];
+    let mut answer = [[0u32; 3]; 2]; // P3′ against the table: open though the table shuts it, shut though the table opens it, by P1, by a debt, otherwise
+    let mut measure = [0u32; 3]; // two cases that differ in want alone and get two verdicts: where P1 speaks, where something is owed, otherwise
+    for mended in [false, true] {
+        let mut clashes = BTreeMap::new();
+        let [mut clash, mut silent, mut against] = [0u32; 3];
+        let mut odd = vec![];
+        for i in 0..5 * 6 * 3 * 3 * 3u32 {
+            let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 3) as u8, (i / 270) as u8);
+            for b in 0..32u8 {
+                let bit = |k: u8| b >> k & 1 == 1;
+                let t = Thing { whose, how, kind, act, debt, last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
+                if !thing_fits(&t) {
+                    continue;
+                }
+                cases += 1;
+                let table = may_have(&t);
+                let says = papers_on_things(&t, mended);
+                if pull_apart(&says, &mut clashes) {
+                    clash += 1;
+                } else if says.is_empty() {
+                    silent += 1;
+                } else if says[0].1 != table {
+                    against += 1;
+                    odd.push((says[0], whose, how, kind, act, debt));
+                }
+                if mended {
+                    continue;
+                }
+                let hearing = act > 0 && (kind == 2 || (t.last && kind == 1));
+                let why = if hearing { 0 } else if debt > 0 { 1 } else { 2 };
+                let open = one_answer_on_things(&t);
+                if open != table {
+                    answer[usize::from(table)][why] += 1;
+                }
+                let other = Thing { want: true, ..t };
+                if !t.want && thing_fits(&other) && may_have(&other) != table {
+                    measure[why] += 1;
+                }
+            }
+        }
+        odd.sort_unstable();
+        odd.dedup();
+        found.push((clash, silent, against, clashes, odd));
+    }
+    counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 6, {}, [((3, true), 2, 3, 2, 1, 0), ((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0), ((4, true), 3, 3, 2, 2, 0)])]; one answer [[26, 0, 0], [0, 62, 0]]; one measure [14, 0, 0]")?;
+    Ok(cases)
+}
