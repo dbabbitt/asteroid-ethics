@@ -25287,3 +25287,27 @@ theorem one_verdict (answers : Nat → Nat → Prop) : (∃ right : Nat → Prop
       exact ⟨fun ⟨m, l, a, k⟩ => ⟨m, l, a, fun x => k ((ih m l).2 x)⟩, fun ⟨m, l, a, k⟩ => ⟨m, l, a, fun x => k ((ih m l).1 x)⟩⟩
 
 end AE.ThreeInARing
+
+namespace AE.WantWithout
+
+/-- **Want told with the thing in hand never rests**: let whoever has a thing leave it to one that is in want as things stand, and let the thing be what keeps either of two from want. Then whoever has it has to hand it on, always. -/
+theorem with_it_never_rests {R : Type} (want : R → R → Prop) (cures : ∀ holder r, want holder r ↔ r ≠ holder) (leaves : R → R → Prop) (rule : ∀ x y, leaves x y ↔ (want x y ∧ ¬ want x x)) (x y : R) (ne : x ≠ y) : leaves x y ∧ leaves y x :=
+  ⟨(rule x y).2 ⟨(cures x y).2 ne.symm, fun w => (cures x x).1 w rfl⟩, (rule y x).2 ⟨(cures y x).2 ne, fun w => (cures y y).1 w rfl⟩⟩
+
+/-- **Told as it would be without the thing, need reaches only what is to spare**: if somebody can finish, and no one in want leaves a thing to one that isn't, then whoever leaves it isn't in want without it, and whoever it is left to is. -/
+theorem only_what_is_spare (leaves : Bool → Bool → Prop) (finished : ∀ f : Nat → Bool, ¬ ∀ n, leaves (f n) (f (n + 1))) (for_need : ¬ leaves true false) (x y : Bool) (l : leaves x y) : x = false ∧ y = true := by
+  have alike : ∀ z, ¬ leaves z z := fun z g => finished (fun _ => z) fun _ => g
+  cases x <;> cases y
+  · exact absurd l (alike _)
+  · exact ⟨rfl, rfl⟩
+  · exact absurd l for_need
+  · exact absurd l (alike _)
+
+/-- **Where nobody can tell that it is to spare, nothing is left of it**: a rule that lets a thing be asked for only if its user surely isn't in want without it asks for nothing where that can't be told. -/
+theorem untold_is_title {W V : Type} (look : W → V) (spare : W → Prop) (asked : V → Prop) (sure : ∀ w, asked (look w) → spare w) (doubt : ∀ w, ∃ w', look w' = look w ∧ ¬ spare w') (w : W) : ¬ asked (look w) :=
+  fun a => let ⟨w', e, n⟩ := doubt w; n (sure w' (e ▸ a))
+
+/-- **How soon?** If only want within some time counts, a user may be left with enough for that time alone, and what it had for a later day is gone. -/
+theorem sooner_takes_the_store (days soon : Nat) (store : soon < days) : ∃ day, day ≤ days ∧ ¬ day ≤ soon := ⟨days, Nat.le_refl _, Nat.not_le.2 store⟩
+
+end AE.WantWithout

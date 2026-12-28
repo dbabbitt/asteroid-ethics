@@ -7237,3 +7237,91 @@ pub(super) fn three_in_a_ring() -> Check {
     counts(format!("{out:?}"), "[(2, 0, 3, 2, 0, 0), (3, 12, 25, 42, 6, 6), (4, 624, 493, 1596, 216, 216)]")?;
     Ok(cases)
 }
+
+/// Want counted without the thing (#391). First: up to three robots, each with some units of food for a day and one thing of some use for food; whoever has it leaves it to one in more want. Is want told as things stand, with the thing in its user's hands, or as it would be without it? How often does the thing never come to rest?
+/// Then the forms of need that stand (criticism 7), on one set of cases: has a use begun; would its user be in want without the thing; is the other in want; can others tell what its user can spare. Which forms say the same, and where?
+/// Last: want counts if it comes within some days. A user has food for some days, others come one a day: how long does it last?
+pub(super) fn want_without() -> Check {
+    let mut cases = 0u64;
+    // without the thing: what each has; the thing adds one or two. In want: has less than one, or graded: has less
+    let mut rests = vec![];
+    for robots in 2..=3usize {
+        for graded in [false, true] {
+            let mut never = [0u32; 2];
+            let mut starts = 0u32;
+            for code in 0..3usize.pow(robots as u32) * robots * 2 {
+                let (adds, first) = (1 + code % 2, code / 2 % robots);
+                let has: Vec<usize> = (0..robots).map(|r| code / 2 / robots / 3usize.pow(r as u32) % 3).collect();
+                starts += 1;
+                for (way, n) in never.iter_mut().enumerate() {
+                    cases += 1;
+                    let lacks = |holder: usize, r: usize| {
+                        let h = has[r] + if way == 0 && holder == r { adds } else { 0 };
+                        if graded { 9 - h } else { usize::from(h == 0) }
+                    };
+                    let mut at = first;
+                    let mut steps = 0;
+                    // to the one that lacks most, the next in turn where several do
+                    while let Some(to) = (1..robots).map(|k| (at + k) % robots).filter(|r| lacks(at, *r) > lacks(at, at)).max_by_key(|r| (lacks(at, *r), robots - (*r + robots - at) % robots)) {
+                        at = to;
+                        steps += 1;
+                        if steps > 20 {
+                            *n += 1;
+                            break;
+                        }
+                    }
+                }
+            }
+            rests.push((robots, graded, starts, never));
+        }
+    }
+    // forms: against who can spare; a loan by force; a condition on title from the start; only what ends a hearing counts; a condition on taking; an equal start; and title
+    let mut says: [Vec<bool>; 7] = Default::default();
+    let mut split = [0u32; 4];
+    for code in 0..16u32 {
+        cases += 1;
+        let (begun, user, other, told) = (code & 1 == 1, code >> 1 & 1 == 1, code >> 2 & 1 == 1, code >> 3 & 1 == 1);
+        let spare = !user && told;
+        let forms = [spare && other, spare && other, spare && other, spare, !begun && spare && other, !begun, false];
+        for (s, f) in says.iter_mut().zip(forms) {
+            s.push(f);
+        }
+        // among those that speak of want, where one is in want: the answers there are
+        if other {
+            let four = [forms[0], forms[1], forms[2], forms[3]];
+            split[0] += u32::from(four.iter().any(|f| *f != four[0]));
+            split[1] += u32::from(four[0] != forms[4]);
+            split[2] += u32::from(!told && forms[..5].iter().any(|f| *f));
+            split[3] += u32::from(user && forms[..5].iter().any(|f| *f));
+        }
+    }
+    let kinds: Vec<usize> = says.iter().map(|s| says.iter().position(|t| t == s).unwrap()).collect();
+    // food for some days, and somebody that has none comes every day and is given a day's food out of what the user doesn't need within so many days
+    let mut lasts = vec![];
+    for soon in 0..=4u32 {
+        let (mut shorter, mut all) = (0u32, 0u32);
+        for days in 1..=6u32 {
+            for comers in 0..=6u32 {
+                cases += 1;
+                all += 1;
+                let (mut food, mut day) = (days, 0);
+                while food > 0 {
+                    if day < comers && food > soon {
+                        food -= 1;
+                    }
+                    if food > 0 {
+                        food -= 1;
+                        day += 1;
+                    }
+                }
+                shorter += u32::from(day < days);
+            }
+        }
+        lasts.push((soon, shorter, all));
+    }
+    counts(format!("never rests, as things stand and without the thing {rests:?}; forms alike {kinds:?}, where one is in want apart {split:?}; within so many days {lasts:?}"), "never rests, as things stand and without the thing [(2, false, 36, [4, 0]), (2, true, 36, [20, 0]), (3, false, 162, [42, 0]), (3, true, 162, [108, 0])]; forms alike [0, 0, 0, 3, 4, 5, 6], where one is in want apart [0, 1, 0, 0]; within so many days [(0, 36, 42), (1, 30, 42), (2, 24, 42), (3, 18, 42), (4, 12, 42)]")?;
+    if rests.iter().any(|r| r.3[1] != 0) || split[0] + split[2] + split[3] != 0 {
+        return fail("counted without the thing", (rests, split));
+    }
+    Ok(cases)
+}

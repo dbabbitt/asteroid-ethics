@@ -252,6 +252,7 @@ results proved in Lean, written a second time and tested over small cases
   how much of title each premise holds             #388        holds in all 6656 cases
   who sends whom elsewhere                         #389        holds in all 65552 cases
   holds on bodies in a ring                        #390        holds in all 2797 cases
+  want counted without the thing                   #391        holds in all 1018 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

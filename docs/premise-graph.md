@@ -385,6 +385,7 @@ on its own line.
 | How much of title each premise holds by itself (#388) | R5, R17, R19, R21, R23, R37 |
 | Whoever sends you elsewhere ranks you (#389) | R5, R13, R19, R25, R37 |
 | Holds on bodies with three robots and four (#390) | R7, R18, R25 |
+| Want counted without the thing (#391) | R17, R19, R25, R31, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -805,6 +806,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #388 | result | How much of title each premise holds by itself |
 | #389 | result | Whoever sends you elsewhere ranks you |
 | #390 | result | Holds on bodies with three robots and four |
+| #391 | result | Want counted without the thing |
 
 ## The dependencies
 
@@ -1174,6 +1176,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #388 | used by | R5 + R17 + R19 + R21 + R23 + R37 | `alike_settles_nothing`, `alike_carries` |
 | #389 | used by | R5 + R13 + R19 + R25 + R37 | `alike_never_yield`, `no_turns`, `sends_by_rank`, `you_could_go` |
 | #390 | used by | R7 + R18 + R25 | `no_verdict`, `one_verdict` |
+| #391 | used by | R17 + R19 + R25 + R31 + R37 | `with_it_never_rests`, `only_what_is_spare`, `untold_is_title`, `sooner_takes_the_store` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
