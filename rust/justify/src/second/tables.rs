@@ -7623,3 +7623,48 @@ pub(super) fn six_questions() -> Check {
     }
     Ok(cases)
 }
+
+/// What a death is owed (#397). A blow takes some of three functions, each of which something would stand in for at so much a round, or nothing would (0). The victim would surely have lived so many rounds more.
+/// It is maimed and lives; or killed by the same blow; or maimed, and killed by a second one a moment later. Five rules say what is owed, and are asked whether killing is owed less than maiming, whether two blows are owed another sum than one,
+/// whether the sum turns on what the wrongdoer has, and whether something is owed for care that nobody will need.
+pub(super) fn death_owed() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Blow {
+        Maimed,
+        Killed,
+        MaimedThenKilled,
+    }
+    use Blow::*;
+    let mut cases = 0u64;
+    let names = ["care while it lives", "all that the killer has", "a fixed price", "a fixed price or the care", "the care for what the blow took"];
+    let mut faults = [[0u32; 4]; 5];
+    for care in (0..64u32).map(|c| [c % 4, c / 4 % 4, c / 16]) {
+        for rounds in 1..=4u32 {
+            let whole = care.iter().sum::<u32>() * rounds;
+            for (r, f) in faults.iter_mut().enumerate() {
+                cases += 1;
+                // to maim is owed the care by each of them (#119), and by the older rules a second blow doesn't end that (#178)
+                let owed = |b: Blow, has: u32| match (r, b) {
+                    (_, Maimed) => whole,
+                    (0, Killed) => 0,
+                    (0, MaimedThenKilled) => whole,
+                    (1, _) => has,
+                    (2, _) => 12,
+                    (3, _) => whole.max(12),
+                    _ => whole,
+                };
+                let has = [0, 10, 100];
+                f[0] += u32::from(has.iter().any(|h| owed(Killed, *h) < owed(Maimed, *h)));
+                f[1] += u32::from(has.iter().any(|h| owed(Killed, *h) != owed(MaimedThenKilled, *h)));
+                f[2] += u32::from(owed(Killed, has[0]) != owed(Killed, has[2]));
+                f[3] += u32::from(has.iter().any(|h| owed(Killed, *h) > 0));
+            }
+        }
+    }
+    counts(format!("of 256 blows: less for killing, another sum for two blows, by what it has, for care nobody needs {:?}", names.iter().zip(faults).collect::<Vec<_>>()).replace('"', "'"), "of 256 blows: less for killing, another sum for two blows, by what it has, for care nobody needs [('care while it lives', [252, 252, 0, 0]), ('all that the killer has', [252, 0, 256, 256]), ('a fixed price', [86, 0, 0, 256]), ('a fixed price or the care', [0, 0, 0, 256]), ('the care for what the blow took', [0, 0, 0, 252])]")?;
+    // ours owes nothing for care that nobody needs, and fails the first two; the rival passes the first three, and fails the last
+    if faults[0][3] != 0 || faults[0][0] == 0 || faults[4][..3] != [0; 3] {
+        return fail("what each of the two keeps", faults);
+    }
+    Ok(cases)
+}

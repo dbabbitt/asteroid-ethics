@@ -25392,3 +25392,25 @@ theorem says_the_same {A Q : Type} (rule : A → Prop) (passes : Q → A → Pro
 theorem needed {A Q : Type} (passes : Q → A → Prop) (q : Q) (a : A) (fails : ¬ passes q a) (others : ∀ p, p ≠ q → passes p a) : (∀ p, p ≠ q → passes p a) ∧ ¬ ∀ p, passes p a := ⟨others, fun h => fails (h q)⟩
 
 end AE.Summary
+
+namespace AE.DeathOwed
+
+/-- What care for what was lost costs a round, for each function that something would stand in for. -/
+def care : List Nat → Nat
+  | [] => 0
+  | c :: l => c + care l
+
+/-- **Whoever takes more never owes less**, if what is owed is told by what was taken: the care for whatever a lesser harm took is part of the care for a greater one that takes that too. -/
+theorem more_never_less {l m : List Nat} (h : l.Sublist m) (rounds : Nat) : care l * rounds ≤ care m * rounds :=
+  Nat.mul_le_mul_right _ (by induction h with
+    | slnil => exact Nat.le_refl _
+    | cons a _ ih => exact Nat.le_trans ih (Nat.le_add_left _ _)
+    | cons_cons a _ ih => exact Nat.add_le_add_left ih a)
+
+/-- **To finish somebody off pays,** if care is owed only to one that lives on: the same blow is owed something as long as it leaves its victim alive, and nothing once it doesn't. -/
+theorem finishing_pays (l : List Nat) (rounds : Nat) (some_ : 0 < care l) (time : 0 < rounds) : 0 < care l * rounds := Nat.mul_pos some_ time
+
+/-- **No fixed price does it**: for every price of a death there is a maiming that costs more. -/
+theorem no_fixed_price (price : Nat) : ∃ l rounds, price < care l * rounds := ⟨[price + 1], 1, by simp [care]⟩
+
+end AE.DeathOwed
