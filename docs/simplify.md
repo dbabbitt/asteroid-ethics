@@ -2,7 +2,7 @@
 
 A review of the assumptions and the decisions (28 December 2026) that asks one thing: *how much of this does one have to hold?* It changes no verdict. [premises.md](premises.md) has the reasons for each premise, [roots.md](roots.md) what seven conclusions rest on, and [decisions.md](decisions.md) the choices.
 
-**The answer in short.** Seven premises give title. Twelve carry 222 of the 398 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December most are cases of five rules.
+**The answer in short.** Seven premises give title. Twelve carry 222 of the 398 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December five rules, one convention and two mends are left to decide.
 
 ## 1. The premises, by what they add
 
@@ -54,4 +54,4 @@ What has to stay in is what the premises cost: a castaway has no place of its ow
 
 ## 4. The decisions
 
-By the table in [decisions.md](decisions.md): one row was reversed, three are about method, wording or a count, and three follow from what was decided before. Of the others, some are cases of a rule, so that whoever turns them down turns down the rule. What is left is a choice of its own. *Nothing is confirmed by being sorted.* The rules are to be confirmed as well. That makes five rules and sixteen choices, in place of thirty-five rows.
+First they came down to five rules and sixteen choices. *The choices were then set against one another (#400).* The author has decided one. Of the other fifteen fourteen follow from older results, and one, which of two equals gets the last berth, nothing can decide. So what is left to decide of thirty-six rows is five rules, one convention, and two mends of a rule that the author adopted (#399). The table is in [decisions.md](decisions.md). *Nothing is confirmed by that.* It says where to look: at the older results that force the rest.

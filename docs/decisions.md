@@ -7,7 +7,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 
 | Result | What was chosen | The rival | What would tell against it |
 |---|---|---|---|
-| #346 (3) | A helper that can't tell who began may hold both. It rests on a doubt between two falling where it can be made good (#182), one of five decisions that have no further ground (#359) | it stands by, as #185 has it for whoever made no doubt | that a robot may be held against its word though it surely made no doubt |
+| #346 (3) | A helper that can't tell who began may hold both. Each has surely struck, and may be held until it is shown that it had to (#372, #400). #359 had asked for a ground, and #364 found one in #182 | it stands by, as #185 has it for whoever made no doubt | that a robot may be held against its word though it surely made no doubt |
 | #346 (6) | Found food may be eaten if it surely would be gone before its owner could have it (#359 changed what the test of #346 counts, and not this) | it is left to rot (#195, #113) | an owner that would rather have it rot, and whose word then counts |
 | #347 (4) | *A default, and no result:* among equal claims to too few berths, whoever has the ship chooses, and a community may agree on a lot | a lot; whoever came first, among equals | a ground on which one of two equals has more than a doubt |
 | #348 | The combined model follows what the debtor had to spare and gave away, and never its last, *except towards one that is in want by the debtor's own wrong (#337)*, which isn't in that model | the claim follows any gift (#132) | a debtor that lives well by giving away one last thing after another |
@@ -42,23 +42,26 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #387 | A change to another's thing is idle if uses of that kind were seen to go on across it, unless the owner let it be seen that its own needs more | only what this very thing was seen to bear; or the owner's word | a delicate use that looks like any other, begun a moment ago, with no time to put up a notice |
 | #392 | "Let me finish" holds against what others do, and not only against what happens. What else would end a use is asked in #393, and only a wrongdoer's refusal is left for whoever denies this (#394) | a use ends when somebody puts its user out, though that is a wrong (present possession) | a wrong so old that nobody alive had a use of the thing before it |
 | #396 | The six questions on conduct are worded so that they come to the table in every case | the table is brought to the questions as they were; or the questions stay a rough guide | a case in which the words of a question and the code beside it mean two things |
+| #399 | The care for a death is owed until its victim would surely be gone; and whoever took up a claim left to nobody can let it go, and not end it | for as long as the victim would surely have lived, which is no time at all; or a friend of the killer may forgive for good | a robot that nothing wears out, whose killer pays for ever; several that take up one claim at once |
 
 ## The rows by the rule they are cases of
 
-After two reviews of 28 December 2026. **To go through the decisions, start here.** Confirm or turn down the five rules, and the rows in the third column go with them: what was rejected there breaks the rule. The rows in the fourth column keep to the rule either way, and are choices of their own. This was sorted by reading; that the rules hold over the tables is checked where the last column says so.
+After two reviews of 28 December 2026. **To go through the decisions, start here.** Confirm or turn down the five rules, and the rows in the third column go with them: what was rejected there breaks the rule. The rows in the fourth column keep to the rule either way. They looked like choices of their own, *and each follows from an older result* (#400): its rivals deny that one. So for these ask whether the older result is right.
 
-| | Rule | Goes with it | Still a choice | Checked |
+| | Rule | Goes with it | Follows from an older result | Checked |
 |---|---|---|---|---|
-| 1 | On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #351 | #346 (3): that a helper may hold two of whom one surely attacks. #372: who has to show it, where one struck | over the table of conduct (#385) |
-| 2 | A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own | #352 (1) | #349: that to stop giving isn't to take. #360: who owes for the wait. #371 (2): how a buyer that can't pay stands | over the table of things (#385) |
-| 3 | What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #383 | #381: when a price paid meanwhile counts. #387: that it is enough to have seen it with things of that kind | in the table of deals (#368), and #383 |
-| 4 | A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3) | #379: that a sale at its price puts a thing out of reach. #382: which of two claims goes first | over the table of things (#385) |
-| 5 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #378 | #363 (4): that whoever put somebody to sleep has to wake it | over the table of conduct (#385) |
+| 1 | On a doubt that nobody made by a wrong, only what can be made good, and to no robot. What is for good waits until it is shown | #351 | #372: who has to show it, where one struck (#149). #346 (3): a helper may hold both that fight, since each has surely struck (#372) | over the table of conduct (#385) |
+| 2 | A place and a voice aren't taken from whoever has nothing else, unless whoever they are for can't be heard without them; bread only where it is its holder's own | #352 (1) | #349: to stop giving isn't to take (#155, #180). #360: who owes for the wait (#124). #371 (2): a buyer that can't pay (R21, #157) | over the table of things (#385) |
+| 3 | What both could tell is the term. What was only meant isn't | #356, #358 (5), #365, #367, #368, #383 | #381: a price paid meanwhile (R21, and this rule). #387: seen with things of that kind (R37, #314) | in the table of deals (#368), and #383 |
+| 4 | A claim follows what could have been reached, and waits while somebody lives by it | #348, #353 (2), #371 (3) | #379: a sale at its price puts a thing out of reach, unless the buyer could tell (#124, #155). #382: which of two claims goes first (R37, #136) | over the table of things (#385) |
+| 5 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #378 | #363 (4): whoever put somebody to sleep has to wake it (#208) | over the table of conduct (#385) |
 
 **Beside the rules.**
-- *A choice of its own:* #346 (6), found food; #347 (4), a default among equals; #370 (2) and (3), which are one: nobody has to guard against another's wrong, nor answers for it unless it helped it on; #377 (1), a wrong shuts its doer out of what the wrong opened, and out of nothing else; #377 (3), when a claim to evidence counts; #397, whose rival isn't adopted.
-- *Follows from what was decided before:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
+- *A convention, and nothing can decide it:* #347 (4), which of two equals gets the last berth.
+- *Two mends of a rule that the author adopted:* #399.
+- *Follows from an older result (#400):* #346 (6), found food (R37); #370 (2) and (3), nobody has to guard against another's wrong, nor answers for it unless it helped it on (R21, #290); #377 (1), a killer keeps its own share and no more (R21); #377 (3), a claim to evidence counts once somebody has begun to look (#314).
+- *Follows as well:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
 - *About method or wording, or a count:* #373, #384, #396.
 - *Reversed:* #355.
 
-So there are five rules and sixteen choices to look at, in place of thirty-five rows. To reverse a row alone is possible where it stands alone (#354).
+**So five rules, one convention and two mends are left to decide,** in place of thirty-six rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

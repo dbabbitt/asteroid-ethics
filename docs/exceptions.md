@@ -59,7 +59,7 @@ Each question needs the answer to the ones before it. So this is an order of *qu
 | X13 | #115: the certain loss is owed, meant or not | not for what came by way of nature, and nobody could tell (#290) | R25 | premise |
 | X14 | #115: the certain loss is owed | of what grew afterwards by itself, not more than it would have cost its victim to avert it (#133, #366, #370) | C12 | convention |
 | X15 | #113: nobody uses up what is another's | found food that surely spoils before its owner could have it (#346) | R30 | premise |
-| X16 | #156: whoever acts has to be sure | a helper that can't tell who began may hold both (#346) | X12 | premise |
+| X16 | #156: whoever acts has to be sure | a helper that can't tell who began may hold both (#346) | #372, X12 | premise |
 | X17 | #298: whoever got another's voice keeps it if it would be left worse | not a thief, if its victim is silent without it (#345) | X5, #124 | premise |
 
 ## Exceptions that fell
