@@ -413,6 +413,7 @@ digraph premises {
   "#386" [fillcolor="#dddddd", color="#555555", label=<<b>#386</b><br/>Restitution, compensation and<br/>burdens with a third robot>];
   "#387" [fillcolor="#dddddd", color="#555555", label=<<b>#387</b><br/>Which changes to<br/>a thing are idle>];
   "#388" [fillcolor="#dddddd", color="#555555", label=<<b>#388</b><br/>How much of title each<br/>premise holds by itself>];
+  "#389" [fillcolor="#dddddd", color="#555555", label=<<b>#389</b><br/>Whoever sends you<br/>elsewhere ranks you>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2796,6 +2797,13 @@ digraph premises {
   "R23" -> j359 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R37" -> j359 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j359 -> "#388" [color="#2b62b5", penwidth=1.3];
+  j360 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j360 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R13" -> j360 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j360 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j360 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R37" -> j360 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j360 -> "#389" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

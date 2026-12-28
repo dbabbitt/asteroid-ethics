@@ -7100,3 +7100,70 @@ pub(super) fn what_each_settles() -> Check {
     }
     Ok(cases)
 }
+
+/// "Finish it elsewhere" (#389). First: where is that other place, and does whoever says so have one? Then every rule on who has to leave a thing to whom, by how the two stand: whether each has another thing that would do, and whether each is in want: 65536 rules.
+/// Of each: can somebody finish with the thing, whatever others may do, two that are alike included? Which verdicts are then settled? And in the 26 kinds of case of #388, how many of the eight that were settled by "whoever argues from it may finish"?
+pub(super) fn sent_elsewhere() -> Check {
+    let mut cases = 0u64;
+    // the other place is open to all, the speaker's own, the user's own as well, or a third's; and the speaker has a place of its own or none
+    let mut needs = vec![];
+    for (place, has) in (0..8u32).map(|c| (c / 2, c % 2 == 1)) {
+        cases += 1;
+        if place == 1 && !has {
+            continue;
+        }
+        // a third's isn't there to be sent to; else the speaker loses something by being kept from this very thing only if it has nowhere to go itself
+        let sent = place != 3;
+        let nowhere = !has && place != 0;
+        if sent && nowhere {
+            needs.push(place);
+        }
+    }
+    // kinds: has another, is in want
+    let gives = |rule: u32, user: usize, other: usize| rule >> (4 * user + other) & 1 == 1;
+    let (mut finish, mut by_pairs, mut rests) = (0u32, 0u32, [0u32; 16]);
+    // of those: whoever has nothing else keeps it, from one that has; and nobody ranks the two at all
+    let (mut keeps_last, mut ranks_none, mut by_one) = (0u32, 0u32, [0u32; 2]);
+    for rule in 0..1u32 << 16 {
+        cases += 1;
+        // two robots of any kinds: neither that each has to leave it to the other
+        let two = (0..4).all(|x| (0..4).all(|y| !(gives(rule, x, y) && gives(rule, y, x))));
+        by_pairs += u32::from(two);
+        // any number: no chain of kinds comes back to where it began
+        let mut reach = rule;
+        for k in 0..4 {
+            for x in 0..4 {
+                if gives(reach, x, k) {
+                    reach |= (reach >> (4 * k) & 15) << (4 * x);
+                }
+            }
+        }
+        if (0..4).any(|x| gives(reach, x, x)) {
+            continue;
+        }
+        finish += 1;
+        for (p, n) in rests.iter_mut().enumerate() {
+            *n += u32::from(gives(rule, p / 4, p % 4));
+        }
+        keeps_last += u32::from((0..4).all(|x| (0..4).all(|y| !(x & 1 == 0 && y & 1 == 1 && gives(rule, x, y)))));
+        ranks_none += u32::from(rule == 0);
+        // rules that go by one of the two things only: whether each has another, or want
+        for (bit, n) in by_one.iter_mut().enumerate() {
+            *n += u32::from((0..4).all(|x| (0..4).all(|y| gives(rule, x, y) == gives(rule, x & 1 << bit, y & 1 << bit))));
+        }
+    }
+    // verdicts that every such rule gives alike: that whoever is there stays
+    let settled = rests.iter().filter(|n| **n == 0).count();
+    // the eight of #388: whose it is, in its hand or in nobody's, and whether the second has come to be in want. Whether they have another isn't told there, so a verdict is settled if it is for either
+    let (mut like, mut apart) = (0u32, 0u32);
+    for (_whose, _hand, want) in (0..8u32).map(|c| (c % 2, c / 2 % 2, c / 4 == 1)) {
+        cases += 1;
+        let same = (0..2usize).all(|x| rests[4 * x + (x | if want { 2 } else { 0 })] == 0);
+        if same { like += 1 } else { apart += 1 }
+    }
+    counts(format!("speaks of need where the place is {needs:?}; rules {finish}, by pairs only {by_pairs}, settled {settled} of 16, whoever has nothing else keeps it {keeps_last}, no rank {ranks_none}, by one thing {by_one:?}; of the eight {like} settled and {apart} open"), "speaks of need where the place is [2]; rules 543, by pairs only 729, settled 4 of 16, whoever has nothing else keeps it 144, no rank 1, by one thing [3, 3]; of the eight 4 settled and 4 open")?;
+    if settled != 4 || (0..4).any(|x| rests[5 * x] > 0) {
+        return fail("two that are alike", rests);
+    }
+    Ok(cases)
+}

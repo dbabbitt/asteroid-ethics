@@ -25238,3 +25238,28 @@ theorem alike_carries {S V : Type} (alike : S → S → Prop) (r : S → V) (h :
   rw [← h s t a, e]
 
 end AE.WhatEachSettles
+
+namespace AE.WhoGivesWay
+
+/-- **Two that are alike never have to give way to each other**: if there is somebody that can finish with a thing, whatever others may do, then nobody has to leave it to one of its own kind. `G x y`: whoever is of the kind `x` and has the thing has to leave it to one of the kind `y`. -/
+theorem alike_never_yield {K : Type} (G : K → K → Prop) (finished : ∀ f : Nat → K, ¬ ∀ n, G (f n) (f (n + 1))) (x : K) : ¬ G x x :=
+  fun g => finished (fun _ => x) fun _ => g
+
+/-- **Nor by turns**: if one kind gives way to another, that other doesn't give way to it. -/
+theorem no_turns {K : Type} (G : K → K → Prop) (finished : ∀ f : Nat → K, ¬ ∀ n, G (f n) (f (n + 1))) (x y : K) (g : G x y) : ¬ G y x :=
+  fun h => finished (fun n => if n % 2 = 0 then x else y) fun n => by
+    rcases Nat.mod_two_eq_zero_or_one n with e | e
+    · have e' : (n + 1) % 2 = 1 := by omega
+      simp [e, e', g]
+    · have e' : (n + 1) % 2 = 0 := by omega
+      simp [e, e', h]
+
+/-- **So whoever sends somebody elsewhere ranks the two**: it has to say what sets the one apart from the other, and that it isn't who has the thing just now. -/
+theorem sends_by_rank {R K : Type} (kind : R → K) (G : K → K → Prop) (finished : ∀ f : Nat → K, ¬ ∀ n, G (f n) (f (n + 1))) (user other : R) (sent : G (kind user) (kind other)) : kind user ≠ kind other :=
+  fun e => alike_never_yield G finished _ (e ▸ sent)
+
+/-- **The place you send me to is one you could go to**, if it is open to everybody; so whoever has no place to go to can't send anybody to such a one. -/
+theorem you_could_go {R P : Type} (mayUse : R → P → Prop) (p : P) (open_ : ∀ r, mayUse r p) (sender : R) : ¬ ∀ q, ¬ mayUse sender q :=
+  fun none => none p (open_ sender)
+
+end AE.WhoGivesWay

@@ -383,6 +383,7 @@ on its own line.
 | Restitution, compensation and burdens with a third robot (#386) | *core*, R7, R7″, R14 |
 | Which changes to a thing are idle (#387) | R5, R19, R25, R27, R35 |
 | How much of title each premise holds by itself (#388) | R5, R17, R19, R21, R23, R37 |
+| Whoever sends you elsewhere ranks you (#389) | R5, R13, R19, R25, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -801,6 +802,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #386 | result | Restitution, compensation and burdens with a third robot |
 | #387 | result | Which changes to a thing are idle |
 | #388 | result | How much of title each premise holds by itself |
+| #389 | result | Whoever sends you elsewhere ranks you |
 
 ## The dependencies
 
@@ -1168,6 +1170,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #386 | used by | R1 + R2 + R3 + R4 + R5 + R7 + R7″ + R14 | `holds_or_has`, `back_and_nowhere_else` |
 | #387 | used by | R5 + R19 + R25 + R27 + R35 | `same_look`, `kind_includes` |
 | #388 | used by | R5 + R17 + R19 + R21 + R23 + R37 | `alike_settles_nothing`, `alike_carries` |
+| #389 | used by | R5 + R13 + R19 + R25 + R37 | `alike_never_yield`, `no_turns`, `sends_by_rank`, `you_could_go` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
