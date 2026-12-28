@@ -662,6 +662,8 @@ characterisation and persistence, #1–#4, #32–#33, among others) don't use th
 | #386 | what a victim may take from a wrongdoer that holds a third's things too, both without liability and with it | while it acts, and for what is destroyed until it is paid | the victim, or anybody: both readings are asked | nothing | as R7, and as R7″ |
 | #390 | holding one that is holding another, with three robots and four | while the wrong lasts that it answers, and that was there when it began | whoever holds: the victim or a helper | nothing | as R7 |
 | #394 | getting back a thing that a thief won't give up, or its price | until the thing is back, or what its loss came to | its user | the thing itself, since no price is surely enough | as R7″ |
+| #397 | goods for a death | until settled | whoever has the victim's claims, and never the killer | what is surely lost; by the rival the care for what the blow took | as R7″ |
+| #398 | stopping whoever would kill a blameless danger, killing included | while it goes on | anybody, the guardian too | nothing | as R7 |
 
 So the headline results don't depend on the duration: self-ownership, possession, the characterisation,
 persistence and the refutation of excess force hold under every reading. What does depend on it is force
