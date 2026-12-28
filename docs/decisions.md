@@ -40,6 +40,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #383 | A later buyer that paid keeps what its owner let be seen as sold, with nothing open; otherwise it goes back | the owner always has it back; or the later buyer always keeps it; or a convention, as #357 and #367 had it | an owner that was lied to about the very thing the buyer would have seen, had it asked |
 | #384 | Ten of the fifteen conventions count as answered, and the other five have an answer where nothing was said | they stay fifteen open choices, as the first test leaves them | two strangers that each could tell how the other reads a promise, and differ |
 | #387 | A change to another's thing is idle if uses of that kind were seen to go on across it, unless the owner let it be seen that its own needs more | only what this very thing was seen to bear; or the owner's word | a delicate use that looks like any other, begun a moment ago, with no time to put up a notice |
+| #392 | "Let me finish" holds against what others do, and not only against what happens | a use ends when somebody puts its user out, though that is a wrong (present possession) | a wrong so old that nobody alive had a use of the thing before it |
 
 ## The rows by the rule they are cases of
 

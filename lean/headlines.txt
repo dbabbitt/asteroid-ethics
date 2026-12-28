@@ -755,6 +755,7 @@ theorem AE.Keeper.keeper_only : ∀ {W O L : Type} (could : W → Prop) (loses :
 theorem AE.Keeper.step_in_iff : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (can may others : O → Prop) (k : O), can k → AE.Keeper.Keep could loses can may → AE.Unasked.Unasked could loses (fun (m o : O) => m = k ∧ o ≠ k) k (fun (x : O) => False) others → ((∃ (o : O), can o ∧ o ≠ k ∧ others o) ↔ ¬may k)
 theorem AE.Kept.one_left : ∀ (free : Nat), AE.Kept.MayTake free → 1 ≤ free - 1
 theorem AE.Kept.refused_once : ∀ (free : Nat), 0 < free → (¬AE.Kept.MayTake free ↔ free = 1)
+theorem AE.KeptByAWrong.keeping_like_taking : ∀ {A L : Type} (counts : L → Prop) (tells : L → A → Prop) (may : A → Prop), (∀ (a : A), may a ↔ ∀ (l : L), counts l → ¬tells l a) → ∀ (take keep : A), (∀ (l : L), tells l take → tells l keep) → ¬may take → ¬may keep
 theorem AE.Keys.key_only : ∀ (f : List (AE.Ledger.Entry Bool) → Option Bool), ¬∀ (h : List (Bool × AE.Ledger.Entry Bool)), f (List.map Prod.snd h) = AE.Keys.truly h
 theorem AE.Kinds.proportion : ∀ {K : Type} (counts force act : K → Prop), AE.Kinds.Within counts force act ↔ ∀ (k : K), counts k → force k → act k
 theorem AE.LastLoaf.doer_goes_without : ∀ (doer other : Prop), doer ∨ other → ¬other → doer
@@ -949,6 +950,8 @@ theorem AE.Unmoved.only_that : ∀ {X : Type} (tellsFor : X → Prop) (o p : X),
 theorem AE.Unwanted.least_ask : ∀ {R : Type} (willing : R → Prop) (asks : R → Nat) (r : R), willing r → ∃ (p : Nat), AE.Unwanted.Taken willing asks p ∧ ∀ (q : Nat), AE.Unwanted.Taken willing asks q → p ≤ q
 theorem AE.UseBegins.slow_holds : ∀ (rounds : Nat), ∃ (out : Nat), ∃ (lands : Nat), out + rounds < lands
 theorem AE.Walled.way_back : ∀ {Place : Type} (next : Place → Place → Prop), (∀ (a b : Place), next a b → next b a) → ∀ (came now : Place → Prop) (origin : Place), came origin → (∀ (p : Place), came p → now p) → ∀ (p : Place), AE.Walled.reach next came origin p → came p ∧ AE.Walled.reach next now p origin
+theorem AE.WantWithout.only_what_is_spare : ∀ (leaves : Bool → Bool → Prop), (∀ (f : Nat → Bool), ¬∀ (n : Nat), leaves (f n) (f (n + 1))) → ¬leaves true false → ∀ (x y : Bool), leaves x y → x = false ∧ y = true
+theorem AE.WantWithout.with_it_never_rests : ∀ {R : Type} (want : R → R → Prop), (∀ (holder r : R), want holder r ↔ r ≠ holder) → ∀ (leaves : R → R → Prop), (∀ (x y : R), leaves x y ↔ want x y ∧ ¬want x x) → ∀ (x y : R), x ≠ y → leaves x y ∧ leaves y x
 theorem AE.WaterHole.fading : ∀ (claim turnsOn : Bool → Prop), (∀ (taken : Bool), claim taken ↔ turnsOn taken) → turnsOn false → ¬turnsOn true → ¬(claim true ↔ claim false)
 theorem AE.WaterHole.only_one : ∀ {R : Type} (can bears : R → Prop) (x : R), (∀ (y : R), can y ↔ y = x) → (∀ (y z : R), can y → can z → (bears y ↔ bears z)) → (∀ (y : R), bears y → can y) → (∃ (y : R), bears y) → ∀ (y : R), bears y ↔ y = x
 theorem AE.Weighed.only_the_moment : ∀ {L : Type} (may : Bool → L → Prop), (∀ (l : L), may true l) → ∀ (l : L), ¬may false l → ∃ (b : Bool), ∃ (c : Bool), b ≠ c ∧ may b l ∧ ¬may c l
