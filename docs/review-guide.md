@@ -166,6 +166,7 @@ in a way the proofs can't show:
 | To threaten a life for what is another's begins an attack, so whoever does it may be held while it is open that it will do it | #176 | Do words alone begin an attack? Where does a boast end and a threat begin? |
 | A blameless danger to a life may be harmed where nothing milder stops it, and never killed | #177 | Why stop at killing, if it may be maimed? Or why maim one that did nothing wrong? |
 | For pain, relief is owed for each round it hurt, on the victim's word; its word on what that was worth isn't taken | #178 | Is the cost of relief the right measure, or only one that has a ceiling? |
+| What a deadly blow took is owed for as if its victim had lived, until it would surely be gone | #397, #399 | Is care owed for that nobody will need? Or is the number of blows no reason to owe less? |
 | What the wrongdoer had itself offered for leave to do a harm, and was refused, is owed at least | #178 | Should one that asked first owe more than one that never asked? |
 | A wrong changes nobody's entitlement but its doer's, in doubts as in losses, so whoever did wrong bears the doubt it made | #179 | Is a doubt something a wrong can take from its victim, as a loss is? |
 | Whoever chooses a loss through a hand that can't tell does it itself | #180 | Is a person ever another's means in the sense a tool is? Then why does the hand answer when it knew? |
