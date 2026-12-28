@@ -97,6 +97,8 @@ A robot may go, with what is its own, wherever nothing above permits it to be he
 
 May one take a thing that another has, or that lies there? **A change to these goes into `thing_table` first,** in the same file.
 
+*Asked before all that (#373).* No, for nobody's thing, if whoever asks ended the one that left it (#148, #152); if it would stop a use that others have there: a well, a lake, a path, a partner at work (#231, #302, #87, #88); if a claim is open that only this thing, as it is, can show (#111); or if it is the last open room, where a community keeps one (#140). Of a debt: older claims first (#136). *Yes,* as far as its owner might go itself, if its owner gave leave (#24, #254).
+
 1. **Whose is it?** Nobody's: open to whoever comes. One's own: yes, from a thief, and from whoever has it in good faith. A third's: only to keep it for its owner, from one that surely has it without right. If nobody can tell: no (#223); but food that was found, and would be gone before its owner could have it, may be eaten (#346).
 2. **Is it owed?** Then from what the debtor has, and not its last (#326), unless one is in want by that very wrong, and then a thing that can be handed over (#337, #339). What a debtor gave away answers as far as one could have reached it before (#345), and goes on answering, also when it comes back to the debtor (#353). A creditor stands where its debtor stands: it may have what its debtor could have back from a thief, a liar or a borrower, and what it has lent (#132, #371).
 3. **Does somebody live in it, or speak with it, and have nothing else?** Then the claim stands and the hand waits: a place, unless whoever it is asked for couldn't be heard otherwise, and a guest's never (#157, #341); a voice, see the table above (#345). It is owed for from when its holder is told.
@@ -104,7 +106,7 @@ May one take a thing that another has, or that lies there? **A change to these g
 
 Want by itself opens nothing (#237).
 
-**What a word moves (#356).** A thing passes exactly if it was handed over, by its owner's act, and freely. Not by a promise, a loan, a threat or a panic, nor by a thief, by one of two owners, or by a drone by itself. An agent or a machine binds whoever sent it as far as others were shown, whatever it was told in private, and slips included unless the other could tell (#358). A stolen key binds nobody (#175). What was paid for something that doesn't pass goes back (#153). So does whatever was handed over for something that didn't come: goods never paid for, pay for work never done, money for a ring that isn't gold. Whoever says "yours at once" waits for its price like any creditor, but hasn't agreed to be lied to (#367, #368). *Goes back* says whose it is. Whether it may be taken now is asked as for any thing (question 3 above): a buyer that can't pay isn't put out of its only home, and owes for the stay (#371). *What wasn't said* counts as far as both could tell it, and no further (#365).
+**What a word moves (#356).** A thing passes exactly if it was handed over, by its owner's act, and freely. What costs whoever has it, waste or a danger, passes only if it is taken (#375). Not by a promise, a loan, a threat or a panic, nor by a thief, by one of two owners, or by a drone by itself. An agent or a machine binds whoever sent it as far as others were shown, whatever it was told in private, and slips included unless the other could tell (#358). A stolen key binds nobody (#175). What was paid for something that doesn't pass goes back (#153). So does whatever was handed over for something that didn't come: goods never paid for, pay for work never done, money for a ring that isn't gold. Whoever says "yours at once" waits for its price like any creditor, but hasn't agreed to be lied to (#367, #368). *Goes back* says whose it is. Whether it may be taken now is asked as for any thing (question 3 above): a buyer that can't pay isn't put out of its only home, and owes for the stay (#371). *What wasn't said* counts as far as both could tell it, and no further (#365).
 
 ## Who answers for a harm (#289)
 
@@ -131,6 +133,8 @@ Want by itself opens nothing (#237).
 Where nobody answers, or whoever does has nothing, the loss stays where it fell. Nobody else takes it over but by its word. Where the source was a wrong or a storm makes no difference to anybody that had no part in it.
 
 ## Letting go (#203, #259, #336)
+
+*Whose certainty (#372).* What one ought to do goes by what one can tell oneself. Others go by what is shown. Whoever struck owes the loss, unless it is shown that it had to. It may be held, unless that is shown, or that by all it could tell it had to. What nobody can show is for whoever struck to bear. Whoever is held is looked after, or let go (#173, #373).
 
 Whoever is held for an attack on a life goes free once every fault that fits is tried or warded, or if its victim or the heir and all in danger agree. What a trial showed lasts. A ward only stands in for the hold: once it is gone, or something more fits, it may be asked for a trial or a ward again. Terms under which it attacked again don't do a second time. That holding is dear is a reason to look for a ward, and none to put others at risk. A thief is held until it gives the thing back, and others may ask for a deposit or not deal with it.
 

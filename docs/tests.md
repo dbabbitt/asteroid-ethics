@@ -13,18 +13,17 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 1. **Four checks could have passed for nothing.** Those of #171, #174, #182 and a part of #188 said that nothing forbidden is permitted, and would have held if nothing at all were. They now count what is permitted. *The results stand.*
 2. **Counts that the texts quote weren't checked.** In some thirty checks they were only printed. Now a change in one fails the check (`counts`). None of the texts was found wrong.
 3. **Checks that their rule couldn't fail.** In #355, #358, #360, #363, #365 and #367 a fault is partly defined as differing from the rule that was chosen. They show what the rivals cost, and not that the rule is right. The test that was missing puts those on deals beside the older rules (#368). It found a real fault in #367. *Those of #355 and #360 got theirs in #370:* both hold, and two older rules on who pays were found too wide.
-4. **The first results and the later ones had never met.** 42 name two or more of R1–R4, 249 name one of R25, R28, R31, R33, R35 or R38, and none does both. #369 has a first test of the two together, for one thing.
+4. **The first results and the later ones had never met.** 42 name two or more of R1–R4, 249 name one of R25, R28, R31, R33, R35 or R38, and none does both. #369 has a first test of the two together, for one thing, and #374 puts the later premises into the first test itself: they pass, and give the same title.
 
 ## What is still missing
 
 | Gap | Why it matters | First step |
 |---|---|---|
-| Old and new together, with gifts, loans and force | #369 has only uses and letting go | the standards of `justify.rs` beside `may_have` (#352) |
+| Threats, joint owners and several goods in the first test | #374 has the rest together | the world with a held body (#14) |
 | The tables beside each other | deals (#368) and things (#352) are joined (#371); conduct (#248) and neglect (#361) still stand alone | whether whoever answers for neglect may be stopped by what the table of conduct allows |
-| Tables beside older results | #352 had left out what #132 knew, and no clash showed it | go through the results that no table names |
+| The eight questions of #373 with one another | each was tried beside the tables | a killer that is also a creditor; a thing left to a partner |
 | More than two facts told wrongly at once | #350 and #352 turn one fact at a time (two were tried for conduct) | the same for deals |
 | 22 results with a program and no proof, 79 with a proof and no program | the second pair of eyes is missing; 70 of the 79 are older than #150 | those that the short paper cites |
-| C2, C3 and C9 | hardly anything later asks how it would come out under the other reading | switch them on as rivals ([variants.md](variants.md)) |
 | The 132 | most sit in clauses that say what another clause says already | the list, from the top |
 
 ## Patterns, and what to put together
@@ -52,4 +51,6 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 2. Would it hold if nothing were permitted, or everything? Count both.
 3. Does it count harm that nobody has to prevent? ([exceptions.md](exceptions.md))
 4. Has the rule been put into the table of its kind, beside the older ones?
-5. Break it: `scripts/mutants.py`.
+5. What did older results say of such a case? A table can't show a rule that was left out of it (#371, #373).
+6. Whose certainty is "sure" in it? (#372)
+7. Break it: `scripts/mutants.py`.

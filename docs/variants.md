@@ -36,4 +36,16 @@ The rules are in [rules.md](rules.md), and the choices made by Claude and not ye
 **To add a rival,** add a line to `rivals` in `rust/justify/src/second/variants.rs`, run `AE_SHOW=1 ae justify second`, and put its row here. The check fails when this page and the program differ.
 To try a branch of the project with a rival in place of our rule, change `one_rule` or `may_have` to it: the check then names the rules that object.
 
+## Three conventions on deals (#375)
+
+These have a check of their own, as the two tables take what a deal did as given. 96 cases.
+
+| The rival | instead of | changes | what it contradicts |
+|---|---|---|---|
+| C9: whatever is handed over passes, wanted or not, waste and dangers too | #375 | 8 | #155, #188, #369: one would answer for a thing by another's act (8). *Settled* |
+| C9: nothing passes unless it is taken | ours, for what is of use | 16 | nothing. *A convention* |
+| C3: the voice one speaks with may be given away | #292, #356 | 16 | #292 (16). *Settled* |
+| C3: nor may the last that one lives by | #345 | 16 | nothing. *A convention* |
+| C2: a promise passes a thing on its day | #18, #356 | 20 | #129 in 10 and #253 in 10, unless claims go along and the first promise goes first. *A convention, with those two* |
+
 **Not here:** choices about facts that the two tables don't have: who began (#346), berths (#347), what doing nothing is (#349), whose ward somebody is (#351), a gift that comes back (#353). Each has its rivals side by side in its own check.
