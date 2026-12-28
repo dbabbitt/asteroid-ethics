@@ -25360,3 +25360,23 @@ theorem no_price_surely_enough {W V : Type} (look : W → V) (worth : W → Nat)
   fun all => let ⟨w', e, l⟩ := hidden w (price (look w)); Nat.not_le.2 l (all w' e)
 
 end AE.PutOut
+
+namespace AE.GreatStore
+
+/-- **Held by enough, no store is to spare**: however great a store, and however little each may need, there is a number of owners among whom it can be divided so that none has more than it may need. -/
+theorem enough_owners (store may_need : Nat) (some_ : 0 < may_need) : ∃ owners, 0 < owners ∧ store ≤ owners * may_need :=
+  ⟨store + 1, Nat.succ_pos _, Nat.le_trans (Nat.le_succ store) (Nat.le_mul_of_pos_right _ some_)⟩
+
+/-- **Nor is it for one that may have others to care for**, if no greatest number of them is known. -/
+theorem others_in_its_care (store each : Nat) (some_ : 0 < each) (might : Nat → Prop) (no_most : ∀ n, ∃ m, n ≤ m ∧ might m) : ∃ m, might m ∧ store ≤ m * each :=
+  let ⟨m, l, k⟩ := no_most store
+  ⟨m, k, Nat.le_trans l (Nat.le_mul_of_pos_right _ some_)⟩
+
+/-- **What is to spare is so for all that take together**: if each of several takes what one alone might, and none can tell what the others do, each has to leave room for all of them. -/
+theorem room_for_all_that_take (store may_need takers each : Nat) (one_fits : may_need + each ≤ store) (more : store < may_need + takers * each) : may_need + each ≤ store ∧ ¬ may_need + takers * each ≤ store :=
+  ⟨one_fits, Nat.not_le.2 more⟩
+
+/-- **And it is to spare where all that is known**: a longest time, a greatest need in a day, a greatest number in its care, one owner, and all that others may take. Then the case for need stands. -/
+theorem it_stands (days a_day in_care taken : Nat) : ∃ store, days * a_day * (1 + in_care) + taken ≤ store := ⟨_, Nat.le_refl _⟩
+
+end AE.GreatStore

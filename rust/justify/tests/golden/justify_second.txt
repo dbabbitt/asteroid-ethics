@@ -256,6 +256,7 @@ results proved in Lean, written a second time and tested over small cases
   whose loss counts after a taking                 #392        holds in all 1488 cases
   every way to refuse to let one finish            #393        holds in all 16401 cases
   which interruptions end a use                    #394        holds in all 184 cases
+  what is surely to spare, and who can tell        #395        holds in all 6916 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

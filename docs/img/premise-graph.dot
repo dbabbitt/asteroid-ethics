@@ -419,6 +419,7 @@ digraph premises {
   "#392" [fillcolor="#dddddd", color="#555555", label=<<b>#392</b><br/>What tells against a taking<br/>tells against the keeping>];
   "#393" [fillcolor="#dddddd", color="#555555", label=<<b>#393</b><br/>Every way to refuse<br/>"let me finish">];
   "#394" [fillcolor="#dddddd", color="#555555", label=<<b>#394</b><br/>Being put out<br/>interrupts a use>];
+  "#395" [fillcolor="#dddddd", color="#555555", label=<<b>#395</b><br/>Great stores,<br/>and who can tell>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -2846,6 +2847,13 @@ digraph premises {
   "R37" -> j365 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7″" -> j365 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j365 -> "#394" [color="#2b62b5", penwidth=1.3];
+  j366 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R15" -> j366 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R17" -> j366 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j366 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j366 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j366 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j366 -> "#395" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

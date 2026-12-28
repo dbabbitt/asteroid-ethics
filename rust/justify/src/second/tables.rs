@@ -7502,3 +7502,47 @@ pub(super) fn put_out() -> Check {
     }
     Ok(cases)
 }
+
+/// Great stores (#395). Somebody has a store of what others are in want of. What may it need at worst: so much a day, for so many days, for itself and so many in its care? Is one unit surely to spare for each that may come?
+/// First where all of that is known, with one owner and one that comes. Then one thing is changed at a time: a bound that nobody knows, several owners, several that come and can't tell what the others take, or a thing that would first have to be sold. In how many of 864 cases does need still part from title?
+pub(super) fn great_stores() -> Check {
+    let mut cases = 0u64;
+    // surely to spare: whatever may still be so for all that others can tell, enough is left. A bound that isn't known may be anything up to the store and more
+    let spare = |store: u32, days: Option<u32>, a_day: Option<u32>, care: Option<u32>, owners: u32, comers: u32| {
+        let any = |b: Option<u32>| b.map_or(0..=store + 1, |x| x..=x);
+        any(days).all(|d| any(a_day).all(|a| any(care).all(|c| store >= owners * d * a * (1 + c) + comers)))
+    };
+    let names = ["all known", "how long not", "how much a day not", "how many in its care not", "two owners", "four owners", "three that come", "first to be sold"];
+    let mut parts = [0u32; 8];
+    for store in 1..=24u32 {
+        for (d, a, c) in (0..36u32).map(|c| (1 + c % 4, 1 + c / 4 % 3, c / 12)) {
+            let (days, a_day, care) = (Some(d), Some(a), Some(c));
+            let after = [
+                spare(store, days, a_day, care, 1, 1),
+                spare(store, None, a_day, care, 1, 1),
+                spare(store, days, None, care, 1, 1),
+                spare(store, days, a_day, None, 1, 1),
+                spare(store, days, a_day, care, 2, 1),
+                spare(store, days, a_day, care, 4, 1),
+                spare(store, days, a_day, care, 1, 3),
+                // whoever bought it would have to have it safe, and beyond what it needs it hasn't
+                false,
+            ];
+            for (n, s) in parts.iter_mut().zip(after) {
+                cases += 1;
+                *n += u32::from(s);
+            }
+        }
+    }
+    // how many owners does it take till a store of 24 is safe, if each may need so much?
+    let mut owners = vec![];
+    for may_need in [1u32, 2, 4, 8] {
+        cases += 1;
+        owners.push((1..=24u32).find(|k| k * may_need >= 24).unwrap());
+    }
+    counts(format!("to spare in {:?} of 864; owners that make 24 safe {owners:?}", names.iter().zip(parts).collect::<Vec<_>>()).replace('"', "'"), "to spare in [('all known', 519), ('how long not', 0), ('how much a day not', 0), ('how many in its care not', 0), ('two owners', 314), ('four owners', 136), ('three that come', 455), ('first to be sold', 0)] of 864; owners that make 24 safe [24, 12, 6, 3]")?;
+    if parts[0] == 0 || parts[1..4] != [0; 3] {
+        return fail("need stands only where all is known", parts);
+    }
+    Ok(cases)
+}
