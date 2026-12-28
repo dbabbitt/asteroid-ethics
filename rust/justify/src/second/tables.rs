@@ -6078,3 +6078,92 @@ pub(super) fn asked_before() -> Check {
     }
     Ok(cases)
 }
+
+/// The first test and the later premises (#374). The four premises on what changes (#369) are put as a standard into the test of self-application, in six worlds: plain, with gifts, lies, credit, promises, and things put in one's hands.
+/// Then several goods with loans, debts and force, which the first model hasn't: two things, three robots, every history of four events. What is told step by step, by what each act may change, is compared with what is read off the whole history by the older definitions: whose a thing is (#20), who may use it now (#82), and what is owed (#115).
+pub(super) fn old_and_new() -> Check {
+    let (mut cases, rows) = crate::justify::four_premises_in_the_test()?;
+    counts(format!("{rows:?}"), "[(1884, 0, [true, false, false]), (14424, 0, [true, false, false]), (47988, 0, [true, false, false]), (47988, 0, [true, false, false]), (47988, 0, [true, false, false]), (47988, 0, [true, false, false])]")?;
+    if rows.iter().any(|r| r.1 > 0 || !r.2[0] || r.2[1] || r.2[2]) {
+        return fail("the four premises in the first test", rows);
+    }
+    // an event: who, on which thing, and what: 0 uses, 1 lets go, 2 and 3 gives to one of the others, 4 and 5 lends to one of them, 6 calls back, 7 stops whoever has it without right
+    let events: Vec<(usize, usize, u32)> = (0..48u32).map(|c| ((c % 3) as usize, (c / 3 % 2) as usize, c / 6)).collect();
+    let mut seen = [0u32; 4]; // wrongs, loans that end in a wrong, force that is right, force that isn't
+    let n = events.len();
+    for code in 0..n.pow(4) {
+        cases += 1;
+        let h: Vec<(usize, usize, u32)> = (0..4).map(|k| events[code / n.pow(k) % n]).collect();
+        // step by step
+        let (mut whose, mut lent, mut hand) = ([None; 2], [None; 2], [None; 2]);
+        let mut owes = [[0i32; 3]; 3];
+        for &(who, i, what) in &h {
+            let to = (who + 1 + (what as usize % 2)) % 3;
+            let owner = whose[i] == Some(who);
+            match what {
+                0 => {
+                    match whose[i] {
+                        None => whose[i] = Some(who), // more, by a permitted act
+                        Some(o) if o != who && lent[i] != Some(who) => {
+                            owes[who][o] += 1; // it owes by its own act, and has nothing by it
+                            seen[0] += 1;
+                            seen[1] += u32::from(h.iter().any(|e| e.1 == i && e.2 == 6));
+                        }
+                        _ => {}
+                    }
+                    hand[i] = Some(who);
+                }
+                1 if owner => (whose[i], lent[i]) = (None, None),
+                2 | 3 if owner => (whose[i], lent[i]) = (Some(to), None),
+                4 | 5 if owner => lent[i] = Some(to),
+                6 if owner => lent[i] = None,
+                7 => {
+                    let wrong = whose[i].is_some() && hand[i].is_some() && hand[i] != whose[i] && hand[i] != lent[i];
+                    seen[if wrong { 2 } else { 3 }] += 1;
+                    if wrong {
+                        hand[i] = None; // force ends the act, and moves no title
+                    }
+                }
+                _ => {}
+            }
+        }
+        // read off the whole: whose, by going back to the last act that could pass it
+        fn owner_after(h: &[(usize, usize, u32)], i: usize) -> Option<usize> {
+            let (&(who, j, what), before) = h.split_last()?;
+            let had = owner_after(before, i);
+            match what {
+                _ if j != i => had,
+                0 => had.or(Some(who)),
+                1 if had == Some(who) => None,
+                2 | 3 if had == Some(who) => Some((who + 1 + (what as usize % 2)) % 3),
+                _ => had,
+            }
+        }
+        let may_use = |h: &[(usize, usize, u32)], i: usize, r: usize| {
+            let o = owner_after(h, i);
+            // its owner's last word on lending, since it became its owner's
+            let since = (0..=h.len()).rev().take_while(|k| owner_after(&h[..*k], i) == o).last().unwrap_or(0);
+            let passed = (since..h.len()).rev().find(|k| h[*k].1 == i && Some(h[*k].0) == o && h[*k].2 >= 2 && h[*k].2 <= 6).map(|k| h[k]);
+            o.is_none() || o == Some(r) || passed.is_some_and(|(w, _, what)| matches!(what, 4 | 5) && (w + 1 + (what as usize % 2)) % 3 == r)
+        };
+        let mut due = [[0i32; 3]; 3];
+        for (k, &(who, i, what)) in h.iter().enumerate() {
+            if what == 0 && !may_use(&h[..k], i, who) {
+                if let Some(o) = owner_after(&h[..k], i) {
+                    due[who][o] += 1;
+                }
+            }
+        }
+        for i in 0..2 {
+            let told = (0..3).map(|r| whose[i].is_none() || whose[i] == Some(r) || lent[i] == Some(r)).collect::<Vec<_>>();
+            if whose[i] != owner_after(&h, i) || (0..3).any(|r| told[r] != may_use(&h, i, r)) {
+                return fail("whose it is, or who may use it", (h, whose, lent));
+            }
+        }
+        if owes != due {
+            return fail("what is owed", (h, owes, due));
+        }
+    }
+    counts(format!("wrongs {}, after a loan was called back {}, force that is right {}, that isn't {}", seen[0], seen[1], seen[2], seen[3]), "wrongs 154680, after a loan was called back 19380, force that is right 12708, that isn't 2641500")?;
+    Ok(cases)
+}

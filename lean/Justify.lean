@@ -25034,3 +25034,16 @@ theorem leave_as_far {T : Type} (owner byLeave given bars : T → Prop) (rule : 
   fun h => stops t b (rule t h).2
 
 end AE.AskedBefore
+
+namespace AE.OldAndNew
+
+/-- **Where a thing has one owner at most, R5 does the work of R21 for whatever somebody has**: nobody comes to have it by an act of its own while another has it, since that one would lose it by another's act. -/
+theorem r5_covers {R : Type} (before after : Option R) (actor o x : R) (had : before = some o) (has : after = some x) (other : x ≠ o)
+    (r5 : ∀ r, before = some r → after ≠ some r → actor = r) : actor = o :=
+  r5 o had (by rw [has]; intro h; exact other (Option.some.inj h))
+
+/-- **What nobody has is where R21 stands alone**: to take it costs nobody a title, whatever the taking was, so R5 says nothing of it. -/
+theorem r21_alone {R : Type} (after : Option R) (actor : R) : ∀ r, (none : Option R) = some r → after ≠ some r → actor = r :=
+  fun _ h => nomatch h
+
+end AE.OldAndNew
