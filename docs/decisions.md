@@ -1,7 +1,7 @@
 # Decisions to look at again
 
 From 27 December 2026 Claude may adopt what it strongly recommends, so that more edge cases are found sooner (the author). Each such choice is listed here, is a commit of its own, and has a test that pins what it says.
-The author has confirmed one of them, #402, and decided another, #405 (2). What the author decided is marked in the ledger instead (`grep "decision of the author" docs/premises.md`).
+The author has confirmed two of them, #402 and #406 (4), and decided another, #405 (2). What the author decided is marked in the ledger instead (`grep "decision of the author" docs/premises.md`).
 
 To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and see which tests fail; they show what was built on it. A decision that is reversed stays in this list, with what showed that it was wrong. Before an exception is made, the questions in [exceptions.md](exceptions.md) are asked. What each rival would change, and what goes with it, is in [variants.md](variants.md).
 
@@ -46,7 +46,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #402 | *Confirmed by the author, 28 December 2026.* Being heard (R33) is read as #154 reads R18: no act of another's ends the way to object that one has, and nobody has to provide one. *Where every rule leaves somebody without, who that is follows from what each had a part in (#406)* | a rule leaves everybody a way, provided if need be: a community that keeps a room open (R18′) | somebody that nobody ever wronged, and that has nowhere to speak from |
 | #405 (4) | Whoever takes up a claim that was left to nobody has the rounds that it collected, and no more; what it hands back to the killer is still owed | it has the whole claim once it says so (#399 as first written) | somebody that went to great trouble to find the killer, and has the second round snatched away |
 | #405 (2) | *Decided by the author, 28 December 2026.* Where something is seen that only may have ended the use, the care goes on | it ends there, since it isn't lost in every course (#115) | a ship on which nearly all were lost, and a killer that pays for one of the few |
-| #406 (4) | Where one of two has to go without for good and neither did wrong, it isn't the one that the other let in or lent to, nor one that would be left worse off for having come; otherwise the thing is its owner's. Read as a case of "nobody answers for what it had no part in" (R31) | the thing is its owner's in every case, which the first sentence of the small model lets stand; or whoever has it in hand keeps it | a borrower whose time was up and that had been told so, with a lender that is silent without its part |
+| #406 (4) | *Confirmed by the author, 28 December 2026.* Where one of two has to go without for good and neither did wrong, it isn't the one that the other let in or lent to, nor one that would be left worse off for having come; otherwise the thing is its owner's. Read as a case of "nobody answers for what it had no part in" (R31) | the thing is its owner's in every case, which the first sentence of the small model lets stand; or whoever has it in hand keeps it | a borrower whose time was up and that had been told so, with a lender that is silent without its part |
 
 ## The rows by the rule they are cases of
 
@@ -69,6 +69,6 @@ After two reviews of 28 December 2026. **To go through the decisions, start here
 - *Reversed:* #355.
 - *How a premise is read, confirmed by the author:* #402. Nobody's way to object is ended by another, and none is provided, as #154 has it for places.
 
-- *The four questions of the small model:* #406. Three answers are about what to print. The fourth, who goes without where one of two has to, follows from what one answers for (R31) and from R21.
+- *The four questions of the small model:* #406. Three answers are about what to print. The fourth, who goes without where one of two has to, follows from what one answers for (R31) and from R21, *and is confirmed by the author.*
 
-**So nothing is left to decide by itself,** and two readings are left to look at, #405 (4) and #406 (4), in place of forty rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).
+**So nothing is left to decide by itself,** and one reading is left to look at, #405 (4), in place of forty rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

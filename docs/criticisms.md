@@ -767,7 +767,7 @@ in its standards form. R16 was described as needing no further premise until R17
 specialist, and the drafting and much of the internal criticism, this page included, were done with AI models, which can share blind
 spots and can be too agreeable.
 
-*Since 27 December 2026 this weighs more.* The author lets Claude adopt what it recommends, to be reviewed later. The author has confirmed one of those choices (#402), decided another (#405) and reversed a third (#355). The others wait. Many verdicts on deals, debts and neglect rest on them.
+*Since 27 December 2026 this weighs more.* The author lets Claude adopt what it recommends, to be reviewed later. The author has confirmed two of those choices (#402, #406), decided another (#405) and reversed a third (#355). The others wait. Many verdicts on deals, debts and neglect rest on them.
 
 **The best reply.** Everything is public and rerunnable, rivals are searched exhaustively within bounds, and corrections are recorded. Each choice that Claude adopted is a row in [decisions.md](decisions.md), with its rival and what would tell against it, and is a commit that can be taken back. That
 makes the work checkable. It doesn't make it checked.

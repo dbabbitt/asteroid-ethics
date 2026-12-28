@@ -87,4 +87,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #393 | #394, #395 | kept up |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
-| #402 | #406 | not named there; P1 has the clause that it amends, and is left as it is until the author has looked at it |
+| #402 | #406 | *corrected:* who goes without, in P1 |
+| #403 | #406 | *corrected:* who goes without, in P1 |

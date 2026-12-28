@@ -28,9 +28,11 @@ argument from presuppositions therefore needs a step from the slave's case to th
 Whoever says that a rule is *right*, and not only that it suits it, makes a claim, and a claim is open to criticism. That much discourse ethics shares. What does it take to be open? Not that every criticism is met, nor that
 somebody may criticise, but that whoever may have one can put it:
 
-> (P1) a claim that a rule is right is open only if the rule itself keeps nobody who may have an objection from putting it, now, whatever others may lawfully do, unless every rule keeps somebody from it.
+> (P1) a claim that a rule is right is open only if the rule itself keeps nobody who may have an objection from putting it, now, whatever others may lawfully do, unless every rule keeps somebody from it; and then nobody is made to go without for what it had no part in.
 
 "Keeps nobody from" is meant. P1 lets nobody's act end the way to object that one has, and promises no way to whoever has lost its own by nobody's act. Read as a promise it would be against title as soon as every place is owned (`owned_leaves_none`); a community that keeps one room open has taken it so.
+
+The last clause is for two of whom only one can go on. If one did the wrong, it is that one (P4). If neither did, the thing is its owner's, but not against one that the owner let in or lent it to, nor against one that would be left worse off for having come: that one would pay for a loss it had no part in. One that would only be put back where it was pays for nothing (`who_goes_without`).
 
 The reason for P1 is that a claim that something is so relies on its errors coming to light, and a rule that lets objectors be silenced takes away the means. It is the rule that has to be tested, and it is the rule that shuts the critic up. Can't
 somebody else say it? Only where one that is heard surely has every objection that the others have (`one_for_all`). Others can't rule out that somebody has one of its own: what was done to it, what it saw, whether it agrees. Then all objections come out,

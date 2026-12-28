@@ -264,7 +264,7 @@ results proved in Lean, written a second time and tested over small cases
   the choices against one another                  #400        holds in all 2834352 cases
   where the five rules come from                   #401        holds in all 4156 cases
   the small model against itself                   #402        holds in all 21978 cases
-  the wording of P1 to P5                          #403        holds in all 1084 cases
+  the wording of P1 to P5                          #403        holds in all 1626 cases
   the papers' sentences on force                   #404        holds in all 12614 cases
   the last three choices                           #405        holds in all 201 cases
   the questions of the small model                 #406        holds in all 7326 cases

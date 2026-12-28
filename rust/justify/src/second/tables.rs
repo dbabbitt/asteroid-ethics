@@ -8115,8 +8115,8 @@ pub(super) fn core_joined() -> Check {
     Ok(cases)
 }
 
-/// What P1 to P4 of the papers say of a thing (#403), as they were printed or as mended; P5 is no sentence on a case, and is asked of pairs of cases.
-fn papers_on_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+/// What P1 to P4 of the papers say of a thing (#403), as they were printed or as mended, and with who goes without where somebody has to (`parts`, #406); P5 is no sentence on a case, and is asked of pairs of cases.
+fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32, bool)> {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let own = whose == 2;
     let takes = act > 0;
@@ -8124,7 +8124,8 @@ fn papers_on_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     // P1: no hand ends a hearing. Printed without the clause that it yields where somebody goes without whatever is done, which the text adds later
     let hand = takes && (kind == 2 || (last && (kind == 1 || (whose == 1 && how == 1))));
     let yields = want && (own || (act == 2 && whose == 3) || (debt == 2 && kind == 0));
-    let first = hand && !(mended && yields);
+    let spared = parts && (how == 4 || (kind == 2 && how == 3 && last)); // lent to it, or it gave up its own for this in good faith
+    let first = hand && !(mended && yields && !spared);
     if first {
         says.push((1, false));
     }
@@ -8168,7 +8169,7 @@ pub(super) fn papers_wording() -> Check {
     let mut found = vec![];
     let mut answer = [[0u32; 3]; 2]; // P3′ against the table: open though the table shuts it, shut though the table opens it, by P1, by a debt, otherwise
     let mut measure = [0u32; 3]; // two cases that differ in want alone and get two verdicts: where P1 speaks, where something is owed, otherwise
-    for mended in [false, true] {
+    for (mended, parts) in [(false, false), (true, false), (true, true)] {
         let mut clashes = BTreeMap::new();
         let [mut clash, mut silent, mut against] = [0u32; 3];
         let mut odd = vec![];
@@ -8182,7 +8183,7 @@ pub(super) fn papers_wording() -> Check {
                 }
                 cases += 1;
                 let table = may_have(&t);
-                let says = papers_on_things(&t, mended);
+                let says = papers_on_things(&t, mended, parts);
                 if pull_apart(&says, &mut clashes) {
                     clash += 1;
                 } else if says.is_empty() {
@@ -8210,7 +8211,7 @@ pub(super) fn papers_wording() -> Check {
         odd.dedup();
         found.push((clash, silent, against, clashes, odd));
     }
-    counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 6, {}, [((3, true), 2, 3, 2, 1, 0), ((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0), ((4, true), 3, 3, 2, 2, 0)])]; one answer [[26, 0, 0], [0, 62, 0]]; one measure [14, 0, 0]")?;
+    counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 6, {}, [((3, true), 2, 3, 2, 1, 0), ((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0), ((4, true), 3, 3, 2, 2, 0)]), (0, 32, 0, {}, [])]; one answer [[26, 0, 0], [0, 62, 0]]; one measure [14, 0, 0]")?;
     Ok(cases)
 }
 
