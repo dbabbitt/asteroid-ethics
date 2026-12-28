@@ -16,7 +16,7 @@ Facts first, which hardly anybody disputes: one argues with one's body and from 
 
 **The body**
 
-> **1. Being heard** (R33, R18). A claim that a rule is right is open only if by that rule no act of another's ends the way to object that one has. Whoever attacks has such a way, to stop. And nobody is made unable to object for good; unless every rule leaves somebody so.
+> **1. Being heard** (R33, R18). A claim that a rule is right is open only if by that rule no act of another's ends the way to object that one has. Whoever attacks has such a way, to stop. And nobody is made unable to object for good; unless every rule leaves somebody so. *Who that is, the sentences on wrongs (5) and on parts (8) say.*
 
 It speaks of what others *do*. It promises nobody a place, or bread, or air. And it goes first: what follows on goods holds only within it.
 
@@ -36,24 +36,26 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 > **7. What others can tell** (R25). What is permitted turns only on what others can tell.
 >
-> **8. Acts, not circumstances** (R31). Nobody answers for what it had no part in: not by an act, nor by its word, nor by a thing it keeps.
+> **8. Acts, not circumstances** (R31). Nobody answers for what it had no part in: not by an act, nor by its word, nor by a thing it keeps. *So where one of two has to go without for good, it isn't one that the other let in or lent to, nor one that would be left worse off for having come, by no wrong of its own* (#406).
 >
 > **9. No blame for what can't be done** (R20). A rule is at fault for leaving somebody out only if some other rule would serve that one *and* all whom this one serves. Numbers aren't weighed.
 
 **Force**
 
-> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167).
+> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
 >
 > **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer.
 
 These are thirteen premises in the ledger, as the first and the third are two there. The third is needed as a *premise* only where somebody surely has more than it could ever use. For the rest it follows from the first two (#393), if want is told as it would be without the thing (#391).
+
+**One thing more is supposed all along:** *what tells against an act is a loss to somebody who can object.* That a stone is blue tells nobody anything. So what nobody has is open to whoever comes (`open_if_nobody_loses`), and that doesn't follow from the eleven: a rule by which nobody may ever use some thing keeps all that title is had from, except that it isn't open at the outset (`shut_meets_the_rest`, #406).
 
 ## 3. The body and goods
 
 | | What follows | Theorem | Result |
 |---|---|---|---|
 | a | **Each body is its robot's**, all of it: one can object without a second kidney, but nobody can take it without using the body it is in | `every_body`, `no_part_alone` | #193, #206 |
-| b | **First use gives title.** What nobody has is open to whoever comes, and what somebody rightly began to use is its own until it lets go | `title_from_grounds` | #283 |
+| b | **First use gives title.** What nobody has is open to whoever comes (as said below section 2), and what somebody rightly began to use is its own until it lets go | `title_from_grounds` | #283 |
 | c | Want that was there before the first use changes nothing, unless one can name what tells against beginning and not against going on | `from_going_on`, `names_the_moment` | #283 |
 | d | **No tribute and no forced service.** That somebody didn't pay or didn't serve is no act that force could stop | `no_tribute` | #197 |
 | e | What tells against a taking tells against the keeping, for as long as the thing is kept | `keeping_like_taking` | #392 |
@@ -74,7 +76,7 @@ One table says what may be done to whom, and six questions come to the same in e
 | d | Nobody uninvolved is left worse off | `must_be_sure` | #174 |
 | e | Whoever is a danger by no wrong of its own may be held and not killed | `blameless_only` | #163 |
 | f | Whoever comes late to a fight may kill neither, and may hold both until it can ask | `late_may_kill_none`, `both_alike` | #346 |
-| g | Nobody is put out of a place to die, unless somebody else couldn't be heard if it stayed | `put_out_heard` | #341 |
+| g | Nobody is put out of a place to die, unless somebody else couldn't be heard if it stayed; and whoever was let in, or is worse off for having come by no wrong of its own, not even then | `put_out_heard` | #341 |
 
 ## 5. What is owed
 
@@ -94,7 +96,7 @@ Whoever takes these premises takes these as well. We have looked for them, and s
 
 1. **Somebody may starve beside a full store**, and its owner has wronged nobody (`put_back`, #237).
 2. **A castaway has no place of its own.** It may use an empty one and isn't put out of it to die. But its owner may stop the air it supplies (`stop_giving`, #349).
-3. **One that surely never will argue is a good**, a human no less than an animal. Doubt protects it, and certainty doesn't (#145, which rests on a premise of its own and is told in criticism 9).
+3. **One that surely never will argue is a good**, a human no less than an animal. Doubt protects it, and certainty doesn't (#145). *It rests on what (3b) rests on:* that nothing tells against an act but a loss to somebody who can object. Whoever protects such a being for its own sake, since it feels, say, refuses that. That is consistent, and leaves title and all the rest as they are (#334); it has to say which marks count, and nothing here chooses one.
 4. **A guardian may kill somebody that only wants to live**, where that one would kill a blameless danger to save itself (`one_goes`, #398).
 5. **The life of whoever is killed has no price.** The care is owed, and pain that nothing would have relieved isn't answered (`no_price`, #119).
 6. **Whoever defends itself where nobody sees it**, and can show nothing, answers as if it had attacked (#372).
@@ -133,13 +135,15 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 
 Every theorem named here is proved in `lean/Justify.lean`, for any number of robots and any length of time where it says so. The tables are run through by `ae justify second`. The two don't show that the premises are true, nor that the words in section 2 mean what the formulas say. That is for a reader to judge, and the ledger names for each result what it rests on and where it stops.
 
-*How the sentences fare in the tables (#402).* Of 7326 cases on robots and goods they give the table's answer in 7228, and never two answers. In the other 98 somebody would die or be silenced by what is asked, mostly in another's room, and isn't an attacker who could stop. There the tables have decisions of the author's: whoever was let in isn't put out to die, not even for its host's life (#157), and whoever has a voice in good faith keeps it (#345). A small model has to add them or leave these cases open.
+*How the sentences fare in the tables (#402).* Of 7326 cases on robots and goods they give the table's answer in all, and never two answers. *Until #406 it was 7228.* In the other 98 somebody dies or is silenced whichever way it goes, or for another's lesser loss. In 92 of them the sentences seemed to say nothing, and in 6 they said the opposite of the table. The sentences were enough, and we hadn't applied them: 48 cases are a life against something less (10), 32 a life against a life where one did the wrong (5), and 18 are between two that did none (8). *What this doesn't show:* that the sentences were read so before the answers were known. They weren't. The author had decided these cases first (#157, #345).
 
 *Three results lean on a word more than these.* Killing a blameless danger (cost 4) was asked in the frame of a premise on what an attacker can object to (R7), and whose certainty counts (cost 6) in that of R38. And that being put out doesn't end a use (#394) takes the first half of R13, that a claim stays open. They are named here because leaving them out would hide a cost.
 
-## 9. Open for the author
+## 9. Four questions, and how they were answered
 
-1. Is the third premise to be stated whole, as here, or only for what can surely be spared, with the rest as a theorem? *Recommended: whole.* It is one sentence that way, and section 7 says where it is really needed.
-2. Is cost 3 to stay, although the premise it rests on (R30) isn't among these? *Recommended: yes.* A reader will ask, and silence would look like an evasion.
-3. Do deals belong here at all? Only (g) of section 5 speaks of them, and most of the rest needs R10.
-4. Are the 98 cases to be decided here, with one sentence more: *whoever was let in, or has a thing in good faith, isn't made to die for its owner*? *Recommended: leave them open, and say so.* It would be a premise for a few cases, and nothing else in this model needs it.
+*Answered by Claude on 28 December 2026 (#406), for the author to review.*
+
+1. **Is the third premise to be stated whole, or only for what can surely be spared?** *Whole.* The narrow form isn't less. It has to say in addition how want is told (#391) and what can surely be spared. Section 2 says where the premise is really needed, and section 7 what stands without it.
+2. **Is cost 3 to stay, though the premise it rests on (R30) isn't among these?** *Yes, and it has the same ground as first use.* Both need that nothing tells against an act but a loss to somebody who can object. The draft used that for goods and didn't say so. Now section 2 does.
+3. **Do deals belong here?** *Only (g) of section 5.* Sentences 6 and 8 speak of handing over and of one's word, so a reader has to be told what a word covers, and (g) uses no other premise. What a threat does to a word needs R10 and stays out.
+4. **Are the 98 cases to be decided by one sentence more?** *No sentence is needed.* The one that was proposed was also wrong: "whoever has a thing in good faith isn't made to die for its owner" would let somebody keep a place that it came into without leave, where its owner has none, though it would only be put back where it was before. The table says otherwise (#341).

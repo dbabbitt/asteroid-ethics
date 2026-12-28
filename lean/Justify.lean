@@ -25554,3 +25554,28 @@ theorem passed_over {R : Type} (may : R → Prop) (a b : R) (ne : a ≠ b) (tell
   · exact tells c a (.inl rfl) (fun e => h e.symm)
 
 end AE.LastThree
+
+namespace AE.CoreQuestions
+
+/-- **Shut from the outset**: the rule that nobody may ever use a thing meets every condition of `title_from_grounds` but the first, that the thing is open at the outset. So that one has to be said. -/
+theorem shut_meets_the_rest {R C G : Type} (g : G) : ∃ (L : AE.Begun.Law R C) (against : List (AE.Begun.E R C) → R → G → Prop) (ok : (G → Prop) → Prop),
+    AE.Begun.Finishes L ∧ AE.Begun.Blind L ∧ (∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y) ∧
+    (∀ A h l x, L A h x → AE.Begun.E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((AE.LetFinish.rest l).map .happens ++ h) y) ∧
+    (∀ A h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y) ∧ (∀ A h x, L A h x ↔ ok (against h x)) ∧
+    (∀ h x c k, against (.happens c :: h) x k ↔ against (.happens c :: .use x :: h) x k) ∧ ∀ A h x, ¬ L A h x :=
+  ⟨fun _ _ _ => False, fun _ _ _ => True, fun s => ¬ s g, fun _ _ _ _ m => m.elim, fun _ _ _ _ => Iff.rfl, fun _ _ _ _ _ => Iff.rfl, fun _ _ _ _ m => m.elim,
+    fun _ _ _ m y => m y, fun _ _ _ => ⟨False.elim, fun n => n trivial⟩, fun _ _ _ _ => Iff.rfl, fun _ _ _ m => m⟩
+
+/-- **Open at the outset**, if whatever is forbidden has something that tells against it, and nothing tells against an act but a loss to somebody that can object. It is the same step for a stone and for a body with which nobody ever will argue. -/
+theorem open_if_nobody_loses {X G R : Type} (forbids : X → Prop) (against : X → G → Prop) (can : R → Prop) (loses : R → X → G → Prop) (answered : ∀ x, forbids x → ∃ g, against x g)
+    (losses_only : ∀ x g, against x g → ∃ r, can r ∧ loses r x g) (x : X) (nobody : ∀ r g, can r → ¬ loses r x g) : ¬ forbids x := fun f =>
+  let ⟨g, a⟩ := answered x f
+  let ⟨r, c, l⟩ := losses_only x g a
+  nobody r g c l
+
+/-- **Somebody goes without whatever is done.** That being heard yields there leaves open who it is: every rule meets it. If nobody bears that which had no part in it (`spared`), and else the thing is its owner's, one rule is left. -/
+theorem who_goes_without {H : Type} (spared : H → Prop) (lacks : Prop) (l : lacks) : (∀ takes : H → Prop, ∀ h, takes h → lacks) ∧
+    ∀ takes : H → Prop, (∀ h, spared h → ¬ takes h) → (∀ h, lacks → ¬ spared h → takes h) → ∀ h, takes h ↔ ¬ spared h :=
+  ⟨fun _ _ _ => l, fun _ no yes h => ⟨fun m s => no h s m, yes h l⟩⟩
+
+end AE.CoreQuestions

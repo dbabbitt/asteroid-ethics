@@ -7921,8 +7921,8 @@ pub(super) fn five_rules() -> Check {
     Ok(cases)
 }
 
-/// What the eleven sentences of docs/core.md say of a thing (#402), each by its number there. As worded in its first draft, or as mended.
-pub(super) fn core_of_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+/// What the eleven sentences of docs/core.md say of a thing (#402), each by its number there. As worded in its first draft, or as mended. `parts`: where somebody goes without whatever is done, nobody bears that which had no part in it (#406, the eighth sentence): not whoever had the thing by its owner's leave, nor whoever gave up its own for it in good faith.
+pub(super) fn core_of_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32, bool)> {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let takes = act > 0;
     let own = whose == 2;
@@ -7931,7 +7931,8 @@ pub(super) fn core_of_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     // 1: being heard. A hand on a place, a voice, or one's own bread ends it; whoever is told to leave another's bread is left as it would be without
     let hand = kind == 2 || (last && (kind == 1 || (whose == 1 && how == 1) || !mended));
     let body = mended && kind == 2 && whose == 1; // its own voice is its body, and answers for nothing
-    let first = takes && hand && (body || !(want && (mine || !mended)));
+    let spared = parts && (how == 4 || (kind == 2 && how == 3 && last));
+    let first = takes && hand && (body || !(want && (mine || !mended) && !spared));
     if first {
         says.push((1, false));
     }
@@ -7978,14 +7979,16 @@ pub(super) fn core_of_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
 }
 
 /// And of conduct towards a robot, or a thing that is a danger or that somebody else has. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167).
-pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool) -> Vec<(u32, bool)> {
+pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool, parts: bool) -> Vec<(u32, bool)> {
     let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
     let (robot, danger, at) = (on == 0, why == 0, why == 1);
     let own = doing == 0 || (danger && doing == 2);
     let takes = [0, 3, 2, 3][force as usize];
     let mut says = vec![];
     // 1: nobody's hand ends a hearing, unless somebody goes without whatever is done
-    let ends = robot && (force == 3 || (at && dies && told_to_go)) && stake < 3;
+    // by #406 also where a life is at stake, if whoever is at the thing had no part in that by a wrong; and whoever is told to leave off, and dies of it, is ended by that unless it is left as it would have been without its act
+    let lost = at && dies && (worse > 0 || doing == 1);
+    let ends = robot && (force == 3 || (at && dies && told_to_go)) && stake < 3 || parts && robot && lost && (stake < 3 || !own);
     if mended && ends {
         says.push((1, false));
     }
@@ -8024,7 +8027,7 @@ pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool) -> Vec<(u32,
         if !own && force > 0 {
             says.push((5, false));
         }
-        if is < 2 && least && (own || force == 0) && !(dies && (worse > 0 || doing == 1)) && !(kinds && takes > stake) && !(mended && ends) {
+        if is < 2 && least && (own || force == 0) && (!lost || parts) && !(kinds && takes > stake) && !(mended && ends) {
             says.push((3, true));
         }
     }
@@ -8089,7 +8092,7 @@ pub(super) fn core_joined() -> Check {
                 let t = Thing { whose, how, kind, act, debt, last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
                 if thing_fits(&t) {
                     cases += 1;
-                    look(0, core_of_things(&t, mended), may_have(&t));
+                    look(0, core_of_things(&t, mended, false), may_have(&t));
                 }
             }
         }
@@ -8101,7 +8104,7 @@ pub(super) fn core_joined() -> Check {
                     let f = Facts { on, guards: false, why, is, doing, stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse, told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force };
                     if fits(&f) {
                         cases += 1;
-                        look(1, core_of_conduct(&f, mended, kinds), one_rule(&f));
+                        look(1, core_of_conduct(&f, mended, kinds, false), one_rule(&f));
                     }
                 }
             }
@@ -8361,5 +8364,49 @@ pub(super) fn last_three() -> Check {
         }
     }
     counts(format!("against older results {denies:?}, apart {apart}; let off {let_off:?}; berths {berths:?}"), "against older results [[5, 0, 0], [5, 0, 0], [5, 0, 0]], apart 12; let off [[4, 0, 0, 4], [0, 0, 0, 4], [4, 0, 0, 0], [0, 0, 0, 0]]; berths [56, 52]")?;
+    Ok(cases)
+}
+
+/// The cases that the small model left to the tables (#406): what they are about, and what becomes of them if nobody has to bear what it had no part in.
+pub(super) fn core_questions() -> Check {
+    let mut cases = 0u64;
+    let mut left = std::collections::BTreeMap::new();
+    // clashes, silent, against the table, with the clause as it was and as it is now
+    let mut found = [[0u32; 3]; 2];
+    let mut look = |what: &'static str, worded: Vec<(u32, bool)>, now: Vec<(u32, bool)>, table: bool| {
+        for (k, says) in [worded, now].iter().enumerate() {
+            let sort = if says.iter().any(|s| s.1 != says[0].1) { 0 } else if says.is_empty() { 1 } else if says[0].1 != table { 2 } else { continue };
+            found[k][sort] += 1;
+            if k == 0 {
+                left.entry((what, ["clash", "silent", "against"][sort])).or_insert([0u32; 2])[usize::from(table)] += 1;
+            }
+        }
+    };
+    for i in 0..5 * 6 * 3 * 3 * 3u32 {
+        let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 3) as u8, (i / 270) as u8);
+        for b in 0..32u8 {
+            let bit = |k: u8| b >> k & 1 == 1;
+            let t = Thing { whose, how, kind, act, debt, last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
+            if thing_fits(&t) {
+                cases += 1;
+                look("a place or a voice", core_of_things(&t, true, false), core_of_things(&t, true, true), may_have(&t));
+            }
+        }
+    }
+    for on in [0u8, 2] {
+        for i in 0..3 * 4 * 3 * 3 * 3 * 4u32 {
+            let (why, is, doing, s, worse, force) = ((i % 3) as u8, (i / 3 % 4) as u8, (i / 12 % 3) as u8, i / 36 % 3, (i / 108 % 3) as u8, (i / 324) as u8);
+            for b in 0..64u8 {
+                let bit = |k: u8| b >> k & 1 == 1;
+                let f = Facts { on, guards: false, why, is, doing, stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse, told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force };
+                if fits(&f) {
+                    cases += 1;
+                    let what = if f.stake < 3 { "a life for less" } else if doing == 0 { "a life for a life, by its own wrong" } else { "a life for a life, by no wrong" };
+                    look(what, core_of_conduct(&f, true, true, false), core_of_conduct(&f, true, true, true), one_rule(&f));
+                }
+            }
+        }
+    }
+    counts(format!("{found:?}, {left:?}").replace('"', "'"), "[[0, 92, 6], [0, 0, 0]], {('a life for a life, by its own wrong', 'silent'): [0, 32], ('a life for a life, by no wrong', 'silent'): [12, 0], ('a life for less', 'silent'): [48, 0], ('a place or a voice', 'against'): [6, 0]}")?;
     Ok(cases)
 }
