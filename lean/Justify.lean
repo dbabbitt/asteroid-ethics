@@ -25464,3 +25464,20 @@ theorem still_free {O : Type} (denies : O → Prop) (ours rival : O) (differ : r
   fun ⟨_, h⟩ => differ (((h rival).1 b).trans ((h ours).1 a).symm)
 
 end AE.Choices
+
+namespace AE.FiveRules
+
+/-- **What was shown is the term**, and nothing else can be: let a rule on what an owner meant (`m`), showed to the other (`s`) and showed for others to see (`o`) say the same wherever what is seen is the same (`blind`), count nothing that wasn't shown (`none`) and count what was (`some_`). Then it goes by what was shown, whichever way of seeing one asks about. -/
+theorem shown_is_term (sees : Bool → Bool → Bool) (rule : Bool → Bool → Bool → Bool) (blind : ∀ m s o m' s' o', sees s o = sees s' o' → rule m s o = rule m' s' o')
+    (none : ∀ m, sees false false = false ∧ rule m false false = false) (some_ : ∀ m, sees true true = true ∧ rule m true true = true) (m s o : Bool) : rule m s o = sees s o := by
+  cases h : sees s o
+  · exact (blind m s o m false false (h.trans (none m).1.symm)).trans (none m).2
+  · exact (blind m s o m true true (h.trans (some_ m).1.symm)).trans (some_ m).2
+
+/-- **Two questions, two answers**: what is due between two goes by what the one was shown, and what may be taken by force by what others can tell as well. They part where only those two know. -/
+theorem due_isnt_taken : ∃ s o : Bool, (s = true) ∧ ¬ ((s && o) = true) := ⟨true, false, rfl, by decide⟩
+
+/-- **Nobody is made to act**: if force only ever stops an act, and to make somebody serve stops none, force makes nobody serve. -/
+theorem none_made_to_act {M : Type} (may stops serves : M → Prop) (only : ∀ m, may m → stops m) (isnt : ∀ m, serves m → ¬ stops m) (m : M) (s : serves m) : ¬ may m := fun h => isnt m s (only m h)
+
+end AE.FiveRules

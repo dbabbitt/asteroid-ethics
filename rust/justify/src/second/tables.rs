@@ -7832,3 +7832,91 @@ pub(super) fn choices_joined() -> Check {
     }
     Ok(cases)
 }
+
+/// The five rules, asked where each comes from (#401). For each rule: its cases, and what older results and premises say of each (`None` where one is silent). What is left open, does anything clash, and what is opened by giving one up?
+pub(super) fn five_rules() -> Check {
+    type Says = Vec<(&'static str, Option<u8>)>;
+    let pick = |c: bool, v: u8| c.then_some(v);
+    let mut rules: Vec<(&str, Vec<(Says, u8)>)> = vec![];
+    // 1. a doubt: is a robot stopped or a thing, did a wrong of its own make the doubt, can the stop be made good (never of a robot, #167), is what may come a loss for good. 1 it may be stopped, 0 not
+    let mut one = vec![];
+    for i in 0..16u8 {
+        let [robot, wrong, good, stake] = [0, 1, 2, 3].map(|b| i >> b & 1 == 1);
+        if robot && good {
+            continue;
+        }
+        let ours = u8::from(wrong || (!robot && good && stake));
+        one.push((vec![("R15", pick(wrong, 1)), ("#210", pick(!wrong && !good, 0)), ("#183", pick(!wrong && good && stake, 1)), ("R19", pick(!wrong && good && !stake, 0))], ours));
+    }
+    rules.push(("doubt", one));
+    // 2. what is there: 0 a place, 1 a voice, 2 bread; is it its holder's own, has the holder another, can the one it is asked for be heard without it. Somebody has title or a claim to it. 1 it goes, 0 it stays, 2 this rule is silent
+    let mut two = vec![];
+    for i in 0..24u8 {
+        let (kind, [own, other, heard]) = (i / 8, [0, 1, 2].map(|b| i >> b & 1 == 1));
+        let hand = kind < 2 || own; // whoever has another's bread is told to leave off (#341)
+        let ours = if other { 1 } else if !hand { 1 } else if heard { 0 } else { 2 };
+        two.push((vec![("R33", pick(!other && hand && heard, 0)), ("R20", pick(!other && hand && !heard, 2)), ("R31", pick(!other && !hand, 1)), ("R21", pick(other, 1))], ours));
+    }
+    rules.push(("hearing", two));
+    // 4. a debtor let a thing go: 0 as a gift, 1 at its price, 2 as a gift that came back; could the creditor have had it before; does somebody live by it now. 0 no claim, 1 the claim waits, 2 it is taken now
+    let mut four = vec![];
+    for i in 0..12u8 {
+        let (how, reach, lives) = (i / 4, i & 1 == 1, i & 2 == 2);
+        let ours = if how == 1 || !reach { 0 } else { 2 - u8::from(lives) };
+        four.push((vec![("#129", pick(how != 1 && reach && !lives, 2)), ("R33", pick(how != 1 && reach && lives, 1)), ("R30", pick(how == 1, 0)), ("R19", pick(how != 1 && !reach, 0))], ours));
+    }
+    rules.push(("claim", four));
+    // 5. what may be done: 0 stop it, 1 take of its goods, 2 make it serve; is an act of its going on that uses what is another's, did it have a part in a loss
+    let mut five = vec![];
+    for i in 0..12u8 {
+        let (what, acts, part) = (i / 4, i & 1 == 1, i & 2 == 2);
+        let ours = u8::from(match what {
+            0 => acts,
+            1 => part,
+            _ => false,
+        });
+        five.push((vec![("R21", pick(what == 0 && acts, 1)), ("R28", pick(what == 0 && !acts || what == 2, 0)), ("#124", pick(what == 1 && part, 1)), ("R31", pick(what == 1 && !part, 0))], ours));
+    }
+    rules.push(("serve", five));
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for (name, all) in &rules {
+        let grounds: Vec<&str> = all[0].0.iter().map(|g| g.0).collect();
+        let mut opened = vec![0u32; grounds.len()];
+        for (says, ours) in all {
+            cases += 1;
+            let said: Vec<u8> = says.iter().filter_map(|s| s.1).collect();
+            if said.is_empty() || said.iter().any(|v| v != ours) {
+                return fail("the older ones give the rule in every case", (name, says, ours));
+            }
+            for (o, s) in opened.iter_mut().zip(says) {
+                *o += u32::from(said.len() == 1 && s.1.is_some());
+            }
+        }
+        found.push((*name, all.len(), grounds.into_iter().zip(opened).collect::<Vec<_>>()));
+    }
+    // 3. what the owner meant, whether the other was shown it (by words or by conduct), and whether anybody else can tell that. Every rule on that: which can say what is due between the two, and which what may be taken by force?
+    let shown = [(false, false), (true, false), (true, true)];
+    let all: Vec<(bool, bool, bool, bool)> = (0..12).map(|i| (i & 1 == 1, i & 2 == 2, shown[i / 4].0, shown[i / 4].1)).collect(); // meant, in words, shown to the other, others can tell
+    let (mut due, mut taken) = (vec![], vec![]);
+    for rule in 0..1u32 << 12 {
+        cases += 1;
+        let says = |i: usize| rule >> i & 1 == 1;
+        // alike to whoever is asked: the verdict is the same (R25, and #372 for what is due)
+        let blind = |sees: &dyn Fn(usize) -> bool| (0..12).all(|i| (0..12).all(|j| sees(i) != sees(j) || says(i) == says(j)));
+        // where nothing was shown a thing passes by being handed over (R5), and what was shown for all to see counts
+        let ends = (0..12).all(|i| (all[i].2 || !says(i)) && (!all[i].3 || says(i)));
+        if ends && blind(&|i| all[i].2) {
+            due.push(rule);
+        }
+        if ends && blind(&|i| all[i].2 && all[i].3) {
+            taken.push(rule);
+        }
+    }
+    let apart = (0..12).filter(|i| due[0] >> i & 1 != taken[0] >> i & 1).count();
+    counts(format!("{found:?}; terms: {} due, {} taken, apart in {apart} of 12", due.len(), taken.len()).replace('"', "'"), "[('doubt', 12, [('R15', 6), ('#210', 4), ('#183', 1), ('R19', 1)]), ('hearing', 24, [('R33', 5), ('R20', 5), ('R31', 2), ('R21', 12)]), ('claim', 12, [('#129', 2), ('R33', 2), ('R30', 4), ('R19', 4)]), ('serve', 12, [('R21', 2), ('R28', 6), ('#124', 2), ('R31', 2)])]; terms: 1 due, 1 taken, apart in 4 of 12")?;
+    if due.len() != 1 || taken.len() != 1 || (0..12).any(|i| (due[0] >> i & 1 == 1) != all[i].2 || (taken[0] >> i & 1 == 1) != (all[i].2 && all[i].3)) {
+        return fail("one rule each on what was shown", (due, taken));
+    }
+    Ok(cases)
+}
