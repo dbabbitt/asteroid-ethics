@@ -2,7 +2,7 @@
 
 A review of the assumptions and the decisions (28 December 2026) that asks one thing: *how much of this does one have to hold?* It changes no verdict. [premises.md](premises.md) has the reasons for each premise, [roots.md](roots.md) what seven conclusions rest on, and [decisions.md](decisions.md) the choices.
 
-**The answer in short.** Seven premises give title. Thirteen carry 226 of the 402 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December one convention and two mends are left to decide.
+**The answer in short.** Seven premises give title. Thirteen carry 226 of the 403 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December one convention and two mends are left to decide.
 
 ## 1. The premises, by what they add
 

@@ -557,6 +557,17 @@ fn the_small_model_uses_only_its_premises() {
     }
 }
 
+/// Both papers print the same premises, word for word (#403).
+#[test]
+fn both_papers_print_the_same_premises() {
+    let (short, full) = (read("docs/paper-short.md"), read("docs/paper.md"));
+    let printed: Vec<&str> = short.lines().filter_map(|l| l.strip_prefix("> (P")).filter_map(|l| l.split_once(") ")).map(|l| l.1.trim_end_matches('.')).collect();
+    assert_eq!(printed.len(), 6, "P1 to P5 and P3′: {printed:?}");
+    for p in printed {
+        assert!(full.contains(p), "docs/paper.md doesn't print: {p}");
+    }
+}
+
 /// The six questions on conduct are on the page as the checker has them, where they are asked of every situation (#396).
 #[test]
 fn the_page_has_the_six_questions() {
