@@ -9,7 +9,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 |---|---|---|---|
 | #346 (3) | A helper that can't tell who began may hold both. Each has surely struck, and may be held until it is shown that it had to (#372, #400). #359 had asked for a ground, and #364 found one in #182 | it stands by, as #185 has it for whoever made no doubt | that a robot may be held against its word though it surely made no doubt |
 | #346 (6) | Found food may be eaten if it surely would be gone before its owner could have it (#359 changed what the test of #346 counts, and not this) | it is left to rot (#195, #113) | an owner that would rather have it rot, and whose word then counts |
-| #347 (4) | *A default, and no result:* among equal claims to too few berths, whoever has the ship chooses, and a community may agree on a lot | a lot; whoever came first, among equals | a ground on which one of two equals has more than a doubt |
+| #347 (4) | *It follows (#405):* among equal claims to too few berths, whoever has the ship chooses, and a community may agree on a lot | a lot; whoever came first, among equals | a ground on which one of two equals has more than a doubt |
 | #348 | The combined model follows what the debtor had to spare and gave away, and never its last, *except towards one that is in want by the debtor's own wrong (#337)*, which isn't in that model | the claim follows any gift (#132) | a debtor that lives well by giving away one last thing after another |
 | #349 | An owner may turn off what it supplies to one there without leave, and may not take away what is there | to turn off a machine is to act, and barred (#341 (3)) | one adrift that lives by the supply doesn't live long, though it may stay (criticism 2); a supply that nobody gives and nobody owns |
 | #351 | Guardian in doubt, or two that disagree: whoever has the drone in hand decides what can be undone, for good it takes both, what it needs waits for nobody | whoever took it in first decides all; a judge | a case in which to have it in hand came by a trick, and not by a wrong |
@@ -42,8 +42,10 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #387 | A change to another's thing is idle if uses of that kind were seen to go on across it, unless the owner let it be seen that its own needs more | only what this very thing was seen to bear; or the owner's word | a delicate use that looks like any other, begun a moment ago, with no time to put up a notice |
 | #392 | "Let me finish" holds against what others do, and not only against what happens. What else would end a use is asked in #393, and only a wrongdoer's refusal is left for whoever denies this (#394) | a use ends when somebody puts its user out, though that is a wrong (present possession) | a wrong so old that nobody alive had a use of the thing before it |
 | #396 | The six questions on conduct are worded so that they come to the table in every case | the table is brought to the questions as they were; or the questions stay a rough guide | a case in which the words of a question and the code beside it mean two things |
-| #399 | The care for a death is owed until its victim would surely be gone; and whoever took up a claim left to nobody can let it go, and not end it | for as long as the victim would surely have lived, which is no time at all; or a friend of the killer may forgive for good | a robot that nothing wears out, whose killer pays for ever; several that take up one claim at once |
+| #399 | The care for a death is owed until its victim would surely be gone; and whoever took up a claim left to nobody can let it go, and not end it. *The first follows from what is owed for a kept tool, the second from #152 and #397 (#405)* | for as long as the victim would surely have lived, which is no time at all; or a friend of the killer may forgive for good | a robot that nothing wears out, whose killer pays for ever; several that take up one claim at once |
 | #402 | *Confirmed by the author, 28 December 2026.* Being heard (R33) is read as #154 reads R18: no act of another's ends the way to object that one has, and nobody has to provide one | a rule leaves everybody a way, provided if need be: a community that keeps a room open (R18′) | somebody that nobody ever wronged, and that has nowhere to speak from |
+| #405 (4) | Whoever takes up a claim that was left to nobody has the rounds that it collected, and no more; what it hands back to the killer is still owed | it has the whole claim once it says so (#399 as first written) | somebody that went to great trouble to find the killer, and has the second round snatched away |
+| #405 (2) | *Left open, and #399 stands meanwhile:* where something is seen that only may have ended the use, the care goes on | it ends there, since it isn't lost in every course (#115) | a ship on which nearly all were lost, and a killer that pays for one of the few |
 
 ## The rows by the rule they are cases of
 
@@ -58,12 +60,12 @@ After two reviews of 28 December 2026. **To go through the decisions, start here
 | 5 | Nobody is made to act. A wrong is stopped, or made good from its doer's goods | #378 | #363 (4): whoever put somebody to sleep has to wake it (#208) | over the table of conduct (#385) |
 
 **Beside the rules.**
-- *A convention, and nothing can decide it:* #347 (4), which of two equals gets the last berth.
-- *Two mends of a rule that the author adopted:* #399.
+- *Follow after all (#405):* #347 (4), whoever has the ship picks among equals (R37); both mends of #399, how long the care is owed (#115) and that a friend can't let the killer off (#152, #397).
+- *How a claim is taken up, and one narrow question:* #405. One has what one collected, as one has a thing by using it. Open is what holds where something is seen that only may have ended a use.
 - *Follows from an older result (#400):* #346 (6), found food (R37); #370 (2) and (3), nobody has to guard against another's wrong, nor answers for it unless it helped it on (R21, #290); #377 (1), a killer keeps its own share and no more (R21); #377 (3), a claim to evidence counts once somebody has begun to look (#314).
 - *Follows as well:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
 - *About method or wording, or a count:* #373, #384, #396.
 - *Reversed:* #355.
 - *How a premise is read, confirmed by the author:* #402. Nobody's way to object is ended by another, and none is provided, as #154 has it for places.
 
-**So one convention and two mends are left to decide,** in place of thirty-seven rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).
+**So one narrow question is left to decide,** #405 (2), and one reading to look at, #405 (4), in place of thirty-nine rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

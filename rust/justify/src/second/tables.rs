@@ -8312,3 +8312,55 @@ pub(super) fn force_wording() -> Check {
     counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 24, (6, true): 16, (8, true): 139}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 59, (2, 0, 0): 4, (2, 0, 2): 4}, {(1, false): 2528, (2, false): 3024, (3, true): 40, (4, false): 3152, (5, false): 4024, (6, true): 24, (7, true): 2, (8, true): 258}), (6304, 0, 0, 0, {}, {}, {}, {(1, false): 2528, (2, false): 2960, (3, true): 24, (4, false): 3152, (5, false): 3192, (6, true): 8, (7, true): 6, (8, false): 6134, (8, true): 170})]; its last [2, 0]")?;
     Ok(cases)
 }
+
+/// The last three choices that were left to decide (#405), each beside what was decided before: how long the care for a death is owed, who may let the killer off, and who picks among equals.
+pub(super) fn last_three() -> Check {
+    let mut cases = 0u64;
+    // a tool that is withheld (0), what a blow took from one that lives on (1), or from one that it killed (2). Something is seen later that would have ended the use anyway, surely or perhaps, in some round, or nothing is
+    let mut denies = [[0u32; 3]; 3];
+    let mut apart = 0u32;
+    const ROUNDS: u32 = 5;
+    for what in 0..3usize {
+        for (seen, sure) in std::iter::once((None, false)).chain((1..ROUNDS).flat_map(|e| [(Some(e), true), (Some(e), false)])) {
+            // as long as it surely would have lasted: anything may end at once; until it would surely be gone; until something seen may have ended it
+            let owed = [0, seen.filter(|_| sure).unwrap_or(ROUNDS), seen.unwrap_or(ROUNDS)];
+            let older = match (seen, sure) {
+                (None, _) => Some(ROUNDS), // each round of use (#115), of care (#119, #178)
+                (e, true) => e,            // no more than what is lost in every course (#115)
+                _ => None,
+            };
+            for (rule, o) in owed.iter().enumerate() {
+                cases += 1;
+                denies[what][rule] += u32::from(older.is_some_and(|w| w != *o));
+            }
+            apart += u32::from(owed[1] != owed[2]);
+        }
+    }
+    // the claim was left to nobody, for four rounds of care. A friend of the killer sits on it (0), says that it forgives (1), collects some rounds and keeps them (2), or hands them back (3); a stranger would collect whatever is open. Does the killer get off for less than if it had only maimed?
+    let mut let_off = [[0u32; 4]; 4];
+    for (rule, by_rule) in let_off.iter_mut().enumerate() {
+        let (by_word, handed_back_counts) = (rule & 1 == 0, rule & 2 == 0); // one has a claim by saying so, or what one collected; what is handed back is the killer's, or is still owed
+        for (friend, f) in by_rule.iter_mut().enumerate() {
+            for some in 1..5u32 {
+                cases += 1;
+                let (its, back) = if friend < 2 { (0, 0) } else { (some, if friend == 3 { some } else { 0 }) };
+                let shut = if friend == 0 && by_word { some } else { 0 }; // rounds it said were its own, and leaves lying
+                let pays = 4 - shut - its + (its - back) + if handed_back_counts { 0 } else { back };
+                *f += u32::from(pays < 4);
+            }
+        }
+    }
+    // some claims that nobody can tell apart, and as many berths or fewer: every way to fill them. Does anybody that is left out have something to say against it that couldn't be said of every other way?
+    let mut berths = [0u32; 3];
+    for (n, room) in (2..6u32).flat_map(|n| (1..=n).map(move |r| (n, r))) {
+        let ways: Vec<u32> = (0..1u32 << n).filter(|w| w.count_ones() == room).collect();
+        for w in &ways {
+            cases += 1;
+            berths[0] += 1;
+            berths[1] += u32::from(w.count_ones() < n); // "you passed me over"
+            berths[2] += u32::from(w.count_ones() < n && ways.iter().any(|v| v.count_ones() == n)); // a way of which nobody could say it
+        }
+    }
+    counts(format!("against older results {denies:?}, apart {apart}; let off {let_off:?}; berths {berths:?}"), "against older results [[5, 0, 0], [5, 0, 0], [5, 0, 0]], apart 12; let off [[4, 0, 0, 4], [0, 0, 0, 4], [4, 0, 0, 0], [0, 0, 0, 0]]; berths [56, 52, 0]")?;
+    Ok(cases)
+}

@@ -399,6 +399,7 @@ on its own line.
 | The small model against itself (#402) | R5, R15, R17, R18, R19, R20, R21, R23, R25, R28, R31, R33, R37 |
 | The wording of P1 to P5 (#403) | R5, R17, R19, R21, R23, R25, R33, R35, R37, R39 |
 | The papers' sentences on force (#404) | R15, R18, R20, R21, R25, R28, R33 |
+| The last three choices (#405) | R5, R7, R7″, R21, R25, R31, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -833,6 +834,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #402 | result | The small model against itself |
 | #403 | result | The wording of P1 to P5 |
 | #404 | result | The papers' sentences on force |
+| #405 | result | The last three choices |
 
 ## The dependencies
 
@@ -1216,6 +1218,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #402 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R23 + R25 + R28 + R31 + R33 + R37 | `owned_leaves_none`, `answers_everywhere`, `could_have_stopped` |
 | #403 | used by | R5 + R17 + R19 + R21 + R23 + R25 + R33 + R35 + R37 + R39 | `no_gain_is_enough`, `stops_is_enough`, `printed_owes_nothing` |
 | #404 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R33 | `sure_and_stop_clash`, `told_apart` |
+| #405 | used by | R5 + R7 + R7″ + R21 + R25 + R31 + R37 | `tool_and_care`, `only_what_is_collected`, `passed_over` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

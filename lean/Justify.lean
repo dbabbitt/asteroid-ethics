@@ -25532,3 +25532,25 @@ theorem told_apart (robot sure costly undone : A → Prop) : ∃ may : A → Pro
   ⟨fun a => ¬ robot a, fun _ r m => absurd r m, fun _ n _ _ => n⟩
 
 end AE.ForceWording
+
+namespace AE.LastThree
+
+/-- **A tool and a life, by one measure**: where the one may have ended by the same times as the other, whatever measure goes by that owes the same for both; so if the use of a stolen tool is owed for at all, though it might have broken at once, what is owed isn't "as long as it surely would have lasted". -/
+theorem tool_and_care (owed : (Nat → Prop) → Nat) (tool life : Nat → Prop) (alike : ∀ d, tool d ↔ life d) (at_once : tool 0) (use_is_owed : 0 < owed tool) :
+    owed life = owed tool ∧ ¬ ∀ d, life d → owed life ≤ d := by
+  have e : tool = life := funext fun d => propext (alike d)
+  subst e
+  exact ⟨rfl, fun h => absurd (h 0 at_once) (Nat.not_le.2 use_is_owed)⟩
+
+/-- **Who takes up a claim by collecting has what it collected**: a round that nobody collected is open to everybody but the killer, whatever anybody said about it. -/
+theorem only_what_is_collected {R : Type} (collected has may : R → Nat → Prop) (killer : R) (by_use : ∀ r n, has r n ↔ collected r n) (free : ∀ r n, r ≠ killer → (∀ q, ¬ has q n) → may r n)
+    (n : Nat) (nobody : ∀ q, ¬ collected q n) (r : R) (o : r ≠ killer) : may r n :=
+  free r n o fun q h => nobody q ((by_use q n).1 h)
+
+/-- **"You passed me over" shuts every berth**: of two with like claims to one berth, one is passed over whoever gets it; if that told against the choice, no choice would be left. -/
+theorem passed_over {R : Type} (may : R → Prop) (a b : R) (ne : a ≠ b) (tells : ∀ c o, (o = a ∨ o = b) → o ≠ c → ¬ may c) (c : R) : ¬ may c := by
+  by_cases h : c = a
+  · exact tells c b (.inr rfl) (fun e => ne (h.symm.trans e.symm))
+  · exact tells c a (.inl rfl) (fun e => h e.symm)
+
+end AE.LastThree
