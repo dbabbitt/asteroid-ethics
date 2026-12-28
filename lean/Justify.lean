@@ -25226,3 +25226,15 @@ theorem kind_includes {U C : Type} (seen : U → C → Prop) (kind : U → Prop)
   ⟨u, h, s⟩
 
 end AE.IdleChange
+
+namespace AE.WhatEachSettles
+
+/-- **A premise that only asks for equal treatment settles no verdict by itself**: whatever answer one likes, the rule that gives it in every case treats all cases alike. So the conclusion can't be hidden in such a premise. -/
+theorem alike_settles_nothing {S V : Type} (alike : S → S → Prop) (v : V) : ∃ r : S → V, (∀ s t, alike s t → r s = r t) ∧ ∀ s, r s = v :=
+  ⟨fun _ => v, fun _ _ _ => rfl, fun _ => rfl⟩
+
+/-- **But it carries a verdict on**: what is settled in one case is settled in every case like it. -/
+theorem alike_carries {S V : Type} (alike : S → S → Prop) (r : S → V) (h : ∀ s t, alike s t → r s = r t) (s t : S) (a : alike s t) (v : V) (e : r s = v) : r t = v := by
+  rw [← h s t a, e]
+
+end AE.WhatEachSettles

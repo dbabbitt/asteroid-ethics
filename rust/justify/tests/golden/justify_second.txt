@@ -249,6 +249,7 @@ results proved in Lean, written a second time and tested over small cases
   maxims over the tables                           #385        holds in all 7488 cases
   thefts and burdens with a third robot            #386        holds in all 18642 cases
   which changes to a thing are idle                #387        holds in all 65584 cases
+  how much of title each premise holds             #388        holds in all 6656 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

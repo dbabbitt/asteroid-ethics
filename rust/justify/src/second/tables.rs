@@ -7000,3 +7000,103 @@ pub(super) fn idle_change() -> Check {
     }
     Ok(cases)
 }
+
+/// How much of title does each premise hold by itself? (#388) Who may use a thing, by whose it rightly is by use (either of two, or nobody), who has it in hand, whether that user is arguing just now, and whether something has happened, a want of the second's say: 26 cases, four answers each.
+/// Five premises are put to all rules, alone and in every combination: in how many cases is the answer then settled? The same of the self-application test's own demand. And six views: which of the premises does each grant?
+pub(super) fn what_each_settles() -> Check {
+    // whose by use (2 nobody), in whose hand (2 nobody's), arguing, happened
+    let all: Vec<(u32, u32, bool, bool)> = (0..36u32).map(|c| (c % 3, c / 3 % 3, c / 9 % 2 == 1, c / 18 == 1)).filter(|c| c.0 < 2 || (c.1 == 2 && !c.2)).collect();
+    let at = |c: (u32, u32, bool, bool)| all.iter().position(|d| *d == c).unwrap();
+    type Two = (usize, usize, fn(u32, u32) -> bool);
+    // what a premise fixes, and what it asks of two cases together
+    let same: fn(u32, u32) -> bool = |a, b| a == b;
+    let (mut fixed, mut pairs): (Vec<Vec<(usize, u32)>>, Vec<Vec<Two>>) = (vec![vec![]; 6], vec![vec![]; 6]);
+    fixed[0].push((at((2, 2, false, false)), 3)); // what nobody has is open, before anything has happened
+    for &c in &all {
+        let (whose, hand, arguing, happened) = c;
+        if whose == 2 {
+            continue;
+        }
+        if arguing && (hand == whose || hand == 2) {
+            fixed[1].push((at(c), 1 << whose)); // whoever argues from it may finish, whatever happens, and nobody else may use it till then
+        }
+        if arguing {
+            pairs[2].push((at(c), at((whose, hand, false, happened)), same)); // it makes no difference who is arguing
+        }
+        if hand != whose && hand < 2 {
+            pairs[3].push((at(c), at((whose, whose, arguing, happened)), same)); // a forbidden taking changes nothing
+        }
+        fixed[5].push((at(c), 1 << whose)); // the test: the first holder has it, alone, at every later point till it lets go
+    }
+    // where one may begin at all, it makes no difference whether something happened just before the beginning or just after it
+    let first: fn(u32, u32) -> bool = |open, has| open & 1 == has & 1;
+    let second: fn(u32, u32) -> bool = |open, has| open >> 1 == has >> 1;
+    pairs[4] = vec![(at((2, 2, false, true)), at((0, 0, true, true)), first), (at((2, 2, false, true)), at((1, 1, true, true)), second)];
+    let open = at((2, 2, false, false));
+    // is there a rule that meets these premises, with this answer in that case?
+    let meets = |set: u32, case: usize, answer: u32| {
+        let mut may = vec![0b1111u32; all.len()];
+        may[case] = 1 << answer;
+        for p in (0..6).filter(|p| set >> p & 1 == 1) {
+            for (c, v) in &fixed[p] {
+                may[*c] &= 1 << v;
+            }
+        }
+        // each premise ties a case to at most a few others and in no ring, so to strike out what fits nothing is enough
+        loop {
+            let before = may.clone();
+            for (p, i, (a, b, ok)) in (0..6).filter(|p| set >> p & 1 == 1).flat_map(|p| pairs[p].iter().enumerate().map(move |(i, t)| (p, i, t))) {
+                // the last premise says nothing of one that might not begin
+                if p == 4 && (0..4).any(|v| may[open] >> v & 1 == 1 && v >> i & 1 == 0) {
+                    continue;
+                }
+                let fits = |x: u32, y: u32| ok(x, y);
+                may[*a] = (0..4).filter(|x| may[*a] >> x & 1 == 1 && (0..4).any(|y| may[*b] >> y & 1 == 1 && fits(*x, y))).map(|x| 1 << x).sum();
+                may[*b] = (0..4).filter(|y| may[*b] >> y & 1 == 1 && (0..4).any(|x| may[*a] >> x & 1 == 1 && fits(x, *y))).map(|y| 1 << y).sum();
+            }
+            if may == before {
+                return may.iter().all(|m| *m != 0);
+            }
+        }
+    };
+    let title = |c: &(u32, u32, bool, bool)| if c.0 == 2 { 3 } else { 1 << c.0 };
+    let mut cases = 0u64;
+    let mut settled = vec![];
+    for set in 0..64u32 {
+        let mut n = 0;
+        for (i, c) in all.iter().enumerate() {
+            cases += 4;
+            let left: Vec<u32> = (0..4).filter(|v| meets(set, i, *v)).collect();
+            if !left.contains(&title(c)) {
+                return fail("title doesn't meet them", (set, c));
+            }
+            n += u32::from(left.len() == 1);
+        }
+        settled.push(n);
+    }
+    let alone: Vec<u32> = (0..6).map(|p| settled[1 << p]).collect();
+    let without: Vec<u32> = (0..5).map(|p| settled[31 & !(1 << p)]).collect();
+    // six views, and which of the five premises, and the test, each grants
+    type View = fn(&(u32, u32, bool, bool)) -> u32;
+    let views: [View; 7] = [
+        |c| if c.0 == 2 { 3 } else { 1 << c.0 },                                                  // title
+        |c| if c.3 { 2 } else if c.0 == 2 { 3 } else { 1 << c.0 },                                // whoever is in want has it
+        |c| if c.0 < 2 { 1 << c.0 } else if c.3 { 2 } else { 3 },                                 // whoever is in want has what nobody has, and then it is title
+        |c| if c.1 < 2 { 1 << c.1 } else if c.0 < 2 { 1 << c.0 } else { 3 },                      // whoever has it in hand
+        |c| if c.0 < 2 && c.2 { 1 << c.0 } else { 3 }, // only while one argues
+        |c| if c.0 == 2 { 0 } else { 1 << c.0 },                                                  // nobody may begin till all agree
+        |c| if c.0 == 2 { 3 } else if c.3 && !c.2 { 2 } else { 1 << c.0 },                        // whoever is in want has what the silent have
+    ];
+    let grants: Vec<Vec<u32>> = views
+        .iter()
+        .map(|v| {
+            let rule: Vec<u32> = all.iter().map(v).collect();
+            (0..6).filter(|p| fixed[*p].iter().all(|(c, a)| rule[*c] == *a) && pairs[*p].iter().enumerate().all(|(i, (a, b, ok))| (*p == 4 && rule[open] >> i & 1 == 0) || ok(rule[*a], rule[*b]))).map(|p| p as u32).collect()
+        })
+        .collect();
+    counts(format!("{} cases, settled by each alone {alone:?}, by all five {}, without one {without:?}; granted {grants:?}", all.len(), settled[31]), "26 cases, settled by each alone [1, 8, 0, 0, 0, 24], by all five 26, without one [24, 1, 14, 18, 25]; granted [[0, 1, 2, 3, 4, 5], [0, 2, 3, 4], [0, 1, 2, 3, 5], [0, 1, 2, 4], [0, 1, 3, 4], [1, 2, 3, 4, 5], [0, 1, 3, 4]]")?;
+    if settled[31] as usize != all.len() || without.iter().any(|n| *n as usize == all.len()) {
+        return fail("five premises, each needed", (settled[31], without));
+    }
+    Ok(cases)
+}
