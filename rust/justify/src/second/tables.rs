@@ -6407,3 +6407,79 @@ pub(super) fn help_in_time() -> Check {
     counts(format!("may {may}, of them in another's hands {saved}; if every deal ends it, lost {slips}; if none does, taken from one that couldn't tell {innocent}"), "may 4162, of them in another's hands 3619; if every deal ends it, lost 2188; if none does, taken from one that couldn't tell 2888")?;
     Ok(cases)
 }
+
+/// Sharing in the first test, with a third robot and a fourth (#380). One thing: a robot uses it, gives up its share, or gives its word that another may join. Whoever uses it argues from it, and presupposes till it gives up that it may use it, and that nobody else may but whom it gave its word or found there.
+/// Of two that conflict the earlier counts. Six rules on who may join are put to that, with two, three and four robots, under the reading that a word lets something go and under the one that it doesn't. We go through every state that a history of any length can lead to, the shortest first.
+pub(super) fn third_robot() -> Check {
+    // who has an argument in force; whom each has let in; who has a share by the rule, the eldest first; and the words given
+    type State = (u32, [u32; 4], Vec<u32>, [u32; 4]);
+    let may = |rule: usize, (_, _, has, words): &State, q: u32| {
+        let given = has.iter().filter(|p| words[**p as usize] >> q & 1 == 1).count();
+        has.is_empty()
+            || has.contains(&q)
+            || match rule {
+                0 => given == has.len(),                      // every partner's word
+                1 => given > 0,                               // any one's
+                2 => 2 * given > has.len(),                   // most of them
+                3 => given == has.len() || has.len() > 1,     // what is shared is open to all
+                4 => words[has[0] as usize] >> q & 1 == 1,    // the eldest's
+                _ => false,                                   // nobody may join
+            }
+    };
+    let mut cases = 0u64;
+    // per number of robots and reading: how many events the shortest history has on which each rule fails; 0: none, of any length
+    let mut fails = vec![];
+    for robots in 2..=4u32 {
+        for binds in [true, false] {
+            let mut first = [0u32; 6];
+            for (rule, first) in first.iter_mut().enumerate() {
+                let start: State = (0, [0; 4], vec![], [0; 4]);
+                let mut seen: std::collections::HashSet<State> = [start.clone()].into();
+                let (mut layer, mut depth) = (vec![start], 0u32);
+                while !layer.is_empty() && *first == 0 {
+                    depth += 1;
+                    let mut next = vec![];
+                    for s in &layer {
+                        for (r, q) in (0..robots).flat_map(|r| (0..=robots).map(move |q| (r, q))) {
+                            let mut t = s.clone();
+                            let me = r as usize;
+                            if q == r {
+                                // it uses the thing
+                                if t.0 >> r & 1 == 0 && (0..4).all(|p| t.0 >> p & 1 == 0 || t.1[p as usize] >> r & 1 == 1) {
+                                    t.1[me] = if binds { t.0 } else { 0 };
+                                    t.0 |= 1 << r;
+                                }
+                                if !t.2.contains(&r) && may(rule, s, r) {
+                                    t.2.push(r);
+                                }
+                            } else if q == robots {
+                                // it gives up its share: its words lapse, and those given for it are used up
+                                t.0 &= !(1 << r);
+                                t.2.retain(|p| *p != r);
+                                (t.1[me], t.3[me]) = (0, 0);
+                                t.1.iter_mut().chain(t.3.iter_mut()).for_each(|w| *w &= !(1 << r));
+                            } else if t.0 >> r & 1 == 1 {
+                                // whoever has a share gives its word for another
+                                t.3[me] |= 1 << q;
+                                t.1[me] |= u32::from(binds) << q;
+                            }
+                            if !seen.insert(t.clone()) {
+                                continue;
+                            }
+                            let let_use = (0..robots).filter(|q| may(rule, &t, *q)).fold(0u32, |a, q| a | 1 << q);
+                            if *first == 0 && (0..robots).any(|p| t.0 >> p & 1 == 1 && (let_use >> p & 1 == 0 || let_use & !(1 << p) & !t.1[p as usize] != 0)) {
+                                *first = depth;
+                            }
+                            next.push(t);
+                        }
+                    }
+                    layer = next;
+                }
+                cases += seen.len() as u64;
+            }
+            fails.push((robots, binds, first));
+        }
+    }
+    counts(format!("{fails:?}"), "[(2, true, [0, 0, 0, 0, 0, 3]), (2, false, [2, 2, 2, 2, 2, 0]), (3, true, [0, 4, 0, 3, 4, 3]), (3, false, [2, 2, 2, 2, 2, 0]), (4, true, [0, 4, 8, 3, 4, 3]), (4, false, [2, 2, 2, 2, 2, 0])]")?;
+    Ok(cases)
+}

@@ -25122,3 +25122,15 @@ theorem stays_out (l : List Ev) : l.foldl step false = false := by
   | true => exact absurd ((only_the_unaware l false).mp h).1 (by decide)
 
 end AE.HelpInTime
+
+namespace AE.ThirdRobot
+
+/-- **With one that has the thing and one that would join, "any partner's word" and "every partner's word" are the same**; so no test with two robots tells them apart. -/
+theorem any_is_all {R : Type} (a : R) (word : R → R → Prop) (q : R) : (∃ p, p = a ∧ word p q) ↔ ∀ p, p = a → word p q :=
+  ⟨fun ⟨_, e, w⟩ p e' => by rw [e', ← e]; exact w, fun h => ⟨a, rfl, h a rfl⟩⟩
+
+/-- **The most that may be let in**: if no partner's argument leaves room for whom it gave no word, and nobody is barred that all of them gave theirs, exactly those may use the thing that have a share or every partner's word. -/
+theorem exactly_every_word {R : Type} (has may : R → Prop) (word : R → R → Prop) (alone : ∀ p, has p → ∀ q, q ≠ p → may q → has q ∨ word p q) (idle : ∀ q, ¬ has q → (∀ p, has p → word p q) → may q) (q : R) (out : ¬ has q) : may q ↔ ∀ p, has p → word p q :=
+  ⟨fun m p h => (alone p h q (fun e => out (e ▸ h)) m).resolve_left out, idle q out⟩
+
+end AE.ThirdRobot

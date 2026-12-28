@@ -241,6 +241,7 @@ results proved in Lean, written a second time and tested over small cases
   the eight questions with one another             #377        holds in all 240 cases
   neglect and conduct joined                       #378        holds in all 2592 cases
   neglect and goods, in time                       #379        holds in all 55987 cases
+  a third robot in the first test                  #380        holds in all 5319 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
