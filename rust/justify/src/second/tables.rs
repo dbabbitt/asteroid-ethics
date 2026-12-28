@@ -7920,3 +7920,194 @@ pub(super) fn five_rules() -> Check {
     }
     Ok(cases)
 }
+
+/// What the eleven sentences of docs/core.md say of a thing (#402), each by its number there. As worded in its first draft, or as mended.
+pub(super) fn core_of_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
+    let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
+    let takes = act > 0;
+    let own = whose == 2;
+    let mine = own || (act == 2 && whose == 3) || (whose == 1 && debt == 2); // whoever it is for has it, or is in want by the holder's wrong
+    let mut says = vec![];
+    // 1: being heard. A hand on a place, a voice, or one's own bread ends it; whoever is told to leave another's bread is left as it would be without
+    let hand = kind == 2 || (last && (kind == 1 || (whose == 1 && how == 1) || !mended));
+    let body = mended && kind == 2 && whose == 1; // its own voice is its body, and answers for nothing
+    let first = takes && hand && (body || !(want && (mine || !mended)));
+    if first {
+        says.push((1, false));
+    }
+    if !mended && want && !hand {
+        says.push((1, true)); // "leaves everybody a way": then whoever has none may have what another can do without
+    }
+    let mut say = |n: u32, yes: bool| {
+        if !(mended && first) {
+            says.push((n, yes)); // the body and the voice come first
+        }
+    };
+    // 2: nothing tells against it
+    if (whose == 0 && act < 2) || (!own && whose != 0 && act == 0 && !busy) || (whose >= 3 && act == 1 && how == 0 && kind == 0 && spoils) {
+        say(2, true);
+    }
+    // 3: let me finish. As worded nobody else may use the thing; as mended nobody may stop the use
+    if !own && whose != 0 && (debt == 0 || act == 0) && act < 2 {
+        let stops = act == 1 && !(how == 0 && kind == 0 && spoils) || act == 0 && busy;
+        if stops || !mended {
+            say(3, false);
+        }
+    }
+    if own {
+        say(3, true);
+    }
+    // 10: to put one out takes a hand on its body, and once a wrong is over there is nothing to stop (#339)
+    let out = mended && takes && kind == 1 && last && whose == 1;
+    if out && !first {
+        say(10, false);
+    }
+    // 5: a wrong gives its doer nothing, and what it took is owed
+    if (act == 2 && whose == 3 && (how == 2 || how == 3)) || (whose == 1 && how == 1 && debt > 0 && act == 1 && !(last && debt == 1) && !out) {
+        say(5, true);
+    }
+    // 6: no claim is let go by what the debtor does, and none grows by it
+    if how == 5 && act == 1 && !out {
+        say(6, !givers_last || debt == 2);
+    }
+    // 7: whether it is lost can't be told
+    if act == 2 && (whose == 4 || how == 0 || how == 4) {
+        say(7, false);
+    }
+    says
+}
+
+/// And of conduct towards a robot, or a thing that is a danger or that somebody else has. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167).
+pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool) -> Vec<(u32, bool)> {
+    let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
+    let (robot, danger, at) = (on == 0, why == 0, why == 1);
+    let own = doing == 0 || (danger && doing == 2);
+    let takes = [0, 3, 2, 3][force as usize];
+    let mut says = vec![];
+    // 1: nobody's hand ends a hearing, unless somebody goes without whatever is done
+    let ends = robot && (force == 3 || (at && dies && told_to_go)) && stake < 3;
+    if mended && ends {
+        says.push((1, false));
+    }
+    if !mended && robot && why < 2 && !own && (force == 3 || dies) && stake < 3 {
+        says.push((1, false));
+    }
+    // 8: whoever had no part bears nothing; 10: the least, and only while there is something to stop
+    if !clear {
+        says.push((8, false));
+    }
+    if robot && (milder || (why < 2 && is == 3)) || (!robot && danger && milder) {
+        says.push((10, false));
+    }
+    if kinds && robot && why < 2 && takes > stake {
+        says.push((10, false));
+    }
+    let least = clear && !milder;
+    if robot && danger {
+        if is == 2 || (is == 1 && !own) {
+            says.push((7, false)); // it can't be told, and the doubt isn't its own
+        }
+        if !own && force == 3 {
+            says.push((5, false)); // a right is lost by one's own wrong
+        }
+        if is == 0 && least && (own || force < 3) && !(kinds && takes > stake) && !(mended && ends) {
+            says.push((5, true));
+        }
+        if is == 1 && own && least && !(kinds && takes > stake) && !(mended && ends) {
+            says.push(if force < 2 { (11, true) } else { (10, false) });
+        }
+    }
+    if robot && at {
+        if is == 2 {
+            says.push((7, false));
+        }
+        if !own && force > 0 {
+            says.push((5, false));
+        }
+        if is < 2 && least && (own || force == 0) && !(dies && (worse > 0 || doing == 1)) && !(kinds && takes > stake) && !(mended && ends) {
+            says.push((3, true));
+        }
+    }
+    if robot && why == 2 {
+        if barred || takes >= stake || is == 3 || (is > 0 && takes > 0) {
+            says.push((if is > 0 && !barred { 7 } else { 1 }, false));
+        } else if least {
+            says.push((2, true));
+        }
+    }
+    if !robot && danger {
+        if is == 3 || (is > 0 && (stake == 0 || barred)) {
+            says.push((3, false));
+        } else {
+            if least {
+                says.push((1, true));
+            }
+            if !mended {
+                says.push((3, false)); // "whatever happens"
+            }
+        }
+    }
+    if !robot && at {
+        if is == 3 && clear {
+            says.push((2, true));
+        }
+        if is == 0 || (is == 2 && (force == 1 || !mended)) {
+            says.push((3, false));
+        }
+        if is == 2 && force == 0 && clear && !(dies && worse > 0) {
+            says.push((2, true));
+        }
+        if mended && is == 2 && force == 0 && dies && worse > 0 {
+            says.push((1, false));
+        }
+    }
+    says
+}
+
+/// The eleven sentences beside each other, and beside the tables (#402): do they clash, do they ever say what a table denies, and where do they say nothing?
+pub(super) fn core_joined() -> Check {
+    use std::collections::BTreeMap;
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for (mended, kinds) in [(false, false), (true, false), (true, true)] {
+        let mut clashes = BTreeMap::new();
+        let [mut asked, mut clash, mut silent, mut against] = [[0u32; 2]; 4];
+        let mut look = |k: usize, says: Vec<(u32, bool)>, table: bool| {
+            asked[k] += 1;
+            if pull_apart(&says, &mut clashes) {
+                clash[k] += 1;
+            } else if says.is_empty() {
+                silent[k] += 1;
+            } else if says[0].1 != table {
+                against[k] += 1;
+            }
+        };
+        for i in 0..5 * 6 * 3 * 3 * 3u32 {
+            let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 3) as u8, (i / 270) as u8);
+            for b in 0..32u8 {
+                let bit = |k: u8| b >> k & 1 == 1;
+                let t = Thing { whose, how, kind, act, debt, last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
+                if thing_fits(&t) {
+                    cases += 1;
+                    look(0, core_of_things(&t, mended), may_have(&t));
+                }
+            }
+        }
+        for on in [0u8, 2] {
+            for i in 0..3 * 4 * 3 * 3 * 3 * 4u32 {
+                let (why, is, doing, s, worse, force) = ((i % 3) as u8, (i / 3 % 4) as u8, (i / 12 % 3) as u8, i / 36 % 3, (i / 108 % 3) as u8, (i / 324) as u8);
+                for b in 0..64u8 {
+                    let bit = |k: u8| b >> k & 1 == 1;
+                    let f = Facts { on, guards: false, why, is, doing, stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse, told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force };
+                    if fits(&f) {
+                        cases += 1;
+                        look(1, core_of_conduct(&f, mended, kinds), one_rule(&f));
+                    }
+                }
+            }
+        }
+        found.push(((mended, kinds), asked, clash, silent, against, clashes));
+    }
+    counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 50], [7, 172], [23, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 46, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [6, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [6, 0], {})]")?;
+    Ok(cases)
+}

@@ -263,6 +263,7 @@ results proved in Lean, written a second time and tested over small cases
   a death, beside the older rules                  #399        holds in all 348 cases
   the choices against one another                  #400        holds in all 2834352 cases
   where the five rules come from                   #401        holds in all 4156 cases
+  the small model against itself                   #402        holds in all 21978 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

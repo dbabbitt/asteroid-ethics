@@ -25481,3 +25481,21 @@ theorem due_isnt_taken : ∃ s o : Bool, (s = true) ∧ ¬ ((s && o) = true) := 
 theorem none_made_to_act {M : Type} (may stops serves : M → Prop) (only : ∀ m, may m → stops m) (isnt : ∀ m, serves m → ¬ stops m) (m : M) (s : serves m) : ¬ may m := fun h => isnt m s (only m h)
 
 end AE.FiveRules
+
+namespace AE.CoreJoined
+variable {R P X S G : Type}
+
+/-- **"Leaves everybody a way" isn't title's**: if every place is somebody else's, whoever has none is left no lawful one by title, though a rule that kept one place open would leave it one. -/
+theorem owned_leaves_none (owner : P → R) (x : R) (others : ∀ p, owner p ≠ x) : ¬ ∃ p, x = owner p := fun ⟨p, h⟩ => others p h.symm
+
+/-- **One start is enough**: a rule says the same of an act wherever the same tells against it, and it leaves some way open in one situation in which nothing has been done to anybody. Then nowhere is a way to object forbidden for nothing. So prohibitions need an answer, also if nobody is promised a way in every situation. -/
+theorem answers_everywhere (forbids : S → X → Prop) (against : S → X → G → Prop) (way : X → Prop) (alike : ∀ s x t y, (∀ g, against s x g ↔ against t y g) → (way x ↔ way y) → forbids s x → forbids t y)
+    (respects : ∀ s x g, against s x g → forbids s x) (start : S) (left_ : ∃ x, way x ∧ ¬ forbids start x) (s : S) (x : X) (w : way x) (f : forbids s x) : ∃ g, against s x g :=
+  Classical.byContradiction fun n =>
+    let ⟨y, wy, k⟩ := left_
+    k (alike s x start y (fun g => ⟨fun h => absurd ⟨g, h⟩ n, fun h => absurd (respects start y g h) k⟩) ⟨fun _ => wy, fun _ => w⟩ f)
+
+/-- **To stop an attack isn't yet to spare its doer**: whoever is shot can have had a way to be heard, to stop. So that one who only takes a loaf isn't shot doesn't follow from that way, and has to be said. -/
+theorem could_have_stopped : ∃ (stops : Bool) (shot heard : Bool → Bool), (∀ c, shot c = !heard c) ∧ heard stops = true ∧ shot (!stops) = true := ⟨true, fun c => !c, id, fun _ => rfl, rfl, rfl⟩
+
+end AE.CoreJoined
