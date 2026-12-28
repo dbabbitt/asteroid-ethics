@@ -8120,7 +8120,7 @@ fn papers_on_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     let mut says = vec![];
     // P1: no hand ends a hearing. Printed without the clause that it yields where somebody goes without whatever is done, which the text adds later
     let hand = takes && (kind == 2 || (last && (kind == 1 || (whose == 1 && how == 1))));
-    let yields = want && (own || (act == 2 && whose == 3) || (debt == 2 && kind == 0)) && !(kind == 2 && whose == 1);
+    let yields = want && (own || (act == 2 && whose == 3) || (debt == 2 && kind == 0));
     let first = hand && !(mended && yields);
     if first {
         says.push((1, false));
@@ -8145,8 +8145,8 @@ fn papers_on_things(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
         says.push((4, true));
     }
     if whose == 1 && act == 1 && debt > 0 {
-        let owed = if how == 5 { !givers_last || debt == 2 } else { !last || debt == 2 };
-        says.push((4, mended && owed));
+        // what is its last has been left to it by P1
+        says.push((4, mended && (how != 5 || !givers_last || debt == 2)));
     }
     says
 }
