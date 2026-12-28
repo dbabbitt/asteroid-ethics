@@ -64,7 +64,6 @@ After two reviews of 28 December 2026. **To go through the decisions, start here
 - *Follows as well:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
 - *About method or wording, or a count:* #373, #384, #396.
 - *Reversed:* #355.
-
 - *How a premise is read, and the wording of a draft:* #402. Nobody's way to object is ended by another, and none is provided, as #154 has it for places.
 
 **So one convention, two mends and one reading are left to decide,** in place of thirty-seven rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

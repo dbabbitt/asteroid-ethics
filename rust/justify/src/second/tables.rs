@@ -8013,7 +8013,7 @@ pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool) -> Vec<(u32,
         if is == 0 && least && (own || force < 3) && !(kinds && takes > stake) && !(mended && ends) {
             says.push((5, true));
         }
-        if is == 1 && own && least && !(kinds && takes > stake) && !(mended && ends) {
+        if is == 1 && own && least && !(kinds && takes > stake) {
             says.push(if force < 2 { (11, true) } else { (10, false) });
         }
     }
@@ -8030,7 +8030,7 @@ pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool) -> Vec<(u32,
     }
     if robot && why == 2 {
         if barred || takes >= stake || is == 3 || (is > 0 && takes > 0) {
-            says.push((if is > 0 && !barred { 7 } else { 1 }, false));
+            says.push((1, false)); // against its word, or it may lose more by it than without
         } else if least {
             says.push((2, true));
         }
