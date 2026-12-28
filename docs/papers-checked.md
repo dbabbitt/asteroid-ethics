@@ -1,0 +1,88 @@
+# The papers against what was amended later
+
+A result that is amended in the ledger may leave a sentence in the papers behind. That had happened to the premises (#403) and to the questions on force (#404). So on 28 December 2026 every result that was amended later was put beside what [paper.md](paper.md) and [paper-short.md](paper-short.md) say of it.
+
+- *Kept up:* the papers cite the result, by its number or a theorem, and what they say holds as amended.
+- *Corrected:* they said what no longer holds, or left out a bound that matters. After the colon stands what it was about.
+- *Not named there:* neither paper cites it. For these the papers were searched by topic, which is less than reading them for each.
+
+A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the ledger and fails if one is missing here. **Whoever adds a row has first read both papers for it.** Read by one reader; an amendment that isn't marked as one in the ledger isn't found.
+
+| Result | Amended by | The papers |
+|---|---|---|
+| #9 | #381 | *corrected:* lies and prices |
+| #17 | #386 | not named there |
+| #30 | #381, #383 | *corrected:* lies and prices |
+| #40 | #386 | kept up |
+| #88 | #377 | kept up |
+| #111 | #377 | not named there |
+| #119 | #399 | kept up |
+| #125 | #134 | kept up |
+| #126 | #312 | kept up |
+| #127 | #387 | not named there |
+| #133 | #370 | kept up |
+| #136 | #382 | *corrected:* which claim goes first |
+| #148 | #377 | *corrected:* who killed in defence |
+| #149 | #372 | not named there |
+| #155 | #370 | *corrected:* a wrong done with another's thing |
+| #156 | #372 | *corrected:* one that is only pausing |
+| #157 | #237, #246, #286 | kept up |
+| #178 | #399 | kept up |
+| #180 | #370 | kept up |
+| #190 | #250 | kept up |
+| #191 | #193 | kept up |
+| #192 | #193 | kept up |
+| #194 | #196 | kept up |
+| #200 | #391 | kept up |
+| #212 | #313 | kept up |
+| #219 | #237 | not named there |
+| #226 | #248 | *corrected:* a claim shown to somebody's only home |
+| #237 | #246 | kept up |
+| #240 | #273 | kept up |
+| #246 | #341 | kept up |
+| #247 | #341 | not named there |
+| #248 | #373 | *corrected:* when a hold ends |
+| #249 | #250, #342 | kept up |
+| #250 | #342 | kept up |
+| #256 | #308 | kept up |
+| #263 | #267 | kept up |
+| #264 | #268 | not named there |
+| #269 | #273 | kept up |
+| #282 | #342 | not named there |
+| #283 | #393 | kept up |
+| #284 | #285 | not named there |
+| #286 | #341 | kept up |
+| #288 | #341 | kept up |
+| #298 | #343, #345 | not named there |
+| #304 | #307 | kept up |
+| #322 | #323, #393 | kept up |
+| #325 | #327 | kept up |
+| #326 | #337 | kept up |
+| #327 | #391 | kept up |
+| #338 | #340 | kept up |
+| #339 | #343, #345 | kept up |
+| #341 | #342, #349 | *corrected:* what an owner need not supply |
+| #343 | #345 | not named there |
+| #344 | #345 | kept up |
+| #346 | #359 | kept up |
+| #347 | #405 | not named there |
+| #352 | #360, #371, #373 | not named there |
+| #355 | #363 | not named there |
+| #356 | #358, #375 | *corrected:* what an agent may do |
+| #357 | #362, #383 | not named there |
+| #359 | #364, #366 | not named there |
+| #360 | #370 | not named there |
+| #361 | #363, #378 | not named there |
+| #362 | #367 | not named there |
+| #367 | #368, #371, #383 | *corrected:* lies and prices |
+| #373 | #377 | kept up |
+| #374 | #376 | kept up |
+| #376 | #380 | not named there |
+| #378 | #379, #382 | kept up |
+| #388 | #389 | kept up |
+| #389 | #392 | kept up |
+| #391 | #395 | kept up |
+| #392 | #393, #394 | kept up |
+| #393 | #394, #395 | kept up |
+| #397 | #399 | kept up |
+| #399 | #405 | *corrected:* why the care is owed |

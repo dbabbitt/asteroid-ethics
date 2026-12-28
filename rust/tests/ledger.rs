@@ -571,6 +571,42 @@ fn the_papers_print_six_questions() {
     assert!(seen.len() >= 3 && seen.iter().all(|s| *s == seen[0]), "{seen:#?}");
 }
 
+/// Every result that was amended later stands in docs/papers-checked.md with each result that amended it: whoever adds a row there has read the papers for it.
+#[test]
+fn the_papers_were_read_after_each_amendment() {
+    let number = |s: &str| s.chars().take_while(char::is_ascii_digit).collect::<String>().parse::<u32>().ok();
+    let mut texts: Vec<(u32, String)> = read("docs/premises.md").lines().filter_map(|l| Some((number(l.strip_prefix("| ")?)?, l.to_string()))).collect();
+    for entry in std::fs::read_dir(format!("{}/../docs/results", env!("CARGO_MANIFEST_DIR"))).expect("the results") {
+        let text = std::fs::read_to_string(entry.expect("a file").path()).expect("text");
+        texts.extend(text.split("\n## #").skip(1).filter_map(|s| Some((number(s)?, s.split("\n<a id").next()?.to_string()))));
+    }
+    let mut amended = std::collections::BTreeSet::new();
+    for (n, text) in &texts {
+        for word in ["mended", "orrected", "arrowed"] {
+            for after in text.split(word).skip(1) {
+                let Some(at) = after.char_indices().take(14).find(|c| c.1 == '#').map(|c| c.0) else { continue };
+                for by in after[at..].split(", ").map_while(|s| s.strip_prefix('#')) {
+                    let by_whom = number(by);
+                    amended.extend(by_whom.filter(|k| k > n).map(|k| (*n, k)));
+                    if by.chars().any(|c| !c.is_ascii_digit()) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    let page = read("docs/papers-checked.md");
+    let read_for: std::collections::BTreeSet<(u32, u32)> = (page.lines().filter_map(|l| l.strip_prefix("| #")))
+        .flat_map(|l| {
+            let n = number(l).expect("a result");
+            l.split(" | ").nth(1).expect("what amended it").split(", ").filter_map(|k| number(k.trim_start_matches('#'))).map(move |k| (n, k)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(amended.len() > 80, "{}", amended.len());
+    assert_eq!(amended.difference(&read_for).collect::<Vec<_>>(), Vec::<&(u32, u32)>::new(), "read both papers for these, then add them to docs/papers-checked.md");
+    assert_eq!(read_for.difference(&amended).collect::<Vec<_>>(), Vec::<&(u32, u32)>::new(), "no longer in the ledger");
+}
+
 /// Both papers print the same premises, word for word (#403).
 #[test]
 fn both_papers_print_the_same_premises() {

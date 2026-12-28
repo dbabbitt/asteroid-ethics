@@ -658,6 +658,7 @@ theorem AE.DeathOwed.finishing_pays : ∀ (l : List Nat) (rounds : Nat), 0 < AE.
 theorem AE.DeathOwed.more_never_less : ∀ {l m : List Nat}, l.Sublist m → ∀ (rounds : Nat), AE.DeathOwed.care l * rounds ≤ AE.DeathOwed.care m * rounds
 theorem AE.Denies.none_counts : ∀ {R M : Type} (objects : R → M → Prop) (counts : R → Prop) (m : M), (∀ (r : R), objects r m → ¬counts r) → ¬∃ (r : R), objects r m ∧ counts r
 theorem AE.Division.kept : ∀ {R S A : Type} (whose : S → Option R) (by_ : A → R) (step : S → A → S), (∀ (s : S) (a : A) (r : R), whose s = some r → by_ a ≠ r → whose (step s a) = some r) → ∀ (r : R) (acts : List A) (s : S), whose s = some r → (∀ (a : A), a ∈ acts → by_ a ≠ r) → whose (List.foldl step s acts) = some r
+theorem AE.DoingNothing.stop_giving : ∀ (stock : Nat), ¬AE.DoingNothing.lives stock 0 < AE.DoingNothing.lives stock 0
 theorem AE.Dominance.stopped_iff : ∀ (bs : List Bool) (s : Int × Int), (AE.Dominance.run bs s).snd ≤ (AE.Dominance.run bs s).fst ↔ s.snd + 2 * ↑(List.count true bs) ≤ s.fst
 theorem AE.Dropped.put_back : ∀ (without left : Nat), without ≤ left → AE.Dropped.loss without left = 0 ∧ ∀ (other : Nat), AE.Dropped.loss without left ≤ other
 theorem AE.Dropped.shot : ∀ (without left : Nat), 0 < AE.Dropped.loss without left ↔ left < without
@@ -770,6 +771,7 @@ theorem AE.KeptByAWrong.keeping_like_taking : ∀ {A L : Type} (counts : L → P
 theorem AE.Keys.key_only : ∀ (f : List (AE.Ledger.Entry Bool) → Option Bool), ¬∀ (h : List (Bool × AE.Ledger.Entry Bool)), f (List.map Prod.snd h) = AE.Keys.truly h
 theorem AE.Kinds.proportion : ∀ {K : Type} (counts force act : K → Prop), AE.Kinds.Within counts force act ↔ ∀ (k : K), counts k → force k → act k
 theorem AE.LastLoaf.doer_goes_without : ∀ (doer other : Prop), doer ∨ other → ¬other → doer
+theorem AE.LastThree.tool_and_care : ∀ (owed : (Nat → Prop) → Nat) (tool life : Nat → Prop), (∀ (d : Nat), tool d ↔ life d) → tool 0 → 0 < owed tool → owed life = owed tool ∧ ¬∀ (d : Nat), life d → owed life ≤ d
 theorem AE.Later.may_not_bar : ∀ {A : Type} (day cost : A → Nat) (may : A → Prop), (∀ (a b : A), day b < day a → cost b ≤ cost a → ¬may a) → ∀ (bar allow : A), day allow < day bar → cost allow ≤ cost bar → ¬may bar
 theorem AE.Later.put_off : ∃ (c : Nat → Prop), (∀ (n : Nat), ∃ (c' : Nat → Prop), AE.Later.Agree c c' n ∧ ∃ (t : Nat), c' t) ∧ ∀ (t : Nat), ¬c t
 theorem AE.Latest.one_by_one : ∀ {T : Type} (mayBar : T → Prop) (a b : T), a ≠ b → (∀ (s : T), (∃ (t : T), t ≠ s) → mayBar s) → ∀ (s : T), mayBar s
@@ -949,6 +951,7 @@ theorem AE.Trifles.nobody_may_speak : ∀ {R A : Type} (reaches leave : A → R 
 theorem AE.Truce.contract_needs_owner : ∀ {R G : Type} [inst : DecidableEq R] [inst_1 : DecidableEq G] (own : G → Option R), (∀ (g : G), own g = none) → ∀ (l : List (AE.Truce.Deal R G)) (g : G), List.foldl AE.Truce.deal own l g = none
 theorem AE.Truce.stand_down_only : ∀ (f : AE.Truce.Rule), AE.Truce.Avoidable f → AE.Truce.Guards f → AE.Truce.Least f → ∀ (armed asked complies lesser : Bool), f armed asked (asked && complies) lesser = (armed && asked && !complies && !lesser)
 theorem AE.Turns.turn_unique : ∀ (a : Nat) (d : Nat → Nat) (S : Nat → Nat → Nat), (∀ (n : Nat), AE.Turns.sum (S n) n = min a (AE.Turns.sum d n)) → (∀ (n i : Nat), i < n → S (n + 1) i = S n i) → ∀ (n i : Nat), i < n → S n i = AE.Turns.share a d i
+theorem AE.TwoClaims.no_idle_turn : ∀ {R : Type} (served served' : R → Prop) (may : Prop), (may → ∃ (r : R), served r ∧ ¬served' r) → (∀ (r : R), served r → served' r) → ¬may
 theorem AE.Unasked.own_sake : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop), AE.Unasked.Unasked could loses milder rest refused may → ∀ (o : O), milder rest o → may o → ∃ (w : W), could w ∧ ∃ (l : L), loses rest w l ∧ ¬loses o w l
 theorem AE.Unasked.unasked_only : ∀ {W O L : Type} (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop), AE.Unasked.Unasked could loses milder rest refused may → ∀ (o : O), may o ↔ ¬refused o ∧ AE.Unasked.NoWorse could loses o rest ∧ ∀ (m : O), milder m o → ¬AE.Unasked.NoWorse could loses m o
 theorem AE.Undo.any_doubt_stops_all : ∀ {W R E : Type} (could : W → Prop) (hits : E → Bool → W → R → Prop) (may : E → Bool → Prop), (∀ (e : E), AE.Undo.Stop could (hits e) (fun (x : R) => False) (fun (x : Bool) (x_1 : W) => False) (fun (m o : Bool) => m = false ∧ o = true) (may e)) → (∀ (e : E), ∃ (w : W), could w ∧ ∃ (r : R), hits e false w r) → (∀ (e : E) (w : W) (r : R), ¬hits e true w r) → ∀ (e : E), may e true
