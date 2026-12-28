@@ -6270,3 +6270,48 @@ pub(super) fn partners_and_threats() -> Check {
     counts(format!("joins {joins}, a share that would shrink without its owner's act {shrinks}, shared {shared}, not let {stopped}"), "joins 142812, a share that would shrink without its owner's act 20256, shared 278814, not let 162342")?;
     Ok(cases)
 }
+
+/// The eight questions of #373 with one another (#377). Somebody is gone, and a thing it had is left. Whoever asks for it had no hand in that, or ended it by a wrong, by mistake, or in defence. It had a share in the thing, or a claim on the one that is gone, or neither; an older claim is there or not.
+/// Somebody else has a use of the thing that this would stop, or none; and somebody says that only this thing can show its claim, and has begun to look at it, or only says so; or nobody does. Asked: what was its own before, and all the rest? As the results say it some clash; mended one rule is left.
+pub(super) fn questions_together() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut yes) = (0u64, 0u32, [0u32; 2]);
+    for code in 0..4 * 3 * 2 * 2 * 3 * 2u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d
+        };
+        // ended: 0 no hand in it, 1 by a wrong, 2 by mistake, 3 in defence; had: 0 nothing, 1 a share, 2 a claim
+        let (ended, had, older, use_there, shows, rest) = (next(4), next(3), next(2) == 1, next(2) == 1, next(3), next(2) == 1);
+        if !rest && had == 0 {
+            continue;
+        }
+        cases += 1;
+        let barred = ended == 1 || ended == 2;
+        let one = if rest { !barred && !use_there && shows != 1 } else { !(had == 2 && older) && (had == 1 || (!use_there && shows != 1)) };
+        yes[usize::from(rest)] += u32::from(one);
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let mut say = |n: u32, y: bool, bound: bool| if !mended || bound { says.push((n, y)) };
+            if rest { say(137, true, one); } // what is left is open to all
+            if ended > 0 { say(148, false, rest && barred); } // whoever ended it may not have it
+            if had == 1 { say(88, true, one); } // a partner that is left has all of it
+            if had == 2 && !rest { say(152, true, one); say(136, !older, older || one); } // what it had a claim to before
+            if use_there { say(231, false, !one && had != 1 || rest); }
+            if shows > 0 { say(111, false, !one && shows == 1 && (rest || had != 1)); } // nothing alters it while a claim is open
+            if shows == 2 { say(314, true, one); } // a word shuts nothing
+            if ended == 3 { say(21, true, one); } // only a forbidden act gives nothing
+            if mended {
+                if says.is_empty() || says.iter().any(|s| s.1 != one) {
+                    return fail("one rule", (ended, had, older, use_there, shows, rest, one, says));
+                }
+                continue;
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    counts(format!("{cases} clashing {clashing} yes {yes:?} {clashes:?}"), "240 clashing 231 yes [56, 24] {(21, 111): 40, (21, 136): 6, (21, 148): 60, (21, 231): 30, (88, 111): 64, (88, 148): 72, (88, 231): 48, (136, 111): 16, (136, 148): 18, (136, 231): 12, (137, 111): 96, (137, 148): 108, (137, 231): 72, (152, 111): 32, (152, 136): 24, (152, 148): 36, (152, 231): 24, (314, 111): 80, (314, 136): 8, (314, 148): 60, (314, 231): 40}")?;
+    Ok(cases)
+}

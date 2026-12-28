@@ -25071,3 +25071,15 @@ theorem takes_a_stranger {R : Type} (a b : R) (only : ∀ r, r = a ∨ r = b) (s
   fun r => ⟨fun _ => o r, fun _ => (s r).mpr (only r)⟩
 
 end AE.PartnersIn
+
+namespace AE.QuestionsTogether
+
+/-- **A wrong shuts its doer out of what it opened, and of nothing else**: what one might have had without it, one may have still. -/
+theorem no_more_no_less {T : Type} (without now may : T → Prop) (rule : ∀ t, may t ↔ now t ∧ without t) (t : T) (had : without t) (open_ : now t) : may t :=
+  (rule t).mpr ⟨open_, had⟩
+
+/-- **If a claim alone kept others off what nobody has**, and whoever likes may claim, everything might be shut to everybody by a word. -/
+theorem claim_shuts_all {R T : Type} (claims : R → T → Prop) (may : R → T → Prop) (rule : ∀ r t, may r t → ∀ q, q ≠ r → ¬ claims q t) (r q : R) (other : q ≠ r) (all : ∀ t, claims q t) : ∀ t, ¬ may r t :=
+  fun t h => rule r t h q other (all t)
+
+end AE.QuestionsTogether
