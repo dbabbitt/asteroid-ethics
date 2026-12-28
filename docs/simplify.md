@@ -2,7 +2,7 @@
 
 A review of the assumptions and the decisions (28 December 2026) that asks one thing: *how much of this does one have to hold?* It changes no verdict. [premises.md](premises.md) has the reasons for each premise, [roots.md](roots.md) what seven conclusions rest on, and [decisions.md](decisions.md) the choices.
 
-**The answer in short.** Seven premises give title. Thirteen carry 227 of the 405 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December one narrow question is left to decide (#405).
+**The answer in short.** Seven premises give title. Thirteen carry 227 of the 405 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December none is left to decide by itself, and one reading is left to look at (#405).
 
 ## 1. The premises, by what they add
 
@@ -54,4 +54,4 @@ What has to stay in is what the premises cost: a castaway has no place of its ow
 
 ## 4. The decisions
 
-First they came down to five rules and sixteen choices. *The choices were then set against one another (#400).* The author has decided one. Of the other fifteen fourteen follow from older results, and one, which of two equals gets the last berth, seemed to be a convention. *Then the five rules were asked the same (#401), and they follow too.* *So do the last three (#405):* that berth, and the two mends of #399. What is left to decide is one narrow question: something is seen that only may have ended a use. How the first premise is read (#402) the author has confirmed. The table is in [decisions.md](decisions.md). *Nothing else is confirmed by that.* It says where to look: at the older results that force the rest.
+First they came down to five rules and sixteen choices. *The choices were then set against one another (#400).* The author has decided one. Of the other fifteen fourteen follow from older results, and one, which of two equals gets the last berth, seemed to be a convention. *Then the five rules were asked the same (#401), and they follow too.* *So do the last three (#405):* that berth, and the two mends of #399. The one narrow question that was left the author has decided: where something is seen that only may have ended a use, the care goes on. How the first premise is read (#402) the author has confirmed. The table is in [decisions.md](decisions.md). *Nothing else is confirmed by that.* It says where to look: at the older results that force the rest.

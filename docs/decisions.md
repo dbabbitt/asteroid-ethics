@@ -1,7 +1,7 @@
 # Decisions to look at again
 
 From 27 December 2026 Claude may adopt what it strongly recommends, so that more edge cases are found sooner (the author). Each such choice is listed here, is a commit of its own, and has a test that pins what it says.
-The author has confirmed one of them, #402. What the author decided is marked in the ledger instead (`grep "decision of the author" docs/premises.md`).
+The author has confirmed one of them, #402, and decided another, #405 (2). What the author decided is marked in the ledger instead (`grep "decision of the author" docs/premises.md`).
 
 To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and see which tests fail; they show what was built on it. A decision that is reversed stays in this list, with what showed that it was wrong. Before an exception is made, the questions in [exceptions.md](exceptions.md) are asked. What each rival would change, and what goes with it, is in [variants.md](variants.md).
 
@@ -45,7 +45,7 @@ To reverse one: `git log --grep "(#346)"` finds its commits. Change the rule and
 | #399 | The care for a death is owed until its victim would surely be gone; and whoever took up a claim left to nobody can let it go, and not end it. *The first follows from what is owed for a kept tool, the second from #152 and #397 (#405)* | for as long as the victim would surely have lived, which is no time at all; or a friend of the killer may forgive for good | a robot that nothing wears out, whose killer pays for ever; several that take up one claim at once |
 | #402 | *Confirmed by the author, 28 December 2026.* Being heard (R33) is read as #154 reads R18: no act of another's ends the way to object that one has, and nobody has to provide one | a rule leaves everybody a way, provided if need be: a community that keeps a room open (R18′) | somebody that nobody ever wronged, and that has nowhere to speak from |
 | #405 (4) | Whoever takes up a claim that was left to nobody has the rounds that it collected, and no more; what it hands back to the killer is still owed | it has the whole claim once it says so (#399 as first written) | somebody that went to great trouble to find the killer, and has the second round snatched away |
-| #405 (2) | *Left open, and #399 stands meanwhile:* where something is seen that only may have ended the use, the care goes on | it ends there, since it isn't lost in every course (#115) | a ship on which nearly all were lost, and a killer that pays for one of the few |
+| #405 (2) | *Decided by the author, 28 December 2026.* Where something is seen that only may have ended the use, the care goes on | it ends there, since it isn't lost in every course (#115) | a ship on which nearly all were lost, and a killer that pays for one of the few |
 
 ## The rows by the rule they are cases of
 
@@ -61,11 +61,11 @@ After two reviews of 28 December 2026. **To go through the decisions, start here
 
 **Beside the rules.**
 - *Follow after all (#405):* #347 (4), whoever has the ship picks among equals (R37); both mends of #399, how long the care is owed (#115) and that a friend can't let the killer off (#152, #397).
-- *How a claim is taken up, and one narrow question:* #405. One has what one collected, as one has a thing by using it. Open is what holds where something is seen that only may have ended a use.
+- *How a claim is taken up, and one narrow question:* #405. One has what one collected, as one has a thing by using it. Where something is seen that only may have ended a use, the care goes on (the author).
 - *Follows from an older result (#400):* #346 (6), found food (R37); #370 (2) and (3), nobody has to guard against another's wrong, nor answers for it unless it helped it on (R21, #290); #377 (1), a killer keeps its own share and no more (R21); #377 (3), a claim to evidence counts once somebody has begun to look (#314).
 - *Follows as well:* #375 (1), as one would answer for a thing by another's act otherwise (#155); #377 (2), as to defend oneself is no wrong (R21). #392 follows for whoever holds that wrongdoers owe (#394).
 - *About method or wording, or a count:* #373, #384, #396.
 - *Reversed:* #355.
 - *How a premise is read, confirmed by the author:* #402. Nobody's way to object is ended by another, and none is provided, as #154 has it for places.
 
-**So one narrow question is left to decide,** #405 (2), and one reading to look at, #405 (4), in place of thirty-nine rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).
+**So nothing is left to decide by itself,** and one reading is left to look at, #405 (4), in place of thirty-nine rows. That a rival denies an older result was read and not proved; [#400](results/301-350.md#400) has the list, and what would be open again if one of the older results went. To reverse a row alone is possible where it stands alone (#354).

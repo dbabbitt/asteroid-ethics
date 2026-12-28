@@ -16,6 +16,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #40 | #386 | kept up |
 | #88 | #377 | kept up |
 | #111 | #377 | not named there |
+| #115 | #405 | *corrected:* a doubt that the wrong made |
 | #119 | #399 | kept up |
 | #125 | #134 | kept up |
 | #126 | #312 | kept up |
