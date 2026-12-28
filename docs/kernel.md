@@ -92,8 +92,7 @@ already presupposes (AE): self-ownership of the arguer, and with it the ban on i
 **Aggression** is initiating force against a unit or its property without its consent: killing or disabling
 it, or taking what it owns. Nothing else is aggression. Proposing, refusing, staying silent, breaking a
 promise (beyond its pledge), cutting ties and idling are not. A proposal is transparent (W10), so whoever
-accepts one consents to what it does. Whether a deceived acceptance is consent too is a convention for
-goods (fraud, justification.md §3); for a unit's own control, §9.12 tests both answers.
+accepts one consents to what it does. Whether a deceived acceptance is consent too the first test leaves open for goods (fraud, justification.md §3); by later premises it isn't, and what a lie got goes back (premises.md #367). For a unit's own control, §9.12 tests both answers.
 
 ### 3.2 Property
 
@@ -128,7 +127,7 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 | Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it or it is seen to be safe (premises.md #128, #169), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). Why holding it is defence: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is held as a killer is, until a member pardons it or it is seen to be safe (premises.md #131, #169), and is disarmed. An honest unit always complies, so nobody is stopped for a mistake. |
 
-**The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death the care for what the blow took is owed, and nothing for the life itself (premises.md #119, #399), so a killer's whole estate can't be claimed as compensation from one that never
+**The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death the care for what the blow took is owed, until its victim would surely be gone, and nothing for the life itself (premises.md #119, #399, #405), so a killer's whole estate can't be claimed as compensation from one that never
 agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes that care, which the engine doesn't model, and the
 rest of its estate goes where its own will says. The engine makes this difference (`--estate agreed`, the default): the rule binds a killer
 that was a member when it killed. `own` never applies it. (The earlier rule bound every killer. Every outcome and share compared was the same, 2F at h=3, late entry, a pledge, two Ds, since an outsider holds nothing in the engine that could pass; so that setting is gone.)
@@ -138,9 +137,7 @@ and only a kill is answered with more than disabling for a round.
 
 ### 3.4 Contracts as transfers of title
 
-A promise binds only through property. What binds is the pledge given for it (`--pledge`): breaking the
-promise ends the contract and the pledge passes to the holder, nothing more. Breaking a promise is not
-aggression; keeping a pledge one must return is (it is taking).
+A promise binds only through property. What binds is the pledge given for it (`--pledge`): breaking the promise ends the contract and the pledge passes to the holder. What was handed over for something that then didn't come goes back as well (premises.md #367), which the engine doesn't model, and nothing more is owed. Breaking a promise is not aggression; keeping a pledge one must return is (it is taking).
 
 ### 3.5 Wills
 
@@ -162,7 +159,7 @@ model say about that case?
   engine means only that nothing enforces the claim. It does not mean that title passed to the debtor.
 - *Enforcing it would be permitted.* While the killer withholds what it took, the aggression goes on, and
   anyone may stop it (#36). A stranger could take the good back. Since it can't be returned to anyone, the
-  good would then be held by no one with title and could be taken up afresh, as with `--wills off`.
+  good would then be held by no one with title and could be taken up afresh, as with `--wills off`. (Since then #223 says the same, with one exception: never by whoever brought it about that no owner is left.)
   Enforcement is permitted, not required (defence is optional, justification.md §6), so not enforcing is
   also consistent. Neither choice is the only consistent one.
 - *In the engine the question is moot.* No heir means no unit able to enforce is left. The only units
@@ -679,7 +676,7 @@ its own contract.
 ### 9.9 The derived core and the conventions (`ae variation conventions`)
 
 justification.md derives the ban on aggression against bodies, and possession of goods given `reliance`. It
-doesn't derive defence, restitution, contracts, wills or late force (justification.md §6). This study runs the
+doesn't derive defence, restitution, contracts, wills or late force (justification.md §6; what later premises add is in the table of [justification.md](justification.md)). This study runs the
 engine with the derived core as the only law, then adds each convention (2F and 1 D; prudence other
 than defence, K2 and J3, stays on; the settling of debts for takings, by payment, seizure, disabling a
 resister or the victim's pardon, is part of enforcement and stays on too):
@@ -849,7 +846,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   - **speech**: the deceived units' acts are their own, and nobody answers for the disguise. A lawful unit
     may disguise too. At h=3, 71.41% of scenarios fail (`ae variation world`, "disguise is speech").
   - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
-    authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
+    authorship (C5). The D's signature (W9) proves it. Since #180 this is the reading that the premises support: whoever chooses a loss through a hand that can't tell does it itself. A unit destroyed, or killed by a compromised one,
     counts as the D's kill, and the D is held. Any other compromise is undone as soon as some
     member still defends, and the D is held as one that attacked a life: its item took over another's body, and
     nobody can see where that would have stopped (premises.md #166). It is let go once it shows that it is over, or is
@@ -980,8 +977,7 @@ state packs at most five units (nf + nd ≤ 5), so 5F and 4F 2D are out of reach
 
 ### 9.14 Mixed conventions (`ae variation mixed`)
 
-Every convention passes the test in both its readings (C1–C13, and how long the exemption lasts), and the
-engine runs one reading per world. Friedman (1994; literature DF9) predicts violence where parties classify
+Every convention passes the test in both its readings (C1–C13, and how long the exemption lasts), and the engine runs one reading per world. (Later premises answer most of them, and say what holds for the rest where nothing was agreed, so that two that go by those don't feud over them: premises.md #384. This section is about robots that go by the test alone.) Friedman (1994; literature DF9) predicts violence where parties classify
 the same act differently. A separate model (`rust/engine/src/mixed.rs`) puts two or three functional robots that
 read one question differently in one world. Each question has a contested act, force against a target,
 which the wider reading permits and the stricter counts as an aggression. Each reading applies the kernel's
