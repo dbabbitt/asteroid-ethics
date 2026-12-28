@@ -231,6 +231,27 @@ fn turns_on(has: &dyn Fn(u32) -> bool) -> (Vec<usize>, Vec<u32>) {
     (on, (0..1024).filter(|&c| c & !mask == 0 && has(c)).collect())
 }
 
+/// The conventions as later results settle them (#384): C1 and C8 (between the two of a deal), C4, C5, C7, C10 and C13, with C2, C9 and C14 either way. How many states were seen; per way those three are set, the faults without the repairs and with them; and the faults that come if one settled convention is turned back, over all ways to set the three.
+pub(crate) fn as_settled() -> (u64, Vec<(u32, u32, u32)>, Vec<(&'static str, u32, u32)>) {
+    let set = C1 | C8 | C4 | C5;
+    let ways: Vec<u32> = (0..8u32).map(|c| [C2, C9, C14].iter().enumerate().map(|(i, b)| (c >> i & 1) * b).sum()).collect();
+    let mut states = 0;
+    let mut run = |conv: u32, repaired: bool| {
+        let (found, n) = faults(&Law { conv, repaired });
+        states += n as u64;
+        found
+    };
+    let left = ways.iter().enumerate().map(|(i, w)| (i as u32, run(set | w, false), run(set | w, true))).collect();
+    let turned = [C1, C8, C4, C5, C7, C10, C13]
+        .iter()
+        .map(|b| {
+            let both = [false, true].map(|repaired| ways.iter().fold(0, |f, w| f | run((set ^ b) | w, repaired)));
+            (NAMES[b.trailing_zeros() as usize].0, both[0], both[1])
+        })
+        .collect();
+    (states, left, turned)
+}
+
 pub fn report() -> String {
     let mut out = format!("the conventions together: 3 robots, 2 goods, up to {EVENTS} events, all 1024 combinations of ten conventions\n\nsecond readings:\n");
     for (c, what) in NAMES {
