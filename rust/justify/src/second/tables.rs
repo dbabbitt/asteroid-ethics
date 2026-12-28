@@ -5595,3 +5595,58 @@ pub(super) fn what_for() -> Check {
     }
     Ok(cases)
 }
+
+/// The later rules on deals beside the older ones (#368). A thing is given, handed over for something, lent or promised; by its owner, an agent that kept to what others were shown and not to its orders, a stranger, or a machine by a slip that the other could tell or couldn't;
+/// freely, under a threat or in a panic. What it was shown to be for didn't come, or was a lie, or something failed that nobody had shown, or nothing; it was said to pass at once, or not; it was the last part its owner argues with, or not. The receiver has it, or its older creditor asks for it, or a later buyer has it.
+/// May the one that has it, or asks, have it? Each rule is put down as its own text says it; then as mended, where one rule is left, and the one question that C1 and C8 leave open.
+pub(super) fn deals_again() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut keeps, mut open) = (0u64, 0u32, [0u32; 3], 0u32);
+    for code in 0..4 * 5 * 3 * 4 * 2 * 2 * 3u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d
+        };
+        let (word, who, how, failed, at_once, last, asks) = (next(4), next(5), next(3), next(4), next(2) == 1, next(2) == 1, next(3) as usize);
+        if word >= 2 && (failed > 0 || at_once) {
+            continue;
+        }
+        cases += 1;
+        let let_go = word < 2 && !last && !matches!(who, 2 | 3) && how == 0;
+        let back = (failed == 1 && !at_once) || failed == 2;
+        let one = if let_go && back && asks == 2 { None } else { Some(let_go && !back) };
+        open += u32::from(one.is_none());
+        keeps[asks] += u32::from(one == Some(true));
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = vec![];
+            let mut say = |n: u32, yes: bool, bound: bool| if !mended || bound { says.push((n, yes)) };
+            if word < 2 { say(8, true, one == Some(true)); } // title passes by delivery
+            if word == 3 { say(18, false, true); }
+            if word == 2 { say(82, false, true); }
+            if last { say(292, false, true); }
+            if who == 2 { say(20, false, true); }
+            if who == 1 && word < 2 { say(358, true, one == Some(true)); } // as others were shown
+            if who == 4 && word < 2 { say(356, true, one == Some(true)); }
+            if who == 3 { say(356, false, true); }
+            if how == 1 { say(14, false, true); }
+            if how == 2 { say(186, false, true); }
+            if (failed == 1 || failed == 2) && at_once { say(367, true, failed == 1 && one == Some(true)); }
+            if (failed == 1 || failed == 2) && !at_once { say(367, false, one == Some(false)); }
+            if failed == 2 || (failed == 1 && !at_once) { say(365, false, one == Some(false)); } // a condition both could tell
+            if failed == 3 { say(365, true, one == Some(true)); }
+            if asks == 1 { say(129, true, one == Some(true)); } // a claim reaches what its debtor has
+            if mended {
+                if one.is_none() != says.is_empty() || says.iter().any(|s| Some(s.1) != one) {
+                    return fail("one rule", (word, who, how, failed, at_once, last, asks, says));
+                }
+                continue;
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    let new: Vec<_> = clashes.iter().filter(|((a, b), _)| [358, 365, 367, 129].contains(a) && [358, 365, 367, 129].contains(b)).collect();
+    counts(format!("{cases} clashing {clashing} pairs {} keeps {keeps:?} open {open} among the new {new:?}", clashes.len()), "1620 clashing 1410 pairs 37 keeps [30, 30, 30] open 18 among the new [((129, 365), 180), ((129, 367), 120), ((358, 365), 108), ((358, 367), 72), ((367, 365), 180)]")?;
+    Ok(cases)
+}

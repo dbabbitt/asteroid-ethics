@@ -24932,3 +24932,11 @@ theorem goes_back (for_it came said_at_once back : Prop) (only_failed : back →
 theorem creditor_too (goes_back debtors reaches : Prop) (own : debtors → ¬ goes_back) (claim : reaches → debtors) (b : goes_back) : ¬ reaches := fun r => own (claim r) b
 
 end AE.Exchange
+
+namespace AE.DealsAgain
+
+/-- **"Yours at once" answers one thing**: it passes over a price that hasn't come yet, and not over what was shown and wasn't so. Then a thing sold at once goes back exactly if it was got by a lie on what the deal was about. -/
+theorem at_once (late lied said_at_once back : Prop) (rule : back ↔ (late ∧ ¬ said_at_once) ∨ lied) (s : said_at_once) : back ↔ lied := by
+  rw [rule]; exact ⟨fun h => h.elim (fun x => absurd s x.2) id, Or.inr⟩
+
+end AE.DealsAgain
