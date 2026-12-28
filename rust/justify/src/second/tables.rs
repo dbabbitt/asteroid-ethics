@@ -8220,12 +8220,12 @@ fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
     let least = clear && !milder;
     let mut says = vec![];
     // 1: nobody is deprived of what it argues from, unless every choice deprives somebody
-    let ends = robot && why < 2 && stake < 3 && (force == 3 || (at && dies && told_to_go));
+    let ends = robot && stake < 3 && (force == 3 || (at && dies && told_to_go));
     if ends {
         says.push((1, false));
     }
     // 2: no kind of loss that the wrong wouldn't cause; printed of a wrong, though a danger may be nobody's wrong
-    if robot && why < 2 && (body > stake || (!mended && danger && doing == 1 && body > 0)) {
+    if robot && (body > stake || (!mended && danger && doing == 1 && body > 0)) {
         says.push((2, false));
     }
     // 3: whoever is only put back where it would have been has lost nothing (of whoever is told to leave off, as mended)
@@ -8238,7 +8238,7 @@ fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
     }
     let unsure = is == 2 || (is == 1 && !own && !(mended && at)); // one that is at a thing and may be only pausing goes on as before
     let undone = (is == 1 || is == 2) && stake > 0 && force == 0 && !(mended && (robot || barred));
-    if why < 2 && !(at && on == 2) && (is == 3 || (unsure && !(mended && undone && !robot))) {
+    if is == 3 || (unsure && !(mended && undone && !robot)) {
         says.push((5, false));
     }
     if danger && unsure && undone && least {
@@ -8249,14 +8249,12 @@ fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         says.push((7, true));
     }
     // 8: the questions, all of them yes
-    if why < 2 && !(at && on == 2) {
-        let five = clear && (is == 0 || (is == 1 && own && force == 0)) && body <= stake && !milder && !(force == 3 && doing == 1);
-        let yes = if mended { six(f, true).iter().all(|q| *q) } else { five };
-        if yes {
-            says.push((8, true));
-        } else if mended {
-            says.push((8, false));
-        }
+    let five = clear && (is == 0 || (is == 1 && own && force == 0)) && body <= stake && !milder && !(force == 3 && doing == 1);
+    let yes = if mended { six(f, true).iter().all(|q| *q) } else { five };
+    if yes {
+        says.push((8, true));
+    } else if mended {
+        says.push((8, false));
     }
     says
 }
@@ -8270,6 +8268,7 @@ pub(super) fn force_wording() -> Check {
         let mut clashes = BTreeMap::new();
         let mut against: BTreeMap<(u32, bool), u32> = BTreeMap::new();
         let mut five: BTreeMap<(u8, u8, u8), u32> = BTreeMap::new(); // what the questions permit against the table, by what is touched, why, and by whose doing it is there
+        let mut spoke: BTreeMap<(u32, bool), u32> = BTreeMap::new();
         let [mut asked, mut clash, mut denied, mut silent] = [0u32; 4];
         for i in 0..2 * 2 * 4 * 3 * 3 * 3 * 4u32 {
             let (on, why, is, doing) = ((i % 2 * 2) as u8, (i / 2 % 2) as u8, (i / 4 % 4) as u8, (i / 16 % 3) as u8);
@@ -8286,6 +8285,7 @@ pub(super) fn force_wording() -> Check {
                 let says = force_as_printed(&f, mended);
                 clash += u32::from(pull_apart(&says, &mut clashes));
                 silent += u32::from(says.is_empty());
+                says.iter().for_each(|s| *spoke.entry(*s).or_default() += 1);
                 let wrong: Vec<_> = says.iter().filter(|s| s.1 != table).collect();
                 denied += u32::from(!wrong.is_empty());
                 for w in wrong {
@@ -8296,7 +8296,7 @@ pub(super) fn force_wording() -> Check {
                 }
             }
         }
-        found.push((asked, clash, denied, silent, clashes, against, five));
+        found.push((asked, clash, denied, silent, clashes, against, five, spoke));
     }
     // a debtor's last, towards one that is in want by its wrong: printed, "what it needs"; mended, a thing that can be handed over
     let mut last = [0u32; 2];
@@ -8309,6 +8309,6 @@ pub(super) fn force_wording() -> Check {
             last[1] += u32::from((debt == 2 && kind == 0) != table);
         }
     }
-    counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 24, (6, true): 16, (8, true): 139}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 59, (2, 0, 0): 4, (2, 0, 2): 4}), (6304, 0, 0, 0, {}, {}, {})]; its last [2, 0]")?;
+    counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 24, (6, true): 16, (8, true): 139}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 59, (2, 0, 0): 4, (2, 0, 2): 4}, {(1, false): 2528, (2, false): 3024, (3, true): 40, (4, false): 3152, (5, false): 4024, (6, true): 24, (7, true): 2, (8, true): 258}), (6304, 0, 0, 0, {}, {}, {}, {(1, false): 2528, (2, false): 2960, (3, true): 24, (4, false): 3152, (5, false): 3192, (6, true): 8, (7, true): 6, (8, false): 6134, (8, true): 170})]; its last [2, 0]")?;
     Ok(cases)
 }
