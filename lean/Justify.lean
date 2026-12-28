@@ -25182,3 +25182,15 @@ theorem owner_can_show {D : Type} (keeps sold open_ : D → Prop) (rule : ∀ d,
   fun k => h.elim (rule d k).2 (fun n => n (rule d k).1)
 
 end AE.LaterBuyer
+
+namespace AE.WhatIsLeft
+
+/-- **A question left to the parties still has an answer where they gave none**, and only one: what they agreed if they did, and otherwise what holds where nothing was said. -/
+theorem one_answer {V : Type} (agreed : Option V) (silent : V) : ∃ v, (v = agreed.getD silent) ∧ ∀ w, w = agreed.getD silent → w = v :=
+  ⟨_, rfl, fun _ h => h⟩
+
+/-- **Two that read a question differently, and agreed on nothing, are under one verdict**: what each of them holds to be right doesn't come into it. -/
+theorem no_feud {R Q V : Type} (holds holds' : R → Q → V) (agreed : Q → Option V) (silent : Q → V) (verdict : (R → Q → V) → Q → V) (rule : ∀ h q, verdict h q = (agreed q).getD (silent q)) (q : Q) : verdict holds q = verdict holds' q := by
+  rw [rule, rule]
+
+end AE.WhatIsLeft

@@ -6732,3 +6732,14 @@ pub(super) fn later_buyer() -> Check {
     }
     Ok(cases)
 }
+
+/// What is left of the fifteen conventions (#384). Later results settled most of the ten that #153 put on one history. Here they are set as settled, with those that are left (C2, C9 for what is of use, C14) either way, and every history of up to five events is searched for the faults of #153, without its repairs and with them.
+/// Then each settled one is turned back by itself: does a fault return?
+pub(super) fn what_is_left() -> Check {
+    let (states, left, turned) = crate::together::as_settled();
+    counts(format!("{left:?} turned back {turned:?}"), "[(0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0), (4, 4, 0), (5, 4, 0), (6, 4, 0), (7, 4, 0)] turned back [(\"C1\", 4, 0), (\"C8\", 5, 0), (\"C4\", 0, 0), (\"C5\", 4, 0), (\"C7\", 4, 0), (\"C10\", 0, 0), (\"C13\", 6, 0)]")?;
+    if left.iter().any(|l| l.2 != 0) {
+        return fail("a fault with the repairs", left);
+    }
+    Ok(states)
+}
