@@ -113,9 +113,11 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #388 | #389 | kept up |
 | #389 | #392 | kept up |
 | #391 | #395 | kept up |
+| #391 | #438 | not named there |
 | #392 | #393, #394 | kept up |
 | #393 | #394, #395 | kept up |
 | #393 | #425 | kept up |
+| #395 | #438 | *corrected:* the paper had "far more than it could ever use", and it is need that is known there; what surely nobody uses is open |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |

@@ -920,6 +920,7 @@ theorem AE.SomeDay.before_use : ∀ (lost used : Nat → Prop), (∀ (t : Nat), 
 theorem AE.SomeDay.same_either_way : ∀ (s e h t : Nat), t < h → ∀ (good : Prop), AE.SomeDay.Goes s e h good t ↔ s ≤ t ∧ t < e
 theorem AE.Sources.known_iff : ∀ {I P : Type} (ws : List I) (rests : I → P → Prop) (k : Nat), AE.Sources.Known ws rests k ↔ ∀ (bad : List P), bad.length ≤ k → ∃ (i : I), i ∈ ws ∧ ∀ (p : P), p ∈ bad → ¬rests i p
 theorem AE.Spare.drained : ∀ (n s : Nat), 1 ≤ s → AE.Spare.after n s = max 1 (s - n)
+theorem AE.Spare.surely_unused_is_open : ∀ {W : Type} (barred : Prop) (owner_uses : W → Prop), (barred → ∃ (w : W), owner_uses w) → (∀ (w : W), ¬owner_uses w) → ¬barred
 theorem AE.Spill.lasting_spills : ¬AE.Spill.Clean AE.Force.estoppel
 theorem AE.Spill.restraint_spills : ∃ (l : List (Nat × Bool)), AE.Spill.spill (AE.Force.nowS l) (AE.Force.incap l) ≠ 0
 theorem AE.Stakes.lethal_ceiling : ∀ {A : Type} (may ends less kill : A → Prop), (∀ (a : A), may a → ¬kill a) → (∀ (a : A), less a → ¬kill a) → (∀ (a : A), ¬may a → ends a → ¬less a → kill a) → (∀ (a : A), kill a → ¬AE.Stakes.Faulted (AE.Stakes.lost True (ends a)) true) → ∀ (a : A), kill a ↔ ¬may a ∧ ends a ∧ ¬less a

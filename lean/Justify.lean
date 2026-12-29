@@ -26000,3 +26000,15 @@ theorem a_stranger_may_not {W : Type} (alone treated : W → Nat) (well : W) (no
   fun h => Nat.not_lt.mpr (nothing ▸ h well) costs
 
 end AE.OnADoubt
+
+namespace AE.Spare
+
+/-- **What surely nobody will use is open.** If a use is barred only where it stops another one, in some way things may be, then a store that its owner surely will make no use of is open. -/
+theorem surely_unused_is_open {W : Type} (barred : Prop) (owner_uses : W → Prop) (only : barred → ∃ w, owner_uses w) (none : ∀ w, ¬ owner_uses w) : ¬ barred :=
+  fun b => (only b).elim none
+
+/-- **And want has no part in it.** Where a verdict goes by what use is stopped, two that come and stop the same are treated alike, whether or not one of them is in want. -/
+theorem want_has_no_part {C L : Type} (stops : C → L) (may : C → Prop) (by_what_it_stops : ∀ a b, stops a = stops b → (may a ↔ may b)) (hungry fed : C) (same : stops hungry = stops fed) : may hungry ↔ may fed :=
+  by_what_it_stops hungry fed same
+
+end AE.Spare

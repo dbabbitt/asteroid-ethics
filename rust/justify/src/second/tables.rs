@@ -10138,3 +10138,32 @@ pub(super) fn operate_on_a_doubt() -> Check {
     counts(format!("{cases} may, a stranger and its guardian {may:?}, the table parts {parts:?}, a guardian asked what a stranger is {as_a_stranger}"), "72 may, a stranger and its guardian [5, 21], the table parts [0, 0], a guardian asked what a stranger is 2")?;
     Ok(cases)
 }
+
+/// To spare: not needed, or not used (#438). Somebody has a store that it surely will never need, all bounds being known (#395). It will surely make some other use of it (sell it, give it to another, feed a machine), perhaps, or surely none; and whoever comes is in want, or isn't.
+/// May the one that comes take a loaf? Never, by title to the letter; if it is in want; if its owner surely will make no use of it (#113, `never_back`); or in either of the last two cases.
+/// Counted: that a use its owner has begun, or may have, is stopped; that a use is barred that stops nobody's; and that two that come are treated unlike, though the owner loses the same by both.
+pub(super) fn not_needed_or_not_used() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 4];
+    for uses in Clear::EACH.iter().copied() {
+        let readings = |want: bool| {
+            let spare = uses == Clear::Not;
+            // the table on conduct: is a thing at rest open, whose owner needs it (0), may come back to it (2), surely won't (3)?
+            let table = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is: [Is::Surely, Is::Doubt, Is::SurelyNot][uses as usize], doing: Doing::OwnWrong, stake: 0, may_die: false, dies: want, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::ForGood });
+            (spare == table).then_some([false, want, spare, want || spare])
+        };
+        for want in [false, true] {
+            cases += 1;
+            let (Some(open), Some(other)) = (readings(want), readings(!want)) else {
+                return fail("the table on conduct", (uses, want));
+            };
+            for (k, f) in faults.iter_mut().enumerate() {
+                f[0] += u32::from(open[k] && uses != Clear::Not);
+                f[1] += u32::from(!open[k] && uses == Clear::Not);
+                f[2] += u32::from(open[k] != other[k]);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "6 [[0, 2, 0], [2, 1, 6], [0, 0, 0], [2, 0, 4]]")?;
+    Ok(cases)
+}

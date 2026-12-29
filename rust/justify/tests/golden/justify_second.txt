@@ -299,6 +299,7 @@ results proved in Lean, written a second time and tested over small cases
   how alike                                        #435        holds in all 23504 cases
   whoever burns its boats                          #436        holds in all 18 cases
   an operation on a doubt                          #437        holds in all 72 cases
+  not needed, or not used                          #438        holds in all 6 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
