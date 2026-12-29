@@ -25988,3 +25988,15 @@ theorem nobody_comes (is_open gives_way may_come : Prop) (only : ¬ is_open → 
   Classical.byContradiction fun h => n (only h).1
 
 end AE.Boats
+
+namespace AE.OnADoubt
+
+/-- **An operation on a doubt isn't idle.** `alone w` and `treated w`: what is lost for good if things are as in `w`. If in one of the ways it would lose more left alone, then to leave it alone isn't "never worse", and rules the treatment out in no case. -/
+theorem not_idle {W : Type} (alone treated : W → Nat) (ill : W) (worse_alone : treated ill < alone ill) : ¬ ∀ w, alone w ≤ treated w :=
+  fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le worse_alone (h ill))
+
+/-- **A stranger has no such choice.** It has to leave the other surely no worse off than if left alone; if in one of the ways the other isn't ill, whatever costs it something lasting fails that. -/
+theorem a_stranger_may_not {W : Type} (alone treated : W → Nat) (well : W) (nothing : alone well = 0) (costs : 0 < treated well) : ¬ ∀ w, treated w ≤ alone w :=
+  fun h => Nat.not_lt.mpr (nothing ▸ h well) costs
+
+end AE.OnADoubt

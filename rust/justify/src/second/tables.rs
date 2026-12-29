@@ -929,7 +929,11 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         say(186, false, word);
         say(181, true, is == Is::Surely && !word && takes < stake && least);
         say(181, true, (is == Is::DoubtByWrong || is == Is::Doubt) && !word && takes == 0 && stake > 0 && least);
-        say(181, false, !ward && (takes >= stake || ((is == Is::DoubtByWrong || is == Is::Doubt) && takes > 0) || is == Is::SurelyNot));
+        // and its guardian whatever isn't idle: nothing else is never worse and perhaps better (#437)
+        let idle = !(is == Is::Surely && takes <= stake || (is == Is::DoubtByWrong || is == Is::Doubt) && takes < stake);
+        say(187, true, guards && !idle && least && force != Force::Kill);
+        say(187, false, guards && !ward && idle);
+        say(181, false, !guards && (takes >= stake || ((is == Is::DoubtByWrong || is == Is::Doubt) && takes > 0) || is == Is::SurelyNot));
     }
     if thing && danger {
         say(160, true, is == Is::Surely && least);
@@ -968,6 +972,8 @@ pub(super) fn one_rule(f: &Facts) -> bool {
             (On::Thing, _) => sure || (doubt && stake > 0 && !barred),
             (_, Why::Danger) => person(takes <= stake && (sure || (is == Is::DoubtByWrong && own && !drone && force < Force::Harm) || (drone && doubt && hold && stake > 0))),
             (_, Why::AtOnesThing) => person(is < Is::Doubt && takes <= stake && (hold || doing == Doing::OwnWrong) && !(dies && (guards || doing == Doing::NoWrong || (told_to_go && stake < 3))) && (worse == Worse::No || (doing == Doing::OwnWrong && stake == 3))),
+            // its guardian chooses whatever isn't idle (#187, #437); others only what surely leaves it better off
+            (_, Why::ForItsSake) if guards => person((sure && takes <= stake) || (doubt && takes < stake)),
             (_, Why::ForItsSake) => person((!barred || drone) && takes < stake && (sure || (doubt && takes == 0))),
         }
 }
@@ -1043,7 +1049,7 @@ pub(super) fn one_table() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 410) {
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 418) {
         return fail("which rules clash", (cases, clashing, silent, permits, pairs));
     }
     Ok(cases)
@@ -4716,7 +4722,7 @@ pub(super) fn knife_edges() -> Check {
             println!("  {:<14} {:?}", NAMES[k], turns[k]);
         }
     }
-    let pinned = [[43, 0], [125, 2], [51, 2], [502, 78], [130, 48], [188, 76], [0, 0], [100, 0], [76, 8], [28, 0], [19, 0], [238, 38], [410, 38]];
+    let pinned = [[43, 0], [133, 2], [55, 2], [514, 78], [130, 48], [200, 76], [0, 0], [100, 0], [76, 8], [28, 0], [19, 0], [246, 38], [418, 38]];
     if turns != pinned {
         return fail("the edges have moved", turns);
     }
@@ -6048,7 +6054,7 @@ pub(super) fn whose_certainty() -> Check {
         let takes = [0, 2, 1, 2][f.force as usize].max(if f.dies { 2 } else { 0 });
         hit[f.is as usize][takes] += 1;
     }
-    counts(format!("hit for nothing {hit:?}, all the same {told}"), "hit for nothing [[43, 18, 51], [39, 3, 46], [8, 0, 0]], all the same 114")?;
+    counts(format!("hit for nothing {hit:?}, all the same {told}"), "hit for nothing [[43, 20, 53], [39, 5, 46], [8, 2, 0]], all the same 114")?;
     if left != [(2, 6)] {
         return fail("which readings are left", (left, faults));
     }
@@ -7597,8 +7603,8 @@ pub(super) fn great_stores() -> Check {
 /// Whoever changes a question changes it here, and in `six` below, or the build fails.
 pub const SIX: [&str; 6] = [
     "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186).",
-    "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181).",
-    "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181).",
+    "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437).",
+    "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
     "**Is nobody uninvolved left worse off?** (#174)",
     "**Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157).",
@@ -7618,10 +7624,10 @@ fn six(f: &Facts, mended: bool) -> [bool; 6] {
         (On::Thing, _) => stake > 0 && !barred,
         (_, Why::Danger) => (is == Is::DoubtByWrong && own && !drone && force < Force::Harm) || (drone && hold && stake > 0),
         (_, Why::AtOnesThing) => is == Is::DoubtByWrong,
-        _ => takes == 0,
+        _ => takes == 0 || (f.guards && takes < stake),
     };
     let most = if at { doing == Doing::OwnWrong || (hold && worse == Worse::No && !(dies && doing == Doing::NoWrong)) } else { force != Force::Kill || (own && !drone) };
-    [is != Is::SurelyNot && !(sake && barred && !drone), sure || if_not_sure, if sake { takes < stake } else { takes <= stake }, !milder, clear, most]
+    [is != Is::SurelyNot && !(sake && barred && !drone), sure || if_not_sure, if sake && !(sure && f.guards) { takes < stake } else { takes <= stake }, !milder, clear, most]
 }
 
 /// The six questions, asked of the table (#396). `one_rule` is what the table comes to, and the page puts it to a reader in six questions. Do they come to the same? As they were worded they didn't.
@@ -7663,7 +7669,7 @@ pub(super) fn six_questions() -> Check {
         strict += u32::from(!before && one);
         guest += u32::from(before && !one && why == 1 && doing == 1);
     }
-    counts(format!("forbidden by one question alone {alone:?}; as worded before, permitted against the table {lax}, of a guest {guest}, and forbidden against it {strict}"), "forbidden by one question alone [23, 152, 273, 238, 238, 191]; as worded before, permitted against the table 167, of a guest 29, and forbidden against it 20")?;
+    counts(format!("forbidden by one question alone {alone:?}; as worded before, permitted against the table {lax}, of a guest {guest}, and forbidden against it {strict}"), "forbidden by one question alone [25, 148, 269, 246, 246, 193]; as worded before, permitted against the table 163, of a guest 29, and forbidden against it 24")?;
     if alone.contains(&0) {
         return fail("a question that nothing needs", alone);
     }
@@ -10096,5 +10102,39 @@ pub(super) fn burnt_boats() -> Check {
         }
     }
     counts(format!("{cases} {faults:?}"), "18 [[2, 0, 2], [0, 0, 0], [0, 0, 0], [0, 6, 6]]")?;
+    Ok(cases)
+}
+
+/// An operation on a doubt (#437). A drone is ill: surely, perhaps, or not. Left alone it would lose nothing for good, a function of its body, or its life. A treatment surely ends that, and costs it nothing for good or a function; something milder does as well, or nothing does. Its guardian chooses it, or a stranger.
+/// By #187 a guardian may choose whatever isn't idle: nothing else is never worse and perhaps better, however things may be. By #181 a stranger may do what surely leaves it better off than if it was left alone, or costs it nothing. The table on conduct (#248) is asked beside both.
+pub(super) fn operate_on_a_doubt() -> Check {
+    let mut cases = 0u64;
+    let mut parts = [0u32; 2];
+    let mut may = [0u32; 2];
+    let mut as_a_stranger = 0u32;
+    for (is, stake, costs, milder) in [Is::Surely, Is::Doubt, Is::SurelyNot].into_iter().flat_map(|i| [0u8, 2, 3].into_iter().flat_map(move |s| [(i, s, 0u8, false), (i, s, 0, true), (i, s, 2, false), (i, s, 2, true)])) {
+        // what is lost if it is ill and if it isn't
+        let ways: &[bool] = match is {
+            Is::Surely => &[true],
+            Is::Doubt => &[true, false],
+            _ => &[false],
+        };
+        let alone = |ill: bool| if ill { stake } else { 0 };
+        let never_worse = |a: &dyn Fn(bool) -> u8, b: &dyn Fn(bool) -> u8| ways.iter().all(|w| a(*w) <= b(*w));
+        let treated = |_: bool| costs;
+        let gentler = |_: bool| 0u8;
+        let idle = [(true, &alone as &dyn Fn(bool) -> u8), (milder, &gentler)].into_iter().any(|(there, other)| there && never_worse(other, &treated) && !never_worse(&treated, other));
+        for guards in [true, false] {
+            cases += 1;
+            let force = if costs == 0 { Force::Hold } else { Force::Harm };
+            let table = one_rule(&Facts { on: On::Drone, guards, why: Why::ForItsSake, is, doing: Doing::NoWrong, stake, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder, clear: true, force });
+            let by_word = if guards { !idle } else { !milder && stake > costs && (is == Is::Surely || (is == Is::Doubt && costs == 0)) };
+            may[usize::from(guards)] += u32::from(by_word);
+            parts[usize::from(guards)] += u32::from(by_word != table);
+            // its guardian asked what a stranger is, as the table had it before
+            as_a_stranger += u32::from(guards && by_word && costs > 0 && !(!milder && stake > costs && is == Is::Surely));
+        }
+    }
+    counts(format!("{cases} may, a stranger and its guardian {may:?}, the table parts {parts:?}, a guardian asked what a stranger is {as_a_stranger}"), "72 may, a stranger and its guardian [5, 21], the table parts [0, 0], a guardian asked what a stranger is 2")?;
     Ok(cases)
 }

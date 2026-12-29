@@ -49,6 +49,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #246 | #341 | kept up |
 | #247 | #341 | not named there |
 | #248 | #373 | *corrected:* when a hold ends |
+| #248 | #437 | kept up |
 | #249 | #250, #342 | kept up |
 | #249 | #416 | kept up |
 | #250 | #342 | kept up |
@@ -84,6 +85,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #345 | #407 | *corrected:* who goes without, in P1 |
 | #345 | #408 | *corrected:* who goes without, in P1 |
 | #347 | #405 | not named there |
+| #350 | #437 | not named there |
 | #352 | #360, #371, #373 | not named there |
 | #352 | #409 | *corrected:* land that was stolen once |
 | #352 | #436 | kept up |
