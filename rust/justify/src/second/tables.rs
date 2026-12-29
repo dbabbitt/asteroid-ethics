@@ -8828,3 +8828,58 @@ pub(super) fn wards_and_rooms() -> Check {
     counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 2, 2: 1} 0, [[2, 0], [0, 0], [0, 2]]")?;
     Ok(cases)
 }
+
+/// Whoever makes a point of not asking (#412). A guest could still go, and didn't. It saw that this might be the last ship, or it never crossed its mind; that it saw it can be shown, or can't; nobody told it, or it was told and shut its ears, or was told and listened.
+/// Every rule on when it is taken to have known, 512 of them. Asked of each: that nobody is taken to have known what it neither saw nor was told; that others treat alike what looks alike to them; that whoever was told knew; that whoever was shown to have seen it did.
+/// And does it ever pay to look away? What does each kind have to bear, by the rule that is left?
+pub(super) fn not_asking() -> Check {
+    let mut cases = 0u64;
+    // what it was: saw, that can be shown, told (0 no, 1 but wouldn't hear it, 2 and heard it)
+    let states: Vec<(bool, bool, u8)> = [(false, false), (true, false), (true, true)].into_iter().flat_map(|(s, w)| (0..3u8).map(move |t| (s, w, t))).collect();
+    let mut left = vec![];
+    let mut fails = [0u32; 4];
+    for rule in 0..1u32 << states.len() {
+        cases += 1;
+        let knew = |i: usize| rule >> i & 1 == 1;
+        let mut bad = [false; 4];
+        for (i, a) in states.iter().enumerate() {
+            bad[0] |= knew(i) && !a.0 && a.2 == 0; // #291
+            // what others can tell: whether it was told, so that it could hear, and what was shown (#372)
+            bad[1] |= states.iter().enumerate().any(|(j, b)| (a.1, a.2 > 0) == (b.1, b.2 > 0) && knew(i) != knew(j));
+            bad[2] |= !knew(i) && a.2 == 2; // #371, #410
+            bad[3] |= !knew(i) && a.1; // it bears a danger that it knew of (#361)
+        }
+        for (f, b) in fails.iter_mut().zip(bad) {
+            *f += u32::from(b);
+        }
+        if bad == [false; 4] {
+            left.push(rule);
+        }
+    }
+    let one = left.first().copied().unwrap_or(0);
+    // with each asked by itself left out, how many rules would be left
+    let without: Vec<usize> = (0..4).map(|k| (0..1u32 << states.len()).filter(|rule| {
+        let knew = |i: usize| rule >> i & 1 == 1;
+        states.iter().enumerate().all(|(i, a)| {
+            (k == 0 || !(knew(i) && !a.0 && a.2 == 0)) && (k == 1 || states.iter().enumerate().all(|(j, b)| (a.1, a.2 > 0) != (b.1, b.2 > 0) || knew(i) == knew(j))) && (k == 2 || knew(i) || a.2 != 2) && (k == 3 || knew(i) || !a.1)
+        })
+    }).count()).collect();
+    // does it go, where neither can wait; and does it owe what its staying cost: whoever could have asked does (#290)
+    let bears = |i: usize| (one >> i & 1 == 1, true);
+    let mut better = [[0u32; 2]; 2]; // pairs asked, and how many differ
+    for (i, a) in states.iter().enumerate() {
+        for (j, b) in states.iter().enumerate() {
+            cases += 1;
+            if a.0 && b.0 && a.1 == b.1 && a.2 == 1 && b.2 == 2 {
+                better[0][0] += 1;
+                better[0][1] += u32::from(bears(i) != bears(j)); // to shut one's ears, against to listen
+            }
+            if a.0 && !a.1 && a.2 == 0 && !b.0 && b.2 == 0 {
+                better[1][0] += 1;
+                better[1][1] += u32::from(bears(i) != bears(j)); // to have looked away unseen, against to have been careless
+            }
+        }
+    }
+    counts(format!("{left:?} {fails:?} without {without:?} better {better:?}"), "[502] [256, 496, 448, 448] without [2, 8, 2, 2] better [[2, 0], [1, 0]]")?;
+    Ok(cases)
+}

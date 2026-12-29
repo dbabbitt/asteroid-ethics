@@ -25666,3 +25666,16 @@ theorem careless_pays_only (force owes could saw could_tell : Prop) (known : saw
     · exact fun ⟨c, t, n⟩ => ⟨by_what_it_could.2 ⟨c, t⟩, fun f => n (by_sight.1 f).2⟩
 
 end AE.Careless
+
+namespace AE.NotAsking
+
+/-- **Whoever shut its ears was told.** `said`: it was told, so that it could hear; `heard`: it listened; `saw`: it had seen by itself that it might be so; `shown`: that it had is shown. If others treat alike what looks alike to them, whoever was told and listened knew, whoever was shown to have seen it did, and nobody else is taken to have known, one rule is left: it was said, or shown. -/
+theorem said_or_shown (knew : Bool → Bool → Bool → Bool → Bool) (looks_alike : ∀ said heard heard' saw saw' shown, knew said heard saw shown = knew said heard' saw' shown) (listened : ∀ saw shown, knew true true saw shown = true)
+    (seen : ∀ said heard, knew said heard true true = true) (else_not : ∀ heard, knew false heard false false = false) (said heard saw shown : Bool) : knew said heard saw shown = (said || shown) := by
+  cases said
+  · cases shown
+    · exact (looks_alike false heard false saw false false).trans (else_not false)
+    · exact (looks_alike false heard false saw true true).trans (seen false false)
+  · exact (looks_alike true heard true saw saw shown).trans (listened saw shown)
+
+end AE.NotAsking
