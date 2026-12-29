@@ -9247,3 +9247,55 @@ pub(super) fn force_and_payment() -> Check {
     counts(format!("{cases} {bears:?} {charged} {lost:?}, {clashing} {clashes:?}"), "211 [174, 27, 10] 184 [0, 32], 37 {(185, 119): 37, (185, 188): 20}")?;
     Ok(cases)
 }
+
+/// In another's hands (#419). A thing or a drone does harm while somebody else has it than whoever had it before: it was handed over for good, lent or left with it for a while, taken by a wrong, or taken out of the other's hands on a doubt, to be given back (#182, #190).
+/// The first saw that it would do harm, would have been told had it asked, or couldn't tell; if it saw that, it said so or not. The same of the one that has it now. Who owes?
+/// As worded (#289, #414) it is the one that keeps the thing now, if it neglected it, and of a drone its guardian. Counted: that nobody owes though one had seen it coming and kept silent; that one owes that couldn't tell, of a thing it had rightly; and where the mended rule differs.
+pub(super) fn in_anothers_hands() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Way { ForGood, Lent, Taken, OnDoubt }
+    use Way::*;
+    let mut cases = 0u64;
+    let mut silent = [0u32; 2];
+    let mut no_part = [[0u32; 2]; 2]; // for a thing; and for a drone, whose guardian owes whether or not it could tell
+    let mut differ = [[0u32; 2]; 4];
+    let mut owe = [0u32; 4]; // nobody, the first, the one that has it, both
+    for (w, way) in [ForGood, Lent, Taken, OnDoubt].into_iter().enumerate() {
+        for (drone, a, said, b) in (0..36u32).map(|c| (c % 2 == 1, c / 2 % 3, c / 6 % 2 == 1, c / 12)) {
+            // one says only what one saw, and whoever was told knows
+            if said && (a > 0 || b > 0) {
+                continue;
+            }
+            cases += 1;
+            // whose act put it into the other's hands: then it goes by what each could tell (#290), and whoever knew of the danger and took it on bears it (#182, #375)
+            let first_gave = matches!(way, ForGood | Lent);
+            // only what was handed over for good is the other's now (#356), a thing or the care of a drone
+            let its_own_now = passes(way == ForGood, false, way != Taken, way != OnDoubt);
+            let guardian_is_first = drone && !its_own_now;
+            let first = if guardian_is_first {
+                true // #188, whether or not it was careless
+            } else if first_gave {
+                a < 2 && b != 0
+            } else {
+                way == OnDoubt && a == 0 && b != 0 // its own thing, and a word would have been enough
+            };
+            let now = way == Taken || (drone && its_own_now) || b < 2;
+            let mended = [first, now];
+            let worded = if drone {
+                [guardian_is_first, !guardian_is_first && harm_answered(1, 1)]
+            } else {
+                [false, harm_answered(2, if b < 2 { 2 } else { 1 })]
+            };
+            for (k, r) in [worded, mended].into_iter().enumerate() {
+                silent[k] += u32::from(!r[0] && !r[1] && a == 0 && !said && way != Taken);
+                no_part[usize::from(drone)][k] += u32::from(r[0] && a == 2 || r[1] && b == 2 && way != Taken);
+            }
+            for (d, (x, y)) in differ[w].iter_mut().zip(worded.into_iter().zip(mended)) {
+                *d += u32::from(x != y);
+            }
+            owe[usize::from(first) + 2 * usize::from(now)] += 1;
+        }
+    }
+    counts(format!("{cases} silent {silent:?} no part {no_part:?} differ {differ:?} owe {owe:?}"), "80 silent [3, 0] no part [[0, 0], [12, 12]] differ [[8, 0], [4, 7], [0, 13], [2, 7]] owe [4, 11, 32, 33]")?;
+    Ok(cases)
+}

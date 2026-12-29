@@ -25762,3 +25762,15 @@ theorem stopper_owes_iff (owes own_wrong lost guardian : Prop) (attacker : own_w
   ⟨fun o => ⟨fun w => attacker w o, Classical.byContradiction fun n => nothing_lost n o, fun g => ward g o⟩, fun ⟨a, b, c⟩ => blameless a b c⟩
 
 end AE.ForcePays
+
+namespace AE.Handed
+
+/-- **Whoever hands on a danger.** It owes if it could tell, and the one that got it couldn't rely on what it knew itself: not if that one knew of the danger and took it on (#182, #375), and not if nobody could tell (#290). -/
+theorem giver_owes_iff (owes could other_knew : Prop) (untold : ¬ could → ¬ owes) (taken_on : other_knew → ¬ owes) (its_act : could → ¬ other_knew → owes) : owes ↔ could ∧ ¬ other_knew :=
+  ⟨fun o => ⟨Classical.byContradiction fun n => untold n o, fun k => taken_on k o⟩, fun ⟨a, b⟩ => its_act a b⟩
+
+/-- **To say it is enough.** One that saw the danger owes nothing once it has said so, and owes if it says nothing to one that doesn't know. So to keep silent never pays. -/
+theorem to_say_it_is_enough (owes : Bool → Prop) (other_knew : Bool → Prop) (rule : ∀ said, owes said ↔ ¬ other_knew said) (told : other_knew true) (silent : ¬ other_knew false) : ¬ owes true ∧ owes false :=
+  ⟨fun o => (rule true).mp o told, (rule false).mpr silent⟩
+
+end AE.Handed

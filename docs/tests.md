@@ -96,12 +96,14 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | things | harms | apart | what is owed is an input to the table of things |
 | things | neglect | compared | `neglect_and_conduct` (#378) |
 | things | who pays | compared | `friends_and_things` (#417) |
-| deals | harms | apart | nobody is harmed by a deal; what a wrong one brings is in the table of deals and things |
+| deals | harms | compared | `in_anothers_hands` (#419) |
 | deals | neglect | apart | a promise or a deposit is an input to the table of neglect |
 | deals | who pays | apart | a deposit is an input to the table of who pays |
 | harms | neglect | compared | `who_owes_thrice` (#415) |
 | harms | who pays | compared | `who_owes_thrice` (#415) |
 | neglect | who pays | compared | `who_owes_thrice` (#415) |
+
+*The reasons were gone through once* (#418, #419): two of nineteen didn't hold, and both hid a fault. With them three more pairs turned out to meet by way of conduct. Fourteen are left.
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 
