@@ -170,10 +170,12 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #435 | #444 | not named there |
 | #436 | #442 | not named there |
 | #436 | #453 | not named there |
+| #436 | #458 | kept up |
 | #439 | #446 | not named there |
 | #439 | #447 | not named there |
 | #440 | #445 | not named there |
 | #441 | #444 | kept up |
+| #442 | #458 | kept up |
 | #448 | #449 | not named there |
 | #448 | #450 | in both papers now |
 | #448 | #454 | mended in the short paper |
@@ -183,4 +185,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #450 | #457 | kept up |
 | #452 | #453 | not named there |
 | #452 | #457 | told in criticisms.md |
+| #453 | #458 | kept up |
 | #454 | #455 | mended in both papers |

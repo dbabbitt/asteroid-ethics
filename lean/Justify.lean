@@ -26248,3 +26248,14 @@ theorem a_last_one (may : Nat → Prop) (first : may 0) : ∀ n, ¬ may n → �
 theorem no_last_time (may : Nat → Prop) (alike : ∀ m n, may m ↔ may n) (first : may 0) (n : Nat) : may n := (alike 0 n).1 first
 
 end AE.OnceOnly
+
+namespace AE.LeftToRot
+
+/-- **What one lets happen counts as what one does**, if it saw it and could have stopped it; and nothing else does. These conditions leave one rule: to let it fall knowingly is told as to tear it down, and nobody is kept out for what it didn't choose. -/
+theorem own_doing_iff (counts tore saw could_stop : Prop) (acts : tore → counts) (alike : saw → could_stop → counts) (chosen : counts → tore ∨ (saw ∧ could_stop)) : counts ↔ tore ∨ (saw ∧ could_stop) :=
+  ⟨chosen, fun h => h.elim acts fun k => alike k.1 k.2⟩
+
+/-- **If only deeds count**, letting go to ruin is a way to another's: whoever is let in when its want is no deed of its own is let in after having watched. -/
+theorem watch_and_enter {W : Type} (deed let_in : W → Prop) (rule : ∀ w, ¬ deed w → let_in w) (watched : W) (did_nothing : ¬ deed watched) : let_in watched := rule _ did_nothing
+
+end AE.LeftToRot

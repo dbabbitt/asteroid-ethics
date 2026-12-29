@@ -10953,3 +10953,30 @@ pub(super) fn once_and_never_again() -> Check {
     counts(format!("{resting:?} {found:?}"), "[(0, 0), (1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3)] [(0, 0, 0, 0, Some(0)), (0, 0, 0, 0, Some(0)), (1, 0, 8, 0, Some(1)), (1, 0, 16, 0, Some(1)), (2, 0, 12, 0, Some(2)), (2, 0, 24, 0, Some(2)), (3, 0, 12, 0, Some(3)), (3, 0, 24, 0, Some(3)), (4, 2, 0, 4, None), (4, 4, 0, 8, None)]")?;
     Ok(cases)
 }
+
+/// Left to rot (#458). Somebody has lost its home, or its bread. It tore it down (0), saw it going, could have stopped that and didn't (1), saw it and couldn't stop it (2), could have found out and didn't look (3), or could tell nothing (4). It could tell that only others' would be left to it, or not. The home it stands before is idle, and its owner may come back or never will.
+/// What counts as its own doing? Only what it did; what it chose; or carelessness as well.
+/// Counted for each: the cases in which to let it fall is told otherwise than to tear it down, though it chose the same with the same end; those in which it is kept out for good for what it didn't choose (#411); the cases in which it is kept out.
+/// Then under need, where one's own doing gives nothing: by how many of the two ways to choose one's want does one come by another's spare bread?
+pub(super) fn left_to_rot() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for counts_as in 0..3u8 {
+        let own = |lost: u8| lost == 0 || (counts_as > 0 && lost == 1) || (counts_as > 1 && lost == 3);
+        let chose = |lost: u8| lost < 2;
+        let (mut apart, mut unchosen, mut out) = (0u32, 0u32, 0u32);
+        for (only_others, may_return) in [(false, false), (false, true), (true, false), (true, true)] {
+            let kept_out = |lost: u8| own(lost) && only_others && may_return;
+            for lost in 0..5u8 {
+                cases += 1;
+                out += u32::from(kept_out(lost));
+                unchosen += u32::from(kept_out(lost) && !chose(lost));
+            }
+            apart += u32::from(kept_out(0) != kept_out(1));
+        }
+        let by_choice = (0..2u8).filter(|&lost| !own(lost)).count();
+        found.push((apart, unchosen, out, by_choice));
+    }
+    counts(format!("{found:?}"), "[(1, 0, 1, 1), (0, 0, 2, 0), (0, 1, 3, 0)]")?;
+    Ok(cases)
+}
