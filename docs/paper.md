@@ -307,7 +307,8 @@ What would select the last is the premise that an act states its author's view a
   *What one could foresee* bears on neglect and on whom force may be used against, and not on what one owes for what one did to another's things (`dull_goes_free`, #290). Wits needn't be measured for it: whoever can argue can be told (`told_can_tell`). For what an act on one's own things does by way of nature, one answers only if that could be told. Nobody is at fault for a danger left unguarded where there are more than one can guard (`more_than_one_can`).
 - **Harm that no one act makes.** A thousand small fires make somebody ill, and none of them does. To leave
   out one act at a time finds nobody (`leave_one_out`; Parfit 1984: §26), so an act counts as having a part
-  if with some of the others it brings the harm. If each may be lit only as long as the harm still doesn't
+  if with some of the others it brings the harm: that is, stops a use that somebody had (so whoever finds
+  every place taken can't hold it against the owners together, `no_part_in_what_nobody_had`, #426). If each may be lit only as long as the harm still doesn't
   come, those that are lit never make it (`never_reached`), and each of the others would have
   (`brings_it`). So it is they who have to stop, and who owe if they could tell (#297). Rothbard came to the same rule
   by another road: the first to foul empty air has homesteaded that much (1982b: 145–148). The price
@@ -361,7 +362,7 @@ What would select the last is the premise that an act states its author's view a
   victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176).
 - **One that can't be asked.** An unconscious person may be pulled out of the water where that leaves it no worse off than being left alone, however things may be, by the least that does, for its own sake and not against its word (`unasked_only`, `own_sake`, #181). Nobody has to help.
   A clear "no" binds (`answer_ends`, #186). An unclear one is no bar, but wherever it may be one's word the danger must be there (`cry_iff`).
-- **Robot, drone or good.** Whether a thing can argue as it is, and whether it may some day, leave three kinds (`only_three`, #188), and no rule does with two (`two_fail`). A child is a drone: its word binds nobody, and its guardian decides and answers for what it does
+- **Robot, drone or good.** Whether a thing can argue as it is, and whether it may some day, leave three kinds (`only_three`, #188), and no rule does with two (`two_fail`). A child is a drone: its word binds nobody, and its guardian decides and answers for what it does (not while it is robbed of it, `robbed_owes_nothing`, #422)
   (`falls_on_guardian`). The guardian may choose whatever doesn't risk a lasting loss for nothing (`keeper_only`, #187), and others may step in exactly where it chooses otherwise (`step_in_iff`). Nor may it keep them from bringing the drone to arguing where that surely costs it nothing: "later" harms on no single day, and may last
   for ever (`put_off`, `may_not_bar`, #274). Guardianship is taken on, and a breach ends it, by a reading (`willing`, `rescuer`). What a breach owes, into the drone's trust, is the least for which somebody accepts it (`least_ask`, #189). Whoever sent a drone is stopped before the drone is harmed (`order_only`, #190), as far as that one may be
   (`way_left`, #250). A drone may be held on a doubt, as a rolling car may, and is never killed (`drone_never_killed`).

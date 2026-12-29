@@ -32,7 +32,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #178 | #399 | kept up |
 | #180 | #370 | kept up |
 | #188 | #418 | kept up |
-| #188 | #422 | kept up |
+| #188 | #422 | *corrected:* not while its guardian is robbed of it |
 | #190 | #250 | kept up |
 | #191 | #193 | kept up |
 | #192 | #193 | kept up |
@@ -63,7 +63,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #289 | #415 | kept up |
 | #289 | #419 | kept up |
 | #292 | #408 | not named there |
-| #297 | #426 | kept up |
+| #297 | #426 | *corrected:* what counts as a harm there |
 | #298 | #343, #345 | not named there |
 | #298 | #408 | not named there |
 | #304 | #307 | kept up |
