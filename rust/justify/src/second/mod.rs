@@ -9,6 +9,7 @@
 //! - `arguing.rs`: what a claim is open to, what a norm must be like, rival norms side by side;
 //! - `tables.rs`: the joint checks: many rules put on the same situations, looking for two that disagree;
 //! - `terms.rs`: the words that several tables use, with all their values;
+//! - `premises.rs`: the premises of the small model, each in one place, and what rests on them;
 //! - `variants.rs`: rivals of our choices, switched on in the two tables.
 
 mod goods;
@@ -18,12 +19,13 @@ mod force;
 mod arguing;
 mod tables;
 mod terms;
+mod premises;
 mod variants;
 
-use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, variants::*};
+use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*};
 use rustc_hash::FxHashSet;
 
-pub use tables::SIX;
+pub use {premises::core, tables::SIX};
 
 type Check = Result<u64, String>;
 

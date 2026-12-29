@@ -35,32 +35,7 @@ pub(super) fn variants() -> Check {
     const PAGE: &str = include_str!("../../../../docs/variants.md");
     let mut cases = 0u64;
     let mut rows = vec![];
-    let mut conduct = vec![];
-    for code in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
-        let mut c = code;
-        let mut next = |n: u32| {
-            let d = c % n;
-            c /= n;
-            d as u8
-        };
-        let f = Facts { on: pick(next(3)), guards: next(2) == 1, why: pick(next(3)), is: pick(next(4)), doing: pick(next(3)), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: pick(next(3)), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: pick(next(4)), told_to_go: next(2) == 1 };
-        if fits(&f) {
-            conduct.push(f);
-        }
-    }
-    let mut things = vec![];
-    for code in 0..5 * 6 * 3 * 3 * 3 * 32u32 {
-        let mut c = code;
-        let mut next = |n: u32| {
-            let d = c % n;
-            c /= n;
-            d as u8
-        };
-        let t = Thing { whose: pick(next(5)), how: pick(next(6)), kind: pick(next(3)), act: pick(next(3)), debt: pick(next(3)), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
-        if thing_fits(&t) {
-            things.push(t);
-        }
-    }
+    let (conduct, things) = (every_conduct(), every_thing());
     for (name, from, rival) in rivals() {
         // permits more, permits less; of the first: ends somebody that did no wrong, that did; of the second: somebody is lost for it; of the first: somebody is saved by it
         let mut n = [0u32; 6];

@@ -127,6 +127,29 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 
+## <a id="the-premises"></a>The premises in the program, and how to change one
+
+The eleven sentences of the small model ([core.md](core.md), thirteen premises of the ledger) are in one file, `rust/justify/src/second/premises.rs`. *Each is one function a table:* what it says of a thing, and what it says of an act, which is yes, no or nothing. The checks that ask the sentences themselves (#402, #406) use these functions. (Until 29 December 2026 they were clauses in two long functions, and nothing said which premise a clause belonged to.)
+
+- `ae justify core` asks each of them of all 7326 cases, in no time: how often it speaks, and how often it alone does. *If two contradict each other, if one denies what a table says or what the papers print, or if a case is left open,* it says which, how often, and gives a case.
+- `ae justify core R31` lists what rests on a premise: every result that names it, and whether that has a program or a proof.
+
+**To change a premise:**
+
+1. `ae justify core R…`, for what will have to be looked at.
+2. Change its function in `premises.rs`, and nothing else. `ae justify core` then says whom it contradicts. *That is the moment to stop,* if the change was only tried.
+3. Change the tables where they disagree (`one_rule`, `may_have`). `ae justify second` says which older results object.
+4. Change the sentence in core.md, in the papers and in the ledger. Tests compare numbers, names and lines, and that both papers print the same.
+5. Change what the proofs assume in Lean. *No test compares a sentence in Lean with one in Rust.* That is done by reading.
+
+**What this doesn't reach.**
+
+- *Two of the eleven say nothing of a single case* (4, whose a thing is doesn't turn on who argues; 9, no blame for what can't be done). They are about a whole rule. They are asked where rules are gone through, in the words of each such check.
+- *The other premises of the ledger are in no shared place.* Each check that uses one says it again for its own small world, with its own facts. `ae justify core R…` says so, and lists the checks. So a change to one of these isn't felt everywhere at once: the list has to be gone through by hand. The checks that go through all rules of a kind say some of the eleven again as well.
+- That the tables agree with the sentences isn't a second witness. Both were written by the same hand.
+
+*What it found at once:* the papers say that whoever acts against another has to be sure, and the short one didn't say that this isn't asked of whoever only helps one that can't be asked (#181). Now it does.
+
 ## Which facts each table asks
 
 [terms.md](terms.md) has every fact beside every table: asked, not asked and why, or open. `python3 scripts/coverage.py WORKDIR` lists which branches of a table no comparison with another one reaches. Why both: [patterns.md](patterns.md).

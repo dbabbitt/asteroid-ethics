@@ -1,0 +1,22 @@
+# justify core
+the premises of the small model (docs/core.md), each asked of every case in two tables; yes and no: how often it says so; alone: how often no other speaks
+
+                                                           on things              on conduct
+                                                 yes      no   alone     yes      no   alone
+ 1. Being heard (R33, R18)                         0     112     112      30    4236     251
+ 2. Only what tells against it (R37)              50       0      50      27       0      27
+ 3. Let me finish (R17, R19)                      99     114     213     112     216     178
+ 4. Arguing finds, it doesn't make (R23)           0       0       0       0       0       0
+ 5. No right from a wrong (R21)                   69       0      69      20    2448      57
+ 6. Letting go (R5)                               40      20      60       0       0       0
+ 7. What others can tell (R25)                     0      32      32       0    1552      82
+ 8. Acts, not circumstances (R31)                  0       0       0       0    3392     203
+ 9. No blame for what can't be done (R20)          0       0       0       0       0       0
+10. The least that is enough (R28)                 0       6       6       0    5212     461
+11. Whoever made the doubt bears it (R15)          0       0       0       8       0       8
+
+on things, 542 cases: nothing contradicts, nothing is left open, and the table and the papers agree
+
+on conduct, 6784 cases: nothing contradicts, nothing is left open, and the table and the papers agree
+
+4 and 9 say nothing of a single case. They are about a whole rule, and are asked where rules are gone through: `ae justify core R23`, `ae justify core R20`

@@ -24,6 +24,8 @@ cargo build --release
 ./target/release/ae justify --rounds 4 horizon      # verdicts at horizons 1..4, as a finite-state function
 ./target/release/ae justify --copyable              # a world switch: the good can be copied (IP)
 ./target/release/ae justify --gifts                 # a world switch: changes of control may be gifts
+./target/release/ae justify core                    # the premises of the small model side by side: does any contradict another, a table or the papers?
+./target/release/ae justify core R31                # what rests on a premise
 ./target/release/ae justify reliance                # is reliance forced? room against far goods
 ./target/release/ae justify force                   # degrees of force: readings, enforceability, every waiver, threats
 ./target/release/ae justify --credit                # sales on credit: delivery against retention of title

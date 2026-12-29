@@ -1,0 +1,430 @@
+//! The premises of the small model (../../../../docs/core.md), each in one place: its number, its name, its lines in the ledger, and what it says of a case in the table of things and in that of conduct.
+//! `ae justify core` puts them side by side; `ae justify core R31` lists what rests on a premise. How to change one is in ../../../../docs/tests.md.
+//!
+//! A sentence says yes, no, or nothing of a case (`None`). Whatever two of them disagree on is a contradiction; whatever they say and a table denies is one between the premises and the rules.
+
+use super::*;
+
+/// What a sentence takes in, for the checks that leave one clause out. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167). `parts`: where somebody goes without whatever is done, nobody bears that which had no part in it (#406).
+#[derive(Clone, Copy)]
+pub(super) struct Clauses { pub kinds: bool, pub parts: bool }
+
+/// The sentences as they stand.
+pub(super) const NOW: Clauses = Clauses { kinds: true, parts: true };
+
+type Says<T> = fn(&T, Clauses) -> Option<bool>;
+
+pub(super) struct Premise {
+    pub n: u32,
+    pub name: &'static str,
+    /// Its lines in docs/premises.md, as docs/core.md has them.
+    pub ledger: &'static str,
+    pub of_things: Says<Thing>,
+    pub of_conduct: Says<Facts>,
+}
+
+fn silent<T>(_: &T, _: Clauses) -> Option<bool> {
+    None
+}
+
+/// To change a premise, change its function here. The two that say nothing of a single case are about a whole rule, and are asked where rules are gone through.
+pub(super) const PREMISES: [Premise; 11] = [
+    Premise { n: 1, name: "Being heard", ledger: "R33, R18", of_things: heard_things, of_conduct: heard_conduct },
+    Premise { n: 2, name: "Only what tells against it", ledger: "R37", of_things: against_things, of_conduct: against_conduct },
+    Premise { n: 3, name: "Let me finish", ledger: "R17, R19", of_things: finish_things, of_conduct: finish_conduct },
+    Premise { n: 4, name: "Arguing finds, it doesn't make", ledger: "R23", of_things: silent, of_conduct: silent },
+    Premise { n: 5, name: "No right from a wrong", ledger: "R21", of_things: wrong_things, of_conduct: wrong_conduct },
+    Premise { n: 6, name: "Letting go", ledger: "R5", of_things: letting_go_things, of_conduct: silent },
+    Premise { n: 7, name: "What others can tell", ledger: "R25", of_things: tell_things, of_conduct: tell_conduct },
+    Premise { n: 8, name: "Acts, not circumstances", ledger: "R31", of_things: silent, of_conduct: acts_conduct },
+    Premise { n: 9, name: "No blame for what can't be done", ledger: "R20", of_things: silent, of_conduct: silent },
+    Premise { n: 10, name: "The least that is enough", ledger: "R28", of_things: least_things, of_conduct: least_conduct },
+    Premise { n: 11, name: "Whoever made the doubt bears it", ledger: "R15", of_things: silent, of_conduct: doubt_conduct },
+];
+
+/// What each of them says of a thing. Being heard goes first: where it speaks, the sentences on goods don't.
+pub(super) fn on_thing(t: &Thing, c: Clauses) -> Vec<(u32, bool)> {
+    match heard_things(t, c) {
+        Some(yes) => vec![(1, yes)],
+        None => PREMISES.iter().filter_map(|p| (p.of_things)(t, c).map(|yes| (p.n, yes))).collect(),
+    }
+}
+
+/// And of what is done to a robot, or to a thing that is a danger or that somebody else has.
+pub(super) fn on_conduct(f: &Facts, c: Clauses) -> Vec<(u32, bool)> {
+    PREMISES.iter().filter_map(|p| (p.of_conduct)(f, c).map(|yes| (p.n, yes))).collect()
+}
+
+/// Every case in the table of things.
+pub(super) fn every_thing() -> Vec<Thing> {
+    let mut all = vec![];
+    for i in 0..5 * 6 * 3 * 3 * 3 * 32u32 {
+        let mut c = i;
+        let mut next = |n: u32| { let d = c % n; c /= n; d };
+        let t = Thing { whose: pick(next(5)), how: pick(next(6)), kind: pick(next(3)), act: pick(next(3)), debt: pick(next(3)), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
+        if thing_fits(&t) {
+            all.push(t);
+        }
+    }
+    all
+}
+
+/// Every case in the table of conduct.
+pub(super) fn every_conduct() -> Vec<Facts> {
+    let mut all = vec![];
+    for i in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
+        let mut c = i;
+        let mut next = |n: u32| { let d = c % n; c /= n; d };
+        let f = Facts { on: pick(next(3)), guards: next(2) == 1, why: pick(next(3)), is: pick(next(4)), doing: pick(next(3)), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: pick(next(3)), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: pick(next(4)), told_to_go: next(2) == 1 };
+        if fits(&f) {
+            all.push(f);
+        }
+    }
+    all
+}
+
+/// Those that the small model speaks of: it leaves out what a guardian may do, and drones.
+pub(super) fn conduct_without_drones() -> Vec<Facts> {
+    every_conduct().into_iter().filter(|f| f.on != On::Drone).collect()
+}
+
+// 1. Being heard
+
+/// A hand on a voice, on somebody's last place, or on its own last bread ends its hearing.
+fn heard_things(t: &Thing, c: Clauses) -> Option<bool> {
+    let Thing { whose, how, kind, act, debt, last, want, .. } = *t;
+    let hand = kind == Sort::Part || (last && (kind == Sort::Place || (whose == Whose::Holders && how == How::InOwnRight)));
+    let its_body = kind == Sort::Part && whose == Whose::Holders; // its own voice is its body, and answers for nothing
+    // where somebody goes without whatever is done: whoever it is for has it, or is in want by the holder's wrong
+    let mine = whose == Whose::Askers || (act == Act::KeepForOwner && whose == Whose::Thirds) || (whose == Whose::Holders && debt == Debt::InWantByIt);
+    let spared = c.parts && (how == How::LeaveOver || (kind == Sort::Part && how == How::GoodFaith && last));
+    (act > Act::Use && hand && (its_body || !(want && mine) || spared)).then_some(false)
+}
+
+fn heard_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    let Facts { on, why, is, stake, dies, worse, barred, milder, clear, force, .. } = *f;
+    if on == On::Robot {
+        // for its own sake: not against its word, nor where it may lose more by it than without
+        let not_for_it = why == Why::ForItsSake && (barred || takes(f) >= stake || is == Is::SurelyNot || (is > Is::Surely && takes(f) > 0));
+        return (ends_hearing(f, c) || not_for_it).then_some(false);
+    }
+    match why {
+        Why::Danger => (!shielded(f) && clear && !milder).then_some(true),
+        Why::AtOnesThing => (is == Is::Doubt && force == Force::Hold && dies && worse > Worse::No).then_some(false),
+        Why::ForItsSake => None,
+    }
+}
+
+/// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act, or had no part in being there, and dies of it.
+fn ends_hearing(f: &Facts, c: Clauses) -> bool {
+    f.on == On::Robot && ((f.force == Force::Kill || (at(f) && f.dies && f.told_to_go)) && f.stake < 3 || c.parts && lost_by_it(f) && (f.stake < 3 || !own_wrong(f)))
+}
+
+fn lost_by_it(f: &Facts) -> bool {
+    at(f) && f.dies && (f.worse > Worse::No || f.doing == Doing::NoWrong)
+}
+
+// 2. Only what tells against it
+
+fn against_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let Thing { whose, act, busy, .. } = *t;
+    let nobodys = whose == Whose::Nobodys && act < Act::KeepForOwner;
+    let idle = whose != Whose::Nobodys && whose != Whose::Askers && act == Act::Use && !busy;
+    (nobodys || idle || (whose >= Whose::Thirds && act == Act::Have && gone_anyway(t))).then_some(true)
+}
+
+fn against_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    let Facts { on, why, is, dies, worse, clear, force, .. } = *f;
+    let nothing_against = match (on, why) {
+        (On::Robot, Why::ForItsSake) => least(f) && heard_conduct(f, c).is_none(),
+        (On::Thing, Why::AtOnesThing) => clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !(dies && worse > Worse::No))),
+        _ => false,
+    };
+    nothing_against.then_some(true)
+}
+
+// 3. Let me finish
+
+fn finish_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let Thing { whose, act, debt, busy, .. } = *t;
+    if whose == Whose::Askers {
+        return Some(true);
+    }
+    let stops = (act == Act::Have && !gone_anyway(t) && debt == Debt::Nothing) || (act == Act::Use && busy);
+    (whose != Whose::Nobodys && stops).then_some(false)
+}
+
+fn finish_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    let Facts { on, why, is, force, .. } = *f;
+    match (on, why) {
+        // its owner may finish: whoever is in the way is put out
+        (On::Robot, Why::AtOnesThing) => (is < Is::Doubt && least(f) && (own_wrong(f) || force == Force::Hold) && (!lost_by_it(f) || c.parts) && !too_much(f, c) && !ends_hearing(f, c)).then_some(true),
+        (On::Thing, Why::Danger) => shielded(f).then_some(false),
+        (On::Thing, Why::AtOnesThing) => (is == Is::Surely || (is == Is::Doubt && force == Force::ForGood)).then_some(false),
+        _ => None,
+    }
+}
+
+/// A thing that isn't surely a danger, where nothing is at stake that can't be made good, or those at risk agreed to it.
+fn shielded(f: &Facts) -> bool {
+    f.is == Is::SurelyNot || (f.is > Is::Surely && (f.stake == 0 || f.barred))
+}
+
+// 5. No right from a wrong
+
+/// It gives its doer nothing, and what it took is owed.
+fn wrong_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let Thing { whose, how, act, debt, last, .. } = *t;
+    let taken = act == Act::KeepForOwner && whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith);
+    let owed = whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have && !(last && debt == Debt::ForAWrong);
+    (taken || (owed && !put_out(t))).then_some(true)
+}
+
+/// One may be stopped by what one does, and nobody loses more than that who did no wrong.
+fn wrong_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    let Facts { on, why, is, force, .. } = *f;
+    let (own, spared) = (own_wrong(f), if why == Why::Danger { Force::Kill } else { Force::ForGood });
+    if on != On::Robot || why == Why::ForItsSake {
+        None
+    } else if !own && force >= spared {
+        Some(false)
+    } else {
+        (why == Why::Danger && is == Is::Surely && least(f) && !too_much(f, c) && !ends_hearing(f, c)).then_some(true)
+    }
+}
+
+// 6. Letting go
+
+/// No claim is let go by what the debtor does, and none grows by it.
+fn letting_go_things(t: &Thing, _: Clauses) -> Option<bool> {
+    (t.how == How::Gift && t.act == Act::Have && !put_out(t)).then_some(!t.givers_last || t.debt == Debt::InWantByIt)
+}
+
+// 7. What others can tell
+
+fn tell_things(t: &Thing, _: Clauses) -> Option<bool> {
+    (t.act == Act::KeepForOwner && (t.whose == Whose::Untold || t.how == How::NotInHand || t.how == How::LeaveOver)).then_some(false)
+}
+
+fn tell_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    let untold = f.is == Is::Doubt || (f.why == Why::Danger && f.is == Is::DoubtByWrong && !own_wrong(f));
+    (f.on == On::Robot && f.why != Why::ForItsSake && untold).then_some(false)
+}
+
+// 8. Acts, not circumstances
+
+/// Whoever had no part bears nothing.
+fn acts_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    (!f.clear).then_some(false)
+}
+
+// 10. The least that is enough
+
+/// To put one out takes a hand on its body, and once a wrong is over there is nothing to stop (#339).
+fn least_things(t: &Thing, _: Clauses) -> Option<bool> {
+    put_out(t).then_some(false)
+}
+
+fn least_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    let Facts { on, why, is, milder, force, .. } = *f;
+    let robot = on == On::Robot;
+    let more_than_needed = milder && (robot || why == Why::Danger);
+    let nothing_to_stop = robot && why != Why::ForItsSake && is == Is::SurelyNot;
+    let harm_on_a_doubt = robot && why == Why::Danger && is == Is::DoubtByWrong && own_wrong(f) && least(f) && force >= Force::Harm;
+    (more_than_needed || nothing_to_stop || too_much(f, c) || harm_on_a_doubt).then_some(false)
+}
+
+/// More is taken, of what can't be made good, than is saved.
+fn too_much(f: &Facts, c: Clauses) -> bool {
+    c.kinds && f.on == On::Robot && f.why != Why::ForItsSake && takes(f) > f.stake
+}
+
+// 11. Whoever made the doubt bears it
+
+fn doubt_conduct(f: &Facts, c: Clauses) -> Option<bool> {
+    (f.on == On::Robot && f.why == Why::Danger && f.is == Is::DoubtByWrong && own_wrong(f) && least(f) && !too_much(f, c) && f.force < Force::Harm).then_some(true)
+}
+
+// what several of them use
+
+fn at(f: &Facts) -> bool {
+    f.why == Why::AtOnesThing
+}
+
+fn own_wrong(f: &Facts) -> bool {
+    f.doing == Doing::OwnWrong || (f.why == Why::Danger && f.doing == Doing::WithoutLeave)
+}
+
+/// What the act takes for good, on the scale of `stake`.
+fn takes(f: &Facts) -> u8 {
+    [0, 3, 2, 3][f.force as usize]
+}
+
+/// Nobody uninvolved is left worse off, and nothing milder would do.
+fn least(f: &Facts) -> bool {
+    f.clear && !f.milder
+}
+
+/// Found, and gone before its owner could have it: to take it stops nothing.
+fn gone_anyway(t: &Thing) -> bool {
+    t.how == How::NotInHand && t.kind == Sort::Loaf && t.spoils
+}
+
+fn put_out(t: &Thing) -> bool {
+    t.act > Act::Use && t.kind == Sort::Place && t.last && t.whose == Whose::Holders
+}
+
+/// Everything that two of the premises disagree on, that a table denies, or that they leave open; by whom, how often, and the first such case. All should be empty.
+#[derive(Default)]
+struct Found { apart: std::collections::BTreeMap<String, (u32, String)>, said: [[u32; 2]; 12], alone: [u32; 12], cases: u32 }
+
+impl Found {
+    fn add(&mut self, what: String, case: &dyn std::fmt::Debug) {
+        self.apart.entry(what).or_insert_with(|| (0, format!("{case:?}"))).0 += 1;
+    }
+
+    fn look(&mut self, says: &[(u32, bool)], table: bool, printed: &[(u32, bool)], case: &dyn std::fmt::Debug) {
+        self.cases += 1;
+        for (k, a) in says.iter().enumerate() {
+            self.said[a.0 as usize][usize::from(a.1)] += 1;
+            for b in says[k + 1..].iter().filter(|b| b.1 != a.1) {
+                self.add(format!("{} and {} contradict each other", a.0, b.0), case);
+            }
+            if a.1 != table {
+                self.add(format!("{} says {}, and the table doesn't", a.0, if a.1 { "yes" } else { "no" }), case);
+            }
+            for b in printed.iter().filter(|b| b.1 != a.1) {
+                self.add(format!("{} says {}, and sentence {} of the papers doesn't", a.0, if a.1 { "yes" } else { "no" }, b.0), case);
+            }
+        }
+        match says {
+            [] => self.add("no premise says anything".to_string(), case),
+            [one] => self.alone[one.0 as usize] += 1,
+            _ => {}
+        }
+    }
+}
+
+/// Every premise on every case, beside the others, the tables, and what the papers print of P1 to P4 and of force.
+fn side_by_side() -> [Found; 2] {
+    let mut found = [Found::default(), Found::default()];
+    for t in every_thing() {
+        found[0].look(&on_thing(&t, NOW), may_have(&t), &papers_on_things(&t, true, true), &t);
+    }
+    for f in conduct_without_drones() {
+        // the papers say nothing of a thing that somebody else has under this head
+        let mut printed = if f.on == On::Thing && at(&f) { vec![] } else { force_as_printed(&f, true) };
+        // "whoever acts against another has to be sure": to help one for its own sake isn't against it
+        printed.retain(|s| s.0 != 5 || f.why != Why::ForItsSake);
+        found[1].look(&on_conduct(&f, NOW), one_rule(&f), &printed, &f);
+    }
+    found
+}
+
+/// `ae justify core`: the premises side by side. `ae justify core R31`: what rests on one.
+pub fn core(id: Option<&str>) -> String {
+    use std::fmt::Write;
+    if let Some(id) = id {
+        return rests_on(id);
+    }
+    let found = side_by_side();
+    let mut out = String::from("the premises of the small model (docs/core.md), each asked of every case in two tables; yes and no: how often it says so; alone: how often no other speaks\n\n");
+    writeln!(out, "{:<44}{:>24}{:>24}", "", "on things", "on conduct").unwrap();
+    writeln!(out, "{:<44}{}{}", "", "     yes      no   alone", "     yes      no   alone").unwrap();
+    for p in &PREMISES {
+        write!(out, "{:<44}", format!("{:>2}. {} ({})", p.n, p.name, p.ledger)).unwrap();
+        let k = p.n as usize;
+        for f in &found {
+            write!(out, "{:>8}{:>8}{:>8}", f.said[k][1], f.said[k][0], f.alone[k]).unwrap();
+        }
+        out += "\n";
+    }
+    for (what, f) in ["things", "conduct"].into_iter().zip(&found) {
+        writeln!(out, "\non {what}, {} cases: {}", f.cases, if f.apart.is_empty() { "nothing contradicts, nothing is left open, and the table and the papers agree" } else { "FAILS" }).unwrap();
+        for (what, (n, first)) in &f.apart {
+            writeln!(out, "  {what}: {n} cases, the first {first}").unwrap();
+        }
+    }
+    out += "\n4 and 9 say nothing of a single case. They are about a whole rule, and are asked where rules are gone through: `ae justify core R23`, `ae justify core R20`\n";
+    out
+}
+
+const LEDGER: &str = include_str!("../../../../docs/premises.md");
+
+/// The results that name a premise: number, name, and whether `ae justify second` and Lean have it.
+fn results_on(id: &str) -> Vec<(u32, &'static str, bool, bool)> {
+    let names = |c: &str| c.split(|c: char| !c.is_ascii_alphanumeric() && c != '′' && c != '″').any(|w| w == id);
+    LEDGER.lines().filter_map(|l| {
+        let c: Vec<&str> = l.trim_matches('|').split(" | ").map(str::trim).collect();
+        let n = c[0].parse().ok()?;
+        let title = c.get(1)?.trim_start_matches("**").split(['.', ':', '*']).next()?;
+        let how = c.get(3)?;
+        names(c[2]).then_some((n, title, how.contains("ae justify"), how.contains("L `")))
+    }).collect()
+}
+
+/// What has to be looked at if this premise is changed.
+fn rests_on(id: &str) -> String {
+    use std::fmt::Write;
+    let rows: Vec<&str> = LEDGER.lines().filter(|l| l.starts_with(&format!("| {id} |"))).collect();
+    let Some(line) = rows.first() else {
+        return format!("no premise {id} in docs/premises.md\n");
+    };
+    let mut out = format!("{}\n\n", line.trim_matches(['|', ' ']));
+    match PREMISES.iter().find(|p| p.ledger.split(", ").any(|l| l == id)) {
+        Some(p) => writeln!(out, "in the code: sentence {} of the small model, rust/justify/src/second/premises.rs", p.n).unwrap(),
+        None => out += "in the code: in no shared place; each check that uses it has it in its own words\n",
+    }
+    let all = results_on(id);
+    let count = |f: &dyn Fn(&(u32, &str, bool, bool)) -> bool| all.iter().filter(|r| f(r)).count();
+    writeln!(out, "results that name it: {}, of which {} have a program, {} a proof, and {} neither\n", all.len(), count(&|r| r.2), count(&|r| r.3), count(&|r| !r.2 && !r.3)).unwrap();
+    for (n, title, program, proof) in &all {
+        writeln!(out, "  #{n:<4} {:<9}{:<7}{title}", if *program { "program" } else { "" }, if *proof { "proof" } else { "" }).unwrap();
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// If this fails, the message says which two disagree and gives a case.
+    #[test]
+    fn premises_dont_contradict() {
+        let bad: Vec<_> = side_by_side().into_iter().flat_map(|f| f.apart).collect();
+        assert!(bad.is_empty(), "{bad:#?}");
+    }
+
+    /// Without it something would be left open, so a premise that has come to do nothing is noticed.
+    #[test]
+    fn each_premise_is_needed() {
+        let found = side_by_side();
+        let idle: Vec<u32> = PREMISES.iter().map(|p| p.n).filter(|n| found.iter().all(|f| f.alone[*n as usize] == 0)).collect();
+        assert_eq!(idle, [4, 9], "these say nothing that no other says");
+        for id in ["R23", "R20"] {
+            assert!(results_on(id).iter().any(|r| r.2), "{id} is asked of whole rules in some check");
+        }
+    }
+
+    /// Numbers, names and lines are the same here, in docs/core.md and in the ledger.
+    #[test]
+    fn the_pages_have_the_same_premises() {
+        let page = include_str!("../../../../docs/core.md");
+        for p in &PREMISES {
+            let head = format!("**{}. {}** ({})", p.n, p.name, p.ledger);
+            assert!(page.contains(&head), "docs/core.md has no {head}");
+            p.ledger.split(", ").for_each(|id| assert!(LEDGER.contains(&format!("\n| {id} |")), "{id} isn't in docs/premises.md"));
+        }
+        assert_eq!(page.lines().filter(|l| l.starts_with("> **")).count(), PREMISES.len());
+    }
+
+    /// No premise of the ledger is without any check: those that are named here have a proof or a reading only.
+    #[test]
+    fn every_premise_is_tried_somewhere() {
+        let ids = LEDGER.lines().filter_map(|l| l.strip_prefix("| R")?.split(" |").next()).filter(|n| n.chars().all(|c| c.is_ascii_digit())).map(|n| format!("R{n}"));
+        let mut untried: Vec<String> = ids.filter(|id| !results_on(id).iter().any(|r| r.2)).collect();
+        untried.sort();
+        untried.dedup();
+        assert_eq!(untried, ["R22"], "R22 is derived, and has a proof");
+    }
+}

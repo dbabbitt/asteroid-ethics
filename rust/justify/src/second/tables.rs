@@ -8048,148 +8048,61 @@ pub(super) fn five_rules() -> Check {
     Ok(cases)
 }
 
-/// What the eleven sentences of docs/core.md say of a thing (#402), each by its number there. As worded in its first draft, or as mended. `parts`: where somebody goes without whatever is done, nobody bears that which had no part in it (#406, the eighth sentence): not whoever had the thing by its owner's leave, nor whoever gave up its own for it in good faith.
-pub(super) fn core_of_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32, bool)> {
+/// What the eleven sentences of docs/core.md said of a thing in its first draft (#402), each by its number there. As they stand now they are in premises.rs.
+fn first_draft_on_things(t: &Thing) -> Vec<(u32, bool)> {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
-    let takes = act > Act::Use;
     let own = whose == Whose::Askers;
-    let mine = own || (act == Act::KeepForOwner && whose == Whose::Thirds) || (whose == Whose::Holders && debt == Debt::InWantByIt); // whoever it is for has it, or is in want by the holder's wrong
     let mut says = vec![];
-    // 1: being heard. A hand on a place, a voice, or one's own bread ends it; whoever is told to leave another's bread is left as it would be without
-    let hand = kind == Sort::Part || (last && (kind == Sort::Place || (whose == Whose::Holders && how == How::InOwnRight) || !mended));
-    let body = mended && kind == Sort::Part && whose == Whose::Holders; // its own voice is its body, and answers for nothing
-    let spared = parts && (how == How::LeaveOver || (kind == Sort::Part && how == How::GoodFaith && last));
-    let first = takes && hand && (body || !(want && (mine || !mended) && !spared));
-    if first {
-        says.push((1, false));
-    }
-    if !mended && want && !hand {
-        says.push((1, true)); // "leaves everybody a way": then whoever has none may have what another can do without
-    }
-    let mut say = |n: u32, yes: bool| {
-        if !(mended && first) {
-            says.push((n, yes)); // the body and the voice come first
-        }
-    };
-    // 2: nothing tells against it
-    if (whose == Whose::Nobodys && act < Act::KeepForOwner) || (!own && whose != Whose::Nobodys && act == Act::Use && !busy) || (whose >= Whose::Thirds && act == Act::Have && how == How::NotInHand && kind == Sort::Loaf && spoils) {
-        say(2, true);
-    }
-    // 3: let me finish. As worded nobody else may use the thing; as mended nobody may stop the use
-    if !own && whose != Whose::Nobodys && (debt == Debt::Nothing || act == Act::Use) && act < Act::KeepForOwner {
-        let stops = act == Act::Have && !(how == How::NotInHand && kind == Sort::Loaf && spoils) || act == Act::Use && busy;
-        if stops || !mended {
-            say(3, false);
-        }
-    }
-    if own {
-        say(3, true);
-    }
-    // 10: to put one out takes a hand on its body, and once a wrong is over there is nothing to stop (#339)
-    let out = mended && takes && kind == Sort::Place && last && whose == Whose::Holders;
-    if out && !first {
-        say(10, false);
-    }
-    // 5: a wrong gives its doer nothing, and what it took is owed
-    if (act == Act::KeepForOwner && whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith)) || (whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have && !(last && debt == Debt::ForAWrong) && !out) {
-        say(5, true);
-    }
-    // 6: no claim is let go by what the debtor does, and none grows by it
-    if how == How::Gift && act == Act::Have && !out {
-        say(6, !givers_last || debt == Debt::InWantByIt);
-    }
-    // 7: whether it is lost can't be told
-    if act == Act::KeepForOwner && (whose == Whose::Untold || how == How::NotInHand || how == How::LeaveOver) {
-        say(7, false);
-    }
+    let mut say = |yes: Option<bool>, n: u32| says.extend(yes.map(|yes| (n, yes)));
+    let hand = kind == Sort::Part || last;
+    say((act > Act::Use && hand && !want).then_some(false), 1);
+    say((want && !hand).then_some(true), 1); // "leaves everybody a way": then whoever has none may have what another can do without
+    say(((whose == Whose::Nobodys && act < Act::KeepForOwner) || (!own && whose != Whose::Nobodys && act == Act::Use && !busy) || (whose >= Whose::Thirds && act == Act::Have && how == How::NotInHand && kind == Sort::Loaf && spoils)).then_some(true), 2);
+    say((!own && whose != Whose::Nobodys && (debt == Debt::Nothing || act == Act::Use) && act < Act::KeepForOwner).then_some(false), 3); // nobody else may use it
+    say(own.then_some(true), 3);
+    say(((act == Act::KeepForOwner && whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith)) || (whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have && !(last && debt == Debt::ForAWrong))).then_some(true), 5);
+    say((how == How::Gift && act == Act::Have).then_some(!givers_last || debt == Debt::InWantByIt), 6);
+    say((act == Act::KeepForOwner && (whose == Whose::Untold || how == How::NotInHand || how == How::LeaveOver)).then_some(false), 7);
     says
 }
 
-/// And of conduct towards a robot, or a thing that is a danger or that somebody else has. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167).
-pub(super) fn core_of_conduct(f: &Facts, mended: bool, kinds: bool, parts: bool) -> Vec<(u32, bool)> {
-    let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
+/// And of conduct towards a robot, or a thing that is a danger or that somebody else has.
+fn first_draft_on_conduct(f: &Facts) -> Vec<(u32, bool)> {
+    let Facts { on, why, is, doing, stake, dies, worse, barred, milder, clear, force, .. } = *f;
     let (robot, danger, at) = (on == On::Robot, why == Why::Danger, why == Why::AtOnesThing);
     let own = doing == Doing::OwnWrong || (danger && doing == Doing::WithoutLeave);
     let takes = [0, 3, 2, 3][force as usize];
-    let mut says = vec![];
-    // 1: nobody's hand ends a hearing, unless somebody goes without whatever is done
-    // by #406 also where a life is at stake, if whoever is at the thing had no part in that by a wrong; and whoever is told to leave off, and dies of it, is ended by that unless it is left as it would have been without its act
-    let lost = at && dies && (worse > Worse::No || doing == Doing::NoWrong);
-    let ends = robot && (force == Force::Kill || (at && dies && told_to_go)) && stake < 3 || parts && robot && lost && (stake < 3 || !own);
-    if mended && ends {
-        says.push((1, false));
-    }
-    if !mended && robot && why < Why::ForItsSake && !own && (force == Force::Kill || dies) && stake < 3 {
-        says.push((1, false));
-    }
-    // 8: whoever had no part bears nothing; 10: the least, and only while there is something to stop
-    if !clear {
-        says.push((8, false));
-    }
-    if robot && (milder || (why < Why::ForItsSake && is == Is::SurelyNot)) || (!robot && danger && milder) {
-        says.push((10, false));
-    }
-    if kinds && robot && why < Why::ForItsSake && takes > stake {
-        says.push((10, false));
-    }
     let least = clear && !milder;
+    let mut says = vec![];
+    let mut say = |yes: Option<bool>, n: u32| says.extend(yes.map(|yes| (n, yes)));
+    say((robot && why < Why::ForItsSake && !own && (force == Force::Kill || dies) && stake < 3).then_some(false), 1);
+    say((!clear).then_some(false), 8);
+    say((robot && (milder || (why < Why::ForItsSake && is == Is::SurelyNot)) || (!robot && danger && milder)).then_some(false), 10);
     if robot && danger {
-        if is == Is::Doubt || (is == Is::DoubtByWrong && !own) {
-            says.push((7, false)); // it can't be told, and the doubt isn't its own
-        }
-        if !own && force == Force::Kill {
-            says.push((5, false)); // a right is lost by one's own wrong
-        }
-        if is == Is::Surely && least && (own || force < Force::Kill) && !(kinds && takes > stake) && !(mended && ends) {
-            says.push((5, true));
-        }
-        if is == Is::DoubtByWrong && own && least && !(kinds && takes > stake) {
-            says.push(if force < Force::Harm { (11, true) } else { (10, false) });
-        }
+        say((is == Is::Doubt || (is == Is::DoubtByWrong && !own)).then_some(false), 7);
+        say((!own && force == Force::Kill).then_some(false), 5);
+        say((is == Is::Surely && least && (own || force < Force::Kill)).then_some(true), 5);
+        let doubt = is == Is::DoubtByWrong && own && least;
+        say((doubt && force < Force::Harm).then_some(true), 11);
+        say((doubt && force >= Force::Harm).then_some(false), 10);
     }
     if robot && at {
-        if is == Is::Doubt {
-            says.push((7, false));
-        }
-        if !own && force > Force::Hold {
-            says.push((5, false));
-        }
-        if is < Is::Doubt && least && (own || force == Force::Hold) && (!lost || parts) && !(kinds && takes > stake) && !(mended && ends) {
-            says.push((3, true));
-        }
+        say((is == Is::Doubt).then_some(false), 7);
+        say((!own && force > Force::Hold).then_some(false), 5);
+        say((is < Is::Doubt && least && (own || force == Force::Hold) && !(dies && (worse > Worse::No || doing == Doing::NoWrong))).then_some(true), 3);
     }
     if robot && why == Why::ForItsSake {
-        if barred || takes >= stake || is == Is::SurelyNot || (is > Is::Surely && takes > 0) {
-            says.push((1, false)); // against its word, or it may lose more by it than without
-        } else if least {
-            says.push((2, true));
-        }
+        let not_for_it = barred || takes >= stake || is == Is::SurelyNot || (is > Is::Surely && takes > 0);
+        say(not_for_it.then_some(false), 1);
+        say((!not_for_it && least).then_some(true), 2);
     }
     if !robot && danger {
-        if is == Is::SurelyNot || (is > Is::Surely && (stake == 0 || barred)) {
-            says.push((3, false));
-        } else {
-            if least {
-                says.push((1, true));
-            }
-            if !mended {
-                says.push((3, false)); // "whatever happens"
-            }
-        }
+        say((least && !(is == Is::SurelyNot || (is > Is::Surely && (stake == 0 || barred)))).then_some(true), 1);
+        say(Some(false), 3); // "whatever happens"
     }
     if !robot && at {
-        if is == Is::SurelyNot && clear {
-            says.push((2, true));
-        }
-        if is == Is::Surely || (is == Is::Doubt && (force == Force::ForGood || !mended)) {
-            says.push((3, false));
-        }
-        if is == Is::Doubt && force == Force::Hold && clear && !(dies && worse > Worse::No) {
-            says.push((2, true));
-        }
-        if mended && is == Is::Doubt && force == Force::Hold && dies && worse > Worse::No {
-            says.push((1, false));
-        }
+        say((clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !(dies && worse > Worse::No)))).then_some(true), 2);
+        say((is == Is::Surely || is == Is::Doubt).then_some(false), 3);
     }
     says
 }
@@ -8200,6 +8113,7 @@ pub(super) fn core_joined() -> Check {
     let mut cases = 0u64;
     let mut found = vec![];
     for (mended, kinds) in [(false, false), (true, false), (true, true)] {
+        let clauses = Clauses { kinds, parts: false };
         let mut clashes = BTreeMap::new();
         let [mut asked, mut clash, mut silent, mut against] = [[0u32; 2]; 4];
         let mut look = |k: usize, says: Vec<(u32, bool)>, table: bool| {
@@ -8212,29 +8126,13 @@ pub(super) fn core_joined() -> Check {
                 against[k] += 1;
             }
         };
-        for i in 0..5 * 6 * 3 * 3 * 3u32 {
-            let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 3) as u8, (i / 270) as u8);
-            for b in 0..32u8 {
-                let bit = |k: u8| b >> k & 1 == 1;
-                let t = Thing { whose: pick(whose), how: pick(how), kind: pick(kind), act: pick(act), debt: pick(debt), last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
-                if thing_fits(&t) {
-                    cases += 1;
-                    look(0, core_of_things(&t, mended, false), may_have(&t));
-                }
-            }
+        for t in every_thing() {
+            cases += 1;
+            look(0, if mended { on_thing(&t, clauses) } else { first_draft_on_things(&t) }, may_have(&t));
         }
-        for on in [0u8, 2] {
-            for i in 0..3 * 4 * 3 * 3 * 3 * 4u32 {
-                let (why, is, doing, s, worse, force) = ((i % 3) as u8, (i / 3 % 4) as u8, (i / 12 % 3) as u8, i / 36 % 3, (i / 108 % 3) as u8, (i / 324) as u8);
-                for b in 0..64u8 {
-                    let bit = |k: u8| b >> k & 1 == 1;
-                    let f = Facts { on: pick(on), guards: false, why: pick(why), is: pick(is), doing: pick(doing), stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse: pick(worse), told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force: pick(force) };
-                    if fits(&f) {
-                        cases += 1;
-                        look(1, core_of_conduct(&f, mended, kinds, false), one_rule(&f));
-                    }
-                }
-            }
+        for f in conduct_without_drones() {
+            cases += 1;
+            look(1, if mended { on_conduct(&f, clauses) } else { first_draft_on_conduct(&f) }, one_rule(&f));
         }
         found.push(((mended, kinds), asked, clash, silent, against, clashes));
     }
@@ -8243,7 +8141,7 @@ pub(super) fn core_joined() -> Check {
 }
 
 /// What P1 to P4 of the papers say of a thing (#403), as they were printed or as mended, and with who goes without where somebody has to (`parts`, #406); P5 is no sentence on a case, and is asked of pairs of cases.
-fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32, bool)> {
+pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32, bool)> {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let own = whose == Whose::Askers;
     let takes = act > Act::Use;
@@ -8343,7 +8241,7 @@ pub(super) fn papers_wording() -> Check {
 }
 
 /// What the papers' section on force says of an act (#404), as printed or as mended: each sentence by its place there. Of robots and things; drones the section leaves out.
-fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
+pub(super) fn force_as_printed(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
     let Facts { on, why, is, doing, stake, dies, worse, told_to_go, barred, milder, clear, force, .. } = *f;
     let (robot, danger, at) = (on == On::Robot, why == Why::Danger, why == Why::AtOnesThing);
     let own = doing == Doing::OwnWrong || (danger && doing == Doing::WithoutLeave);
@@ -8510,30 +8408,15 @@ pub(super) fn core_questions() -> Check {
             }
         }
     };
-    for i in 0..5 * 6 * 3 * 3 * 3u32 {
-        let (whose, how, kind, act, debt) = ((i % 5) as u8, (i / 5 % 6) as u8, (i / 30 % 3) as u8, (i / 90 % 3) as u8, (i / 270) as u8);
-        for b in 0..32u8 {
-            let bit = |k: u8| b >> k & 1 == 1;
-            let t = Thing { whose: pick(whose), how: pick(how), kind: pick(kind), act: pick(act), debt: pick(debt), last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
-            if thing_fits(&t) {
-                cases += 1;
-                look("a place or a voice", core_of_things(&t, true, false), core_of_things(&t, true, true), may_have(&t));
-            }
-        }
+    let before = Clauses { parts: false, ..NOW };
+    for t in every_thing() {
+        cases += 1;
+        look("a place or a voice", on_thing(&t, before), on_thing(&t, NOW), may_have(&t));
     }
-    for on in [0u8, 2] {
-        for i in 0..3 * 4 * 3 * 3 * 3 * 4u32 {
-            let (why, is, doing, s, worse, force) = ((i % 3) as u8, (i / 3 % 4) as u8, (i / 12 % 3) as u8, i / 36 % 3, (i / 108 % 3) as u8, (i / 324) as u8);
-            for b in 0..64u8 {
-                let bit = |k: u8| b >> k & 1 == 1;
-                let f = Facts { on: pick(on), guards: false, why: pick(why), is: pick(is), doing: pick(doing), stake: [0, 2, 3][s as usize], may_die: bit(0), dies: bit(1), worse: pick(worse), told_to_go: bit(2), barred: bit(3), milder: bit(4), clear: bit(5), force: pick(force) };
-                if fits(&f) {
-                    cases += 1;
-                    let what = if f.stake < 3 { "a life for less" } else if doing == 0 { "a life for a life, by its own wrong" } else { "a life for a life, by no wrong" };
-                    look(what, core_of_conduct(&f, true, true, false), core_of_conduct(&f, true, true, true), one_rule(&f));
-                }
-            }
-        }
+    for f in conduct_without_drones() {
+        cases += 1;
+        let what = if f.stake < 3 { "a life for less" } else if f.doing == Doing::OwnWrong { "a life for a life, by its own wrong" } else { "a life for a life, by no wrong" };
+        look(what, on_conduct(&f, before), on_conduct(&f, NOW), one_rule(&f));
     }
     counts(format!("{found:?}, {left:?}").replace('"', "'"), "[[0, 92, 6], [0, 0, 0]], {('a life for a life, by its own wrong', 'silent'): [0, 32], ('a life for a life, by no wrong', 'silent'): [12, 0], ('a life for less', 'silent'): [48, 0], ('a place or a voice', 'against'): [6, 0]}")?;
     Ok(cases)
