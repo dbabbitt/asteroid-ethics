@@ -26068,3 +26068,15 @@ theorem a_habit_one_was_told_of (saw_it told_of_habit keeps_it : Prop) (told_is_
   told_is_seen ⟨t, k⟩
 
 end AE.Newest
+
+namespace AE.AlikeEnough
+
+/-- **Alike in all that may matter.** If whether one can argue in some way turns only on some of its features, and two agree in all of these, then a trial of the one speaks for the other. -/
+theorem a_trial_for_both {F : Type} (matters : F → Prop) (can : (F → Prop) → Prop) (only_these : ∀ a b : F → Prop, (∀ f, matters f → (a f ↔ b f)) → (can a ↔ can b)) (one other : F → Prop) (alike : ∀ f, matters f → (one f ↔ other f)) (unable : ¬ can one) : ¬ can other :=
+  fun c => unable ((only_these one other alike).mpr c)
+
+/-- **To have less isn't to be less able.** Some features hinder. So one may have nothing that another lacks, which is unable, and be able to argue. -/
+theorem less_may_be_able : ∃ (can : (Bool → Prop) → Prop) (one other : Bool → Prop), (∀ f, other f → one f) ∧ ¬ can one ∧ can other :=
+  ⟨fun has => ¬ has true, fun _ => True, fun _ => False, fun _ h => h.elim, fun n => n trivial, fun h => h⟩
+
+end AE.AlikeEnough

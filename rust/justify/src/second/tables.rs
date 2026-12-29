@@ -10421,3 +10421,29 @@ pub(super) fn newest_together() -> Check {
     counts(format!("{cases} clashing {clashing} {:?}", clashes.iter().map(|(k, n)| (*k, *n)).collect::<Vec<_>>()), "32 clashing 9 [((170, 433), 1), ((188, 432), 3), ((431, 429), 1), ((432, 432), 1), ((434, 222), 1), ((434, 422), 1), ((438, 194), 1), ((438, 223), 1), ((439, 74), 2), ((439, 291), 2)]")?;
     Ok(cases)
 }
+
+/// Alike enough (#444). One was tried in some way of arguing and didn't answer. Another hasn't been tried, and is like it in some of three features. In truth one can argue in that way if it has all of some features and none of some others, that hinder. Of some features it is known that they make no difference there, and of some that they do.
+/// Does the trial on the one count for the other? If they are alike in most; if the other has nothing that the one lacks (#435); if no difference between them is one that some case has shown to matter; if they are alike in all but what is known to make no difference; or never, and each is tried itself.
+/// Counted: that the other is used though it could argue in just this way; and that it has to be tried itself though it was known how that would come out.
+pub(super) fn alike_enough() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 5];
+    for (needs, hinders) in (0..64u32).map(|c| (c % 8, c / 8)).filter(|c| c.0 & c.1 == 0) {
+        let can = |has: u32| has & needs == needs && has & hinders == 0;
+        let matters = needs | hinders;
+        for (one, other, known_not, known_to) in (0..8 * 8 * 8 * 8u32).map(|c| (c % 8, c / 8 % 8, c / 64 % 8, c / 512)) {
+            if can(one) || known_not & matters != 0 || known_to & !matters != 0 {
+                continue;
+            }
+            cases += 1;
+            let differ = one ^ other;
+            let settled = differ & !known_not == 0;
+            for (k, counts) in [differ.count_ones() < 2, other & !one == 0, differ & known_to == 0, settled, false].into_iter().enumerate() {
+                faults[k][0] += u32::from(counts && can(other));
+                faults[k][1] += u32::from(!counts && settled);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "9728 [[768, 48], [728, 276], [1016, 0], [0, 0], [0, 1744]]")?;
+    Ok(cases)
+}
