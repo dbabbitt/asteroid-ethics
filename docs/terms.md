@@ -46,6 +46,19 @@ Where the comment on a value has an "or", one name may hide two states, as "a gu
 | `Force::Hold` | to hold, to put out, to put aside | yes, and that is told by `told_to_go`: to be put out may kill (#341) |
 | `Victim::KnewAndCame` | it came to a danger that it knew of; it went on as before, and knew of it | **yes,** and the second is `WentOnKnowing` since #431 |
 
+## <a id="owes-what"></a>Owes what?
+
+"It owes" is said of four things. They have different grounds, and each ends otherwise. A sentence that says "owes" and doesn't say which may be right of one and wrong of another.
+
+| It owes | Because | Does it need a fault, or to have been able to tell? | Goes over to the next one? | Ends when | Asked by |
+|---|---|---|---|---|---|
+| *the thing back* | it is another's (#20) | no | yes, with the thing | it is back, or gone; the hand waits while somebody would die or fall silent by it (#341, #345) | things, deals |
+| *to make good* a loss | it did it, or stands for what did it (#115, #155, #188) | for its own act and its drone no; for a thing or by a silence yes (#290, #370) | no; at most on as far as a gift goes (#345) | it is paid; the debtor's last is left out (#326) | harms, neglect, who pays |
+| *care* | it took it on (#155, #188) | no | only to one that takes it on and knows (#428) | that, or its own breach (#188, #432); robbed, it owes what it still can (#434) | no table; what comes of its breach is asked by that on neglect |
+| *a word* | it hands on what may harm, or somebody that needs something (#421, #428) | yes: what it could tell | no | it is said, and all of it (#429) | what comes of silence is asked by those on neglect and who pays |
+
+*The commonest slip:* a thing that is gone can't be given back. From then on only a loss is left, and that asks whose doing it is. Whoever used up in good faith what was another's goes over from the first row to the second, and owes it by its own act (#115, #149). Whoever it was stolen from owes nothing more.
+
 Words that aren't types yet, and that made for corrections:
 
 | Ours | In the literature | What we found late, and the name already says |

@@ -105,7 +105,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 
 *The reasons were gone through once* (#418, #419): two of nineteen didn't hold, and both hid a fault. With them three more pairs turned out to meet by way of conduct. Fourteen are left.
 
-*Two at a time isn't all.* #421 put deals, things and who owes on one course of events, and found that a rule that was right for one step let somebody off over two. So a rule on *a step* is also to be tried on several in a row.
+*Two at a time isn't all.* #421 put deals, things and who owes on one course of events, and found that a rule that was right for one step let somebody off over two. So a rule on *a step* is also to be tried on several in a row: `courses` in the program goes through every course of events up to a length, given what may come next (#421 and #428 use it).
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 

@@ -387,21 +387,10 @@ mod tests {
         use super::{tables::*, terms::*};
         type Said = Vec<(Vec<(u32, bool)>, bool)>;
         fn tell(all: Said) -> (usize, usize, Vec<(u32, bool)>) {
-            let mut won: std::collections::BTreeMap<(u32, u32), [u32; 2]> = Default::default(); // whoever says yes, whoever says no
-            for (says, one) in &all {
-                for a in says.iter().filter(|s| s.1) {
-                    for b in says.iter().filter(|s| !s.1) {
-                        won.entry((a.0, b.0)).or_default()[usize::from(!one)] += 1;
-                    }
-                }
-            }
-            let always: Vec<[(u32, bool); 2]> = won.iter().filter(|w| w.1.contains(&0)).map(|(p, w)| if w[0] > 0 { [(p.0, true), (p.1, false)] } else { [(p.1, false), (p.0, true)] }).collect();
-            // in order: whatever nothing left is kept to before; what can't be put in order is left over
-            let mut left: std::collections::BTreeSet<(u32, bool)> = always.iter().flatten().copied().collect();
-            while let Some(n) = left.iter().copied().find(|n| !always.iter().any(|p| p[1] == *n && left.contains(&p[0]))) {
-                left.remove(&n);
-            }
-            (won.len(), always.len(), left.into_iter().collect())
+            let mut order = Order::default();
+            all.iter().for_each(|(says, one)| order.hear(says, *one));
+            let (both, circle, always) = order.tell();
+            (both.len() + always.len(), always.len(), circle)
         }
         let digits = |mut code: u32, sizes: &[u32]| -> Vec<u8> {
             sizes.iter().map(|n| { let d = code % n; code /= n; d as u8 }).collect()

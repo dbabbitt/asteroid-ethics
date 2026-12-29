@@ -243,6 +243,7 @@ pub(super) fn guarded(danger: Clear, sent: bool, breach: Clear, does: u32, act: 
 /// Guardians among the rules of force (#190), in all 1584 cases. As written four pairs clash, in 377 cases, which is pinned here. With three repairs none does, and one rule says
 /// what they say.
 pub(super) fn guardians_together() -> Check {
+    let mut order = Order::default();
     let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
     let (mut cases, mut clashing) = (0, 0);
     for code in 0..3 * 2 * 3 * 8u32 {
@@ -258,6 +259,7 @@ pub(super) fn guardians_together() -> Check {
             clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
             clashing += (!yes.is_empty() && !no.is_empty()) as u32;
             let one = guarded(pick(danger), sent, pick(breach), does, act);
+            order.hear(&guarded_rules(danger, sent, breach, does, act, false), one);
             let (yes, no) = split(true);
             if (!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty()) {
                 return fail("one rule against the rules it joins", (danger, sent, breach, does, act, yes, no, one));
@@ -268,6 +270,7 @@ pub(super) fn guardians_together() -> Check {
     if pairs != [(36, 188), (177, 171), (180, 171), (182, 156)] || (cases, clashing) != (1584, 377) {
         return fail("which rules clash", (cases, pairs, clashing));
     }
+    one_order(&[order], &[])?;
     Ok(cases)
 }
 
@@ -652,6 +655,7 @@ pub(super) fn need_together() -> Check {
 /// would be stopped, whether it would live outside (surely, open, surely not) and whether being put out might leave it worse than if it hadn't come, whether it could repay, how it
 /// came (its own act while the owner was away, by force, by leave or birth, washed in), and whether it may argue. As written the rules clash, which is pinned here; mended, one rule is left.
 pub(super) fn later_results_together() -> Check {
+    let mut order = Order::default();
     let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
     let (mut cases, mut clashing) = (0, [0u32; 2]);
     for code in 0..192u32 {
@@ -690,6 +694,9 @@ pub(super) fn later_results_together() -> Check {
                 }
             }
             let one = !spends && !now && (!stops || outside == 0 || !worse);
+            if !mended {
+                order.hear(&says, one);
+            }
             let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
             if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one)) {
                 return fail("coming in", (here, stops, worse, spends, repay, outside, yes, no));
@@ -736,6 +743,9 @@ pub(super) fn later_results_together() -> Check {
                 }
             }
             let one = !argues || (now && (outside == 0 || (came <= 1 && !worse)));
+            if !mended {
+                order.hear(&says, one);
+            }
             let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
             if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty())) {
                 return fail("putting out", (here, stops, worse, argues, outside, came, yes, no));
@@ -750,7 +760,59 @@ pub(super) fn later_results_together() -> Check {
     if pairs != [(113, 157), (113, 243), (237, 157), (237, 243)] || (cases, clashing) != (240, [20, 4]) {
         return fail("which rules clash", (cases, pairs, clashing));
     }
+    one_order(&[order], &[(113, 157), (113, 243)])?;
     Ok(cases)
+}
+
+/// Every course of events: from each `start`, at most `steps` more, by whatever `next` says may come then. `see` is shown each state on the way, the starts too, and ends it all by failing.
+/// A rule that is right for one step may let somebody off over two (docs/patterns.md, D), so whoever adds a rule on a step tries it here.
+pub(super) fn courses<S>(start: Vec<S>, steps: usize, next: impl Fn(&S) -> Vec<S>, mut see: impl FnMut(&S) -> Result<(), String>) -> Result<(), String> {
+    let mut open: Vec<(S, usize)> = start.into_iter().map(|s| (s, steps)).collect();
+    while let Some((s, left)) = open.pop() {
+        see(&s)?;
+        if left > 0 {
+            open.extend(next(&s).into_iter().map(|n| (n, left - 1)));
+        }
+    }
+    Ok(())
+}
+
+/// Which sentence is kept to where two clash (docs/patterns.md): for each pair, yes against no, how often the yes stands and how often the no.
+#[derive(Default)]
+pub(super) struct Order(std::collections::BTreeMap<(u32, u32), [u32; 2]>);
+
+impl Order {
+    /// what the rules say of a case as written, and what is kept to
+    pub(super) fn hear(&mut self, says: &[(u32, bool)], one: bool) {
+        for a in says.iter().filter(|s| s.1) {
+            for b in says.iter().filter(|s| !s.1) {
+                self.0.entry((a.0, b.0)).or_default()[usize::from(!one)] += 1;
+            }
+        }
+    }
+
+    /// The pairs of which now the one stands and now the other; whatever can't be put in one order; and that order, as first and what gives way to it. A sentence is a result and what it says, yes or no.
+    pub(super) fn tell(&self) -> (Vec<(u32, u32)>, Vec<(u32, bool)>, Vec<[(u32, bool); 2]>) {
+        let both = self.0.iter().filter(|w| !w.1.contains(&0)).map(|w| *w.0).collect();
+        let always: Vec<[(u32, bool); 2]> = self.0.iter().filter(|w| w.1.contains(&0)).map(|(p, w)| if w[0] > 0 { [(p.0, true), (p.1, false)] } else { [(p.1, false), (p.0, true)] }).collect();
+        // whatever nothing left is kept to before goes first; what is over at the end goes in a circle
+        let mut left: std::collections::BTreeSet<(u32, bool)> = always.iter().flatten().copied().collect();
+        while let Some(n) = left.iter().copied().find(|n| !always.iter().any(|p| p[1] == *n && left.contains(&p[0]))) {
+            left.remove(&n);
+        }
+        (both, left.into_iter().collect(), always)
+    }
+}
+
+/// Of two sentences that clash it is always the same one that is kept to, and these fit into one order; but for the pairs named, where now the one stands and now the other. There no priority will do,
+/// and the table asks something that neither sentence did.
+fn one_order(all: &[Order], but_for: &[(u32, u32)]) -> Result<(), String> {
+    let told: Vec<_> = all.iter().map(Order::tell).collect();
+    let both: Vec<(u32, u32)> = told.iter().flat_map(|t| t.0.iter().copied()).collect();
+    if both != but_for || told.iter().any(|t| !t.1.is_empty()) {
+        return Err(format!("which sentence stands: {told:?}"));
+    }
+    Ok(())
 }
 
 /// The one rule of #247: may somebody be put out of another's room? `dies`: it wouldn't live outside; how it `came`: by its own act (0), by force (1), by the owner's leave (2), by nobody's act (3), brought by somebody (4).
@@ -5137,6 +5199,7 @@ pub(super) fn deals_in_one_table() -> Check {
     const WHO: [By; 8] = [Owner, NotOwner, OneOfTwo, Agent, AgentBeyond, Drone, Carrier, CarrierSlips];
     let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut keeps) = (0u64, 0u32, 0u32);
+    let mut order = Order::default();
     for code in 0..3 * 2 * 2 * 8 * 4u32 {
         let (word, last, handed) = (code % 3, code / 3 % 2 == 1, code / 6 % 2 == 1);
         let (who, how) = (WHO[(code / 12 % 8) as usize], code / 96);
@@ -5179,6 +5242,9 @@ pub(super) fn deals_in_one_table() -> Check {
             if how == 3 {
                 says.push((186, false));
             }
+            if !mended {
+                order.hear(&says, one);
+            }
             let (yes, no): (Vec<_>, Vec<_>) = says.iter().copied().partition(|s| s.1);
             if mended {
                 if says.is_empty() || says.iter().any(|s| s.1 != one) {
@@ -5200,6 +5266,7 @@ pub(super) fn deals_in_one_table() -> Check {
     if (cases, clashing, keeps) != (384, 188, 8) || pairs != expected {
         return fail("which rules clash", (cases, clashing, keeps, pairs));
     }
+    one_order(&[order], &[(8, 188), (180, 188)])?;
     Ok(cases)
 }
 
@@ -5397,6 +5464,7 @@ fn neglect_answered(is: Near, could: Could, victim: Victim, others: u32) -> bool
 /// Does it answer? As written some rules clash; mended one is left.
 pub(super) fn neglect() -> Check {
     use Near::*;
+    let mut order = Order::default();
     let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut answers) = (0u64, 0u32, 0u32);
     for is in [By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper] {
@@ -5426,6 +5494,7 @@ pub(super) fn neglect() -> Check {
                             }
                             continue;
                         }
+                        order.hear(&says, one);
                         clashing += u32::from(pull_apart(&says, &mut clashes));
                     }
                 }
@@ -5438,6 +5507,7 @@ pub(super) fn neglect() -> Check {
     if (cases, answers, clashing) != (216, 60, 83) || pairs != expected {
         return fail("which rules clash", (cases, answers, clashing, pairs));
     }
+    one_order(&[order], &[(155, 182), (181, 182), (188, 182), (355, 182)])?;
     Ok(cases)
 }
 
@@ -5784,6 +5854,7 @@ fn has_to_pay(is: Part, knew: Knew, other: bool, victim: Victim) -> bool {
 /// Then in what order those concerned are to bear a loss: all 24 orders, for all amounts up to three.
 pub(super) fn who_pays_table() -> Check {
     use Part::*;
+    let mut order = [Order::default(), Order::default(), Order::default()];
     let mut clashes: std::collections::BTreeMap<(usize, u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut yes, mut open) = (0u64, 0u32, [0u32; 3], 0u32);
     for is in [Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By] {
@@ -5846,6 +5917,9 @@ pub(super) fn who_pays_table() -> Check {
                         }
                         continue;
                     }
+                    if let Some(one) = one {
+                        order[asked].hear(&says, one);
+                    }
                     let mut here: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
                     clashing += u32::from(pull_apart(&says, &mut here));
                     here.into_iter().for_each(|(k, n)| *clashes.entry((asked, k.0, k.1)).or_default() += n);
@@ -5874,6 +5948,7 @@ pub(super) fn who_pays_table() -> Check {
     let good: Vec<_> = orders.iter().zip(&faults).filter(|(_, f)| **f == [0; 3]).map(|(o, _)| *o).collect();
     let of = |o: [usize; 4]| faults[orders.iter().position(|x| *x == o).unwrap_or(0)];
     counts(format!("{} orders, left {good:?}; the victim first {:?}, whoever has a part first {:?}", orders.len(), of([2, 0, 1, 3]), of([1, 0, 2, 3])), "24 orders, left [[0, 1, 2, 3]]; the victim first [0, 180, 0], whoever has a part first [0, 0, 92]")?;
+    one_order(&order, &[(155, 182), (155, 290), (180, 182), (180, 290), (290, 182), (290, 290), (124, 133)])?;
     Ok(cases)
 }
 
@@ -9391,18 +9466,18 @@ pub(super) fn through_several_hands() -> Check {
     for know in 0..81u32 {
         let first = [know % 3, know / 3 % 3, know / 9 % 3, know / 27];
         // the hands it was in, whose it is, how many have had it
-        let mut open = vec![(vec![Stay { who: 0, way: None, sees: first[0] }], first, 0usize, 1usize)];
-        while let Some((chain, sees, owner, hands)) = open.pop() {
-            let here = chain[chain.len() - 1];
-            if chain.len() < 4 {
+        type State = (Vec<Stay>, [u32; 4], usize, usize);
+        let next = |(chain, sees, owner, hands): &State| -> Vec<State> {
+            let (sees, owner, hands, here) = (*sees, *owner, *hands, chain[chain.len() - 1]);
+            let mut open = vec![];
                 for (way, said) in [Paid, Unpaid, Lent, Stolen, Back].into_iter().flat_map(|w| [(w, false), (w, true)]) {
                     // one says what one saw, and not to a thief
                     if said && (here.sees > 0 || way == Stolen) || (way == Back && here.who == owner) {
                         continue;
                     }
                     let how = match here.way { Some(Stolen) => 2, Some(Paid) => 3, _ => 4 };
-                    if way == Back && !may_have(&Thing { whose: Whose::Askers, how: pick(how), kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: false }) {
-                        return fail("its owner may not have it back", chain);
+                    if way == Back {
+                        assert!(may_have(&Thing { whose: Whose::Askers, how: pick(how), kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: false }), "its owner may not have it back: {chain:?}");
                     }
                     let who = if way == Back { owner } else { hands };
                     let mut sees = sees;
@@ -9414,10 +9489,13 @@ pub(super) fn through_several_hands() -> Check {
                     c.push(Stay { who, way: Some(way), sees: sees[who] });
                     open.push((c, sees, now, hands + usize::from(way != Back)));
                 }
-            }
+            open
+        };
+        courses(vec![(vec![Stay { who: 0, way: None, sees: first[0] }], first, 0, 1)], 3, next, |(chain, _, owner, hands)| {
+            let (owner, hands, here) = (*owner, *hands, chain[chain.len() - 1]);
             // what one could tell that never had it doesn't matter: once is enough
             if chain.len() < 2 || first[hands..].iter().any(|k| *k > 0) {
-                continue;
+                return Ok(());
             }
             cases += 1;
             longer += u32::from(chain.len() > 2);
@@ -9426,7 +9504,7 @@ pub(super) fn through_several_hands() -> Check {
             let mut worded = [false; 4];
             worded[here.who] |= here.sees < 2 || here.way == Some(Stolen);
             worded[before.who] |= before.sees < 2 && (here.way == Some(Stolen) || here.sees != 0);
-            let mended = owes(&chain);
+            let mended = owes(chain);
             // had it a part, in its stay number i: it could tell, or had stolen it and the thing isn't back
             let part = |i: usize| chain[i].sees < 2 || (chain[i].way == Some(Stolen) && !chain[i + 1..].iter().any(|l| l.way == Some(Back)));
             for (f, r) in faults.iter_mut().zip([worded, mended, [0, 1, 2, 3].map(|w| chain.iter().any(|s| s.who == w))]) {
@@ -9446,7 +9524,8 @@ pub(super) fn through_several_hands() -> Check {
                     *n += u32::from(o);
                 }
             }
-        }
+            Ok(())
+        })?;
     }
     counts(format!("{cases} longer {longer} {faults:?} {whose:?} {stolen_on_credit:?}"), "14751 longer 14706 [[384, 5212, 0, 0], [0, 0, 0, 0], [0, 0, 9714, 23345]] [42, 13095, 24, 1590] [3, 0, 3, 0]")?;
     Ok(cases)
@@ -9759,11 +9838,11 @@ pub(super) fn helpless_through_hands() -> Check {
     type Hand = (usize, Option<Way>, u32);
     for know in 0..27u32 {
         let first = [know % 3, know / 3 % 3, know / 9];
-        let mut open: Vec<(Vec<Hand>, [u32; 3], usize, usize)> = vec![(vec![(0, None, first[0])], first, 0, 1)];
-        while let Some((chain, sees, whose, hands)) = open.pop() {
-            let (here, how, _) = chain[chain.len() - 1];
+        type State = (Vec<Hand>, [u32; 3], usize, usize);
+        let next = |(chain, sees, whose, hands): &State| -> Vec<State> {
+            let (sees, whose, hands, (here, how, _)) = (*sees, *whose, *hands, chain[chain.len() - 1]);
             let left = how == Some(Left);
-            if chain.len() < 4 {
+            let mut open = vec![];
                 for (way, said) in [TakenOn, ForAWhile, Stolen, Back, Left].into_iter().flat_map(|w| [(w, false), (w, true)]) {
                     // one says what one saw, to somebody that takes it on; one that was left has nobody to say it, and is found
                     if said && (sees[here] > 0 || left || matches!(way, Stolen | Left)) || (way == Back && here == whose && !left) || (way == Left && left) {
@@ -9782,9 +9861,13 @@ pub(super) fn helpless_through_hands() -> Check {
                     let now = if way == TakenOn && here == whose { who } else { whose };
                     open.push((c, sees, now, hands.max(who + 1)));
                 }
-            }
-            if first[hands..].iter().any(|k| *k > 0) {
-                continue;
+            open
+        };
+        courses(vec![(vec![(0, None, first[0])], first, 0, 1)], 3, next, |(chain, _, _, hands)| {
+            let (here, how, _) = chain[chain.len() - 1];
+            let left = how == Some(Left);
+            if first[*hands..].iter().any(|k| *k > 0) {
+                return Ok(());
             }
             cases += 1;
             let knows = |h: &Hand| h.2 == 0 && matches!(h.1, Some(TakenOn | ForAWhile | Back));
@@ -9797,7 +9880,7 @@ pub(super) fn helpless_through_hands() -> Check {
             // #421, walked from hand to hand
             let mut mended = [false; 3];
             let mut thief = [false; 3];
-            for h in &chain {
+            for h in chain {
                 if knows(h) {
                     (mended, thief) = ([false; 3], [false; 3]);
                 }
@@ -9816,7 +9899,8 @@ pub(super) fn helpless_through_hands() -> Check {
                 f[1] += u32::from((0..chain.len()).any(|i| part(i) && !freed(i) && !r[chain[i].0]));
                 f[2] += u32::from((0..3).any(|w| r[w] && !(0..chain.len()).any(|i| chain[i].0 == w && part(i) && !freed(i))));
             }
-        }
+            Ok(())
+        })?;
     }
     counts(format!("{cases} {faults:?}, of the first where it was left {left_so:?}"), "2520 [[598, 1498, 0], [0, 0, 0], [0, 0, 2202]], of the first where it was left [375, 0, 0]")?;
     Ok(cases)

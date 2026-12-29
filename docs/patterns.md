@@ -66,18 +66,32 @@ And one name told of a distinction **that we didn't have**: *sciens non est vole
 
 *The danger in borrowing names* is that verdicts come along with them. "Negligence" brings a reasonable person with it, and "bailment" a contract. So we take the distinction, and say for ourselves what follows. Where ours is plainer it stays in the texts.
 
+## <a id="one-order"></a>Is it enough to say which goes first?
+
+Where two sentences clash as written, one of them has to give way. *If it is always the same one, "this one first" says it all.* If it is now the one and now the other, no priority will do: the table asks something that neither sentence did. The program tells the two apart now (`Order`), and each table says which pairs it expects.
+
+| Table | Always the same one stands, all in one order | Now the one, now the other | What the table asks there, and the sentences didn't |
+|---|---|---|---|
+| things (#352), conduct (#248), guardians (#190) | all pairs | none | – |
+| rooms (#246) | 2 | #113 and #157, #113 and #243 | was it left worse than without its own act? |
+| deals (#356) | 10 | #8 and #188, #180 and #188 | does a drone speak for itself, or carry its owner's word? |
+| neglect (#361) | 4 | #182 against #155, #181, #188 and #355 | from whom does it matter that one knew? |
+| who pays (#370) | 9 | #182 against #155, #180 and #290; #290 against #155, #180 and itself; #124 and #133 | the same; did somebody else's wrong come in between, that one only *could* have told of; and did its victim let the loss grow after the harm, or was it only unguarded before? |
+
+**So a pair that goes both ways points at a word with two meanings.** "Knew of it and came" (#182) is in seven of the thirteen, and it was the word that #431 had to take apart. "Could tell" (#290) is in four, and "saw it coming" had been taken apart from it by #370. *Whoever adds a table looks at these pairs first.*
+
 ## What we do from now on
 
 | Suggestion | Against | State |
 |---|---|---|
 | shared words as types, no numbers for them, no `_ =>` over them | A | done for all nine tables; how much is at stake stays a number, since it is compared as an amount |
 | every fact is asked or excused in every table | A | done, with a test |
-| coverage of a table by its comparisons | B | done as a script; the 22 aren't gone through |
-| the order of the rules is written down once, as data, and the "unless" in each follows from it | B | the test says that there is one for things and for conduct; to be written down, and tried on the other tables |
+| coverage of a table by its comparisons | B | done as a script; the 22 were gone through ([tests.md](tests.md#never-reached)). Two of them hid a fault: #436 and #437 |
+| the order of the rules is written down once, as data, and the "unless" in each follows from it | B | done as `Order` in the program, for seven tables; what it found is [below](#one-order) |
 | a result that says several things says them as numbered sentences | B, C | to do for new results; for #345 first |
 | values with an "or" in their comment are split, or excused | C | done |
-| "owes" says what for | C | to do |
-| one driver for courses of events, and one check that a state has one verdict | D, C | to do |
+| "owes" says what for | C | done in [terms.md](terms.md#owes-what): the tables all ask who makes good a loss, or who may have a thing back; what is owed as care no table asks |
+| one driver for courses of events, and one check that a state has one verdict | D, C | the driver is `courses`; that a state has one verdict is #408, which has its own check |
 | before a new word, look up its name, and what that name tells apart | C | from now on |
 | a fault is told without the rule that is tested | F | already in [tests.md](tests.md#before-adding-a-check) |
 
