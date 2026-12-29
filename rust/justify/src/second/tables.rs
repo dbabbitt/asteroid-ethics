@@ -9912,3 +9912,42 @@ pub(super) fn whoever_had_it() -> Check {
     counts(format!("{cases} silent {silent} clashing {clashing} {clashes:?} robbed of a drone: #419, #422, #420 kept to {left:?} a drone unlike a thing {unlike:?}"), "168 silent 0 clashing 22 {(419, 420): 8, (419, 422): 12, (419, 427): 10, (420, 422): 4} robbed of a drone: #419, #422, #420 kept to [4, 8, 12, 4] a drone unlike a thing [4, 0, 4, 0, 8, 0, 0]")?;
     Ok(cases)
 }
+
+/// To know of a danger, and to have agreed to it (#431). Somebody comes to harm by a danger that its keeper could tell of. It was on its own ground, on the keeper's, or on nobody's; its use there was there first, or the danger was; it knew of the danger or not, and it had agreed to it by word or not.
+/// Who bears the loss? By the tables on neglect and on who pays, whoever knew (#361, #370); only whoever agreed (*sciens non est volens*); or whoever agreed, or came to it knowing, when the danger was there first (#182).
+/// Counted: that a mere word of warning lays the loss on somebody that goes on as before, where its use was first; and that whoever came later, and knew, lays on the keeper what it chose itself.
+pub(super) fn knew_or_agreed() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 3];
+    let mut bears_it = [0u32; 3];
+    for (own, danger_first, agreed) in (0..12u32).map(|c| (c % 3, c / 3 % 2 == 1, c / 6 == 1)) {
+        // on its own ground nobody's danger is there first
+        if own == 0 && danger_first {
+            continue;
+        }
+        let victim = |knew: bool| match (knew, agreed, danger_first) {
+            (false, _, _) => Victim::NoPart,
+            (true, false, false) => Victim::WentOnKnowing,
+            (true, _, _) => Victim::KnewAndCame,
+        };
+        let readings = |knew: bool| [knew, agreed && knew, !has_to_pay(Part::Keeper, Knew::Saw, false, victim(knew))];
+        for knew in [false, true] {
+            // nobody agrees to what it doesn't know of
+            if agreed && !knew {
+                continue;
+            }
+            cases += 1;
+            for (k, bears) in readings(knew).into_iter().enumerate() {
+                bears_it[k] += u32::from(bears);
+                faults[k][0] += u32::from(bears && !readings(false)[k] && !agreed && !danger_first);
+                faults[k][1] += u32::from(!bears && knew && danger_first);
+            }
+            // the table on neglect says the same
+            if neglect_answered(Near::Keeper, Could::TellAndAvert, victim(knew), 0) == readings(knew)[2] {
+                return fail("the two tables part", (own, danger_first, agreed, knew));
+            }
+        }
+    }
+    counts(format!("{cases} bears it {bears_it:?} {faults:?}"), "15 bears it [10, 5, 7] [[3, 0], [0, 2], [0, 0]]")?;
+    Ok(cases)
+}

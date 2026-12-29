@@ -33,12 +33,12 @@ impl From<Knew> for Could {
     }
 }
 
-/// What the one that was harmed had to do with it (#133, #182, #370). In law: nothing, volenti, a failure to mitigate, contributory fault, and a threat it might have given in to.
+/// What the one that was harmed had to do with it (#133, #182, #370). `KnewAndCame` is to have agreed, or to have come when the danger was there; whoever was there first and goes on is `WentOnKnowing` (#431). In law: nothing, volenti, a failure to mitigate, contributory fault, and a threat it might have given in to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(super) enum Victim { NoPart, KnewAndCame, LetItGrow, LeftUnguarded, CouldGiveIn }
+pub(super) enum Victim { NoPart, KnewAndCame, LetItGrow, LeftUnguarded, CouldGiveIn, WentOnKnowing }
 
 impl Victim {
-    pub(super) const ALL: [Victim; 5] = [Victim::NoPart, Victim::KnewAndCame, Victim::LetItGrow, Victim::LeftUnguarded, Victim::CouldGiveIn];
+    pub(super) const ALL: [Victim; 6] = [Victim::NoPart, Victim::KnewAndCame, Victim::LetItGrow, Victim::LeftUnguarded, Victim::CouldGiveIn, Victim::WentOnKnowing];
 }
 
 /// In whose care the source of a harm is (#289).

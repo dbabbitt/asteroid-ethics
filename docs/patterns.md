@@ -62,7 +62,7 @@ The law has had to tell these cases apart for a long time. [terms.md](terms.md) 
 - *Damnum absque injuria,* a loss that is no wrong, is what #413 and #426 had to find out.
 - Hohfeld tells a privilege from a claim: that I may do something doesn't yet mean that nobody may stop me. #342 and #416 are that.
 
-And one name tells of a distinction **that we haven't got yet**: *sciens non est volens.* To know of a danger isn't to agree to it. Our tables have one value for both, `KnewAndCame`.
+And one name told of a distinction **that we didn't have**: *sciens non est volens.* To know of a danger isn't to agree to it. Our tables had one value for both. *It was a mistake* (#431): by them a warning took a path from whoever walked it.
 
 *The danger in borrowing names* is that verdicts come along with them. "Negligence" brings a reasonable person with it, and "bailment" a contract. So we take the distinction, and say for ourselves what follows. Where ours is plainer it stays in the texts.
 

@@ -25915,3 +25915,15 @@ theorem no_way_left_out {Way : Type} (one other : Way → Prop) (on_each : ∀ w
   funext fun w => propext (on_each w)
 
 end AE.WhoeverHadIt
+
+namespace AE.Knowing
+
+/-- **A warning takes nothing.** `bears`: the loss is its own to bear. If one bears it only by having agreed, or by having come to it knowingly when the danger was there first, then whoever was there first and gave no word bears nothing, however well it knew. -/
+theorem a_warning_takes_nothing (bears agreed knew danger_first : Prop) (rule : bears ↔ agreed ∨ (knew ∧ danger_first)) (gave_no_word : ¬ agreed) (was_there_first : ¬ danger_first) : ¬ bears :=
+  fun b => (rule.mp b).elim gave_no_word fun h => was_there_first h.2
+
+/-- **To come is an act.** Whoever comes later, and knows, bears it without having said a word. -/
+theorem to_come_is_an_act (bears agreed knew danger_first : Prop) (rule : bears ↔ agreed ∨ (knew ∧ danger_first)) (k : knew) (d : danger_first) : bears :=
+  rule.mpr (Or.inr ⟨k, d⟩)
+
+end AE.Knowing

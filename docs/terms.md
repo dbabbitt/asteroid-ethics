@@ -13,7 +13,7 @@ A test (`every_fact_is_asked_or_excused`) checks that every value below is one t
 | `Being` | `Robot`, `Drone`, `Good` | (ours, #188) | whoever can argue, whoever can't yet, and what never will |
 | `Knew` | `Saw`, `HadItAsked`, `CouldntTell` | actual knowledge; constructive knowledge; none | whoever knew, and whoever only should have. Closing one's eyes on purpose has a name of its own there (wilful blindness); here it counts as what can be shown (#412) |
 | `Could` | `TellAndAvert`, `NotTell`, `NotAvert` | foreseeable; avoidable | one may see a harm coming and have no way to stop it |
-| `Victim` | `NoPart`, `KnewAndCame`, `LetItGrow`, `LeftUnguarded`, `CouldGiveIn` | —; *volenti non fit injuria*; failure to mitigate; contributory fault; — | to have known of a danger isn't yet to have agreed to it (*sciens non est volens*). **`KnewAndCame` doesn't tell these two apart** |
+| `Victim` | `NoPart`, `KnewAndCame`, `LetItGrow`, `LeftUnguarded`, `CouldGiveIn`, `WentOnKnowing` | —; *volenti non fit injuria*, and coming to the nuisance; failure to mitigate; contributory fault; —; *sciens non est volens* | to have known of a danger isn't yet to have agreed to it: whoever agreed, or came when it was there, bears it, and whoever went on as before doesn't (#431) |
 | `HeldBy` | `Nobody`, `Kept`, `Neglected` | custody; breach of a duty of care | to have a thing, and to have been careless with it |
 | `Gone` | `HasIt`, `Died`, `LeftIt`, `HandedOver`, `LentIt`, `Robbed`, `TakenOnADoubt` | possession; abandonment; transfer; bailment; conversion; seizure | how one comes to be without a thing, by whose act, and whether for good |
 | `On` | `Robot`, `Drone`, `Thing` | (ours, #188) | what is acted on |
@@ -44,7 +44,7 @@ Where the comment on a value has an "or", one name may hide two states, as "a gu
 | `First::NotSure` | nobody knows who was first; they began together | no: neither can say that it was first (#231). But *one that itself made it unknown* is a third state, and is `First::TheOther`: a doubt is borne by whoever made it by a wrong (#156) |
 | `Doing::NoWrong` | the owner's leave; the owner's act | no, while it is there. After its leave is over a guest that could have gone and knew it is `OwnWrong` (#411); whoever was brought or made there had no such time (#308) |
 | `Force::Hold` | to hold, to put out, to put aside | yes, and that is told by `told_to_go`: to be put out may kill (#341) |
-| `Victim::KnewAndCame` | it knew of the danger; it agreed to it | **yes, and nothing tells them apart yet** |
+| `Victim::KnewAndCame` | it came to a danger that it knew of; it went on as before, and knew of it | **yes,** and the second is `WentOnKnowing` since #431 |
 
 Words that aren't types yet, and that made for corrections:
 
