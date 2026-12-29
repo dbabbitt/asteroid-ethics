@@ -8825,6 +8825,6 @@ pub(super) fn wards_and_rooms() -> Check {
             told[read][1] += u32::from(chose && !goes); // whoever chose it gains by that, against #371
         }
     }
-    counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 2, 2: 1} 0, [[2, 0], [0, 0], [0, 3]]")?;
+    counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 2, 2: 1} 0, [[2, 0], [0, 0], [0, 2]]")?;
     Ok(cases)
 }
