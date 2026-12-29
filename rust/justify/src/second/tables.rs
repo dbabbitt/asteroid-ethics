@@ -1762,12 +1762,12 @@ pub(super) fn adrift_together() -> Check {
     Ok(cases)
 }
 
-/// Does anybody answer for a harm (#289)? From a robot (0), a drone (1) or a good (2); `held_by`: nobody (0), a guardian or a keeper (1), a keeper that neglected it (2).
-fn harm_answered(kind: u32, held_by: u32) -> bool {
-    match kind {
-        0 => true,
-        1 => held_by > 0,
-        _ => held_by == 2,
+/// Does anybody answer for a harm (#289), by where it comes from and in whose care that is?
+fn harm_answered(kind: Being, held_by: HeldBy) -> bool {
+    match (kind, held_by) {
+        (Being::Robot, _) => true,
+        (Being::Drone, HeldBy::Kept | HeldBy::Neglected) | (Being::Good, HeldBy::Neglected) => true,
+        (Being::Drone, HeldBy::Nobody) | (Being::Good, HeldBy::Nobody | HeldBy::Kept) => false,
     }
 }
 
@@ -1778,7 +1778,7 @@ pub(super) fn where_harm_comes_from() -> Check {
     let mut lots: std::collections::BTreeMap<(bool, u32, bool), u32> = Default::default();
     let lot = |kind: u32, wrong: bool, gone: bool, has: u32, held_by: u32, keeper_has: u32, harm: u32| -> (bool, u32, bool) {
         // who answers: a robot for itself, whether it meant it or not; for a drone its guardian; for a good a keeper that neglected it
-        let answers = harm_answered(kind, held_by);
+        let answers = harm_answered([Being::Robot, Being::Drone, Being::Good][kind as usize], [HeldBy::Nobody, HeldBy::Kept, HeldBy::Neglected][held_by as usize]);
         let (means, alive) = if kind == 0 { (has, !gone) } else { (keeper_has, answers) };
         let _ = wrong;
         let paid = if answers { harm.min(means) } else { 0 };
@@ -5365,13 +5365,13 @@ pub(super) fn who_bears_the_wait() -> Check {
 enum Near { By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper }
 
 /// The one rule of #361: does it answer? `why`: it could tell and could have averted it (0), couldn't tell (1), couldn't avert it (2); the harmed one `knew` nothing (0), knew and came (1), or let it grow (2); without it `others` would surely have helped (0), perhaps (1), surely not (2).
-fn neglect_answered(is: Near, why: u32, knew: u32, others: u32) -> bool {
+fn neglect_answered(is: Near, could: Could, victim: Victim, others: u32) -> bool {
     use Near::*;
     match is {
         By | Promised => false,
         Deposit => true,
-        _ if why > 0 => false,
-        Keeper => knew != 1,
+        _ if could != Could::TellAndAvert => false,
+        Keeper => victim != Victim::KnewAndCame,
         Helper => others == 0,
         // to be left asleep costs nothing if surely nobody would have come (#363)
         Opened => others < 2,
@@ -5394,7 +5394,7 @@ pub(super) fn neglect() -> Check {
                     let part = !matches!(is, By | Promised | Deposit);
                     let worse = others == 0; // unasked help leaves it surely worse only if others surely would have come
                     let chosen = is == Keeper && knew == 1;
-                    let one = neglect_answered(is, why, knew, others);
+                    let one = neglect_answered(is, Could::ALL[why as usize], Victim::ALL[knew as usize], others);
                     answers += u32::from(one);
                     for mended in [false, true] {
                         let mut says: Vec<(u32, bool)> = vec![];
@@ -5753,13 +5753,13 @@ pub(super) fn takes_and_gives() -> Check {
 enum Part { Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By }
 
 /// The one rule of #370: does it owe anything? It `sees`: saw it coming (0), would have been told had it asked (1), couldn't tell (2); `other`: another's own wrong came in between; the `victim` had no part (0), knew and came (1), let it grow (2), left the thing unguarded (3), could have given in to a threat (4).
-fn has_to_pay(is: Part, sees: u32, other: bool, victim: u32) -> bool {
+fn has_to_pay(is: Part, knew: Knew, other: bool, victim: Victim) -> bool {
     use Part::*;
     match is {
         Hand | Guardian | Defends => true, // its own act, or its drone's, on what is another's
-        Remote | Keeper | Word if other => sees == 0,
-        Remote | Keeper => sees < 2 && victim != 1,
-        Word | Left | Friend => sees < 2,
+        Remote | Keeper | Word if other => knew == Knew::Saw,
+        Remote | Keeper => knew.could_tell() && victim != Victim::KnewAndCame,
+        Word | Left | Friend => knew.could_tell(),
         Deposit => true,
         CantGoOn | By => false,
     }
@@ -5781,7 +5781,7 @@ pub(super) fn who_pays_table() -> Check {
             }
             let (saw, could, came, grew) = (sees == 0, sees < 2, victim == 1, victim == 2);
             let through = matches!(is, Remote | Keeper | Word);
-            let owes = has_to_pay(is, sees, other, victim);
+            let owes = has_to_pay(is, Knew::ALL[sees as usize], other, Victim::ALL[victim as usize]);
             // whoever chose a wrong together with others has nothing back by any rule of ours, and nothing against it either
             let no_wrong = matches!(is, Deposit | Friend | Defends) || !saw;
             for asked in 0..3 {
@@ -6368,7 +6368,7 @@ pub(super) fn neglect_and_conduct() -> Check {
     let mut n = [0u32; 2];
     // stood by, promised, took a deposit, keeps the thing, guards, holds, opened, began to help
     for (is, why, knew, others) in (0..8 * 27u32).map(|c| (c % 8, c / 8 % 3, c / 24 % 3, c / 72)) {
-        let answers = neglect_answered([Near::By, Near::Promised, Near::Deposit, Near::Keeper, Near::Guardian, Near::Holder, Near::Opened, Near::Helper][is as usize], why, knew, others);
+        let answers = neglect_answered([Near::By, Near::Promised, Near::Deposit, Near::Keeper, Near::Guardian, Near::Holder, Near::Opened, Near::Helper][is as usize], Could::ALL[why as usize], Victim::ALL[knew as usize], others);
         for (stake, last, refuses) in (0..12u32).map(|c| ([0, 2, 3][(c % 3) as usize], c / 3 % 2 == 1, c / 6 == 1)) {
             cases += 1;
             let row = &mut may[usize::from(!answers)];
@@ -9047,7 +9047,7 @@ pub(super) fn wards_and_harms() -> Check {
         }
         for now in after {
             cases += 1;
-            let worded: Vec<u32> = now.guardian.filter(|_| harm_answered(1, 1)).into_iter().collect();
+            let worded: Vec<u32> = now.guardian.filter(|_| harm_answered(Being::Drone, HeldBy::Kept)).into_iter().collect();
             if worded == owes {
                 agree += 1;
                 continue;
@@ -9072,33 +9072,33 @@ pub(super) fn who_owes_thrice() -> Check {
     let mut asked = [0u32; 3];
     let mut parts = [[0u32; 4]; 3];
     // as neglect; as one that pays; as a source of harm: what it is, and who holds it
-    let who: [(Option<Near>, Part, u32, Option<(u32, u32)>); 9] = [
-        (None, Part::Hand, 0, Some((0, 0))),
-        (None, Part::Guardian, 0, Some((1, 1))),
-        (Some(Near::By), Part::By, 0, Some((1, 0))),
-        (Some(Near::Keeper), Part::Keeper, 1, Some((2, 2))),
-        (Some(Near::Keeper), Part::Keeper, 2, Some((2, 1))),
-        (Some(Near::By), Part::By, 0, Some((2, 0))),
-        (Some(Near::Opened), Part::Left, 1, None),
-        (Some(Near::Opened), Part::Left, 2, None),
-        (Some(Near::Deposit), Part::Deposit, 1, None),
+    let who: [(Option<Near>, Part, Knew, Option<(Being, HeldBy)>); 9] = [
+        (None, Part::Hand, Knew::Saw, Some((Being::Robot, HeldBy::Nobody))),
+        (None, Part::Guardian, Knew::Saw, Some((Being::Drone, HeldBy::Kept))),
+        (Some(Near::By), Part::By, Knew::Saw, Some((Being::Drone, HeldBy::Nobody))),
+        (Some(Near::Keeper), Part::Keeper, Knew::HadItAsked, Some((Being::Good, HeldBy::Neglected))),
+        (Some(Near::Keeper), Part::Keeper, Knew::CouldntTell, Some((Being::Good, HeldBy::Kept))),
+        (Some(Near::By), Part::By, Knew::Saw, Some((Being::Good, HeldBy::Nobody))),
+        (Some(Near::Opened), Part::Left, Knew::HadItAsked, None),
+        (Some(Near::Opened), Part::Left, Knew::CouldntTell, None),
+        (Some(Near::Deposit), Part::Deposit, Knew::HadItAsked, None),
     ];
     for (near, part, sees, source) in who {
-        for (other, victim, others) in (0..18u32).map(|c| (c % 2 == 1, c / 2 % 3, c / 6)) {
+        for (other, victim, others) in (0..18u32).map(|c| (c % 2 == 1, Victim::ALL[(c / 2 % 3) as usize], c / 6)) {
             cases += 1;
             let pays = has_to_pay(part, sees, other, victim);
-            let neglects = near.map(|n| neglect_answered(n, u32::from(sees == 2), victim, others));
+            let neglects = near.map(|n| neglect_answered(n, sees.into(), victim, others));
             let harms = source.map(|(kind, held_by)| harm_answered(kind, held_by));
             for (k, (a, b)) in [(Some(pays), neglects), (Some(pays), harms), (neglects, harms)].into_iter().enumerate() {
                 let (Some(a), Some(b)) = (a, b) else { continue };
                 asked[k] += 1;
                 if a != b {
                     // the one thing that has to be otherwise for the two to agree; if none will do, it is unexplained
-                    let with = |o: bool, v: u32, h: u32| {
-                        let all = [Some(has_to_pay(part, sees, o, v)), near.map(|n| neglect_answered(n, u32::from(sees == 2), v, h)), harms];
+                    let with = |o: bool, v: Victim, h: u32| {
+                        let all = [Some(has_to_pay(part, sees, o, v)), near.map(|n| neglect_answered(n, sees.into(), v, h)), harms];
                         all[[0, 0, 1][k]] == all[[1, 2, 2][k]]
                     };
-                    parts[k][if with(other, 0, others) { 0 } else if with(false, victim, others) { 1 } else if with(other, victim, 0) { 2 } else { 3 }] += 1;
+                    parts[k][if with(other, Victim::NoPart, others) { 0 } else if with(false, victim, others) { 1 } else if with(other, victim, 0) { 2 } else { 3 }] += 1;
                 }
             }
         }
@@ -9190,7 +9190,7 @@ pub(super) fn friends_and_things() -> Check {
             return fail("why does it wait", t);
         }
         let state = if !along { 0 } else if now { 1 } else { 2 };
-        let owes = has_to_pay(Part::Friend, sees, true, 0);
+        let owes = has_to_pay(Part::Friend, Knew::ALL[sees as usize], true, Victim::NoPart);
         states[state][0] += 1;
         states[state][1] += u32::from(owes);
         nobody_told += u32::from(state == 2 && !owes);
@@ -9230,7 +9230,7 @@ pub(super) fn force_and_payment() -> Check {
             let who = bears_force(&f, has_guardian);
             bears[who as usize] += 1;
             // the letter of #370: its own act, on what is another's
-            charged += u32::from(has_to_pay(Part::Hand, 0, false, 0) && who != 1);
+            charged += u32::from(has_to_pay(Part::Hand, Knew::Saw, false, Victim::NoPart) && who != 1);
             // at another's thing: is it ever left worse than without what brought it there? If that was no wrong of its own, and if it was
             lost[usize::from(doing == 0)] += u32::from(why == 1 && dies && worse > 0);
             // does whoever used the force owe?
@@ -9282,9 +9282,9 @@ pub(super) fn in_anothers_hands() -> Check {
             let now = way == Taken || (drone && its_own_now) || b < 2;
             let mended = [first, now];
             let worded = if drone {
-                [guardian_is_first, !guardian_is_first && harm_answered(1, 1)]
+                [guardian_is_first, !guardian_is_first && harm_answered(Being::Drone, HeldBy::Kept)]
             } else {
-                [false, harm_answered(2, if b < 2 { 2 } else { 1 })]
+                [false, harm_answered(Being::Good, if b < 2 { HeldBy::Neglected } else { HeldBy::Kept })]
             };
             for (k, r) in [worded, mended].into_iter().enumerate() {
                 silent[k] += u32::from(!r[0] && !r[1] && a == 0 && !said && way != Taken);
@@ -9309,9 +9309,9 @@ pub(super) fn robbed_and_silent() -> Check {
     // what each condition says of a case, if it speaks of it
     let says = |k: usize, (safe, by_thief, sees): (bool, bool, u32)| -> Option<bool> {
         match k {
-            0 => (!safe && !by_thief && sees < 2).then(|| neglect_answered(Near::Keeper, 0, 0, 0)), // as if it had never been stolen
-            1 => safe.then(|| neglect_answered(Near::By, 0, 0, 0)), // its keeping brought nothing: a bystander
-            2 => (sees == 2).then(|| neglect_answered(Near::Keeper, 1, 0, 0)),
+            0 => (!safe && !by_thief && sees < 2).then(|| neglect_answered(Near::Keeper, Could::TellAndAvert, Victim::NoPart, 0)), // as if it had never been stolen
+            1 => safe.then(|| neglect_answered(Near::By, Could::TellAndAvert, Victim::NoPart, 0)), // its keeping brought nothing: a bystander
+            2 => (sees == 2).then(|| neglect_answered(Near::Keeper, Could::NotTell, Victim::NoPart, 0)),
             _ => by_thief.then_some(false), // it didn't help it on
         }
     };
@@ -9476,7 +9476,7 @@ pub(super) fn robbed_of_a_drone() -> Check {
                 // robbed of what it had lent or left: it wasn't in its hands by its own act before, and a thief takes nobody in (#188)
                 let mended = ordered || keeps || (own_act && by != 2);
                 let thief_owes = hand == 3 || by == 2;
-                let guardian = has_to_pay(Part::Guardian, 2, false, 0); // #188: whether or not it could tell
+                let guardian = has_to_pay(Part::Guardian, Knew::CouldntTell, false, Victim::NoPart); // #188: whether or not it could tell
                 let readings = [guardian, keeps, mended];
                 for (f, owes) in faults.iter_mut().zip(readings) {
                     f[0] += u32::from(owes && !keeps && !own_act && !ordered);
@@ -9522,7 +9522,7 @@ pub(super) fn waiting_through_hands() -> Check {
                 }
                 // it is taken as soon as that may be, unless whoever has it is about to give it on: so each round here is one of waiting
                 wait += 1;
-                let has_it = has_to_pay(Part::Friend, if told { 0 } else { 2 }, true, 0);
+                let has_it = has_to_pay(Part::Friend, if told { Knew::Saw } else { Knew::CouldntTell }, true, Victim::NoPart);
                 for (k, owes) in [has_it, has_it || giver, true].into_iter().enumerate() {
                     nobody[k] += u32::from(!owes && giver);
                     untold[k] += u32::from(owes && !told && !giver);
@@ -9711,14 +9711,14 @@ pub(super) fn taken_on_a_doubt() -> Check {
         let mut both = [[false; 2]; 3];
         for (d, drone) in [true, false].into_iter().enumerate() {
             cases += 1;
-            let readings = [if drone { has_to_pay(Part::Guardian, a, false, 0) } else { own_act }, false, made_it || (a == 0 && !said && b != 0)];
+            let readings = [if drone { has_to_pay(Part::Guardian, Knew::ALL[a as usize], false, Victim::NoPart) } else { own_act }, false, made_it || (a == 0 && !said && b != 0)];
             for (k, owes) in readings.into_iter().enumerate() {
                 both[k][d] = owes;
                 faults[k][0] += u32::from(owes && !own_act);
                 faults[k][1] += u32::from(!owes && own_act);
             }
             // whoever took it owes if it could tell and avert the harm (#419)
-            let taker = has_to_pay(Part::Keeper, b, false, 0);
+            let taker = has_to_pay(Part::Keeper, Knew::ALL[b as usize], false, Victim::NoPart);
             for (n, owes) in nobody.iter_mut().zip(readings) {
                 n[0] += u32::from(!owes && !taker);
                 n[1] += u32::from(!owes && !taker && a == 0);
@@ -9780,7 +9780,7 @@ pub(super) fn helpless_through_hands() -> Check {
             let freed = |i: usize| chain[i + 1..].iter().any(&knows);
             // the table on neglect: whoever has it, if it could tell; one that was left is with nobody
             let mut worded = [false; 3];
-            worded[here] = !left && (neglect_answered(Near::Guardian, if chain[chain.len() - 1].2 < 2 { 0 } else { 1 }, 0, 0) || how == Some(Stolen));
+            worded[here] = !left && (neglect_answered(Near::Guardian, Knew::ALL[chain[chain.len() - 1].2 as usize].into(), Victim::NoPart, 0) || how == Some(Stolen));
             // #421, walked from hand to hand
             let mut mended = [false; 3];
             let mut thief = [false; 3];

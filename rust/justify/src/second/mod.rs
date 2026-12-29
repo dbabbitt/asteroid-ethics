@@ -8,6 +8,7 @@
 //! - `force.rs`: defence, holding, danger, threats, and what is owed after a wrong;
 //! - `arguing.rs`: what a claim is open to, what a norm must be like, rival norms side by side;
 //! - `tables.rs`: the joint checks: many rules put on the same situations, looking for two that disagree;
+//! - `terms.rs`: the words that several tables use, with all their values;
 //! - `variants.rs`: rivals of our choices, switched on in the two tables.
 
 mod goods;
@@ -16,9 +17,10 @@ mod bodies;
 mod force;
 mod arguing;
 mod tables;
+mod terms;
 mod variants;
 
-use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, variants::*};
+use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, variants::*};
 use rustc_hash::FxHashSet;
 
 pub use tables::SIX;
