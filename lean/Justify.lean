@@ -26204,3 +26204,22 @@ theorem one_or_the_other (stays back : Prop) (rests : ¬ (stays ∧ back)) (some
   somebody.elim (fun s => Or.inl ⟨s, fun b => rests ⟨s, b⟩⟩) fun b => Or.inr ⟨b, fun s => rests ⟨s, b⟩⟩
 
 end AE.NeitherHadAPart
+
+namespace AE.FirstOwner
+
+/-- **No sale by a thief moves it, so the first has it.** `has a l` is who has a thing that was `a`'s and that a thief has sold to each of `l`, the latest first. If it is `a`'s before any sale, and a further sale without leave takes it from nobody that had it, it is `a`'s however often it is sold on. -/
+theorem first_has_it {H : Type} (has : H → List H → H) (at_first : ∀ a, has a [] = a) (no_sale : ∀ a b l, has a (b :: l) = has a l) (a : H) (l : List H) : has a l = a := by
+  induction l with
+  | nil => exact at_first a
+  | cons b l ih => rw [no_sale, ih]
+
+/-- **If the latest came before the others**, whoever has it would lose it by the thief's next sale. -/
+theorem last_is_robbed {H : Type} (has : H → List H → H) (latest : ∀ a b l, has a (b :: l) = b) (a b : H) (l : List H) (other : b ≠ has a l) : has a (b :: l) ≠ has a l := by
+  rw [latest]; exact other
+
+/-- **When a home or a voice goes back.** Whoever loses nothing for good gives back what is another's. Whoever would lose something waits till it can go, unless its owner would as well; and then the thing is its owner's, but for one that it let in and that did nothing to bring this about. -/
+theorem back_iff (back loses owner_loses own_doing let_in : Prop) (nothing_lost : ¬ loses → back) (waits : loses → ¬ owner_loses → ¬ back) (its_doing : loses → owner_loses → own_doing → back)
+    (owners : loses → owner_loses → ¬ let_in → back) (by_leave : loses → owner_loses → let_in → ¬ own_doing → ¬ back) : back ↔ ¬ loses ∨ (owner_loses ∧ (own_doing ∨ ¬ let_in)) := by
+  by_cases a : loses <;> by_cases b : owner_loses <;> by_cases c : own_doing <;> by_cases d : let_in <;> simp_all
+
+end AE.FirstOwner

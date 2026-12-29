@@ -977,7 +977,10 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         say(157, false, doing != Doing::OwnWrong && force > Force::Hold);
         // whose life is in the way of another's only by its own wrong; that lives are at stake has to be sure
         say(157, true, is < Is::Doubt && worse > Worse::No && doing == Doing::OwnWrong && hold && least && stake == 3);
-        say(157, false, worse > Worse::No && (doing != Doing::OwnWrong || stake < 3));
+        // a life against a life, and neither had a part in it: the thing is its owner's (#455)
+        let neither = mended && doing == Doing::WithoutLeave && !drone && stake == 3;
+        say(455, true, neither && is < Is::Doubt && worse > Worse::No && hold && least);
+        say(157, false, worse > Worse::No && ((doing != Doing::OwnWrong && !neither) || stake < 3));
         // whoever an act without leave brought there is put back where it was
         say(246, true, is < Is::Doubt && dies && doing != Doing::NoWrong && worse == Worse::No && !ends && hold && least && !guards);
         say(246, false, dies && worse > Worse::No && stake < 3);
@@ -1033,7 +1036,7 @@ pub(super) fn one_rule(f: &Facts) -> bool {
         && match (on, why) {
             (On::Thing, _) => sure || (doubt && stake > 0 && !barred),
             (_, Why::Danger) => person(takes <= stake && (sure || (is == Is::DoubtByWrong && own && !drone && force < Force::Harm) || (drone && doubt && hold && stake > 0))),
-            (_, Why::AtOnesThing) => person(is < Is::Doubt && takes <= stake && (hold || doing == Doing::OwnWrong) && !(dies && (guards || doing == Doing::NoWrong || (told_to_go && stake < 3))) && (worse == Worse::No || (doing == Doing::OwnWrong && stake == 3))),
+            (_, Why::AtOnesThing) => person(is < Is::Doubt && takes <= stake && (hold || doing == Doing::OwnWrong) && !(dies && (guards || doing == Doing::NoWrong || (told_to_go && stake < 3))) && (worse == Worse::No || (stake == 3 && (doing == Doing::OwnWrong || !drone)))),
             // its guardian chooses whatever isn't idle (#187, #437); others only what surely leaves it better off
             (_, Why::ForItsSake) if guards => person((sure && takes <= stake) || (doubt && takes < stake)),
             (_, Why::ForItsSake) => person((!barred || drone) && takes < stake && (sure || (doubt && takes == 0))),
@@ -1111,7 +1114,7 @@ pub(super) fn one_table() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 418) {
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 426) {
         return fail("which rules clash", (cases, clashing, silent, permits, pairs));
     }
     Ok(cases)
@@ -4279,7 +4282,7 @@ pub(super) fn mend_beside() -> Check {
         }
         cases += 1;
         let (needed, unheard) = (owner >= 2, owner == 3);
-        let bars = leave || made || ward || worse || taker;
+        let bars = leave || made || ward || taker || (worse && !(unheard && who == 0)); // a life against a life, by nobody's part: the owner's (#455)
         let before = needed && (!dies || !bars);
         let one = body || door || (needed && (!dies || (unheard && !bars)));
         for mended in [false, true] {
@@ -4298,12 +4301,12 @@ pub(super) fn mend_beside() -> Check {
                     says.push((157, true));
                 }
                 if dies {
-                    for (rule, bar) in [(157, leave), (308, made), (187, ward), (246, worse), (247, taker)] {
+                    for (rule, bar) in [(157, leave), (308, made), (187, ward), (246, worse && !(mended && unheard && who == 0)), (247, taker)] {
                         if bar {
                             says.push((rule, false));
                         }
                     }
-                    if unheard && !bars {
+                    if unheard && !bars && (mended || !worse) {
                         says.push((246, true));
                     }
                 }
@@ -4339,7 +4342,7 @@ pub(super) fn mend_beside() -> Check {
             }
         }
     }
-    counts(format!("{cases} {clashing} {clashes:?} fewer {fewer} still {still}"), "840 186 {(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)} fewer 6 still 6")?;
+    counts(format!("{cases} {clashing} {clashes:?} fewer {fewer} still {still}"), "840 186 {(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)} fewer 6 still 9")?;
     let pairs: Vec<_> = clashes.into_iter().collect();
     if pairs != [(284, 341), (341, 157), (341, 187), (341, 246), (341, 247), (341, 308)] {
         return fail("which rules clash", (cases, clashing, pairs));
@@ -4784,7 +4787,7 @@ pub(super) fn knife_edges() -> Check {
             println!("  {:<14} {:?}", NAMES[k], turns[k]);
         }
     }
-    let pinned = [[43, 0], [133, 2], [55, 2], [514, 78], [130, 48], [200, 76], [0, 0], [100, 0], [76, 8], [28, 0], [19, 0], [246, 38], [418, 38]];
+    let pinned = [[51, 4], [133, 2], [55, 2], [530, 86], [122, 44], [216, 84], [0, 0], [100, 0], [68, 4], [28, 0], [19, 0], [254, 42], [426, 42]];
     if turns != pinned {
         return fail("the edges have moved", turns);
     }
@@ -4883,7 +4886,7 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     // what stands before any title or debt: nobody is put out to die for less than somebody's life (#341), nobody loses its voice for a spare (#345 (1))
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds) && want;
     let dies = place && takes && last && !(for_owner && how != How::LeaveOver);
-    let mute = part && takes && !(for_owner && (how == How::ByWrong || (how == How::GoodFaith && !last)));
+    let mute = part && takes && !(for_owner && (how == How::ByWrong || (how == How::GoodFaith && (mended || !last)))); // whoever got it in good faith too (#455)
     let first = dies || mute;
     let mut says = vec![];
     let mut say = |rule: u32, yes: bool| says.push((rule, yes));
@@ -4958,7 +4961,7 @@ pub(super) fn may_have(t: &Thing) -> bool {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let own = whose == Whose::Askers;
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds) && want;
-    if act > Act::Use && ((kind == Sort::Place && last && !(for_owner && how != How::LeaveOver)) || (kind == Sort::Part && !(for_owner && (how == How::ByWrong || (how == How::GoodFaith && !last))))) {
+    if act > Act::Use && ((kind == Sort::Place && last && !(for_owner && how != How::LeaveOver)) || (kind == Sort::Part && !(for_owner && (how == How::ByWrong || how == How::GoodFaith)))) {
         return false;
     }
     match act {
@@ -5027,7 +5030,7 @@ pub(super) fn things_in_one_table() -> Check {
     }
     let pairs: Vec<_> = clashes.keys().copied().collect();
     let expected = [(20, 157), (20, 341), (20, 345), (74, 341), (74, 345), (115, 145), (115, 345), (223, 341), (223, 345), (337, 145), (337, 341), (337, 345), (345, 145), (345, 341), (345, 345), (346, 237)];
-    if (cases, permits, clashing, silent) != (542, 258, 50, [0, 0]) || pairs != expected || turns != [71, 35, 63, 113, 36, 36, 20, 14, 4, 34] {
+    if (cases, permits, clashing, silent) != (542, 260, 50, [0, 0]) || pairs != expected || turns != [72, 34, 59, 114, 36, 34, 20, 16, 4, 34] {
         return fail("which rules clash, and where the edges are", (cases, permits, clashing, silent, pairs, turns));
     }
     Ok(cases)
@@ -6040,7 +6043,7 @@ pub(super) fn deals_and_things() -> Check {
             }
         }
     }
-    counts(format!("{cases} clashing {clashing} yes {yes:?} the hand waits {waits:?} in its debtor's shoes {shoes} {clashes:?}"), "616 clashing 286 yes [68, 54, 12, 52] the hand waits [12, 8, 12] in its debtor's shoes 48 {(14, 341): 1, (14, 345): 2, (17, 145): 12, (17, 157): 8, (17, 223): 160, (17, 326): 18, (17, 341): 30, (17, 345): 108, (20, 341): 1, (20, 345): 3, (74, 223): 24, (74, 341): 6, (74, 345): 14, (82, 157): 2, (82, 345): 4, (115, 145): 4, (115, 326): 6, (115, 341): 2, (115, 345): 4, (115, 356): 12, (129, 145): 4, (129, 341): 4, (129, 345): 20, (186, 341): 1, (186, 345): 3, (367, 157): 2, (367, 341): 2, (367, 345): 8, (368, 341): 1, (368, 345): 2}")?;
+    counts(format!("{cases} clashing {clashing} yes {yes:?} the hand waits {waits:?} in its debtor's shoes {shoes} {clashes:?}"), "616 clashing 282 yes [70, 54, 12, 54] the hand waits [12, 6, 12] in its debtor's shoes 48 {(14, 341): 1, (14, 345): 2, (17, 145): 12, (17, 157): 8, (17, 223): 160, (17, 326): 18, (17, 341): 30, (17, 345): 108, (20, 341): 1, (20, 345): 2, (74, 223): 24, (74, 341): 6, (74, 345): 12, (82, 157): 2, (82, 345): 4, (115, 145): 4, (115, 326): 6, (115, 341): 2, (115, 345): 4, (115, 356): 12, (129, 145): 4, (129, 341): 4, (129, 345): 20, (186, 341): 1, (186, 345): 2, (367, 157): 2, (367, 341): 2, (367, 345): 8, (368, 341): 1, (368, 345): 2}")?;
     // four things, each kept, lent out or given away; the debtor's last in value is left to it. What the claim reaches: what is in the debtor's hand and what was given; or what the debtor could have back as well
     let mut short = [0u32; 2];
     for (code, claim) in (0..81u32).flat_map(|c| (1..=3u32).map(move |k| (c, k))) {
@@ -6129,7 +6132,7 @@ pub(super) fn whose_certainty() -> Check {
         let takes = [0, 2, 1, 2][f.force as usize].max(if f.dies { 2 } else { 0 });
         hit[f.is as usize][takes] += 1;
     }
-    counts(format!("hit for nothing {hit:?}, all the same {told}"), "hit for nothing [[43, 20, 53], [39, 5, 46], [8, 2, 0]], all the same 114")?;
+    counts(format!("hit for nothing {hit:?}, all the same {told}"), "hit for nothing [[43, 20, 57], [39, 5, 50], [8, 2, 0]], all the same 114")?;
     if left != [(2, 6)] {
         return fail("which readings are left", (left, faults));
     }
@@ -7701,7 +7704,7 @@ fn six(f: &Facts, mended: bool) -> [bool; 6] {
         (_, Why::AtOnesThing) => is == Is::DoubtByWrong,
         _ => takes == 0 || (f.guards && takes < stake),
     };
-    let most = if at { doing == Doing::OwnWrong || (hold && worse == Worse::No && !(dies && doing == Doing::NoWrong)) } else { force != Force::Kill || (own && !drone) };
+    let most = if at { doing == Doing::OwnWrong || (hold && (worse == Worse::No || (mended && stake == 3 && !drone)) && !(dies && doing == Doing::NoWrong)) } else { force != Force::Kill || (own && !drone) };
     [is != Is::SurelyNot && !(sake && barred && !drone), sure || if_not_sure, if sake && !(sure && f.guards) { takes < stake } else { takes <= stake }, !milder, clear, most]
 }
 
@@ -7744,7 +7747,7 @@ pub(super) fn six_questions() -> Check {
         strict += u32::from(!before && one);
         guest += u32::from(before && !one && why == 1 && doing == 1);
     }
-    counts(format!("forbidden by one question alone {alone:?}; as worded before, permitted against the table {lax}, of a guest {guest}, and forbidden against it {strict}"), "forbidden by one question alone [25, 148, 269, 246, 246, 193]; as worded before, permitted against the table 163, of a guest 29, and forbidden against it 24")?;
+    counts(format!("forbidden by one question alone {alone:?}; as worded before, permitted against the table {lax}, of a guest {guest}, and forbidden against it {strict}"), "forbidden by one question alone [25, 152, 269, 254, 254, 185]; as worded before, permitted against the table 159, of a guest 29, and forbidden against it 28")?;
     if alone.contains(&0) {
         return fail("a question that nothing needs", alone);
     }
@@ -8136,7 +8139,7 @@ pub(super) fn core_joined() -> Check {
         }
         found.push(((mended, kinds), asked, clash, silent, against, clashes));
     }
-    counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 50], [7, 172], [23, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 46, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [6, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [6, 0], {})]")?;
+    counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 50], [7, 172], [21, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 46, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [4, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [4, 0], {})]")?;
     Ok(cases)
 }
 
@@ -8149,7 +8152,7 @@ pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32
     // P1: no hand ends a hearing. Printed without the clause that it yields where somebody goes without whatever is done, which the text adds later
     let hand = takes && (kind == Sort::Part || (last && (kind == Sort::Place || (whose == Whose::Holders && how == How::InOwnRight))));
     let yields = want && (own || (act == Act::KeepForOwner && whose == Whose::Thirds) || (debt == Debt::InWantByIt && kind == Sort::Loaf));
-    let spared = parts && (how == How::LeaveOver || (kind == Sort::Part && how == How::GoodFaith && last)); // lent to it, or it gave up its own for this in good faith
+    let spared = parts && how == How::LeaveOver; // lent to it
     let first = hand && !(mended && yields && !spared);
     if first {
         says.push((1, false));
@@ -8236,7 +8239,7 @@ pub(super) fn papers_wording() -> Check {
         odd.dedup();
         found.push((clash, silent, against, clashes, odd));
     }
-    counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 6, {}, [((3, true), 2, 3, 2, 1, 0), ((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0), ((4, true), 3, 3, 2, 2, 0)]), (0, 32, 0, {}, [])]; one answer [[26, 0, 0], [0, 62, 0]]; one measure [14, 0, 0]")?;
+    counts(format!("{found:?}; one answer {answer:?}; one measure {measure:?}"), "[(82, 32, 62, {(2, 3): 42, (3, 1): 24, (4, 1): 16}, [((1, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 0, 1, 1), ((3, false), 1, 1, 0, 1, 2), ((3, false), 1, 1, 1, 1, 1), ((3, false), 1, 1, 1, 1, 2), ((3, false), 1, 5, 0, 1, 1), ((3, false), 1, 5, 0, 1, 2), ((3, false), 1, 5, 1, 1, 1), ((3, false), 1, 5, 1, 1, 2)]), (0, 32, 4, {}, [((3, true), 2, 4, 1, 1, 0), ((3, true), 2, 4, 2, 1, 0)]), (0, 32, 0, {}, [])]; one answer [[24, 0, 0], [0, 62, 0]]; one measure [16, 0, 0]")?;
     Ok(cases)
 }
 
@@ -8338,7 +8341,7 @@ pub(super) fn force_wording() -> Check {
             last[1] += u32::from((debt == 2 && kind == 0) != table);
         }
     }
-    counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 24, (6, true): 16, (8, true): 139}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 59, (2, 0, 0): 4, (2, 0, 2): 4}, {(1, false): 2528, (2, false): 3024, (3, true): 40, (4, false): 3152, (5, false): 4024, (6, true): 24, (7, true): 2, (8, true): 258}), (6304, 0, 0, 0, {}, {}, {}, {(1, false): 2528, (2, false): 2960, (3, true): 24, (4, false): 3152, (5, false): 3192, (6, true): 8, (7, true): 6, (8, false): 6134, (8, true): 170})]; its last [2, 0]")?;
+    counts(format!("{found:?}; its last {last:?}"), "[(6304, 91, 186, 281, {(3, 1): 16, (3, 5): 10, (6, 5): 24, (8, 1): 54, (8, 2): 3}, {(2, false): 3, (3, true): 16, (5, false): 28, (6, true): 16, (8, true): 135}, {(0, 1, 0): 50, (0, 1, 1): 22, (0, 1, 2): 55, (2, 0, 0): 4, (2, 0, 2): 4}, {(1, false): 2528, (2, false): 3024, (3, true): 40, (4, false): 3152, (5, false): 4024, (6, true): 24, (7, true): 2, (8, true): 258}), (6304, 0, 0, 0, {}, {}, {}, {(1, false): 2528, (2, false): 2960, (3, true): 24, (4, false): 3152, (5, false): 3192, (6, true): 8, (7, true): 6, (8, false): 6126, (8, true): 178})]; its last [2, 0]")?;
     Ok(cases)
 }
 
@@ -8418,7 +8421,7 @@ pub(super) fn core_questions() -> Check {
         let what = if f.stake < 3 { "a life for less" } else if f.doing == Doing::OwnWrong { "a life for a life, by its own wrong" } else { "a life for a life, by no wrong" };
         look(what, on_conduct(&f, before), on_conduct(&f, NOW), one_rule(&f));
     }
-    counts(format!("{found:?}, {left:?}").replace('"', "'"), "[[0, 92, 6], [0, 0, 0]], {('a life for a life, by its own wrong', 'silent'): [0, 32], ('a life for a life, by no wrong', 'silent'): [12, 0], ('a life for less', 'silent'): [48, 0], ('a place or a voice', 'against'): [6, 0]}")?;
+    counts(format!("{found:?}, {left:?}").replace('"', "'"), "[[0, 92, 4], [0, 0, 0]], {('a life for a life, by its own wrong', 'silent'): [0, 32], ('a life for a life, by no wrong', 'silent'): [4, 8], ('a life for less', 'silent'): [48, 0], ('a place or a voice', 'against'): [4, 0]}")?;
     Ok(cases)
 }
 
@@ -8451,12 +8454,12 @@ pub(super) fn hard_loans() -> Check {
                         says.push((292, 0)); // what was agreed stands
                     }
                     if how > 0 && !(mended && doing && worse) {
-                        says.push((345, u8::from(!worse)));
+                        says.push((345, u8::from(mended || !worse))); // to its owner, whether or not its holder gave up its own (#455)
                     }
                     if could == 2 {
                         says.push((371, 1)); // it could and wouldn't: like a thief
                     }
-                    if could == 1 && !(mended && (hid || never || (how > 0 && !worse))) {
+                    if could == 1 && !(mended && (hid || never || how > 0)) {
                         says.push((210, 0)); // on a doubt that no wrong made, what is for good waits
                     }
                     if hid {
@@ -8469,7 +8472,7 @@ pub(super) fn hard_loans() -> Check {
                         says.push((361, if mended && doing { 1 } else { 0 })); // it bears no danger that it couldn't tell
                     }
                 }
-                let one = if turns { 2 } else { u8::from(doing || never || (how > 0 && !worse)) };
+                let one = if turns { 2 } else { u8::from(doing || never || how > 0) };
                 let mut apart = false;
                 for (i, x) in says.iter().enumerate() {
                     for y in &says[i + 1..] {
@@ -8484,7 +8487,7 @@ pub(super) fn hard_loans() -> Check {
                     if apart || says.is_empty() || says[0].1 != one {
                         return fail("one rule for a voice that two need", (how, could, b, says));
                     }
-                    let by_406 = u8::from(how > 0 && !worse);
+                    let by_406 = u8::from(how > 0);
                     if by_406 != one {
                         gloss[if turns { 3 } else if could == 2 { 0 } else if hid { 1 } else { 2 }] += 1;
                     }
@@ -8493,7 +8496,7 @@ pub(super) fn hard_loans() -> Check {
         }
         found.push((clashes, verdicts, gloss));
     }
-    counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [10, 38, 48], [14, 12, 6, 48])]")?;
+    counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [6, 42, 48], [12, 12, 6, 48])]")?;
     Ok(cases)
 }
 
@@ -8581,17 +8584,12 @@ pub(super) fn same_states() -> Check {
     Ok(cases)
 }
 
-/// Whoever has a place or a voice in good faith and gave up its own for it stays (#409): the table of things asks that of a voice, and not of a place.
-fn may_have_since(t: &Thing, worse: bool) -> bool {
-    may_have(t) && !(t.kind == Sort::Place && t.act > Act::Use && t.how == How::GoodFaith && t.last && worse)
-}
-
 /// One act in two tables (#409): to get somebody out of one's place, or one's voice back from whoever speaks with it, is a taking for the table of things (#352) and something done to a robot for that of conduct (#248). And to use what somebody else left is in both as well. Do they say the same of it?
 /// Then: may whoever had to give a thing up take it back?
 pub(super) fn one_act_two_tables() -> Check {
     use std::collections::BTreeMap;
     let mut cases = 0u64;
-    let mut apart: [BTreeMap<(u8, u8, bool, bool), u32>; 2] = Default::default(); // as they stand, and with the question asked: kind, how it is held, whether the owner can't do without, whether its holder is left worse
+    let mut apart: BTreeMap<(u8, u8, bool, bool), u32> = Default::default(); // kind, how it is held, whether the owner can't do without, whether its holder is left worse
     let [mut asked, mut out] = [0u32; 2];
     let mut unlike = 0u32; // a place and a voice, told alike
     for (how, want, last, worse) in (2..5u8).flat_map(|h| (0..8u8).map(move |b| (h, b & 1 == 1, b & 2 > 0, b & 4 > 0))) {
@@ -8616,13 +8614,11 @@ pub(super) fn one_act_two_tables() -> Check {
             }
             cases += 1;
             asked += 1;
-            let now = may_have_since(&t, worse);
+            let now = may_have(&t);
             out += u32::from(now);
             both.push(now);
-            for (k, v) in [may_have(&t), now].into_iter().enumerate() {
-                if v != done {
-                    *apart[k].entry((kind, how, want, worse)).or_default() += 1;
-                }
+            if now != done {
+                *apart.entry((kind, how, want, worse)).or_default() += 1;
             }
         }
         unlike += u32::from(both.iter().any(|v| *v != both[0]));
@@ -8666,7 +8662,7 @@ pub(super) fn one_act_two_tables() -> Check {
             }
         }
     }
-    counts(format!("{asked} {out} {apart:?} {unlike}, {left:?}, {back:?}"), "26 12 [{(1, 3, true, true): 1}, {}] 0, [2, 0, 36], [516, 0]")?;
+    counts(format!("{asked} {out} {apart:?} {unlike}, {left:?}, {back:?}"), "26 14 {} 0, [2, 0, 36], [520, 0]")?;
     Ok(cases)
 }
 
@@ -8801,7 +8797,7 @@ pub(super) fn wards_and_rooms() -> Check {
         let now = needs > 0;
         let room = |since: bool| {
             if outside && since {
-                needs == 2 && !guards && came != 2 && !taker && (!worse || (came == 1 && !drone))
+                needs == 2 && !guards && came != 2 && !taker && (!worse || !drone)
             } else {
                 may_put_out(now, guards, outside, pick(came), worse, taker)
             }
@@ -8814,7 +8810,7 @@ pub(super) fn wards_and_rooms() -> Check {
         }
         let conduct = one_rule(&f);
         if conduct != room(false) {
-            // by what has changed since: needed for less than a life (0), brought by nobody's act (1), there by force and left worse (2)
+            // by what has changed since: needed for less than a life (0), brought by nobody's act (1), there by force, or without leave (#455), and left worse (2)
             *rooms.entry(if needs == 1 { 0 } else if came == 3 { 1 } else { 2 }).or_default() += 1;
         }
         late += u32::from(conduct != room(true));
@@ -8833,7 +8829,7 @@ pub(super) fn wards_and_rooms() -> Check {
             told[read][1] += u32::from(chose && !goes); // whoever chose it gains by that, against #371
         }
     }
-    counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 2, 2: 1} 0, [[2, 0], [0, 0], [0, 2]]")?;
+    counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 3, 2: 3} 0, [[2, 0], [0, 0], [0, 2]]")?;
     Ok(cases)
 }
 
@@ -9215,7 +9211,7 @@ pub(super) fn force_and_payment() -> Check {
             clashing += u32::from(pull_apart(&says, &mut clashes));
         }
     }
-    counts(format!("{cases} {bears:?} {charged} {lost:?}, {clashing} {clashes:?}"), "211 [174, 27, 10] 184 [0, 32], 37 {(185, 119): 37, (185, 188): 20}")?;
+    counts(format!("{cases} {bears:?} {charged} {lost:?}, {clashing} {clashes:?}"), "219 [182, 27, 10] 192 [8, 32], 37 {(185, 119): 37, (185, 188): 20}")?;
     Ok(cases)
 }
 
@@ -10820,5 +10816,49 @@ pub(super) fn neither_had_a_part() -> Check {
         say.insert((0..12).filter(|&c| says(c) == 0).map(|c| every[c]).collect::<Vec<_>>());
     }
     counts(format!("{unmet} {left:?} {say:?}"), "3 [27, 3, 2] {[], [(0, true, false), (1, true, false), (2, true, false)]}")?;
+    Ok(cases)
+}
+
+/// Whoever was first (#455). A thief sells one home again and again, each time to somebody that can tell nothing and gives up its own. Who has it in the end? A rule names one of them for every length of the chain, up to five: 120 rules. How many of the thief's further sales take it from whoever had it (P4: a wrong takes no claim away)?
+/// Counted: the rules under which none does; and under "the last one stays".
+/// Then: does a home or a voice go back in the tables as the three questions say: does its holder lose something for good, does its owner, and was it let in or in the wrong?
+pub(super) fn the_first_has_it() -> Check {
+    let mut cases = 0u64;
+    let mut steady = vec![];
+    let mut last_stays = 0u32;
+    for code in 0..120u32 {
+        let has = |n: u32| code / (1..n).product::<u32>() % n; // of n that had it one after another
+        let moved = (1..5).filter(|&n| has(n) != has(n + 1)).count() as u32;
+        cases += 5;
+        if moved == 0 {
+            steady.push((1..6).map(has).collect::<Vec<_>>());
+        }
+        if (1..6).all(|n| has(n) == n - 1) {
+            last_stays = moved;
+        }
+    }
+    let mut goes = [0u32; 2]; // where both lose something for good: asked, and goes back
+    for (how, bits) in [How::ByWrong, How::GoodFaith, How::LeaveOver].into_iter().flat_map(|h| (0..16u8).map(move |b| (h, b))) {
+        let [owner_loses, loses, gave_up, voice] = [0, 1, 2, 3].map(|k| bits >> k & 1 == 1);
+        let let_in = how == How::LeaveOver;
+        if (gave_up && (!loses || let_in)) || (voice && !loses) {
+            continue;
+        }
+        let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: if let_in { Doing::NoWrong } else if how == How::ByWrong { Doing::OwnWrong } else { Doing::WithoutLeave }, stake: if owner_loses { 3 } else { 0 }, may_die: false, dies: loses, worse: if gave_up { Worse::Surely } else { Worse::No }, told_to_go: loses, barred: false, milder: false, clear: true, force: Force::Hold };
+        let t = Thing { whose: Whose::Askers, how, kind: if voice { Sort::Part } else { Sort::Place }, act: Act::Have, debt: Debt::Nothing, last: if voice { gave_up } else { loses }, givers_last: false, want: owner_loses, spoils: false, busy: true };
+        if !fits(&f) || !thing_fits(&t) {
+            return fail("no such case", (f, t));
+        }
+        cases += 1;
+        let back = !loses || (owner_loses && !let_in);
+        if one_rule(&f) != back || may_have(&t) != back {
+            return fail("a home or a voice goes back", (f, t, back));
+        }
+        if loses && owner_loses {
+            goes[0] += 1;
+            goes[1] += u32::from(back);
+        }
+    }
+    counts(format!("{steady:?} {last_stays} {goes:?}"), "[[0, 0, 0, 0, 0]] 4 [10, 8]")?;
     Ok(cases)
 }

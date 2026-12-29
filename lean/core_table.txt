@@ -1,7 +1,7 @@
 1 Nobodys: 0 0 351430
 1 Holders: 0 54 444733
-1 Askers: 0 17 936799
-1 Thirds: 0 25 178020
+1 Askers: 0 16 29283
+1 Thirds: 0 24 449972
 1 Untold: 0 16 597035
 2 Nobodys: 8 0 583349
 2 Holders: 22 0 268951
@@ -52,10 +52,10 @@ R38 Untold: 0 0 717753
 1 Robot Danger DoubtByWrong: 0 24 242010
 1 Robot Danger Doubt: 0 24 242010
 1 Robot Danger SurelyNot: 0 24 242010
-1 Robot AtOnesThing Surely: 0 944 432996
-1 Robot AtOnesThing DoubtByWrong: 0 944 432996
-1 Robot AtOnesThing Doubt: 0 944 432996
-1 Robot AtOnesThing SurelyNot: 0 944 432996
+1 Robot AtOnesThing Surely: 0 880 978386
+1 Robot AtOnesThing DoubtByWrong: 0 880 978386
+1 Robot AtOnesThing Doubt: 0 880 978386
+1 Robot AtOnesThing SurelyNot: 0 880 978386
 1 Robot ForItsSake Surely: 0 84 883856
 1 Robot ForItsSake DoubtByWrong: 0 88 38552
 1 Robot ForItsSake Doubt: 0 88 38552
@@ -90,8 +90,8 @@ R38 Untold: 0 0 717753
 3 Robot Danger DoubtByWrong: 0 0 84124
 3 Robot Danger Doubt: 0 0 84124
 3 Robot Danger SurelyNot: 0 0 84124
-3 Robot AtOnesThing Surely: 56 0 364369
-3 Robot AtOnesThing DoubtByWrong: 56 0 364369
+3 Robot AtOnesThing Surely: 60 0 550404
+3 Robot AtOnesThing DoubtByWrong: 60 0 550404
 3 Robot AtOnesThing Doubt: 0 0 716192
 3 Robot AtOnesThing SurelyNot: 0 0 716192
 3 Robot ForItsSake Surely: 0 0 78047

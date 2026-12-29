@@ -52,6 +52,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #247 | #341 | not named there |
 | #248 | #373 | *corrected:* when a hold ends |
 | #248 | #437 | kept up |
+| #248 | #455 | kept up |
 | #249 | #250, #342 | kept up |
 | #249 | #416 | kept up |
 | #250 | #342 | kept up |
@@ -81,17 +82,20 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #339 | #343, #345 | kept up |
 | #341 | #342, #349 | *corrected:* what an owner need not supply |
 | #341 | #410 | *corrected:* a guest whose leave is over |
+| #341 | #455 | mended in core.md |
 | #343 | #345 | not named there |
 | #343 | #408 | not named there |
 | #344 | #345 | kept up |
 | #346 | #359 | kept up |
 | #345 | #407 | *corrected:* who goes without, in P1 |
 | #345 | #408 | *corrected:* who goes without, in P1 |
+| #345 | #455 | kept up |
 | #347 | #405 | not named there |
 | #350 | #437 | not named there |
 | #352 | #360, #371, #373 | not named there |
 | #352 | #409 | *corrected:* land that was stolen once |
 | #352 | #436 | kept up |
+| #352 | #455 | kept up |
 | #355 | #363 | not named there |
 | #356 | #358, #375 | *corrected:* what an agent may do |
 | #356 | #433 | kept up |
@@ -134,8 +138,11 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #406 | #407 | *corrected:* who goes without, in P1 |
 | #406 | #409 | kept up |
 | #406 | #454 | mended in the short paper |
+| #406 | #455 | mended in both papers |
 | #407 | #408 | *corrected:* who goes without, in P1 |
 | #407 | #411 | *corrected:* what counts as its doing |
+| #407 | #455 | kept up |
+| #409 | #455 | mended in both papers |
 | #410 | #411 | *corrected:* what counts as its doing |
 | #411 | #412 | kept up |
 | #411 | #413 | kept up |
@@ -170,3 +177,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |
 | #452 | #453 | not named there |
+| #454 | #455 | mended in both papers |

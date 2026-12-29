@@ -5,7 +5,7 @@
 
 use super::*;
 
-/// What a sentence takes in, for the checks that leave one clause out. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167). `parts`: where somebody goes without whatever is done, nobody bears that which had no part in it (#406).
+/// What a sentence takes in, for the checks that leave one clause out. `kinds`: that no loss which goods can't make up for is put on anybody to spare a lesser one (#167). `parts`: where somebody goes without whatever is done, nobody bears what only the other had a part in (#406); if neither had, title decides (#455).
 #[derive(Clone, Copy)]
 pub(super) struct Clauses { pub kinds: bool, pub parts: bool }
 
@@ -167,7 +167,7 @@ fn heard_things(t: &Thing, c: Clauses) -> Option<bool> {
     let its_body = kind == Sort::Part && whose == Whose::Holders; // its own voice is its body, and answers for nothing
     // where somebody goes without whatever is done: whoever it is for has it, or is in want by the holder's wrong
     let mine = whose == Whose::Askers || (act == Act::KeepForOwner && whose == Whose::Thirds) || (whose == Whose::Holders && debt == Debt::InWantByIt);
-    let spared = c.parts && (how == How::LeaveOver || (kind == Sort::Part && how == How::GoodFaith && last));
+    let spared = c.parts && how == How::LeaveOver; // its owner had a part in that, by its leave; where neither had one, title decides (#455)
     (act > Act::Use && hand && (its_body || !(want && mine) || spared)).then_some(false)
 }
 
@@ -185,9 +185,9 @@ fn heard_conduct(f: &Facts, c: Clauses) -> Option<bool> {
     }
 }
 
-/// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act, or had no part in being there, and dies of it.
+/// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act and dies of it, for less than a life; or it dies of it though it was let in.
 fn ends_hearing(f: &Facts, c: Clauses) -> bool {
-    f.on == On::Robot && ((f.force == Force::Kill || (at(f) && f.dies && f.told_to_go)) && f.stake < 3 || c.parts && lost_by_it(f) && (f.stake < 3 || !own_wrong(f)))
+    f.on == On::Robot && ((f.force == Force::Kill || (at(f) && f.dies && f.told_to_go)) && f.stake < 3 || c.parts && lost_by_it(f) && (f.stake < 3 || f.doing == Doing::NoWrong))
 }
 
 fn lost_by_it(f: &Facts) -> bool {

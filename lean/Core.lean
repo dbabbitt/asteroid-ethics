@@ -43,7 +43,7 @@ def Thing.takes (t : Thing) : Bool := t.act ≠ .use
 /-- Its holder would be put out of its last place. -/
 def Thing.out (t : Thing) : Bool := t.takes ∧ t.sort = .place ∧ t.last ∧ t.whose = .holders
 
-/-- 1. No hand on a part that somebody speaks with, on its last place, or on the last bread that is its own; unless whoever the act is for goes without otherwise and has the better claim. That is: its own voice is never answered for; and whoever was lent the thing, or gave up its own voice for one in good faith, isn't the one to go without. -/
+/-- 1. No hand on a part that somebody speaks with, on its last place, or on the last bread that is its own; unless whoever the act is for goes without otherwise and has the better claim. That is: its own voice is never answered for; and whoever was lent the thing isn't the one to go without. -/
 def heard (t : Thing) : Says :=
   let speaksBy := match t.sort with
     | .part => true
@@ -51,8 +51,8 @@ def heard (t : Thing) : Says :=
     | .loaf => t.last ∧ t.whose = .holders ∧ t.how = .inOwnRight
   let itsOwnVoice : Bool := t.sort = .part ∧ t.whose = .holders
   let claim : Bool := t.whose = .askers ∨ (t.whose = .thirds ∧ t.act = .keep) ∨ (t.whose = .holders ∧ t.debt = .inWantByIt)
-  let hadNoPart : Bool := t.how = .leaveOver ∨ (t.sort = .part ∧ t.how = .goodFaith ∧ t.last)
-  no (t.takes && speaksBy && (itsOwnVoice || hadNoPart || !(claim && t.want)))
+  let letIn : Bool := t.how = .leaveOver
+  no (t.takes && speaksBy && (itsOwnVoice || letIn || !(claim && t.want)))
 
 /-- 2. Nothing tells against taking what is nobody's, using what lies idle, or eating found food that nobody else would have. -/
 def nothingAgainst (t : Thing) : Says := match t.whose with
@@ -120,9 +120,9 @@ def enough : Bool := f.clear && !f.milder
 def excess : Bool := f.on = .robot ∧ f.why ≠ .itsSake ∧ f.body > f.stake
 /-- Put out, it dies, and is worse off than without its act, or was let in. -/
 def lostThere : Bool := f.why = .atOnes ∧ f.dies ∧ (f.worse ≠ .no ∨ f.doing = .noWrong)
-/-- Its hearing is ended, and not for somebody's life, or though it had no part in there being only one place. -/
+/-- Its hearing is ended, and not for somebody's life, or though it was let in. -/
 def silenced : Bool := f.on = .robot ∧
-  ((f.stake < 3 ∧ (f.force = .kill ∨ (f.why = .atOnes ∧ f.dies ∧ f.told) ∨ f.lostThere)) ∨ (f.lostThere ∧ !f.own))
+  ((f.stake < 3 ∧ (f.force = .kill ∨ (f.why = .atOnes ∧ f.dies ∧ f.told) ∨ f.lostThere)) ∨ (f.lostThere ∧ f.doing = .noWrong))
 /-- A thing that may be stopped: it surely is a danger, or may cost what can't be made good and nobody agreed to that. -/
 def stoppable : Bool := match f.is with
   | .surely => true
