@@ -25746,3 +25746,11 @@ theorem each_other_iff_neither {R : Type} (may : R → Prop) (held : R → R →
   rw [rule a b two, rule b a two.symm]; exact And.comm
 
 end AE.RivalHold
+
+namespace AE.FriendWait
+
+/-- **What the friend owes for.** `along`: the claim goes along with the gift; `now`: the creditor may take the thing; `told`: the friend could tell of the claim. If nobody owes on a claim that didn't go along, if whoever hands the thing over has answered with it, and if a wait that one could tell of is owed for, it owes exactly while the claim waits and it can tell. -/
+theorem owes_iff_waits (owes along now told : Prop) (no_claim : ¬ along → ¬ owes) (answers_with_it : now → ¬ owes) (untold : ¬ told → ¬ owes) (waits : along → ¬ now → told → owes) : owes ↔ along ∧ ¬ now ∧ told :=
+  ⟨fun o => ⟨Classical.byContradiction fun n => no_claim n o, fun n => answers_with_it n o, Classical.byContradiction fun n => untold n o⟩, fun ⟨a, b, c⟩ => waits a b c⟩
+
+end AE.FriendWait

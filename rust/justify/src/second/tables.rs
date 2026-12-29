@@ -9160,3 +9160,41 @@ pub(super) fn rivals_and_things() -> Check {
     counts(format!("{asked} {gap:?} {both_ways:?} {more_force} {each_other:?}"), "162 [[0, 0, 2, 18, 0], [0, 0, 0, 0, 0]] [0, 0] 0 [0, 0, 0, 18, 0]")?;
     Ok(cases)
 }
+
+/// Who pays (#370) beside the table of things (#352), for a friend that has what a debtor gave away (#360, #417). It has a loaf, a place, or a part it speaks with; it is its last or not; it was its giver's last or not; its giver owes for a wrong, or for one by which the creditor is in want; the friend was told, would have been told had it asked, or couldn't tell.
+/// Three things may be so: no claim goes along with the gift; the creditor may take it now; or the claim goes along and the hand waits. #370 has the friend owe whenever it could tell. For what?
+/// And does the friend ever lose what the debtor itself would keep?
+pub(super) fn friends_and_things() -> Check {
+    let mut cases = 0u64;
+    // of each: how many, and how often #370 has the friend owe
+    let mut states = [[0u32; 2]; 3];
+    let mut nobody_told = 0u32;
+    let mut worse_than_debtor = [0u32; 3]; // by kind: taken from the friend, and its debtor would have kept its own
+    for code in 0..3 * 2 * 2 * 2 * 2 * 3u32 {
+        let (kind, last, givers_last) = ((code % 3) as u8, code / 3 % 2 == 1, code / 6 % 2 == 1);
+        let (want, debt, sees) = (code / 12 % 2 == 1, 1 + (code / 24 % 2) as u8, code / 48);
+        let t = Thing { whose: 1, how: 5, kind, act: 1, debt, last, givers_last, want, spoils: false, busy: kind == 2 };
+        if !thing_fits(&t) {
+            continue;
+        }
+        cases += 1;
+        // could the creditor have reached it while its debtor had it? (#345)
+        let along = !givers_last || debt == 2;
+        let now = may_have(&t);
+        if now && !along {
+            return fail("taken, and no claim goes along", t);
+        }
+        worse_than_debtor[kind as usize] += u32::from(now && !may_have(&Thing { how: 1, givers_last: false, ..t }));
+        // the hand waits only for somebody's only place or a voice
+        if along && !now && !(kind == 2 || (kind == 1 && last)) {
+            return fail("why does it wait", t);
+        }
+        let state = if !along { 0 } else if now { 1 } else { 2 };
+        let owes = has_to_pay(Part::Friend, sees, true, 0);
+        states[state][0] += 1;
+        states[state][1] += u32::from(owes);
+        nobody_told += u32::from(state == 2 && !owes);
+    }
+    counts(format!("{states:?} {nobody_told} {worse_than_debtor:?}"), "[[36, 24], [36, 24], [36, 24]] 12 [6, 0, 0]")?;
+    Ok(cases)
+}

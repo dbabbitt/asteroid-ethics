@@ -95,7 +95,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | things | deals | compared | `deals_and_things` (#371) |
 | things | harms | apart | what is owed is an input to the table of things |
 | things | neglect | compared | `neglect_and_conduct` (#378) |
-| things | who pays | open | both speak of whoever has what a debtor gave away (#360) |
+| things | who pays | compared | `friends_and_things` (#417) |
 | deals | harms | apart | nobody is harmed by a deal; what a wrong one brings is in the table of deals and things |
 | deals | neglect | apart | a promise or a deposit is an input to the table of neglect |
 | deals | who pays | apart | a deposit is an input to the table of who pays |

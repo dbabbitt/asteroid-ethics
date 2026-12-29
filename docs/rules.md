@@ -126,7 +126,7 @@ Want by itself opens nothing (#237).
 
 *Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
 
-*In what order (#370).* The wrongdoer pays first. If the victim can't have it from that one, or not yet, it has it from whoever had a part and did no wrong: a hand that was duped, the guardian of a drone that another sent, a defender that hit a bystander, somebody that lives in what a debtor gave away. These have it back from the wrongdoer. What is left the victim bears, and never a stranger.
+*In what order (#370).* The wrongdoer pays first. If the victim can't have it from that one, or not yet, it has it from whoever had a part and did no wrong: a hand that was duped, the guardian of a drone that another sent, a defender that hit a bystander, somebody that lives in what a debtor gave away (for the wait only, #417). These have it back from the wrongdoer. What is left the victim bears, and never a stranger.
 
 *Nobody has to guard against another's wrong (#370).* Whoever left its door open is owed the whole. Only what a wrong grows into afterwards, by itself, is owed no further than its victim could have stopped it for (#133). And whoever left its knife lying about owes nothing for what a thief does with it, unless it saw that coming and helped it on, or had taken it on to answer.
 
