@@ -163,6 +163,10 @@ case AE.Verdict.noOne : {R : Type} → AE.Verdict R
 case AE.Verdict.to : {R : Type} → R → AE.Verdict R
 case AE.Walled.reach.here : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start : Place}, AE.Walled.reach next may start start
 case AE.Walled.reach.step : ∀ {Place : Type} {next : Place → Place → Prop} {may : Place → Prop} {start a b : Place}, AE.Walled.reach next may start a → next a b → may b → AE.Walled.reach next may start b
+case AE.WardAndHarm.Ev.dies : {R : Type} → AE.WardAndHarm.Ev R
+case AE.WardAndHarm.Ev.leaves : {R : Type} → AE.WardAndHarm.Ev R
+case AE.WardAndHarm.Ev.takenIn : {R : Type} → R → AE.WardAndHarm.Ev R
+case AE.WardAndHarm.Ward.mk : {R : Type} → Option R → Option R → AE.WardAndHarm.Ward R
 case AE.WhatChanges.Change.mk : Bool → AE.WhatChanges.Whose → Bool → Bool → AE.WhatChanges.Change
 case AE.WhatChanges.Whose.another : AE.WhatChanges.Whose
 case AE.WhatChanges.Whose.nobody : AE.WhatChanges.Whose
@@ -977,6 +981,7 @@ theorem AE.UseBegins.slow_holds : ∀ (rounds : Nat), ∃ (out : Nat), ∃ (land
 theorem AE.Walled.way_back : ∀ {Place : Type} (next : Place → Place → Prop), (∀ (a b : Place), next a b → next b a) → ∀ (came now : Place → Prop) (origin : Place), came origin → (∀ (p : Place), came p → now p) → ∀ (p : Place), AE.Walled.reach next came origin p → came p ∧ AE.Walled.reach next now p origin
 theorem AE.WantWithout.only_what_is_spare : ∀ (leaves : Bool → Bool → Prop), (∀ (f : Nat → Bool), ¬∀ (n : Nat), leaves (f n) (f (n + 1))) → ¬leaves true false → ∀ (x y : Bool), leaves x y → x = false ∧ y = true
 theorem AE.WantWithout.with_it_never_rests : ∀ {R : Type} (want : R → R → Prop), (∀ (holder r : R), want holder r ↔ r ≠ holder) → ∀ (leaves : R → R → Prop), (∀ (x y : R), leaves x y ↔ want x y ∧ ¬want x x) → ∀ (x y : R), x ≠ y → leaves x y ∧ leaves y x
+theorem AE.WardAndHarm.answers_on : ∀ {R : Type} (g : R) (es : List (AE.WardAndHarm.Ev R)), (∀ (e : AE.WardAndHarm.Ev R), e ∈ es → ∀ (r : R), e ≠ AE.WardAndHarm.Ev.takenIn r) → AE.WardAndHarm.answers (List.foldl AE.WardAndHarm.step { guardian := none, leftBy := some g } es) = some g
 theorem AE.WaterHole.fading : ∀ (claim turnsOn : Bool → Prop), (∀ (taken : Bool), claim taken ↔ turnsOn taken) → turnsOn false → ¬turnsOn true → ¬(claim true ↔ claim false)
 theorem AE.WaterHole.only_one : ∀ {R : Type} (can bears : R → Prop) (x : R), (∀ (y : R), can y ↔ y = x) → (∀ (y z : R), can y → can z → (bears y ↔ bears z)) → (∀ (y : R), bears y → can y) → (∃ (y : R), bears y) → ∀ (y : R), bears y ↔ y = x
 theorem AE.Weighed.only_the_moment : ∀ {L : Type} (may : Bool → L → Prop), (∀ (l : L), may true l) → ∀ (l : L), ¬may false l → ∃ (b : Bool), ∃ (c : Bool), b ≠ c ∧ may b l ∧ ¬may c l
@@ -1122,6 +1127,8 @@ type AE.Union.Ev : Type → Type → Type
 type AE.Union.St : Type → Type → Type
 type AE.Verdict : Type → Type
 type AE.Walled.reach : {Place : Type} → (Place → Place → Prop) → (Place → Prop) → Place → Place → Prop
+type AE.WardAndHarm.Ev : Type → Type
+type AE.WardAndHarm.Ward : Type → Type
 type AE.WhatChanges.Change : Type
 type AE.WhatChanges.Whose : Type
 type AE.Whole.Cond : Type

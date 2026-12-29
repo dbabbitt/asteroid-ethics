@@ -25691,3 +25691,38 @@ theorem owes_iff_act (owes act brought : Prop) (certain_loss : act → brought �
   ⟨fun o => ⟨Classical.byContradiction fun n => lies_where_it_falls n o, Classical.byContradiction fun n => no_surcharge n o⟩, fun ⟨a, b⟩ => certain_loss a b⟩
 
 end AE.WhoseDeath
+
+namespace AE.WardAndHarm
+
+/-- What happens to a drone's guardianship: its guardian leaves it, or dies; somebody takes it in. -/
+inductive Ev (R : Type)
+  | leaves
+  | dies
+  | takenIn (r : R)
+
+/-- Who is guardian, and who left it without one. -/
+structure Ward (R : Type) where
+  guardian : Option R
+  leftBy : Option R
+
+/-- One thing that happens: whoever leaves it answers on until somebody takes it in (#188); a death leaves nobody that answers. -/
+def step {R : Type} (w : Ward R) : Ev R → Ward R
+  | .leaves => match w.guardian with | some g => ⟨none, some g⟩ | none => w
+  | .dies => match w.guardian with | some _ => ⟨none, none⟩ | none => w
+  | .takenIn r => match w.guardian with | some _ => w | none => ⟨some r, none⟩
+
+/-- Who answers for what the drone does now. -/
+def answers {R : Type} (w : Ward R) : Option R := match w.guardian with | some g => some g | none => w.leftBy
+
+/-- **One name for two states.** Left by its guardian, or its guardian dead: either way the drone has none. In the one somebody answers, and in the other nobody. -/
+theorem one_name_two_states {R : Type} (g : R) : (step ⟨some g, none⟩ .leaves).guardian = (step ⟨some g, none⟩ .dies).guardian ∧ answers (step ⟨some g, none⟩ .leaves) = some g ∧ answers (step (⟨some g, none⟩ : Ward R) .dies) = none :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- **Whoever left it answers until somebody takes it in,** whatever else happens. -/
+theorem answers_on {R : Type} (g : R) : ∀ es : List (Ev R), (∀ e ∈ es, ∀ r, e ≠ .takenIn r) → answers (es.foldl step ⟨none, some g⟩) = some g
+  | [], _ => rfl
+  | .leaves :: es, h => answers_on g es fun e m => h e (List.mem_cons_of_mem _ m)
+  | .dies :: es, h => answers_on g es fun e m => h e (List.mem_cons_of_mem _ m)
+  | .takenIn r :: _, h => absurd rfl (h _ (List.mem_cons_self ..) r)
+
+end AE.WardAndHarm

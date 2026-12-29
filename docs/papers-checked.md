@@ -55,6 +55,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #284 | #285 | not named there |
 | #286 | #341 | kept up |
 | #288 | #341 | kept up |
+| #289 | #414 | *corrected:* a drone whose guardian is dead |
 | #292 | #408 | not named there |
 | #298 | #343, #345 | not named there |
 | #298 | #408 | not named there |

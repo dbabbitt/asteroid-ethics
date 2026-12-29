@@ -8942,3 +8942,87 @@ pub(super) fn whose_death() -> Check {
     counts(format!("{found:?} {stroke}"), "[({(115, 157): 5, (115, 308): 1, (290, 157): 1, (358, 157): 1}, 5, 5, 3), ({}, 0, 5, 3)] 4")?;
     Ok(cases)
 }
+
+/// The table on guardians (#188, #190) beside the one on where a harm comes from (#289), for a drone (#414). What may be done while the danger is there: do they say the same?
+/// And who owes afterwards? Every history of up to four events before the harm and two after it: its guardian leaves it, hands it over, or dies; somebody takes it in; its guardian sends it to do the harm.
+/// #289 as worded asks whether the drone has a guardian; #188 and #180 ask who was guardian when it was done, who had left it so, and who sent it.
+pub(super) fn wards_and_harms() -> Check {
+    let mut cases = 0u64;
+    let mut same = [0u32; 2];
+    for (act, force) in [(0u32, 0u8), (2, 2), (3, 3)] {
+        cases += 1;
+        let of_harms = one_rule(&Facts { on: 1, guards: false, why: 0, is: 0, doing: 1, stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force });
+        // only this act would do
+        same[usize::from(of_harms != guarded(0, false, 2, 1 << act, act))] += 1;
+    }
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Ev { Leaves, HandsOver, TakenIn, Dies, Sends }
+    use Ev::*;
+    const ALL: [Ev; 5] = [Leaves, HandsOver, TakenIn, Dies, Sends];
+    #[derive(Clone, Default)]
+    struct Ward { guardian: Option<u32>, left_by: Option<u32>, sent_by: Vec<u32>, next: u32 }
+    fn step(w: &Ward, e: Ev) -> Option<Ward> {
+        let mut n = w.clone();
+        match (e, w.guardian) {
+            (Leaves, Some(g)) => (n.guardian, n.left_by) = (None, Some(g)),
+            (Dies, Some(_)) => n.guardian = None,
+            (HandsOver, Some(_)) | (TakenIn, None) => (n.guardian, n.left_by, n.next) = (Some(w.next), None, w.next + 1),
+            (Sends, Some(g)) if !w.sent_by.contains(&g) => n.sent_by.push(g),
+            _ => return None,
+        }
+        Some(n)
+    }
+    let mut histories = vec![(vec![], Ward { guardian: Some(0), next: 1, ..Default::default() })];
+    let mut from = 0;
+    for _ in 0..4 {
+        let to = histories.len();
+        for i in from..to {
+            for e in ALL {
+                if let Some(w) = step(&histories[i].1, e) {
+                    let mut h: Vec<Ev> = histories[i].0.clone();
+                    h.push(e);
+                    histories.push((h, w));
+                }
+            }
+        }
+        from = to;
+    }
+    // by what they part: it was left (0), it was sent (1), its guardian died after the harm (2), it has another guardian since (3)
+    let mut parts = [0u32; 4];
+    let (mut agree, mut nobody, mut wrong_one, mut let_off) = (0u32, 0u32, 0u32, 0u32);
+    for (before, then) in &histories {
+        // who owes, by the wards: walked step by step
+        let mut owes: Vec<u32> = then.guardian.or(then.left_by).into_iter().chain(then.sent_by.iter().copied()).collect();
+        owes.sort_unstable();
+        owes.dedup();
+        // the same off the whole history: the last thing that happened to its guardianship was a death, or it wasn't
+        let last = before.iter().rev().find(|e| **e != Sends);
+        if owes.is_empty() != (last == Some(&Dies) && then.sent_by.is_empty()) {
+            return fail("who owes, off the whole history", (before, owes));
+        }
+        nobody += u32::from(owes.is_empty());
+        let mut after = vec![then.clone()];
+        for e in [Leaves, HandsOver, TakenIn, Dies] {
+            if let Some(w) = step(then, e) {
+                after.extend([Leaves, HandsOver, TakenIn, Dies].iter().filter_map(|x| step(&w, *x)));
+                after.push(w);
+            }
+        }
+        for now in after {
+            cases += 1;
+            let worded: Vec<u32> = now.guardian.into_iter().collect();
+            if worded == owes {
+                agree += 1;
+                continue;
+            }
+            wrong_one += u32::from(worded.iter().any(|g| !owes.contains(g)));
+            let_off += u32::from(owes.iter().any(|g| !worded.contains(g)));
+            parts[0] += u32::from(then.guardian.is_none() && then.left_by.is_some());
+            parts[1] += u32::from(then.sent_by.iter().any(|s| then.guardian != Some(*s)));
+            parts[2] += u32::from(then.guardian.is_some() && now.guardian.is_none());
+            parts[3] += u32::from(now.guardian.is_some() && now.guardian != then.guardian);
+        }
+    }
+    counts(format!("{same:?} {} {nobody}, {} {agree} {wrong_one} {let_off} {parts:?}", histories.len(), cases - 3), "[3, 0] 95 10, 687 61 296 606 [105, 308, 212, 296]")?;
+    Ok(cases)
+}
