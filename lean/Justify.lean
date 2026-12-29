@@ -25879,3 +25879,11 @@ theorem taken_off_its_hands (owes keeps own_act : Prop) (part_only : owes → ke
 theorem no_rule_for_drones_alone (for_a_drone for_a_thing own_act : Prop) (d : for_a_drone ↔ own_act) (t : for_a_thing ↔ own_act) : for_a_drone ↔ for_a_thing := d.trans t.symm
 
 end AE.OnADoubt
+
+namespace AE.Handed
+
+/-- **Need goes like danger.** `later`: for each hand after this one, whether it took the helpless one on rightly and knew what it needs. If only such a hand frees whoever could tell, then none is freed by hands that didn't know, however many there are. -/
+theorem still_answers_for_the_need (freed : Prop) (later : List Bool) (rule : freed ↔ true ∈ later) (nobody_knew : ∀ k ∈ later, k = false) : ¬ freed :=
+  fun h => Bool.noConfusion (nobody_knew true (rule.mp h))
+
+end AE.Handed

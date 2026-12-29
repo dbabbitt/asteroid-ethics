@@ -9731,3 +9731,80 @@ pub(super) fn taken_on_a_doubt() -> Check {
     counts(format!("{cases} {faults:?} nobody, and somebody saw it {nobody:?}"), "40 [[8, 0, 8], [0, 24, 0], [0, 0, 0]] nobody, and somebody saw it [[2, 0], [12, 4], [4, 0]]")?;
     Ok(cases)
 }
+
+/// A helpless one that goes through several hands (#428), a drone or somebody asleep: it needs something, and comes to harm for want of it. Chains of up to three hands, as in #421: taken on for good, or for a while, taken by a wrong, brought back, or left. Each saw the need, would have been told had it asked, or couldn't tell; whoever hands it on says so, or doesn't.
+/// Who answers? The table on neglect asks whoever has it now (#361). Beside it #421's rule for dangers, with needs in the place of dangers; and whoever ever had it.
+/// Counted: that nobody answers though somebody saw the need and did nothing; that one is let off that could tell, with nobody since that took it on and knew; and that one answers that couldn't tell and did no wrong.
+pub(super) fn helpless_through_hands() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Way { TakenOn, ForAWhile, Stolen, Back, Left }
+    use Way::*;
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let mut left_so = [0u32; 3];
+    // each hand: who, how it came there, what it could tell, whether it has it (nobody has one that was left)
+    type Hand = (usize, Option<Way>, u32);
+    for know in 0..27u32 {
+        let first = [know % 3, know / 3 % 3, know / 9];
+        let mut open: Vec<(Vec<Hand>, [u32; 3], usize, usize)> = vec![(vec![(0, None, first[0])], first, 0, 1)];
+        while let Some((chain, sees, whose, hands)) = open.pop() {
+            let (here, how, _) = chain[chain.len() - 1];
+            let left = how == Some(Left);
+            if chain.len() < 4 {
+                for (way, said) in [TakenOn, ForAWhile, Stolen, Back, Left].into_iter().flat_map(|w| [(w, false), (w, true)]) {
+                    // one says what one saw, to somebody that takes it on; one that was left has nobody to say it, and is found
+                    if said && (sees[here] > 0 || left || matches!(way, Stolen | Left)) || (way == Back && here == whose && !left) || (way == Left && left) {
+                        continue;
+                    }
+                    let who = match way { Back => whose, Left => here, _ => hands };
+                    if who > 2 {
+                        continue;
+                    }
+                    let mut sees = sees;
+                    if said {
+                        sees[who] = 0;
+                    }
+                    let mut c = chain.clone();
+                    c.push((who, Some(way), sees[who]));
+                    let now = if way == TakenOn && here == whose { who } else { whose };
+                    open.push((c, sees, now, hands.max(who + 1)));
+                }
+            }
+            if first[hands..].iter().any(|k| *k > 0) {
+                continue;
+            }
+            cases += 1;
+            let knows = |h: &Hand| h.2 == 0 && matches!(h.1, Some(TakenOn | ForAWhile | Back));
+            let wrong = |i: usize| chain[i].1 == Some(Stolen) && !chain[i + 1..].iter().any(|h| h.1 == Some(Back));
+            let part = |i: usize| chain[i].2 < 2 || wrong(i);
+            let freed = |i: usize| chain[i + 1..].iter().any(&knows);
+            // the table on neglect: whoever has it, if it could tell; one that was left is with nobody
+            let mut worded = [false; 3];
+            worded[here] = !left && (neglect_answered(Near::Guardian, if chain[chain.len() - 1].2 < 2 { 0 } else { 1 }, 0, 0) || how == Some(Stolen));
+            // #421, walked from hand to hand
+            let mut mended = [false; 3];
+            let mut thief = [false; 3];
+            for h in &chain {
+                if knows(h) {
+                    (mended, thief) = ([false; 3], [false; 3]);
+                }
+                if h.1 == Some(Back) {
+                    thief = [false; 3];
+                }
+                mended[h.0] |= h.2 < 2;
+                thief[h.0] |= h.1 == Some(Stolen);
+            }
+            let mended = [0, 1, 2].map(|w| mended[w] || thief[w]);
+            let ever = [0, 1, 2].map(|w| chain.iter().any(|h| h.0 == w));
+            for (k, (f, r)) in faults.iter_mut().zip([worded, mended, ever]).enumerate() {
+                let nobody = !r.contains(&true) && chain.iter().any(|h| h.2 == 0);
+                f[0] += u32::from(nobody);
+                left_so[k] += u32::from(nobody && left);
+                f[1] += u32::from((0..chain.len()).any(|i| part(i) && !freed(i) && !r[chain[i].0]));
+                f[2] += u32::from((0..3).any(|w| r[w] && !(0..chain.len()).any(|i| chain[i].0 == w && part(i) && !freed(i))));
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}, of the first where it was left {left_so:?}"), "2520 [[598, 1498, 0], [0, 0, 0], [0, 0, 2202]], of the first where it was left [375, 0, 0]")?;
+    Ok(cases)
+}
