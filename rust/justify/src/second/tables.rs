@@ -11041,3 +11041,31 @@ pub(super) fn snatched() -> Check {
     counts(format!("{found:?}"), "[[31, 0], [0, 0], [0, 21]]")?;
     Ok(cases)
 }
+
+/// By mistake (#461). Somebody did what leaves one of two without: it meant to, was careless, or couldn't have known. The other had let it in or lent it the thing, and so took a part, or had none (#456, #411). Who goes without?
+/// The doer only if it chose it; the doer whatever it knew; the doer, but nobody that was let in; or the doer whatever it knew, but only if it chose it where the other had let it in.
+/// Counted for each: the cases in which one that had no part at all goes without (P1, #337, #339 (7)); those in which a guest or a borrower goes without for what it didn't choose (#411); and those in which one goes on that chose it (P4).
+pub(super) fn by_mistake() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for rule in 0..4u8 {
+        let mut n = [0u32; 4];
+        for (knew, let_in) in (0..3u8).flat_map(|k| [(k, false), (k, true)]) {
+            cases += 1;
+            let chose = knew == 0;
+            let doer_goes = match rule {
+                0 => chose,
+                1 => true,
+                2 => !let_in,
+                _ => chose || !let_in,
+            };
+            n[0] += u32::from(!let_in && !doer_goes);
+            n[1] += u32::from(let_in && !chose && doer_goes);
+            n[2] += u32::from(chose && !doer_goes);
+            n[3] += u32::from(doer_goes);
+        }
+        found.push(n);
+    }
+    counts(format!("{found:?}"), "[[2, 0, 0, 2], [0, 2, 0, 6], [0, 0, 1, 3], [0, 0, 0, 4]]")?;
+    Ok(cases)
+}

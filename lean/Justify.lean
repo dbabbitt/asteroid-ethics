@@ -26282,3 +26282,11 @@ theorem still_the_first {H : Type} (decides : List (Bool × H) → H) (a : H) (a
     exact still_the_first decides a at_first no_gain l fun s m => all s (List.mem_cons_of_mem _ m)
 
 end AE.Snatched
+
+namespace AE.ByMistake
+
+/-- **Whose act it was, or what it chose.** One of two goes without for what the one did. If whoever had no part never does, if one that was let in never does for what it didn't choose, and if whoever chose it always does, then the doer goes without exactly if it chose it or the other hadn't let it in. -/
+theorem doer_goes_iff (goes chose let_in : Prop) (no_part : ¬ let_in → goes) (guest : let_in → ¬ chose → ¬ goes) (choice : chose → goes) : goes ↔ chose ∨ ¬ let_in := by
+  by_cases a : chose <;> by_cases b : let_in <;> simp_all
+
+end AE.ByMistake
