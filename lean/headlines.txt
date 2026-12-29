@@ -618,6 +618,7 @@ theorem AE.Bystander.nobody_gets : ∀ {R T : Type} (had has : R → T → Prop)
 theorem AE.Bystander.want_alone : ∀ {R E : Type} (want keeps : E → R → Prop), (∀ (e : E) (b c : R), want e b → c ≠ b → ¬keeps e c) → ∀ (b c : R), c ≠ b → ∀ (before after : E), keeps before c → want after b → keeps before c ∧ ¬keeps after c
 theorem AE.Cap.arrival_lowers : ∀ (T n k k' : Nat), T < n * k → n * k' ≤ T → k' < k
 theorem AE.Cap.heads_pay : ∀ (T n m : Nat), 0 < T → 1 < n → 0 < m → T * (n + m) < (m + 1) * T * n
+theorem AE.Careless.careless_pays_only : ∀ (force owes could saw could_tell : Prop), (saw → could_tell) → (force ↔ could ∧ saw) → (owes ↔ could ∧ could_tell) → (force → owes) ∧ (owes ∧ ¬force ↔ could ∧ could_tell ∧ ¬saw)
 theorem AE.Causes.cap_least : ∀ (averts : Bool) (l c : Nat), AE.Causes.capped averts l c = 0 ↔ AE.Causes.lost averts l c = min l c
 theorem AE.Caution.each_may_stop : ∀ {N A : Type} (live : N → Prop) (forbids : N → A → Prop) (stop : A → A) (may_stop : A → Prop), (∀ (a : A), AE.Caution.Doubted live forbids a → may_stop a) → ∀ (a : A) (theirs ours : N), live theirs → live ours → forbids theirs a → forbids ours (stop a) → may_stop a ∧ may_stop (stop a)
 theorem AE.ChancesAndUses.chance_shuts_all : ∀ {R : Type} (wants may : R → Prop), (∀ (r : R), (∃ (s : R), s ≠ r ∧ wants s) → ¬may r) → ∀ (a b : R), a ≠ b → wants a → wants b → ∀ (r : R), ¬may r

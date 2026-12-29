@@ -8744,3 +8744,87 @@ pub(super) fn guest_and_air() -> Check {
     counts(format!("{found:?}, {lives:?}, {enough:?}"), "[({(157, 292): 12, (157, 358): 12, (157, 371): 8, (210, 292): 2}, 20, 0, 8), ({}, 0, 8, 0)], [[55, 55], [65, 45], [74, 0]], [10, 9]")?;
     Ok(cases)
 }
+
+/// The table on guardians (#190) and that on somebody in another's room (#247), beside that of conduct (#248): where they speak of one act, do they say the same (#411)?
+/// Then the table on who answers (#291, #361), which tells what one saw from what one could have found out, beside "it could have gone in time" (#407, #410).
+pub(super) fn wards_and_rooms() -> Check {
+    use std::collections::BTreeMap;
+    let mut cases = 0u64;
+    // a danger from a drone, or a drone that is to be helped. What the acts would do is an input of #190: an act that doesn't end the danger isn't one of the acts that conduct asks about
+    let mut wards: BTreeMap<(u32, u8, bool, u8), u32> = BTreeMap::new();
+    let mut asked = [0u32; 2];
+    for code in 0..3 * 2 * 3 * 8u32 {
+        let (danger, sent, breach, does) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8, code / 18);
+        let would = |m: u32| does >> m & 1 == 1;
+        let base = Facts { on: 1, guards: false, why: 0, is: [0, 2, 3][danger as usize], doing: 1, stake: 3, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: 0 };
+        for act in 0..6u32 {
+            let f = match act {
+                0 if would(0) => base,
+                1 if would(1) && sent => Facts { on: 0, doing: 0, milder: would(0), force: 3, ..base },
+                2 if would(2) => Facts { milder: would(0) || (sent && would(1)), force: 2, ..base },
+                3 => Facts { force: 3, ..base },
+                4 => Facts { why: 2, is: [0, 2, 3][breach as usize], ..base },
+                _ => continue,
+            };
+            cases += 1;
+            asked[0] += 1;
+            if !fits(&f) {
+                return fail("no such case of conduct", f);
+            }
+            if one_rule(&f) != guarded(danger, sent, breach, does, act) {
+                *wards.entry((act, danger, sent, breach)).or_default() += 1;
+            }
+        }
+    }
+    // somebody in another's room: how it came, whether it lives outside, is left worse, whether somebody takes it; the owner needs the room for its life, or for less, or not now
+    let mut rooms: BTreeMap<u8, u32> = BTreeMap::new();
+    let mut late = 0u32;
+    for code in 0..2 * 2 * 3 * 2 * 2 * 2 * 5u32 {
+        let (drone, guards, needs) = (code & 1 == 1, code & 2 == 2, (code / 4 % 3) as u8);
+        let (worse, taker, outside, came) = (code / 12 % 2 == 1, code / 24 % 2 == 1, code / 48 % 2 == 1, code / 96);
+        if (worse && !outside) || (guards && !drone) || (came == 2 && worse) {
+            continue;
+        }
+        cases += 1;
+        asked[1] += 1;
+        // #247 asks whether the owner needs the room, and not for what. Since then: to die of it only for a life (#341), nobody's act is as another's (#286), and one's own wrong counts for less than a life (#248)
+        let now = needs > 0;
+        let room = |since: bool| {
+            if !outside {
+                now || guards
+            } else if since {
+                needs == 2 && !guards && came != 2 && !taker && (!worse || (came == 1 && !drone))
+            } else {
+                now && !guards && (came <= 1 || came == 4) && !worse && !taker
+            }
+        };
+        // came: by its own act (0), by force (1), by the owner's leave (2), by nobody's act (3), brought (4)
+        let doing = if came == 2 { 1 } else if came == 1 && !drone { 0 } else { 2 };
+        let f = Facts { on: u8::from(drone), guards, why: 1, is: if now { 0 } else { 3 }, doing, stake: if needs == 2 { 3 } else { 0 }, may_die: false, dies: outside, worse: if worse { 2 } else { 0 }, told_to_go: outside, barred: false, milder: taker && outside, clear: true, force: 0 };
+        if !fits(&f) {
+            return fail("no such case of conduct", f);
+        }
+        let conduct = one_rule(&f);
+        if conduct != room(false) {
+            // by what has changed since: needed for less than a life (0), brought by nobody's act (1), there by force and left worse (2)
+            *rooms.entry(if needs == 1 { 0 } else if came == 3 { 1 } else { 2 }).or_default() += 1;
+        }
+        late += u32::from(conduct != room(true));
+    }
+    // A borrower or a guest whose time is up, where neither can wait. It saw that it would come to this (0), was told (1), would have been told had it asked (2), or couldn't tell (3); it could have given back or gone in time, or not; it hid something that it saw, or not.
+    // Is it made to go without? Read "it could have" as it stands in #407 and #410 (0), of what it saw or was told (1), or only if it hid something (2).
+    let mut told = [[0u32; 2]; 3];
+    for (sees, could, hid) in (0..16u8).map(|c| (c % 4, c & 4 > 0, c & 8 > 0)) {
+        if hid && sees > 1 {
+            continue; // nobody hides what it didn't see
+        }
+        cases += 1;
+        let chose = hid || (could && sees < 2);
+        for (read, goes) in [hid || could, chose, hid].into_iter().enumerate() {
+            told[read][0] += u32::from(goes && !chose); // force for what it didn't choose, against #291
+            told[read][1] += u32::from(chose && !goes); // whoever chose it gains by that, against #371
+        }
+    }
+    counts(format!("{asked:?} {wards:?}, {rooms:?} {late}, {told:?}"), "[468, 252] {}, {0: 6, 1: 2, 2: 1} 0, [[2, 0], [0, 0], [0, 3]]")?;
+    Ok(cases)
+}

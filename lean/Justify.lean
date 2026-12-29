@@ -25653,3 +25653,16 @@ theorem guest_out_iff (out elsewhere host_dies milder own_doing : Prop) (goes : 
   · exact ⟨fun o => .inr (needs e o), fun h => h.elim goes fun ⟨a, b, c⟩ => gives_way e a b c⟩
 
 end AE.GuestAndAir
+
+namespace AE.Careless
+
+/-- **Who was careless pays, and isn't struck for it.** If force goes by what somebody saw or was told, and what it owes goes by what it could have found out, then whoever may be made to give way owes as well, and the two part exactly over one that could have found out, and didn't look. -/
+theorem careless_pays_only (force owes could saw could_tell : Prop) (known : saw → could_tell) (by_sight : force ↔ could ∧ saw) (by_what_it_could : owes ↔ could ∧ could_tell) :
+    (force → owes) ∧ ((owes ∧ ¬ force) ↔ could ∧ could_tell ∧ ¬ saw) := by
+  constructor
+  · exact fun f => by_what_it_could.2 ⟨(by_sight.1 f).1, known (by_sight.1 f).2⟩
+  · constructor
+    · exact fun ⟨o, n⟩ => ⟨(by_what_it_could.1 o).1, (by_what_it_could.1 o).2, fun s => n (by_sight.2 ⟨(by_what_it_could.1 o).1, s⟩)⟩
+    · exact fun ⟨c, t, n⟩ => ⟨by_what_it_could.2 ⟨c, t⟩, fun f => n (by_sight.1 f).2⟩
+
+end AE.Careless
