@@ -26106,3 +26106,15 @@ theorem one_at_a_time (search : Nat) (some_cost : 0 < search) (cost : Bool → B
   simp [either, some_cost]
 
 end AE.SeveralThieves
+
+namespace AE.PutOutAndThen
+
+/-- **Whoever may lawfully keep it keeps me from being heard.** If nobody may lawfully be left without a way to object, from now on, and I have none while another keeps the thing, then the other may not lawfully keep it, however it came by it. Nothing is said of whether my use is over. -/
+theorem no_lawful_keeper {A : Type} (lawful : A → Prop) (silenced_by : A → Prop) (p1 : ∀ a, silenced_by a → ¬ lawful a) (keeping : A) (no_other_way : silenced_by keeping) : ¬ lawful keeping :=
+  p1 keeping no_other_way
+
+/-- **A refusal is no loss.** If like losses have like verdicts, and a passer-by that would give way ends nobody's use, then one that is in the thing in the same way and says no ends none either. -/
+theorem a_refusal_ends_nothing {S L : Type} (loss : S → L) (ends : S → Prop) (p2 : ∀ s s', loss s = loss s' → (ends s ↔ ends s')) (gives_way refuses : S) (same : loss gives_way = loss refuses) (n : ¬ ends gives_way) : ¬ ends refuses :=
+  fun e => n ((p2 gives_way refuses same).mpr e)
+
+end AE.PutOutAndThen

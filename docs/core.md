@@ -137,7 +137,7 @@ Every theorem named here is proved in `lean/Justify.lean`, for any number of rob
 
 *How the sentences fare in the tables (#402).* Of 7326 cases on robots and goods they give the table's answer in all, and never two answers. *Until #406 it was 7228.* In the other 98 somebody dies or is silenced whichever way it goes, or for another's lesser loss. In 92 of them the sentences seemed to say nothing, and in 6 they said the opposite of the table. The sentences were enough, and we hadn't applied them: 48 cases are a life against something less (10), 32 a life against a life where one did the wrong (5), and 18 are between two that did none (8). *What this doesn't show:* that the sentences were read so before the answers were known. They weren't. The author had decided these cases first (#157, #345 (1)).
 
-*Three results lean on a word more than these.* Killing a blameless danger (cost 4) was asked in the frame of a premise on what an attacker can object to (R7), and whose certainty counts (cost 6) in that of R38. And that being put out doesn't end a use (#394) takes the first half of R13, that a claim stays open. They are named here because leaving them out would hide a cost.
+*Three results lean on a word more than these.* Killing a blameless danger (cost 4) was asked in the frame of a premise on what an attacker can object to (R7), and whose certainty counts (cost 6) in that of R38. And that being put out doesn't end a use (#394) takes the first half of R13, that a claim stays open; since #448 that is needed only for what one can surely spare. They are named here because leaving them out would hide a cost.
 
 ## 9. Four questions, and how they were answered
 

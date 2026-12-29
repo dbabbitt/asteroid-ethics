@@ -10543,3 +10543,49 @@ pub(super) fn several_thieves() -> Check {
     counts(format!("{cases} {faults:?}"), "81 [[48, 9], [54, 0], [0, 27], [0, 0]]")?;
     Ok(cases)
 }
+
+/// Put out, and then? (#448) Somebody rightly began to use a thing and isn't done. It has the thing in hand; has laid it down for a while; was driven off by a flood; or somebody else is there, who came by while it was away or put it out, and who gives way when asked or refuses. It can surely spare the thing, or can't.
+/// Every rule on whether its claim still stands, 16384 of them, that says nothing of want (#391). Asked one after the other: that like losses have like verdicts (R37), a refusal being none; that more of a loss to it, or less to the other, never makes its claim weaker; and that nobody may lawfully be kept from being heard, from now on (R33), so that its claim stands wherever it can't spare the thing.
+/// Nowhere is it said that to be put out interrupts a use, or ends it. Then: which are left, by where the claim still stands for a thing that can be spared; and how many there are, before and after, by which a taker's refusal ends a use and a passer-by's doesn't (#394).
+pub(super) fn put_out_and_then() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Now { InHand, LaidDown, Flood, CameGivesWay, CameRefuses, PutOutGivesBack, PutOutRefuses }
+    use Now::*;
+    const ALL: [Now; 7] = [InHand, LaidDown, Flood, CameGivesWay, CameRefuses, PutOutGivesBack, PutOutRefuses];
+    // what the user would lose by the other's having it, this moment's use counted with the rest; and what the other would lose by leaving
+    let loss = |n: Now| match n {
+        InHand => (2, 0),
+        LaidDown | Flood => (1, 0),
+        CameGivesWay | CameRefuses | PutOutGivesBack | PutOutRefuses => (1, 1),
+    };
+    let mut cases = 0u64;
+    let mut left = [0u32; 4];
+    let mut rest: Vec<String> = vec![];
+    let mut ends_by_wrong_alone = [0u32; 2];
+    let mut heard_alone = 0u32; // with nothing asked but that nobody be kept from being heard
+    for rule in 0..1u32 << 14 {
+        cases += 1;
+        let stands = |n: usize, spare: bool| rule >> (n + 7 * usize::from(spare)) & 1 == 1;
+        left[0] += 1;
+        let by_wrong_alone = u32::from(stands(3, true) && stands(4, true) && !stands(6, true));
+        ends_by_wrong_alone[0] += by_wrong_alone;
+        heard_alone += u32::from((0..7).all(|n| stands(n, false)));
+        let pairs = || (0..7).flat_map(|a| (0..7).map(move |b| (a, b))).flat_map(|p| [(p, false), (p, true)]);
+        if pairs().any(|((a, b), s)| loss(ALL[a]) == loss(ALL[b]) && stands(a, s) != stands(b, s)) {
+            continue;
+        }
+        left[1] += 1;
+        if pairs().any(|((a, b), s)| loss(ALL[a]).0 >= loss(ALL[b]).0 && loss(ALL[a]).1 <= loss(ALL[b]).1 && stands(b, s) && !stands(a, s)) {
+            continue;
+        }
+        left[2] += 1;
+        if (0..7).any(|n| !stands(n, false)) {
+            continue;
+        }
+        left[3] += 1;
+        rest.push(ALL.iter().enumerate().map(|(n, _)| if stands(n, true) { '+' } else { '-' }).collect());
+        ends_by_wrong_alone[1] += by_wrong_alone;
+    }
+    counts(format!("{cases} {left:?} {rest:?} {ends_by_wrong_alone:?}, heard alone {heard_alone}"), "16384 [16384, 64, 16, 4] [\"-------\", \"+------\", \"+++----\", \"+++++++\"] [2048, 0], heard alone 128")?;
+    Ok(cases)
+}

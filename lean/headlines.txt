@@ -853,8 +853,9 @@ theorem AE.PutOut.always_a_way : ∀ {C : Type} (force : C → Prop) (endsItself
 theorem AE.PutOut.as_good_as_dead : ∀ (without : Nat), without = 0 → ∀ (left : Nat), without ≤ left
 theorem AE.PutOut.clash : ∀ (put needs noWorse ends elsewhere : Prop), (needs → noWorse → put) → (ends → elsewhere → ¬put) → needs → noWorse → ends → elsewhere → False
 theorem AE.PutOut.leave_off : ∀ (idle told : Nat), told = idle → ¬told < idle
-theorem AE.PutOut.only_a_wrong_ends : ∀ {E : Type} (ends own happens permitted : E → Prop), (∀ (e : E), own e ∨ happens e ∨ permitted e ∨ ¬permitted e) → (∀ (e : E), happens e → ¬ends e) → (∀ (e : E), permitted e → ¬ends e) → ∀ (e : E), ends e → ¬own e → ¬permitted e
 theorem AE.PutOut.put_out_heard : ∀ (needs noWorse taker sooner other put : Prop), (¬needs → ¬put) → (¬noWorse → ¬put) → (taker → ¬put) → (sooner → ¬other → ¬put) → (needs → noWorse → ¬taker → ¬sooner ∨ other → put) → (put ↔ needs ∧ noWorse ∧ ¬taker ∧ (¬sooner ∨ other))
+theorem AE.PutOutAndThen.a_refusal_ends_nothing : ∀ {S L : Type} (loss : S → L) (ends : S → Prop), (∀ (s s' : S), loss s = loss s' → (ends s ↔ ends s')) → ∀ (gives_way refuses : S), loss gives_way = loss refuses → ¬ends gives_way → ¬ends refuses
+theorem AE.PutOutAndThen.no_lawful_keeper : ∀ {A : Type} (lawful silenced_by : A → Prop), (∀ (a : A), silenced_by a → ¬lawful a) → ∀ (keeping : A), silenced_by keeping → ¬lawful keeping
 theorem AE.PutOutBeside.leave_ends : ∃ (enter : Prop), ∃ (ends : Prop), ∃ (put : Prop), (enter ↔ ends) ∧ enter ∧ ¬put
 theorem AE.Quiet.only_word : ∀ (moves : Bool → Bool → Bool → Prop), (∀ (s g : Bool), moves true s g ↔ moves false s g) → (∀ (s : Bool), ¬moves false s false) → (∀ (s : Bool), moves false s true) → ∀ (t s g : Bool), moves t s g ↔ g = true
 theorem AE.Quiet.stays_unshown : ∀ (shown : Nat → Prop), (∀ (s t : Nat), s ≤ t → shown t → shown s) → ∀ (s : Nat), ¬shown s → ∀ (t : Nat), s ≤ t → ¬shown t
