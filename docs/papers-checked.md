@@ -86,6 +86,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #347 | #405 | not named there |
 | #352 | #360, #371, #373 | not named there |
 | #352 | #409 | *corrected:* land that was stolen once |
+| #352 | #436 | kept up |
 | #355 | #363 | not named there |
 | #356 | #358, #375 | *corrected:* what an agent may do |
 | #356 | #433 | kept up |

@@ -69,7 +69,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | conduct | two at once | compared | `several_at_once` (#249) |
 | conduct | guardians | compared | `wards_and_rooms` (#411) |
 | conduct | rooms | compared | `wards_and_rooms` (#411) |
-| conduct | things | compared | `one_act_two_tables` (#409) |
+| conduct | things | compared | `one_act_two_tables` (#409), `burnt_boats` (#436) |
 | conduct | deals | apart | a deal moves a title, and no force is asked about |
 | conduct | harms | compared | `where_harm_comes_from` (#289) |
 | conduct | neglect | compared | `neglect_and_conduct` (#378) |

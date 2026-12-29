@@ -25976,3 +25976,15 @@ theorem beyond_that_is_doubt {S : Type} (le : S → S → Prop) (trans : ∀ a b
   ⟨fun s => ¬ ∃ u, shown u ∧ le s u, fun a b l na ⟨u, su, lu⟩ => na ⟨u, su, trans a b u l lu⟩, fun u su n => n ⟨u, su, refl u⟩, fits, more⟩
 
 end AE.HowAlike
+
+namespace AE.Boats
+
+/-- **Only what one can give back.** A use of what may be wanted again is open only if it gives way whenever its owner comes. Whoever gives up for it what it can't do without can't give way, so the use isn't open. -/
+theorem only_what_one_can_give_back (is_open gives_way gave_up_its_own may_come : Prop) (rule : is_open → may_come → gives_way) (stuck : gave_up_its_own → ¬ gives_way) (g : gave_up_its_own) (m : may_come) : ¬ is_open :=
+  fun o => stuck g (rule o m)
+
+/-- **Nobody comes: nothing to give back.** If a use is barred only where its owner may come and it doesn't give way, one whose owner surely won't is open to whoever burns its boats too. -/
+theorem nobody_comes (is_open gives_way may_come : Prop) (only : ¬ is_open → may_come ∧ ¬ gives_way) (n : ¬ may_come) : is_open :=
+  Classical.byContradiction fun h => n (only h).1
+
+end AE.Boats

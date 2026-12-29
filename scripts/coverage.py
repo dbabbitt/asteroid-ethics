@@ -14,7 +14,7 @@ if os.path.commonpath([ROOT, WORK]) == ROOT or os.path.exists(WORK): sys.exit('W
 page = open(ROOT + '/docs/tests.md').read().split('## Which tables have been compared')[1].split('\n## ')[0]
 rows = [[c.strip() for c in l.strip('|').split(' | ')] for l in page.split('\n') if l.startswith('| ')]
 table = {r[0]: r[1].strip('`') for r in rows if len(r) == 3 and r[1].startswith('`')}
-beside = {t: sorted({re.search(r'`(\w+)`', r[3])[1] for r in rows if len(r) == 4 and r[2] == 'compared' and t in r[:2]}) for t in table}
+beside = {t: sorted({c for r in rows if len(r) == 4 and r[2] == 'compared' and t in r[:2] for c in re.findall(r'`(\w+)`', r[3])}) for t in table}
 
 shutil.copytree(ROOT + '/rust/justify/src', WORK + '/src'); os.chdir(WORK)
 if os.path.exists(ROOT + '/rust/Cargo.lock'): shutil.copy(ROOT + '/rust/Cargo.lock', 'Cargo.lock')

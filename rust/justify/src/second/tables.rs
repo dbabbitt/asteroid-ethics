@@ -10069,3 +10069,32 @@ pub(super) fn how_alike() -> Check {
     counts(format!("{cases} {faults:?} the first of a new make {first_of_its_kind:?}"), "23504 [[7954, 0], [3744, 1332], [0, 0]] the first of a new make [3778, 1116, 0]")?;
     Ok(cases)
 }
+
+/// Whoever burns its boats (#436). A home, or a part to argue with, stands idle: its owner is there and uses it, is away and may come back, or surely won't. Somebody uses it that has another and keeps it, that gives up its own for this, or that never had one.
+/// May it? By the table of things, wherever its owner isn't using it; by that on conduct; by the first, unless it gives up its own and the owner may come back; or only if it has another and keeps it.
+/// Counted: that an owner comes back and is shut out by what the other chose itself; that a use is barred that gives way, or that its user has no choice about; and that the two tables part.
+pub(super) fn burnt_boats() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Own { Keeps, GivesUp, NeverHad }
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 4];
+    for kind in [Sort::Place, Sort::Part] {
+        // surely here, may come back, surely won't
+        for owner in Clear::EACH.iter().copied() {
+            for own in [Own::Keeps, Own::GivesUp, Own::NeverHad] {
+                cases += 1;
+                let things = may_have(&Thing { whose: Whose::Thirds, how: How::GoodFaith, kind, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: owner == Clear::Surely });
+                let is = [Is::Surely, Is::Doubt, Is::SurelyNot][owner as usize];
+                let conduct = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: own != Own::Keeps, worse: if own == Own::GivesUp { Worse::Surely } else { Worse::No }, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
+                let readings = [things, conduct, things && !(own == Own::GivesUp && owner == Clear::Perhaps), things && own == Own::Keeps];
+                for (k, may) in readings.into_iter().enumerate() {
+                    faults[k][0] += u32::from(may && own == Own::GivesUp && owner == Clear::Perhaps);
+                    faults[k][1] += u32::from(!may && owner != Clear::Surely && !(own == Own::GivesUp && owner == Clear::Perhaps));
+                    faults[k][2] += u32::from(may != conduct);
+                }
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "18 [[2, 0, 2], [0, 0, 0], [0, 0, 0], [0, 6, 6]]")?;
+    Ok(cases)
+}
