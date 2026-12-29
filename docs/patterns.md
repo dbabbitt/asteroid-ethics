@@ -41,7 +41,7 @@ A review of 29 December 2026, after #430. 80 results have corrected older ones, 
 *What coverage can't do is find A.* A question that was never asked has no branch. So the page on facts comes first, and coverage second: it says whether a distinction that we do have is ever put to work.
 
 **Which rule comes first (B).** Most clashes were of the kind "it passes", with no word on what goes before it (#368). Would an order of the rules have done, or were distinctions missing? That can be asked: *where two rules clash, is it always the same one that is kept to?* If now the one wins and now the other, no order helps. In the tables on things and on conduct 18 pairs clash as written, **and in each the same one always wins; and all of them fit into one order** (`of_two_rules_one_always_wins`, a test). So for these two an order was all that was missing, and it could be written down once in place of every "unless".
-*Asked by numbers and not by sentences it came out wrong:* six results stood in a circle. #345 says three things under one number, and one of them comes before what another comes after. **One number, one sentence** would have kept that apart.
+*Asked by numbers and not by sentences it came out wrong:* six results stood in a circle. #345 says three things under one number, and one of them comes before what another comes after. **One number, one sentence** would have kept that apart. Its three are numbered now, and whoever cites one says which.
 
 **Several values under one number (C).** Six of our codes had an "or" in their comment: "a guardian *or* a keeper", "in its own right, *or* in good faith on old land", "not sure, *or* together", "a doubt that its own wrong made, *or* a pause", "the owner's act *or* leave", "hold, put out *or* put aside". The first of them hid #414 and #415. The other five were gone through ([terms.md](terms.md#one-value-for-two-things)): no result treats the two unlike, but for one that a second input tells.
 
@@ -90,7 +90,7 @@ Where two sentences clash as written, one of them has to give way. *If it is alw
 | every fact is asked or excused in every table | A | done, with a test |
 | coverage of a table by its comparisons | B | done as a script; the 22 were gone through ([tests.md](tests.md#never-reached)). Two of them hid a fault: #436 and #437 |
 | the order of the rules is written down once, as data, and the "unless" in each follows from it | B | done as `Order` in the program, for seven tables; what it found is [below](#one-order) |
-| a result that says several things says them as numbered sentences | B, C | to do for new results; for #345 first |
+| a result that says several things says them as numbered sentences | B, C | done for #345, whose three sentences are cited one by one; to do for new results |
 | values with an "or" in their comment are split, or excused | C | done |
 | "owes" says what for | C | done in [terms.md](terms.md#owes-what): the tables all ask who makes good a loss, or who may have a thing back; what is owed as care no table asks |
 | one driver for courses of events, and one check that a state has one verdict | D, C | the driver is `courses`; that a state has one verdict is #408, which has its own check |

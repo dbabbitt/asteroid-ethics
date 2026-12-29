@@ -3997,7 +3997,7 @@ pub(super) fn walled() -> Check {
 
 /// #339: #337's rule for the last thing beside the older rules on debts. Who has the thing, what it is, how the creditor came to be in want,
 /// whether somebody else that owes has some to spare, and whether the creditor owes the holder as much. May it take the thing?
-/// As decided then: since #345 a debtor's very last, given away, stays where it is, but towards one in want by this wrong (`three_beside`).
+/// As decided then: since #345 (2) a debtor's very last, given away, stays where it is, but towards one in want by this wrong (`three_beside`).
 pub(super) fn loaf_and_debts() -> Check {
     #[derive(Clone, Copy, PartialEq, Debug)]
     enum Holder {
@@ -4880,7 +4880,7 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     let (loaf, place, part) = (kind == Sort::Loaf, kind == Sort::Place, kind == Sort::Part);
     let own = whose == Whose::Askers;
     let takes = act > Act::Use;
-    // what stands before any title or debt: nobody is put out to die for less than somebody's life (#341), nobody loses its voice for a spare (#345)
+    // what stands before any title or debt: nobody is put out to die for less than somebody's life (#341), nobody loses its voice for a spare (#345 (1))
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds) && want;
     let dies = place && takes && last && !(for_owner && how != How::LeaveOver);
     let mute = part && takes && !(for_owner && (how == How::ByWrong || (how == How::GoodFaith && !last)));
@@ -9266,7 +9266,7 @@ pub(super) fn friends_and_things() -> Check {
             continue;
         }
         cases += 1;
-        // could the creditor have reached it while its debtor had it? (#345)
+        // could the creditor have reached it while its debtor had it? (#345 (2))
         let along = !givers_last || debt == 2;
         let now = may_have(&t);
         if now && !along {

@@ -23,7 +23,7 @@ and that nobody answer for what it had no part in (R31), and they answer most of
 | §1, §3, §6, §7 | when title passes in a sale on credit (C1) | what was handed over goes back if the price doesn't come, unless it was said to pass at once (#367). A later buyer that paid keeps what the owner let be seen as sold (#383) |
 | §3, §6, §11 | whether a gift got by a lie lets go (C8) | it doesn't: it was handed over for what the liar showed. "At once" doesn't excuse a lie (#367, #368) |
 | §3 | whether a gift has to be accepted (C9) | what costs its holder passes only if it is taken (#375) |
-| §3 | whether one may give away what one lives or argues by (C3) | a last loaf, yes (#345); the voice, no (#292, #375) |
+| §3 | whether one may give away what one lives or argues by (C3) | a last loaf, yes (#345 (2)); the voice, no (#292, #375) |
 | §3, §6 | whether a holder answers for a harm it didn't stop (C12) | whoever had a part, could tell and could avert it does (#155, #361) |
 | §3, §4 | who answers for an order, or for a partner (C5, C13) | everyone that chose the loss owes the whole (#180). A partner that didn't choose it had no part (#370) |
 | §4 | what passes when an agent goes beyond its orders | as much as others were shown that it might do (#358) |

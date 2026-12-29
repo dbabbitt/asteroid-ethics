@@ -52,8 +52,8 @@ Where the comment on a value has an "or", one name may hide two states, as "a gu
 
 | It owes | Because | Does it need a fault, or to have been able to tell? | Goes over to the next one? | Ends when | Asked by |
 |---|---|---|---|---|---|
-| *the thing back* | it is another's (#20) | no | yes, with the thing | it is back, or gone; the hand waits while somebody would die or fall silent by it (#341, #345) | things, deals |
-| *to make good* a loss | it did it, or stands for what did it (#115, #155, #188) | for its own act and its drone no; for a thing or by a silence yes (#290, #370) | no; at most on as far as a gift goes (#345) | it is paid; the debtor's last is left out (#326) | harms, neglect, who pays |
+| *the thing back* | it is another's (#20) | no | yes, with the thing | it is back, or gone; the hand waits while somebody would die or fall silent by it (#341, #345 (1)) | things, deals |
+| *to make good* a loss | it did it, or stands for what did it (#115, #155, #188) | for its own act and its drone no; for a thing or by a silence yes (#290, #370) | no; at most on as far as a gift goes (#345 (2)) | it is paid; the debtor's last is left out (#326) | harms, neglect, who pays |
 | *care* | it took it on (#155, #188) | no | only to one that takes it on and knows (#428) | that, or its own breach (#188, #432); robbed, it owes what it still can (#434) | no table; what comes of its breach is asked by that on neglect |
 | *a word* | it hands on what may harm, or somebody that needs something (#421, #428) | yes: what it could tell | no | it is said, and all of it (#429) | what comes of silence is asked by those on neglect and who pays |
 

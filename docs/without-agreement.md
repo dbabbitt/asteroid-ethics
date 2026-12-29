@@ -56,7 +56,7 @@ An agreement works by handing something over or by giving leave, not by a promis
 The first model left fifteen questions to agreement (C1–C15), and this section used to list those that strangers were left without. Later results answer ten, and for the other five there is something that holds in silence (#384, *adopted by Claude, to be reviewed*). *A word beforehand can still change them.*
 
 - **A gift got by a lie** goes back (C8, #367), but for a later buyer that paid and went by what the owner let be seen (#383). One its receiver never chose is the receiver's if it is of use, and not if it costs its holder something (C9, #375).
-- **A thing sold on credit** goes back if the price doesn't come, unless it was said to pass at once (C1, #367). A last loaf may be given away, and one's voice may not (C3, #345, #375). A promise passes nothing (C2, #356).
+- **A thing sold on credit** goes back if the price doesn't come, unless it was said to pass at once (C1, #367). A last loaf may be given away, and one's voice may not (C3, #345 (2), #375). A promise passes nothing (C2, #356).
 - **What a wrongdoer owes** may be collected by the victim, and by others with its leave (C10, #114).
 - **A thing long unused** isn't let go by that, but by a word, by laying it down, or when nobody is left whose it is (C7, #227, #340). A holder can name a time itself.
 

@@ -30,7 +30,7 @@ The rules are in [rules.md](rules.md), and the choices made by Claude and not ye
 **What it shows.**
 - *Three stand alone:* putting out one without leave (#341), putting out a guest (#157), and found food (#346). Either answer fits with all the rest, so these are choices more than results.
 - *Counting what one only may lose* (#248) and *killing over goods* (#164) pull five results along each, and permit most deaths of those in the wrong.
-- *Want as a title* (#237) ends nobody and serves somebody in each of its 34 cases. What it costs is in the last column: that a use rightly begun is safe (#194), that nobody takes what isn't surely its own (#223), and what a debtor's gift is (#345).
+- *Want as a title* (#237) ends nobody and serves somebody in each of its 34 cases. What it costs is in the last column: that a use rightly begun is safe (#194), that nobody takes what isn't surely its own (#223), and what a debtor's gift is (#345 (2)).
 - *A debtor's last kept from everybody* (#337) loses somebody in every case it changes. There one of two goes without whatever is done.
 
 **To add a rival,** add a line to `rivals` in `rust/justify/src/second/variants.rs`, run `AE_SHOW=1 ae justify second`, and put its row here. The check fails when this page and the program differ.
