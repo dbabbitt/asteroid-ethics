@@ -9438,3 +9438,56 @@ pub(super) fn through_several_hands() -> Check {
     counts(format!("{cases} longer {longer} {faults:?} {whose:?} {stolen_on_credit:?}"), "14751 longer 14706 [[384, 5212, 0, 0], [0, 0, 0, 0], [0, 0, 9714, 23345]] [42, 13095, 24, 1590] [3, 0, 3, 0]")?;
     Ok(cases)
 }
+
+/// Robbed of a drone (#422). Who answers for what a drone does answers because it keeps it (#155, #188), or because it isn't kept any more by its own act. Walked step by step: its guardian sends it, leaves it, or lends it out; a thief takes it, and may send it; it comes back. Then it does harm, as it was sent to or by itself.
+/// Who owes, by three readings: whoever is its guardian, always (#188, #419); whoever has it in hand; and whoever keeps it, or doesn't by an act of its own, with whoever sent it and every thief until it is back.
+/// Counted: that one owes that has the drone no more, by nothing it did, and didn't send it; that its guardian gets rid of what it owes by an act of its own; that nobody owes.
+pub(super) fn robbed_of_a_drone() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Ev { Sends, Leaves, Lends, Stolen, ThiefSends, Back }
+    use Ev::*;
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let (mut let_off, mut thief) = (0u32, 0u32);
+    for len in 0..=4u32 {
+        'next: for code in 0..6u32.pow(len) {
+            let h: Vec<Ev> = (0..len).map(|i| [Sends, Leaves, Lends, Stolen, ThiefSends, Back][(code / 6u32.pow(i) % 6) as usize]).collect();
+            // in whose hands it is: 0 its guardian's, 1 nobody's, 2 a borrower's, 3 a thief's; and by whose act it left its guardian's
+            let (mut hand, mut own_act, mut sent, mut thief_sent) = (0u8, false, false, false);
+            for e in &h {
+                match (e, hand) {
+                    (Sends, 0) if !sent => sent = true,
+                    (Leaves, 0) => (hand, own_act) = (1, true),
+                    (Lends, 0) => (hand, own_act) = (2, true),
+                    (Stolen, 0..=2) => hand = 3,
+                    (ThiefSends, 3) if !thief_sent => thief_sent = true,
+                    (Back, 2 | 3) => (hand, own_act) = (0, false),
+                    _ => continue 'next, // it can't be so
+                }
+            }
+            // by itself, or as one of those that sent it wanted
+            for by in 0..3u8 {
+                if (by == 1 && !sent) || (by == 2 && !thief_sent) {
+                    continue;
+                }
+                cases += 1;
+                let ordered = by == 1;
+                let keeps = hand == 0;
+                // robbed of what it had lent or left: it wasn't in its hands by its own act before, and a thief takes nobody in (#188)
+                let mended = ordered || keeps || (own_act && by != 2);
+                let thief_owes = hand == 3 || by == 2;
+                let guardian = has_to_pay(Part::Guardian, 2, false, 0); // #188: whether or not it could tell
+                let readings = [guardian, keeps, mended];
+                for (f, owes) in faults.iter_mut().zip(readings) {
+                    f[0] += u32::from(owes && !keeps && !own_act && !ordered);
+                    f[1] += u32::from(!owes && (ordered || (own_act && by != 2)));
+                    f[2] += u32::from(!owes && !thief_owes);
+                }
+                let_off += u32::from(guardian && !mended);
+                thief += u32::from(guardian && !mended && thief_owes);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?} let off {let_off}, of these a thief owes {thief}"), "119 [[20, 0, 0], [0, 54, 32], [0, 0, 0]] let off 26, of these a thief owes 26")?;
+    Ok(cases)
+}

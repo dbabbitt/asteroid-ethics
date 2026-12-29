@@ -25801,3 +25801,11 @@ theorem rid_only_by_one_that_knows (hands : List Bool) : still true hands = fals
     | false => simpa [still] using ih
 
 end AE.Hands
+
+namespace AE.RobbedWard
+
+/-- **Why a guardian answers, and when it doesn't.** Whoever has a part answers (#155): it keeps the drone, or doesn't any more by its own act, or sent it. One that was robbed keeps nothing and did nothing, so it has none. No exception is made for it. -/
+theorem robbed_owes_nothing (owes keeps own_act sent : Prop) (part_only : owes → keeps ∨ own_act ∨ sent) (robbed : ¬ keeps) (no_fault : ¬ own_act ∧ ¬ sent) : ¬ owes :=
+  fun o => (part_only o).elim robbed fun r => r.elim no_fault.1 no_fault.2
+
+end AE.RobbedWard
