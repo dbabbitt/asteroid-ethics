@@ -10484,3 +10484,21 @@ pub(super) fn thought_they_knew() -> Check {
     counts(format!("{cases} {faults:?}"), "108 [[12, 0, 24], [18, 0, 36], [20, 0, 36], [0, 0, 0], [0, 72, 0]]")?;
     Ok(cases)
 }
+
+/// A search that costs more than the thing (#446). A thing is taken and hidden. To its owner it is worth something, and to find it costs something by the cheapest way that would do; the owner takes that way, or one that costs one more. Whoever took it is found by it.
+/// Does it owe the search up to what the thing is worth; whatever was spent; what the cheapest way costs, however little the thing is worth; or nothing where the search costs more than the thing?
+/// Counted: that the owner is left with a cost that the taking made and that no way would have spared it, but to give the thing up; and that the taker pays for what the owner needn't have spent.
+pub(super) fn dearer_than_the_thing() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 4];
+    for (worth, cheapest, over) in (0..4 * 4 * 2u32).map(|c| (1 + c % 4, 1 + c / 4 % 4, c / 16)) {
+        cases += 1;
+        let spent = cheapest + over;
+        for (k, owes) in [spent.min(worth), spent, cheapest, if cheapest > worth { 0 } else { cheapest }].into_iter().enumerate() {
+            faults[k][0] += u32::from(owes < cheapest);
+            faults[k][1] += u32::from(owes + over > spent);
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "32 [[12, 6], [0, 16], [0, 0], [12, 0]]")?;
+    Ok(cases)
+}

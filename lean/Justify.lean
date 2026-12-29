@@ -26088,3 +26088,13 @@ theorem belief_changes_nothing (owes : Prop → Prop → Prop → Prop) (rule : 
   (rule reached b o).trans (rule reached b' o').symm
 
 end AE.ThoughtTheyKnew
+
+namespace AE.DearerThanTheThing
+
+/-- **A cap at the worth of the thing leaves its owner short** exactly where the search surely cost more than that. -/
+theorem a_cap_leaves_short (worth search : Nat) : min search worth < search ↔ worth < search := by omega
+
+/-- **What needn't have been spent isn't owed.** Whoever pays what the cheapest way would have cost pays no more than was spent, and the rest is by its owner's own choice. -/
+theorem the_rest_is_its_own (cheapest spent : Nat) (enough : cheapest ≤ spent) : cheapest + (spent - cheapest) = spent := by omega
+
+end AE.DearerThanTheThing

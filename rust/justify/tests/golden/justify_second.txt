@@ -307,6 +307,7 @@ results proved in Lean, written a second time and tested over small cases
   #431-#442 beside the older rules                 #443        holds in all 32 cases
   alike enough                                     #444        holds in all 9728 cases
   it thought they knew                             #445        holds in all 108 cases
+  a search that costs more than the thing          #446        holds in all 32 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
