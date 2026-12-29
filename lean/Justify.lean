@@ -25679,3 +25679,15 @@ theorem said_or_shown (knew : Bool → Bool → Bool → Bool → Bool) (looks_a
   · exact (looks_alike true heard true saw saw shown).trans (listened saw shown)
 
 end AE.NotAsking
+
+namespace AE.WhoseDeath
+
+/-- **Nothing to leave out, nothing owed.** A loss is what somebody would have had with the other's acts left out, over what it has (#115). If the other did nothing, or only what it had leave for, there is nothing to leave out, and the loss is nought. -/
+theorem nothing_left_out {H : Type} (without : H → H) (lives : H → Nat) (h : H) (nothing : without h = h) : lives (without h) - lives h = 0 := by
+  rw [nothing, Nat.sub_self]
+
+/-- **Who owes for the death**: whoever did something without leave, or left undone what it could have done, if that is what brought it; and nobody else. -/
+theorem owes_iff_act (owes act brought : Prop) (certain_loss : act → brought → owes) (lies_where_it_falls : ¬ act → ¬ owes) (no_surcharge : ¬ brought → ¬ owes) : owes ↔ act ∧ brought :=
+  ⟨fun o => ⟨Classical.byContradiction fun n => lies_where_it_falls n o, Classical.byContradiction fun n => no_surcharge n o⟩, fun ⟨a, b⟩ => certain_loss a b⟩
+
+end AE.WhoseDeath

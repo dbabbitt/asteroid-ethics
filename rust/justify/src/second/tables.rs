@@ -8883,3 +8883,62 @@ pub(super) fn not_asking() -> Check {
     counts(format!("{left:?} {fails:?} without {without:?} better {better:?}"), "[502] [256, 496, 448, 448] without [2, 8, 2, 2] better [[2, 0], [1, 0]]")?;
     Ok(cases)
 }
+
+/// Who owes for the host's death (#413)? The air wasn't enough for both. The one that used it was a guest whose leave still ran (0), one whose leave was over and that couldn't go (1), the same, and it had hidden that it would be stuck (2), one that could have gone and was careless (3), or knew it (4), a stowaway (5), one that a wave threw in (6), one made there (7);
+/// beside them somebody that hit the host in defending itself against another (8). The host would have lived without it, or would have died as soon anyway. As the older results are worded they clash; and by the letter of #411 the stroke of the hour at which a leave ends makes one that did nothing owe for a death.
+pub(super) fn whose_death() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for mended in [false, true] {
+        let mut clashes = std::collections::BTreeMap::new();
+        let [mut clashing, mut owe, mut letter] = [0u32; 3];
+        for (who, anyway) in (0..9u8).flat_map(|w| [false, true].map(|a| (w, a))) {
+            cases += 1;
+            let mut says: Vec<(u32, bool)> = vec![];
+            // something it did, or left undone though it could have done it, without leave
+            let act = matches!(who, 2..=5 | 8);
+            let without_leave = who != 0;
+            if anyway {
+                says.push((115, false)); // nothing is lost by it
+            } else {
+                if without_leave && (!mended || act) {
+                    says.push((115, true)); // what is another's was used, meant or not: all that came of it
+                }
+                if !mended && !matches!(who, 4 | 5 | 8) || mended && !act {
+                    says.push((157, false)); // by nobody's wrong: it lies where it falls
+                }
+                if who == 2 {
+                    says.push((358, true));
+                }
+                if who == 3 {
+                    says.push((290, true)); // it would have been told had it asked
+                }
+                if who == 8 {
+                    says.push((174, true));
+                }
+                if who == 7 {
+                    says.push((308, false)); // nobody has a part in being made
+                }
+            }
+            let one = act && !anyway;
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+            if mended && (says.is_empty() || says.iter().any(|s| s.1 != one)) {
+                return fail("one rule on a death", (who, anyway, says));
+            }
+            owe += u32::from(one);
+            letter += u32::from(!anyway && without_leave && !act);
+        }
+        found.push((clashes, clashing, owe, letter));
+    }
+    // the leave ends in some round, the air gives out in some round; it couldn't go. Does the verdict turn on which comes first, though it did the same in both? By the letter of #411
+    let mut stroke = 0u32;
+    for air_out in 1..6u32 {
+        let owes = |ends: u32| ends < air_out; // the letter of #411: from then on it uses what is another's without leave
+        for ends in 1..6u32 {
+            cases += 1;
+            stroke += u32::from(owes(ends) != owes(ends + 1));
+        }
+    }
+    counts(format!("{found:?} {stroke}"), "[({(115, 157): 5, (115, 308): 1, (290, 157): 1, (358, 157): 1}, 5, 5, 3), ({}, 0, 5, 3)] 4")?;
+    Ok(cases)
+}
