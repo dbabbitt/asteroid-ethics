@@ -10447,3 +10447,40 @@ pub(super) fn alike_enough() -> Check {
     counts(format!("{cases} {faults:?}"), "9728 [[768, 48], [728, 276], [1016, 0], [0, 0], [0, 1744]]")?;
     Ok(cases)
 }
+
+/// Several that come, and a keeper that thought they knew (#445). A keeper sees a danger and says nothing, tells the first of two that come, or puts up a sign that both can see. It believes that both know, or doesn't. Each of the two saw the danger by itself, would have been told had it asked, or couldn't tell. Does the keeper owe the one that is harmed?
+/// Not once it has told anybody; not if it believed that they knew; not if any of them knew; or by what this one itself saw or was told (#440), whatever the keeper believed and whatever the other knew; or always.
+/// Counted: that one bears a danger that it neither saw nor was told of, though its keeper saw it and could have said so; that a keeper pays one that saw it; and that what one gets turns on what somebody else was told or thought.
+pub(super) fn thought_they_knew() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Told { Nobody, TheFirst, ASign }
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 5];
+    let owes = |told: Told, believed: bool, knew: [Knew; 2], who: usize| -> [bool; 5] {
+        let saw = |i: usize| knew[i] == Knew::Saw || told == Told::ASign || told == Told::TheFirst && i == 0;
+        [told == Told::Nobody && knew[who] != Knew::Saw, !believed && !saw(who), !saw(0) && !saw(1), !saw(who), true]
+    };
+    for (told, believed, a, b) in [Told::Nobody, Told::TheFirst, Told::ASign].into_iter().flat_map(|t| (0..18u32).map(move |c| (t, c % 2 == 1, Knew::ALL[(c / 2 % 3) as usize], Knew::ALL[(c / 6) as usize]))) {
+        for who in 0..2 {
+            cases += 1;
+            let knew = [a, b];
+            // what reached this one
+            let reached = |t: Told| match t { Told::ASign => true, Told::TheFirst => who == 0, Told::Nobody => false };
+            let aware = knew[who] == Knew::Saw || reached(told);
+            let now = owes(told, believed, knew, who);
+            for k in 0..5 {
+                faults[k][0] += u32::from(!now[k] && !aware);
+                faults[k][1] += u32::from(now[k] && aware);
+                let turns = (0..18u32).any(|c| {
+                    let t = [Told::Nobody, Told::TheFirst, Told::ASign][(c / 6) as usize];
+                    let mut other = knew;
+                    other[1 - who] = Knew::ALL[(c / 2 % 3) as usize];
+                    reached(t) == reached(told) && owes(t, c % 2 == 1, other, who)[k] != now[k]
+                });
+                faults[k][2] += u32::from(turns);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "108 [[12, 0, 24], [18, 0, 36], [20, 0, 36], [0, 0, 0], [0, 72, 0]]")?;
+    Ok(cases)
+}

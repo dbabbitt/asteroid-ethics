@@ -26080,3 +26080,11 @@ theorem less_may_be_able : ∃ (can : (Bool → Prop) → Prop) (one other : Boo
   ⟨fun has => ¬ has true, fun _ => True, fun _ => False, fun _ h => h.elim, fun n => n trivial, fun h => h⟩
 
 end AE.AlikeEnough
+
+namespace AE.ThoughtTheyKnew
+
+/-- **What a keeper thought tells nobody anything.** If one is answered for unless the danger reached it, then what its keeper believed, and what others knew, changes nothing. -/
+theorem belief_changes_nothing (owes : Prop → Prop → Prop → Prop) (rule : ∀ reached believed other_knew, owes reached believed other_knew ↔ ¬ reached) (reached b b' o o' : Prop) : owes reached b o ↔ owes reached b' o' :=
+  (rule reached b o).trans (rule reached b' o').symm
+
+end AE.ThoughtTheyKnew
