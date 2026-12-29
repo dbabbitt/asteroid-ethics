@@ -16,6 +16,35 @@ A test (`every_fact_is_asked_or_excused`) checks that every value below is one t
 | `Victim` | `NoPart`, `KnewAndCame`, `LetItGrow`, `LeftUnguarded`, `CouldGiveIn` | —; *volenti non fit injuria*; failure to mitigate; contributory fault; — | to have known of a danger isn't yet to have agreed to it (*sciens non est volens*). **`KnewAndCame` doesn't tell these two apart** |
 | `HeldBy` | `Nobody`, `Kept`, `Neglected` | custody; breach of a duty of care | to have a thing, and to have been careless with it |
 | `Gone` | `HasIt`, `Died`, `LeftIt`, `HandedOver`, `LentIt`, `Robbed`, `TakenOnADoubt` | possession; abandonment; transfer; bailment; conversion; seizure | how one comes to be without a thing, by whose act, and whether for good |
+| `On` | `Robot`, `Drone`, `Thing` | (ours, #188) | what is acted on |
+| `Why` | `Danger`, `AtOnesThing`, `ForItsSake` | defence; recovery of property; necessity, or acting for another without its order (*negotiorum gestio*) | on which ground anything is done to it |
+| `Is` | `Surely`, `DoubtByWrong`, `Doubt`, `SurelyNot` | standard and burden of proof | how sure it is, and who has to bear that it isn't |
+| `Doing` | `OwnWrong`, `NoWrong`, `WithoutLeave` | trespasser; licensee or invitee; one that is there by necessity or accident | whose doing it is that it is there |
+| `Worse` | `No`, `Perhaps`, `Surely` | the baseline of a harm | worse off *than what:* than without the act that brought it there (#237) |
+| `Force` | `Hold`, `ForGood`, `Harm`, `Kill` | detention; lasting detention; harm; deadly force | what is done, by what it takes for good |
+| `Wanted` | `ItsOwn`, `SharedWell`, `ThirdsRoom`, `ThirdsBread`, `TheOthers` | (ours, #249) | whose the thing is that two want |
+| `First` | `Itself`, `TheOther`, `NotSure` | *prior tempore, potior iure* | who came first |
+| `GivenTo` | `Nobody`, `Itself`, `TheOther` | licence | whom the owner let have it |
+| `Whose` | `Nobodys`, `Holders`, `Askers`, `Thirds`, `Untold` | title; *res nullius* | who owns it, whoever has it |
+| `How` | `NotInHand`, `InOwnRight`, `ByWrong`, `GoodFaith`, `LeaveOver`, `Gift` | possession: of right, wrongful, in good faith, holding over, by gift | who has it, whoever owns it |
+| `Sort` | `Loaf`, `Place`, `Part` | consumables; land; (ours, #292) | what is gone by its use, and what one can't do without |
+| `Act` | `Use`, `Have`, `KeepForOwner` | use; recovery; keeping for the owner | what is asked for |
+| `Debt` | `Nothing`, `ForAWrong`, `InWantByIt` | debt for a wrong | whether its victim is in want by that very wrong (#337) |
+| `Came` | `OwnAct`, `ByForce`, `ByLeave`, `ByNobody`, `Brought` | as `Doing` | the same as `Doing`, told by how and not by whose fault |
+| `Clear` | `Surely`, `Perhaps`, `Not` | standard of proof | how sure a danger or a breach is |
+
+## One value for two things
+
+Where the comment on a value has an "or", one name may hide two states, as "a guardian or a keeper" did (#414, #415). Each was asked: *does any result treat the two unlike?*
+
+| Value | The two | Unlike? |
+|---|---|---|
+| `Is::DoubtByWrong` | its own wrong made the doubt; it pauses in an attack | no: it had attacked, so its own wrong made that doubt too (#169) |
+| `How::InOwnRight` | it is its own; it is on old land in good faith | no: that is title, as far as anybody can tell (#223) |
+| `First::NotSure` | nobody knows who was first; they began together | no: neither can say that it was first (#231). But *one that itself made it unknown* is a third state, and is `First::TheOther`: a doubt is borne by whoever made it by a wrong (#156) |
+| `Doing::NoWrong` | the owner's leave; the owner's act | no, while it is there. After its leave is over a guest that could have gone and knew it is `OwnWrong` (#411); whoever was brought or made there had no such time (#308) |
+| `Force::Hold` | to hold, to put out, to put aside | yes, and that is told by `told_to_go`: to be put out may kill (#341) |
+| `Victim::KnewAndCame` | it knew of the danger; it agreed to it | **yes, and nothing tells them apart yet** |
 
 Words that aren't types yet, and that made for corrections:
 

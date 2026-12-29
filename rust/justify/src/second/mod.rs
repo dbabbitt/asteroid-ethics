@@ -376,7 +376,7 @@ mod tests {
     /// a priority won't do, and a distinction is missing (../../../../docs/patterns.md). A rule here is one sentence: what a result says, yes or no.
     #[test]
     fn of_two_rules_one_always_wins() {
-        use super::tables::*;
+        use super::{tables::*, terms::*};
         type Said = Vec<(Vec<(u32, bool)>, bool)>;
         fn tell(all: Said) -> (usize, usize, Vec<(u32, bool)>) {
             let mut won: std::collections::BTreeMap<(u32, u32), [u32; 2]> = Default::default(); // whoever says yes, whoever says no
@@ -401,14 +401,14 @@ mod tests {
         let sizes = [5, 6, 3, 3, 3, 2, 2, 2, 2, 2];
         let things: Said = (0..sizes.iter().product())
             .map(|code| digits(code, &sizes))
-            .map(|c| Thing { whose: c[0], how: c[1], kind: c[2], act: c[3], debt: c[4], last: c[5] == 1, givers_last: c[6] == 1, want: c[7] == 1, spoils: c[8] == 1, busy: c[9] == 1 })
+            .map(|c| Thing { whose: pick(c[0]), how: pick(c[1]), kind: pick(c[2]), act: pick(c[3]), debt: pick(c[4]), last: c[5] == 1, givers_last: c[6] == 1, want: c[7] == 1, spoils: c[8] == 1, busy: c[9] == 1 })
             .filter(thing_fits)
             .map(|t| (thing_table(&t, false), may_have(&t)))
             .collect();
         let sizes = [3, 2, 3, 4, 3, 3, 2, 2, 3, 2, 2, 2, 2, 4];
         let conduct: Said = (0..sizes.iter().product())
             .map(|code| digits(code, &sizes))
-            .map(|c| Facts { on: c[0], guards: c[1] == 1, why: c[2], is: c[3], doing: c[4], stake: [0, 2, 3][c[5] as usize], may_die: c[6] == 1, dies: c[7] == 1, worse: c[8], told_to_go: c[9] == 1, barred: c[10] == 1, milder: c[11] == 1, clear: c[12] == 1, force: c[13] })
+            .map(|c| Facts { on: pick(c[0]), guards: c[1] == 1, why: pick(c[2]), is: pick(c[3]), doing: pick(c[4]), stake: [0, 2, 3][c[5] as usize], may_die: c[6] == 1, dies: c[7] == 1, worse: pick(c[8]), told_to_go: c[9] == 1, barred: c[10] == 1, milder: c[11] == 1, clear: c[12] == 1, force: pick(c[13]) })
             .filter(fits)
             .map(|f| (table(&f, false), one_rule(&f)))
             .collect();

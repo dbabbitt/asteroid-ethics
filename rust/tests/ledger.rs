@@ -789,7 +789,7 @@ fn every_fact_is_asked_or_excused() {
         .filter_map(|l| l.strip_prefix("pub(super) enum "))
         .map(|l| (l.split(' ').next().unwrap().to_string(), l.split(['{', '}']).nth(1).unwrap().split(',').map(|v| v.trim().to_string()).collect()))
         .collect();
-    let on_page: Vec<(String, Vec<String>)> = page.lines().filter(|l| l.starts_with("| `")).map(cells).map(|c| (ticked(&c[0])[0].clone(), ticked(&c[1]))).collect();
+    let on_page: Vec<(String, Vec<String>)> = page.split("## The words").nth(1).unwrap().split("\n## ").next().unwrap().lines().filter(|l| l.starts_with("| `")).map(cells).map(|c| (ticked(&c[0])[0].clone(), ticked(&c[1]))).collect();
     assert!(in_program.len() >= 6);
     assert_eq!(in_program.iter().collect::<std::collections::BTreeSet<_>>(), on_page.iter().collect::<std::collections::BTreeSet<_>>(), "words in terms.rs and in docs/terms.md");
     // the inputs of each table: of the function, or of the one struct that it takes

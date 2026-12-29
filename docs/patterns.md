@@ -43,7 +43,7 @@ A review of 29 December 2026, after #430. 80 results have corrected older ones, 
 **Which rule comes first (B).** Most clashes were of the kind "it passes", with no word on what goes before it (#368). Would an order of the rules have done, or were distinctions missing? That can be asked: *where two rules clash, is it always the same one that is kept to?* If now the one wins and now the other, no order helps. In the tables on things and on conduct 18 pairs clash as written, **and in each the same one always wins; and all of them fit into one order** (`of_two_rules_one_always_wins`, a test). So for these two an order was all that was missing, and it could be written down once in place of every "unless".
 *Asked by numbers and not by sentences it came out wrong:* six results stood in a circle. #345 says three things under one number, and one of them comes before what another comes after. **One number, one sentence** would have kept that apart.
 
-**Several values under one number (C).** Six of our codes had an "or" in their comment: "a guardian *or* a keeper", "in its own right, *or* in good faith on old land", "not sure, *or* together", "a doubt that its own wrong made, *or* a pause", "the owner's act *or* leave", "hold, put out *or* put aside". The first of them hid #414 and #415. The other five are to be doubted.
+**Several values under one number (C).** Six of our codes had an "or" in their comment: "a guardian *or* a keeper", "in its own right, *or* in good faith on old land", "not sure, *or* together", "a doubt that its own wrong made, *or* a pause", "the owner's act *or* leave", "hold, put out *or* put aside". The first of them hid #414 and #415. The other five were gone through ([terms.md](terms.md#one-value-for-two-things)): no result treats the two unlike, but for one that a second input tells.
 
 **A verdict that says more than yes or no (C).** Nine tables answer with a `bool`. "Owes" as a `bool` hid that a guest owes for its stay and not for the death (#413), and that a debtor's friend owes for the wait and not for the thing (#417). It should say *what* is owed: to give back, to make good, to care for, or nothing.
 
@@ -70,15 +70,15 @@ And one name tells of a distinction **that we haven't got yet**: *sciens non est
 
 | Suggestion | Against | State |
 |---|---|---|
-| shared words as types, no numbers for them, no `_ =>` over them | A | done for who owes; the tables on conduct, things and rivals still have numbers |
+| shared words as types, no numbers for them, no `_ =>` over them | A | done for all nine tables; how much is at stake stays a number, since it is compared as an amount |
 | every fact is asked or excused in every table | A | done, with a test |
 | coverage of a table by its comparisons | B | done as a script; the 22 aren't gone through |
 | the order of the rules is written down once, as data, and the "unless" in each follows from it | B | the test says that there is one for things and for conduct; to be written down, and tried on the other tables |
 | a result that says several things says them as numbered sentences | B, C | to do for new results; for #345 first |
-| values with an "or" in their comment are split, or excused | C | to do: five are left |
+| values with an "or" in their comment are split, or excused | C | done |
 | "owes" says what for | C | to do |
 | one driver for courses of events, and one check that a state has one verdict | D, C | to do |
 | before a new word, look up its name, and what that name tells apart | C | from now on |
 | a fault is told without the rule that is tested | F | already in [tests.md](tests.md#before-adding-a-check) |
 
-*In this order,* because the types make the rest cheaper: the next is to do for conduct, things and rivals what was done for who owes.
+*How the numbers went:* each input got its type, and the compiler named every number that was left, 814 of them. No verdict and no count changed.

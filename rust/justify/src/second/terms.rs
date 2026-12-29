@@ -56,3 +56,100 @@ pub(super) enum Gone { HasIt, Died, LeftIt, HandedOver, LentIt, Robbed, TakenOnA
 impl Gone {
     pub(super) const ALL: [Gone; 7] = [Gone::HasIt, Gone::Died, Gone::LeftIt, Gone::HandedOver, Gone::LentIt, Gone::Robbed, Gone::TakenOnADoubt];
 }
+
+/// A word whose values can be gone through by their place in the list, for the checks that go through all cases.
+pub(super) trait Word: Copy + 'static {
+    const EACH: &'static [Self];
+}
+
+/// The value in that place.
+pub(super) fn pick<T: Word>(place: impl TryInto<usize>) -> T {
+    T::EACH[place.try_into().ok().expect("a place in the list")]
+}
+
+macro_rules! words {
+    ($($name:ident { $($value:ident),+ })+) => { $(impl Word for $name { const EACH: &'static [Self] = &[$($name::$value),+]; })+ };
+}
+
+words! {
+    On { Robot, Drone, Thing }
+    Why { Danger, AtOnesThing, ForItsSake }
+    Is { Surely, DoubtByWrong, Doubt, SurelyNot }
+    Doing { OwnWrong, NoWrong, WithoutLeave }
+    Worse { No, Perhaps, Surely }
+    Force { Hold, ForGood, Harm, Kill }
+    Wanted { ItsOwn, SharedWell, ThirdsRoom, ThirdsBread, TheOthers }
+    First { Itself, TheOther, NotSure }
+    GivenTo { Nobody, Itself, TheOther }
+    Whose { Nobodys, Holders, Askers, Thirds, Untold }
+    How { NotInHand, InOwnRight, ByWrong, GoodFaith, LeaveOver, Gift }
+    Sort { Loaf, Place, Part }
+    Act { Use, Have, KeepForOwner }
+    Debt { Nothing, ForAWrong, InWantByIt }
+    Came { OwnAct, ByForce, ByLeave, ByNobody, Brought }
+    Clear { Surely, Perhaps, Not }
+}
+
+/// What is acted on (conduct).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum On { Robot, Drone, Thing }
+
+/// Why anything is done to it: it is a danger; it is at a thing of whoever acts (a thing: it is to be used); for its own sake.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Why { Danger, AtOnesThing, ForItsSake }
+
+/// Is that so? A pause is a doubt that its own wrong made: it had attacked (#169).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Is { Surely, DoubtByWrong, Doubt, SurelyNot }
+
+/// Whose doing it is. At a thing `NoWrong` is the owner's act or its leave, and `WithoutLeave` neither that nor a wrong of its own, a wave say (#288). A danger that is `WithoutLeave` is one where that is open.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Doing { OwnWrong, NoWrong, WithoutLeave }
+
+/// Would it be left worse than without the act that brought it there?
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Worse { No, Perhaps, Surely }
+
+/// What is done to it. `Hold` is to hold, put out or put aside, and of a thing to use it without spoiling it; `ForGood` is to hold it for good, and of a thing to use it up.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Force { Hold, ForGood, Harm, Kill }
+
+/// What two want at once (#249).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Wanted { ItsOwn, SharedWell, ThirdsRoom, ThirdsBread, TheOthers }
+
+/// Who surely was first. `NotSure` is both that nobody knows and that they began together: neither can say it was first (#231).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum First { Itself, TheOther, NotSure }
+
+/// To whom the third one gave it.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum GivenTo { Nobody, Itself, TheOther }
+
+/// Whose a thing is, seen from its holder and whoever asks for it.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Whose { Nobodys, Holders, Askers, Thirds, Untold }
+
+/// How its holder has it. `InOwnRight` takes in good faith on old land, which is title as far as anybody can tell (#223).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum How { NotInHand, InOwnRight, ByWrong, GoodFaith, LeaveOver, Gift }
+
+/// What sort of thing: what is used up; a place; a part that its holder argues with.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Sort { Loaf, Place, Part }
+
+/// What whoever asks would do with it.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Act { Use, Have, KeepForOwner }
+
+/// What the holder, or who gave it to the holder, owes whoever asks.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Debt { Nothing, ForAWrong, InWantByIt }
+
+/// How somebody came to be in another's room (#247).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Came { OwnAct, ByForce, ByLeave, ByNobody, Brought }
+
+/// How clear it is that there is a danger, or that a guardian failed its drone (#190).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Clear { Surely, Perhaps, Not }

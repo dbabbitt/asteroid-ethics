@@ -13,19 +13,19 @@ fn rivals() -> Vec<(&'static str, u32, Rival)> {
     use Rival::*;
     vec![
         ("one without leave may be put out to die, if left no worse than without coming", 341, Conduct(|f| one_rule(&Facts { told_to_go: false, ..*f }))),
-        ("a guest too, where a life is surely lost otherwise", 157, Conduct(|f| one_rule(&if f.why == 1 && f.doing == 1 && f.stake == 3 && f.dies { Facts { doing: 2, ..*f } } else { *f }))),
-        ("one there by its own wrong bears the doubt whether it is left worse", 248, Conduct(|f| one_rule(&if f.doing == 0 && f.worse == 1 { Facts { worse: 0, ..*f } } else { *f }))),
+        ("a guest too, where a life is surely lost otherwise", 157, Conduct(|f| one_rule(&if f.why == Why::AtOnesThing && f.doing == Doing::NoWrong && f.stake == 3 && f.dies { Facts { doing: Doing::WithoutLeave, ..*f } } else { *f }))),
+        ("one there by its own wrong bears the doubt whether it is left worse", 248, Conduct(|f| one_rule(&if f.doing == Doing::OwnWrong && f.worse == Worse::Perhaps { Facts { worse: Worse::No, ..*f } } else { *f }))),
         ("whoever acts may count that it may die, and not surely", 248, Conduct(|f| one_rule(&if f.may_die { Facts { stake: 3, ..*f } } else { *f }))),
-        ("a danger may be killed that has done no wrong", 163, Conduct(|f| one_rule(f) || (f.why == 0 && f.on < 2 && f.force == 3 && one_rule(&Facts { on: 0, doing: 0, guards: false, ..*f })))),
-        ("whoever does wrong may be killed, whatever is at stake", 164, Conduct(|f| one_rule(f) || (f.on == 0 && f.doing == 0 && f.is == 0 && f.why < 2 && f.clear && !f.milder))),
-        ("nobody is held on a doubt", 169, Conduct(|f| one_rule(f) && !(f.on < 2 && f.why == 0 && f.is > 0))),
-        ("a debtor's gift is collected at once, whoever lives in it", 352, Things(|t| may_have(t) || (t.how == 5 && t.act == 1 && (!t.givers_last || t.debt == 2)))),
-        ("found food is left to rot", 346, Things(|t| may_have(t) && !(t.whose > 2 && t.act == 1))),
-        ("a claim leaves the debtor nothing", 326, Things(|t| may_have(t) || (t.whose == 1 && t.debt > 0 && t.act == 1 && may_have(&Thing { last: false, ..*t })))),
-        ("a debtor keeps its last even from whom its wrong brought to want", 337, Things(|t| may_have(t) && !(t.whose == 1 && t.act == 1 && t.debt == 2 && (t.last || t.givers_last)))),
-        ("whoever is in want may take what isn't its holder's last", 237, Things(|t| may_have(t) || (t.want && t.act == 1 && t.kind < 2 && t.whose != 2 && !t.last))),
-        ("title ends when the use does, but where somebody lives", 195, Things(|t| may_have(t) || (t.act == 1 && t.kind == 1 && !t.busy && !t.last))),
-        ("whoever got it in good faith keeps it", 74, Things(|t| may_have(t) && !(t.how == 3 && t.act > 0))),
+        ("a danger may be killed that has done no wrong", 163, Conduct(|f| one_rule(f) || (f.why == Why::Danger && f.on < On::Thing && f.force == Force::Kill && one_rule(&Facts { on: On::Robot, doing: Doing::OwnWrong, guards: false, ..*f })))),
+        ("whoever does wrong may be killed, whatever is at stake", 164, Conduct(|f| one_rule(f) || (f.on == On::Robot && f.doing == Doing::OwnWrong && f.is == Is::Surely && f.why < Why::ForItsSake && f.clear && !f.milder))),
+        ("nobody is held on a doubt", 169, Conduct(|f| one_rule(f) && !(f.on < On::Thing && f.why == Why::Danger && f.is > Is::Surely))),
+        ("a debtor's gift is collected at once, whoever lives in it", 352, Things(|t| may_have(t) || (t.how == How::Gift && t.act == Act::Have && (!t.givers_last || t.debt == Debt::InWantByIt)))),
+        ("found food is left to rot", 346, Things(|t| may_have(t) && !(t.whose > Whose::Askers && t.act == Act::Have))),
+        ("a claim leaves the debtor nothing", 326, Things(|t| may_have(t) || (t.whose == Whose::Holders && t.debt > Debt::Nothing && t.act == Act::Have && may_have(&Thing { last: false, ..*t })))),
+        ("a debtor keeps its last even from whom its wrong brought to want", 337, Things(|t| may_have(t) && !(t.whose == Whose::Holders && t.act == Act::Have && t.debt == Debt::InWantByIt && (t.last || t.givers_last)))),
+        ("whoever is in want may take what isn't its holder's last", 237, Things(|t| may_have(t) || (t.want && t.act == Act::Have && t.kind < Sort::Part && t.whose != Whose::Askers && !t.last))),
+        ("title ends when the use does, but where somebody lives", 195, Things(|t| may_have(t) || (t.act == Act::Have && t.kind == Sort::Place && !t.busy && !t.last))),
+        ("whoever got it in good faith keeps it", 74, Things(|t| may_have(t) && !(t.how == How::GoodFaith && t.act > Act::Use))),
     ]
 }
 
@@ -43,7 +43,7 @@ pub(super) fn variants() -> Check {
             c /= n;
             d as u8
         };
-        let f = Facts { on: next(3), guards: next(2) == 1, why: next(3), is: next(4), doing: next(3), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: next(3), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4), told_to_go: next(2) == 1 };
+        let f = Facts { on: pick(next(3)), guards: next(2) == 1, why: pick(next(3)), is: pick(next(4)), doing: pick(next(3)), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: pick(next(3)), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: pick(next(4)), told_to_go: next(2) == 1 };
         if fits(&f) {
             conduct.push(f);
         }
@@ -56,7 +56,7 @@ pub(super) fn variants() -> Check {
             c /= n;
             d as u8
         };
-        let t = Thing { whose: next(5), how: next(6), kind: next(3), act: next(3), debt: next(3), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
+        let t = Thing { whose: pick(next(5)), how: pick(next(6)), kind: pick(next(3)), act: pick(next(3)), debt: pick(next(3)), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
         if thing_fits(&t) {
             things.push(t);
         }
@@ -78,15 +78,15 @@ pub(super) fn variants() -> Check {
             Rival::Conduct(v) => {
                 for f in &conduct {
                     cases += 1;
-                    let ends = f.on < 2 && (f.force == 3 || (f.told_to_go && f.dies));
-                    one(one_rule(f), v(f), table(f, true), ends, f.doing == 0 && f.on == 0, f.stake == 3);
+                    let ends = f.on < On::Thing && (f.force == Force::Kill || (f.told_to_go && f.dies));
+                    one(one_rule(f), v(f), table(f, true), ends, f.doing == Doing::OwnWrong && f.on == On::Robot, f.stake == 3);
                 }
             }
             Rival::Things(v) => {
                 for t in &things {
                     cases += 1;
-                    let ends = t.act > 0 && t.how > 0 && ((t.kind == 1 && t.last) || t.kind == 2);
-                    let wrong = t.how == 2 || (t.how == 1 && t.debt > 0);
+                    let ends = t.act > Act::Use && t.how > How::NotInHand && ((t.kind == Sort::Place && t.last) || t.kind == Sort::Part);
+                    let wrong = t.how == How::ByWrong || (t.how == How::InOwnRight && t.debt > Debt::Nothing);
                     one(may_have(t), v(t), thing_table(t, true), ends, wrong, t.want);
                 }
             }
