@@ -120,6 +120,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #391 | #395 | kept up |
 | #391 | #438 | not named there |
 | #391 | #449 | not named there |
+| #391 | #452 | not named there |
 | #392 | #393, #394 | kept up |
 | #393 | #394, #395 | kept up |
 | #393 | #425 | kept up |
@@ -163,3 +164,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #448 | #449 | not named there |
 | #448 | #450 | in both papers now |
 | #449 | #450 | in both papers now |
+| #449 | #452 | not named there |
+| #450 | #452 | mended in both papers |

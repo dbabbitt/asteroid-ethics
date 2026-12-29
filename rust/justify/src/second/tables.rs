@@ -10663,3 +10663,67 @@ pub(super) fn who_has_to_agree() -> Check {
     counts(format!("{found:?} {every:?}"), "[[32, 32, 1], [32, 16, 2], [16, 16, 2], [8, 1, 5]] [8, 1]")?;
     Ok(cases)
 }
+
+/// Whatever happens (#452). The 4096 rules of #450 once more, with one thing, and two robots or three; but now anybody's want may come or go at any time, by nobody's doing or its own.
+/// Asked: does the rule still come to rest, so that no lawful moves against somebody stand on a loop (`goes_round`)?
+/// Counted: the rules that come to rest with wants that stay, and with wants that change; of those that give like wants like verdicts (P2), how many come to rest so, how many let whoever began finish (P3), and how many do both; how many come to rest so without P2 and without P3; and which rules are left by P1, P2 and P4 with either.
+/// With three robots only the rules that keep P2 are gone through.
+pub(super) fn whatever_happens() -> Check {
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+    struct At { claim: usize, first: bool, there: usize, want: Vec<bool> }
+    let mut cases = 0u64;
+    let mut resting = [0u32; 2];
+    let mut alike = [0u32; 3];
+    let mut otherwise = 0u32;
+    let mut left: [Vec<u32>; 2] = Default::default(); // whom one may take from, by who is in want: 0 nobody, 2 whoever can spare it, if one is in want
+    let mut with_three = [0u32; 2];
+    for rule in 0..1u32 << 12 {
+        let may_take = |first: bool, has: bool, takes: bool| rule >> (usize::from(first) * 4 + usize::from(has) * 2 + usize::from(takes)) & 1 == 1;
+        let may_retake = |has: bool, back: bool| rule >> (8 + usize::from(has) * 2 + usize::from(back)) & 1 == 1;
+        let both = [false, true];
+        let p1 = both.iter().all(|&i| both.iter().all(|&f| !may_take(f, true, i)) && may_retake(i, true));
+        let p2 = both.iter().all(|&h| both.iter().all(|&i| may_take(false, h, i) == may_take(true, h, i)));
+        let p3 = rule & 0xff == 0;
+        let p4 = rule >> 8 == 0xf;
+        let mut goes = |n: usize, change: bool| {
+            let start = (0..1usize << n).map(|w| At { claim: 0, first: true, there: 0, want: (0..n).map(|i| w >> i & 1 == 1).collect() }).collect();
+            let next = |s: &At| {
+                let mut to: Vec<(At, bool, bool)> = (0..n).filter(|&i| i != s.there).map(|i| {
+                    let may = if i == s.claim { may_retake(s.want[s.there], s.want[i]) } else { may_take(s.first, s.want[s.claim], s.want[i]) };
+                    let (claim, first) = if may && i != s.claim { (i, false) } else { (s.claim, s.first) };
+                    (At { claim, first, there: i, want: s.want.clone() }, may, true)
+                }).collect();
+                if change {
+                    to.extend((0..n).map(|i| {
+                        let mut other = s.clone();
+                        other.want[i] = !other.want[i];
+                        (other, true, false)
+                    }));
+                }
+                to
+            };
+            let went = goes_round(start, |s| s.clone(), next);
+            cases += went[0] as u64;
+            went[1] == 0
+        };
+        let (stay, change) = (goes(2, false), goes(2, true));
+        resting[0] += u32::from(stay);
+        resting[1] += u32::from(change);
+        if p2 {
+            alike[0] += u32::from(change);
+            alike[1] += u32::from(p3);
+            alike[2] += u32::from(change && p3);
+            with_three[0] += u32::from(goes(3, false));
+            with_three[1] += u32::from(goes(3, true));
+        } else {
+            otherwise += u32::from(change && !p3);
+        }
+        if p1 && p2 && p4 {
+            for (l, rests) in left.iter_mut().zip([stay, change]) {
+                l.extend(rests.then_some(rule & 0xf));
+            }
+        }
+    }
+    counts(format!("{resting:?} {alike:?} {otherwise} {left:?} {with_three:?}"), "[1872, 496] [16, 16, 16] 480 [[0, 2], [0]] [48, 16]")?;
+    Ok(cases)
+}

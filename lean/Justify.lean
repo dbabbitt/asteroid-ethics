@@ -26166,3 +26166,18 @@ theorem absent_stay_in {R : Type} (may wanted here : R → Prop) (agreed : ∀ r
   Classical.byContradiction fun n => absent (agreed r m n)
 
 end AE.WhoHasToAgree
+
+namespace AE.WhateverHappens
+
+/-- **To come to rest whatever happens is to let everybody finish.** `takes a b`: one whose want is `b` may take the thing from one that has it rightly and whose want is `a`; so like wants have like verdicts (P2). Wants may change between one taking and the next. Then nobody can be put out and lawfully take its place back, over and over, exactly if nobody may be put out at all, which is P3. -/
+theorem rests_iff_finishes {R W : Type} (takes : W → W → Prop) (x y : R) (two : x ≠ y) : (∀ now later : R → W, ¬ (takes (now x) (now y) ∧ takes (later y) (later x))) ↔ ∀ a b, ¬ takes a b := by
+  classical
+  refine ⟨fun h a b t => h (fun r => if r = x then a else b) (fun r => if r = y then a else b) ⟨?_, ?_⟩, fun h _ _ t => h _ _ t.1⟩
+  · simpa [two.symm] using t
+  · simpa [two] using t
+
+/-- **Need rests as long as want does.** If a thing goes only from one that can spare it to one in want, then while nobody's want changes whoever was put out may not take it back. -/
+theorem need_rests_with_want {R : Type} (want : R → Prop) (takes : R → R → Prop) (need : ∀ a b, takes a b → ¬ want a ∧ want b) (x y : R) (t : takes x y) : ¬ takes y x :=
+  fun back => (need y x back).1 (need x y t).2
+
+end AE.WhateverHappens
