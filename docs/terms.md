@@ -65,7 +65,7 @@ Words that aren't types yet, and that made for corrections:
 |---|---|---|
 | "has a part in a harm" (#297) | the NESS test: a *necessary element of a sufficient set* (Wright; from Hart and Honoré) | of many that each were enough, none is a condition without which not. #297 found that by itself |
 | "harm" (#300, #413, #426) | *damnum absque injuria:* a loss, and no wrong | to be worse off isn't to have been wronged |
-| "another's wrong came in between" (#370) | *novus actus interveniens* | whose act the harm is |
+| "another's wrong came in between" (#370 (3)) | *novus actus interveniens* | whose act the harm is |
 | "may", "owes", "leave", "can't" | Hohfeld: privilege, claim and duty, power and liability, immunity | that one may do a thing says nothing of whether others may stop it (#342, #416) |
 | "owes" (#413, #417) | the head of a claim: giving back, making good, care | *for what,* and not only whether |
 

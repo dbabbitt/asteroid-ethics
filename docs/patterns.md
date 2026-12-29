@@ -90,7 +90,7 @@ Where two sentences clash as written, one of them has to give way. *If it is alw
 | every fact is asked or excused in every table | A | done, with a test |
 | coverage of a table by its comparisons | B | done as a script; the 22 were gone through ([tests.md](tests.md#never-reached)). Two of them hid a fault: #436 and #437 |
 | the order of the rules is written down once, as data, and the "unless" in each follows from it | B | done as `Order` in the program, for seven tables; what it found is [below](#one-order) |
-| a result that says several things says them as numbered sentences | B, C | done for #345, whose three sentences are cited one by one; to do for new results |
+| a result that says several things says them as numbered sentences | B, C | done for #345, #291 and #370, whose sentences are cited one by one; next by how often they are cited as one: #341, #187, #194, #181 |
 | values with an "or" in their comment are split, or excused | C | done |
 | "owes" says what for | C | done in [terms.md](terms.md#owes-what): the tables all ask who makes good a loss, or who may have a thing back; what is owed as care no table asks |
 | one driver for courses of events, and one check that a state has one verdict | D, C | the driver is `courses`; that a state has one verdict is #408, which has its own check |

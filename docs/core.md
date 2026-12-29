@@ -83,7 +83,7 @@ One table says what may be done to whom, and six questions come to the same in e
 | | What follows | Theorem | Result |
 |---|---|---|---|
 | a | **Whoever did the wrong bears the loss.** On any other rule somebody that did none bears part of it, or somebody gains by it | `falls_on_doer`, `else_innocent` | #124 |
-| b | The wrongdoer pays first, then whoever had a part and did no wrong, then the loss stays with the victim, and it never falls on a stranger | `falls_in_turn` | #370 |
+| b | The wrongdoer pays first, then whoever had a part and did no wrong, then the loss stays with the victim, and it never falls on a stranger | `falls_in_turn` | #370 (1) |
 | c | A harm to a body is answered in goods, by what would stand in for what was lost, and never by the like harm | `no_body_answer` | #119 |
 | d | **For a death too:** what the blow took is owed for, until its victim would surely be gone, and where that is in doubt it goes on (11). Whoever takes more never owes less | `more_never_less`, `never_short` | #397, #399 |
 | e | Whoever had a part, could tell and could have averted a harm answers for it by paying. Nobody is made to act | `neglect`, `nothing_to_stop` | #361, #378 |
