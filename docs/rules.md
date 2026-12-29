@@ -31,7 +31,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **It may be a danger** | nothing; it may be asked, and kept off what is others' (#156, #185) | held, where what is at stake can't be made good (#188) |
 | **It is at another's thing without leave, by its own wrong** | kept off, or put out, if it is surely left no worse than without that act (#226, #246). To be put out where it may die, or if it may be left worse: only where a life is surely lost otherwise (#157, #341) | as in the next row, since nothing a drone does is its own wrong |
 | **It is there without leave, by no wrong of its own** (it came in while the owner was away, was brought, or was washed in, #288) | put out when the owner needs the thing, if surely left no worse than without that act (#246, #247); where it may die, only if somebody else would surely be lost if it stayed (#341) | the same, but not by its guardian (#247) |
-| **It is there by the owner's act or leave** (a guest, one taken in, one born there) | put out only where it can live, and never struck for being there (#157) | the same; where somebody keeps it, too (#247) |
+| **It is there by the owner's act or leave** (a guest, one taken in, one born there) | put out only where it can live, and never struck for being there (#157). *One that could have gone in time and wouldn't, or hid that it couldn't, is there by its own wrong* (#410) | the same; where somebody keeps it, too (#247) |
 | **For its own sake, when it can't be asked** | not against its word; it has to lose less by it (#181, #186) | the same, and what it says is no bar |
 | **By its guardian** | – | whatever costs it nothing lasting (#187); it may not keep others from bringing it to arguing where that surely costs the guardian nothing (#274) |
 
@@ -64,7 +64,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
 
-*To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed.
+*To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed, but nobody has to give what it would die without (#410).
 
 *Before what can't be undone, ask,* if there is time. Whoever doesn't ask answers as if it had been told (#290, #344).
 
@@ -105,7 +105,7 @@ May one take a thing that another has, or that lies there? **A change to these g
 
 1. **Whose is it?** Nobody's: open to whoever comes. One's own: yes, from a thief, and from whoever has it in good faith. A third's: only to keep it for its owner, from one that surely has it without right. If nobody can tell: no (#223); but food that was found, and would be gone before its owner could have it, may be eaten (#346).
 2. **Is it owed?** Then from what the debtor has, and not its last (#326), unless one is in want by that very wrong, and then a thing that can be handed over (#337, #339). What a debtor gave away answers as far as one could have reached it before (#345), and goes on answering, also when it comes back to the debtor (#353). A creditor stands where its debtor stands: it may have what its debtor could have back from a thief, a liar or a borrower, and what it has lent (#132, #371).
-3. **Does somebody live in it, or speak with it, and have nothing else?** Then the claim stands and the hand waits: a place, unless whoever it is asked for couldn't be heard otherwise, and a guest's never (#157, #341), nor that of one that got it in good faith and gave up its own for it (#409); a voice only if something is lost for good without it, see the table above (#345, #408). It is owed for from when its holder is told.
+3. **Does somebody live in it, or speak with it, and have nothing else?** Then the claim stands and the hand waits: a place, unless whoever it is asked for couldn't be heard otherwise, and a guest's never if it couldn't go (#157, #341, #410), nor that of one that got it in good faith and gave up its own for it (#409); a voice only if something is lost for good without it, see the table above (#345, #408). It is owed for from when its holder is told.
 4. **Only to use it, so that nothing is spoiled and one gives way:** yes, when nobody is using it (#113).
 
 Want by itself opens nothing (#237).

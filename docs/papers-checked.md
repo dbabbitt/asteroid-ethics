@@ -28,6 +28,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #155 | #370 | *corrected:* a wrong done with another's thing |
 | #156 | #372 | *corrected:* one that is only pausing |
 | #157 | #237, #246, #286 | kept up |
+| #157 | #410 | not named there |
 | #178 | #399 | kept up |
 | #180 | #370 | kept up |
 | #190 | #250 | kept up |
@@ -65,6 +66,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #338 | #340 | kept up |
 | #339 | #343, #345 | kept up |
 | #341 | #342, #349 | *corrected:* what an owner need not supply |
+| #341 | #410 | kept up |
 | #343 | #345 | not named there |
 | #343 | #408 | not named there |
 | #344 | #345 | kept up |

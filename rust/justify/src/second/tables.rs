@@ -8659,3 +8659,88 @@ pub(super) fn one_act_two_tables() -> Check {
     counts(format!("{asked} {out} {apart:?} {unlike}, {left:?}, {back:?}"), "26 12 [{(1, 3, true, true): 1}, {}] 0, [2, 0, 36], [516, 0]")?;
     Ok(cases)
 }
+
+/// A guest whose leave is over, and there isn't air for two until help comes (#410). #157 and #341 put no guest out, not even for its host's life. The questions of #407, asked of a place: could the guest have gone in time, did it hide that it couldn't, is this its host's only place. And may the host stop giving?
+pub(super) fn guest_and_air() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for mended in [false, true] {
+        let mut clashes = std::collections::BTreeMap::new();
+        let (mut clashing, mut out, mut unlike) = (0u32, 0u32, 0u32);
+        for could in 0..3u8 {
+            for b in 0..16u8 {
+                let [hid, only, elsewhere, host_dies] = [0, 1, 2, 3].map(|k| b >> k & 1 == 1); // elsewhere: it can live somewhere else now
+                cases += 1;
+                let own = could == 2 || hid; // it is there by its own doing since its leave was over
+                let mut says: Vec<(u32, bool)> = vec![];
+                if elsewhere {
+                    says.push((157, true)); // its leave is over, and it can live elsewhere
+                } else {
+                    if !(mended && own && host_dies) {
+                        says.push((157, false)); // nobody is put out where it can't live
+                    }
+                    if could == 2 && (!mended || host_dies) {
+                        says.push((371, true)); // it could and wouldn't: like a thief
+                    }
+                    if hid && (!mended || host_dies) {
+                        says.push((358, true)); // leave reaches as far as was shown
+                    }
+                    if could == 1 && !hid {
+                        says.push((210, false)); // on a doubt that no wrong of its own made
+                    }
+                    if only && !mended {
+                        says.push((292, true)); // "the last isn't let go by a word": of a voice, and not of a place (#375)
+                    }
+                }
+                let one = elsewhere || (host_dies && own);
+                let apart = says.iter().any(|s| s.1 != says[0].1);
+                clashing += u32::from(apart);
+                for (i, x) in says.iter().enumerate() {
+                    for y in says[i + 1..].iter().filter(|y| y.1 != x.1) {
+                        *clashes.entry((x.0, y.0)).or_insert(0u32) += 1;
+                    }
+                }
+                if mended {
+                    if apart || says[0].1 != one {
+                        return fail("one rule for a guest", (could, b, says));
+                    }
+                    out += u32::from(one && !elsewhere);
+                }
+                // the table of conduct, told that whoever could go and didn't is there by its own wrong
+                let f = Facts { on: 0, guards: false, why: 1, is: 0, doing: u8::from(!own), stake: if host_dies { 3 } else { 0 }, may_die: false, dies: !elsewhere, worse: 0, told_to_go: !elsewhere, barred: false, milder: false, clear: true, force: 0 };
+                let as_written = says.iter().all(|s| s.1);
+                unlike += u32::from(!fits(&f) || one_rule(&f) != if mended { one } else { as_written });
+            }
+        }
+        found.push((clashes, clashing, out, unlike));
+    }
+    // The air. So many units are there, so many come each round by the host's pump, each of the two uses one a round, and help comes in some round. Who lives if the guest stays and the host goes on pumping (0), it stays and the host stops giving it more, and pumps for itself only (1), or it is put out (2)?
+    let mut lives = [[0u32; 2]; 3];
+    let mut enough = [0u32; 2]; // stopping is enough for the host; it isn't
+    for (there, pump, help) in (0..7u32).flat_map(|t| (0..3u32).flat_map(move |p| (1..5u32).map(move |h| (t, p, h)))) {
+        cases += 1;
+        let mut host = [false; 3];
+        for (way, h) in host.iter_mut().enumerate() {
+            let (mut air, mut own, mut alive) = (there, 0u32, [true, way != 2]);
+            for _ in 0..help {
+                if way == 1 { own += pump } else { air += pump }
+                let masked = alive[0] && own > 0; // it breathes what it pumps for itself
+                own -= u32::from(masked);
+                let need = u32::from(alive[0] && !masked) + u32::from(alive[1]);
+                if air >= need {
+                    air -= need;
+                } else {
+                    alive = [masked, false]; // what is in the room is there for both, and it isn't enough
+                }
+            }
+            *h = alive[0];
+            lives[way][0] += u32::from(alive[0]);
+            lives[way][1] += u32::from(alive[1]);
+        }
+        if !host[0] && host[2] {
+            enough[usize::from(!host[1])] += 1;
+        }
+    }
+    counts(format!("{found:?}, {lives:?}, {enough:?}"), "[({(157, 292): 12, (157, 358): 12, (157, 371): 8, (210, 292): 2}, 20, 0, 8), ({}, 0, 8, 0)], [[55, 55], [65, 45], [74, 0]], [10, 9]")?;
+    Ok(cases)
+}

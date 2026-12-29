@@ -25642,3 +25642,14 @@ theorem no_back_and_forth {R : Type} (may own_right_then : R → R → Prop) (se
   safe a b (settles a b h)
 
 end AE.OneAct
+
+namespace AE.GuestAndAir
+
+/-- **A guest whose leave is over** goes where it can live elsewhere, and is put out otherwise only if its host would die, nothing milder saves that one, and that the guest is still there is its own doing. -/
+theorem guest_out_iff (out elsewhere host_dies milder own_doing : Prop) (goes : elsewhere → out) (needs : ¬ elsewhere → out → host_dies ∧ ¬ milder ∧ own_doing)
+    (gives_way : ¬ elsewhere → host_dies → ¬ milder → own_doing → out) : out ↔ elsewhere ∨ (host_dies ∧ ¬ milder ∧ own_doing) := by
+  by_cases e : elsewhere
+  · exact ⟨fun _ => .inl e, fun _ => goes e⟩
+  · exact ⟨fun o => .inr (needs e o), fun h => h.elim goes fun ⟨a, b, c⟩ => gives_way e a b c⟩
+
+end AE.GuestAndAir
