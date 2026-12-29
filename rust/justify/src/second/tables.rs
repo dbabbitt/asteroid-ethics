@@ -9582,3 +9582,81 @@ pub(super) fn two_dangers() -> Check {
     counts(format!("{cases} {faults:?} owe {owe:?}"), "6561 [[1948, 2800], [0, 0]] owe [807, 3828, 1602, 324]")?;
     Ok(cases)
 }
+
+/// Turns (#425): "you have had it, and I haven't yet." Four rules for one thing that lasts: whoever has it goes on till it lets go (title); till it is done, and then whoever has waited longest; turns, and whoever has had it least goes next; turns, and whoever has waited longest goes next.
+/// (1) Every history of up to seven steps by two robots. The state is who is using the thing now. In how many states does a rule give one verdict after one history and another after another?
+/// (2) A newcomer comes every so many rounds. Each needs the thing for some rounds, in pieces or in one go. Does one that came early and began never get done, in 1500 rounds? Does one never begin?
+/// (3) Two robots and two things, each had for some rounds. How often does it change who goes first whether one counts by the thing or both as one?
+pub(super) fn you_had_your_turn() -> Check {
+    let mut cases = 0u64;
+    // (1)
+    let mut seen = [[0u8; 3]; 4]; // by rule and state: verdicts met: 1 the first may have it, 2 the other, 4 whoever takes it
+    for len in 0..=7u32 {
+        'next: for code in 0..4u32.pow(len) {
+            let (mut now, mut had, mut last) = (None::<usize>, [0u32; 2], [0u32; 2]);
+            for i in 0..len {
+                match (code / 4u32.pow(i) % 4, now) {
+                    (r @ (0 | 1), None) => now = Some(r as usize),
+                    (2, Some(_)) => now = None,
+                    (3, _) => {}
+                    _ => continue 'next,
+                }
+                if let Some(r) = now {
+                    (had[r], last[r]) = (had[r] + 1, i + 1);
+                }
+            }
+            cases += 1;
+            let goes = |a: u32, b: u32| match a.cmp(&b) { std::cmp::Ordering::Less => 1, std::cmp::Ordering::Greater => 2, _ => 4u8 };
+            let holds = now.map_or(4, |r| 1 << r);
+            for (rule, v) in [holds, now.map_or(goes(last[0], last[1]), |r| 1 << r), goes(had[0], had[1]), goes(last[0], last[1])].into_iter().enumerate() {
+                seen[rule][now.map_or(2, |r| r)] |= v;
+            }
+        }
+    }
+    let two = seen.map(|s| s.iter().filter(|v| v.count_ones() > 1).count());
+    // (2)
+    let mut never = [[0u32; 2]; 4];
+    let mut worlds = [0u32; 4];
+    for (rule, turn, every, need, one_go) in (0..4 * 3 * 4 * 5 * 2usize).map(|c| (c % 4, 1 + (c / 4 % 3) as u32, 1 + (c / 12 % 4) as u32, 1 + (c / 48 % 5) as u32, c / 240 == 1)) {
+        if rule < 2 && turn > 1 {
+            continue; // no turns there
+        }
+        cases += 1;
+        worlds[rule] += 1;
+        #[derive(Clone, Copy, Default)]
+        struct Robot { had: u32, run: u32, last: u32, done: bool }
+        let mut all: Vec<Robot> = Vec::new();
+        let mut now: Option<usize> = None;
+        for t in 0..1500u32 {
+            if t % every == 0 {
+                all.push(Robot { last: t, ..Default::default() });
+            }
+            let wants = |r: &Robot| rule == 0 || !r.done;
+            let open = || (0..all.len()).filter(|i| wants(&all[*i]));
+            let next = now.filter(|i| wants(&all[*i]) && (rule < 2 || all[*i].run % turn != 0)).or_else(|| if rule == 2 { open().min_by_key(|i| (all[*i].had, all[*i].last)) } else { open().min_by_key(|i| all[*i].last) });
+            if now != next {
+                if let Some(i) = now {
+                    (all[i].last, all[i].run) = (t, 0);
+                }
+            }
+            if let Some(i) = next {
+                let r = &mut all[i];
+                (r.had, r.run, r.last) = (r.had + 1, r.run + 1, t + 1);
+                r.done |= if one_go { r.run >= need } else { r.had >= need };
+            }
+            now = next;
+        }
+        let early = &all[..5];
+        never[rule][0] += u32::from(early.iter().any(|r| r.had > 0 && !r.done));
+        never[rule][1] += u32::from(early.iter().any(|r| r.had == 0));
+    }
+    // (3)
+    let mut other = 0u32;
+    for had in (0..256u32).map(|c| [c % 4, c / 4 % 4, c / 16 % 4, c / 64]) {
+        cases += 1;
+        let [first_x, first_y, second_x, second_y] = had;
+        other += u32::from(first_x.cmp(&second_x) != (first_x + first_y).cmp(&(second_x + second_y)));
+    }
+    counts(format!("{two:?} {worlds:?} {never:?} by thing or both {other}"), "[0, 1, 3, 1] [40, 40, 120, 120] [[0, 40], [0, 0], [50, 0], [26, 0]] by thing or both 98")?;
+    Ok(cases)
+}

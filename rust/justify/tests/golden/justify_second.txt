@@ -286,6 +286,7 @@ results proved in Lean, written a second time and tested over small cases
   robbed of a drone                                #422        holds in all 119 cases
   waiting through several hands                    #423        holds in all 36 cases
   two dangers                                      #424        holds in all 6561 cases
+  you had your turn                                #425        holds in all 1560 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

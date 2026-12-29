@@ -25832,3 +25832,24 @@ theorem half_told (knows_first knows_second knows_harm : Prop) (both : knows_har
   fun h => only_first (both.mp h).2
 
 end AE.TwoDangers
+
+namespace AE.Turns
+
+/-- **A verdict on what is there now can't count what is over.** If two histories lead to the same state, and the verdict goes by the state, it is the same after both. So a rule that gives two has looked at something that is past and that nobody is doing any more. -/
+theorem one_state_one_verdict {History State Verdict : Type} (state : History → State) (verdict : History → Verdict) (by_state : ∀ a b, state a = state b → verdict a = verdict b) (a b : History) (same : state a = state b) (two : verdict a ≠ verdict b) : False :=
+  two (by_state a b same)
+
+/-- **Whoever has spoken may never get to answer.** Whoever has had the thing least goes next (`least`), and somebody that hasn't had it yet is always there (`somebody_new`). Then one that has had it once doesn't get it again. -/
+theorem never_again (had : Nat → Nat → Nat) (goes : Nat → Nat) (least : ∀ t r, had t (goes t) ≤ had t r) (somebody_new : ∀ t, ∃ n, had t n = 0) (me : Nat) (had_it : ∀ t, 0 < had t me) : ∀ t, goes t ≠ me := by
+  intro t h
+  obtain ⟨n, hn⟩ := somebody_new t
+  have a := least t n
+  have b := had_it t
+  rw [h, hn] at a
+  omega
+
+/-- **Of what has one had less?** One robot has had less of the first thing, and more of the two together. So who goes first turns on whether they are counted as one thing or as two. -/
+theorem less_of_which : ∃ mine_x mine_y yours_x yours_y : Nat, mine_x < yours_x ∧ yours_x + yours_y < mine_x + mine_y :=
+  ⟨0, 2, 1, 0, by decide, by decide⟩
+
+end AE.Turns
