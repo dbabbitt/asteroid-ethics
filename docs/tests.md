@@ -132,7 +132,9 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 The eleven sentences of the small model ([core.md](core.md), thirteen premises of the ledger) are in one file, `rust/justify/src/second/premises.rs`. *Each is one function a table:* what it says of a thing, and what it says of an act, which is yes, no or nothing. The checks that ask the sentences themselves (#402, #406) use these functions. (Until 29 December 2026 they were clauses in two long functions, and nothing said which premise a clause belonged to.)
 
 - `ae justify core` asks each of them of all 7326 cases, in no time: how often it speaks, and how often it alone does. *If two contradict each other, if one denies what a table says or what the papers print, or if a case is left open,* it says which, how often, and gives a case.
-- `ae justify core R31` lists what rests on a premise: every result that names it, and whether that has a program or a proof.
+- `ae justify core R31` lists what rests on a premise: every result that names it, and whether that has a program or a proof. It also shows the words in which Lean's proofs assume it.
+- *Four more stand beside them* (R7, R24, R35, R38). They follow from the eleven, or are another way to the same, and are said in words of their own. The command fails if one contradicts the eleven.
+- *Each is said twice,* in Rust and in `lean/Core.lean`. A test compares the two in every case, by groups, and names the group in which they part.
 
 **To change a premise:**
 
@@ -140,13 +142,15 @@ The eleven sentences of the small model ([core.md](core.md), thirteen premises o
 2. Change its function in `premises.rs`, and nothing else. `ae justify core` then says whom it contradicts. *That is the moment to stop,* if the change was only tried.
 3. Change the tables where they disagree (`one_rule`, `may_have`). `ae justify second` says which older results object.
 4. Change the sentence in core.md, in the papers and in the ledger. Tests compare numbers, names and lines, and that both papers print the same.
-5. Change what the proofs assume in Lean. *No test compares a sentence in Lean with one in Rust.* That is done by reading.
+5. Change it in `lean/Core.lean` too, and run `lean Core.lean > core_table.txt` there. The test `rust_and_lean_agree_on_the_premises` fails until both say the same.
+6. Change what the proofs in `lean/Justify.lean` assume, if they do. `premises.rs` quotes these words, and a test fails if they change, so that neither is changed without a look at the other.
 
 **What this doesn't reach.**
 
 - *Two of the eleven say nothing of a single case* (4, whose a thing is doesn't turn on who argues; 9, no blame for what can't be done). They are about a whole rule. They are asked where rules are gone through, in the words of each such check.
+- *That the words a proof assumes mean what `Core.lean` says of a case* is seen by reading. A proof speaks of any history, and a table of one moment.
 - *The other premises of the ledger are in no shared place.* Each check that uses one says it again for its own small world, with its own facts. `ae justify core R…` says so, and lists the checks. So a change to one of these isn't felt everywhere at once: the list has to be gone through by hand. The checks that go through all rules of a kind say some of the eleven again as well.
-- That the tables agree with the sentences isn't a second witness. Both were written by the same hand.
+- That the tables, or Lean and Rust, agree isn't a second witness. All were written by the same hand. It does find slips: a clause that was thought to be gone from the fifth sentence was found so.
 
 *What it found at once:* the papers say that whoever acts against another has to be sure, and the short one didn't say that this isn't asked of whoever only helps one that can't be asked (#181). Now it does.
 

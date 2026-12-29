@@ -25,7 +25,7 @@ mod variants;
 use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*};
 use rustc_hash::FxHashSet;
 
-pub use {premises::core, tables::SIX};
+pub use {premises::{core, core_table}, tables::SIX};
 
 type Check = Result<u64, String>;
 

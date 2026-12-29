@@ -19,6 +19,8 @@ pub(super) struct Premise {
     pub name: &'static str,
     /// Its lines in docs/premises.md, as docs/core.md has them.
     pub ledger: &'static str,
+    /// Where Lean's proofs assume it: a definition or a theorem in lean/Justify.lean, and the words there. A test fails if these change, so that the function here is looked at again.
+    pub lean: &'static [(&'static str, &'static str)],
     pub of_things: Says<Thing>,
     pub of_conduct: Says<Facts>,
 }
@@ -29,17 +31,85 @@ fn silent<T>(_: &T, _: Clauses) -> Option<bool> {
 
 /// To change a premise, change its function here. The two that say nothing of a single case are about a whole rule, and are asked where rules are gone through.
 pub(super) const PREMISES: [Premise; 11] = [
-    Premise { n: 1, name: "Being heard", ledger: "R33, R18", of_things: heard_things, of_conduct: heard_conduct },
-    Premise { n: 2, name: "Only what tells against it", ledger: "R37", of_things: against_things, of_conduct: against_conduct },
-    Premise { n: 3, name: "Let me finish", ledger: "R17, R19", of_things: finish_things, of_conduct: finish_conduct },
-    Premise { n: 4, name: "Arguing finds, it doesn't make", ledger: "R23", of_things: silent, of_conduct: silent },
-    Premise { n: 5, name: "No right from a wrong", ledger: "R21", of_things: wrong_things, of_conduct: wrong_conduct },
-    Premise { n: 6, name: "Letting go", ledger: "R5", of_things: letting_go_things, of_conduct: silent },
-    Premise { n: 7, name: "What others can tell", ledger: "R25", of_things: tell_things, of_conduct: tell_conduct },
-    Premise { n: 8, name: "Acts, not circumstances", ledger: "R31", of_things: silent, of_conduct: acts_conduct },
-    Premise { n: 9, name: "No blame for what can't be done", ledger: "R20", of_things: silent, of_conduct: silent },
-    Premise { n: 10, name: "The least that is enough", ledger: "R28", of_things: least_things, of_conduct: least_conduct },
-    Premise { n: 11, name: "Whoever made the doubt bears it", ledger: "R15", of_things: silent, of_conduct: doubt_conduct },
+    Premise {
+        n: 1, name: "Being heard", ledger: "R33, R18",
+        lean: &[("theorem no_lawful_keeper", "(p1 : ∀ a, silenced_by a → ¬ lawful a)")],
+        of_things: heard_things, of_conduct: heard_conduct,
+    },
+    Premise {
+        n: 2, name: "Only what tells against it", ledger: "R37",
+        lean: &[("theorem a_refusal_ends_nothing", "(p2 : ∀ s s', loss s = loss s' → (ends s ↔ ends s'))"), ("theorem title_from_grounds", "(r37 : ∀ A h x, L A h x ↔ ok (against h x))")],
+        of_things: against_things, of_conduct: against_conduct,
+    },
+    Premise {
+        n: 3, name: "Let me finish", ledger: "R17, R19",
+        lean: &[("theorem title_from_grounds", "(f : Finishes L)"), ("def Finishes (L : Law R C)", "∀ (A : R → Prop) h x, A x → L A h x → ∀ l, E.quit x ∉ l → ∀ y, L A (l ++ .use x :: h) y ↔ y = x"), ("theorem finishing_rests", "(p3 : ∀ a b, against a b → ¬ may a b)")],
+        of_things: finish_things, of_conduct: finish_conduct,
+    },
+    Premise {
+        n: 4, name: "Arguing finds, it doesn't make", ledger: "R23",
+        lean: &[("theorem title_from_grounds", "(b : Blind L)"), ("def Blind (L : Law R C)", "∀ (A B : R → Prop) h y, L A h y ↔ L B h y")],
+        of_things: silent, of_conduct: silent,
+    },
+    Premise {
+        n: 5, name: "No right from a wrong", ledger: "R21",
+        lean: &[("theorem title_from_grounds", "(wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)"), ("theorem no_gain_is_enough", "(no_gain : ∀ h x, ¬ L h x → L (use x :: h) x → L h x)")],
+        of_things: wrong_things, of_conduct: wrong_conduct,
+    },
+    Premise {
+        n: 6, name: "Letting go", ledger: "R5",
+        lean: &[("theorem title_from_grounds", "(back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y)"), ("def R5 (c : Change)", "¬ (c.worse = true ∧ c.whose = .another)")],
+        of_things: letting_go_things, of_conduct: silent,
+    },
+    Premise {
+        n: 7, name: "What others can tell", ledger: "R25",
+        lean: &[("theorem only_it_knows", "(told : ∀ w v, look w = look v → (verdict w ↔ verdict v))"), ("def R25 (c : Change)", "c.told = true")],
+        of_things: tell_things, of_conduct: tell_conduct,
+    },
+    Premise {
+        n: 8, name: "Acts, not circumstances", ledger: "R31",
+        lean: &[("def R31 (c : Change)", "c.whose ≠ .nobody")],
+        of_things: silent, of_conduct: acts_conduct,
+    },
+    Premise {
+        n: 9, name: "No blame for what can't be done", ledger: "R20",
+        lean: &[("def Faulted {L R : Type}", "∃ l', (∀ x, serves l x → serves l' x) ∧ ∃ x, serves l' x ∧ ¬ serves l x")],
+        of_things: silent, of_conduct: silent,
+    },
+    Premise {
+        n: 10, name: "The least that is enough", ledger: "R28",
+        lean: &[("def Least (avail : List Opt)", "o ∈ avail ∧ o.stops = true ∧ ∀ o' ∈ avail, o'.stops = true → o.spill ≤ o'.spill")],
+        of_things: least_things, of_conduct: least_conduct,
+    },
+    Premise {
+        n: 11, name: "Whoever made the doubt bears it", ledger: "R15",
+        lean: &[("structure Standard (could g made", "answer : (∀ w, could w → g w ∨ made w) → (∃ w, could w ∧ g w) → P")],
+        of_things: silent, of_conduct: doubt_conduct,
+    },
+];
+
+/// Four that the small model leaves out, since they follow from the eleven (R24) or are another way to the same (R7, R35, R38). They are said in their own words and asked beside the eleven, which they may not contradict.
+pub(super) const MORE: [Premise; 4] = [
+    Premise {
+        n: 12, name: "The exemption", ledger: "R7",
+        lean: &[("def PassesNow (g : List Nat → Nat)", "∀ ks, g ks ≤ defence ks")],
+        of_things: silent, of_conduct: exempt_conduct,
+    },
+    Premise {
+        n: 13, name: "Going on", ledger: "R24",
+        lean: &[("def Acts (L : Law R)", "∀ h x, AE.holder h ≠ some x → L h x → ∀ len y, L (List.replicate (len + 1) (some x) ++ h) y ↔ y = x")],
+        of_things: going_on_things, of_conduct: silent,
+    },
+    Premise {
+        n: 14, name: "The answer that counts", ledger: "R35",
+        lean: &[("theorem title_only", "Answered (fun g => g = Stops L) L"), ("def Stops (L : List (Ev R)", "∃ y, y ≠ x ∧ Began L h y")],
+        of_things: answer_things, of_conduct: answer_conduct,
+    },
+    Premise {
+        n: 15, name: "A norm can be found", ledger: "R38",
+        lean: &[("theorem binds_all", "(found : ∀ p, binds p → Heard may finds p)")],
+        of_things: found_things, of_conduct: found_conduct,
+    },
 ];
 
 /// What each of them says of a thing. Being heard goes first: where it speaks, the sentences on goods don't.
@@ -174,9 +244,9 @@ fn shielded(f: &Facts) -> bool {
 
 /// It gives its doer nothing, and what it took is owed.
 fn wrong_things(t: &Thing, _: Clauses) -> Option<bool> {
-    let Thing { whose, how, act, debt, last, .. } = *t;
+    let Thing { whose, how, act, debt, .. } = *t;
     let taken = act == Act::KeepForOwner && whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith);
-    let owed = whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have && !(last && debt == Debt::ForAWrong);
+    let owed = whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have;
     (taken || (owed && !put_out(t))).then_some(true)
 }
 
@@ -245,6 +315,49 @@ fn doubt_conduct(f: &Facts, c: Clauses) -> Option<bool> {
     (f.on == On::Robot && f.why == Why::Danger && f.is == Is::DoubtByWrong && own_wrong(f) && least(f) && !too_much(f, c) && f.force < Force::Harm).then_some(true)
 }
 
+// R7. The exemption
+
+/// Whoever is surely doing a wrong can't object to force up to the degree of its act, what that brings about included; to more it can. It says nothing of others, nor of whether less would do.
+fn exempt_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    if f.on != On::Robot || f.why == Why::ForItsSake || f.is != Is::Surely || !own_wrong(f) {
+        return None;
+    }
+    let degree = if at(f) && f.dies && (f.told_to_go || f.worse > Worse::No) { 3 } else { takes(f) };
+    if degree > f.stake { Some(false) } else { least(f).then_some(true) }
+}
+
+// R24. Going on
+
+/// Whoever uses what is its own goes on, and whoever lent a thing may end that.
+fn going_on_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let its_own = t.whose == Whose::Holders && ((t.act == Act::Have && t.debt == Debt::Nothing) || (t.act == Act::Use && t.busy));
+    if t.whose == Whose::Askers && t.how == How::LeaveOver { Some(true) } else { its_own.then_some(false) }
+}
+
+// R35. The answer that counts
+
+/// "You would stop a use that was rightly begun and not let go": what has no such answer against it is open. What is owed for a wrong is another matter.
+fn answer_things(t: &Thing, _: Clauses) -> Option<bool> {
+    (t.whose != Whose::Holders || t.debt == Debt::Nothing || t.act != Act::Have).then(|| one_answer_on_things(t))
+}
+
+fn answer_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    (f.on == On::Thing && at(f) && f.is == Is::Surely).then_some(false)
+}
+
+// R38. A norm can be found
+
+/// No norm that binds one lets its own voice be taken: it could find out nothing by it any more.
+fn found_things(t: &Thing, _: Clauses) -> Option<bool> {
+    (t.kind == Sort::Part && t.whose == Whose::Holders && t.act > Act::Use).then_some(false)
+}
+
+/// Nor that it is killed, held for good or put out to die, if it does no wrong and nobody's life is at stake.
+fn found_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    let ends = f.force == Force::Kill || f.force == Force::ForGood || (at(f) && f.dies && f.told_to_go);
+    (f.on == On::Robot && !own_wrong(f) && f.stake < 3 && ends).then_some(false)
+}
+
 // what several of them use
 
 fn at(f: &Facts) -> bool {
@@ -276,7 +389,7 @@ fn put_out(t: &Thing) -> bool {
 
 /// Everything that two of the premises disagree on, that a table denies, or that they leave open; by whom, how often, and the first such case. All should be empty.
 #[derive(Default)]
-struct Found { apart: std::collections::BTreeMap<String, (u32, String)>, said: [[u32; 2]; 12], alone: [u32; 12], cases: u32 }
+struct Found { apart: std::collections::BTreeMap<String, (u32, String)>, said: [[u32; 2]; 16], alone: [u32; 16], cases: u32 }
 
 impl Found {
     fn add(&mut self, what: String, case: &dyn std::fmt::Debug) {
@@ -303,20 +416,43 @@ impl Found {
             _ => {}
         }
     }
+
+    /// The other four, beside what the eleven say.
+    fn beside(&mut self, more: &[(u32, bool)], says: &[(u32, bool)], case: &dyn std::fmt::Debug) {
+        for m in more {
+            self.said[m.0 as usize][usize::from(m.1)] += 1;
+            for a in says.iter().filter(|a| a.1 != m.1) {
+                self.add(format!("{} and {} contradict each other", name(a.0), name(m.0)), case);
+            }
+        }
+    }
+}
+
+/// Its number in the small model, or its line in the ledger.
+fn name(n: u32) -> String {
+    MORE.iter().find(|p| p.n == n).map_or(n.to_string(), |p| p.ledger.to_string())
 }
 
 /// Every premise on every case, beside the others, the tables, and what the papers print of P1 to P4 and of force.
 fn side_by_side() -> [Found; 2] {
     let mut found = [Found::default(), Found::default()];
     for t in every_thing() {
-        found[0].look(&on_thing(&t, NOW), may_have(&t), &papers_on_things(&t, true, true), &t);
+        let says = on_thing(&t, NOW);
+        found[0].look(&says, may_have(&t), &papers_on_things(&t, true, true), &t);
+        // being heard goes before what is said of goods, whoever says it
+        let goods = heard_things(&t, NOW).is_none();
+        let more: Vec<_> = MORE.iter().filter(|p| goods || p.ledger == "R38").filter_map(|p| (p.of_things)(&t, NOW).map(|yes| (p.n, yes))).collect();
+        found[0].beside(&more, &says, &t);
     }
     for f in conduct_without_drones() {
         // the papers say nothing of a thing that somebody else has under this head
         let mut printed = if f.on == On::Thing && at(&f) { vec![] } else { force_as_printed(&f, true) };
         // "whoever acts against another has to be sure": to help one for its own sake isn't against it
         printed.retain(|s| s.0 != 5 || f.why != Why::ForItsSake);
-        found[1].look(&on_conduct(&f, NOW), one_rule(&f), &printed, &f);
+        let says = on_conduct(&f, NOW);
+        found[1].look(&says, one_rule(&f), &printed, &f);
+        let more: Vec<_> = MORE.iter().filter_map(|p| (p.of_conduct)(&f, NOW).map(|yes| (p.n, yes))).collect();
+        found[1].beside(&more, &says, &f);
     }
     found
 }
@@ -339,6 +475,15 @@ pub fn core(id: Option<&str>) -> String {
         }
         out += "\n";
     }
+    out += "\nfour more, said in their own words beside these (they add nothing that the eleven don't say, and may not contradict them)\n";
+    for p in &MORE {
+        write!(out, "{:<44}", format!("    {} ({})", p.name, p.ledger)).unwrap();
+        for f in &found {
+            write!(out, "{:>8}{:>8}{:>8}", f.said[p.n as usize][1], f.said[p.n as usize][0], "").unwrap();
+        }
+        out.truncate(out.trim_end().len());
+        out += "\n";
+    }
     for (what, f) in ["things", "conduct"].into_iter().zip(&found) {
         writeln!(out, "\non {what}, {} cases: {}", f.cases, if f.apart.is_empty() { "nothing contradicts, nothing is left open, and the table and the papers agree" } else { "FAILS" }).unwrap();
         for (what, (n, first)) in &f.apart {
@@ -346,6 +491,38 @@ pub fn core(id: Option<&str>) -> String {
         }
     }
     out += "\n4 and 9 say nothing of a single case. They are about a whole rule, and are asked where rules are gone through: `ae justify core R23`, `ae justify core R20`\n";
+    out
+}
+
+/// `ae justify core-table`: what each premise says, group by group: how often yes, how often no, and a sum over the cases in their order. lean/Core.lean says the same premises a second time and prints the same table.
+pub fn core_table() -> String {
+    use std::fmt::Write;
+    fn tell(says: impl Iterator<Item = Option<bool>>) -> String {
+        let (mut n, mut sum) = ([0u32; 2], 7u64);
+        for s in says {
+            s.into_iter().for_each(|yes| n[usize::from(yes)] += 1);
+            sum = (sum * 31 + s.map_or(0, |yes| 1 + u64::from(yes))) % 1_000_003;
+        }
+        format!("{} {} {sum}", n[1], n[0])
+    }
+    let label = |p: &Premise| if p.n < 12 { p.n.to_string() } else { p.ledger.to_string() };
+    let (things, conduct) = (every_thing(), conduct_without_drones());
+    let all = || PREMISES.iter().chain(&MORE);
+    let mut out = String::new();
+    // one that says nothing of any case has no lines
+    for p in all().filter(|p| things.iter().any(|t| (p.of_things)(t, NOW).is_some())) {
+        for whose in Whose::EACH {
+            writeln!(out, "{} {whose:?}: {}", label(p), tell(things.iter().filter(|t| t.whose == *whose).map(|t| (p.of_things)(t, NOW)))).unwrap();
+        }
+    }
+    for p in all().filter(|p| conduct.iter().any(|f| (p.of_conduct)(f, NOW).is_some())) {
+        for (on, why, is) in [On::Robot, On::Thing].iter().flat_map(|on| Why::EACH.iter().flat_map(move |why| Is::EACH.iter().map(move |is| (on, why, is)))) {
+            let group: Vec<_> = conduct.iter().filter(|f| (f.on, f.why, f.is) == (*on, *why, *is)).collect();
+            if !group.is_empty() {
+                writeln!(out, "{} {on:?} {why:?} {is:?}: {}", label(p), tell(group.iter().map(|f| (p.of_conduct)(f, NOW)))).unwrap();
+            }
+        }
+    }
     out
 }
 
@@ -371,8 +548,14 @@ fn rests_on(id: &str) -> String {
         return format!("no premise {id} in docs/premises.md\n");
     };
     let mut out = format!("{}\n\n", line.trim_matches(['|', ' ']));
-    match PREMISES.iter().find(|p| p.ledger.split(", ").any(|l| l == id)) {
-        Some(p) => writeln!(out, "in the code: sentence {} of the small model, rust/justify/src/second/premises.rs", p.n).unwrap(),
+    match PREMISES.iter().chain(&MORE).find(|p| p.ledger.split(", ").any(|l| l == id)) {
+        Some(p) => {
+            let place = if p.n < 12 { format!("sentence {} of the small model", p.n) } else { "beside the small model".to_string() };
+            writeln!(out, "in the code: {place}, rust/justify/src/second/premises.rs and lean/Core.lean").unwrap();
+            for (what, words) in p.lean {
+                writeln!(out, "assumed in lean/Justify.lean: {what}: {words}").unwrap();
+            }
+        }
         None => out += "in the code: in no shared place; each check that uses it has it in its own words\n",
     }
     let all = results_on(id);
@@ -403,6 +586,19 @@ mod tests {
         assert_eq!(idle, [4, 9], "these say nothing that no other says");
         for id in ["R23", "R20"] {
             assert!(results_on(id).iter().any(|r| r.2), "{id} is asked of whole rules in some check");
+        }
+    }
+
+    /// What Lean's proofs assume is still what was read when the functions here were written. If this fails, look at both, and then put the new words above.
+    #[test]
+    fn lean_assumes_what_it_did() {
+        let proofs = include_str!("../../../../lean/Justify.lean");
+        for p in PREMISES.iter().chain(&MORE) {
+            assert!(!p.lean.is_empty(), "{} has no counterpart in Lean", p.name);
+            for (what, words) in p.lean {
+                let there = proofs.match_indices(&format!("\n{what}")).any(|(i, _)| proofs[i + 1..].split("\n\n").next().unwrap().contains(words));
+                assert!(there, "{} ({}): `{what}` in lean/Justify.lean no longer says `{words}`", p.name, p.ledger);
+            }
         }
     }
 

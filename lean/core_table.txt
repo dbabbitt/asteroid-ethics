@@ -1,0 +1,259 @@
+1 Nobodys: 0 0 351430
+1 Holders: 0 54 444733
+1 Askers: 0 17 936799
+1 Thirds: 0 25 178020
+1 Untold: 0 16 597035
+2 Nobodys: 8 0 583349
+2 Holders: 22 0 268951
+2 Askers: 0 0 751210
+2 Thirds: 12 0 985502
+2 Untold: 8 0 815559
+3 Nobodys: 0 0 351430
+3 Holders: 0 50 603215
+3 Askers: 116 0 129791
+3 Thirds: 0 68 192659
+3 Untold: 0 36 899838
+5 Nobodys: 0 0 351430
+5 Holders: 36 0 519658
+5 Askers: 0 0 751210
+5 Thirds: 56 0 929509
+5 Untold: 0 0 717753
+6 Nobodys: 0 0 351430
+6 Holders: 48 24 790906
+6 Askers: 0 0 751210
+6 Thirds: 0 0 260234
+6 Untold: 0 0 717753
+7 Nobodys: 0 0 351430
+7 Holders: 0 0 968553
+7 Askers: 0 0 751210
+7 Thirds: 0 6 612732
+7 Untold: 0 34 480659
+10 Nobodys: 0 0 351430
+10 Holders: 0 22 894845
+10 Askers: 0 0 751210
+10 Thirds: 0 0 260234
+10 Untold: 0 0 717753
+R24 Nobodys: 0 0 351430
+R24 Holders: 0 50 603215
+R24 Askers: 36 0 252762
+R24 Thirds: 0 0 260234
+R24 Untold: 0 0 717753
+R35 Nobodys: 8 0 583349
+R35 Holders: 22 50 903616
+R35 Askers: 116 0 129791
+R35 Thirds: 68 74 939697
+R35 Untold: 8 70 760550
+R38 Nobodys: 0 0 351430
+R38 Holders: 0 22 231871
+R38 Askers: 0 0 751210
+R38 Thirds: 0 0 260234
+R38 Untold: 0 0 717753
+1 Robot Danger Surely: 0 24 242010
+1 Robot Danger DoubtByWrong: 0 24 242010
+1 Robot Danger Doubt: 0 24 242010
+1 Robot Danger SurelyNot: 0 24 242010
+1 Robot AtOnesThing Surely: 0 944 432996
+1 Robot AtOnesThing DoubtByWrong: 0 944 432996
+1 Robot AtOnesThing Doubt: 0 944 432996
+1 Robot AtOnesThing SurelyNot: 0 944 432996
+1 Robot ForItsSake Surely: 0 84 883856
+1 Robot ForItsSake DoubtByWrong: 0 88 38552
+1 Robot ForItsSake Doubt: 0 88 38552
+1 Robot ForItsSake SurelyNot: 0 96 173657
+1 Thing Danger Surely: 18 0 13420
+1 Thing Danger DoubtByWrong: 6 0 207479
+1 Thing Danger Doubt: 6 0 207479
+1 Thing Danger SurelyNot: 0 0 919706
+1 Thing AtOnesThing Surely: 0 0 679019
+1 Thing AtOnesThing Doubt: 0 8 220457
+1 Thing AtOnesThing SurelyNot: 0 0 679019
+2 Robot Danger Surely: 0 0 84124
+2 Robot Danger DoubtByWrong: 0 0 84124
+2 Robot Danger Doubt: 0 0 84124
+2 Robot Danger SurelyNot: 0 0 84124
+2 Robot AtOnesThing Surely: 0 0 716192
+2 Robot AtOnesThing DoubtByWrong: 0 0 716192
+2 Robot AtOnesThing Doubt: 0 0 716192
+2 Robot AtOnesThing SurelyNot: 0 0 716192
+2 Robot ForItsSake Surely: 3 0 90830
+2 Robot ForItsSake DoubtByWrong: 2 0 648110
+2 Robot ForItsSake Doubt: 2 0 648110
+2 Robot ForItsSake SurelyNot: 0 0 78047
+2 Thing Danger Surely: 0 0 919706
+2 Thing Danger DoubtByWrong: 0 0 919706
+2 Thing Danger Doubt: 0 0 919706
+2 Thing Danger SurelyNot: 0 0 919706
+2 Thing AtOnesThing Surely: 0 0 679019
+2 Thing AtOnesThing Doubt: 4 0 727402
+2 Thing AtOnesThing SurelyNot: 16 0 264260
+3 Robot Danger Surely: 0 0 84124
+3 Robot Danger DoubtByWrong: 0 0 84124
+3 Robot Danger Doubt: 0 0 84124
+3 Robot Danger SurelyNot: 0 0 84124
+3 Robot AtOnesThing Surely: 56 0 364369
+3 Robot AtOnesThing DoubtByWrong: 56 0 364369
+3 Robot AtOnesThing Doubt: 0 0 716192
+3 Robot AtOnesThing SurelyNot: 0 0 716192
+3 Robot ForItsSake Surely: 0 0 78047
+3 Robot ForItsSake DoubtByWrong: 0 0 78047
+3 Robot ForItsSake Doubt: 0 0 78047
+3 Robot ForItsSake SurelyNot: 0 0 78047
+3 Thing Danger Surely: 0 0 919706
+3 Thing Danger DoubtByWrong: 0 48 465006
+3 Thing Danger Doubt: 0 48 465006
+3 Thing Danger SurelyNot: 0 72 719323
+3 Thing AtOnesThing Surely: 0 32 234632
+3 Thing AtOnesThing Doubt: 0 16 369953
+3 Thing AtOnesThing SurelyNot: 0 0 679019
+5 Robot Danger Surely: 20 12 295105
+5 Robot Danger DoubtByWrong: 0 12 522792
+5 Robot Danger Doubt: 0 12 522792
+5 Robot Danger SurelyNot: 0 12 522792
+5 Robot AtOnesThing Surely: 0 600 697816
+5 Robot AtOnesThing DoubtByWrong: 0 600 697816
+5 Robot AtOnesThing Doubt: 0 600 697816
+5 Robot AtOnesThing SurelyNot: 0 600 697816
+5 Robot ForItsSake Surely: 0 0 78047
+5 Robot ForItsSake DoubtByWrong: 0 0 78047
+5 Robot ForItsSake Doubt: 0 0 78047
+5 Robot ForItsSake SurelyNot: 0 0 78047
+5 Thing Danger Surely: 0 0 919706
+5 Thing Danger DoubtByWrong: 0 0 919706
+5 Thing Danger Doubt: 0 0 919706
+5 Thing Danger SurelyNot: 0 0 919706
+5 Thing AtOnesThing Surely: 0 0 679019
+5 Thing AtOnesThing Doubt: 0 0 679019
+5 Thing AtOnesThing SurelyNot: 0 0 679019
+7 Robot Danger Surely: 0 0 84124
+7 Robot Danger DoubtByWrong: 0 48 596683
+7 Robot Danger Doubt: 0 144 470240
+7 Robot Danger SurelyNot: 0 0 84124
+7 Robot AtOnesThing Surely: 0 0 716192
+7 Robot AtOnesThing DoubtByWrong: 0 0 716192
+7 Robot AtOnesThing Doubt: 0 1360 743412
+7 Robot AtOnesThing SurelyNot: 0 0 716192
+7 Robot ForItsSake Surely: 0 0 78047
+7 Robot ForItsSake DoubtByWrong: 0 0 78047
+7 Robot ForItsSake Doubt: 0 0 78047
+7 Robot ForItsSake SurelyNot: 0 0 78047
+7 Thing Danger Surely: 0 0 919706
+7 Thing Danger DoubtByWrong: 0 0 919706
+7 Thing Danger Doubt: 0 0 919706
+7 Thing Danger SurelyNot: 0 0 919706
+7 Thing AtOnesThing Surely: 0 0 679019
+7 Thing AtOnesThing Doubt: 0 0 679019
+7 Thing AtOnesThing SurelyNot: 0 0 679019
+8 Robot Danger Surely: 0 72 113844
+8 Robot Danger DoubtByWrong: 0 72 113844
+8 Robot Danger Doubt: 0 72 113844
+8 Robot Danger SurelyNot: 0 72 113844
+8 Robot AtOnesThing Surely: 0 680 579089
+8 Robot AtOnesThing DoubtByWrong: 0 680 579089
+8 Robot AtOnesThing Doubt: 0 680 579089
+8 Robot AtOnesThing SurelyNot: 0 680 579089
+8 Robot ForItsSake Surely: 0 48 394054
+8 Robot ForItsSake DoubtByWrong: 0 48 394054
+8 Robot ForItsSake Doubt: 0 48 394054
+8 Robot ForItsSake SurelyNot: 0 48 394054
+8 Thing Danger Surely: 0 36 183966
+8 Thing Danger DoubtByWrong: 0 36 183966
+8 Thing Danger Doubt: 0 36 183966
+8 Thing Danger SurelyNot: 0 36 183966
+8 Thing AtOnesThing Surely: 0 16 942013
+8 Thing AtOnesThing Doubt: 0 16 942013
+8 Thing AtOnesThing SurelyNot: 0 16 942013
+10 Robot Danger Surely: 0 102 912307
+10 Robot Danger DoubtByWrong: 0 108 961778
+10 Robot Danger Doubt: 0 102 912307
+10 Robot Danger SurelyNot: 0 144 470240
+10 Robot AtOnesThing Surely: 0 1020 639404
+10 Robot AtOnesThing DoubtByWrong: 0 1020 639404
+10 Robot AtOnesThing Doubt: 0 1020 639404
+10 Robot AtOnesThing SurelyNot: 0 1360 743412
+10 Robot ForItsSake Surely: 0 48 44791
+10 Robot ForItsSake DoubtByWrong: 0 48 44791
+10 Robot ForItsSake Doubt: 0 48 44791
+10 Robot ForItsSake SurelyNot: 0 48 44791
+10 Thing Danger Surely: 0 36 103805
+10 Thing Danger DoubtByWrong: 0 36 103805
+10 Thing Danger Doubt: 0 36 103805
+10 Thing Danger SurelyNot: 0 36 103805
+10 Thing AtOnesThing Surely: 0 0 679019
+10 Thing AtOnesThing Doubt: 0 0 679019
+10 Thing AtOnesThing SurelyNot: 0 0 679019
+11 Robot Danger Surely: 0 0 84124
+11 Robot Danger DoubtByWrong: 8 0 690871
+11 Robot Danger Doubt: 0 0 84124
+11 Robot Danger SurelyNot: 0 0 84124
+11 Robot AtOnesThing Surely: 0 0 716192
+11 Robot AtOnesThing DoubtByWrong: 0 0 716192
+11 Robot AtOnesThing Doubt: 0 0 716192
+11 Robot AtOnesThing SurelyNot: 0 0 716192
+11 Robot ForItsSake Surely: 0 0 78047
+11 Robot ForItsSake DoubtByWrong: 0 0 78047
+11 Robot ForItsSake Doubt: 0 0 78047
+11 Robot ForItsSake SurelyNot: 0 0 78047
+11 Thing Danger Surely: 0 0 919706
+11 Thing Danger DoubtByWrong: 0 0 919706
+11 Thing Danger Doubt: 0 0 919706
+11 Thing Danger SurelyNot: 0 0 919706
+11 Thing AtOnesThing Surely: 0 0 679019
+11 Thing AtOnesThing Doubt: 0 0 679019
+11 Thing AtOnesThing SurelyNot: 0 0 679019
+R7 Robot Danger Surely: 14 40 111868
+R7 Robot Danger DoubtByWrong: 0 0 84124
+R7 Robot Danger Doubt: 0 0 84124
+R7 Robot Danger SurelyNot: 0 0 84124
+R7 Robot AtOnesThing Surely: 40 400 821256
+R7 Robot AtOnesThing DoubtByWrong: 0 0 716192
+R7 Robot AtOnesThing Doubt: 0 0 716192
+R7 Robot AtOnesThing SurelyNot: 0 0 716192
+R7 Robot ForItsSake Surely: 0 0 78047
+R7 Robot ForItsSake DoubtByWrong: 0 0 78047
+R7 Robot ForItsSake Doubt: 0 0 78047
+R7 Robot ForItsSake SurelyNot: 0 0 78047
+R7 Thing Danger Surely: 0 0 919706
+R7 Thing Danger DoubtByWrong: 0 0 919706
+R7 Thing Danger Doubt: 0 0 919706
+R7 Thing Danger SurelyNot: 0 0 919706
+R7 Thing AtOnesThing Surely: 0 0 679019
+R7 Thing AtOnesThing Doubt: 0 0 679019
+R7 Thing AtOnesThing SurelyNot: 0 0 679019
+R35 Robot Danger Surely: 0 0 84124
+R35 Robot Danger DoubtByWrong: 0 0 84124
+R35 Robot Danger Doubt: 0 0 84124
+R35 Robot Danger SurelyNot: 0 0 84124
+R35 Robot AtOnesThing Surely: 0 0 716192
+R35 Robot AtOnesThing DoubtByWrong: 0 0 716192
+R35 Robot AtOnesThing Doubt: 0 0 716192
+R35 Robot AtOnesThing SurelyNot: 0 0 716192
+R35 Robot ForItsSake Surely: 0 0 78047
+R35 Robot ForItsSake DoubtByWrong: 0 0 78047
+R35 Robot ForItsSake Doubt: 0 0 78047
+R35 Robot ForItsSake SurelyNot: 0 0 78047
+R35 Thing Danger Surely: 0 0 919706
+R35 Thing Danger DoubtByWrong: 0 0 919706
+R35 Thing Danger Doubt: 0 0 919706
+R35 Thing Danger SurelyNot: 0 0 919706
+R35 Thing AtOnesThing Surely: 0 32 234632
+R35 Thing AtOnesThing Doubt: 0 0 679019
+R35 Thing AtOnesThing SurelyNot: 0 0 679019
+R38 Robot Danger Surely: 0 16 239858
+R38 Robot Danger DoubtByWrong: 0 16 239858
+R38 Robot Danger Doubt: 0 16 239858
+R38 Robot Danger SurelyNot: 0 16 239858
+R38 Robot AtOnesThing Surely: 0 448 160914
+R38 Robot AtOnesThing DoubtByWrong: 0 448 160914
+R38 Robot AtOnesThing Doubt: 0 448 160914
+R38 Robot AtOnesThing SurelyNot: 0 448 160914
+R38 Robot ForItsSake Surely: 0 32 959386
+R38 Robot ForItsSake DoubtByWrong: 0 32 959386
+R38 Robot ForItsSake Doubt: 0 32 959386
+R38 Robot ForItsSake SurelyNot: 0 32 959386
+R38 Thing Danger Surely: 0 0 919706
+R38 Thing Danger DoubtByWrong: 0 0 919706
+R38 Thing Danger Doubt: 0 0 919706
+R38 Thing Danger SurelyNot: 0 0 919706
+R38 Thing AtOnesThing Surely: 0 0 679019
+R38 Thing AtOnesThing Doubt: 0 0 679019
+R38 Thing AtOnesThing SurelyNot: 0 0 679019

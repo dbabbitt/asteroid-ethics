@@ -1874,6 +1874,7 @@ pub fn run(args: &[String]) -> String {
         Some("wrongs") => crate::wrongs::report(),
         Some("second") => crate::second::report(),
         Some("core") => crate::second::core(rest.get(1).map(String::as_str)),
+        Some("core-table") => crate::second::core_table(),
         Some("together") => crate::together::report(),
         Some("union-table") => crate::wrongs::union_table(),
         Some("exec-table") => exec_table(),
@@ -1883,7 +1884,7 @@ pub fn run(args: &[String]) -> String {
             let w = |o: &Opts| reflect(o).err().unwrap_or_else(|| "passes".into());
             format!("{}\n  coupled: {}\n  split:   {}\n", s.name(), w(&o), w(&Opts { split: true, ..o }))
         }).collect(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|surplus|parts|characterise|openness|reach|duties|wrongs|second|core [R1..R39]|together|union-table|exec-table|witnesses|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|surplus|parts|characterise|openness|reach|duties|wrongs|second|core [R1..R39]|core-table|together|union-table|exec-table|witnesses|premises] [options], not {x}"),
     }
 }
 

@@ -133,7 +133,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 
 ## 8. How it was checked
 
-*The eleven sentences are in the program one by one,* and `ae justify core` puts them side by side. How to change one is in [tests.md](tests.md#the-premises).
+*The eleven sentences are in the program one by one,* and in Lean once more (`lean/Core.lean`), and `ae justify core` puts them side by side. How to change one is in [tests.md](tests.md#the-premises).
 
 Every theorem named here is proved in `lean/Justify.lean`, for any number of robots and any length of time where it says so. The tables are run through by `ae justify second`. The two don't show that the premises are true, nor that the words in section 2 mean what the formulas say. That is for a reader to judge, and the ledger names for each result what it rests on and where it stops.
 

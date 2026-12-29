@@ -8181,7 +8181,7 @@ pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32
 }
 
 /// The one answer of P3′: you would stop a use that was rightly begun and not let go. Whatever has no such answer against it is open.
-fn one_answer_on_things(t: &Thing) -> bool {
+pub(super) fn one_answer_on_things(t: &Thing) -> bool {
     let gone = t.how == How::NotInHand && t.kind == Sort::Loaf && t.spoils;
     let thief = t.act == Act::KeepForOwner && t.whose == Whose::Thirds && (t.how == How::ByWrong || t.how == How::GoodFaith);
     t.whose == Whose::Nobodys || t.whose == Whose::Askers || thief || !((t.act > Act::Use && !(gone && t.act == Act::Have)) || t.busy)

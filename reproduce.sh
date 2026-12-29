@@ -47,6 +47,9 @@ if ! cmp -s "$out/lean-headlines.txt" lean/headlines.txt; then echo "lean/headli
 echo "lean/headlines.txt is Lean's output ($(grep -c '^theorem' lean/headlines.txt) theorems)"
 # labelled title over every short sequence of events, which the Rust test rust_and_lean_agree_on_transfers
 # compares with Rust's own title function
+(cd lean && lean Core.lean) > "$out/lean-core-table.txt"
+if ! cmp -s "$out/lean-core-table.txt" lean/core_table.txt; then echo "lean/core_table.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/core_table.txt is Lean's output ($(wc -l < lean/core_table.txt) groups of cases)"
 (cd lean && sh labelled_table.sh) > "$out/lean-labelled-table.txt"
 if ! cmp -s "$out/lean-labelled-table.txt" lean/labelled_table.txt; then echo "lean/labelled_table.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/labelled_table.txt is Lean's output ($(wc -l < lean/labelled_table.txt) sequences)"

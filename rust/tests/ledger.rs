@@ -473,6 +473,16 @@ fn rust_and_lean_agree_on_the_combined_model() {
     assert_eq!(rust.lines().count(), lean.lines().count());
 }
 
+/// The premises of the small model, said once in Rust (rust/justify/src/second/premises.rs) and once in Lean (lean/Core.lean), give the same answer in every case of the two tables:
+/// lean/core_table.txt is Lean's output (reproduce.sh checks it). A line is a premise and a group of cases, so the first that differs says where to look.
+#[test]
+fn rust_and_lean_agree_on_the_premises() {
+    let (lean, rust) = (read("lean/core_table.txt"), ae_justify::second::core_table());
+    let differ: Vec<String> = lean.lines().zip(rust.lines()).filter(|(l, r)| l != r).map(|(l, r)| format!("Lean {l}, Rust {r}")).collect();
+    assert!(differ.is_empty(), "a premise was changed in one place only (yes, no, sum):\n{}", differ.join("\n"));
+    assert_eq!(rust.lines().count(), lean.lines().count());
+}
+
 /// docs/a-priori.md sorts every reading of premises.md §1 by who has to grant it: each stands in exactly one of its tables.
 #[test]
 fn a_priori_page_lists_every_reading_once() {
