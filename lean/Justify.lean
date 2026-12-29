@@ -26192,3 +26192,15 @@ theorem told_or_all {W V : Type} (look : W → V) (mayTake : W → Prop) (told :
   (Classical.em (mayTake burnt)).elim (fun b => Or.inl ⟨b, (told _ _ alike).1 b⟩) fun n => Or.inr ⟨n, fun u => n ((told _ _ alike).2 u)⟩
 
 end AE.OwnMaking
+
+namespace AE.NeitherHadAPart
+
+/-- **Where neither had a part, the clause can't be kept.** If one of two goes without whatever is done, and neither had a part in it, then somebody goes without for what it had no part in, under every rule. So by R20 no rule is at fault for it. -/
+theorem no_rule_can {R Rule : Type} (without : Rule → R → Prop) (part : R → Prop) (a b : R) (one : ∀ l, without l a ∨ without l b) (na : ¬ part a) (nb : ¬ part b) (l : Rule) : ¬ ∀ r, without l r → part r :=
+  fun k => (one l).elim (fun h => na (k a h)) fun h => nb (k b h)
+
+/-- **Two rules are left**: if they may not put each other out in turn, and one of them may have the thing, then either whoever is there stays or whoever had it first has it back. -/
+theorem one_or_the_other (stays back : Prop) (rests : ¬ (stays ∧ back)) (somebody : stays ∨ back) : (stays ∧ ¬ back) ∨ (back ∧ ¬ stays) :=
+  somebody.elim (fun s => Or.inl ⟨s, fun b => rests ⟨s, b⟩⟩) fun b => Or.inr ⟨b, fun s => rests ⟨s, b⟩⟩
+
+end AE.NeitherHadAPart

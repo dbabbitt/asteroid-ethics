@@ -133,6 +133,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #403 | #406 | *corrected:* who goes without, in P1 |
 | #406 | #407 | *corrected:* who goes without, in P1 |
 | #406 | #409 | kept up |
+| #406 | #454 | mended in the short paper |
 | #407 | #408 | *corrected:* who goes without, in P1 |
 | #407 | #411 | *corrected:* what counts as its doing |
 | #410 | #411 | *corrected:* what counts as its doing |
@@ -164,6 +165,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #441 | #444 | kept up |
 | #448 | #449 | not named there |
 | #448 | #450 | in both papers now |
+| #448 | #454 | mended in the short paper |
 | #449 | #450 | in both papers now |
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |

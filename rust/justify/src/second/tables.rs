@@ -10789,3 +10789,36 @@ pub(super) fn want_of_ones_making() -> Check {
     counts(format!("{round:?} {burnt:?}"), "[0, 0, 0, 0, 0, 0, 0, 2, 4, 0, 18, 36, 0, 0, 4, 0, 0, 36] [([2, 0], [0, 0]), ([18, 0], [0, 0]), ([2, 2], [2, 2]), ([18, 18], [18, 18]), ([2, 0], [2, 0]), ([18, 0], [18, 0])]")?;
     Ok(cases)
 }
+
+/// Neither had a part (#454). Two can't be heard or live without one thing, can't take turns, and neither did a wrong. The first had it and lost hold of it: by a flood, by a third's wrong, or since it was only away. The other is there now: it gave up its own for it or had none, and could tell that it was somebody's or couldn't.
+/// A rule says of each of the 12 cases whether the one that is there stays, goes, or whether each may put the other out: 531441 rules.
+/// Counted: the rules left if whoever had a part goes without, and whoever is only put back where it was; if also like losses have like verdicts (P2); if also nobody may be put out in turn (#450); and what those that are left say. And the cases in which neither had a part, so that no rule can do what P1's last clause says.
+pub(super) fn neither_had_a_part() -> Check {
+    let every: Vec<(u32, bool, bool)> = (0..12u32).map(|c| (c % 3, c / 3 % 2 == 1, c / 6 == 1)).collect(); // how it was lost, gave up its own, could tell
+    // to give up one's own for what is somebody's, and to know it, is one's own doing (#436); and whoever gave up nothing goes back to where it was (#341)
+    let part = |c: usize| every[c].1 && every[c].2;
+    let put_back = |c: usize| !every[c].1;
+    let unmet = (0..12).filter(|&c| !part(c) && !put_back(c)).count();
+    let mut left = [0u32; 3];
+    let mut say = std::collections::BTreeSet::new();
+    let mut cases = 0u64;
+    for code in 0..3u32.pow(12) {
+        cases += 1;
+        let says = |c: usize| code / 3u32.pow(c as u32) % 3; // 0 it stays, 1 it goes, 2 each may put the other out
+        if (0..12).any(|c| (part(c) || put_back(c)) && says(c) != 1) {
+            continue;
+        }
+        left[0] += 1;
+        if (0..12).any(|c| (0..12).any(|d| (every[c].1, every[c].2) == (every[d].1, every[d].2) && says(c) != says(d))) {
+            continue;
+        }
+        left[1] += 1;
+        if (0..12).any(|c| says(c) == 2) {
+            continue;
+        }
+        left[2] += 1;
+        say.insert((0..12).filter(|&c| says(c) == 0).map(|c| every[c]).collect::<Vec<_>>());
+    }
+    counts(format!("{unmet} {left:?} {say:?}"), "3 [27, 3, 2] {[], [(0, true, false), (1, true, false), (2, true, false)]}")?;
+    Ok(cases)
+}
