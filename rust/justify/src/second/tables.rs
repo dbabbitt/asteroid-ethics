@@ -9541,3 +9541,44 @@ pub(super) fn waiting_through_hands() -> Check {
     counts(format!("{cases} rounds {rounds} {faults:?} anew {again}, of these after it was told {after_told}"), "36 rounds 142 [[24, 0], [0, 0], [0, 47]] anew 45, of these after it was told 28")?;
     Ok(cases)
 }
+
+/// Two dangers in one thing (#424). It goes through three hands, rightly each time. One danger was there from the start; the other comes in with the first, the second or the third hand, that altered it. The harm comes of the one, of the other, or only of both together. Of each danger each hand couldn't tell, would have been told had it asked, or saw it.
+/// #421 frees whoever owes once somebody takes the thing on and knows of the danger. Of which? Read of any (0), or of what did the harm (1).
+/// Counted: that one is let off that could tell of what did the harm and had brought it or passed it on, with nobody taking it on since that knew of that; and that one owes that couldn't tell of it, or had handed the thing on before it was there.
+pub(super) fn two_dangers() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 2];
+    let mut owe = [0u32; 4];
+    for (second, harm, code) in (0..3 * 3 * 729u32).map(|c| ((c % 3) as usize, c / 3 % 3, c / 9)) {
+        cases += 1;
+        // 0 couldn't tell, 1 would have been told had it asked, 2 saw it
+        let sees = |hand: usize, danger: u32| code / 3u32.pow(2 * hand as u32 + danger) % 3;
+        let of_harm = |hand: usize| match harm {
+            2 => sees(hand, 0).min(sees(hand, 1)),
+            d => sees(hand, d),
+        };
+        // had it a part: the first danger is there from the start; of the other it has one from when it came in
+        let part = |hand: usize| harm != 1 || hand >= second;
+        let any = |hand: usize| sees(hand, 0).max(if hand >= second { sees(hand, 1) } else { 0 });
+        let mut out = [[false; 3]; 2];
+        for (k, o) in out.iter_mut().enumerate() {
+            for hand in 0..3 {
+                let could = if k == 0 { any(hand) } else { of_harm(hand) };
+                if hand > 0 && could == 2 {
+                    *o = [false; 3];
+                }
+                o[hand] = part(hand) && could > 0;
+            }
+        }
+        for (k, o) in out.iter().enumerate() {
+            for hand in 0..3 {
+                let freed = (hand + 1..3).any(|l| of_harm(l) == 2);
+                faults[k][0] += u32::from(part(hand) && of_harm(hand) > 0 && !freed && !o[hand]);
+                faults[k][1] += u32::from(o[hand] && (of_harm(hand) == 0 || !part(hand)));
+            }
+        }
+        owe[out[1].iter().filter(|o| **o).count()] += 1;
+    }
+    counts(format!("{cases} {faults:?} owe {owe:?}"), "6561 [[1948, 2800], [0, 0]] owe [807, 3828, 1602, 324]")?;
+    Ok(cases)
+}

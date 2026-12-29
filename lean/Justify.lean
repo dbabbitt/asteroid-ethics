@@ -25820,3 +25820,15 @@ theorem gives_away_what_it_could_have (may : Bool → Prop) (rule : ∀ elsewher
 theorem giver_owes_for_the_wait (owes made_it_wait could : Prop) (has_part : made_it_wait → could → owes) (gave : made_it_wait) (told : could) : owes := has_part gave told
 
 end AE.WaitsOn
+
+namespace AE.TwoDangers
+
+/-- **Told of which?** `told d`: the next one was told of the danger `d` and took it on. If that frees one of what was told and of nothing else, then to tell of the small one doesn't free one of the big one. -/
+theorem told_of_which {D : Type} (owes told : D → Prop) (rule : ∀ d, owes d ↔ ¬ told d) (small big : D) (said : told small) (silent : ¬ told big) : ¬ owes small ∧ owes big :=
+  ⟨fun o => (rule small).mp o said, (rule big).mpr silent⟩
+
+/-- **Together only.** If a harm comes of two dangers together, one knows of it if one knows of both; and to have been told of one alone isn't to have been told of it. -/
+theorem half_told (knows_first knows_second knows_harm : Prop) (both : knows_harm ↔ knows_first ∧ knows_second) (only_first : ¬ knows_second) : ¬ knows_harm :=
+  fun h => only_first (both.mp h).2
+
+end AE.TwoDangers
