@@ -9299,3 +9299,42 @@ pub(super) fn in_anothers_hands() -> Check {
     counts(format!("{cases} silent {silent:?} no part {no_part:?} differ {differ:?} owe {owe:?}"), "80 silent [3, 0] no part [[0, 0], [12, 12]] differ [[8, 0], [4, 7], [0, 13], [2, 7]] owe [4, 11, 32, 33]")?;
     Ok(cases)
 }
+
+/// Robbed, and silent (#420). Somebody's dangerous thing was taken by a thief, and harms a third one. It had been kept so that it would have done harm where it was as well, or so that it was safe; it goes off by itself, or the thief does the harm with it; and whoever was robbed sees it coming, would have been told had it asked, or couldn't tell. Does it owe for that, having warned nobody?
+/// All 4096 rules. Asked of each: a thief's wrong takes nothing off whoever was careless (R21), and puts nothing on whoever wasn't, so that this one owes no more than any other that saw it (#155); nobody owes for what it couldn't tell (#290), nor for what a thief chose to do (#370).
+pub(super) fn robbed_and_silent() -> Check {
+    let mut cases = 0u64;
+    // safe where it was, by the thief's own choice, what it could tell
+    let states: Vec<(bool, bool, u32)> = (0..12u32).map(|c| (c % 2 == 1, c / 2 % 2 == 1, c / 4)).collect();
+    // what each condition says of a case, if it speaks of it
+    let says = |k: usize, (safe, by_thief, sees): (bool, bool, u32)| -> Option<bool> {
+        match k {
+            0 => (!safe && !by_thief && sees < 2).then(|| neglect_answered(Near::Keeper, 0, 0, 0)), // as if it had never been stolen
+            1 => safe.then(|| neglect_answered(Near::By, 0, 0, 0)), // its keeping brought nothing: a bystander
+            2 => (sees == 2).then(|| neglect_answered(Near::Keeper, 1, 0, 0)),
+            _ => by_thief.then_some(false), // it didn't help it on
+        }
+    };
+    let fits_all = |rule: u32, but: usize| (0..4).filter(|k| *k != but).all(|k| states.iter().enumerate().all(|(i, s)| says(k, *s).is_none_or(|v| v == (rule >> i & 1 == 1))));
+    let mut left = vec![];
+    let mut without = [0u32; 4];
+    for rule in 0..1u32 << states.len() {
+        cases += 1;
+        if fits_all(rule, 4) {
+            left.push(rule);
+        }
+        for (k, n) in without.iter_mut().enumerate() {
+            *n += u32::from(fits_all(rule, k));
+        }
+    }
+    // the rivals: never (#419), and whoever sees it owes a word. How often each parts from the four
+    let rivals: [&dyn Fn((bool, bool, u32)) -> bool; 2] = [&|_| false, &|(_, _, sees)| sees == 0];
+    let mut faults = [[0u32; 4]; 2];
+    for (f, r) in faults.iter_mut().zip(rivals) {
+        for (k, n) in f.iter_mut().enumerate() {
+            *n += states.iter().filter(|s| says(k, **s).is_some_and(|v| v != r(**s))).count() as u32;
+        }
+    }
+    counts(format!("{left:?} without {without:?} rivals {faults:?}"), "[17] without [4, 4, 2, 4] rivals [[2, 0, 0, 0], [1, 2, 0, 2]]")?;
+    Ok(cases)
+}

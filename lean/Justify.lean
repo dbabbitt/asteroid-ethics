@@ -25774,3 +25774,11 @@ theorem to_say_it_is_enough (owes : Bool → Prop) (other_knew : Bool → Prop) 
   ⟨fun o => (rule true).mp o told, (rule false).mpr silent⟩
 
 end AE.Handed
+
+namespace AE.Robbed
+
+/-- **Robbed, and silent.** `safe`: where it was kept it would have harmed nobody; `chosen`: the thief did the harm with it; `could`: whoever was robbed could tell. If a theft takes nothing off one that was careless (#361, R21) and puts nothing on one that wasn't (#155), and nobody owes for what it couldn't tell (#290) or for what a thief chose (#370), it owes exactly as if nothing had been stolen. -/
+theorem owes_as_if_not_robbed (owes safe chosen could : Prop) (not_freed : ¬ safe → ¬ chosen → could → owes) (not_burdened : safe → ¬ owes) (its_own_wrong : chosen → ¬ owes) (untold : ¬ could → ¬ owes) : owes ↔ ¬ safe ∧ ¬ chosen ∧ could :=
+  ⟨fun o => ⟨fun s => not_burdened s o, fun c => its_own_wrong c o, Classical.byContradiction fun n => untold n o⟩, fun ⟨a, b, c⟩ => not_freed a b c⟩
+
+end AE.Robbed
