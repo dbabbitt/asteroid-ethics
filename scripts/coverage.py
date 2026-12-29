@@ -16,6 +16,9 @@ rows = [[c.strip() for c in l.strip('|').split(' | ')] for l in page.split('\n')
 table = {r[0]: r[1].strip('`') for r in rows if len(r) == 3 and r[1].startswith('`')}
 beside = {t: sorted({c for r in rows if len(r) == 4 and r[2] == 'compared' and t in r[:2] for c in re.findall(r'`(\w+)`', r[3])}) for t in table}
 
+# and the checks that put a table beside results that have no table of their own
+for t, names in re.findall(r'^\*Beside results without a table, (.+?):\* (.+)$', page, re.M): beside[t] = sorted({*beside[t], *re.findall(r'`(\w+)`', names)})
+
 shutil.copytree(ROOT + '/rust/justify/src', WORK + '/src'); os.chdir(WORK)
 if os.path.exists(ROOT + '/rust/Cargo.lock'): shutil.copy(ROOT + '/rust/Cargo.lock', 'Cargo.lock')
 open('Cargo.toml', 'w').write('[workspace]\n[package]\nname = "ae-justify"\nversion = "0.1.0"\nedition = "2021"\n[dependencies]\nrayon = "1"\nrustc-hash = "2"\n[profile.release]\nopt-level = 1\n')

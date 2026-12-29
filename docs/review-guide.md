@@ -154,7 +154,7 @@ in a way the proofs can't show:
 | "A forbidden act changes nothing" speaks of uses, and removing whoever is in the way is a way of using one's own | #160 | Is this R29 under another name? |
 | Who does only what it may keeps its permission, though it is lost for good if it does otherwise | #162 | Is a permission kept if one can lose it for good? |
 | The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, great pain | #164, #167 | Why these? A thief that is never found leaves only an empty claim |
-| A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? The first of a new kind isn't protected |
+| A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? *By these words the first of a new kind wasn't protected; since #435 (adopted by Claude, to be reviewed) it is, unless it has no more than something shown to be unable* |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
 | Nobody has to show or keep evidence for a claim it has no part in (from the author's decision on duties, #155) | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |
@@ -178,7 +178,7 @@ in a way the proofs can't show:
 | For a drone, a child among them, only what can't be made good counts against its guardian | #187 | Is great distress that passes no loss at all? |
 | A guardian's breach ends its guardianship at once, and whoever then takes the drone in is its guardian | #188 | Should one breach be enough? Who says that there was one? |
 | A breach of guardianship owes the least for which somebody accepts the drone | #189 | What if the only taker asks for all there is? |
-| Where a guardian may be about to cost its drone something lasting, the drone may be taken out and given back; it is kept only where the breach is sure | #190 (*adopted for now*) | Does that let too many take drones on a suspicion? Who judges when it goes back? |
+| Where a guardian may be about to cost its drone something lasting, the drone may be taken out and given back; it is kept only where the breach is sure, *and its guardian saw it, or was told and goes on (#432)* | #190 (*adopted for now*) | Does that let too many take drones on a suspicion? Who judges when it goes back? |
 | To justify a rule to somebody has to leave that one what asking and objecting use | #191 | Is an objection that may not be made unanswered? Is this R23 under another name? |
 | An objection is judged by what it says, and not by who raises it | #192 | Is that R23, or impartiality again? Is the egoist's refusal more than a refusal to argue? |
 | An objection is heard only if some way to make it, now, is left whatever others lawfully do | #193 | Is "later" really no answer, where "elsewhere" is one? Does this put security in by another name? |

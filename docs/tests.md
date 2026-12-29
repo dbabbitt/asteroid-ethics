@@ -103,9 +103,27 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | harms | who pays | compared | `who_owes_thrice` (#415) |
 | neglect | who pays | compared | `who_owes_thrice` (#415) |
 
+*Beside results without a table, conduct:* `operate_on_a_doubt` (#437, with #181 and #187), `not_needed_or_not_used` (#438, with #113).
+
 *The reasons were gone through once* (#418, #419): two of nineteen didn't hold, and both hid a fault. With them three more pairs turned out to meet by way of conduct. Fourteen are left.
 
 *Two at a time isn't all.* #421 put deals, things and who owes on one course of events, and found that a rule that was right for one step let somebody off over two. So a rule on *a step* is also to be tried on several in a row: `courses` in the program goes through every course of events up to a length, given what may come next (#421 and #428 use it).
+
+### <a id="never-reached"></a>What no comparison reaches
+
+`scripts/coverage.py` lists the outcomes of single conditions that no comparison brings about. There were 22 of 262 when it was written. *Going through them found two faults,* #436 and #437, in the table on conduct and that on things. 17 are left. Each is one sentence that no other table speaks of:
+
+| Table | What never comes about | Why no other table asks it |
+|---|---|---|
+| conduct | somebody uninvolved is left worse off (`clear` is never false) | #174 forbids it whatever else holds; no other table has a bystander |
+| conduct | a drone that is killed | #188 forbids it whatever else holds |
+| conduct | a *thing* that may be a danger, on a doubt | only #182 speaks of stopping what has done nothing yet; who pays for that is asked once it is stopped |
+| conduct | a drone whose own wrong made the doubt | there is none: a drone does no wrong (#188). The words stand there for the reader |
+| guardians | a hold, or a word to whoever sent it, that wouldn't help | the table on conduct takes it as given that an act does what it is for |
+| things | one's own thing that one uses | nobody else is touched |
+| deals | the last of what one argues with, sold | it doesn't pass (#292), and is then its giver's in the table of things |
+
+*Doubt these first,* and look here again when a table gets a new input.
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 
