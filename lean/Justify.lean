@@ -26012,3 +26012,15 @@ theorem want_has_no_part {C L : Type} (stops : C → L) (may : C → Prop) (by_w
   by_what_it_stops hungry fed same
 
 end AE.Spare
+
+namespace AE.FindAndFetch
+
+/-- **To give it back once found doesn't undo the search.** What one owes is what its act surely cost, whatever it did afterwards. So a taker that refuses nothing still owes the search. -/
+theorem the_search_is_owed (owes caused refused : Prop) (certain_loss : caused → owes) (c : caused) (_gave_back : ¬ refused) : owes :=
+  certain_loss c
+
+/-- **No surcharge.** With `loss = thing + search`, whoever pays both leaves its victim exactly where it was, and pays nothing over. -/
+theorem no_more_than_before (had thing search : Nat) (enough : thing + search ≤ had) : had - (thing + search) + (thing + search) = had :=
+  Nat.sub_add_cancel enough
+
+end AE.FindAndFetch

@@ -14,6 +14,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #17 | #386 | not named there |
 | #30 | #381, #383 | *corrected:* lies and prices |
 | #40 | #386 | kept up |
+| #43 | #439 | *corrected:* the paper had the cost of the search as a premise, and holding one that cannot pay as if it were adopted |
 | #88 | #377 | kept up |
 | #111 | #377 | not named there |
 | #115 | #405 | *corrected:* a doubt that the wrong made |
@@ -65,6 +66,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #289 | #414 | *corrected:* a drone whose guardian is dead |
 | #289 | #415 | kept up |
 | #289 | #419 | kept up |
+| #291 | #439 | not named there |
 | #292 | #408 | not named there |
 | #297 | #426 | *corrected:* what counts as a harm there |
 | #298 | #343, #345 | not named there |

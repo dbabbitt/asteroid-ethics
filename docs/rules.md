@@ -124,7 +124,7 @@ Want by itself opens nothing (#237).
 | a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't; if another did a wrong with it, only if it saw that coming |
 | a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
 
-*Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
+*Could tell* means that it saw it, was told, or would have been told had it asked (#290). That counts for what is owed. For force only what it saw or was told counts (#291). What an act on one's own things does by way of weather, animals or chance is owed for only if it could be told; what one does to another's things, always. Whoever took a thing with its own hand owes what finding it surely cost (#439). Whoever refuses what it surely owes also owes what fetching it surely cost, in its turn (#289, #291).
 
 *In what order (#370).* The wrongdoer pays first. If the victim can't have it from that one, or not yet, it has it from whoever had a part and did no wrong: a hand that was duped, the guardian of a drone that another sent, a defender that hit a bystander, somebody that lives in what a debtor gave away (for the wait only, #417; also if it knew and gave it on in silence, #423). These have it back from the wrongdoer. What is left the victim bears, and never a stranger.
 

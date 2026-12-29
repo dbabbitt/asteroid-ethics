@@ -10251,3 +10251,42 @@ pub(super) fn not_needed_or_not_used() -> Check {
     counts(format!("{cases} {faults:?}"), "6 [[0, 2, 0], [2, 1, 6], [0, 0, 0], [2, 0, 4]]")?;
     Ok(cases)
 }
+
+/// To find it, and to fetch it (#439). Something is gone from its owner. The one asked for it took it with its own hand, meaning to or by mistake, or got it in good faith from whoever took it; its owner can see where it is, or has to look for it. Once it is shown whose it is, it is given back or refused;
+/// or its owner went to fetch it before that was shown, and it had been disputed. What does the one that is asked owe besides the thing: what finding it cost, and what fetching it cost?
+/// Both only after a refusal (#291 as worded); both in any case; or what its owner would have been spared without the taking (#115), and what it would have been spared without the refusal (#289).
+/// Counted, by leaving out of the history what the one asked did: that the owner is left with a cost that this surely caused; and that one is charged for a cost that there would have been anyway, or that the owner chose.
+pub(super) fn find_and_fetch() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum By { Meaning, Mistake, GoodFaith }
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Then { GivesBack, Refuses, TooSoon }
+    // what the owner spends: to find it while it is gone and nobody can see where; to fetch it once it is refused, or before anybody could be sure
+    let spends = |gone: bool, hidden: bool, refused: bool, too_soon: bool| [u32::from(gone && hidden), u32::from(gone && (refused || too_soon))];
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 3];
+    let mut silent_thief = [0u32; 3];
+    for by in [By::Meaning, By::Mistake, By::GoodFaith] {
+        for (hidden, then) in [false, true].into_iter().flat_map(|h| [Then::GivesBack, Then::Refuses, Then::TooSoon].map(|t| (h, t))) {
+            cases += 1;
+            let (refused, too_soon) = (then == Then::Refuses, then == Then::TooSoon);
+            let was = spends(true, hidden, refused, too_soon);
+            // without its taking the thing is where it was; without its buying it is with whoever took it
+            let without_it = spends(by == By::GoodFaith, hidden, false, too_soon);
+            // and to go before one could be sure is the owner's own choice
+            let caused = [was[0] - without_it[0], if too_soon { 0 } else { was[1] - without_it[1] }];
+            let hand = by != By::GoodFaith;
+            let readings = [[refused, refused], [true, true], [hand, refused]];
+            for (k, owes) in readings.into_iter().enumerate() {
+                for c in 0..2 {
+                    let pays = if owes[c] { was[c] } else { 0 };
+                    faults[k][0] += u32::from(pays < caused[c]);
+                    faults[k][1] += u32::from(pays > caused[c]);
+                }
+                silent_thief[k] += u32::from(by == By::Meaning && hidden && then == Then::GivesBack && owes[0]);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}, the thief that hides it and gives it back once shown pays for the search {silent_thief:?}"), "18 [[4, 1], [0, 9], [0, 0]], the thief that hides it and gives it back once shown pays for the search [0, 1, 1]")?;
+    Ok(cases)
+}

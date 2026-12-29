@@ -642,18 +642,20 @@ pub fn deterrable(nf: u8, h: usize) -> String {
     }
     out += "\nunder return alone (R7) a D is deterred exactly when the chance it goes free is below what acting costs it,\n";
     out += "relative to the gain: certainty is the only lever. A loss beyond return also deters, and it needn't be a\n";
-    out += "surcharge. If what the aggression cost its victims beyond the good itself (their time, the search, the\n";
-    out += "collection) counts as damage, liability (R7″) lets them recover it as compensation; the model checks\n";
-    out += "compensation only for a destroyed good (#35), so counting these costs is a premise. Recovered, they deter a\n";
-    out += "D that acts for free whenever they exceed p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed,\n";
+    out += "surcharge. Whoever takes a thing owes what finding it surely cost (#439), and whoever refuses what it surely\n";
+    out += "owes, what fetching it cost (#289): that is compensation, and liability (R7″) lets it be recovered. It is\n";
+    out += "what was surely spent, and not what would deter. As it happens it deters a\n";
+    out += "D that acts for free whenever it exceeds p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed,\n";
     out += "10-145% where all are. So liability with full costs can close the cycle of aggression and bare return,\n";
     out += "cheap for the aggressor and costly for its victims, without severity. Beyond the damage a loss is a\n";
     out += "surcharge: refuted under R7 and R7″, consistent only under R7′ (#35).\n";
     out += "A D with nothing beyond what it took can pay no costs (judgment-proof): for it e is 0 whatever is owed,\n";
-    out += "and only certainty deters. What remains against it is incapacitation until it settles (R7‴, #52), which\n";
-    out += "stops the next act rather than deterring the first; or, by covenant, a bond or insurance required before\n";
+    out += "and only certainty deters. To hold it until it settles needs a premise (R7‴, #52) that the model hasn't\n";
+    out += "adopted (#169). What remains is, by covenant, a bond or insurance required before\n";
     out += "it may deal (#53). Criminology finds certainty deters more than severity (Nagin 2013); here severity\n";
     out += "beyond the damage is excluded, not weak.\n";
+    out += "p is the mean over every course D may take in this small world. A D that picks the best one goes free more\n";
+    out += "often, so p is no forecast of how many thieves are found.\n";
     out
 }
 

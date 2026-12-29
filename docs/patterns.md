@@ -82,7 +82,7 @@ Where two sentences clash as written, one of them has to give way. *If it is alw
 
 ## What we do from now on
 
-*Since then,* by the same causes: a question that one place never asked, #432, #433, #436; rules never put side by side, #434, #435, #437; one word for two things, #431 ("knew"), #438 ("to spare"). **Four of these eight were found by the tools of this page and not by an example:** #431 by the name in the law, #434 by the list of ways, #436 and #437 by the coverage.
+*Since then,* by the same causes: a question that one place never asked, #432, #433, #436; rules never put side by side, #434, #435, #437; one word for two things, #431 ("knew"), #438 ("to spare"), #439 ("fetching", found by a critic). **Four of these nine were found by the tools of this page and not by an example:** #431 by the name in the law, #434 by the list of ways, #436 and #437 by the coverage.
 
 | Suggestion | Against | State |
 |---|---|---|
