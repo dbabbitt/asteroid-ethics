@@ -10366,3 +10366,58 @@ pub(super) fn given_up_before() -> Check {
     counts(format!("{cases} {faults:?}"), "5 [[2, 1, 0], [0, 0, 0], [0, 2, 0], [0, 0, 3]]")?;
     Ok(cases)
 }
+
+/// #431–#442 beside the older rules they weren't made with (#443). A warning to one that was there first, that comes later, or that buys the thing; a store that its owner surely will never use, perhaps, or surely will; a robbed guardian that could still say what its drone needs, asked for its drone's sake or the thief's;
+/// a guardian whose carelessness costs its drone something, that heeds each word and was told that it never looks, or not; a thing that one took from a thief to keep it for its owner, or took from its owner; and a handing over of which it can't be told whether it was a gift, where one of the two destroyed what showed it.
+pub(super) fn newest_together() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing) = (0u64, 0u32);
+    // each sentence: result, yes or no, whether it speaks of the case as written, and whether it does once it is bounded
+    let mut ask = |one: bool, said: &[(u32, bool, bool, bool)]| -> Result<(), String> {
+        cases += 1;
+        let as_written: Vec<(u32, bool)> = said.iter().filter(|s| s.2).map(|s| (s.0, s.1)).collect();
+        clashing += u32::from(pull_apart(&as_written, &mut clashes));
+        let mended: Vec<(u32, bool)> = said.iter().filter(|s| s.3).map(|s| (s.0, s.1)).collect();
+        if mended.is_empty() || mended.iter().any(|s| s.1 != one) {
+            return Err(format!("one rule: {said:?} and {one}"));
+        }
+        Ok(())
+    };
+    // does whoever keeps the danger owe? the other was there first (0), comes later (1), buys the thing (2)
+    for (who, told) in (0..6u32).map(|c| (c % 3, c / 3 == 1)) {
+        let victim = match (who, told) {
+            (0, true) => Victim::WentOnKnowing,
+            (_, true) => Victim::KnewAndCame,
+            _ => Victim::NoPart,
+        };
+        let one = has_to_pay(Part::Keeper, Knew::Saw, false, victim);
+        ask(one, &[(155, true, !told, !told), (429, false, told, told && who > 0), (431, true, told && who == 0, told && who == 0)])?;
+    }
+    // may whoever comes take of the store? its owner surely uses it, perhaps, or surely not
+    for uses in Clear::EACH.iter().copied() {
+        let one = uses == Clear::Not;
+        ask(one, &[(194, false, true, !one), (223, false, true, !one), (438, true, one, one)])?;
+    }
+    // does it have to say a word: for the thief's sake, or its drone's; and does a word help
+    for (for_drone, helps) in [(false, false), (false, true), (true, false), (true, true)] {
+        let one = for_drone && helps;
+        ask(one, &[(222, false, true, !for_drone), (422, false, true, !one), (434, one, for_drone, for_drone)])?;
+    }
+    // may others keep its drone for good? it saw it; heeds a word; was told, too, that it never looks by itself
+    for (saw, heeds, told_so) in (0..8u32).map(|c| (c % 2 == 1, c / 2 % 2 == 1, c / 4 == 1)) {
+        let one = saw || !heeds || told_so;
+        ask(one, &[(188, true, true, one), (432, one, true, true), (432, saw || !heeds, true, !told_so)])?;
+    }
+    // does it owe the search? it took the thing from its owner, or from a thief to keep it for its owner; it left word where it is; it refused
+    for (from_owner, word, refused) in (0..8u32).map(|c| (c % 2 == 1, c / 2 % 2 == 1, c / 4 == 1)) {
+        let one = from_owner && !word;
+        ask(one, &[(439, true, !word, one), (291, false, !refused, false), (74, false, !from_owner, !from_owner), (115, false, word, word)])?;
+    }
+    // may it keep the thing? it can't be told whether it was a gift, and nobody did anything to that (0), or it (1) or the giver (2) destroyed what showed it
+    for by in 0..3u32 {
+        let one = by == 2;
+        ask(one, &[(433, false, true, !one), (170, one, by > 0, by > 0)])?;
+    }
+    counts(format!("{cases} clashing {clashing} {:?}", clashes.iter().map(|(k, n)| (*k, *n)).collect::<Vec<_>>()), "32 clashing 9 [((170, 433), 1), ((188, 432), 3), ((431, 429), 1), ((432, 432), 1), ((434, 222), 1), ((434, 422), 1), ((438, 194), 1), ((438, 223), 1), ((439, 74), 2), ((439, 291), 2)]")?;
+    Ok(cases)
+}

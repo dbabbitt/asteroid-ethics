@@ -26056,3 +26056,15 @@ theorem order_is_no_matter {H : Type} (may chose_and_could_tell : H → Prop) (r
   ⟨fun m => absurd a ((rule first).mp m), fun m => absurd b ((rule later).mp m)⟩
 
 end AE.GivenUp
+
+namespace AE.Newest
+
+/-- **A word frees towards whoever can act on it.** If telling frees only where the other can avert the harm without giving up a use that was there first, it doesn't free towards one that would have to. -/
+theorem a_word_frees_only_who_comes (freed told gives_up_its_use : Prop) (only : freed → told ∧ ¬ gives_up_its_use) (g : gives_up_its_use) : ¬ freed :=
+  fun f => (only f).2 g
+
+/-- **Told that one never looks.** Whoever is told of a habit, and keeps it, sees from then on what comes of it. -/
+theorem a_habit_one_was_told_of (saw_it told_of_habit keeps_it : Prop) (told_is_seen : told_of_habit ∧ keeps_it → saw_it) (t : told_of_habit) (k : keeps_it) : saw_it :=
+  told_is_seen ⟨t, k⟩
+
+end AE.Newest

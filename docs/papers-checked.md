@@ -145,6 +145,9 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #422 | #430 | *corrected:* not for what it could tell of, and would have come anyway |
 | #424 | #429 | not named there |
 | #428 | #434 | not named there |
+| #429 | #443 | not named there |
 | #430 | #434 | not named there |
+| #432 | #443 | not named there |
+| #433 | #443 | not named there |
 | #435 | #441 | *corrected:* the paper now says how it is shown |
 | #436 | #442 | not named there |
