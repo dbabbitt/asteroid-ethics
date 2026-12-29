@@ -9198,3 +9198,52 @@ pub(super) fn friends_and_things() -> Check {
     counts(format!("{states:?} {nobody_told} {worse_than_debtor:?}"), "[[36, 24], [36, 24], [36, 24]] 12 [6, 0, 0]")?;
     Ok(cases)
 }
+
+/// Who bears what permitted force took (#418)? 0 whoever it was done to, as it lost nothing that it would have had, or only by its own wrong; 1 whoever did it; 2 the drone's guardian.
+fn bears_force(f: &Facts, has_guardian: bool) -> u8 {
+    match (f.why, f.on) {
+        _ if f.doing == 0 => 0, // it was its own act that made the force needed (#119)
+        (1, _) | (2, _) => 0,   // put back where it would have been (#237, #286), or helped (#181)
+        (_, 1) if has_guardian => 2, // #188
+        _ => 1,                 // stopped, and did no wrong (#185)
+    }
+}
+
+/// Permitted force beside the table on who pays (#418): every case in which the table of conduct lets a robot or a drone be held, harmed or killed. By the letter of #370 whoever does something to another's body owes, always.
+/// Of each case: did it lose anything that it would have had without what is being stopped? Who bears that? Then what the older sentences say of it, as they are worded: #119, #185 and #188.
+pub(super) fn force_and_payment() -> Check {
+    let mut cases = 0u64;
+    let mut bears = [0u32; 3];
+    let (mut charged, mut lost, mut clashing) = (0u32, [0u32; 2], 0u32);
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    for code in 0..2 * 2 * 3 * 4 * 3 * 3u32 {
+        let (on, guards, why, is, doing, stake) = ((code % 2) as u8, code / 2 % 2 == 1, (code / 4 % 3) as u8, (code / 12 % 4) as u8, (code / 48 % 3) as u8, [0, 2, 3][(code / 144) as usize]);
+        for rest in 0..4 * 2 * 3 * 2 * 2 * 2u32 {
+            let (force, dies, worse) = ((rest % 4) as u8, rest / 4 % 2 == 1, (rest / 8 % 3) as u8);
+            let (told_to_go, barred, has_guardian) = (rest / 24 % 2 == 1, rest / 48 % 2 == 1, rest / 96 == 1);
+            let f = Facts { on, guards, why, is, doing, stake, may_die: false, dies, worse, told_to_go, barred, milder: false, clear: true, force };
+            // a hold by its own guardian is the guardian's say, and a robot has no guardian
+            if guards || (has_guardian && on == 0) || !fits(&f) || !one_rule(&f) {
+                continue;
+            }
+            cases += 1;
+            let who = bears_force(&f, has_guardian);
+            bears[who as usize] += 1;
+            // the letter of #370: its own act, on what is another's
+            charged += u32::from(has_to_pay(Part::Hand, 0, false, 0) && who != 1);
+            // at another's thing: is it ever left worse than without what brought it there? If that was no wrong of its own, and if it was
+            lost[usize::from(doing == 0)] += u32::from(why == 1 && dies && worse > 0);
+            // does whoever used the force owe?
+            let mut says = vec![(119, false)];
+            if doing != 0 && why == 0 {
+                says.push((185, true));
+                if on == 1 {
+                    says.push((188, false));
+                }
+            }
+            clashing += u32::from(pull_apart(&says, &mut clashes));
+        }
+    }
+    counts(format!("{cases} {bears:?} {charged} {lost:?}, {clashing} {clashes:?}"), "211 [174, 27, 10] 184 [0, 32], 37 {(185, 119): 37, (185, 188): 20}")?;
+    Ok(cases)
+}

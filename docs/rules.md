@@ -128,6 +128,8 @@ Want by itself opens nothing (#237).
 
 *In what order (#370).* The wrongdoer pays first. If the victim can't have it from that one, or not yet, it has it from whoever had a part and did no wrong: a hand that was duped, the guardian of a drone that another sent, a defender that hit a bystander, somebody that lives in what a debtor gave away (for the wait only, #417). These have it back from the wrongdoer. What is left the victim bears, and never a stranger.
 
+*What permitted force took (#418).* An attacker bears that itself. So does whoever is put back where it would have been, as it has lost nothing. A danger that did no wrong is owed for it by whoever stopped it, and a drone by its guardian, if it has one.
+
 *Nobody has to guard against another's wrong (#370).* Whoever left its door open is owed the whole. Only what a wrong grows into afterwards, by itself, is owed no further than its victim could have stopped it for (#133). And whoever left its knife lying about owes nothing for what a thief does with it, unless it saw that coming and helped it on, or had taken it on to answer.
 
 *What merely reaches another* (light, a voice, a smell) needs no leave as long as it stops nothing that is its own and costs it nothing. To *use* its body does, however little that does (#300). Whoever wants a fire put out has to show that it does harm.

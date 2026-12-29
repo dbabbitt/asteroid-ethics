@@ -25754,3 +25754,11 @@ theorem owes_iff_waits (owes along now told : Prop) (no_claim : ¬ along → ¬ 
   ⟨fun o => ⟨Classical.byContradiction fun n => no_claim n o, fun n => answers_with_it n o, Classical.byContradiction fun n => untold n o⟩, fun ⟨a, b, c⟩ => waits a b c⟩
 
 end AE.FriendWait
+
+namespace AE.ForcePays
+
+/-- **Who bears what permitted force took.** Not whoever used it, if the other's own wrong made it needed (#119), or if nothing was lost that the other would have had (#237, #181); and not where a guardian answers for the drone that was stopped (#188). In every other case it does (#185). -/
+theorem stopper_owes_iff (owes own_wrong lost guardian : Prop) (attacker : own_wrong → ¬ owes) (nothing_lost : ¬ lost → ¬ owes) (ward : guardian → ¬ owes) (blameless : ¬ own_wrong → lost → ¬ guardian → owes) : owes ↔ ¬ own_wrong ∧ lost ∧ ¬ guardian :=
+  ⟨fun o => ⟨fun w => attacker w o, Classical.byContradiction fun n => nothing_lost n o, fun g => ward g o⟩, fun ⟨a, b, c⟩ => blameless a b c⟩
+
+end AE.ForcePays

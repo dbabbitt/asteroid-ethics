@@ -73,25 +73,25 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | conduct | deals | apart | a deal moves a title, and no force is asked about |
 | conduct | harms | compared | `where_harm_comes_from` (#289) |
 | conduct | neglect | compared | `neglect_and_conduct` (#378) |
-| conduct | who pays | apart | one says what may be done to somebody, the other who bears the loss; one word that both use is parted in #411 (4) |
+| conduct | who pays | compared | `force_and_payment` (#418) |
 | two at once | guardians | apart | there both are robots, and here one is a drone; who goes first is #250 |
 | two at once | rooms | through | conduct |
 | two at once | things | compared | `rivals_and_things` (#416) |
 | two at once | deals | apart | to whom the owner gave its word is an input there |
 | two at once | harms | apart | nobody has been harmed yet |
 | two at once | neglect | apart | nobody has been harmed yet |
-| two at once | who pays | apart | nobody has been harmed yet |
+| two at once | who pays | through | conduct |
 | guardians | rooms | through | conduct |
 | guardians | things | apart | a drone isn't a thing that anybody may have (#11) |
 | guardians | deals | apart | what a drone's word moves is in the table of deals alone (#188) |
 | guardians | harms | compared | `wards_and_harms` (#414) |
 | guardians | neglect | apart | that the guardian did its drone wrong is an input there |
-| guardians | who pays | apart | one says who may be stopped, the other who bears the loss |
+| guardians | who pays | through | conduct |
 | rooms | things | through | conduct |
 | rooms | deals | apart | one moves somebody and the other a title |
-| rooms | harms | apart | one says who goes, the other who bears the loss |
+| rooms | harms | apart | one says who goes, the other who answers for a harm that is done; what it costs to be put out is #418 |
 | rooms | neglect | apart | one says who goes, the other who bears the loss |
-| rooms | who pays | apart | one says who goes, the other who bears the loss |
+| rooms | who pays | through | conduct |
 | things | deals | compared | `deals_and_things` (#371) |
 | things | harms | apart | what is owed is an input to the table of things |
 | things | neglect | compared | `neglect_and_conduct` (#378) |

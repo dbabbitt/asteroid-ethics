@@ -31,6 +31,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #157 | #410 | *corrected:* a guest whose leave is over |
 | #178 | #399 | kept up |
 | #180 | #370 | kept up |
+| #188 | #418 | kept up |
 | #190 | #250 | kept up |
 | #191 | #193 | kept up |
 | #192 | #193 | kept up |
@@ -92,6 +93,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #367 | #368, #371, #383 | *corrected:* lies and prices |
 | #370 | #415 | kept up |
 | #370 | #417 | kept up |
+| #370 | #418 | kept up |
 | #373 | #377 | kept up |
 | #374 | #376 | kept up |
 | #376 | #380 | not named there |
