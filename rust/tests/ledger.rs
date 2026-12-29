@@ -775,3 +775,73 @@ fn every_two_tables_are_compared_or_excused() {
         assert!(!yes_or_no || part.contains(&format!("`{name}`")), "{name} gives a verdict and isn't listed in docs/tests.md");
     }
 }
+
+/// docs/terms.md: every value of a shared word is on the page and in the program, every fact speaks of each of the nine tables once, an input that is named is one the table has, and every
+/// input of every table is named somewhere. So a new input, a new value or a new table has to be put to all.
+#[test]
+fn every_fact_is_asked_or_excused() {
+    let (page, code, words) = (read("docs/terms.md"), read("rust/justify/src/second/tables.rs"), read("rust/justify/src/second/terms.rs"));
+    let cells = |l: &str| -> Vec<String> { l.trim_matches('|').split(" | ").map(|c| c.trim().to_string()).collect() };
+    let ticked = |s: &str| -> Vec<String> { s.split('`').skip(1).step_by(2).map(str::to_string).collect() };
+    // the words
+    let in_program: Vec<(String, Vec<String>)> = words
+        .lines()
+        .filter_map(|l| l.strip_prefix("pub(super) enum "))
+        .map(|l| (l.split(' ').next().unwrap().to_string(), l.split(['{', '}']).nth(1).unwrap().split(',').map(|v| v.trim().to_string()).collect()))
+        .collect();
+    let on_page: Vec<(String, Vec<String>)> = page.lines().filter(|l| l.starts_with("| `")).map(cells).map(|c| (ticked(&c[0])[0].clone(), ticked(&c[1]))).collect();
+    assert!(in_program.len() >= 6);
+    assert_eq!(in_program.iter().collect::<std::collections::BTreeSet<_>>(), on_page.iter().collect::<std::collections::BTreeSet<_>>(), "words in terms.rs and in docs/terms.md");
+    // the inputs of each table: of the function, or of the one struct that it takes
+    let tests = read("docs/tests.md");
+    let tables: Vec<(String, Vec<String>)> = tests
+        .lines()
+        .filter(|l| l.starts_with("| "))
+        .map(cells)
+        .filter(|c| c.len() == 3 && c[1].starts_with('`') && c[2].starts_with('#'))
+        .map(|c| {
+            let name = c[1].trim_matches('`').to_string();
+            let head = code.lines().find(|l| l.trim_start_matches("pub(super) ").starts_with(&format!("fn {name}("))).unwrap();
+            let args = head.split(['(', ')']).find(|p| p.contains(": ")).unwrap();
+            let inputs = if let Some(s) = args.split(": &").nth(1) {
+                let body = code.split(&format!("struct {s} {{")).nth(1).unwrap().split("\n}").next().unwrap();
+                body.lines().filter_map(|l| l.trim().strip_prefix("pub(super) ")).map(|l| l.split(':').next().unwrap().to_string()).collect()
+            } else {
+                args.split(", ").map(|a| a.split(':').next().unwrap().to_string()).collect()
+            };
+            (c[0].clone(), inputs)
+        })
+        .collect();
+    assert!(tables.len() >= 9);
+    let mut named: std::collections::BTreeSet<(String, String)> = Default::default();
+    let facts: Vec<Vec<String>> = page.split("## Which table asks what").nth(1).unwrap().lines().filter(|l| l.starts_with("| ")).map(cells).filter(|c| c[0] != "Fact").collect();
+    assert!(facts.len() >= 11);
+    for f in &facts {
+        assert_eq!(f.len(), 4, "{f:?}");
+        let mut spoken: Vec<&str> = vec![];
+        for (k, cell) in f[1..].iter().enumerate().filter(|(_, c)| c.as_str() != "none") {
+            for part in cell.split("; ") {
+                let (t, inputs) = tables.iter().filter(|t| part.starts_with(&t.0)).max_by_key(|t| t.0.len()).unwrap_or_else(|| panic!("{}: which table is {part:?}?", f[0]));
+                spoken.push(t);
+                if k == 0 {
+                    assert!(!ticked(part).is_empty(), "{}: {part}", f[0]);
+                    for i in ticked(part) {
+                        assert!(inputs.contains(&i), "{}: the table on {t} has no input {i}", f[0]);
+                        named.insert((t.clone(), i));
+                    }
+                } else {
+                    assert!(part.len() > t.len() + 8, "{}: no reason for {t}", f[0]);
+                }
+            }
+        }
+        spoken.sort();
+        let mut all: Vec<&str> = tables.iter().map(|t| t.0.as_str()).collect();
+        all.sort();
+        assert_eq!(spoken, all, "{}", f[0]);
+    }
+    for (t, inputs) in &tables {
+        for i in inputs {
+            assert!(named.contains(&(t.clone(), i.clone())), "docs/terms.md doesn't say what the input {i} of the table on {t} is about");
+        }
+    }
+}

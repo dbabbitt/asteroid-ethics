@@ -371,4 +371,47 @@ mod tests {
     fn holds() {
         assert!(!super::report().contains("FAILS"), "{}", super::report());
     }
+
+    /// Where two rules clash as written, is it always the same one that is kept to? Then "this one first" says it all, and one order for all may exist. If now the one wins and now the other,
+    /// a priority won't do, and a distinction is missing (../../../../docs/patterns.md). A rule here is one sentence: what a result says, yes or no.
+    #[test]
+    fn of_two_rules_one_always_wins() {
+        use super::tables::*;
+        type Said = Vec<(Vec<(u32, bool)>, bool)>;
+        fn tell(all: Said) -> (usize, usize, Vec<(u32, bool)>) {
+            let mut won: std::collections::BTreeMap<(u32, u32), [u32; 2]> = Default::default(); // whoever says yes, whoever says no
+            for (says, one) in &all {
+                for a in says.iter().filter(|s| s.1) {
+                    for b in says.iter().filter(|s| !s.1) {
+                        won.entry((a.0, b.0)).or_default()[usize::from(!one)] += 1;
+                    }
+                }
+            }
+            let always: Vec<[(u32, bool); 2]> = won.iter().filter(|w| w.1.contains(&0)).map(|(p, w)| if w[0] > 0 { [(p.0, true), (p.1, false)] } else { [(p.1, false), (p.0, true)] }).collect();
+            // in order: whatever nothing left is kept to before; what can't be put in order is left over
+            let mut left: std::collections::BTreeSet<(u32, bool)> = always.iter().flatten().copied().collect();
+            while let Some(n) = left.iter().copied().find(|n| !always.iter().any(|p| p[1] == *n && left.contains(&p[0]))) {
+                left.remove(&n);
+            }
+            (won.len(), always.len(), left.into_iter().collect())
+        }
+        let digits = |mut code: u32, sizes: &[u32]| -> Vec<u8> {
+            sizes.iter().map(|n| { let d = code % n; code /= n; d as u8 }).collect()
+        };
+        let sizes = [5, 6, 3, 3, 3, 2, 2, 2, 2, 2];
+        let things: Said = (0..sizes.iter().product())
+            .map(|code| digits(code, &sizes))
+            .map(|c| Thing { whose: c[0], how: c[1], kind: c[2], act: c[3], debt: c[4], last: c[5] == 1, givers_last: c[6] == 1, want: c[7] == 1, spoils: c[8] == 1, busy: c[9] == 1 })
+            .filter(thing_fits)
+            .map(|t| (thing_table(&t, false), may_have(&t)))
+            .collect();
+        let sizes = [3, 2, 3, 4, 3, 3, 2, 2, 3, 2, 2, 2, 2, 4];
+        let conduct: Said = (0..sizes.iter().product())
+            .map(|code| digits(code, &sizes))
+            .map(|c| Facts { on: c[0], guards: c[1] == 1, why: c[2], is: c[3], doing: c[4], stake: [0, 2, 3][c[5] as usize], may_die: c[6] == 1, dies: c[7] == 1, worse: c[8], told_to_go: c[9] == 1, barred: c[10] == 1, milder: c[11] == 1, clear: c[12] == 1, force: c[13] })
+            .filter(fits)
+            .map(|f| (table(&f, false), one_rule(&f)))
+            .collect();
+        assert_eq!((tell(things), tell(conduct)), ((16, 16, vec![]), (2, 2, vec![])));
+    }
 }

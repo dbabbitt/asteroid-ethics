@@ -350,6 +350,8 @@ tool is `ae`.
 | [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |
 | [`docs/exceptions.md`](docs/exceptions.md) | what to ask before an exception is made, and what each one rests on |
 | [`docs/routes.md`](docs/routes.md) | twelve steps from "I may speak now" to "I may sell it", and where each argument stops |
+| [`docs/patterns.md`](docs/patterns.md) | why results had to be corrected, sorted by cause, and what the program can do against each |
+| [`docs/terms.md`](docs/terms.md) | words with all their values, their names in the literature, and which table asks what |
 | [`docs/tests.md`](docs/tests.md) | what the tests cover and don't, how to break them, and what to put together |
 | [`docs/if-it-works.md`](docs/if-it-works.md) | speculation, kept apart: what could follow if the project reached its goal, early or late, for good and ill |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |

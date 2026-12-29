@@ -1,6 +1,6 @@
 # Glossary
 
-Words the project uses in a narrow sense, how to read a witness, and which command checks what.
+Words the project uses in a narrow sense, how to read a witness, and which command checks what. The words that the tables share, with all their values and their names in the literature, are in [terms.md](terms.md).
 
 ## Standards, rules and readings
 

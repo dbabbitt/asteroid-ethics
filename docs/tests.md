@@ -109,6 +109,10 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 
+## Which facts each table asks
+
+[terms.md](terms.md) has every fact beside every table: asked, not asked and why, or open. `python3 scripts/coverage.py WORKDIR` lists which branches of a table no comparison with another one reaches. Why both: [patterns.md](patterns.md).
+
 ## Before adding a check
 
 1. Can the rule that was chosen fail it? If a fault is defined by the rule, no.
