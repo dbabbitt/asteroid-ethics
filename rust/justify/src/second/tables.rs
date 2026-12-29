@@ -9951,3 +9951,33 @@ pub(super) fn knew_or_agreed() -> Check {
     counts(format!("{cases} bears it {bears_it:?} {faults:?}"), "15 bears it [10, 5, 7] [[3, 0], [0, 2], [0, 0]]")?;
     Ok(cases)
 }
+
+/// A guardian that was only careless (#432). It did what may cost its drone something for good. It saw that, would have been told had it asked, or couldn't tell; and once told it would heed that, or go on.
+/// May others keep the drone for good, or only take it out and give it back (#190)? Where a breach is sure, for good (#190 as worded); for good only where it saw it; or where it saw it, or was told and went on.
+/// Counted: that it is kept for good though a word would have ended it (#171: nothing milder may do); that it goes back to one that was told and goes on; and that it is kept from one that couldn't have known.
+pub(super) fn careless_guardian() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let mut for_good = [0u32; 3];
+    for (knew, heeds, told) in Knew::ALL.into_iter().flat_map(|k| [(k, false, false), (k, true, false), (k, false, true), (k, true, true)]) {
+        // whoever saw it needn't be told, and did it all the same
+        if knew == Knew::Saw && (told || heeds) {
+            continue;
+        }
+        cases += 1;
+        let went_on = told && !heeds;
+        let readings = [knew.could_tell() || went_on, knew == Knew::Saw, knew == Knew::Saw || went_on];
+        for (k, keep) in readings.into_iter().enumerate() {
+            for_good[k] += u32::from(keep);
+            faults[k][0] += u32::from(keep && heeds);
+            faults[k][1] += u32::from(!keep && told && !heeds);
+            faults[k][2] += u32::from(keep && knew != Knew::Saw && !told);
+        }
+        // what is sure is a breach either way, and then the table lets it be taken for good
+        if knew.could_tell() && !guarded(Clear::Not, false, Clear::Surely, 0, 5) {
+            return fail("the table on guardians", (knew, heeds, told));
+        }
+    }
+    counts(format!("{cases} for good {for_good:?} {faults:?}"), "9 for good [6, 1, 3] [[2, 0, 2], [0, 2, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

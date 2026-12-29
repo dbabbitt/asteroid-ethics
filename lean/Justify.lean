@@ -25927,3 +25927,15 @@ theorem to_come_is_an_act (bears agreed knew danger_first : Prop) (rule : bears 
   rule.mpr (Or.inr ⟨k, d⟩)
 
 end AE.Knowing
+
+namespace AE.Careless
+
+/-- **What a word ends isn't taken for good.** To take for good is allowed only where nothing milder ends the danger; one that heeds a word ends it at a word. -/
+theorem what_a_word_ends (for_good a_word_ends_it heeds : Prop) (nothing_milder : for_good → ¬ a_word_ends_it) (word : heeds → a_word_ends_it) (h : heeds) : ¬ for_good :=
+  fun g => nothing_milder g (word h)
+
+/-- **Told and going on is choosing.** From then on it sees what it does. -/
+theorem told_is_seen (saw told goes_on chooses : Prop) (choosing : (saw ∨ told) ∧ goes_on → chooses) (t : told) (g : goes_on) : chooses :=
+  choosing ⟨Or.inr t, g⟩
+
+end AE.Careless

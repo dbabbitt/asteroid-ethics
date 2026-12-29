@@ -89,7 +89,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 3. If nothing that may be done to that one will do: harm the drone, for a limb or a life.
 4. Never kill the drone.
 
-It isn't put out where it can't live if holding whoever sent it would do. It may be taken out of its guardian's hands on a doubt, to be given back, and for good only where the breach is sure (#190).
+It isn't put out where it can't live if holding whoever sent it would do. It may be taken out of its guardian's hands on a doubt, to be given back, and for good only where the breach is sure (#190), and it saw that, or was told and goes on (#432).
 
 **Who may resist.** What the tables permit nobody may stop, and what they don't anybody may, by these same tables. Being a guardian changes nothing in that.
 

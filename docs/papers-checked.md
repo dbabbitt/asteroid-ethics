@@ -34,6 +34,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #188 | #418 | kept up |
 | #188 | #422 | *corrected:* not while its guardian is robbed of it |
 | #190 | #250 | kept up |
+| #190 | #432 | not named there |
 | #191 | #193 | kept up |
 | #192 | #193 | kept up |
 | #194 | #196 | kept up |
