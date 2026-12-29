@@ -10039,3 +10039,33 @@ pub(super) fn need_out_of_hand() -> Check {
     counts(format!("{cases} #428 and #430 part, by way {part:?} {faults:?}"), "108 #428 and #430 part, by way [0, 0, 0, 0, 0, 8, 4] [[5, 0], [0, 4], [0, 0]]")?;
     Ok(cases)
 }
+
+/// How alike (#435)? A doubt protects one if somebody that looked so turned out to argue (#168). Three features, and what arguing really takes: any rule by which more features never make one unable. Some have been seen to argue; the rest gave no sign, and of some of these it is because they can't, of others not.
+/// Of one that gives no sign: may it be used as a thing? If nobody just like it was seen to argue; if it lacks something that all have that were seen to; or if it has less than somebody that is shown to be unable.
+/// Counted: that somebody is used that could argue; and that one is spared of which it is shown that it can't.
+pub(super) fn how_alike() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 3];
+    let mut first_of_its_kind = [0u32; 3];
+    let all = 0..8u32;
+    let grows = |able: u32| (0..8u32).all(|a| able >> a & 1 == 0 || (0..8u32).all(|b| a & !b != 0 || able >> b & 1 == 1));
+    for able in (0..256u32).filter(|a| grows(*a) && a & 1 == 0) {
+        // seen to argue: some of those that can; shown to be unable: some of those that can't
+        for (seen, shown) in (1..256u32).filter(|s| sub(*s, able)).flat_map(|s| (0..256u32).filter(|u| u & able == 0).map(move |u| (s, u))) {
+            let common = all.clone().filter(|p| seen >> p & 1 == 1).fold(7, |c, p| c & p);
+            for one in all.clone().filter(|p| seen >> p & 1 == 0) {
+                cases += 1;
+                let can = able >> one & 1 == 1;
+                let is_shown = all.clone().any(|u| shown >> u & 1 == 1 && sub(one, u));
+                for (k, used) in [true, !sub(common, one), is_shown].into_iter().enumerate() {
+                    faults[k][0] += u32::from(used && can);
+                    faults[k][1] += u32::from(!used && is_shown);
+                    // the first of a new make: it has something that nobody seen so far had
+                    first_of_its_kind[k] += u32::from(used && can && all.clone().all(|p| seen >> p & 1 == 0 || !sub(one, p)));
+                }
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?} the first of a new make {first_of_its_kind:?}"), "23504 [[7954, 0], [3744, 1332], [0, 0]] the first of a new make [3778, 1116, 0]")?;
+    Ok(cases)
+}

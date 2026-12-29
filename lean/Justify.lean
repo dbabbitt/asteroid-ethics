@@ -25963,3 +25963,16 @@ theorem said_it_is_free (answers would_have_come a_word_helps silent : Prop) (ru
   fun a => (rule.mp a).elim n fun h => s h.2
 
 end AE.OutOfHand
+
+namespace AE.HowAlike
+
+/-- **Less than what isn't enough.** `le a b`: b has all that a has. If more never makes one unable, whatever has no more than one that is shown to be unable is unable. -/
+theorem less_is_unable {S : Type} (le : S → S → Prop) (able : S → Prop) (more_never_hurts : ∀ a b, le a b → able a → able b) (shown : S → Prop) (rightly : ∀ u, shown u → ¬ able u) (one u : S) (su : shown u) (l : le one u) : ¬ able one :=
+  fun a => rightly u su (more_never_hurts one u l a)
+
+/-- **Beyond that nothing is shown.** Where one has something that everyone shown to be unable lacks, there is a way things may be, fitting all that was shown and all that was seen, in which it can argue. So to use it is to act on a doubt. -/
+theorem beyond_that_is_doubt {S : Type} (le : S → S → Prop) (trans : ∀ a b c, le a b → le b c → le a c) (refl : ∀ a, le a a) (shown seen : S → Prop) (fits : ∀ s, seen s → ¬ ∃ u, shown u ∧ le s u) (one : S) (more : ¬ ∃ u, shown u ∧ le one u) :
+    ∃ able : S → Prop, (∀ a b, le a b → able a → able b) ∧ (∀ u, shown u → ¬ able u) ∧ (∀ s, seen s → able s) ∧ able one :=
+  ⟨fun s => ¬ ∃ u, shown u ∧ le s u, fun a b l na ⟨u, su, lu⟩ => na ⟨u, su, trans a b u l lu⟩, fun u su n => n ⟨u, su, refl u⟩, fits, more⟩
+
+end AE.HowAlike

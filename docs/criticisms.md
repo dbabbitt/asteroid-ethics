@@ -684,6 +684,8 @@ the transplant too. How sure "never" must be, and which means count, is partly a
 **Narrowed (#168).** "Never" has to be sure, and silence doesn't make it so: patients who gave no sign have been found to follow commands. A doubt counts if somebody that looked so turned out to be able to argue (`precedent_only`), whatever its kind. That covers a conscious
 human who gives no sign, and not an organ. It leaves whoever is known to lack what arguing takes. A critic may press how alike two cases must be, since that decides whom it covers (`finest`, `coarsest`).
 
+**How alike, answered (#435).** Not by resemblance. Whoever has anything that everything shown to be unable lacks may be able to argue, for all that was ever seen (`beyond_that_is_doubt`), and is protected, also if nobody like it was ever met. What has no more than one shown to be unable surely can't (`less_is_unable`). What is left of the criticism is one of whom it *is* shown.
+
 **The best reply.** A repugnant result isn't a contradiction, doubt covers every case that isn't certain, and a duty to keep such beings alive would be a claim on others' bodies and goods. But the project uses
 intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here, and holds them to the standard below.
 

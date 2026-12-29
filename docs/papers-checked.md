@@ -29,6 +29,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #156 | #372 | *corrected:* one that is only pausing |
 | #157 | #237, #246, #286 | kept up |
 | #157 | #410 | *corrected:* a guest whose leave is over |
+| #168 | #435 | *corrected:* the paper said that whoever looks like someone found to argue is protected; whoever resembles nobody is too |
 | #178 | #399 | kept up |
 | #180 | #370 | kept up |
 | #188 | #418 | kept up |
