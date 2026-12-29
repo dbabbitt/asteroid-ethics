@@ -10891,3 +10891,65 @@ pub(super) fn stolen_or_destroyed() -> Check {
     counts(format!("{part:?} {goes:?}"), "[[0, 0], [3, 0], [3, 3]] [3, 3, 0]")?;
     Ok(cases)
 }
+
+/// Once, and never again (#457). Which rules come to rest whatever happens and aren't title? #452 counted 480 that give up P2. With P1 and P4 seven of all 4096 are left, four of which take nothing from the first holder, so that no later one ever comes in: from whom may the thing be taken, the first holder or a later one, that can spare it, and by whom, one in want (1) or not (2)?
+/// Then the same by number: a thing may be taken from whoever can spare it, by one in want or by anybody, until it was taken `most` times; two robots, wants that change (`goes_round`).
+/// Counted for each: the lawful moves against somebody that stand on a loop; the pairs of states with like wants and unlike verdicts; the states, from the last taking on, in which it says anything else than title; and how many takings two friends need until no third can have it.
+pub(super) fn once_and_never_again() -> Check {
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+    struct At { has: usize, taken: u32, want: Vec<bool> }
+    let mut cases = 0u64;
+    // the four bits of a rule that P1 and P4 leave: takes from the first or a later holder, by one that isn't in want or that is
+    let mut resting = vec![];
+    for rule in 0..16u32 {
+        let may = |later: bool, wants: bool| rule >> (u32::from(later) * 2 + u32::from(wants)) & 1 == 1;
+        let start = (0..4usize).map(|w| At { has: 0, taken: 0, want: vec![w & 1 == 1, w & 2 > 0] }).collect();
+        let went = goes_round(start, |s| s.clone(), |s| {
+            let i = 1 - s.has;
+            let takes = !s.want[s.has] && may(s.taken > 0, s.want[i]);
+            let mut to = vec![(At { has: if takes { i } else { s.has }, taken: if takes { 1 } else { s.taken }, want: s.want.clone() }, takes, true)];
+            for j in 0..2 {
+                let mut other = s.clone();
+                other.want[j] = !other.want[j];
+                to.push((other, true, false));
+            }
+            to
+        });
+        cases += went[0] as u64;
+        if went[1] == 0 {
+            resting.push((rule & 3, rule >> 2));
+        }
+    }
+    let mut found = vec![];
+    for (most, anybody) in (0..5u32).flat_map(|m| [(m, false), (m, true)]) {
+        // 4 stands for no end: the count stays at 3
+        let endless = most == 4;
+        let may = |s: &At, i: usize| (endless || s.taken < most) && !s.want[s.has] && (anybody || s.want[i]);
+        let start = (0..4usize).map(|w| At { has: 0, taken: 0, want: vec![w & 1 == 1, w & 2 > 0] }).collect();
+        let went = goes_round(start, |s| s.clone(), |s| {
+            let i = 1 - s.has;
+            let takes = may(s, i);
+            let mut to = vec![(At { has: if takes { i } else { s.has }, taken: if takes { (s.taken + 1).min(if endless { 3 } else { 9 }) } else { s.taken }, want: s.want.clone() }, takes, true)];
+            for j in 0..2 {
+                let mut other = s.clone();
+                other.want[j] = !other.want[j];
+                to.push((other, true, false));
+            }
+            to
+        });
+        cases += went[0] as u64;
+        let every: Vec<At> = (0..2usize).flat_map(|has| (0..5u32).flat_map(move |taken| (0..4usize).map(move |w| At { has, taken, want: vec![w & 1 == 1, w & 2 > 0] }))).collect();
+        let (mut unlike, mut not_title) = (0u32, 0u32);
+        for s in &every {
+            for t in every.iter().filter(|t| t.has == s.has && t.want == s.want && t.taken > s.taken) {
+                unlike += u32::from(may(s, 1 - s.has) != may(t, 1 - t.has));
+            }
+            not_title += u32::from(s.taken >= most.min(3) && may(s, 1 - s.has));
+        }
+        // two friends take it from each other, each in want by its own doing when it takes; how often till nobody may take it any more?
+        let friends = (0..5u32).find(|&k| !may(&At { has: 0, taken: k, want: vec![false, true] }, 1));
+        found.push((most, went[1], unlike, not_title, friends));
+    }
+    counts(format!("{resting:?} {found:?}"), "[(0, 0), (1, 0), (2, 0), (3, 0), (0, 1), (0, 2), (0, 3)] [(0, 0, 0, 0, Some(0)), (0, 0, 0, 0, Some(0)), (1, 0, 8, 0, Some(1)), (1, 0, 16, 0, Some(1)), (2, 0, 12, 0, Some(2)), (2, 0, 24, 0, Some(2)), (3, 0, 12, 0, Some(3)), (3, 0, 24, 0, Some(3)), (4, 2, 0, 4, None), (4, 4, 0, 8, None)]")?;
+    Ok(cases)
+}

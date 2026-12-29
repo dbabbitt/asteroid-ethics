@@ -26236,3 +26236,15 @@ theorem reaches_iff {G : Type} (reaches body spare : G → Prop) (lost_by_it : P
   by_cases b : body g <;> by_cases s : spare g <;> by_cases l : lost_by_it <;> simp_all
 
 end AE.StolenOrDestroyed
+
+namespace AE.OnceOnly
+
+/-- **There is a last one.** If a thing may be taken from its first holder and at some time no more, then there are two that held it one after the other, from the first of whom it might be taken and from the next not. -/
+theorem a_last_one (may : Nat → Prop) (first : may 0) : ∀ n, ¬ may n → ∃ k, may k ∧ ¬ may (k + 1)
+  | 0, stop => (stop first).elim
+  | n + 1, stop => (Classical.em (may n)).elim (fun m => ⟨n, m, stop⟩) fun no => a_last_one may first n no
+
+/-- **Alike, it never ends**: if every holder is told the same, as each stands to lose the same, and it may be taken from the first, it may be taken from every one. -/
+theorem no_last_time (may : Nat → Prop) (alike : ∀ m n, may m ↔ may n) (first : may 0) (n : Nat) : may n := (alike 0 n).1 first
+
+end AE.OnceOnly

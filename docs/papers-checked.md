@@ -180,5 +180,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #449 | #450 | in both papers now |
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |
+| #450 | #457 | kept up |
 | #452 | #453 | not named there |
+| #452 | #457 | told in criticisms.md |
 | #454 | #455 | mended in both papers |
