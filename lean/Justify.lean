@@ -26118,3 +26118,16 @@ theorem a_refusal_ends_nothing {S L : Type} (loss : S → L) (ends : S → Prop)
   fun e => n ((p2 gives_way refuses same).mpr e)
 
 end AE.PutOutAndThen
+
+namespace AE.RoundAndRound
+
+/-- **What lets me take your place lets you take it back.** `swap` exchanges the names. If a rule doesn't look at names, and permits a move that leaves all as it was but for the names, it permits the move back, and so on for ever. -/
+theorem goes_both_ways {S : Type} (swap : S → S) (twice : ∀ s, swap (swap s) = s) (may : S → S → Prop) (blind : ∀ a b, may a b → may (swap a) (swap b)) (s : S) (m : may s (swap s)) : may (swap s) s := by
+  have h := blind s (swap s) m
+  rwa [twice] at h
+
+/-- **A wrong that takes its victim's place.** If all is after a wrong as it was before, but for the names, a rule that doesn't look at names says of its doer all that it said of its victim. So nothing in it tells any more that a wrong was done. -/
+theorem takes_its_place {S R V : Type} (says : S → R → V) (swap : S → S) (other : R → R) (blind : ∀ s r, says (swap s) (other r) = says s r) (before after : S) (as_before : after = swap before) (victim : R) : says after (other victim) = says before victim :=
+  as_before ▸ blind before victim
+
+end AE.RoundAndRound

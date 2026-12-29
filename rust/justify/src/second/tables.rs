@@ -10589,3 +10589,118 @@ pub(super) fn put_out_and_then() -> Check {
     counts(format!("{cases} {left:?} {rest:?} {ends_by_wrong_alone:?}, heard alone {heard_alone}"), "16384 [16384, 64, 16, 4] [\"-------\", \"+------\", \"+++----\", \"+++++++\"] [2048, 0], heard alone 128")?;
     Ok(cases)
 }
+
+/// Does it go round? Every state that can be reached from `start`, where two that `alike` maps to one are one (as when only the names of the robots differ). `next` gives each move: where it leads, whether it may be made, and whether it is made against somebody.
+/// Returned: how many states there are; how many moves against somebody stand on a loop of moves that may all be made; how many moves may not be made; and how many of these lead to the state that they started from, as `alike` has it.
+/// Whoever adds a rule on who may have what tries it here.
+pub(super) fn goes_round<S: Ord + Clone>(start: Vec<S>, alike: impl Fn(&S) -> S, next: impl Fn(&S) -> Vec<(S, bool, bool)>) -> [usize; 4] {
+    let mut seen: std::collections::BTreeMap<S, Vec<(S, bool, bool)>> = Default::default();
+    let mut open: Vec<S> = start.iter().map(&alike).collect();
+    while let Some(s) = open.pop() {
+        if !seen.contains_key(&s) {
+            let to: Vec<_> = next(&s).into_iter().map(|(n, may, against)| (alike(&n), may, against)).collect();
+            open.extend(to.iter().map(|t| t.0.clone()));
+            seen.insert(s, to);
+        }
+    }
+    let back = |from: &S, to: &S| {
+        let mut been: std::collections::BTreeSet<&S> = Default::default();
+        let mut open = vec![from];
+        while let Some(s) = open.pop() {
+            if s == to {
+                return true;
+            }
+            if been.insert(s) {
+                open.extend(seen[s].iter().filter(|m| m.1).map(|m| &m.0));
+            }
+        }
+        false
+    };
+    let moves = || seen.iter().flat_map(|(s, to)| to.iter().map(move |m| (s, m)));
+    let round = moves().filter(|(s, m)| m.1 && m.2 && back(&m.0, s)).count();
+    [seen.len(), round, moves().filter(|(_, m)| !m.1).count(), moves().filter(|(s, m)| !m.1 && **s == m.0).count()]
+}
+
+/// Round and round (#449). One thing, two robots or three, and each wants it and isn't done. Whoever has it may lay it down and take it up again, or lend it. Another may come by while it is laid down, and take it, or take it out of a hand; whoever is there with leave gives way.
+/// Who may, by: title; whoever is there now (present possession), others passing by or having to keep off; whoever has it in hand; nobody's claim at all; a term, after which it is open; want as things stand; or want told without the thing, where each can spare it or can't.
+/// Counted for each: the states, as the rule itself tells them apart and whatever the robots are called; the moves against somebody that stand on a loop of lawful moves; the wrongs; and the wrongs after which all is as before, but for the names.
+/// Then a mask that two need, of whom each can go without it for some rounds: whether a lawful move leaves somebody with nothing but a wrong or to die.
+pub(super) fn round_and_round() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Rule { Title, Possession, KeepOff, InHand, Anybody, Term, WantNow, WantWithout }
+    use Rule::*;
+    // who has the claim; who is there, or was last; in hand; there by leave; who can spare it
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+    struct At { claim: Option<usize>, there: usize, hand: bool, leave: bool, spare: Vec<bool> }
+    fn names(n: usize) -> Vec<Vec<usize>> {
+        if n == 2 { vec![vec![0, 1], vec![1, 0]] } else { vec![vec![0, 1, 2], vec![0, 2, 1], vec![1, 0, 2], vec![1, 2, 0], vec![2, 0, 1], vec![2, 1, 0]] }
+    }
+    let mut cases = 0u64;
+    let mut found: Vec<String> = vec![];
+    let mut merged = [0usize; 2];
+    for n in [2usize, 3] {
+        for rule in [Title, Possession, KeepOff, InHand, Anybody, Term, WantNow, WantWithout] {
+            // whose claim it is once `i` is there, or has laid it down
+            let claim = |before: Option<usize>, i: usize, hand: bool| match rule {
+                Title | Term | WantWithout => before.or(Some(i)),
+                Possession | KeepOff | WantNow => Some(i),
+                InHand => hand.then_some(i),
+                Anybody => None,
+            };
+            let next = |s: &At| {
+                let mut to = vec![];
+                let has = s.there;
+                // its own moves, and against nobody
+                if !s.leave {
+                    to.push((At { hand: !s.hand, claim: claim(s.claim, has, !s.hand), ..s.clone() }, s.hand || s.claim.is_none_or(|c| c == has), false));
+                }
+                if rule == Term && s.claim.is_some() {
+                    to.push((At { claim: None, leave: false, ..s.clone() }, true, false));
+                }
+                for i in (0..n).filter(|&i| i != has) {
+                    let wants = rule == WantNow || rule == WantWithout && s.spare[has] && !s.spare[i];
+                    let may = s.claim.is_none_or(|c| c == i) || wants && s.claim == Some(has);
+                    // whoever is there by leave agreed to give way to the one whose claim it is
+                    let agreed = s.leave && s.claim == Some(i);
+                    let c = if wants && may { Some(i) } else { claim(s.claim, i, true) };
+                    to.push((At { claim: c, there: i, hand: true, leave: false, spare: s.spare.clone() }, may, !agreed));
+                    // to come by while it is laid down, or by leave
+                    if s.claim == Some(has) && !s.leave && rule != KeepOff {
+                        let c = if rule == Possession { Some(i) } else { s.claim };
+                        to.push((At { claim: c, there: i, hand: true, leave: c != Some(i), spare: s.spare.clone() }, true, c == Some(i)));
+                    }
+                }
+                to
+            };
+            let start: Vec<At> = (0..1usize << n).map(|k| At { claim: claim(None, 0, true), there: 0, hand: true, leave: false, spare: (0..n).map(|i| k >> i & 1 == 1).collect() }).collect();
+            let alike = |s: &At| {
+                names(n).into_iter().map(|p| {
+                    let mut spare = vec![false; n];
+                    (0..n).for_each(|i| spare[p[i]] = s.spare[i]);
+                    At { claim: s.claim.map(|c| p[c]), there: p[s.there], spare, ..s.clone() }
+                }).min().unwrap()
+            };
+            let by_name = goes_round(start.clone(), |s| s.clone(), next);
+            let told = goes_round(start, alike, next);
+            merged[0] += by_name[0];
+            merged[1] += told[0];
+            // what goes round goes round whatever they are called
+            if (by_name[1] > 0) != (told[1] > 0) {
+                return fail("round only by name", (n, rule, by_name, told));
+            }
+            cases += by_name[0] as u64;
+            found.push(format!("{rule:?} {told:?}"));
+        }
+    }
+    // a mask that is one robot's, and how long each can go without: it keeps it, lends it by turns, or gives it away
+    let mut left_with_none = [[0u32; 3]; 2];
+    for (one, other) in (0..9u32).map(|c| (c % 3, c / 3)) {
+        cases += 1;
+        let turns = one > 0 && other > 0;
+        for (k, somebody_dies) in [true, !turns, true].into_iter().enumerate() {
+            left_with_none[usize::from(turns)][k] += u32::from(somebody_dies);
+        }
+    }
+    counts(format!("{found:?} {merged:?} {left_with_none:?}"), "[\"Title [20, 0, 12, 0]\", \"Possession [8, 8, 8, 2]\", \"KeepOff [8, 0, 8, 2]\", \"InHand [12, 4, 4, 2]\", \"Anybody [8, 8, 0, 0]\", \"Term [28, 8, 12, 0]\", \"WantNow [12, 8, 0, 0]\", \"WantWithout [18, 0, 9, 0]\", \"Title [36, 0, 56, 4]\", \"Possession [12, 24, 24, 6]\", \"KeepOff [12, 0, 24, 6]\", \"InHand [20, 12, 20, 6]\", \"Anybody [12, 24, 0, 0]\", \"Term [48, 24, 56, 4]\", \"WantNow [20, 24, 8, 0]\", \"WantWithout [36, 0, 50, 4]\"] [931, 310] [[5, 5, 5], [4, 0, 4]]")?;
+    Ok(cases)
+}

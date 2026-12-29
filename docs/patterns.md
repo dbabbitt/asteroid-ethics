@@ -49,6 +49,8 @@ A review of 29 December 2026, after #430. 80 results have corrected older ones, 
 
 **One state, one value (C).** What #408 found by the author's question can be checked: give a function from histories to states, and ask whether a rule gives one verdict on each state. #425 did that by hand.
 
+**Does it go round? (D)** #389, #391 and #425 each found by hand a rule by which a thing is handed on for ever. `goes_round` finds that for any rule with finitely many states, and takes two states as one if they differ only in the robots' names (#449, the author's suggestion).
+
 **Courses, and not steps (D).** #421, #423, #425 and #428 each wrote the same loop: every course of events up to some length. One driver that takes the steps and the rule would make it cheap to ask this of every rule on a step.
 
 **Tests that can fail (F).** A fault should be told without calling the rule that is tested. In #422, #427 and #429 two of the counts still go by the ground of the rule; their texts say so.
