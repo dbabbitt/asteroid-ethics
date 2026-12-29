@@ -9693,3 +9693,41 @@ pub(super) fn together_the_owners() -> Check {
     counts(format!("takings {takings}, shut out {shut_out} {faults:?} whoever got the last place {last_too}"), "takings 320, shut out 32 [[64, 16, 0], [0, 0, 160], [0, 0, 0]] whoever got the last place 16")?;
     Ok(cases)
 }
+
+/// Taken out on a doubt (#427). Somebody lawfully takes a drone, or a thing, out of another's hands, as it may be a danger, and is to give it back (#182, #190). Then it does harm. The doubt was made by a wrong of the one that had it, or by nobody's. That one saw what would happen, would have been told had it asked, or couldn't tell; and said so or didn't. So with whoever took it.
+/// Does the first one owe? A drone's guardian in any case (#419 (3)); nobody that hasn't got it; or whoever has a part by an act of its own: it made the doubt by a wrong, or saw it and kept silent before one that didn't know.
+/// Counted: that it owes with no act of its own in it; that it had one and is let off; that it goes otherwise for a drone than for a thing.
+pub(super) fn taken_on_a_doubt() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let mut nobody = [[0u32; 2]; 3]; // by reading; and of these, somebody saw it
+    for (made_it, a, said, b) in (0..36u32).map(|c| (c % 2 == 1, c / 2 % 3, c / 6 % 2 == 1, c / 12)) {
+        // one says only what one saw, and whoever was told knows
+        if said && (a > 0 || b > 0) {
+            continue;
+        }
+        let silent = a == 0 && b != 0;
+        let own_act = made_it || silent;
+        let mut both = [[false; 2]; 3];
+        for (d, drone) in [true, false].into_iter().enumerate() {
+            cases += 1;
+            let readings = [if drone { has_to_pay(Part::Guardian, a, false, 0) } else { own_act }, false, made_it || (a == 0 && !said && b != 0)];
+            for (k, owes) in readings.into_iter().enumerate() {
+                both[k][d] = owes;
+                faults[k][0] += u32::from(owes && !own_act);
+                faults[k][1] += u32::from(!owes && own_act);
+            }
+            // whoever took it owes if it could tell and avert the harm (#419)
+            let taker = has_to_pay(Part::Keeper, b, false, 0);
+            for (n, owes) in nobody.iter_mut().zip(readings) {
+                n[0] += u32::from(!owes && !taker);
+                n[1] += u32::from(!owes && !taker && a == 0);
+            }
+        }
+        for (f, r) in faults.iter_mut().zip(both) {
+            f[2] += u32::from(r[0] != r[1]);
+        }
+    }
+    counts(format!("{cases} {faults:?} nobody, and somebody saw it {nobody:?}"), "40 [[8, 0, 8], [0, 24, 0], [0, 0, 0]] nobody, and somebody saw it [[2, 0], [12, 4], [4, 0]]")?;
+    Ok(cases)
+}

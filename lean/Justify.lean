@@ -25868,3 +25868,14 @@ theorem going_about_counts {Act Use : Type} (had : Use → Prop) (stops : Act �
   (rule a).mpr ⟨u, gathers, fence⟩
 
 end AE.Together
+
+namespace AE.OnADoubt
+
+/-- **Out of its hands, and by no act of its own.** Whoever answers has a part: it keeps the drone, or something it did is why it does what it does or isn't with it. Whoever had it lawfully taken from it on a doubt that it didn't make keeps nothing, and did nothing. -/
+theorem taken_off_its_hands (owes keeps own_act : Prop) (part_only : owes → keeps ∨ own_act) (taken : ¬ keeps) (none : ¬ own_act) : ¬ owes :=
+  fun o => (part_only o).elim taken none
+
+/-- **One rule for a drone and for a thing.** If each turns on an act of its first keeper's own, the two never part. -/
+theorem no_rule_for_drones_alone (for_a_drone for_a_thing own_act : Prop) (d : for_a_drone ↔ own_act) (t : for_a_thing ↔ own_act) : for_a_drone ↔ for_a_thing := d.trans t.symm
+
+end AE.OnADoubt
