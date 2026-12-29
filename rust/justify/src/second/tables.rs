@@ -9106,3 +9106,57 @@ pub(super) fn who_owes_thrice() -> Check {
     counts(format!("{asked:?} {parts:?}"), "[126, 108, 72] [[0, 6, 6, 0], [3, 6, 0, 3], [6, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// The table on two that want one thing (#249) with what has changed since (#416). In a third's room the first one has no title to the room, and what it brought is its own: it may hold the other off that as well as off its life. And to take a third's bread is a wrong (#237), which anybody may stop (#36), if only by a hold, as its owner might.
+fn against_rival_since(r: &Rivals) -> bool {
+    let nobodys_word = r.word == 0;
+    against_rival(r)
+        || (r.thing == 2 && nobodys_word && r.first == 0 && r.cost == 1 && one_rule(&Facts { on: 0, guards: false, why: 0, is: u8::from(!r.sure), doing: 0, stake: 0, may_die: false, dies: false, worse: 0, told_to_go: false, barred: false, milder: false, clear: true, force: r.force }))
+        || (r.thing == 3 && nobodys_word && r.force == 0)
+}
+
+/// Two that want one thing (#249), beside the table of things (#352). May the other have or use it? Then the first may not keep it off; and if not, somebody may, for what is no wrong nobody may stop, and what is one anybody may (#19, #36).
+/// All cases of #249, by a hold: as worded and as mended. What is let go though nobody permits it, by the thing; what is both permitted and stopped. Then by how much more force the mended rule lets anybody use, and where each may hold the other.
+pub(super) fn rivals_and_things() -> Check {
+    let mut cases = 0u64;
+    let mut gap = [[0u32; 5]; 2];
+    let mut both_ways = [0u32; 2];
+    let (mut asked, mut more_force, mut each_other) = (0u32, 0u32, [0u32; 5]);
+    for code in 0..5 * 3 * 3 * 3 * 2 * 4u32 {
+        let (thing, first, word) = ((code % 5) as u8, (code / 5 % 3) as u8, (code / 15 % 3) as u8);
+        let (cost, sure, force) = ([0, 1, 3][(code / 45 % 3) as usize], code / 135 % 2 == 0, (code / 270) as u8);
+        if (word > 0 && thing != 2 && thing != 3) || force == 1 {
+            continue;
+        }
+        cases += 1;
+        let r = Rivals { thing, first, word, cost, sure, force };
+        // the same seen by the other
+        let back = Rivals { thing: [4, 1, 2, 3, 0][thing as usize], first: [1, 0, 2][first as usize], word: [0, 2, 1][word as usize], ..r };
+        if force > 0 {
+            more_force += u32::from(against_rival_since(&r) != against_rival(&r));
+            continue;
+        }
+        asked += 1;
+        let t = |whose: u8, how: u8, act: u8, busy: bool| Thing { whose, how, kind: u8::from(thing != 1 && thing != 3), act, debt: 0, last: false, givers_last: false, want: cost == 3, spoils: false, busy };
+        // it stops what was rightly begun before it (#113, #231)
+        let stops = first == 0 && cost > 0;
+        let others = match (thing, word) {
+            (0, _) | (_, 1) => t(1, 1, 1, true),
+            (4, _) | (_, 2) => t(2, 0, 1, false),
+            (1, _) => if stops { t(1, 1, 1, true) } else { t(2, 0, 1, false) },
+            (2, _) => t(3, if stops { 3 } else { 0 }, 0, stops),
+            _ => t(3, 0, 1, false),
+        };
+        if !thing_fits(&others) {
+            return fail("no such case of things", others);
+        }
+        let may = may_have(&others);
+        for (k, held) in [against_rival(&r), against_rival_since(&r)].into_iter().enumerate() {
+            gap[k][thing as usize] += u32::from(!may && !held);
+            both_ways[k] += u32::from(may && held);
+        }
+        each_other[thing as usize] += u32::from(against_rival_since(&r) && against_rival_since(&back));
+    }
+    counts(format!("{asked} {gap:?} {both_ways:?} {more_force} {each_other:?}"), "162 [[0, 0, 2, 18, 0], [0, 0, 0, 0, 0]] [0, 0] 0 [0, 0, 0, 18, 0]")?;
+    Ok(cases)
+}

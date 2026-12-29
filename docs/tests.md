@@ -60,7 +60,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | neglect | `neglect_answered` | #361 |
 | who pays | `has_to_pay` | #370 |
 
-*Not tables of their own:* `fits`, `thing_fits` (which cases there are), `one_answer_on_things` and `may_have_since` (the table of things, asked in another way).
+*Not tables of their own:* `fits`, `thing_fits` (which cases there are), `one_answer_on_things` and `may_have_since` (the table of things, asked in another way), `against_rival_since` (that on two at once, as mended in #416).
 
 *Compared:* one check asks both. *Through:* both were compared with a third, and agree with it where they meet. *Apart:* no case in common, for the reason given. That is said by hand, so **doubt it first**. *Open:* not done yet.
 
@@ -76,7 +76,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | conduct | who pays | apart | one says what may be done to somebody, the other who bears the loss; one word that both use is parted in #411 (4) |
 | two at once | guardians | apart | there both are robots, and here one is a drone; who goes first is #250 |
 | two at once | rooms | through | conduct |
-| two at once | things | open | one asks what each may do to the other over bread or a well, and the other who may have it |
+| two at once | things | compared | `rivals_and_things` (#416) |
 | two at once | deals | apart | to whom the owner gave its word is an input there |
 | two at once | harms | apart | nobody has been harmed yet |
 | two at once | neglect | apart | nobody has been harmed yet |

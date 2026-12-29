@@ -76,9 +76,9 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 |---|---|
 | is its own, or was given to it | the table above |
 | is a well that both used | whoever surely came first may keep the other off (#231) |
-| is a third's empty room | whoever is in first may keep out a second whose coming would cost it its life; hold it off, and no more, if it only may. For comfort: nothing |
-| is a third's bread | nothing (#229) |
-| any of these but the first, when nobody surely came first | nothing |
+| is a third's empty room | whoever is in first may keep out a second whose coming would cost it its life; hold it off, and no more, if it only may, or if what it brought with it would be spoiled (#416). For the room, or for comfort: nothing |
+| is a third's bread | hold the other off it, as anybody may for its owner, and take none itself (#237, #416) |
+| is a well or a third's empty room, when nobody surely came first | nothing |
 
 **One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead, by what may be done to that one. A drone may be held all the same (#250). Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved. The rival that adds them up is consistent, and set beside this in #251.
 

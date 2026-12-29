@@ -39,12 +39,14 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #212 | #313 | kept up |
 | #219 | #237 | not named there |
 | #226 | #248 | *corrected:* a claim shown to somebody's only home |
+| #229 | #416 | not named there |
 | #237 | #246 | kept up |
 | #240 | #273 | kept up |
 | #246 | #341 | kept up |
 | #247 | #341 | not named there |
 | #248 | #373 | *corrected:* when a hold ends |
 | #249 | #250, #342 | kept up |
+| #249 | #416 | kept up |
 | #250 | #342 | kept up |
 | #256 | #308 | kept up |
 | #263 | #267 | kept up |

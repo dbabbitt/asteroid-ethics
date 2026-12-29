@@ -25734,3 +25734,15 @@ theorem keeper_owes_iff (owes could came another_wrong saw : Prop) (has_part : o
   ⟨fun o => ⟨has_part o, fun c => chosen c o, fun a => its_own_wrong a o⟩, fun ⟨a, b, c⟩ => otherwise a b c⟩
 
 end AE.WhoOwes
+
+namespace AE.RivalHold
+
+/-- **Kept off exactly from what isn't permitted.** What is permitted nobody may stop (#19), and what isn't anybody may (#36). Then one of two that want a thing may hold the other off it exactly if the other may not have it. -/
+theorem held_iff_forbidden (may held : Prop) (permitted : may → ¬ held) (wrong : ¬ may → held) : held ↔ ¬ may :=
+  ⟨fun h m => permitted m h, wrong⟩
+
+/-- **Each may hold the other exactly if neither may have it:** over a third's bread, and nowhere else. -/
+theorem each_other_iff_neither {R : Type} (may : R → Prop) (held : R → R → Prop) (rule : ∀ a b, a ≠ b → (held a b ↔ ¬ may b)) (a b : R) (two : a ≠ b) : (held a b ∧ held b a) ↔ (¬ may a ∧ ¬ may b) := by
+  rw [rule a b two, rule b a two.symm]; exact And.comm
+
+end AE.RivalHold
