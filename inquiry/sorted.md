@@ -1,11 +1,11 @@
 # The criticisms of Asteroid Ethics, sorted by Inquiry
 
-What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026, and gone through again on 27 and 28 December; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
+What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026, and gone through again on 27, 28 and 29 December; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
 Whoever thinks that one is in the wrong place has to say what it has shown. Which of them hit every alternative as well is sorted in [common.md](common.md).
 
 ## 1. Would reject the model as it stands
 
-None that we know of. (One was found on 27 December 2026 and is repaired, part 4.) Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
+None that we know of. (Three were found between 27 and 29 December 2026 and are repaired, part 4.) Four kinds would: two premises that can't both be so, a premise shown to be false, a proof that there is no ethic for everybody, and any of these found in what is listed below.
 
 ## 2. Rivals at the same standard: to be set side by side
 
@@ -42,6 +42,8 @@ None that we know of. (One was found on 27 December 2026 and is repaired, part 4
 | 6. The test forbids defence until it is amended | `clash`, in the first version | #160, #196 |
 | 12. Rights that shift with numbers | `clash` with lasting title | #138, #154 |
 | An owner may put a castaway out to die (criticism 2) | `clash` with being heard (R33) | #341, #342 |
+| Two verdicts on one state: whoever gives a borrowed voice back is owed a turn, and whoever never had it isn't (criticism 8; the author) | `clash` with #208 | #408 |
+| Two of our tables part over one act: somebody bought a stolen home in good faith and gave up its own for it (criticism 8) | `clash` | #409 |
 | The exception for hunger | none by itself; but it let a wrong get its doer a protection | withdrawn, #237 |
 
 ## 5. Changes nothing as it stands
@@ -50,7 +52,7 @@ Kept, since it may show where to look. It moves up as soon as something is shown
 
 | Criticism | Why nothing | What would move it |
 |---|---|---|
-| 8. The law runs out where disputes begin | `hole`, and we don't say that every case is covered | a case where two of our rules answer differently (`clash`) |
+| 8. The law runs out where disputes begin | `hole`, and we don't say that every case is covered | a case where two of our rules answer differently (`clash`), as in part 4 |
 | 9. The five cases that seem wrong: a conscious human who will never argue; a castaway; pain past relief that is owed nothing, and a life that has no price; a guardian's leave to kill; somebody who starves beside a full store | that a verdict seems wrong shows nothing about the premises by itself | a rival that gives the other verdict; each of the five has one now, in part 2 |
 | 11. One author chose the premises and the labels | who chose them shows nothing | a rival or a premise that was left out |
 
