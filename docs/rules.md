@@ -62,7 +62,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *Neglect (#361).* Whoever had a part, by an act, a thing it keeps or somebody it has in hand, and could tell and could have averted the harm, answers for it by paying. A bystander doesn't, nor one that only promised, nor one that began to help unasked and leaves the other no worse. Whoever knew of a danger and came to it bears that danger, and not what somebody let become of it. *While it can still be helped (#378):* whoever answers isn't touched, as it does nothing that could be stopped. But its goods may be used to turn the harm away, against its word, as far as it owes. What it gave away or sold since may be used too, as far as what it got instead is of no use to the one in danger (#459). A bystander's may not.
 
-*Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand decides what can be undone; what is for good takes the word of both; what it surely needs waits for nobody's.
+*Whose ward (#351).* Whoever may be a drone's guardian is bound as one. Where two may be, or two disagree, whoever has it in hand, and didn't snatch it, decides what can be undone (#460); what is for good takes the word of both; what it surely needs waits for nobody's.
 
 *To stop giving, or to take away (#349).* An owner may turn off what it supplies to whoever is there without leave, by hand or by machine. It may not take away what is there already so that somebody dies of it: open the lock, or pump out the air. A guest is supplied as was agreed, but nobody has to give what it would die without (#410).
 

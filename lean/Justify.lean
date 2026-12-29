@@ -26268,3 +26268,17 @@ theorem goes_along_iff {D : Type} (after does_as_well reaches : D → Prop) (no_
   ⟨fun r => ⟨Classical.byContradiction fun n => nothing_lost d (Or.inl n) r, fun s => nothing_lost d (Or.inr s) r⟩, fun h => no_less d h.1 h.2⟩
 
 end AE.SoldAfter
+
+namespace AE.Snatched
+
+/-- **By snatching nobody comes to decide.** Let the steps be the latest first, each a handing over to somebody or a snatching by somebody. If a snatching leaves it as it was who decides, then after nothing but snatchings it is whoever it was at first. -/
+theorem still_the_first {H : Type} (decides : List (Bool × H) → H) (a : H) (at_first : decides [] = a) (no_gain : ∀ b l, decides ((true, b) :: l) = decides l) :
+    ∀ l : List (Bool × H), (∀ s ∈ l, s.1 = true) → decides l = a
+  | [], _ => at_first
+  | (k, b) :: l, all => by
+    have h : k = true := all (k, b) (List.mem_cons_self ..)
+    subst h
+    rw [no_gain]
+    exact still_the_first decides a at_first no_gain l fun s m => all s (List.mem_cons_of_mem _ m)
+
+end AE.Snatched

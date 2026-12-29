@@ -11009,3 +11009,35 @@ pub(super) fn sold_after_the_wrong() -> Check {
     counts(format!("{found:?}"), "[(1, 1, 1), (0, 0, 0), (0, 8, 0), (4, 0, 0)]")?;
     Ok(cases)
 }
+
+/// Snatched (#460). Two each say that they are a drone's guardian, and what can be undone is up to whoever has it in hand (#351). One may hand it over, and one may snatch it where others see. Every history of up to five such steps.
+/// Who decides: whoever has it in hand; whoever had it in hand but for what was snatched; or whoever had it first of all.
+/// Counted for each: the snatchings that change who decides (P4), and the handings over by whoever decides that don't.
+pub(super) fn snatched() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 3];
+    for steps in 1..6u32 {
+        for history in 0..1u32 << steps {
+            cases += 1;
+            let (mut hand, mut rightly) = (0u8, 0u8);
+            for step in 0..steps {
+                let snatch = history >> step & 1 == 1;
+                let before = [hand, rightly, 0];
+                let gives = hand;
+                hand = 1 - hand;
+                if !snatch && gives == rightly {
+                    rightly = hand;
+                }
+                if step + 1 < steps {
+                    continue; // each step is counted once, as the last of its history
+                }
+                for (k, (was, is)) in before.into_iter().zip([hand, rightly, 0]).enumerate() {
+                    found[k][0] += u32::from(snatch && was != is);
+                    found[k][1] += u32::from(!snatch && gives == was && was == is);
+                }
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[31, 0], [0, 0], [0, 21]]")?;
+    Ok(cases)
+}
