@@ -215,7 +215,7 @@ results proved in Lean, written a second time and tested over small cases
   whose ward                                       #351        holds in all 72 cases
   things in one table                              #352        holds in all 542 cases
   the layers in pairs                              #353        holds in all 123446 cases
-  rivals switched on                               #354        holds in all 104146 cases
+  rivals switched on                               #354        holds in all 104688 cases
   half done                                        #355        holds in all 96 cases
   deals in one table                               #356        holds in all 384 cases
   chains of deals                                  #357        holds in all 96 cases
@@ -270,7 +270,7 @@ results proved in Lean, written a second time and tested over small cases
   the questions of the small model                 #406        holds in all 7326 cases
   a voice that two need                            #407        holds in all 192 cases
   one state, two descriptions                      #408        holds in all 508 cases
-  one act in two tables                            #409        holds in all 582 cases
+  one act in two tables                            #409        holds in all 606 cases
   a guest and the air                              #410        holds in all 180 cases
   wards and rooms                                  #411        holds in all 732 cases
   whoever makes a point of not asking              #412        holds in all 593 cases
@@ -317,6 +317,7 @@ results proved in Lean, written a second time and tested over small cases
   want of one's own making                         #453        holds in all 891 cases
   neither had a part                               #454        holds in all 531441 cases
   whoever was first                                #455        holds in all 626 cases
+  stolen or destroyed                              #456        holds in all 18 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

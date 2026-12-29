@@ -384,7 +384,7 @@ fn gone_anyway(t: &Thing) -> bool {
 }
 
 fn put_out(t: &Thing) -> bool {
-    t.act > Act::Use && t.kind == Sort::Place && t.last && t.whose == Whose::Holders
+    t.act > Act::Use && t.kind == Sort::Place && t.last && t.whose == Whose::Holders && t.debt != Debt::InWantByIt
 }
 
 /// Everything that two of the premises disagree on, that a table denies, or that they leave open; by whom, how often, and the first such case. All should be empty.

@@ -942,6 +942,8 @@ theorem AE.Standing.two_steps : ∀ {H P N : Type} (swap : P → P → H → H) 
 theorem AE.Standing.willing : ∀ {R : Type} (l : List (AE.Standing.Event R)) (s : Option R) (g : R), List.foldl AE.Standing.next s l = some g → s = some g ∨ AE.Standing.Event.takes g ∈ l ∨ AE.Standing.Event.hands g true ∈ l
 theorem AE.Start.by_arrival : ∀ {A : Type} (d : Nat) (share : A → Nat → Prop), (∀ (a : A) (t : Nat), share a t ↔ t ≤ d) → ∀ (same : A), share same d ∧ ¬share same (d + 1)
 theorem AE.Status.barred_no_gain : ∀ {R : Type}, AE.Status.NoGain AE.Status.barred
+theorem AE.StolenOrDestroyed.no_shelter : ∀ {W S : Type} (state : W → S) (doer_keeps : W → Prop), (∀ (v w : W), state v = state w → (doer_keeps v ↔ doer_keeps w)) → ∀ (stole destroyed : W), state stole = state destroyed → ¬doer_keeps stole → ¬doer_keeps destroyed
+theorem AE.StolenOrDestroyed.reaches_iff : ∀ {G : Type} (reaches body spare : G → Prop) (lost_by_it : Prop), (∀ (g : G), body g → ¬reaches g) → (∀ (g : G), ¬body g → spare g → reaches g) → (lost_by_it → ∀ (g : G), ¬body g → reaches g) → (¬lost_by_it → ∀ (g : G), ¬spare g → ¬reaches g) → ∀ (g : G), reaches g ↔ ¬body g ∧ (spare g ∨ lost_by_it)
 theorem AE.Summary.needed : ∀ {A Q : Type} (passes : Q → A → Prop) (q : Q) (a : A), ¬passes q a → (∀ (p : Q), p ≠ q → passes p a) → (∀ (p : Q), p ≠ q → passes p a) ∧ ¬∀ (p : Q), passes p a
 theorem AE.Superseded.as_a_stranger : ∀ {C : Type} (may : Bool → C → Prop), (∀ (w : Bool) (c : C), may w c ↔ may false c) → ∀ (c : C), may true c ↔ may false c
 theorem AE.Surplus.binds_all : ∀ {R : Type} (spare bound : R → Prop), (∀ (x y : R), spare x → spare y → (bound x ↔ bound y)) → ∀ (x : R), spare x → bound x → ∀ (y : R), spare y → bound y

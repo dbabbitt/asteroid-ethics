@@ -14,12 +14,12 @@
 3 Thirds: 0 68 192659
 3 Untold: 0 36 899838
 5 Nobodys: 0 0 351430
-5 Holders: 36 0 519658
+5 Holders: 38 0 647202
 5 Askers: 0 0 751210
 5 Thirds: 56 0 929509
 5 Untold: 0 0 717753
 6 Nobodys: 0 0 351430
-6 Holders: 48 24 790906
+6 Holders: 52 24 272208
 6 Askers: 0 0 751210
 6 Thirds: 0 0 260234
 6 Untold: 0 0 717753
@@ -29,7 +29,7 @@
 7 Thirds: 0 6 612732
 7 Untold: 0 34 480659
 10 Nobodys: 0 0 351430
-10 Holders: 0 22 894845
+10 Holders: 0 16 90419
 10 Askers: 0 0 751210
 10 Thirds: 0 0 260234
 10 Untold: 0 0 717753

@@ -42,7 +42,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 **Force**
 
-> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
+> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
 >
 > **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer.
 

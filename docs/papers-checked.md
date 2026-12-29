@@ -78,11 +78,14 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #325 | #327 | kept up |
 | #326 | #337 | kept up |
 | #327 | #391 | kept up |
+| #337 | #456 | mended in both papers |
 | #338 | #340 | kept up |
 | #339 | #343, #345 | kept up |
+| #339 | #456 | mended in both papers |
 | #341 | #342, #349 | *corrected:* what an owner need not supply |
 | #341 | #410 | *corrected:* a guest whose leave is over |
 | #341 | #455 | mended in core.md |
+| #341 | #456 | kept up |
 | #343 | #345 | not named there |
 | #343 | #408 | not named there |
 | #344 | #345 | kept up |
@@ -96,6 +99,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #352 | #409 | *corrected:* land that was stolen once |
 | #352 | #436 | kept up |
 | #352 | #455 | kept up |
+| #352 | #456 | kept up |
 | #355 | #363 | not named there |
 | #356 | #358, #375 | *corrected:* what an agent may do |
 | #356 | #433 | kept up |

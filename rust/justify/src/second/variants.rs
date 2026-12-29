@@ -22,6 +22,7 @@ fn rivals() -> Vec<(&'static str, u32, Rival)> {
         ("a debtor's gift is collected at once, whoever lives in it", 352, Things(|t| may_have(t) || (t.how == How::Gift && t.act == Act::Have && (!t.givers_last || t.debt == Debt::InWantByIt)))),
         ("found food is left to rot", 346, Things(|t| may_have(t) && !(t.whose > Whose::Askers && t.act == Act::Have))),
         ("a claim leaves the debtor nothing", 326, Things(|t| may_have(t) || (t.whose == Whose::Holders && t.debt > Debt::Nothing && t.act == Act::Have && may_have(&Thing { last: false, ..*t })))),
+        ("a doer keeps the only place it lives in, also from one whose place it destroyed", 339, Things(|t| may_have(t) && !(t.kind == Sort::Place && t.last && t.act == Act::Have && t.debt == Debt::InWantByIt))),
         ("a debtor keeps its last even from whom its wrong brought to want", 337, Things(|t| may_have(t) && !(t.whose == Whose::Holders && t.act == Act::Have && t.debt == Debt::InWantByIt && (t.last || t.givers_last)))),
         ("whoever is in want may take what isn't its holder's last", 237, Things(|t| may_have(t) || (t.want && t.act == Act::Have && t.kind < Sort::Part && t.whose != Whose::Askers && !t.last))),
         ("title ends when the use does, but where somebody lives", 195, Things(|t| may_have(t) || (t.act == Act::Have && t.kind == Sort::Place && !t.busy && !t.last))),

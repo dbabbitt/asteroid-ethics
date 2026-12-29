@@ -40,8 +40,8 @@ infixr:60 " ?? " => orElse
 def Thing.gone (t : Thing) : Bool := t.how = .notInHand ∧ t.sort = .loaf ∧ t.spoils
 /-- The asker comes to have it, or keeps it from its holder for the owner: a use without spoiling it and giving way isn't that. -/
 def Thing.takes (t : Thing) : Bool := t.act ≠ .use
-/-- Its holder would be put out of its last place. -/
-def Thing.out (t : Thing) : Bool := t.takes ∧ t.sort = .place ∧ t.last ∧ t.whose = .holders
+/-- Its holder would be put out of its last place, for one that isn't without a place by its wrong. -/
+def Thing.out (t : Thing) : Bool := t.takes ∧ t.sort = .place ∧ t.last ∧ t.whose = .holders ∧ t.debt ≠ .inWantByIt
 
 /-- 1. No hand on a part that somebody speaks with, on its last place, or on the last bread that is its own; unless whoever the act is for goes without otherwise and has the better claim. That is: its own voice is never answered for; and whoever was lent the thing isn't the one to go without. -/
 def heard (t : Thing) : Says :=
@@ -81,7 +81,7 @@ def lettingGo (t : Thing) : Says :=
 /-- 7. Nobody keeps a thing for an owner if others can't tell that it is lost to it. -/
 def canTell (t : Thing) : Says := no (t.act = .keep ∧ (t.whose = .untold ∨ t.how = .notInHand ∨ t.how = .leaveOver))
 
-/-- 10. For what is owed nobody is put out of its last place. -/
+/-- 10. For what is owed nobody is put out of its last place, but for one that has none by that very wrong. -/
 def leastThing (t : Thing) : Says := no t.out
 
 /-- R24. Whoever uses what is its own goes on, and whoever lent a thing may end that. -/

@@ -26223,3 +26223,16 @@ theorem back_iff (back loses owner_loses own_doing let_in : Prop) (nothing_lost 
   by_cases a : loses <;> by_cases b : owner_loses <;> by_cases c : own_doing <;> by_cases d : let_in <;> simp_all
 
 end AE.FirstOwner
+
+namespace AE.StolenOrDestroyed
+
+/-- **To destroy is no better shelter than to steal.** Let a rule say who has the thing by what each of the two goes without and whose wrong made it so. Then whoever stole the other's and has it, and whoever destroyed the other's and has its own, are told the same. -/
+theorem no_shelter {W S : Type} (state : W → S) (doer_keeps : W → Prop) (by_state : ∀ v w, state v = state w → (doer_keeps v ↔ doer_keeps w)) (stole destroyed : W) (alike : state stole = state destroyed) (given_back : ¬ doer_keeps stole) : ¬ doer_keeps destroyed :=
+  fun k => given_back ((by_state _ _ alike).2 k)
+
+/-- **What a claim for a wrong reaches**, where its victim would be lost by that wrong otherwise: all the goods of whoever did it, the last as well, and never its body. Where the victim isn't lost by it, only what can be spared. -/
+theorem reaches_iff {G : Type} (reaches body spare : G → Prop) (lost_by_it : Prop) (no_body : ∀ g, body g → ¬ reaches g) (what_it_can : ∀ g, ¬ body g → spare g → reaches g)
+    (the_last : lost_by_it → ∀ g, ¬ body g → reaches g) (limit : ¬ lost_by_it → ∀ g, ¬ spare g → ¬ reaches g) (g : G) : reaches g ↔ ¬ body g ∧ (spare g ∨ lost_by_it) := by
+  by_cases b : body g <;> by_cases s : spare g <;> by_cases l : lost_by_it <;> simp_all
+
+end AE.StolenOrDestroyed

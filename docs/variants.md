@@ -19,10 +19,11 @@ The rules are in [rules.md](rules.md), and the choices made by Claude and not ye
 | a danger may be killed that has done no wrong | #163 | 3 | 0 | 3 | 0 | 3 | 0 | #163, #188 |
 | whoever does wrong may be killed, whatever is at stake | #164 | 105 | 0 | 0 | 66 | 0 | 0 | #157, #164, #167, #246, #341 |
 | nobody is held on a doubt | #169 | 0 | 30 | 0 | 0 | 0 | 12 | #169, #187, #188 |
-| a debtor's gift is collected at once, whoever lives in it | #352 | 16 | 0 | 16 | 0 | 12 | 0 | #145, #341, #345 |
+| a debtor's gift is collected at once, whoever lives in it | #352 | 12 | 0 | 12 | 0 | 8 | 0 | #145, #341, #345 |
 | found food is left to rot | #346 | 0 | 4 | 0 | 0 | 0 | 2 | #346 |
-| a claim leaves the debtor nothing | #326 | 22 | 0 | 8 | 6 | 14 | 0 | #326, #337, #341 |
-| a debtor keeps its last even from whom its wrong brought to want | #337 | 0 | 18 | 0 | 0 | 0 | 18 | #337, #345 |
+| a claim leaves the debtor nothing | #326 | 16 | 0 | 4 | 4 | 8 | 0 | #326, #341 |
+| a doer keeps the only place it lives in, also from one whose place it destroyed | #339 | 0 | 6 | 0 | 0 | 0 | 6 | #337, #345 |
+| a debtor keeps its last even from whom its wrong brought to want | #337 | 0 | 24 | 0 | 0 | 0 | 24 | #337, #345 |
 | whoever is in want may take what isn't its holder's last | #237 | 34 | 0 | 0 | 0 | 34 | 0 | #194, #223, #237, #345 |
 | title ends when the use does, but where somebody lives | #195 | 14 | 0 | 0 | 0 | 7 | 0 | #194, #223, #345 |
 | whoever got it in good faith keeps it | #74 | 0 | 48 | 0 | 0 | 0 | 28 | #20, #74 |
