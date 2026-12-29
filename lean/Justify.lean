@@ -25809,3 +25809,14 @@ theorem robbed_owes_nothing (owes keeps own_act sent : Prop) (part_only : owes �
   fun o => (part_only o).elim robbed fun r => r.elim no_fault.1 no_fault.2
 
 end AE.RobbedWard
+
+namespace AE.WaitsOn
+
+/-- **A gift doesn't make a claim wait anew.** `may`: the creditor may have the thing now. If whoever has it can live elsewhere, it may (#352). So whoever then gives it on to one that has nowhere else takes from the creditor what it could have had: before it may, and after it may not. -/
+theorem gives_away_what_it_could_have (may : Bool → Prop) (rule : ∀ elsewhere, may elsewhere ↔ elsewhere = true) : may true ∧ ¬ may false :=
+  ⟨(rule true).mpr rfl, fun h => Bool.noConfusion ((rule false).mp h)⟩
+
+/-- **So it owes for the wait it made,** if it was told: it had a part, by its own act, and could tell (#155, #290). -/
+theorem giver_owes_for_the_wait (owes made_it_wait could : Prop) (has_part : made_it_wait → could → owes) (gave : made_it_wait) (told : could) : owes := has_part gave told
+
+end AE.WaitsOn

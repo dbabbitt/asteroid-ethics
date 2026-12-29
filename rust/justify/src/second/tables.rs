@@ -9491,3 +9491,53 @@ pub(super) fn robbed_of_a_drone() -> Check {
     counts(format!("{cases} {faults:?} let off {let_off}, of these a thief owes {thief}"), "119 [[20, 0, 0], [0, 54, 32], [0, 0, 0]] let off 26, of these a thief owes 26")?;
     Ok(cases)
 }
+
+/// A claim that waits, through several friends (#423). A debtor gave its friend a house, on which its creditor has a claim; the debtor has nothing left. While somebody has nowhere else to live the hand waits (#352). Up to five things happen: whoever lives there is told of the claim; it finds another place; it gives the house on, to somebody that has none. After each, the creditor waits another round.
+/// Who owes for the round: #417 as worded, whoever has the house and was told; and with #421, also whoever was told and gave it on, until somebody takes it that was told; and, beside these, whoever has it, told or not. Counted: rounds for which nobody owes though somebody that was told made the creditor wait; somebody that wasn't told and owes; and how often the creditor might have had the house just before it was given on, and not after.
+pub(super) fn waiting_through_hands() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 3];
+    let (mut again, mut after_told, mut rounds) = (0u32, 0u32, 0u32);
+    // what the creditor may do: by the table of things
+    let takes = |elsewhere: bool| may_have(&Thing { whose: 1, how: 5, kind: 1, act: 1, debt: 1, last: !elsewhere, givers_last: false, want: false, spoils: false, busy: false });
+    for len in 1..=5u32 {
+        'next: for code in 0..4u32.pow(len) {
+            let (mut told, mut elsewhere) = (false, false);
+            // one before it was told, had found another place, and could have handed the house to the creditor instead of giving it on
+            let mut giver = false;
+            let (mut wait, mut nobody, mut untold, mut anew, mut knowing) = (0u32, [0u32; 3], [0u32; 3], 0u32, 0u32);
+            for i in 0..len {
+                match code / 4u32.pow(i) % 4 {
+                    0 if !told => told = true,
+                    1 if !elsewhere => elsewhere = true,
+                    // given on in silence (2), or the next is told (3); it says only what it was told itself
+                    e @ (2 | 3) if elsewhere && (e == 2 || told) => {
+                        anew += u32::from(takes(true) && !takes(false));
+                        knowing += u32::from(told);
+                        giver = e == 2 && (told || giver);
+                        told = e == 3;
+                        elsewhere = false;
+                    }
+                    _ => continue 'next,
+                }
+                // it is taken as soon as that may be, unless whoever has it is about to give it on: so each round here is one of waiting
+                wait += 1;
+                let has_it = has_to_pay(Part::Friend, if told { 0 } else { 2 }, true, 0);
+                for (k, owes) in [has_it, has_it || giver, true].into_iter().enumerate() {
+                    nobody[k] += u32::from(!owes && giver);
+                    untold[k] += u32::from(owes && !told && !giver);
+                }
+            }
+            cases += 1;
+            rounds += wait;
+            again += anew;
+            after_told += knowing;
+            for k in 0..3 {
+                faults[k][0] += nobody[k];
+                faults[k][1] += untold[k];
+            }
+        }
+    }
+    counts(format!("{cases} rounds {rounds} {faults:?} anew {again}, of these after it was told {after_told}"), "36 rounds 142 [[24, 0], [0, 0], [0, 47]] anew 45, of these after it was told 28")?;
+    Ok(cases)
+}

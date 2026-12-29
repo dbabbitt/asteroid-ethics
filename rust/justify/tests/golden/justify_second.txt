@@ -284,6 +284,7 @@ results proved in Lean, written a second time and tested over small cases
   robbed, and silent                               #420        holds in all 4096 cases
   through several hands                            #421        holds in all 14751 cases
   robbed of a drone                                #422        holds in all 119 cases
+  waiting through several hands                    #423        holds in all 36 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
