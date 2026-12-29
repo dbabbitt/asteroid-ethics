@@ -120,7 +120,7 @@ Want by itself opens nothing (#237).
 | a robot, by mistake or by a fault | held or harmed, never killed | the same |
 | a robot that is dead | – | what it left goes to its victims first, then to its heirs |
 | a drone | held, or harmed, never killed | whoever was its guardian then owes it, or had left it without one, and whoever sent it; if its guardian had died, nobody (#414) |
-| several, none of whom does it alone (smoke) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes what its own act brought, and the whole where the harm has no parts or they chose it together; the victim gets it once (#297, #300) |
+| several, none of whom does it alone (smoke), and it stops a use that somebody had (#426) | whoever began when there was no more room stops, last first; the early ones go on | each of those that could tell owes what its own act brought, and the whole where the harm has no parts or they chose it together; the victim gets it once (#297, #300) |
 | a thing that somebody keeps | stopped | its keeper owes it, if it could tell, could have averted it, and didn't; if another did a wrong with it, only if it saw that coming |
 | a thing that nobody keeps: weather, a volcano, a wild animal | stopped | nobody |
 

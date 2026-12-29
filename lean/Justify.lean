@@ -25853,3 +25853,18 @@ theorem less_of_which : ∃ mine_x mine_y yours_x yours_y : Nat, mine_x < yours_
   ⟨0, 2, 1, 0, by decide, by decide⟩
 
 end AE.Turns
+
+namespace AE.Together
+
+/-- **By its letter #297 holds every taking.** There is room for `others` and one more. With the others there, there is a place left without this taking, and none with it. That is so of each of them, the first included. -/
+theorem each_shuts_the_last_out (room others : Nat) (just_full : others + 1 = room) : others < room ∧ ¬ others + 1 < room := by omega
+
+/-- **Whoever was using nothing there lost nothing by it.** `had u`: somebody has the use `u` already. If an act has a part only where it stops a use that somebody had (#300), then where one had none, no act has a part, however many there are. -/
+theorem no_part_in_what_nobody_had {Act Use : Type} (had : Use → Prop) (stops : Act → Use → Prop) (part : Act → Prop) (rule : ∀ a, part a ↔ ∃ u, had u ∧ stops a u) (none_yet : ∀ u, ¬ had u) : ∀ a, ¬ part a :=
+  fun a h => let ⟨u, hu, _⟩ := (rule a).mp h; none_yet u hu
+
+/-- **And whoever goes about there without owning it is safe.** Where a taking stops a use that somebody had, it has a part, whether or not that one called anything its own. -/
+theorem going_about_counts {Act Use : Type} (had : Use → Prop) (stops : Act → Use → Prop) (part : Act → Prop) (rule : ∀ a, part a ↔ ∃ u, had u ∧ stops a u) (a : Act) (u : Use) (gathers : had u) (fence : stops a u) : part a :=
+  (rule a).mpr ⟨u, gathers, fence⟩
+
+end AE.Together

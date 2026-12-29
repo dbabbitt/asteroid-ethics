@@ -9660,3 +9660,36 @@ pub(super) fn you_had_your_turn() -> Check {
     counts(format!("{two:?} {worlds:?} {never:?} by thing or both {other}"), "[0, 1, 3, 1] [40, 40, 120, 120] [[0, 40], [0, 0], [50, 0], [26, 0]] by thing or both 98")?;
     Ok(cases)
 }
+
+/// Did the owners together shut it out (#426)? Four places that nobody has. Somebody goes about some of them, to gather, and has taken none. Up to four takers come, each its own place, the lowest free first or the highest. Last comes one that finds a place, or none, and dies of that.
+/// Who answers by #297, "an act has a part in a harm if, with some of the others there, it is this act that brings it"? What a harm is, by three readings: whatever leaves somebody worse off than without those acts; the loss of what was one's own; and, as #300 has it, the stop of a use that one already had.
+/// Counted: takings that owe though they stopped nothing that anybody was doing; worlds in which the very first taking owes, by those that came after it; and takings that end somebody's use, for which nobody owes.
+pub(super) fn together_the_owners() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let (mut shut_out, mut takings, mut last_too) = (0u32, 0u32, 0u32);
+    for (goes_about, takers, from_top) in (0..16 * 5 * 2u32).map(|c| (c % 16, c / 16 % 5, c / 80 == 1)) {
+        cases += 1;
+        let place = |i: u32| 1u32 << if from_top { 3 - i } else { i };
+        let taken = |acts: u32| (0..takers).filter(|i| acts >> i & 1 == 1).fold(0, |m, i| m | place(i));
+        let nowhere = |acts: u32| taken(acts) == 15;
+        shut_out += u32::from(nowhere((1 << takers) - 1));
+        for act in 0..takers {
+            takings += 1;
+            // with some of the others there, is it this one that brings it?
+            let with_some = |harm: &dyn Fn(u32) -> bool| (0..1u32 << takers).any(|s| s >> act & 1 == 0 && !harm(s) && harm(s | 1 << act));
+            let comes = nowhere((1 << takers) - 1);
+            let ends_use = goes_about & place(act) != 0;
+            let owes = [comes && with_some(&nowhere) || ends_use, false, with_some(&|s| taken(s) & goes_about & place(act) != 0)];
+            for (k, owes) in owes.into_iter().enumerate() {
+                faults[k][0] += u32::from(owes && !ends_use);
+                faults[k][1] += u32::from(owes && !ends_use && act == 0);
+                faults[k][2] += u32::from(!owes && ends_use);
+            }
+            // whoever got the last place owes too: had the one shut out come a little sooner, it would have owed the next one
+            last_too += u32::from(act == 3 && owes[0] && !ends_use);
+        }
+    }
+    counts(format!("takings {takings}, shut out {shut_out} {faults:?} whoever got the last place {last_too}"), "takings 320, shut out 32 [[64, 16, 0], [0, 0, 160], [0, 0, 0]] whoever got the last place 16")?;
+    Ok(cases)
+}
