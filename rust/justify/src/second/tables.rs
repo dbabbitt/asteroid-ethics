@@ -10752,3 +10752,31 @@ pub(super) fn settled_already() -> Check {
     counts(format!("{resting:?} {finishes:?} {left:?} {shapes:?}"), "[1872, 1200] [16, 16] [4, 2, 1, 3, 12, 8, 1200] {[[false, false], [false, false]], [[false, true], [false, false]]}")?;
     Ok(cases)
 }
+
+/// Who has to agree (#451). One thing that somebody has, three others that are there, and two that aren't there yet and can't be asked. A rule says who of the five may take it whatever its holder says (32 rules: nobody is title, everybody is "anybody's"). An arrangement says who of the five is to be able to take it, and holds only if whoever has a say in the difference agrees: the holder, where somebody is to be let in that the rule keeps out; and each that is to keep out though the rule lets it in.
+/// For each rule: how many of the 32 arrangements can be had by agreement of those that are there; how many by the holder's word alone; and the most that have to agree to one.
+pub(super) fn who_has_to_agree() -> Check {
+    let (there, all) = (3u32, 5u32);
+    let absent = (1u32 << all) - (1 << there);
+    let mut cases = 0u64;
+    let mut found = vec![];
+    let mut every = [0u32; 2];
+    for open in 0..1u32 << all {
+        let mut had = [0u32; 3];
+        for wanted in 0..1u32 << all {
+            cases += 1;
+            let let_in = wanted & !open;
+            let keep_out = open & !wanted;
+            had[0] += u32::from(keep_out & absent == 0);
+            had[1] += u32::from(keep_out == 0);
+            had[2] = had[2].max(u32::from(let_in != 0) + keep_out.count_ones());
+        }
+        every[0] += u32::from(had[0] == 1 << all);
+        every[1] += u32::from(had[1] == 1 << all);
+        if [0, 1, 1 << there, (1 << all) - 1].contains(&open) {
+            found.push(had);
+        }
+    }
+    counts(format!("{found:?} {every:?}"), "[[32, 32, 1], [32, 16, 2], [16, 16, 2], [8, 1, 5]] [8, 1]")?;
+    Ok(cases)
+}

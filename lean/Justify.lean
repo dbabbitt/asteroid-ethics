@@ -26154,3 +26154,15 @@ theorem title_or_need {R : Type} (want : R → Bool) (takes : R → R → Prop) 
   | false => exact absurd h (alike_keeps want takes p2 rests a b (ha.trans e.symm))
 
 end AE.SettledAlready
+
+namespace AE.WhoHasToAgree
+
+/-- **Only title lets one word arrange it all.** `may r`: the rule lets `r` take the thing whatever its holder says. An arrangement needs the leave of each that is to keep out though the rule lets it in. No arrangement needs anybody's leave but the holder's exactly if the rule lets nobody else in. -/
+theorem one_word_is_title {R : Type} (may : R → Prop) : (∀ wanted : R → Prop, ∀ r, may r → wanted r) ↔ ∀ r, ¬ may r :=
+  ⟨fun h r m => h (fun _ => False) r m, fun h _ r m => absurd m (h r)⟩
+
+/-- **Whoever can't be asked can't be kept out.** If all that have to agree are there, then one that isn't there, and that the rule lets in, stays let in under every arrangement. -/
+theorem absent_stay_in {R : Type} (may wanted here : R → Prop) (agreed : ∀ r, may r → ¬ wanted r → here r) (r : R) (m : may r) (absent : ¬ here r) : wanted r :=
+  Classical.byContradiction fun n => absent (agreed r m n)
+
+end AE.WhoHasToAgree
