@@ -25887,3 +25887,19 @@ theorem still_answers_for_the_need (freed : Prop) (later : List Bool) (rule : fr
   fun h => Bool.noConfusion (nobody_knew true (rule.mp h))
 
 end AE.Handed
+
+namespace AE.BeenTold
+
+/-- **Whoever has said all it could is free.** `least k`: how little it takes to avert the harm for somebody that knows `k`. If one is free unless a word more would have made that less, then whoever said all that it could tell is. -/
+theorem said_all {K : Type} (least : K → Nat) (freed : K → K → Prop) (rule : ∀ said all, freed said all ↔ ¬ least all < least said) (all : K) : freed all all :=
+  (rule all all).mpr (Nat.lt_irrefl _)
+
+/-- **"At your own risk" isn't enough** for somebody that knew of a smaller care that would have done. -/
+theorem own_risk_isnt_enough {K : Type} (least : K → Nat) (freed : K → K → Prop) (rule : ∀ said all, freed said all ↔ ¬ least all < least said) (said all : K) (a_word_more : least all < least said) : ¬ freed said all :=
+  fun h => (rule said all).mp h a_word_more
+
+/-- **Nobody has to count dangers.** Whether one calls what was said one danger or two, if it lets the other do the same about it the verdict is the same. -/
+theorem however_it_is_put {K : Type} (least : K → Nat) (freed : K → K → Prop) (rule : ∀ said all, freed said all ↔ ¬ least all < least said) (one two all : K) (same : least one = least two) : freed one all ↔ freed two all := by
+  rw [rule, rule, same]
+
+end AE.BeenTold

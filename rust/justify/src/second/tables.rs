@@ -9808,3 +9808,34 @@ pub(super) fn helpless_through_hands() -> Check {
     counts(format!("{cases} {faults:?}, of the first where it was left {left_so:?}"), "2520 [[598, 1498, 0], [0, 0, 0], [0, 0, 2202]], of the first where it was left [375, 0, 0]")?;
     Ok(cases)
 }
+
+/// What it is to have been told (#429). Harm comes of a thing. There are five things that would have averted it, from a small care to not taking the thing at all. The seller saw, or would have been told had it asked, that some of them would, and said some of that. The buyer could tell some by itself.
+/// When is the seller free? If it said any word at all; if it said just what would come, all there is to know; or if nothing that it kept back would have let the buyer avert the harm at less cost than what the buyer knew then.
+/// Counted: that it is free, and a word it could have said would have spared the buyer something; that it owes though it had nothing more to say that would.
+pub(super) fn been_told() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 3];
+    let (mut wide, mut free) = ([0u32; 2], [0u32; 3]);
+    // what would avert it: the least costly that somebody knows of, 5 for nothing; the last, 4, is not to take it at all
+    let least = |k: u32| (0..5).find(|m| k >> m & 1 == 1).unwrap_or(5);
+    for (would, could, said, by_itself) in (0..1u32 << 20).map(|c| (c & 31, c >> 5 & 31, c >> 10 & 31, c >> 15)) {
+        // not to take it averts every harm by it; one can tell only what is so, and says only what one can tell
+        if would & 16 == 0 || could & !would != 0 || said & !could != 0 || by_itself & !would != 0 {
+            continue;
+        }
+        cases += 1;
+        let knew = said | by_itself;
+        let more = least(could | knew) < least(knew);
+        for (k, freed) in [said != 0, said == would, !more].into_iter().enumerate() {
+            free[k] += u32::from(freed);
+            faults[k][0] += u32::from(freed && more);
+            faults[k][1] += u32::from(!freed && !more);
+            // "use at your own risk": it said only that harm may come, and that whoever takes it takes that on
+            if k == 2 && said == 16 && by_itself & !16 == 0 {
+                wide[usize::from(freed)] += 1;
+            }
+        }
+    }
+    counts(format!("{cases} free {free:?} {faults:?} own risk {wide:?}"), "14406 free [11906, 162, 11528] [[2050, 1672], [0, 11366], [0, 0]] own risk [130, 32]")?;
+    Ok(cases)
+}
