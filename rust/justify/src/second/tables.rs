@@ -10502,3 +10502,44 @@ pub(super) fn dearer_than_the_thing() -> Check {
     counts(format!("{cases} {faults:?}"), "32 [[12, 6], [0, 16], [0, 0], [12, 0]]")?;
     Ok(cases)
 }
+
+/// Several thieves and one search (#447). Two took a thing together; or one took it, and the other took it from the first; or each took a thing of its own, and one search found both. What was spent comes in legs, and by hand: who had a part in each. Either may have nothing to pay with.
+/// What does each owe? An equal share; what would have been spared had it alone done nothing (#115, one at a time); all of it; or the most that its act adds beside some of the others (#297).
+/// Counted: that the owner is left with a leg though somebody that had a part in it can pay; and that one is asked for a leg in which it had no part. What is owed twice is paid once.
+pub(super) fn several_thieves() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 2]; 4];
+    for (how, first, second, poor) in (0..3 * 3 * 3 * 3u32).map(|c| (c % 3, 1 + c / 3 % 3, 1 + c / 9 % 3, c / 27)) {
+        cases += 1;
+        // what the search costs if only these did what they did: nobody, the first, the second, both
+        let cost = match how {
+            1 => [0, first, 0, first + second],
+            _ => [0, first, first, first],
+        };
+        // by hand: each leg, and whether the first and the second had a part in it
+        let legs: &[(u32, [bool; 2])] = &match how {
+            1 => vec![(first, [true, false]), (second, [true, true])],
+            _ => vec![(first, [true, true])],
+        };
+        let all = cost[3];
+        for k in 0..4 {
+            let owes = [1usize, 2].map(|me| match k {
+                0 => all as f64 / 2.0,
+                1 => (all - cost[3 - me]) as f64,
+                2 => all as f64,
+                _ => cost[me].max(all - cost[3 - me]) as f64,
+            });
+            let can = [poor != 1, poor != 2];
+            // the most that comes in, each paying no more than it owes, and all of it no more than was spent
+            let comes = (0..2).filter(|&i| can[i]).map(|i| owes[i]).sum::<f64>().min(all as f64);
+            let due: u32 = legs.iter().filter(|l| (0..2).any(|i| l.1[i] && can[i])).map(|l| l.0).sum();
+            faults[k][0] += u32::from(comes < due as f64);
+            for i in 0..2 {
+                let part: u32 = legs.iter().filter(|l| l.1[i]).map(|l| l.0).sum();
+                faults[k][1] += u32::from(owes[i] > part as f64);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "81 [[48, 9], [54, 0], [0, 27], [0, 0]]")?;
+    Ok(cases)
+}

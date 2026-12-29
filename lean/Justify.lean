@@ -26098,3 +26098,11 @@ theorem a_cap_leaves_short (worth search : Nat) : min search worth < search ↔ 
 theorem the_rest_is_its_own (cheapest spent : Nat) (enough : cheapest ≤ spent) : cheapest + (spent - cheapest) = spent := by omega
 
 end AE.DearerThanTheThing
+
+namespace AE.SeveralThieves
+
+/-- **One at a time finds nobody.** If either theft alone would have needed the whole search, to leave out one of the two saves nothing, and yet without both there would have been none. -/
+theorem one_at_a_time (search : Nat) (some_cost : 0 < search) (cost : Bool → Bool → Nat) (either : ∀ a b, cost a b = if a || b then search else 0) : cost true true - cost false true = 0 ∧ cost true true - cost true false = 0 ∧ cost false false < cost true true := by
+  simp [either, some_cost]
+
+end AE.SeveralThieves
