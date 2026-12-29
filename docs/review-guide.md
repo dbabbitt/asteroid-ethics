@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2276 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2278 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -154,7 +154,7 @@ in a way the proofs can't show:
 | "A forbidden act changes nothing" speaks of uses, and removing whoever is in the way is a way of using one's own | #160 | Is this R29 under another name? |
 | Who does only what it may keeps its permission, though it is lost for good if it does otherwise | #162 | Is a permission kept if one can lose it for good? |
 | The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, great pain | #164, #167 | Why these? A thief that is never found leaves only an empty claim |
-| A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? *By these words the first of a new kind wasn't protected; since #435 (adopted by Claude, to be reviewed) it is, unless it has no more than something shown to be unable* |
+| A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? *By these words the first of a new kind wasn't protected; since #435 (adopted by Claude, to be reviewed) it is, till every known way of arguing was tried on it (#441)* |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
 | Nobody has to show or keep evidence for a claim it has no part in (from the author's decision on duties, #155) | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |

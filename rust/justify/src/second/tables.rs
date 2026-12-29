@@ -10319,3 +10319,27 @@ pub(super) fn to_look_away() -> Check {
     counts(format!("{cases} {faults:?}"), "9 [[1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 3]]")?;
     Ok(cases)
 }
+
+/// How it is shown that one can't argue (#441). There are four ways to argue: three that some case has borne out (to speak, to sign, to answer in a scanner, say), and one that nobody has ever met. One that gives no sign can argue by some of them, or by none. Some of the known ways have been tried on it, or on others alike; whoever can argue in a way answers when it is tried.
+/// It bears a feature that nobody shown to be unable has (whiskers), or not; and somebody that looked so was found to argue, or not.
+/// May it be used as a thing? If nobody that looked so argued (#168, first half); if it has nothing that everybody shown to be unable lacks (#435); once every known way was tried on it, or on others alike; or once any was.
+/// Counted: that one is used that could argue in a known way; that one is spared for ever, though it can't argue and nothing is left to try; and, apart, that one is used that could argue only in a way that nobody has met.
+pub(super) fn shown_by_trying() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 4];
+    for (ways, tried, whiskers, precedent) in (0..16 * 8 * 4u32).map(|c| (c % 16, c / 16 % 8, c / 128 % 2 == 1, c / 256 == 1)) {
+        // it gives no sign: whatever was tried, it doesn't argue in that way
+        if ways & tried != 0 {
+            continue;
+        }
+        cases += 1;
+        let all_tried = tried == 7;
+        for (k, used) in [!precedent, !whiskers && all_tried, all_tried, tried != 0].into_iter().enumerate() {
+            faults[k][0] += u32::from(used && ways & 7 != 0);
+            faults[k][1] += u32::from(!used && ways == 0 && all_tried);
+            faults[k][2] += u32::from(used && ways == 8);
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "216 [[76, 2, 16], [0, 2, 2], [0, 0, 4], [96, 0, 28]]")?;
+    Ok(cases)
+}

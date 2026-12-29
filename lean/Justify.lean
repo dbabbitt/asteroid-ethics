@@ -26036,3 +26036,15 @@ theorem silence_of_one_that_saw (answers saw said other_could_ask : Prop) (kept_
   kept_back ⟨s, n⟩
 
 end AE.LookAway
+
+namespace AE.ByTrying
+
+/-- **Once every known way was tried.** If whoever can argue in a way answers when that way is tried, and it answered to none of the known ones, then whatever way it may argue in is one that nobody has met. -/
+theorem only_an_unmet_way {W : Type} (known can answers : W → Prop) (a_good_trial : ∀ w, known w → can w → answers w) (no_answer : ∀ w, known w → ¬ answers w) (w : W) (c : can w) : ¬ known w :=
+  fun k => no_answer w k (a_good_trial w k c)
+
+/-- **One way left untried is a doubt that some case has borne out.** Nothing that was seen rules out that it argues in just that way. -/
+theorem one_way_untried {W : Type} (known tried : W → Prop) (w : W) (k : known w) (n : ¬ tried w) : ∃ can : W → Prop, (∀ v, tried v → ¬ can v) ∧ ∃ v, known v ∧ can v :=
+  ⟨fun v => v = w, fun _ t e => n (e ▸ t), w, k, rfl⟩
+
+end AE.ByTrying
