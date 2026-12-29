@@ -25951,3 +25951,15 @@ theorem unclear_stays (ended act_told : Prop) (only_by_an_act : ended → act_to
   fun e => unclear (only_by_an_act e)
 
 end AE.Unclear
+
+namespace AE.OutOfHand
+
+/-- **A word one still can say.** One that has taken on a care has to do for it what it still can. If it was robbed, what it still can is to say what is needed; where a word would no longer help, it has to do nothing. -/
+theorem what_it_still_can (answers would_have_come a_word_helps silent : Prop) (rule : answers ↔ would_have_come ∨ (a_word_helps ∧ silent)) (n : ¬ would_have_come) : (answers ↔ a_word_helps ∧ silent) :=
+  ⟨fun a => (rule.mp a).elim (fun w => absurd w n) id, fun h => rule.mpr (Or.inr h)⟩
+
+/-- **Whoever said it is free.** -/
+theorem said_it_is_free (answers would_have_come a_word_helps silent : Prop) (rule : answers ↔ would_have_come ∨ (a_word_helps ∧ silent)) (n : ¬ would_have_come) (s : ¬ silent) : ¬ answers :=
+  fun a => (rule.mp a).elim n fun h => s h.2
+
+end AE.OutOfHand

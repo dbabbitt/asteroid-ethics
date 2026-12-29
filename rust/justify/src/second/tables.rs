@@ -10005,3 +10005,37 @@ pub(super) fn perhaps_let_go() -> Check {
     counts(format!("{cases} {faults:?} meant to pass, and goes back {goes_back:?}"), "6 [[6, 0, 1], [0, 1, 0], [0, 0, 0]] meant to pass, and goes back [0, 1, 2]")?;
     Ok(cases)
 }
+
+/// What a helpless one needs, once it is out of one's hands (#434): #428 beside #430. Whoever had it could tell what it needs, or couldn't; whoever has it now knew when it got it; the harm would have come `anyway`, had it stayed; and a word would still have helped, or not.
+/// Does the first one answer? By #428, if it could tell and nobody knew since; by #430, read of needs; or by #430, and where it is still its guardian, or hadn't given it away for good, also if a word would still have helped and it didn't say it.
+/// Counted, where the two part: that one answers that was robbed, would have seen to the need, and can do nothing any more; and that one that has taken on its care stands by, though a word would do.
+pub(super) fn need_out_of_hand() -> Check {
+    let mut cases = 0u64;
+    let mut part = [0u32; 7];
+    let mut faults = [[0u32; 2]; 3];
+    for (g, gone) in Gone::ALL.into_iter().enumerate() {
+        // it died, or has it still: #414, #361
+        if matches!(gone, Gone::HasIt | Gone::Died) {
+            continue;
+        }
+        for (knew, next_knew, anyway, a_word) in (0..24usize).map(|c| (Knew::ALL[c % 3], c / 3 % 2 == 1, c / 6 % 2 == 1, c / 12 == 1)) {
+            // what was left nobody has, so there is no next one that could know
+            if gone == Gone::LeftIt && next_knew {
+                continue;
+            }
+            cases += 1;
+            let still_its_guardian = !matches!(gone, Gone::HandedOver);
+            let by_428 = knew.could_tell() && (!next_knew || gone == Gone::Robbed);
+            let by_430 = first_answers(false, gone, knew, next_knew, anyway);
+            let mended = by_430 || (still_its_guardian && a_word && !next_knew && knew.could_tell());
+            part[g] += u32::from(by_428 != by_430);
+            let taken = matches!(gone, Gone::Robbed | Gone::TakenOnADoubt);
+            for (f, r) in faults.iter_mut().zip([by_428, by_430, mended]) {
+                f[0] += u32::from(r && taken && !anyway && !a_word && !(gone == Gone::TakenOnADoubt && knew == Knew::Saw));
+                f[1] += u32::from(!r && still_its_guardian && a_word && knew.could_tell() && !next_knew);
+            }
+        }
+    }
+    counts(format!("{cases} #428 and #430 part, by way {part:?} {faults:?}"), "108 #428 and #430 part, by way [0, 0, 0, 0, 0, 8, 4] [[5, 0], [0, 4], [0, 0]]")?;
+    Ok(cases)
+}
