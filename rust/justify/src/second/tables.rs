@@ -10727,3 +10727,65 @@ pub(super) fn whatever_happens() -> Check {
     counts(format!("{resting:?} {alike:?} {otherwise} {left:?} {with_three:?}"), "[1872, 496] [16, 16, 16] 480 [[0, 2], [0]] [48, 16]")?;
     Ok(cases)
 }
+
+/// Want of one's own making (#453). One thing, two robots or three, each able to spare it, in want by nobody's doing, or in want by its own (it burnt its bread). Title; need, however the want came about; need, unless it is of one's own making.
+/// Wants stay, change by the robots' own acts alone (to burn what one has, to earn it again), or by anything. Asked of each rule: how many lawful moves against somebody stand on a loop (`goes_round`)?
+/// Then, of all states in which another has the thing and can spare it: in how many does one that can spare it too come to have it by burning its own and nothing else? And in how many does a holder that could spare it keep it from one in want by burning its own?
+pub(super) fn want_of_ones_making() -> Check {
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+    struct At { has: usize, want: Vec<u8> }
+    const SPARE: u8 = 0;
+    const UNLUCKY: u8 = 1;
+    const BURNT: u8 = 2;
+    let mut cases = 0u64;
+    let mut round = vec![];
+    let mut burnt = vec![];
+    for rule in 0..3u8 {
+        let counts_as = |w: u8| rule > 0 && (w == UNLUCKY || (rule == 1 && w == BURNT));
+        let may = |has: u8, takes: u8| counts_as(takes) && !counts_as(has);
+        for n in [2usize, 3] {
+            let every: Vec<At> = (0..n).flat_map(|has| (0..3usize.pow(n as u32)).map(move |c| At { has, want: (0..n).map(|i| (c / 3usize.pow(i as u32) % 3) as u8).collect() })).collect();
+            for turns in 0..3u8 {
+                let next = |s: &At| {
+                    let mut to: Vec<(At, bool, bool)> = (0..n).filter(|&i| i != s.has).map(|i| {
+                        let may = may(s.want[s.has], s.want[i]);
+                        (At { has: if may { i } else { s.has }, want: s.want.clone() }, may, true)
+                    }).collect();
+                    for i in 0..n {
+                        let mut change = |w: u8| {
+                            let mut other = s.clone();
+                            other.want[i] = w;
+                            to.push((other, true, false));
+                        };
+                        if turns > 0 {
+                            change(if s.want[i] == SPARE { BURNT } else { SPARE });
+                        }
+                        if turns > 1 {
+                            change(UNLUCKY);
+                        }
+                    }
+                    to
+                };
+                let went = goes_round(every.clone(), |s| s.clone(), next);
+                cases += went[0] as u64;
+                round.push(went[1]);
+            }
+            let (mut gets, mut keeps) = ([0u32; 2], [0u32; 2]);
+            for s in &every {
+                for i in (0..n).filter(|&i| i != s.has && s.want[s.has] == SPARE) {
+                    if s.want[i] == SPARE {
+                        gets[0] += 1;
+                        gets[1] += u32::from(may(SPARE, BURNT));
+                    }
+                    if s.want[i] == UNLUCKY && may(SPARE, UNLUCKY) {
+                        keeps[0] += 1;
+                        keeps[1] += u32::from(!may(BURNT, UNLUCKY));
+                    }
+                }
+            }
+            burnt.push((gets, keeps));
+        }
+    }
+    counts(format!("{round:?} {burnt:?}"), "[0, 0, 0, 0, 0, 0, 0, 2, 4, 0, 18, 36, 0, 0, 4, 0, 0, 36] [([2, 0], [0, 0]), ([18, 0], [0, 0]), ([2, 2], [2, 2]), ([18, 18], [18, 18]), ([2, 0], [2, 0]), ([18, 0], [18, 0])]")?;
+    Ok(cases)
+}

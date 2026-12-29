@@ -26181,3 +26181,14 @@ theorem need_rests_with_want {R : Type} (want : R → Prop) (takes : R → R →
   fun back => (need y x back).1 (need x y t).2
 
 end AE.WhateverHappens
+
+namespace AE.OwnMaking
+
+/-- **To burn one's bread is to come by another's.** Whoever may take what another can spare as soon as it is in want itself, and can bring that about, has the thing by its own two acts, whatever its holder does. So what one can spare is whoever's that burns its own. -/
+theorem burn_and_take {S : Type} (want mayTake : S → Prop) (burn : S → S) (need : ∀ s, want s → mayTake s) (made : ∀ s, want (burn s)) (s : S) : mayTake (burn s) := need _ (made s)
+
+/-- **Unless it can be told how a want came about.** If a verdict turns on what others can tell, and one that burnt its bread looks like one that lost it, then either both may take or neither may. -/
+theorem told_or_all {W V : Type} (look : W → V) (mayTake : W → Prop) (told : ∀ w v, look w = look v → (mayTake w ↔ mayTake v)) (burnt unlucky : W) (alike : look burnt = look unlucky) : (mayTake burnt ∧ mayTake unlucky) ∨ (¬ mayTake burnt ∧ ¬ mayTake unlucky) :=
+  (Classical.em (mayTake burnt)).elim (fun b => Or.inl ⟨b, (told _ _ alike).1 b⟩) fun n => Or.inr ⟨n, fun u => n ((told _ _ alike).2 u)⟩
+
+end AE.OwnMaking

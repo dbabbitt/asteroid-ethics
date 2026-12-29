@@ -157,6 +157,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #435 | #441 | *corrected:* the paper now says how it is shown |
 | #435 | #444 | not named there |
 | #436 | #442 | not named there |
+| #436 | #453 | not named there |
 | #439 | #446 | not named there |
 | #439 | #447 | not named there |
 | #440 | #445 | not named there |
@@ -166,3 +167,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #449 | #450 | in both papers now |
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |
+| #452 | #453 | not named there |
