@@ -123,6 +123,8 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #374 | #376 | kept up |
 | #376 | #380 | not named there |
 | #378 | #379, #382 | kept up |
+| #378 | #459 | kept up |
+| #379 | #459 | kept up |
 | #388 | #389 | kept up |
 | #389 | #392 | kept up |
 | #391 | #395 | kept up |
@@ -187,3 +189,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #452 | #457 | told in criticisms.md |
 | #453 | #458 | kept up |
 | #454 | #455 | mended in both papers |
+| #456 | #459 | kept up |

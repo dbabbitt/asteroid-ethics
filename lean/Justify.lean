@@ -26259,3 +26259,12 @@ theorem own_doing_iff (counts tore saw could_stop : Prop) (acts : tore → count
 theorem watch_and_enter {W : Type} (deed let_in : W → Prop) (rule : ∀ w, ¬ deed w → let_in w) (watched : W) (did_nothing : ¬ deed watched) : let_in watched := rule _ did_nothing
 
 end AE.LeftToRot
+
+namespace AE.SoldAfter
+
+/-- **A claim goes along as far as what is there instead doesn't do.** If a debtor's act takes nothing from whom it wronged, and nobody loses a thing by a claim that has lost nothing, one rule is left for gifts and sales, and it doesn't ask what the one that got the thing could tell. -/
+theorem goes_along_iff {D : Type} (after does_as_well reaches : D → Prop) (no_less : ∀ d, after d → ¬ does_as_well d → reaches d) (nothing_lost : ∀ d, (¬ after d ∨ does_as_well d) → ¬ reaches d) (d : D) :
+    reaches d ↔ after d ∧ ¬ does_as_well d :=
+  ⟨fun r => ⟨Classical.byContradiction fun n => nothing_lost d (Or.inl n) r, fun s => nothing_lost d (Or.inr s) r⟩, fun h => no_less d h.1 h.2⟩
+
+end AE.SoldAfter

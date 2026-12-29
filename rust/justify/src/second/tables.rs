@@ -6497,6 +6497,7 @@ pub(super) fn neglect_and_conduct() -> Check {
 
 /// Neglect and goods, in time (#379): every history of up to six events on one thing that would turn a harm away. Its holder sells it at its price to one that couldn't tell what it is needed for, or to one that could, or gives it away; its first owner walks out on somebody it answers for; the one in danger, or a helper, takes the thing up; the danger ends.
 /// May it be used for the one in danger, against its holder's word? Told step by step, and off the whole history. Beside it two rivals: that a deal always puts it out of reach, and that none does.
+/// As decided then: since #459 a sale takes the claim away only as far as the price does as well, whatever the buyer could tell.
 pub(super) fn help_in_time() -> Check {
     let (mut cases, mut may, mut saved) = (0u64, 0u32, 0u32);
     // by the first rival, one that neglects gets rid of what it owes by a gift or to a friend; by the second, one that paid and couldn't tell goes without
@@ -10978,5 +10979,33 @@ pub(super) fn left_to_rot() -> Check {
         found.push((apart, unchosen, out, by_choice));
     }
     counts(format!("{found:?}"), "[(1, 0, 1, 1), (0, 0, 2, 0), (0, 1, 3, 0)]")?;
+    Ok(cases)
+}
+
+/// Sold after the wrong (#459). Somebody owes for a wrong, and only one thing it has would save the other. It gives that away, or sells it at its price; what it has instead would do as well, or is of no use; the one that got it could tell, or not; it was before the wrong or after. May the thing still be had?
+/// By what the buyer could tell (#379); as far as what is there instead doesn't do; always; never.
+/// Counted for each: the cases in which the debtor's own act takes the claim away (P4); those in which somebody loses the thing though the claim had lost nothing (P2); and the pairs of a gift and a sale that leave the one in danger alike and are told otherwise.
+pub(super) fn sold_after_the_wrong() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for rule in 0..4u8 {
+        let [mut lessened, mut needless, mut unlike] = [0u32; 3];
+        for (told, after) in [(false, false), (false, true), (true, false), (true, true)] {
+            let reaches = |sold: bool, does_as_well: bool| match rule {
+                0 => after && (!sold || told),
+                1 => after && !does_as_well,
+                2 => true,
+                _ => false,
+            };
+            for (sold, does_as_well) in [(false, false), (true, false), (true, true)] {
+                cases += 1;
+                lessened += u32::from(after && !does_as_well && !reaches(sold, does_as_well));
+                needless += u32::from((!after || does_as_well) && reaches(sold, does_as_well));
+            }
+            unlike += u32::from(reaches(false, false) != reaches(true, false));
+        }
+        found.push((lessened, needless, unlike));
+    }
+    counts(format!("{found:?}"), "[(1, 1, 1), (0, 0, 0), (0, 8, 0), (4, 0, 0)]")?;
     Ok(cases)
 }
