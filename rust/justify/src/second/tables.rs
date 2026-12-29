@@ -9338,3 +9338,103 @@ pub(super) fn robbed_and_silent() -> Check {
     counts(format!("{left:?} without {without:?} rivals {faults:?}"), "[17] without [4, 4, 2, 4] rivals [[2, 0, 0, 0], [1, 2, 0, 2]]")?;
     Ok(cases)
 }
+
+/// Through several hands (#421): deals (#356), things (#352) and who owes (#419, #420) on one thing that is a danger wherever it is. It goes through up to three hands: sold and paid for, sold on credit and never paid for, lent, stolen, or taken back by whoever it belongs to. Each saw the danger, would have been told had it asked, or couldn't tell; whoever passes it on says so or not. Then it harms a stranger.
+/// #419 speaks of the last two hands only. Counted: that nobody owes, though somebody saw the danger and passed it on in silence; that somebody who would have owed is rid of it, though nobody took the danger on knowing of it; and that one owes that couldn't tell and stole nothing; and that one still owes though somebody took the thing on since and knew.
+/// The same four for the rule that is left (whoever could tell, or stole it, until somebody takes it on rightly and knows of the danger), and for one that never lets go.
+pub(super) fn through_several_hands() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Way { Paid, Unpaid, Lent, Stolen, Back }
+    use Way::*;
+    /// One hand it was in: whose, how it came by it, and what it could tell when the thing left it
+    #[derive(Clone, Copy, Debug)]
+    struct Stay { who: usize, way: Option<Way>, sees: u32 }
+    // who owes, off the whole chain
+    fn owes(chain: &[Stay]) -> [bool; 4] {
+        let (mut could, mut stole) = ([false; 4], [false; 4]);
+        for s in chain {
+            // whoever takes it on rightly and knows of the danger answers from then on
+            if s.sees_on_taking() {
+                could = [false; 4];
+                stole = [false; 4];
+            }
+            // once it is back a thief has nothing more to do with it, but for what it could tell and didn't say
+            if s.way == Some(Back) {
+                stole = [false; 4];
+            }
+            could[s.who] |= s.sees < 2;
+            stole[s.who] |= s.way == Some(Stolen);
+        }
+        [0, 1, 2, 3].map(|k| could[k] || stole[k])
+    }
+    impl Stay {
+        fn sees_on_taking(&self) -> bool {
+            self.sees == 0 && !matches!(self.way, None | Some(Stolen))
+        }
+    }
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 4]; 3];
+    let (mut longer, mut whose, mut stolen_on_credit) = (0u32, [0u32; 4], [0u32; 4]);
+    for know in 0..81u32 {
+        let first = [know % 3, know / 3 % 3, know / 9 % 3, know / 27];
+        // the hands it was in, whose it is, how many have had it
+        let mut open = vec![(vec![Stay { who: 0, way: None, sees: first[0] }], first, 0usize, 1usize)];
+        while let Some((chain, sees, owner, hands)) = open.pop() {
+            let here = chain[chain.len() - 1];
+            if chain.len() < 4 {
+                for (way, said) in [Paid, Unpaid, Lent, Stolen, Back].into_iter().flat_map(|w| [(w, false), (w, true)]) {
+                    // one says what one saw, and not to a thief
+                    if said && (here.sees > 0 || way == Stolen) || (way == Back && here.who == owner) {
+                        continue;
+                    }
+                    let how = match here.way { Some(Stolen) => 2, Some(Paid) => 3, _ => 4 };
+                    if way == Back && !may_have(&Thing { whose: 2, how, kind: 0, act: 1, debt: 0, last: false, givers_last: false, want: false, spoils: false, busy: false }) {
+                        return fail("its owner may not have it back", chain);
+                    }
+                    let who = if way == Back { owner } else { hands };
+                    let mut sees = sees;
+                    if said {
+                        sees[who] = 0;
+                    }
+                    let now = if passes(way == Paid, false, here.who == owner, true) { who } else { owner };
+                    let mut c = chain.clone();
+                    c.push(Stay { who, way: Some(way), sees: sees[who] });
+                    open.push((c, sees, now, hands + usize::from(way != Back)));
+                }
+            }
+            // what one could tell that never had it doesn't matter: once is enough
+            if chain.len() < 2 || first[hands..].iter().any(|k| *k > 0) {
+                continue;
+            }
+            cases += 1;
+            longer += u32::from(chain.len() > 2);
+            let before = chain[chain.len() - 2];
+            // #419 and #420: the last two hands
+            let mut worded = [false; 4];
+            worded[here.who] |= here.sees < 2 || here.way == Some(Stolen);
+            worded[before.who] |= before.sees < 2 && (here.way == Some(Stolen) || here.sees != 0);
+            let mended = owes(&chain);
+            // had it a part, in its stay number i: it could tell, or had stolen it and the thing isn't back
+            let part = |i: usize| chain[i].sees < 2 || (chain[i].way == Some(Stolen) && !chain[i + 1..].iter().any(|l| l.way == Some(Back)));
+            for (f, r) in faults.iter_mut().zip([worded, mended, [0, 1, 2, 3].map(|w| chain.iter().any(|s| s.who == w))]) {
+                f[0] += u32::from(!r.contains(&true) && chain.iter().any(|s| s.sees == 0));
+                // by itself: would have owed had it stayed there, and nobody knew when taking it since
+                f[1] += (0..chain.len()).filter(|i| {
+                    part(*i) && !chain[i + 1..].iter().any(|l| l.sees_on_taking()) && !r[chain[*i].who]
+                }).count() as u32;
+                f[2] += (0..4).filter(|w| r[*w] && !(0..chain.len()).any(|i| chain[i].who == *w && part(i))).count() as u32;
+                // it had a part, and somebody has taken it on since, knowing of the danger
+                f[3] += (0..4).filter(|w| r[*w] && !(0..chain.len()).any(|i| chain[i].who == *w && part(i) && !chain[i + 1..].iter().any(|l| l.sees_on_taking())) && (0..chain.len()).any(|i| chain[i].who == *w && part(i))).count() as u32;
+            }
+            whose[usize::from(mended.contains(&true)) + 2 * usize::from(here.who == owner)] += 1;
+            // sold on credit in silence by one that saw it, and stolen from a buyer that couldn't tell: who owes
+            if chain.len() == 3 && chain[0].sees == 0 && chain[1].way == Some(Unpaid) && chain[1].sees == 2 && here.way == Some(Stolen) {
+                for (n, o) in stolen_on_credit.iter_mut().zip(mended) {
+                    *n += u32::from(o);
+                }
+            }
+        }
+    }
+    counts(format!("{cases} longer {longer} {faults:?} {whose:?} {stolen_on_credit:?}"), "14751 longer 14706 [[384, 5212, 0, 0], [0, 0, 0, 0], [0, 0, 9714, 23345]] [42, 13095, 24, 1590] [3, 0, 3, 0]")?;
+    Ok(cases)
+}

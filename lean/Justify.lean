@@ -25782,3 +25782,22 @@ theorem owes_as_if_not_robbed (owes safe chosen could : Prop) (not_freed : ¬ sa
   ⟨fun o => ⟨fun s => not_burdened s o, fun c => its_own_wrong c o, Classical.byContradiction fun n => untold n o⟩, fun ⟨a, b, c⟩ => not_freed a b c⟩
 
 end AE.Robbed
+
+namespace AE.Hands
+
+/-- Does one that owes for a danger still owe after it went through these hands? Each hand: whether it took the danger on rightly and knowing of it. -/
+def still (owes : Bool) (hands : List Bool) : Bool := hands.foldl (fun o knew => o && !knew) owes
+
+/-- **Rid of it only through one that knows.** However many hands it goes through, whoever owes for a danger is rid of it exactly if one of them took it on rightly and knew. An unknowing one in the middle changes nothing. -/
+theorem rid_only_by_one_that_knows (hands : List Bool) : still true hands = false ↔ true ∈ hands := by
+  have dead : ∀ l : List Bool, still false l = false := by
+    intro l; induction l with
+    | nil => rfl
+    | cons _ _ ih => simpa [still] using ih
+  induction hands with
+  | nil => simp [still]
+  | cons k l ih => cases k with
+    | true => simpa [still] using dead l
+    | false => simpa [still] using ih
+
+end AE.Hands
