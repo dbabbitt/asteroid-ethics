@@ -26048,3 +26048,11 @@ theorem one_way_untried {W : Type} (known tried : W → Prop) (w : W) (k : known
   ⟨fun v => v = w, fun _ t e => n (e ▸ t), w, k, rfl⟩
 
 end AE.ByTrying
+
+namespace AE.GivenUp
+
+/-- **The order of its steps doesn't matter.** If a verdict goes by whether one chose, and could tell, to live in what is another's, then to give one's home up first and to look for the house later changes nothing. -/
+theorem order_is_no_matter {H : Type} (may chose_and_could_tell : H → Prop) (rule : ∀ h, may h ↔ ¬ chose_and_could_tell h) (first later : H) (a : chose_and_could_tell first) (b : chose_and_could_tell later) : may first ↔ may later :=
+  ⟨fun m => absurd a ((rule first).mp m), fun m => absurd b ((rule later).mp m)⟩
+
+end AE.GivenUp

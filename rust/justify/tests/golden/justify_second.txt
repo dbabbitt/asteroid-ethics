@@ -303,6 +303,7 @@ results proved in Lean, written a second time and tested over small cases
   to find it, and to fetch it                      #439        holds in all 18 cases
   to look away, and be paid                        #440        holds in all 9 cases
   how it is shown that one can't argue             #441        holds in all 216 cases
+  a home given up before                           #442        holds in all 5 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

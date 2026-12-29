@@ -10343,3 +10343,26 @@ pub(super) fn shown_by_trying() -> Check {
     counts(format!("{cases} {faults:?}"), "216 [[76, 2, 16], [0, 2, 2], [0, 0, 4], [96, 0, 28]]")?;
     Ok(cases)
 }
+
+/// A home given up before (#442). Somebody without a home stands before an empty house whose owner may come back. It gave up its own for this house; gave it up earlier, when it could tell that nothing but others' houses would be left to it, or when it couldn't tell that; lost it by another's act or by nature; or never had one.
+/// May it come in? Unless it gave its own up for this house (#436 as worded); unless it could tell, when it gave it up, that it would have to live in what is another's; or in any case; or never.
+/// Counted: that two are treated unlike of whom the same is true but for the order of their steps: each chose, and could tell, to live in what is another's; that the owner is shut out by what the other chose and could tell; and that one is kept out that had no choice, or couldn't tell.
+pub(super) fn given_up_before() -> Check {
+    #[derive(Clone, Copy, PartialEq, Debug)]
+    enum Home { ForThis, EarlierTold, EarlierUntold, LostIt, NeverHad }
+    const ALL: [Home; 5] = [Home::ForThis, Home::EarlierTold, Home::EarlierUntold, Home::LostIt, Home::NeverHad];
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 4];
+    let chose = |h: Home| matches!(h, Home::ForThis | Home::EarlierTold);
+    for h in ALL {
+        cases += 1;
+        let readings = |h: Home| [h != Home::ForThis, !chose(h), true, false];
+        for (k, may) in readings(h).into_iter().enumerate() {
+            faults[k][0] += u32::from(ALL.into_iter().any(|o| chose(o) && chose(h) && readings(o)[k] != may));
+            faults[k][1] += u32::from(may && chose(h));
+            faults[k][2] += u32::from(!may && !chose(h));
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "5 [[2, 1, 0], [0, 0, 0], [0, 2, 0], [0, 0, 3]]")?;
+    Ok(cases)
+}
