@@ -161,3 +161,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #440 | #445 | not named there |
 | #441 | #444 | kept up |
 | #448 | #449 | not named there |
+| #448 | #450 | in both papers now |
+| #449 | #450 | in both papers now |

@@ -904,6 +904,9 @@ theorem AE.Settle.whole_iff : ∀ {W : Type} (lost : W → Nat) (possible : W �
 theorem AE.Settled.acts_iff : ∀ {R : Type} (L : AE.Settled.Law R), (∀ (h : AE.Hist R) (x : R), ¬L h x → ∀ (y : R), L (some x :: h) y ↔ L h y) → (AE.Settled.Acts L ↔ ∀ (h : AE.Hist R) (x : R), L h x → ∀ (y : R), L (some x :: h) y ↔ y = x)
 theorem AE.Settled.settled_unique : ∀ {R : Type} [inst : DecidableEq R] (L : AE.Settled.Law R), AE.Settled.Conditions L → ∀ (h : AE.Hist R) (y : R), L h y ↔ AE.Settled.possession h y
 theorem AE.Settled.term_cuts : ∀ {R : Type} [inst : DecidableEq R] (n : Nat) (x y : R), y ≠ x → ¬AE.Settled.Acts (AE.Settled.term n)
+theorem AE.SettledAlready.alike_keeps : ∀ {R W : Type} (want : R → W) (takes : R → R → Prop), (∀ (a b c d : R), want a = want c → want b = want d → takes a b → takes c d) → (∀ (a b : R), takes a b → ¬takes b a) → ∀ (a b : R), want a = want b → ¬takes a b
+theorem AE.SettledAlready.finishing_rests : ∀ {S : Type} (may against Reach : S → S → Prop), (∀ (a b : S), against a b → ¬may a b) → ¬∃ (a : S), ∃ (b : S), may a b ∧ against a b ∧ Reach b a
+theorem AE.SettledAlready.title_or_need : ∀ {R : Type} (want : R → Bool) (takes : R → R → Prop), (∀ (a b : R), want a = true → ¬takes a b) → (∀ (a b c d : R), want a = want c → want b = want d → takes a b → takes c d) → (∀ (a b : R), takes a b → ¬takes b a) → ∀ (a b : R), takes a b → want a = false ∧ want b = true
 theorem AE.Several.some_choice : ∀ {C : Type} (would : C → Prop) (lighter : C → C → Prop), WellFounded lighter → ∀ (c : C), would c → ∃ (d : C), would d ∧ ∀ (e : C), lighter e d → ¬would e
 theorem AE.Shield.doubt_widens : AE.Shield.Allowed [AE.Shield.one, AE.Shield.both] AE.Shield.arms (fun (x : Bool) => True) AE.Shield.both ∧ AE.Shield.arms true AE.Shield.one
 theorem AE.Shield.need_stops : ∀ {I : Type} (avail ways : List (I → Prop)) (t : I → Prop), t ∈ avail → AE.Shield.Stops ways t → ∃ (hit : I → Prop), AE.Shield.Need avail ways hit

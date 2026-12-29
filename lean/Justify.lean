@@ -26131,3 +26131,26 @@ theorem takes_its_place {S R V : Type} (says : S → R → V) (swap : S → S) (
   as_before ▸ blind before victim
 
 end AE.RoundAndRound
+
+namespace AE.SettledAlready
+
+/-- **Whoever may finish isn't sent round.** `Reach a b`: moves that may all be made lead from `a` to `b`. If no move against somebody that isn't done may be made (P3), then none stands on a loop of moves that may be made. So P3 has it already that a rule comes to rest. -/
+theorem finishing_rests {S : Type} (may against Reach : S → S → Prop) (p3 : ∀ a b, against a b → ¬ may a b) : ¬ ∃ a b, may a b ∧ against a b ∧ Reach b a :=
+  fun ⟨a, b, m, ag, _⟩ => p3 a b ag m
+
+/-- **Between two as well off as each other, whoever has it keeps it.** `takes a b`: `b` may take the thing from `a`, that has it rightly. If like wants have like verdicts (P2), and no two may take it from each other in turn, then nobody may take it from one that is no better off. P3 isn't used. -/
+theorem alike_keeps {R W : Type} (want : R → W) (takes : R → R → Prop) (p2 : ∀ a b c d, want a = want c → want b = want d → takes a b → takes c d) (rests : ∀ a b, takes a b → ¬ takes b a) (a b : R) (alike : want a = want b) : ¬ takes a b :=
+  fun h => rests a b h (p2 a b b a alike alike.symm h)
+
+/-- **Title or need.** If besides nobody in want may be put out (P1), then whatever may be taken goes from one that can spare it to one that is in want. So need is the only rival that comes to rest. -/
+theorem title_or_need {R : Type} (want : R → Bool) (takes : R → R → Prop) (p1 : ∀ a b, want a = true → ¬ takes a b) (p2 : ∀ a b c d, want a = want c → want b = want d → takes a b → takes c d) (rests : ∀ a b, takes a b → ¬ takes b a) (a b : R) (h : takes a b) : want a = false ∧ want b = true := by
+  have ha : want a = false := by
+    cases e : want a with
+    | false => rfl
+    | true => exact absurd h (p1 a b e)
+  refine ⟨ha, ?_⟩
+  cases e : want b with
+  | true => rfl
+  | false => exact absurd h (alike_keeps want takes p2 rests a b (ha.trans e.symm))
+
+end AE.SettledAlready

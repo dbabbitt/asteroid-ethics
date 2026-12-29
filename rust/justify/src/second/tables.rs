@@ -10704,3 +10704,51 @@ pub(super) fn round_and_round() -> Check {
     counts(format!("{found:?} {merged:?} {left_with_none:?}"), "[\"Title [20, 0, 12, 0]\", \"Possession [8, 8, 8, 2]\", \"KeepOff [8, 0, 8, 2]\", \"InHand [12, 4, 4, 2]\", \"Anybody [8, 8, 0, 0]\", \"Term [28, 8, 12, 0]\", \"WantNow [12, 8, 0, 0]\", \"WantWithout [18, 0, 9, 0]\", \"Title [36, 0, 56, 4]\", \"Possession [12, 24, 24, 6]\", \"KeepOff [12, 0, 24, 6]\", \"InHand [20, 12, 20, 6]\", \"Anybody [12, 24, 0, 0]\", \"Term [48, 24, 56, 4]\", \"WantNow [20, 24, 8, 0]\", \"WantWithout [36, 0, 50, 4]\"] [931, 310] [[5, 5, 5], [4, 0, 4]]")?;
     Ok(cases)
 }
+
+/// Settled already (#450). One thing, two robots or three, each in want of it or able to spare it. A rule says whether one may take it from whoever has it rightly, by whether that one was there first or took it rightly from another, and by who is in want (8 answers); and whether whoever was wrongly put out may take it back, by who is in want (4 answers): 4096 rules.
+/// Asked of each: does it come to rest, so that no lawful moves against somebody go round for ever (`goes_round`, #449)? Does it keep the five sentences, as far as they reach here: whoever is in want is heard first (P1); like losses, like verdicts (P2); whoever began may finish (P3); no gain from a wrong (P4)?
+/// Counted: rules that keep P3, and how many of them come to rest; then the rules left by P1, P2 and P4, with coming to rest, with P3, and with coming to rest but without each of the three in turn; and of those left with rest, how many ever let one take from another as well off or worse off.
+pub(super) fn settled_already() -> Check {
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+    struct At { claim: usize, first: bool, there: usize, want: Vec<bool> }
+    let mut cases = 0u64;
+    let mut left = [0u32; 7];
+    let mut shapes = std::collections::BTreeSet::new();
+    let mut finishes = [0u32; 2];
+    let mut resting = [0u32; 2];
+    for rule in 0..1u32 << 12 {
+        let may_take = |first: bool, has: bool, takes: bool| rule >> (usize::from(first) * 4 + usize::from(has) * 2 + usize::from(takes)) & 1 == 1;
+        let may_retake = |has: bool, back: bool| rule >> (8 + usize::from(has) * 2 + usize::from(back)) & 1 == 1;
+        let mut rests = [true; 2];
+        for (k, n) in [2usize, 3].into_iter().enumerate() {
+            let start = (0..1usize << n).map(|w| At { claim: 0, first: true, there: 0, want: (0..n).map(|i| w >> i & 1 == 1).collect() }).collect();
+            let next = |s: &At| {
+                (0..n).filter(|&i| i != s.there).map(|i| {
+                    let may = if i == s.claim { may_retake(s.want[s.there], s.want[i]) } else { may_take(s.first, s.want[s.claim], s.want[i]) };
+                    let (claim, first) = if may && i != s.claim { (i, false) } else { (s.claim, s.first) };
+                    (At { claim, first, there: i, want: s.want.clone() }, may, true)
+                }).collect()
+            };
+            let went = goes_round(start, |s| s.clone(), next);
+            cases += went[0] as u64;
+            rests[k] = went[1] == 0;
+            resting[k] += u32::from(rests[k]);
+        }
+        let both = [false, true];
+        let p1 = both.iter().all(|&i| both.iter().all(|&f| !may_take(f, true, i)) && may_retake(i, true));
+        let p2 = both.iter().all(|&h| both.iter().all(|&i| may_take(false, h, i) == may_take(true, h, i)));
+        let p3 = both.iter().all(|&h| both.iter().all(|&i| both.iter().all(|&f| !may_take(f, h, i))));
+        let p4 = both.iter().all(|&h| both.iter().all(|&i| may_retake(h, i)));
+        let rest = rests[0] && rests[1];
+        finishes[0] += u32::from(p3);
+        finishes[1] += u32::from(p3 && rest);
+        for (k, holds) in [p1 && p2 && p4, p1 && p2 && p4 && rest, p1 && p2 && p4 && p3, p2 && p4 && rest, p1 && p4 && rest, p1 && p2 && rest, rest].into_iter().enumerate() {
+            left[k] += u32::from(holds);
+        }
+        if p1 && p2 && p4 && rest {
+            shapes.insert(both.map(|h| both.map(|i| may_take(true, h, i))));
+        }
+    }
+    counts(format!("{resting:?} {finishes:?} {left:?} {shapes:?}"), "[1872, 1200] [16, 16] [4, 2, 1, 3, 12, 8, 1200] {[[false, false], [false, false]], [[false, true], [false, false]]}")?;
+    Ok(cases)
+}
