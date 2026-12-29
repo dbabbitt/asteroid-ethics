@@ -10290,3 +10290,32 @@ pub(super) fn find_and_fetch() -> Check {
     counts(format!("{cases} {faults:?}, the thief that hides it and gives it back once shown pays for the search {silent_thief:?}"), "18 [[4, 1], [0, 9], [0, 0]], the thief that hides it and gives it back once shown pays for the search [0, 1, 1]")?;
     Ok(cases)
 }
+
+/// To look away, and be paid (#440). Somebody comes to a danger that was there first, and is harmed. Its keeper saw the danger, would have been told of it had it asked, or couldn't tell; and so for the one that came. Nobody said a word.
+/// Does the keeper owe? Unless the other saw it (#361, #370, #431); unless the other could tell, by the same measure that the keeper is held to (#290); or unless the other could tell at least as well as the keeper.
+/// Counted: that whoever comes does better for not having asked, though its keeper knew no more than it did (#290: it never pays to look away); that a keeper that saw it, and could have ended it by a word, is free by its silence, the other not having seen it (#429); and that somebody owes for what it couldn't tell.
+pub(super) fn to_look_away() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 4];
+    for (keeper, comer) in Knew::ALL.into_iter().flat_map(|k| Knew::ALL.map(|c| (k, c))) {
+        cases += 1;
+        let as_well = match comer {
+            Knew::Saw => true,
+            Knew::HadItAsked => keeper != Knew::Saw,
+            Knew::CouldntTell => false,
+        };
+        let readings = |comer: Knew| {
+            let table = has_to_pay(Part::Keeper, keeper, false, if comer == Knew::Saw { Victim::KnewAndCame } else { Victim::NoPart });
+            let same = match comer { Knew::Saw => true, Knew::HadItAsked => keeper != Knew::Saw, Knew::CouldntTell => false };
+            [table, keeper.could_tell() && !comer.could_tell(), keeper.could_tell() && !same, true]
+        };
+        for (k, owes) in readings(comer).into_iter().enumerate() {
+            // had it asked it would have seen it, and come all the same
+            faults[k][0] += u32::from(owes && comer == Knew::HadItAsked && as_well && !readings(Knew::Saw)[k]);
+            faults[k][1] += u32::from(!owes && keeper == Knew::Saw && comer != Knew::Saw);
+            faults[k][2] += u32::from(owes && keeper == Knew::CouldntTell);
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "9 [[1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 3]]")?;
+    Ok(cases)
+}

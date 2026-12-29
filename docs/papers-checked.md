@@ -102,12 +102,14 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #361 | #415 | kept up |
 | #361 | #428 | not named there |
 | #361 | #431 | not named there |
+| #361 | #440 | not named there |
 | #362 | #367 | not named there |
 | #367 | #368, #371, #383 | *corrected:* lies and prices |
 | #370 | #415 | kept up |
 | #370 | #417 | kept up |
 | #370 | #418 | kept up |
 | #370 | #431 | not named there |
+| #370 | #440 | not named there |
 | #373 | #377 | kept up |
 | #374 | #376 | kept up |
 | #376 | #380 | not named there |

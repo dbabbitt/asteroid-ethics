@@ -26024,3 +26024,15 @@ theorem no_more_than_before (had thing search : Nat) (enough : thing + search �
   Nat.sub_add_cancel enough
 
 end AE.FindAndFetch
+
+namespace AE.LookAway
+
+/-- **It never pays to look away, for either of them.** If somebody is judged in the same way whether it saw a thing or only would have seen it had it asked, then not to have asked gains it nothing. -/
+theorem looking_away_gains_nothing (bears : Bool → Prop) (one_measure : ∀ asked, bears asked ↔ bears true) (b : bears true) : bears false :=
+  (one_measure false).mpr b
+
+/-- **But whoever saw it isn't freed by another's not asking.** If to keep back what one saw makes one answer, then it does so also where the other could have asked. -/
+theorem silence_of_one_that_saw (answers saw said other_could_ask : Prop) (kept_back : saw ∧ ¬ said → answers) (s : saw) (n : ¬ said) (_o : other_could_ask) : answers :=
+  kept_back ⟨s, n⟩
+
+end AE.LookAway
