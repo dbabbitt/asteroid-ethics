@@ -9981,3 +9981,27 @@ pub(super) fn careless_guardian() -> Check {
     counts(format!("{cases} for good {for_good:?} {faults:?}"), "9 for good [6, 1, 3] [[2, 0, 2], [0, 2, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// What perhaps wasn't let go of (#433). A thing was handed over. Its giver meant it to pass or not; what it let the other see was that it passes, that it doesn't, or something unclear.
+/// May the other keep it? If it was meant so; unless it was clear that it doesn't pass; or only if it was clear that it does.
+/// Counted: that two that look alike to everybody go two ways (R25); that a thing is lost to its owner, which neither meant nor showed that; and that one doesn't keep what it was clearly given.
+pub(super) fn perhaps_let_go() -> Check {
+    let mut cases = 0u64;
+    let mut faults = [[0u32; 3]; 3];
+    let mut goes_back = [0u32; 3]; // though it was meant to pass
+    for shown in [Clear::Surely, Clear::Perhaps, Clear::Not] {
+        let readings = |meant: bool| [meant, shown != Clear::Not, shown == Clear::Surely];
+        for meant in [true, false] {
+            cases += 1;
+            for (k, let_go) in readings(meant).into_iter().enumerate() {
+                let keeps = passes(let_go, false, true, true);
+                faults[k][0] += u32::from(readings(true)[k] != readings(false)[k]);
+                faults[k][1] += u32::from(keeps && !meant && shown != Clear::Surely);
+                faults[k][2] += u32::from(!keeps && shown == Clear::Surely);
+                goes_back[k] += u32::from(!keeps && meant);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?} meant to pass, and goes back {goes_back:?}"), "6 [[6, 0, 1], [0, 1, 0], [0, 0, 0]] meant to pass, and goes back [0, 1, 2]")?;
+    Ok(cases)
+}

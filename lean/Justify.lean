@@ -25939,3 +25939,15 @@ theorem told_is_seen (saw told goes_on chooses : Prop) (choosing : (saw ∨ told
   choosing ⟨Or.inr t, g⟩
 
 end AE.Careless
+
+namespace AE.Unclear
+
+/-- **What was meant can't decide.** If the verdict goes by what others can tell, then two handings over that looked the same go the same way, whatever was meant by them. -/
+theorem meant_cannot_decide {D S : Type} (shown : D → S) (passes : D → Prop) (as_seen : ∀ a b, shown a = shown b → (passes a ↔ passes b)) (meant : D → Prop) (a b : D) (same : shown a = shown b) (ma : meant a) (mb : ¬ meant b) : ¬ ∀ d, passes d ↔ meant d :=
+  fun h => mb ((h b).mp ((as_seen a b same).mp ((h a).mpr ma)))
+
+/-- **What is unclear stays.** Title ends only by an act of its owner that others can tell. -/
+theorem unclear_stays (ended act_told : Prop) (only_by_an_act : ended → act_told) (unclear : ¬ act_told) : ¬ ended :=
+  fun e => unclear (only_by_an_act e)
+
+end AE.Unclear
