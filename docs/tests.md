@@ -44,12 +44,73 @@ A review of 28 December 2026, after #369. What each result has for evidence is i
 
 **Code.** Printing and checking counts, and finding which rules pull apart, are each in one place now (`counts`, `pull_apart`); the older tables still have their own copies of the second.
 
+## Which tables have been compared
+
+Nine tables each give a verdict on every case of their kind. Two of them may speak of one case and not say the same: #408, #409, #411, #414 and #415 each found that. *So every pair is listed here,* and a test (`every_two_tables_are_compared_or_excused`) fails if one is missing, or if the check that is named doesn't use both.
+
+| Table | In the program | From |
+|---|---|---|
+| conduct | `one_rule` | #248 |
+| two at once | `against_rival` | #249 |
+| guardians | `guarded` | #190 |
+| rooms | `may_put_out` | #247 |
+| things | `may_have` | #352 |
+| deals | `passes` | #356 |
+| harms | `harm_answered` | #289 |
+| neglect | `neglect_answered` | #361 |
+| who pays | `has_to_pay` | #370 |
+
+*Not tables of their own:* `fits`, `thing_fits` (which cases there are), `one_answer_on_things` and `may_have_since` (the table of things, asked in another way).
+
+*Compared:* one check asks both. *Through:* both were compared with a third, and agree with it where they meet. *Apart:* no case in common, for the reason given. That is said by hand, so **doubt it first**. *Open:* not done yet.
+
+| One | The other | | By what |
+|---|---|---|---|
+| conduct | two at once | compared | `several_at_once` (#249) |
+| conduct | guardians | compared | `wards_and_rooms` (#411) |
+| conduct | rooms | compared | `wards_and_rooms` (#411) |
+| conduct | things | compared | `one_act_two_tables` (#409) |
+| conduct | deals | apart | a deal moves a title, and no force is asked about |
+| conduct | harms | compared | `where_harm_comes_from` (#289) |
+| conduct | neglect | compared | `neglect_and_conduct` (#378) |
+| conduct | who pays | apart | one says what may be done to somebody, the other who bears the loss; one word that both use is parted in #411 (4) |
+| two at once | guardians | apart | there both are robots, and here one is a drone; who goes first is #250 |
+| two at once | rooms | through | conduct |
+| two at once | things | open | one asks what each may do to the other over bread or a well, and the other who may have it |
+| two at once | deals | apart | to whom the owner gave its word is an input there |
+| two at once | harms | apart | nobody has been harmed yet |
+| two at once | neglect | apart | nobody has been harmed yet |
+| two at once | who pays | apart | nobody has been harmed yet |
+| guardians | rooms | through | conduct |
+| guardians | things | apart | a drone isn't a thing that anybody may have (#11) |
+| guardians | deals | apart | what a drone's word moves is in the table of deals alone (#188) |
+| guardians | harms | compared | `wards_and_harms` (#414) |
+| guardians | neglect | apart | that the guardian did its drone wrong is an input there |
+| guardians | who pays | apart | one says who may be stopped, the other who bears the loss |
+| rooms | things | through | conduct |
+| rooms | deals | apart | one moves somebody and the other a title |
+| rooms | harms | apart | one says who goes, the other who bears the loss |
+| rooms | neglect | apart | one says who goes, the other who bears the loss |
+| rooms | who pays | apart | one says who goes, the other who bears the loss |
+| things | deals | compared | `deals_and_things` (#371) |
+| things | harms | apart | what is owed is an input to the table of things |
+| things | neglect | compared | `neglect_and_conduct` (#378) |
+| things | who pays | open | both speak of whoever has what a debtor gave away (#360) |
+| deals | harms | apart | nobody is harmed by a deal; what a wrong one brings is in the table of deals and things |
+| deals | neglect | apart | a promise or a deposit is an input to the table of neglect |
+| deals | who pays | apart | a deposit is an input to the table of who pays |
+| harms | neglect | compared | `who_owes_thrice` (#415) |
+| harms | who pays | compared | `who_owes_thrice` (#415) |
+| neglect | who pays | compared | `who_owes_thrice` (#415) |
+
+**Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
+
 ## Before adding a check
 
 1. Can the rule that was chosen fail it? If a fault is defined by the rule, no.
 2. Would it hold if nothing were permitted, or everything? Count both.
 3. Does it count harm that nobody has to prevent? ([exceptions.md](exceptions.md))
-4. Has the rule been put into the table of its kind, beside the older ones?
+4. Has the rule been put into the table of its kind, beside the older ones? And beside the other tables that speak of the same act ([above](#which-tables-have-been-compared))?
 5. What did older results say of such a case? A table can't show a rule that was left out of it (#371, #373).
 6. Whose certainty is "sure" in it? (#372)
 7. Break it: `scripts/mutants.py`.

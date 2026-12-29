@@ -56,6 +56,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #286 | #341 | kept up |
 | #288 | #341 | kept up |
 | #289 | #414 | *corrected:* a drone whose guardian is dead |
+| #289 | #415 | kept up |
 | #292 | #408 | not named there |
 | #298 | #343, #345 | not named there |
 | #298 | #408 | not named there |
@@ -83,8 +84,10 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #359 | #364, #366 | not named there |
 | #360 | #370 | not named there |
 | #361 | #363, #378 | not named there |
+| #361 | #415 | kept up |
 | #362 | #367 | not named there |
 | #367 | #368, #371, #383 | *corrected:* lies and prices |
+| #370 | #415 | kept up |
 | #373 | #377 | kept up |
 | #374 | #376 | kept up |
 | #376 | #380 | not named there |

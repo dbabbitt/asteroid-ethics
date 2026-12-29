@@ -753,6 +753,11 @@ pub(super) fn later_results_together() -> Check {
     Ok(cases)
 }
 
+/// The one rule of #247: may somebody be put out of another's room? `dies`: it wouldn't live outside; how it `came`: by its own act (0), by force (1), by the owner's leave (2), by nobody's act (3), brought by somebody (4).
+fn may_put_out(now: bool, guards: bool, dies: bool, came: u32, worse: bool, taker: bool) -> bool {
+    if dies { now && !guards && (came <= 1 || came == 4) && !worse && !taker } else { now || guards }
+}
+
 /// A drone in an empty room (#247): a robot or a drone inside another's room is to be put out. Whether that one is its guardian, whether it needs the room now, how it came (its own
 /// act, by force, by the owner's leave or act, by nobody's act, brought by somebody else), whether it would live outside, whether it may be left worse than without that act, and whether
 /// somebody there would take it. #246 as written clashes with the rules on drones, which is pinned here; with three repairs one rule is left, the same for both kinds.
@@ -801,7 +806,7 @@ pub(super) fn drone_in_a_room() -> Check {
                     }
                 }
             }
-            let one = if outside == 0 { now || guards } else { now && !guards && (own_act || brought) && !worse && !taker };
+            let one = may_put_out(now, guards, outside != 0, came, worse, taker);
             let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
             if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty())) {
                 return fail("one rule for both", (drone, guards, now, worse, taker, outside, came, yes, no));
@@ -1757,6 +1762,15 @@ pub(super) fn adrift_together() -> Check {
     Ok(cases)
 }
 
+/// Does anybody answer for a harm (#289)? From a robot (0), a drone (1) or a good (2); `held_by`: nobody (0), a guardian or a keeper (1), a keeper that neglected it (2).
+fn harm_answered(kind: u32, held_by: u32) -> bool {
+    match kind {
+        0 => true,
+        1 => held_by > 0,
+        _ => held_by == 2,
+    }
+}
+
 /// Where a harm comes from (#289). A source is a robot, a drone or a good; it goes on or is over; it did a wrong of its own or not; it is still there or gone; it has, or left, so much; a drone has a guardian or none, a good a keeper that neglected it, one that didn't, or none.
 /// What may be done to it, who answers, what the victim gets now and may get later. A volcano, a wild animal, a robot that blew itself up and left nothing, a drone whose guardian is dead: the victim's lot is the same.
 pub(super) fn where_harm_comes_from() -> Check {
@@ -1764,11 +1778,8 @@ pub(super) fn where_harm_comes_from() -> Check {
     let mut lots: std::collections::BTreeMap<(bool, u32, bool), u32> = Default::default();
     let lot = |kind: u32, wrong: bool, gone: bool, has: u32, held_by: u32, keeper_has: u32, harm: u32| -> (bool, u32, bool) {
         // who answers: a robot for itself, whether it meant it or not; for a drone its guardian; for a good a keeper that neglected it
-        let (answers, means, alive) = match kind {
-            0 => (true, has, !gone),
-            1 => (held_by > 0, keeper_has, held_by > 0),
-            _ => (held_by == 2, keeper_has, held_by == 2),
-        };
+        let answers = harm_answered(kind, held_by);
+        let (means, alive) = if kind == 0 { (has, !gone) } else { (keeper_has, answers) };
         let _ = wrong;
         let paid = if answers { harm.min(means) } else { 0 };
         (answers && paid == harm, paid, answers && alive && paid < harm)
@@ -5098,6 +5109,11 @@ pub(super) fn half_done() -> Check {
     Ok(cases)
 }
 
+/// The one rule of #356: does a thing pass by a deal? It was let go of and handed over; it was the `last` part that its giver argues with; the word was its owner's or by its owner's leave; and it was free.
+fn passes(let_go: bool, last: bool, owners: bool, free: bool) -> bool {
+    let_go && !last && owners && free
+}
+
 /// Every rule on what a word or a handing over moves (#356), in one table. A thing is given, promised or lent; it was handed over or not. It is goods to spare, or the last part its giver argues with.
 /// The word is its owner's, that of one that isn't its owner, of one of two owners, of an agent as it was told or beyond that, of a drone by itself, or of a drone or machine that carries its owner's word, rightly or by a slip.
 /// It was free, or under a threat of the receiver's or of a third one's, or given in a panic. May the receiver keep it as its own? As written some rules clash; mended one is left. What a lie does is a convention (C8), and isn't asked.
@@ -5115,7 +5131,7 @@ pub(super) fn deals_in_one_table() -> Check {
         cases += 1;
         let carried = matches!(who, Carrier | CarrierSlips);
         let owners = matches!(who, Owner | Agent) || carried;
-        let one = handed && !lent && !last && owners && how == 0;
+        let one = passes(handed && !lent, last, owners, how == 0);
         keeps += u32::from(one);
         for mended in [false, true] {
             let mut says: Vec<(u32, bool)> = vec![];
@@ -5344,13 +5360,30 @@ pub(super) fn who_bears_the_wait() -> Check {
     Ok(cases)
 }
 
+/// Who could be asked for a neglect (#361).
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Near { By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper }
+
+/// The one rule of #361: does it answer? `why`: it could tell and could have averted it (0), couldn't tell (1), couldn't avert it (2); the harmed one `knew` nothing (0), knew and came (1), or let it grow (2); without it `others` would surely have helped (0), perhaps (1), surely not (2).
+fn neglect_answered(is: Near, why: u32, knew: u32, others: u32) -> bool {
+    use Near::*;
+    match is {
+        By | Promised => false,
+        Deposit => true,
+        _ if why > 0 => false,
+        Keeper => knew != 1,
+        Helper => others == 0,
+        // to be left asleep costs nothing if surely nobody would have come (#363)
+        Opened => others < 2,
+        Guardian | Holder => true,
+    }
+}
+
 /// Neglect in one table (#361). Somebody comes to harm, and one that could be asked for it stood by, promised to come, handed over a deposit for coming, keeps the thing it came from, is guardian, holds the harmed one, had opened its body by its leave, or had begun to help it unasked.
 /// It could tell and could have averted it, couldn't tell, or couldn't avert it. The harmed one knew nothing of the danger, or knew it and came, or knew it and it was let grow since. Without this one others would surely have helped, or may have, or surely not.
 /// Does it answer? As written some rules clash; mended one is left.
 pub(super) fn neglect() -> Check {
-    #[derive(Clone, Copy, PartialEq, Debug)]
-    enum Is { By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper }
-    use Is::*;
+    use Near::*;
     let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut answers) = (0u64, 0u32, 0u32);
     for is in [By, Promised, Deposit, Keeper, Guardian, Holder, Opened, Helper] {
@@ -5361,8 +5394,7 @@ pub(super) fn neglect() -> Check {
                     let part = !matches!(is, By | Promised | Deposit);
                     let worse = others == 0; // unasked help leaves it surely worse only if others surely would have come
                     let chosen = is == Keeper && knew == 1;
-                    // to be left asleep costs nothing if surely nobody would have come (#363)
-                    let one = is == Deposit || (part && why == 0 && !chosen && (is != Helper || worse) && (is != Opened || others < 2));
+                    let one = neglect_answered(is, why, knew, others);
                     answers += u32::from(one);
                     for mended in [false, true] {
                         let mut says: Vec<(u32, bool)> = vec![];
@@ -5716,14 +5748,29 @@ pub(super) fn takes_and_gives() -> Check {
     Ok(cases)
 }
 
+/// Who may be asked to pay for a harm (#370).
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Part { Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By }
+
+/// The one rule of #370: does it owe anything? It `sees`: saw it coming (0), would have been told had it asked (1), couldn't tell (2); `other`: another's own wrong came in between; the `victim` had no part (0), knew and came (1), let it grow (2), left the thing unguarded (3), could have given in to a threat (4).
+fn has_to_pay(is: Part, sees: u32, other: bool, victim: u32) -> bool {
+    use Part::*;
+    match is {
+        Hand | Guardian | Defends => true, // its own act, or its drone's, on what is another's
+        Remote | Keeper | Word if other => sees == 0,
+        Remote | Keeper => sees < 2 && victim != 1,
+        Word | Left | Friend => sees < 2,
+        Deposit => true,
+        CantGoOn | By => false,
+    }
+}
+
 /// Who pays, in one table (#370). Somebody was harmed, and one is asked for it that broke or struck something itself, set off by its own act what weather or animals did, keeps the thing it came from, gave the word, is guardian of the drone that did it, left its patient asleep, couldn't go on with a surgery,
 /// took a deposit for answering, lives in what its debtor gave away, hit a bystander in defending itself, or stood by. It saw the harm coming, would have been told had it asked, or couldn't tell. Another's own wrong came in between, or none did.
 /// The harmed one had no part; knew of the danger and came; let the loss grow afterwards; had left the thing unguarded; or could have given in to a threat. Asked: does this one owe anything, does it owe the whole, and has it that back from the other?
 /// Then in what order those concerned are to bear a loss: all 24 orders, for all amounts up to three.
 pub(super) fn who_pays_table() -> Check {
-    #[derive(Clone, Copy, PartialEq, Debug)]
-    enum Is { Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By }
-    use Is::*;
+    use Part::*;
     let mut clashes: std::collections::BTreeMap<(usize, u32, u32), u32> = Default::default();
     let (mut cases, mut clashing, mut yes, mut open) = (0u64, 0u32, [0u32; 3], 0u32);
     for is in [Hand, Remote, Keeper, Word, Guardian, Left, CantGoOn, Deposit, Friend, Defends, By] {
@@ -5733,16 +5780,8 @@ pub(super) fn who_pays_table() -> Check {
                 continue;
             }
             let (saw, could, came, grew) = (sees == 0, sees < 2, victim == 1, victim == 2);
-            let itself = matches!(is, Hand | Guardian | Defends); // its own act, or its drone's, on what is another's
             let through = matches!(is, Remote | Keeper | Word);
-            let owes = match is {
-                _ if itself => true,
-                Remote | Keeper | Word if other => saw,
-                Remote | Keeper => could && !came,
-                Word | Left | Friend => could,
-                Deposit => true,
-                _ => false,
-            };
+            let owes = has_to_pay(is, sees, other, victim);
             // whoever chose a wrong together with others has nothing back by any rule of ours, and nothing against it either
             let no_wrong = matches!(is, Deposit | Friend | Defends) || !saw;
             for asked in 0..3 {
@@ -5838,7 +5877,8 @@ pub(super) fn deals_and_things() -> Check {
     for deal in [Gift, Paid, Credit, CantPay, WontPay, Lie, LieAtOnce, Threat, Panic, FromThief, Lent] {
         for code in 0..3 * 2 * 2 * 2 * 4u32 {
             let (kind, last, givers_last, want, asks) = ((code % 3) as u8, code / 3 % 2 == 1, code / 6 % 2 == 1, code / 12 % 2 == 1, code / 24);
-            let passed = matches!(deal, Gift | Paid | Credit);
+            // what goes back under a condition, or was got by a lie, wasn't let go of (#367, #368)
+            let passed = passes(!matches!(deal, CantPay | WontPay | Lie | LieAtOnce | Lent), false, deal != FromThief, !matches!(deal, Threat | Panic));
             if givers_last && (asks != 1 || kind == 2) {
                 continue;
             }
@@ -6328,8 +6368,7 @@ pub(super) fn neglect_and_conduct() -> Check {
     let mut n = [0u32; 2];
     // stood by, promised, took a deposit, keeps the thing, guards, holds, opened, began to help
     for (is, why, knew, others) in (0..8 * 27u32).map(|c| (c % 8, c / 8 % 3, c / 24 % 3, c / 72)) {
-        let part = is > 2;
-        let answers = is == 2 || (part && why == 0 && !(is == 3 && knew == 1) && (is != 7 || others == 0) && (is != 6 || others < 2));
+        let answers = neglect_answered([Near::By, Near::Promised, Near::Deposit, Near::Keeper, Near::Guardian, Near::Holder, Near::Opened, Near::Helper][is as usize], why, knew, others);
         for (stake, last, refuses) in (0..12u32).map(|c| ([0, 2, 3][(c % 3) as usize], c / 3 % 2 == 1, c / 6 == 1)) {
             cases += 1;
             let row = &mut may[usize::from(!answers)];
@@ -8790,12 +8829,10 @@ pub(super) fn wards_and_rooms() -> Check {
         // #247 asks whether the owner needs the room, and not for what. Since then: to die of it only for a life (#341), nobody's act is as another's (#286), and one's own wrong counts for less than a life (#248)
         let now = needs > 0;
         let room = |since: bool| {
-            if !outside {
-                now || guards
-            } else if since {
+            if outside && since {
                 needs == 2 && !guards && came != 2 && !taker && (!worse || (came == 1 && !drone))
             } else {
-                now && !guards && (came <= 1 || came == 4) && !worse && !taker
+                may_put_out(now, guards, outside, came, worse, taker)
             }
         };
         // came: by its own act (0), by force (1), by the owner's leave (2), by nobody's act (3), brought (4)
@@ -9010,7 +9047,7 @@ pub(super) fn wards_and_harms() -> Check {
         }
         for now in after {
             cases += 1;
-            let worded: Vec<u32> = now.guardian.into_iter().collect();
+            let worded: Vec<u32> = now.guardian.filter(|_| harm_answered(1, 1)).into_iter().collect();
             if worded == owes {
                 agree += 1;
                 continue;
@@ -9024,5 +9061,48 @@ pub(super) fn wards_and_harms() -> Check {
         }
     }
     counts(format!("{same:?} {} {nobody}, {} {agree} {wrong_one} {let_off} {parts:?}", histories.len(), cases - 3), "[3, 0] 95 10, 687 61 296 606 [105, 308, 212, 296]")?;
+    Ok(cases)
+}
+
+/// Three tables say who owes: where a harm comes from (#289), neglect (#361), and who pays (#370). Where they speak of one case, do they say the same (#415)?
+/// A robot that did it itself; a drone with a guardian or none; a thing whose keeper could tell and avert it, couldn't tell, or that nobody keeps; a patient left asleep; a deposit; one that stood by. Another's own wrong came in between or not; the harmed one knew nothing, knew and came, or let it grow; others would surely, perhaps or surely not have helped.
+/// Where two part, by what: the harmed one knew and came; another's wrong came in between; nobody else would have helped; or more than one of these.
+pub(super) fn who_owes_thrice() -> Check {
+    let mut cases = 0u64;
+    let mut asked = [0u32; 3];
+    let mut parts = [[0u32; 4]; 3];
+    // as neglect; as one that pays; as a source of harm: what it is, and who holds it
+    let who: [(Option<Near>, Part, u32, Option<(u32, u32)>); 9] = [
+        (None, Part::Hand, 0, Some((0, 0))),
+        (None, Part::Guardian, 0, Some((1, 1))),
+        (Some(Near::By), Part::By, 0, Some((1, 0))),
+        (Some(Near::Keeper), Part::Keeper, 1, Some((2, 2))),
+        (Some(Near::Keeper), Part::Keeper, 2, Some((2, 1))),
+        (Some(Near::By), Part::By, 0, Some((2, 0))),
+        (Some(Near::Opened), Part::Left, 1, None),
+        (Some(Near::Opened), Part::Left, 2, None),
+        (Some(Near::Deposit), Part::Deposit, 1, None),
+    ];
+    for (near, part, sees, source) in who {
+        for (other, victim, others) in (0..18u32).map(|c| (c % 2 == 1, c / 2 % 3, c / 6)) {
+            cases += 1;
+            let pays = has_to_pay(part, sees, other, victim);
+            let neglects = near.map(|n| neglect_answered(n, u32::from(sees == 2), victim, others));
+            let harms = source.map(|(kind, held_by)| harm_answered(kind, held_by));
+            for (k, (a, b)) in [(Some(pays), neglects), (Some(pays), harms), (neglects, harms)].into_iter().enumerate() {
+                let (Some(a), Some(b)) = (a, b) else { continue };
+                asked[k] += 1;
+                if a != b {
+                    // the one thing that has to be otherwise for the two to agree; if none will do, it is unexplained
+                    let with = |o: bool, v: u32, h: u32| {
+                        let all = [Some(has_to_pay(part, sees, o, v)), near.map(|n| neglect_answered(n, u32::from(sees == 2), v, h)), harms];
+                        all[[0, 0, 1][k]] == all[[1, 2, 2][k]]
+                    };
+                    parts[k][if with(other, 0, others) { 0 } else if with(false, victim, others) { 1 } else if with(other, victim, 0) { 2 } else { 3 }] += 1;
+                }
+            }
+        }
+    }
+    counts(format!("{asked:?} {parts:?}"), "[126, 108, 72] [[0, 6, 6, 0], [3, 6, 0, 3], [6, 0, 0, 0]]")?;
     Ok(cases)
 }

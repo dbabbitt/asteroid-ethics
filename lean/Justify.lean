@@ -25726,3 +25726,11 @@ theorem answers_on {R : Type} (g : R) : ∀ es : List (Ev R), (∀ e ∈ es, ∀
   | .takenIn r :: _, h => absurd rfl (h _ (List.mem_cons_self ..) r)
 
 end AE.WardAndHarm
+
+namespace AE.WhoOwes
+
+/-- **When the keeper of a thing owes for what came of it.** It could tell and avert it (#155, #361); not if the harmed one knew of the danger and came (#182); and where another's own wrong came in between, only if it saw that coming (#370). Each table that leaves one of these out charges somebody that another lets off. -/
+theorem keeper_owes_iff (owes could came another_wrong saw : Prop) (has_part : owes → could) (chosen : came → ¬ owes) (its_own_wrong : another_wrong → owes → saw) (otherwise : could → ¬ came → (another_wrong → saw) → owes) : owes ↔ could ∧ ¬ came ∧ (another_wrong → saw) :=
+  ⟨fun o => ⟨has_part o, fun c => chosen c o, fun a => its_own_wrong a o⟩, fun ⟨a, b, c⟩ => otherwise a b c⟩
+
+end AE.WhoOwes

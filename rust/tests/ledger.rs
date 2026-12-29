@@ -716,3 +716,62 @@ fn the_ledger_is_short_and_its_full_texts_exist() {
     }
     assert_eq!(linked, there, "the ledger's links and the full texts differ");
 }
+
+/// docs/tests.md lists the tables of verdicts and every pair of them. No pair may be missing, a check that is said to compare two has to use both, and a new table has to be listed (#415).
+#[test]
+fn every_two_tables_are_compared_or_excused() {
+    let page = read("docs/tests.md");
+    let code = read("rust/justify/src/second/tables.rs");
+    let rows = read("rust/justify/src/second/mod.rs");
+    // the functions of the program that stand by themselves, with their text
+    let mut fns: Vec<(&str, String)> = vec![];
+    for l in code.lines() {
+        let head = l.strip_prefix("pub(super) ").unwrap_or(l);
+        if let Some(rest) = head.strip_prefix("fn ") {
+            fns.push((rest.split(['(', '<']).next().unwrap(), String::new()));
+        }
+        if let (Some(f), false) = (fns.last_mut(), l.trim_start().starts_with("//")) {
+            f.1.push_str(l);
+            f.1.push('\n');
+        }
+    }
+    let text = |name: &str| fns.iter().find(|f| f.0 == name).map(|f| f.1.as_str()).unwrap_or_else(|| panic!("no function {name}"));
+    let part = page.split("## Which tables have been compared").nth(1).expect("the section").split("\n## ").next().unwrap();
+    let cells = |l: &str| -> Vec<String> { l.trim_matches('|').split(" | ").map(|c| c.trim().to_string()).collect() };
+    let tables: Vec<Vec<String>> = part.lines().filter(|l| l.starts_with("| ")).map(cells).filter(|c| c.len() == 3 && c[1].starts_with('`')).collect();
+    let pairs: Vec<Vec<String>> = part.lines().filter(|l| l.starts_with("| ")).map(cells).filter(|c| c.len() == 4 && c[0] != "One").collect();
+    let verdict = |t: &str| tables.iter().find(|r| r[0] == t).map(|r| r[1].trim_matches('`').to_string()).unwrap_or_else(|| panic!("no table {t}"));
+    assert!(tables.len() >= 9 && pairs.len() == tables.len() * (tables.len() - 1) / 2, "{} tables, {} pairs", tables.len(), pairs.len());
+    let find = |a: &str, b: &str| -> Vec<&Vec<String>> { pairs.iter().filter(|p| (p[0] == a && p[1] == b) || (p[0] == b && p[1] == a)).collect() };
+    for (i, a) in tables.iter().enumerate() {
+        text(&verdict(&a[0]));
+        for b in &tables[i + 1..] {
+            assert_eq!(find(&a[0], &b[0]).len(), 1, "the pair {} and {}", a[0], b[0]);
+        }
+    }
+    for p in &pairs {
+        match p[2].as_str() {
+            "compared" => {
+                let check = p[3].split('`').nth(1).expect("the name of a check");
+                let number = p[3].split(['(', ')']).nth(1).expect("the result");
+                assert!(rows.contains(&format!("\"{number}\", {check})")), "{check} isn't the check of {number}");
+                for t in [&p[0], &p[1]] {
+                    assert!(text(check).contains(&format!("{}(", verdict(t))), "{check} doesn't ask the table on {t}");
+                }
+            }
+            "through" => {
+                for t in [&p[0], &p[1]] {
+                    let leg = find(t, &p[3]);
+                    assert!(leg.len() == 1 && leg[0][2] == "compared", "{t} wasn't compared with {}", p[3]);
+                }
+            }
+            "apart" | "open" => assert!(p[3].len() > 20, "no reason for {} and {}", p[0], p[1]),
+            other => panic!("{other}?"),
+        }
+    }
+    // every function that gives a verdict is a table on the page, or is named there as none
+    for (name, body) in &fns {
+        let yes_or_no = body.split('{').next().unwrap().contains("-> bool");
+        assert!(!yes_or_no || part.contains(&format!("`{name}`")), "{name} gives a verdict and isn't listed in docs/tests.md");
+    }
+}

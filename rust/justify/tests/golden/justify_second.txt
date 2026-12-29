@@ -276,6 +276,7 @@ results proved in Lean, written a second time and tested over small cases
   whoever makes a point of not asking              #412        holds in all 593 cases
   whose death                                      #413        holds in all 61 cases
   wards and harms                                  #414        holds in all 690 cases
+  who owes, in three tables                        #415        holds in all 162 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
