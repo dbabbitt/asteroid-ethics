@@ -9839,3 +9839,69 @@ pub(super) fn been_told() -> Check {
     counts(format!("{cases} free {free:?} {faults:?} own risk {wide:?}"), "14406 free [11906, 162, 11528] [[2050, 1672], [0, 11366], [0, 0]] own risk [130, 32]")?;
     Ok(cases)
 }
+
+/// Does whoever had it before owe for the harm it does? For everything by which one may have come to be without it, in one place, so that none can be left out (#430). A drone or a thing; what
+/// that one could tell; whether the one that has it now knew when it got it; and whether this harm would have come `anyway`, had it stayed where it was.
+fn first_answers(drone: bool, gone: Gone, knew: Knew, next_knew: bool, anyway: bool) -> bool {
+    match gone {
+        Gone::HasIt | Gone::LeftIt => drone || knew.could_tell(),
+        Gone::Died => false,
+        Gone::LentIt => drone || (knew.could_tell() && !next_knew),
+        Gone::HandedOver => knew.could_tell() && !next_knew,
+        // a wrong changes nobody's standing but its doer's: as if it had never been robbed, but for what it answers for without a fault (#422)
+        Gone::Robbed => knew.could_tell() && anyway,
+        Gone::TakenOnADoubt => knew == Knew::Saw && !next_knew,
+    }
+}
+
+/// Whoever had it before (#430). The sentences of #188, #290, #414, #419, #420, #422 and #427 on who owes once a drone or a thing has left its hands, each as its text has it, on every way in which it may have: which two part?
+/// Those on robbery part over a drone that would have done the harm at home as well, and whose guardian saw that coming.
+pub(super) fn whoever_had_it() -> Check {
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing, mut silent) = (0u64, 0u32, 0u32);
+    let mut unlike = [0u32; 7]; // a drone and a thing part, by way
+    let mut left = [0u32; 4]; // of #419 as amended, #420 and #422: which one the one rule keeps to, where they part
+    for (g, gone) in Gone::ALL.into_iter().enumerate() {
+        for (knew, next_knew, anyway) in (0..12usize).map(|c| (Knew::ALL[c % 3], c / 3 % 2 == 1, c / 6 == 1)) {
+            for drone in [true, false] {
+                cases += 1;
+                let told_or = knew.could_tell() && !next_knew;
+                let mut says: Vec<(u32, bool)> = Vec::new();
+                match gone {
+                    Gone::HasIt => says.push(if drone { (188, true) } else { (290, knew.could_tell()) }),
+                    Gone::Died => says.push((414, false)),
+                    Gone::LeftIt => says.push(if drone { (414, true) } else { (155, knew.could_tell()) }),
+                    Gone::HandedOver => says.push((419, told_or)),
+                    Gone::LentIt => says.push((419, drone || told_or)),
+                    Gone::Robbed => {
+                        if drone {
+                            says.extend([(419, true), (422, false)]);
+                        }
+                        says.push((420, knew.could_tell() && anyway));
+                    }
+                    Gone::TakenOnADoubt => {
+                        says.push((419, drone || (knew == Knew::Saw && !next_knew)));
+                        if drone {
+                            says.push((427, knew == Knew::Saw && !next_knew));
+                        }
+                    }
+                }
+                silent += u32::from(says.is_empty());
+                clashing += u32::from(pull_apart(&says, &mut clashes));
+                let one = first_answers(drone, gone, knew, next_knew, anyway);
+                if !says.iter().any(|s| s.1 == one) {
+                    return fail("no result says so", (drone, gone, knew, next_knew, anyway));
+                }
+                if drone && gone == Gone::Robbed {
+                    for (l, s) in left.iter_mut().zip(&says) {
+                        *l += u32::from(s.1 == one);
+                    }
+                    left[3] += u32::from(one);
+                }
+                unlike[g] += u32::from(drone && one != first_answers(false, gone, knew, next_knew, anyway));
+            }
+        }
+    }
+    counts(format!("{cases} silent {silent} clashing {clashing} {clashes:?} robbed of a drone: #419, #422, #420 kept to {left:?} a drone unlike a thing {unlike:?}"), "168 silent 0 clashing 22 {(419, 420): 8, (419, 422): 12, (419, 427): 10, (420, 422): 4} robbed of a drone: #419, #422, #420 kept to [4, 8, 12, 4] a drone unlike a thing [4, 0, 4, 0, 8, 0, 0]")?;
+    Ok(cases)
+}

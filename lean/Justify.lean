@@ -25903,3 +25903,15 @@ theorem however_it_is_put {K : Type} (least : K → Nat) (freed : K → K → Pr
   rw [rule, rule, same]
 
 end AE.BeenTold
+
+namespace AE.WhoeverHadIt
+
+/-- **What would have come anyway.** A wrong changes nobody's standing but its doer's (R21). `owes_if_kept`: the first would have owed, had it not been robbed. If the harm would have come at home as well, by its own neglect, the theft takes nothing of that from it, whether it was robbed of a drone or of a thing. -/
+theorem robbed_and_owes (owes owes_if_kept anyway : Prop) (unchanged : anyway → (owes ↔ owes_if_kept)) (would_have : owes_if_kept) (so : anyway) : owes :=
+  (unchanged so).mpr would_have
+
+/-- **Every way to be without it.** If a rule is told for each way in which one may have come to be without a thing, and two such rules agree on each, they are one rule: there is no case besides. -/
+theorem no_way_left_out {Way : Type} (one other : Way → Prop) (on_each : ∀ w, one w ↔ other w) : one = other :=
+  funext fun w => propext (on_each w)
+
+end AE.WhoeverHadIt
