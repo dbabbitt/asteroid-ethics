@@ -367,7 +367,6 @@ tool is `ae`.
 | Where | What |
 |---|---|
 | [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
-| [`docs/reply-panopticon-tax.md`](docs/reply-panopticon-tax.md) | a short reply to an outside critique: what it got right, and what lies outside the model |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/a-priori.md`](docs/a-priori.md) | how much a denier already grants: every premise, by who can refuse it and what is left then |
 | [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |

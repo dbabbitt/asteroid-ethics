@@ -44,7 +44,7 @@ Three papers, not one. Each has its own readers, and none has to carry the other
 
 In the order in which they would help the rest:
 
-1. **An economic model beside this one:** prices, guards, bonds, attackers that adapt ([open question 028](open.md)). It says what keeping the rules costs, and answers [the critique of December](reply-panopticon-tax.md). It is never a ground for them.
+1. **An economic model beside this one:** prices, guards, bonds, attackers that adapt ([open question 028](open.md)). It says what keeping the rules costs. It is never a ground for them.
 2. **A second implementation, by somebody else,** from the text alone. Nothing shows better whether the text says what the program does.
 3. **A record that two systems can read:** who did what to whom, and what follows. Only once somebody wants to use it.
 4. **The question whether people are robots here** ([§11](justification/11-transfer.md)), written up for lawyers and ethicists.
