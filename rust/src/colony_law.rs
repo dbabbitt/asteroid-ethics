@@ -131,6 +131,20 @@ pub fn crossing(p: Passage, r: Role) -> Option<(&'static str, &'static str)> {
     }
 }
 
+/// What the colony does where `crossing` has no row. It has to do something, and none of this is a verdict: the log says so, and says what.
+pub fn meanwhile(p: Passage, r: Role) -> &'static str {
+    use Kind::*;
+    match (p.from, p.to, r) {
+        (Robot, Drone, Guardian) => " (here its drones are left without a guardian, and nobody has broken a duty)",
+        (Robot, Drone, Debtor) => " (here its debts stand as they were)",
+        (Robot, Drone, Attacker) => " (here it may be held, as any drone may)",
+        (_, _, Client) => " (here its guard goes on till its time is out)",
+        (Drone, Robot, Attacker) => " (here it may be held while its attack may go on, as a robot may)",
+        (Drone, Good, Trust) => " (here what was held for it is part of what it leaves)",
+        _ => "",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     /// Every row and section cited anywhere in the colony exists in the ledger or the kernel's document.

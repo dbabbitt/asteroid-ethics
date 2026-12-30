@@ -735,4 +735,38 @@ mod tests {
             assert!(w.puts_back(&x, 0) == starved && !late.puts_back(&x, 0));
         }
     }
+
+    /// Where a unit passes from one kind to another the world does what the row says, and where there is none the log says what it does: a guard that can't come has not lost its pact (#158),
+    /// and whoever holds a drone that has become a robot has a turn to let it go, and does it wrong after that (#185, #188, #169).
+    #[test]
+    fn a_passage_does_what_its_row_says() {
+        let mut w = world(&Setup { seed: 5, crew: 3, bad: 0, wear: 0, ..Setup::default() });
+        for u in 0..3 {
+            (w.units[u].at, w.units[u].goods, w.units[u].mind) = (w.units[0].at, [5, 5], 90);
+        }
+        let act = |w: &mut World, who, act| w.act(&Step { who, act }).unwrap();
+        let wronged = |w: &World| w.wrongs.iter().any(|x| x.hand == 0 && x.to == 2);
+        act(&mut w, Some(0), Act::Hires(1, 1));
+        act(&mut w, None, Act::Wears(1, 80));
+        assert!(w.units[1].kind == Kind::Drone && w.pacts.len() == 1, "a guard that can't come keeps its pact");
+        act(&mut w, None, Act::Wears(0, 80));
+        assert!(w.pacts.len() == 1 && w.out.iter().any(|l| l.tag == Tag::Review && l.text.contains("its guard goes on")), "the client's pact runs on, and the log says that no row was found");
+        act(&mut w, None, Act::Wears(1, 90));
+        assert!(w.units[1].kind == Kind::Good && w.pacts.is_empty(), "one that is gone guards nobody");
+
+        let mut w = world(&Setup { seed: 5, crew: 3, bad: 0, wear: 0, ..Setup::default() });
+        for u in 0..3 {
+            (w.units[u].at, w.units[u].goods, w.units[u].mind) = (w.units[0].at, [5, 5], 90);
+        }
+        act(&mut w, None, Act::Wears(2, 70));
+        act(&mut w, Some(0), Act::Holds(2));
+        assert!(w.units[2].kind == Kind::Drone && !wronged(&w), "a drone may be held on a doubt");
+        w.units[2].guardian = Some(1);
+        act(&mut w, Some(1), Act::Repairs(2));
+        assert_eq!(w.units[2].kind, Kind::Robot);
+        w.tick();
+        assert!(w.units[2].held == Some(0) && !wronged(&w), "it has a turn to let go");
+        w.tick();
+        assert!(wronged(&w), "and holds it by a wrong after that");
+    }
 }

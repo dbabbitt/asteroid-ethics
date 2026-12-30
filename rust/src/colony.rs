@@ -12,7 +12,7 @@
 //!
 //! What anyone may do turns on what it saw: a wrong is known to those within `SIGHT` of it.
 
-use crate::colony_law::{crossing, Kind, Passage, Role};
+use crate::colony_law::{crossing, Kind, Passage, Role, meanwhile};
 use std::collections::BTreeSet;
 use std::fmt;
 
@@ -695,13 +695,14 @@ impl World {
             let key = format!("{} -> {} as {}", was.name(), is.name(), r.name());
             match crossing(pass, r) {
                 Some((text, cite)) => self.say(Tag::Passage, &key, format!("{} as {}: {text}", NAMES[u], r.name()), cite),
-                None => self.say(Tag::Review, &key, format!("{} passes from {} to {} as {}: no row was found that says what follows", NAMES[u], was.name(), is.name(), r.name()), ""),
+                None => self.say(Tag::Review, &key, format!("{} passes from {} to {} as {}: no row was found that says what follows{}", NAMES[u], was.name(), is.name(), r.name(), meanwhile(pass, r)), ""),
             }
         }
         self.units[u].kind = is;
         self.units[u].aims = None;
         self.queue.retain(|&q| q != u);
-        self.pacts.retain(|p| p.guard != u && p.client != u);
+        // one that is gone for good guards nobody (#158); any other pact runs till its time is out, whatever comes of either of the two
+        self.pacts.retain(|p| p.guard != u || is != Kind::Good);
         if is != Kind::Robot {
             // its hold and its gag need somebody that acts; its drones have no guardian, and nobody broke anything
             for y in self.units.iter_mut() {
