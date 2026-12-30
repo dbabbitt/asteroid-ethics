@@ -11158,3 +11158,50 @@ pub(super) fn buyer_would_die_too() -> Check {
     counts(format!("{found:?}"), "[[0, 0], [28, 14], [3, 0], [3, 11], [14, 11]]")?;
     Ok(cases)
 }
+
+/// Together (#464). Up to three brought it about together that somebody has no home, each by an act without which it wouldn't be so; each meant it or not, and has one home of its own. The one without had a part in it itself, or none. It may ask any of them; and whoever is put out may ask on by the same rule. Who goes without in the end?
+/// Rules: no one of them, as none did it alone; whoever is asked; whoever is asked, and one that didn't mean it may ask on of one that did, but the first may ask only if it had no part or whoever it asks meant it.
+/// Counted for each: the cases in which somebody that had no part goes without (P1); those in which one that meant it keeps its home while one that didn't goes without (P4); those in which the end turns on who was asked though just one of them meant it; the most askings until it rests; and those in which one that had a part itself puts out one that didn't mean it.
+pub(super) fn together_by_mistake() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 5]; 3];
+    for (n, own_part) in (1..4usize).flat_map(|n| [(n, false), (n, true)]) {
+        for code in 0..1u32 << n {
+            let meant: Vec<bool> = (0..n).map(|k| code >> k & 1 == 1).collect();
+            let some = meant.iter().any(|m| *m);
+            for (rule, bad) in found.iter_mut().enumerate() {
+                let mut ends = std::collections::BTreeSet::new();
+                for asked in 0..n {
+                    cases += 1;
+                    let may = |by: Option<usize>, of: usize| match (rule, by) {
+                        (0, _) => false,
+                        (1, by) => by.is_none(),
+                        (_, None) => !own_part || meant[of],
+                        (_, Some(by)) => meant[of] && !meant[by],
+                    };
+                    let (mut without, mut next, mut steps) = (None, Some(asked), 0u32); // None: the one that lost its home
+                    while let Some(of) = next.filter(|of| may(without, *of)) {
+                        without = Some(of);
+                        steps += 1;
+                        next = (0..n).find(|k| *k != of && may(without, *k));
+                    }
+                    if without.is_none() && steps == 0 {
+                        // turned away by this one, it may ask another
+                        if let Some(of) = (0..n).find(|k| may(None, *k)) {
+                            without = Some(of);
+                            steps = 1;
+                        }
+                    }
+                    bad[0] += u32::from(without.is_none() && !own_part);
+                    bad[1] += u32::from(some && without.is_none_or(|w| !meant[w]));
+                    bad[3] = bad[3].max(steps);
+                    bad[4] += u32::from(own_part && without.is_some_and(|w| !meant[w]));
+                    ends.insert(without);
+                }
+                bad[2] += u32::from(meant.iter().filter(|m| **m).count() == 1 && ends.len() > 1);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[34, 56, 0, 0, 0], [0, 22, 10, 1, 17], [0, 0, 0, 2, 0]]")?;
+    Ok(cases)
+}

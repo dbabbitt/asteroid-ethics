@@ -26306,3 +26306,15 @@ theorem buyer_keeps_iff (keeps before shown : Prop) (its_own : before → keeps)
   by_cases a : before <;> by_cases b : shown <;> simp_all
 
 end AE.WouldDieToo
+
+namespace AE.Together464
+
+/-- **It comes to rest at once.** Several did it together. If whoever is put out may ask on only if it didn't mean it, and only of one that did, then nobody that was asked so may ask a third. -/
+theorem asked_once {R : Type} (meant : R → Prop) (asks : R → R → Prop) (rule : ∀ a b, asks a b → meant b ∧ ¬ meant a) {a b c : R} (h : asks a b) : ¬ asks b c :=
+  fun g => (rule b c g).2 (rule a b h).1
+
+/-- And if one of them meant it, whoever is left without in the end meant it: one that didn't still has somebody to ask. -/
+theorem ends_with_who_meant {R : Type} (meant : R → Prop) (asks : R → R → Prop) (rule : ∀ a b, meant b → ¬ meant a → asks a b) {m w : R} (hm : meant m) (rests : ∀ b, ¬ asks w b) : meant w :=
+  Classical.byContradiction fun n => rests m (rule w m hm n)
+
+end AE.Together464
