@@ -330,7 +330,9 @@ object from another (`from_elsewhere`).
 
 **For goods, on the road from objections (#194, #197),** a claim comes with the answer that counts: if "you would stop a use rightly begun" tells against whoever would, others must keep off. Then security isn't a premise of its own, and what is disputed is that answer (criticism 1).
 
-**What remains.** Elsewhere, for goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
+**Less than that since #393.** On the road by being let finish, a claim on goods isn't added to a permission. Whoever grants that everybody is to be heard, that some loss of a thing counts for that, and that the same grounds give the same verdict has granted that a use may be finished, for all that its user can't surely spare (`finish_what_one_needs`). *So for these goods the step from "may" to "others must keep off" is a result, and it is a premise only for what somebody can surely spare.* That is where criticism 7 stands too.
+
+**What remains.** On the route by the test, for goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
 refutation of rules that forbid their own proposal, and loses every claim against others, self-ownership included. And the step to title
 isn't helped by it. On the route by the test it rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
 dialogues).
@@ -416,7 +418,9 @@ dialogue that never took place. Every way uses the body, so nobody else may use 
 - *Asleep* isn't covered by this alone: a sleeper has no way to object now, whatever the rule. It takes R23, that the verdict doesn't turn on who happens to be arguing (`sleeper_body`), or R18 (`never_starts`).
 - *Goods* aren't covered. Whoever is put out of one room can object from another (`from_elsewhere`). Here the road agrees with Murphy and Callahan, that the need to argue gives no title to things.
 
-**What remains.** For goods the rival stands: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
+**No dialogue that wasn't held is needed for goods either (#279, #393).** On the road by being let finish a use is protected since it was *begun*, and beginning is an act that others can see. Nothing is said of what its user might have argued. That whose a thing is doesn't turn on who is arguing (R23) does the rest, and it is a premise. *What this road takes instead* is that a use may be finished at all, which is a premise only for what one can surely spare (criticism 3).
+
+**What remains.** For goods the rival to R23 stands: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
 that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for the body of whoever is awake the criticism is met by what it is to be heard (#193), and for a
 sleeper's as far as R18 or R23 is accepted. For goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
 anything held could be argued from.
@@ -513,7 +517,7 @@ Where nothing would show it, every rule that goes by what is seen holds it whate
 
 **What ends a hold (#203).** "Until it is seen to be over" was left to judgement. Now it says what has to be seen: that no fault which fits the attack, has a precedent and would have escaped the trials can show where nothing wards it (`held_iff`). Time without an attack doesn't show that (`quiet_rounds`), nor a trial it may have held still for (`holds_still`). A critic can still ask who says which faults have a precedent.
 
-**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), isn't a premise of its own any more: it follows from two that weren't made for defence, that a wrong takes no claim from anybody else and that nobody goes without for what it had no part in (`follows_from_two`, #482; before that #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
+**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), isn't a premise of its own any more: it follows from two that weren't made for defence, that a wrong takes no claim from anybody else and that nobody goes without for what it had no part in (`follows_from_two`, #482; before that #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it. *On the road from being heard it isn't an amendment:* the first sentence there asks that everybody be left a way to object, and an attacker has one, to stop (#196). So the criticism is right of the test and doesn't reach that road, apart from #177 and from which losses count.
 
 ### 7. "The only standard" means the only one of this form
 
