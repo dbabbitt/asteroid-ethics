@@ -11427,3 +11427,32 @@ pub(super) fn able_to_go_again() -> Check {
     counts(format!("{found:?}"), "[[4, 0, 0], [2, 2, 0], [0, 0, 0], [0, 0, 2]]")?;
     Ok(cases)
 }
+
+/// A small loss (#470). An owner has a store of six bits, or six locks. Up to four come one after another, each in the same want and each asking as many bits, one to three. How small does a loss have to be for its owner to have to bear it?
+/// None is small enough; any is, if it is less than what the other would lose; each taking of up to a term, however many there were; or what all have taken together, up to the term. The terms are one bit and two.
+/// Counted for each: the rows of takings after which its owner has lost more than the term, all by what was permitted; those in which of two that ask alike one is let and the other isn't (P2); those in which the same bits are let go in one piece and not in single bits, or the other way round (P2, by what comes of it); and those in which somebody is refused for a loss that the rule calls small.
+pub(super) fn small_losses() -> Check {
+    const STORE: u32 = 6;
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 4];
+    for (term, bits, comers) in (1..3u32).flat_map(|t| (1..4u32).flat_map(move |b| (1..5u32).map(move |c| (t, b, c)))) {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let lets = |ask: u32, gone: u32| gone + ask <= STORE && match rule { 0 => false, 1 => true, 2 => ask <= term, _ => gone + ask <= term };
+            // what is gone after each has asked, and which were let
+            let run = |ask: u32, times: u32| (0..times).fold((0u32, vec![]), |(gone, mut let_go), _| {
+                let yes = lets(ask, gone);
+                let_go.push(yes || gone + ask > STORE);
+                (gone + if yes { ask } else { 0 }, let_go)
+            });
+            let (gone, let_go) = run(bits, comers);
+            bad[0] += u32::from(gone > term);
+            bad[1] += u32::from(let_go.iter().any(|l| *l != let_go[0]));
+            let whole = lets(bits, 0);
+            bad[2] += u32::from(whole != (run(1, bits).0 == bits));
+            bad[3] += u32::from(bits <= term && let_go.contains(&false));
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 0, 0, 12], [20, 0, 0, 0], [8, 0, 12, 0], [0, 8, 0, 8]]")?;
+    Ok(cases)
+}

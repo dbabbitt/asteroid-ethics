@@ -26380,3 +26380,15 @@ theorem past_is_silent {R : Type} (enters gives_way : R → Prop) (told : ∀ a,
   (told a).trans (same.trans (told b).symm)
 
 end AE.AbleToGo
+
+namespace AE.SmallLoss
+
+/-- **Bit by small bit everything goes.** If each taking of up to a term is let, whatever went before, then any amount can go by takings that are let. -/
+theorem small_by_small (term all : Nat) (h : 1 ≤ term) : ∃ bits : List Nat, (∀ b ∈ bits, b ≤ term) ∧ bits.sum = all :=
+  ⟨List.replicate all 1, fun b hb => by rw [List.eq_of_mem_replicate hb]; exact h, by simp⟩
+
+/-- And if the term is on all that went together, then for whatever one asks there comes a point where it is refused, though no more was taken than is called small. -/
+theorem refused_in_the_end (term ask : Nat) (h : 0 < ask) : ∃ gone, gone ≤ term ∧ ¬ gone + ask ≤ term :=
+  ⟨term, Nat.le_refl _, by omega⟩
+
+end AE.SmallLoss

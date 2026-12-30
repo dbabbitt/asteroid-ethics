@@ -210,3 +210,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #465 | #466 | not named there |
 | #465 | #469 | not named there |
 | #466 | #469 | *corrected:* when an owner may bar the way |
+| #466 | #470 | kept up |
