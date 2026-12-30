@@ -11601,3 +11601,28 @@ pub(super) fn back_in_time() -> Check {
     counts(format!("{found:?}"), "[[0, 0], [4, 0], [4, 0], [0, 9]]")?;
     Ok(cases)
 }
+
+/// To sell and to eat (#476). Somebody has a loaf and will eat it, sell it or give it away; and it, or whoever gets the loaf or the money for it, would be in want without, or wouldn't. One that is in want would take it.
+/// Which uses count against the taker? All of them; to eat, and no other; or those without which somebody would be in want.
+/// Counted for each: the cases in which somebody goes without for one in the same want (P2); the ends for which it matters whether the loaf is eaten, sold or given; those in which the taker goes without though nobody else would be in want; and the uses for which the verdict turns when fortunes do (P3, #452).
+pub(super) fn sell_or_eat() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Use { Eat, Sell, Give }
+    const USES: [Use; 3] = [Use::Eat, Use::Sell, Use::Give];
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 3];
+    for (rule, bad) in found.iter_mut().enumerate() {
+        let counts_for = |of: Use, want: bool| match rule { 0 => true, 1 => of == Use::Eat, _ => want };
+        for want in [true, false] {
+            for of in USES {
+                cases += 1;
+                bad[0] += u32::from(want && !counts_for(of, want));
+                bad[2] += u32::from(!want && counts_for(of, want));
+            }
+            bad[1] += u32::from(USES.iter().any(|u| counts_for(*u, want) != counts_for(Use::Eat, want)));
+        }
+        bad[3] += USES.iter().filter(|u| counts_for(**u, true) != counts_for(**u, false)).count() as u32;
+    }
+    counts(format!("{found:?}"), "[[0, 0, 3, 0], [2, 2, 1, 0], [0, 0, 0, 3]]")?;
+    Ok(cases)
+}

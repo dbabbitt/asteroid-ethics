@@ -182,6 +182,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #436 | #453 | not named there |
 | #436 | #458 | kept up |
 | #436 | #469 | kept up |
+| #438 | #476 | not named there |
 | #439 | #446 | not named there |
 | #439 | #447 | not named there |
 | #440 | #445 | not named there |

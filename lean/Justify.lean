@@ -26432,3 +26432,11 @@ theorem gone_by_the_first {left_open : Nat → Prop} {first gone_by : Nat} (amon
   ⟨fun h => h first among, fun h d o => Nat.le_trans h (least d o)⟩
 
 end AE.BackInTime
+
+namespace AE.SellOrEat
+
+/-- **What is done with it makes no difference, if only the loss does.** If a use counts by what somebody would lose without it, two uses with like losses count alike, whether the thing is eaten or sold; so a rule that lets the one count and not the other doesn't go by losses. -/
+theorem kind_says_nothing {U L : Type} (loss : U → L) (counts : U → Prop) : (∀ u v, loss u = loss v → (counts u ↔ counts v)) → ∀ eat sell, loss eat = loss sell → ¬ (counts eat ∧ ¬ counts sell) :=
+  fun by_loss eat sell same h => h.2 ((by_loss eat sell same).1 h.1)
+
+end AE.SellOrEat

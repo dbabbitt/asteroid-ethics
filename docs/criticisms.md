@@ -616,6 +616,8 @@ Six stand. None of them can be added to another without its costs, and each is c
 
 **Title never says no for nothing (#466).** Where an owner may lose nothing by it, a thing is open to whoever comes, in want or not, and the owner's word doesn't shut it (`bars_iff`). So whoever speaks for need has only cases in which the owner does lose something, and has to say why that loss doesn't count.
 
+**"To eat goes before to sell" (#476).** If that goes by what is done with the loaf, a baker that lives by its sales goes without for one in no greater want. If it goes by who would be in want without it, selling and eating are alike (`kind_says_nothing`), and it is need itself, at the price of #452. With small losses closed as well (#470), one question is left between the two, and no answer halfway: *does it count what somebody would lose without a thing, or only what is stopped by taking it?* Title's answer is P3, and P3 is a premise. A critic does gain one thing by title's own rules: while an offer stands to whoever comes, whoever pays has the loaf.
+
 **What would settle it.** A ground for "may finish" as to what its owner surely won't need and still means to use (#395, #438), and, at the first taking, a ground for R31 against whoever surely takes more than it will ever need (#391). An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
 
