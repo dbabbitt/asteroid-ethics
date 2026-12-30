@@ -11548,3 +11548,28 @@ pub(super) fn whoever_chose_it() -> Check {
     counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 1, 0, 0], [2, 0, 1, 0], [0, 2, 0, 1], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// A seat that is sure (#474). One adrift says that it can go again: somebody gave it its word, or gave it a seat outright, or it has a ship of its own. Then something happens: the giver changes its mind, gives the seat to another, or dies; or the seat or the ship burns.
+/// What counts as able to go again? Any of the three; the last two; its own ship alone; or nothing, as all may burn.
+/// Counted for each: the cases in which one that was let in can't go, by what another may do or by its death (R27); the pairs of a seat given and a ship of its own that are told otherwise, though the same things end both (P2); and those kept out though no act of another's ends what they have (P2).
+pub(super) fn sure_seat() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Has { Word, Seat, Ship }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for (rule, bad) in found.iter_mut().enumerate() {
+        let lets = |has: Has| match rule { 0 => true, 1 => has != Has::Word, 2 => has == Has::Ship, _ => false };
+        for has in [Has::Word, Has::Seat, Has::Ship] {
+            // the giver changes its mind, gives it to another, dies, or it burns
+            for event in 0..4u8 {
+                cases += 1;
+                let ends = event == 3 || has == Has::Word;
+                bad[0] += u32::from(lets(has) && ends && event < 3);
+            }
+            bad[2] += u32::from(!lets(has) && has != Has::Word);
+        }
+        bad[1] += u32::from(lets(Has::Seat) != lets(Has::Ship));
+    }
+    counts(format!("{found:?}"), "[[3, 0, 0], [0, 0, 0], [0, 1, 1], [0, 0, 2]]")?;
+    Ok(cases)
+}

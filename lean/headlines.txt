@@ -949,6 +949,7 @@ theorem AE.StolenOrDestroyed.no_shelter : ∀ {W S : Type} (state : W → S) (do
 theorem AE.StolenOrDestroyed.reaches_iff : ∀ {G : Type} (reaches body spare : G → Prop) (lost_by_it : Prop), (∀ (g : G), body g → ¬reaches g) → (∀ (g : G), ¬body g → spare g → reaches g) → (lost_by_it → ∀ (g : G), ¬body g → reaches g) → (¬lost_by_it → ∀ (g : G), ¬spare g → ¬reaches g) → ∀ (g : G), reaches g ↔ ¬body g ∧ (spare g ∨ lost_by_it)
 theorem AE.Summary.needed : ∀ {A Q : Type} (passes : Q → A → Prop) (q : Q) (a : A), ¬passes q a → (∀ (p : Q), p ≠ q → passes p a) → (∀ (p : Q), p ≠ q → passes p a) ∧ ¬∀ (p : Q), passes p a
 theorem AE.Superseded.as_a_stranger : ∀ {C : Type} (may : Bool → C → Prop), (∀ (w : Bool) (c : C), may w c ↔ may false c) → ∀ (c : C), may true c ↔ may false c
+theorem AE.SureSeat.word_is_no_seat : ∀ {E : Type} {ends of_giver : E → Prop} {sure : Prop}, (sure ↔ ∀ (e : E), of_giver e → ¬ends e) → ((∃ (e : E), of_giver e ∧ ends e) → ¬sure) ∧ ((∀ (e : E), ends e → ¬of_giver e) → sure)
 theorem AE.Surplus.binds_all : ∀ {R : Type} (spare bound : R → Prop), (∀ (x y : R), spare x → spare y → (bound x ↔ bound y)) → ∀ (x : R), spare x → bound x → ∀ (y : R), spare y → bound y
 theorem AE.Table.goods_alone : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat), (∀ (w : W), possible w → saves w = 0) → (AE.Table.However possible takes saves ↔ ∀ (w : W), possible w → takes w = 0)
 theorem AE.Table.may_bars : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W), possible w → saves w < takes w → ¬AE.Table.However possible takes saves

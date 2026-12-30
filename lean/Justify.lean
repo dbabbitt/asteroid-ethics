@@ -26416,3 +26416,11 @@ theorem whoever_chose_goes {chose you_go i_go : Prop} (one_goes : you_go ∨ i_g
   one_goes.resolve_left fun y => heard ⟨c, y⟩
 
 end AE.ChoseIt
+
+namespace AE.SureSeat
+
+/-- **A word is no seat.** If a seat makes one sure to be able to go exactly if nothing its giver may do or meet with ends it, then whatever the giver can still end makes nobody sure; and what passed to the one adrift, so that no act of the giver's ends it, does. -/
+theorem word_is_no_seat {E : Type} {ends of_giver : E → Prop} {sure : Prop} (told : sure ↔ ∀ e, of_giver e → ¬ ends e) : ((∃ e, of_giver e ∧ ends e) → ¬ sure) ∧ ((∀ e, ends e → ¬ of_giver e) → sure) :=
+  ⟨fun ⟨e, g, d⟩ s => told.1 s e g d, fun h => told.2 fun e g d => h e d g⟩
+
+end AE.SureSeat

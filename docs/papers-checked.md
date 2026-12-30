@@ -216,3 +216,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #469 | #471 | kept up |
 | #469 | #472 | kept up |
 | #471 | #473 | *corrected:* an owner that burns its other home |
+| #472 | #474 | *corrected:* a seat given, and not promised |
