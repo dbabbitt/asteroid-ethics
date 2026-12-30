@@ -323,6 +323,7 @@ results proved in Lean, written a second time and tested over small cases
   sold after the wrong                             #459        holds in all 48 cases
   snatched                                         #460        holds in all 62 cases
   by mistake                                       #461        holds in all 24 cases
+  enough for both                                  #462        holds in all 720 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

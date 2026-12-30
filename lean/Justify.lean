@@ -26290,3 +26290,11 @@ theorem doer_goes_iff (goes chose let_in : Prop) (no_part : ¬ let_in → goes) 
   by_cases a : chose <;> by_cases b : let_in <;> simp_all
 
 end AE.ByMistake
+
+namespace AE.EnoughForBoth
+
+/-- **Who goes without.** One place is left for two. If I don't go without for what only the other had a part in, if you don't either, and if, where both or neither had one, you go exactly if I didn't let you in, then you go exactly if you had a part and I had none, or it is alike with both and I didn't let you in. -/
+theorem you_go_iff (go mine yours let_in : Prop) (not_me : yours → ¬ mine → go) (not_you : mine → ¬ yours → ¬ go) (alike : (mine ↔ yours) → (go ↔ ¬ let_in)) : go ↔ (yours ∧ ¬ mine) ∨ ((mine ↔ yours) ∧ ¬ let_in) := by
+  by_cases a : mine <;> by_cases b : yours <;> by_cases c : let_in <;> simp_all
+
+end AE.EnoughForBoth

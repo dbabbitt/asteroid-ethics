@@ -11069,3 +11069,61 @@ pub(super) fn by_mistake() -> Check {
     counts(format!("{found:?}"), "[[2, 0, 0, 2], [0, 2, 0, 6], [0, 0, 1, 3], [0, 0, 0, 4]]")?;
     Ok(cases)
 }
+
+/// Enough for both (#462). #455 to #461 beside each other and the older rules, by replaying what happened. I have two homes, and you have one. Yours is lost, my second is lost, and you come into my first: in every order; each loss by nobody, by me, by you or by a third; you come by a wrong, let in, by a sale in good faith, or adrift; and whoever did something meant it or not. Now one place is left for two.
+/// As written: title (#455), leave (#157), what a wrongdoer owes (#456, #461), and that nobody goes without for what only the other did (P1).
+/// Then one rule of four questions: did just one of us wrong the other; whose act, with both living there, left one place where there had been two; was I the one that let you in; whose is it?
+/// Counted for the rivals and the rule: histories in which somebody goes without though only the other had a part (P1), and those in which it goes without for a rightful act of its own that had left enough for both, or was done before the other was there (R24, R31). Last, the histories in which each question decides.
+pub(super) fn enough_for_both() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+    enum By { Nobody, Me, You, Third }
+    #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+    enum Came { ByWrong, LetIn, Bought, Adrift }
+    const BY: [By; 4] = [By::Nobody, By::Me, By::You, By::Third];
+    // what comes first, second and last: 0 my second home is lost, 1 yours is, 2 you come into my first
+    const ORDERS: [[u8; 3]; 6] = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let mut cases = 0u64;
+    let (mut clash, mut silent, mut overruled) = (0u32, 0u32, 0u32);
+    let mut faults = [[0u32; 2]; 4];
+    let mut asked = [0u32; 4];
+    for (order, mine_by, yours_by) in ORDERS.into_iter().flat_map(|o| BY.into_iter().flat_map(move |m| BY.map(|y| (o, m, y)))) {
+        for (came, meant) in [Came::ByWrong, Came::LetIn, Came::Bought, Came::Adrift].into_iter().flat_map(|c| [(c, true), (c, false)]) {
+            if came == Came::ByWrong && yours_by == By::Me {
+                continue; // I owe you a place, so to come is no wrong
+            }
+            cases += 1;
+            let let_in = came == Came::LetIn;
+            let last = order[2];
+            // the acts that were wrongs, whenever they were done
+            let (i_wronged, you_wronged) = (yours_by == By::Me, mine_by == By::You || came == Came::ByWrong);
+            // the rightful act, with both living there, after which one place was left
+            let (i_ended, you_ended) = (last == 0 && mine_by == By::Me, last == 1 && yours_by == By::You);
+            let (my_part, your_part) = (i_wronged || i_ended, you_wronged || you_ended);
+            // do you go without? as the results were written
+            let mut says = vec![if let_in { !(your_part && meant) } else { false }]; // whether you stay
+            if mine_by == By::You {
+                says.push(let_in && !meant);
+            }
+            if i_wronged && !you_wronged || i_ended && !your_part {
+                says.push(true);
+            }
+            silent += u32::from(says.is_empty());
+            clash += u32::from(says.iter().any(|s| *s != says[0]));
+            let question = if i_wronged != you_wronged { 0 } else if !i_wronged && (i_ended || you_ended) { 1 } else if let_in { 2 } else { 3 };
+            asked[question] += 1;
+            let you_go = [you_wronged, you_ended, false, true][question];
+            overruled += u32::from(says.iter().all(|stays| *stays == you_go));
+            // rivals: title and leave alone; any act of one's own whenever it was; only what was meant
+            let any = (yours_by == By::Me || mine_by == By::Me, yours_by == By::You || mine_by == By::You || came == Came::ByWrong);
+            let by = |mine: bool, yours: bool| yours || !mine && !let_in;
+            let rules = [!let_in, by(any.0, any.1), by(my_part && meant, your_part && meant || came == Came::ByWrong), you_go];
+            for (k, goes) in rules.into_iter().enumerate() {
+                faults[k][0] += u32::from(if goes { my_part && !your_part } else { your_part && !my_part });
+                let title_alone = my_part == your_part && goes == let_in;
+                faults[k][1] += u32::from(title_alone && if goes { any.1 } else { any.0 });
+            }
+        }
+    }
+    counts(format!("{cases} {clash} {silent} {overruled} {faults:?} {asked:?}"), "720 96 0 30 [[144, 0], [12, 64], [72, 6], [0, 0]] [360, 72, 96, 192]")?;
+    Ok(cases)
+}
