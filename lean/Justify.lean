@@ -27079,3 +27079,22 @@ theorem till_then (left : Nat → Nat) (gone : ∀ n, left (n + 1) ≤ left n) (
   | step _ ih => exact ih (Nat.le_trans still (gone _))
 
 end AE.LastChoice
+
+/-! ## What can be handed on (#501)
+
+Somebody else may hear, remember, reckon or speak for a robot. Is it still that robot that argues? -/
+
+namespace AE.Handed
+
+/-- **Whoever is shown the same can't answer both rightly**: if somebody else may show one the same thing in two cases that ask for opposite answers, then whatever one goes by, one of the two answers can be made wrong. `can w o`: in case `w` one may be shown `o`. -/
+theorem shown_the_same {W O : Type} (right : W → Prop) (can : W → O → Prop) (w v : W) (o : O) (one : can w o) (two : can v o) (apart : right w ↔ ¬ right v) (says : O → Prop) :
+    ∃ u p, can u p ∧ ¬ (says p ↔ right u) := by
+  by_cases h : says o ↔ right w
+  · exact ⟨v, o, two, fun k => by by_cases r : right v <;> simp_all⟩
+  · exact ⟨w, o, one, h⟩
+
+/-- **To check is enough**: whoever can tell a right answer from a wrong one when it sees it need not find it. Whatever a helper hands it, it never says a wrong one. -/
+theorem to_check_is_enough {W A : Type} (right : W → A → Prop) (handed : W → A) (says : W → A → Prop) (checks : ∀ w a, says w a → a = handed w ∧ right w a) : ∀ w a, says w a → right w a :=
+  fun w a h => (checks w a h).2
+
+end AE.Handed
