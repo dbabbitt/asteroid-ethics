@@ -26951,3 +26951,44 @@ theorem put_down : ∃ (seen : Bool → Bool → Bool) (goes : Bool → Bool →
     ⟨true, ⟨rfl, rfl⟩, rfl⟩, fun _ => ⟨fun g => (nomatch g.1), fun h => (nomatch h)⟩⟩
 
 end AE.AskedOfEach
+
+/-! ## Acts against another that nobody calls wrong (#495)
+
+#493 says that whoever acts against another needs its consent. A robber refuses to be stopped. So it has to be said which uses one may refuse to have ended: those that aren't against somebody themselves. Is that a circle? -/
+
+namespace AE.AgainstWhom
+
+/-- **As it was worded it forbids defence**: if whatever is done against a use, without its user's consent, is wrong, then so is to stop an attack. -/
+theorem robber_too {A : Type} (against : A → A → Prop) (wrong : A → Prop) (worded : ∀ a b, against a b → wrong a) (attack stop : A) (stops : against stop attack) : wrong stop := worded stop attack stops
+
+/-- **It is no circle, if only what has begun can be ended.** An act is wrong if it goes against one that isn't wrong. Let each act go only against acts begun before it, as it does if lost chances don't count. Then there is exactly one verdict on every act. -/
+theorem one_verdict {A : Type} (time : A → Nat) (against : A → A → Prop) (begun : ∀ a b, against a b → time b < time a) :
+    ∃ wrong : A → Prop, (∀ a, wrong a ↔ ∃ b, against a b ∧ ¬ wrong b) ∧ ∀ other : A → Prop, (∀ a, other a ↔ ∃ b, against a b ∧ ¬ other b) → ∀ a, other a ↔ wrong a := by
+  let step : (a : A) → ((b : A) → time b < time a → Prop) → Prop := fun a before => ∃ b, ∃ g : against a b, ¬ before b (begun a b g)
+  have wf : WellFounded fun a b : A => time a < time b := (measure time).wf
+  have eq : ∀ a, wf.fix step a ↔ ∃ b, against a b ∧ ¬ wf.fix step b := fun a => by
+    rw [wf.fix_eq]; exact ⟨fun ⟨b, g, n⟩ => ⟨b, g, n⟩, fun ⟨b, g, n⟩ => ⟨b, g, n⟩⟩
+  refine ⟨wf.fix step, eq, fun other h a => ?_⟩
+  induction a using wf.induction with
+  | _ a ih =>
+    rw [h a, eq a]
+    exact ⟨fun ⟨b, g, n⟩ => ⟨b, g, fun w => n ((ih b (begun a b g)).2 w)⟩, fun ⟨b, g, n⟩ => ⟨b, g, fun w => n ((ih b (begun a b g)).1 w)⟩⟩
+
+/-- **So an attack may be stopped, and one that stops it may not be**: nobody's use is wrong that goes against none, and to go against a wrong alone is none. -/
+theorem stopped {A : Type} (against : A → A → Prop) (wrong : A → Prop) (h : ∀ a, wrong a ↔ ∃ b, against a b ∧ ¬ wrong b) (sits attack stop again : A)
+    (quiet : ∀ b, ¬ against sits b) (hits : against attack sits) (only : ∀ b, against stop b → b = attack) (hinders : against again stop) : ¬ wrong sits ∧ wrong attack ∧ ¬ wrong stop ∧ wrong again :=
+  have s : ¬ wrong sits := fun w => let ⟨b, g, _⟩ := (h _).1 w; quiet b g
+  have a : wrong attack := (h _).2 ⟨sits, hits, s⟩
+  have t : ¬ wrong stop := fun w => let ⟨b, g, n⟩ := (h _).1 w; n (only b g ▸ a)
+  ⟨s, a, t, (h _).2 ⟨stop, hinders, t⟩⟩
+
+/-- **Without before and after it is one**: of two acts, each against the other, either may be called the attack. -/
+theorem either_way : ∃ one two : Bool → Prop, (∀ a, one a ↔ ∃ b, b ≠ a ∧ ¬ one b) ∧ (∀ a, two a ↔ ∃ b, b ≠ a ∧ ¬ two b) ∧ one true ∧ ¬ one false ∧ two false ∧ ¬ two true :=
+  ⟨fun a => a = true, fun a => a = false, fun a => by cases a <;> simp, fun a => by cases a <;> simp, rfl, by simp, rfl, by simp⟩
+
+/-- **To ask is no act against anybody**: if one had to have asked before one may ask, nobody ever would. -/
+theorem nobody_asks (asks : Nat → Prop) (first : ∀ n, asks n → ∃ m, m < n ∧ asks m) : ∀ n, ¬ asks n := fun n => by
+  induction n using Nat.strongRecOn with
+  | _ n ih => exact fun a => let ⟨m, l, b⟩ := first n a; ih m l b
+
+end AE.AgainstWhom

@@ -12092,3 +12092,51 @@ pub(super) fn asked_of_each() -> Check {
     counts(format!("{found:?}"), "[1110, 4096, 2986, 2986, 76, 76]")?;
     Ok(cases)
 }
+
+/// Acts against another that nobody calls wrong (#495). First: four acts, and every way each may go against others, 4096. An act is wrong if it goes against one that isn't. Counted: in how many of these no verdict on all four fits, one, or more;
+/// and the same of the 64 in which each goes only against acts begun before it. Then fourteen cases, each with what the model says already, against five wordings of "it needs the other's consent": which cases each wording gets wrong.
+pub(super) fn against_whom() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 2];
+    for k in 0..4096u32 {
+        cases += 1;
+        // three bits for each act: against which of the other three
+        let against = |a: u32, b: u32| a != b && k >> (3 * a + b - u32::from(b > a)) & 1 == 1;
+        let fits = (0..16u32).filter(|w| (0..4).all(|a| (w >> a & 1 == 1) == (0..4).any(|b| against(a, b) && w >> b & 1 == 0))).count();
+        found[0][fits.min(2)] += 1;
+        if (0..4).all(|a| (a..4).all(|b| !against(a, b))) {
+            found[1][fits.min(2)] += 1;
+        }
+    }
+    counts(format!("{found:?}"), "[[214, 2225, 1657], [0, 64, 0]]")?;
+    // it ends a use begun; that use is itself against somebody; what its user says (0 no, 1 nothing, 2 yes); it is worse off than if let alone; wrong by the model
+    let table: [(&str, bool, bool, u32, bool, bool); 14] = [
+        ("a shop opens beside mine", false, false, 0, true, false),
+        ("a stranger is asked the way", false, false, 1, false, false),
+        ("a robber is stopped", true, true, 0, true, false),
+        ("a bicycle is taken back from the thief", true, true, 0, true, false),
+        ("a book is taken back after its day", true, true, 0, true, false),
+        ("one out of its senses is bandaged", true, false, 1, false, false),
+        ("the same, and it had refused", true, false, 0, false, true),
+        ("a sleeper's kidney is taken", true, false, 1, true, true),
+        ("a loaf is taken from one with two", true, false, 0, true, true),
+        ("a robber is beaten the day after", true, false, 0, true, true),
+        ("a bystander is shot to get at the robber", true, false, 0, true, true),
+        ("a guest is given a hand with its coat, as it asked", true, false, 2, false, false),
+        ("a guest is put out into the frost to die", true, true, 0, true, true),
+        ("the robber's own purse is taken for what it broke", true, false, 0, true, false),
+    ];
+    let mut wrongly = vec![Vec::new(); 5];
+    for (n, (_, ends, against, says, worse, ours)) in table.into_iter().enumerate() {
+        cases += 1;
+        // whatever reaches another; #493; only a use that is against nobody; the same, and silence is leave; the same, and silence is leave for what leaves one no worse off
+        let words = [says < 2, ends && says < 2, ends && !against && says < 2, ends && !against && says == 0, ends && !against && (says == 0 || says == 1 && worse)];
+        for (list, wrong) in wrongly.iter_mut().zip(words) {
+            if wrong != ours {
+                list.push(n + 1);
+            }
+        }
+    }
+    counts(format!("{wrongly:?}"), "[[1, 2, 3, 4, 5, 6, 14], [3, 4, 5, 6, 14], [6, 13, 14], [8, 13, 14], [13, 14]]")?;
+    Ok(cases)
+}
