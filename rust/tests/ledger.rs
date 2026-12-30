@@ -386,6 +386,10 @@ fn open_questions_are_registered() {
             }
             let s = status.get(&id).unwrap_or_else(|| panic!("open question {id} is cited but not in docs/open.md"));
             let after: String = flat[i + 17..].chars().take(12).collect();
+            // "whether ... is open (open question NNN)" goes out of date when the question is closed
+            if flat[..i].trim_end_matches('(').trim_end().ends_with("is open") {
+                assert!(!s.starts_with("resolved"), "open question {id} is cited as open, but its status is {s}");
+            }
             if after.starts_with(", resolved") {
                 assert!(s.starts_with("resolved"), "open question {id} is cited as resolved, but its status is {s}");
             }

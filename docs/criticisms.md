@@ -850,8 +850,13 @@ which many will find as hard as shifting rights.
 ## What survives
 
 If all of this is granted, what remains is still worth having, but it is narrower than "libertarian law derived from argument":
-- a precise *conditional*: given equal standing to argue, security, openness and fresh start, first possession is the only
-  verdict on a history of holding;
+- *for bodies:* whoever says that it has found a rule to be right for all has granted that each body is its robot's own
+  (`body_from_openness`, `any_method`, #202, #485);
+- *for goods:* a precise conditional that doesn't use the test. If a thing is open at the outset, whoever rightly began may
+  finish, like grounds have like verdicts, who argues makes no difference, and letting go undoes a use, then first possession is
+  the only rule (`title_from_less`, #490). Letting finish is a premise only for what can surely be spared (#393), and there need stands;
+- *from the test,* the same verdict a second time, given equal standing to argue, security, openness and fresh start. This is the
+  conditional that criticism 1 is about, and it is a conditional;
 - a map of which premise each libertarian claim costs, including claims libertarians take as obvious;
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).

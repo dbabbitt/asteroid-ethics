@@ -854,7 +854,7 @@ evidence.
 | R12 | normative premise | "only the first dialogue counts" passes the test | `fresh_start_needed` |
 | R13 | normative premise | "in force only where it begins" meets every other condition: possession as title | `openness_needed` |
 | R14 | reading | under contact, a burden's receiver need not consent: consent is a convention | `ae justify burdens` |
-| R15 | normative premise | where the answer is owed to the victim, every resolution leaves a wrong under some reading | `owed_dilemma` |
+| R15 | normative premise; follows from R21 with R31 to R33 where the wrong alone made the doubt (#482) | where the answer is owed to the victim, every resolution leaves a wrong under some reading | `owed_dilemma` |
 | R16 | reading | by need, a rule that evicts a robot from the room it argues in passes wherever another room would serve, and one that leaves each robot only a cell to argue in. Derived from publicity in full (every proposal, not some) with R17 | `need_protects_iff`, `cell_passes_by_need` |
 | R17 | normative premise | counted by content, publicity passes a rule that forbids some act of proposing it, and R16 no longer follows | `coarse_self_violation`, `count_agree_iff` |
 | R18 | normative premise, for the silent | under the rival to R23 a silent robot may be held and never start | `never_starts`, `place_kept` |
@@ -964,12 +964,18 @@ two minimal sets doesn't rest on either one.
   break the assumption that each robot argues with its own body. Goods two robots with separate bodies
   hold at once are covered (#59), and an organ that is part of two bodies is classified (#60): under the
   exclusive reading no rule passes, under use only acts that end the other's use are refuted, and the
-  criterion that decides copies picks use. Whether that criterion fits bodies is open (open question 015).
+  criterion that decides copies picks use. What two that share a body from the start may do with it is
+  settled in the small model (open question 015, #483): each by turns what can be undone, both together
+  what can't. The model of two robots still gives each a body of its own.
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
-- **Which reading of the exemption's duration** (R7, R7″, R7‴ or R7′) is the concept of arguing: the test
-  passes each, and R7‴'s cap at restraint is part of that reading (for attacks on a life the same cap has a ground that doesn't need R7‴: #169, open question 012). R15 chooses among
-  them, its own bound included, and is premised.
+- **Which reading of the exemption's duration** (R7, R7″, R7‴ or R7′) is the concept of arguing: the test passes each. *Without F10* nothing in it selects one. *With F10,* that force against an act falls
+  first on the act, late force and late restraint fall on a body that does nothing, and only the exemption
+  while the act lasts is left (`lasting_spills`, `restraint_spills`, #94); then F10 is what a critic has to
+  refuse. Holding whoever attacked a life, while it is open whether it is over, needs none of these readings
+  (#169, open question 012). R15 chooses among them, its own bound included. In the small model it follows
+  from two other premises where the wrong alone made the doubt (`follows_from_two`, #482, open question 011);
+  beyond that it is premised.
 - **The engine's world** (kernel.md W1–W5): its assumptions that force works (W4) and that aggressors
   are few (W5) are one condition, a margin of joint strength over what an aggressor can take before the
   answer comes (#46). The model doesn't show that any society keeps that margin.

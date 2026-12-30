@@ -290,7 +290,9 @@ room, silence and hold each other, and wear out into drones and goods unless som
 ```
 
 The colony is apart from the engine. Its rules are written by hand from [`docs/premises.md`](docs/premises.md),
-so what it shows is a question to look into and not evidence for an answer.
+so what it shows is a question to look into and not evidence for an answer. It is looser than the ledger: its
+test checks that each result it cites exists, not that the result says so. Where it logs that no row was found,
+its world still does something (a guard's contract ends, say), and that is no verdict.
 
 ## Explore it with an AI (no coding needed)
 
