@@ -114,7 +114,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 | 3, for what is surely to spare | who lacks may take what is surely more than its holder could need | yes. *This is the strongest rival.* It has to know how long the holder will live, what it may need at worst, and how many may come into its care; with enough owners nothing is to spare (`it_stands`, `enough_owners`, #395) |
 | 4 | a thing is one's own only while one argues from it | yes, for things, though one has found one's rule right (#487); one who is silent loses what it has, unless anybody speaks for it |
 | 5 | whoever holds a thing has it | yes, for one that says that wrongdoers owe nothing |
-| 6 | whoever walks off, or loses hold, has let go | yes |
+| 6 | whoever walks off, or loses hold, has let go | yes, for what can surely be spared; what one can't be heard without isn't lost so, by 1 (#489) |
 | 7 | what is permitted may turn on what nobody can tell | yes; then nobody can follow it |
 | 8 | want, or being able to help, may make one answer | yes; an air pump once started may never be stopped (`never_stop`, #349) |
 | 9 | no rule at all is without fault, as soon as there is too little for all | yes |

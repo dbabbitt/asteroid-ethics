@@ -26586,3 +26586,19 @@ theorem greatest_never_outweighed (most lt ht lh : Nat) (t : lt ≤ ht) (h : lh 
   fun k => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le ((can_tell_iff lt ht lh most t h).1 k) (Nat.le_trans t none_more))
 
 end AE.WeighedByWhom
+
+/-! ## To walk off (#489)
+
+When has somebody let a thing go? `look w`: what others can see; `done w`: its user is done with it. -/
+
+namespace AE.WalkedOff
+
+/-- **"When it is done, in its own mind" is no rule that others can follow**, if two ways things may be look the same, and it is done in the one and not in the other. -/
+theorem its_mind_cant_be_told {W V : Type} (look : W → V) (done : W → Prop) (w w' : W) (same : look w = look w') (d : done w) (n : ¬ done w') : ¬ ∃ open_ : V → Prop, ∀ u, open_ (look u) ↔ done u :=
+  fun ⟨_, k⟩ => n ((k w').1 (same ▸ (k w).2 d))
+
+/-- **"When it walks off" is one**, and it cuts off somebody that isn't done, as soon as one may walk off and mean to go on. -/
+theorem walking_off_can {W V : Type} (look : W → V) (done : W → Prop) (gone : V → Prop) (w : W) (off : gone (look w)) (n : ¬ done w) : (∀ u u', look u = look u' → (gone (look u) ↔ gone (look u'))) ∧ ∃ u, gone (look u) ∧ ¬ done u :=
+  ⟨fun _ _ e => by rw [e], w, off, n⟩
+
+end AE.WalkedOff

@@ -11902,3 +11902,32 @@ pub(super) fn weighed_by_whom() -> Check {
     counts(format!("{found:?}"), "[15, 15, 35, 20, 400, 53, 40, 28, 28, 120]")?;
     Ok(cases)
 }
+
+/// To walk off (#489). Somebody uses a thing in round 0 and is there or away in each of the four after it. It is done with the thing at some round, or not by the end; and once done it says so, or it doesn't.
+/// When is the thing open to others? When its user is done, in its own mind; when it walks off; when it has been away two rounds; when it has said that it is done; never.
+/// Counted for each: the pairs of histories that look alike to others though the rule tells them apart; the histories in which it opens the thing before its user is done; and those in which it stays shut at the end though its user is done.
+pub(super) fn walked_off() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 5];
+    let histories: Vec<(u32, u32, bool)> = (0..16u32).flat_map(|there| (1..6u32).flat_map(move |done| [false, true].map(|says| (there, done, says)))).collect();
+    let away = |there: u32, t: u32| t >= 1 && there >> (t - 1) & 1 == 0;
+    let said = |h: &(u32, u32, bool), t: u32| h.2 && t >= h.1;
+    for (rule, n) in found.iter_mut().enumerate() {
+        let open = |h: &(u32, u32, bool), t: u32| match rule {
+            0 => t >= h.1,
+            1 => (1..=t).any(|s| away(h.0, s)),
+            2 => (2..=t).any(|s| away(h.0, s) && away(h.0, s - 1)),
+            3 => said(h, t),
+            _ => false,
+        };
+        for (i, h) in histories.iter().enumerate() {
+            cases += 1;
+            let alike = |k: &(u32, u32, bool)| k.0 == h.0 && (1..5).all(|t| said(k, t) == said(h, t));
+            n[0] += histories[..i].iter().filter(|k| alike(k) && (1..5).any(|t| open(k, t) != open(h, t))).count() as u32;
+            n[1] += u32::from((1..5).any(|t| t < h.1 && open(h, t)));
+            n[2] += u32::from(h.1 < 5 && !open(h, 4));
+        }
+    }
+    counts(format!("{found:?}"), "[[224, 0, 0], [0, 98, 8], [0, 36, 64], [0, 0, 64], [0, 0, 128]]")?;
+    Ok(cases)
+}
