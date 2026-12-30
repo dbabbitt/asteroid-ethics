@@ -223,6 +223,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #462 | #468 | not named there |
 | #462 | #471 | not named there |
 | #462 | #473 | *corrected:* an owner that burns its other home |
+| #464 | #498 | not named there |
 | #465 | #466 | not named there |
 | #465 | #469 | not named there |
 | #466 | #469 | *corrected:* when an owner may bar the way |
@@ -232,6 +233,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #469 | #475 | kept up |
 | #471 | #473 | *corrected:* an owner that burns its other home |
 | #472 | #474 | *corrected:* a seat given, and not promised |
+| #473 | #498 | not named there |
 | #477 | #481 | not named there |
 | #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |

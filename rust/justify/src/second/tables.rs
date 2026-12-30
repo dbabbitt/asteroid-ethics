@@ -12195,3 +12195,60 @@ pub(super) fn keep_off() -> Check {
     counts(format!("{found:?}"), "[8, 1, 27, 1, 1, 26]")?;
     Ok(cases)
 }
+
+/// The last that could have kept both (#498). Two robots, one or two homes each, and up to three losses one after the other: of a home of the first or of the second, by the first, by the second or by nobody, chosen or by mistake, till one home is left for two.
+/// Whoever ends another's home does a wrong. Four rules say who goes without. Counted for each: histories in which one goes, though the other chose the step that left too little;
+/// and in which nobody chose the last step and one that did no wrong goes for the other's wrong.
+pub(super) fn last_choice() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    struct Loss {
+        whose: usize,
+        by: usize,
+        chosen: bool,
+    }
+    let losses: Vec<Loss> = (0..2).flat_map(|whose| [(0, true), (0, false), (1, true), (1, false), (2, false)].map(|(by, chosen)| Loss { whose, by, chosen })).collect();
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 4];
+    let mut both_chose = 0;
+    for start in [[1u32, 1u32], [1, 2], [2, 1], [2, 2]] {
+        let mut open = vec![(start, Vec::<Loss>::new())];
+        while let Some((homes, past)) = open.pop() {
+            if homes[0] + homes[1] > 1 {
+                for l in losses.iter().filter(|l| homes[l.whose] > 0) {
+                    let mut h = homes;
+                    h[l.whose] -= 1;
+                    open.push((h, past.iter().copied().chain([*l]).collect()));
+                }
+                continue;
+            }
+            cases += 1;
+            // the last step is the one that left too little
+            let last = past[past.len() - 1];
+            let owner = usize::from(homes[1] == 1);
+            let wronged = |r: usize| past.iter().any(|l| l.by == r && l.whose == 1 - r);
+            let chose = |r: usize| past.iter().any(|l| l.by == r && l.chosen);
+            let meant = |r: usize| past.iter().any(|l| l.by == r && l.whose == 1 - r && l.chosen);
+            // one wrong, not set off by another
+            let wrong = [0, 1].into_iter().find(|&r| wronged(r) && !wronged(1 - r));
+            let by_title = 1 - owner;
+            let by_step = if last.by < 2 { last.by } else { by_title };
+            let goes = [
+                // the wrong is asked first (#462)
+                wrong.unwrap_or(by_step),
+                // whoever meant a wrong goes, whatever the other chose since (#464 (5))
+                [0, 1].into_iter().find(|&r| meant(r) && !meant(1 - r)).unwrap_or(if last.chosen { last.by } else { wrong.unwrap_or(by_step) }),
+                // whoever chose anything (#473, read of any choice), and of two the owner stays
+                [0, 1].into_iter().find(|&r| chose(r) && !chose(1 - r)).unwrap_or(wrong.unwrap_or(by_title)),
+                // whoever chose the step that left too little; then the wrong; then whose act it was; then title
+                if last.chosen { last.by } else { wrong.unwrap_or(by_step) },
+            ];
+            both_chose += u32::from(chose(0) && chose(1));
+            for (n, g) in found.iter_mut().zip(goes) {
+                n[0] += u32::from(last.chosen && g != last.by);
+                n[1] += u32::from(!last.chosen && wrong == Some(1 - g));
+            }
+        }
+    }
+    counts(format!("{found:?} {both_chose}"), "[[28, 0], [18, 0], [56, 18], [0, 0]] 156")?;
+    Ok(cases)
+}

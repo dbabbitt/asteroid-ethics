@@ -27044,3 +27044,38 @@ theorem whatever_becomes {W : Type} (takes : W → W → Prop) : (∀ a b a' b',
   ⟨fun h a b t => h a b a b t t, fun h a b _ _ t => absurd t (h a b)⟩
 
 end AE.KeepOff
+
+/-! ## The last that could have kept both (#498)
+
+Two each had a part in it that one of them has to go without, and each chose what it did. Which goes? By #473 whoever chose it. They both did. -/
+
+namespace AE.LastChoice
+
+/-- **Somewhere it tipped, and just once**: if there was enough for both at first and there isn't at the end, and what is lost doesn't come back, then exactly one step took it from enough to too little. `left n`: the places that are left after `n` steps. -/
+theorem one_step (left : Nat → Nat) (gone : ∀ n, left (n + 1) ≤ left n) (enough : Nat) (n : Nat) (first : enough ≤ left 0) (last : left n < enough) :
+    ∃ k, k < n ∧ enough ≤ left k ∧ left (k + 1) < enough ∧ ∀ j, enough ≤ left j → left (j + 1) < enough → j = k := by
+  have mono : ∀ a b, a ≤ b → left b ≤ left a := fun a b h => by
+    induction h with
+    | refl => exact Nat.le_refl _
+    | step _ ih => exact Nat.le_trans (gone _) ih
+  have ex : ∃ k, k < n ∧ enough ≤ left k ∧ left (k + 1) < enough := by
+    induction n with
+    | zero => omega
+    | succ m ih =>
+      by_cases h : left m < enough
+      · obtain ⟨k, a, b, c⟩ := ih h; exact ⟨k, by omega, b, c⟩
+      · exact ⟨m, by omega, by omega, last⟩
+  obtain ⟨k, a, b, c⟩ := ex
+  refine ⟨k, a, b, c, fun j e f => ?_⟩
+  rcases Nat.lt_trichotomy j k with h | h | h
+  · have := mono (j + 1) k h; omega
+  · exact h
+  · have := mono (k + 1) j h; omega
+
+/-- **Whatever was done while there was still enough left both a way**: so before that step each could be heard, and whoever took it could have left it. -/
+theorem till_then (left : Nat → Nat) (gone : ∀ n, left (n + 1) ≤ left n) (enough k : Nat) (still : enough ≤ left k) : ∀ j, j ≤ k → enough ≤ left j := fun j h => by
+  induction h with
+  | refl => exact still
+  | step _ ih => exact ih (Nat.le_trans still (gone _))
+
+end AE.LastChoice
