@@ -76,7 +76,7 @@ One table says what may be done to whom, and six questions come to the same in e
 | d | Nobody uninvolved is left worse off | `must_be_sure` | #174 |
 | e | Whoever is a danger by no act of its own may be held and not killed | `blameless_only`, `own_act_and_not_blame` | #163, #480 |
 | f | Whoever comes late to a fight may kill neither, and may hold both until it can ask | `late_may_kill_none`, `both_alike` | #346 |
-| g | Nobody is put out of a place to die, unless somebody else couldn't be heard if it stayed; and whoever was let in, not even then. An owner that ended its other place by its own act since doesn't count as such; if it was by a slip and the other came in by a wrong, it does (#473) | `put_out_heard`, `back_iff`, `you_go_iff`, `whoever_chose_goes` | #341, #455, #462, #473 |
+| g | Nobody is put out of a place to die, unless somebody else couldn't be heard if it stayed; and whoever was let in, not even then. An owner that ended its other place by its own act since doesn't count as such; if it was by a slip and the other came in by a wrong, it does (#473). Of several that each chose a step, the one goes that knowingly took the step after which too little was left (#498, #500) | `put_out_heard`, `back_iff`, `you_go_iff`, `whoever_chose_goes` | #341, #455, #462, #473, #498 |
 
 ## 5. What is owed
 

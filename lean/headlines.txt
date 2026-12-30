@@ -71,6 +71,7 @@ case AE.Full.Ev.stop : {R P : Type} → R → R → Nat → AE.Full.Ev R P
 case AE.Full.Ev.use : {R P : Type} → R → P → AE.Full.Ev R P
 case AE.Full.Layer.mk : {R P : Type} → AE.Full.St R P → (P → List R → R → Nat) → (P → Option (List R × R)) → AE.Full.Layer R P
 case AE.Full.St.mk : {R P : Type} → (P → Bool) → (P → List R) → (P → Option R) → (P → Option (List R)) → (List R → R → Nat) → (R → R → Bool) → (R → Bool) → AE.Full.St R P
+case AE.Gap.Interim.mk : Prop → Nat → Prop → AE.Gap.Interim
 case AE.Ground.Kept.mk : ∀ {W : Type} {could g : W → Prop} {P : Prop}, (∀ (w : W), could w → g w → P) → (P → ∃ (w : W), could w ∧ g w) → AE.Ground.Kept could g P
 case AE.Guarded.Means.harm : AE.Guarded.Means
 case AE.Guarded.Means.hold : AE.Guarded.Means
@@ -766,6 +767,7 @@ theorem AE.FoundAndSilent.only_unspoken : ∀ (may : Bool → Bool → Prop), (�
 theorem AE.FoundRight.any_method : ∀ {R O : Type} (answered : O → Prop) (o : O), ¬answered o → ∀ (heard : R → Prop) (says : (R → O → Prop) → Prop), (∀ (a b : R → O → Prop), (∀ (r : R), heard r → ∀ (o : O), a r o ↔ b r o) → (says a ↔ says b)) → (∀ (has : R → O → Prop), says has ↔ ∀ (r : R) (o : O), has r o → answered o) → ∀ (r : R), heard r
 theorem AE.Full.reach_kept : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (l : AE.Full.Layer R P) (g : List R) (o : R) (n : Nat), AE.Full.CoverG l.s l.lien g o n → ∀ (e : AE.Full.Ev R P), AE.Full.CoverG (AE.Full.step (AE.Full.view l) e) (AE.Full.afterG l (AE.Full.step (AE.Full.view l) e)) g o (n - AE.Full.pays (AE.Full.view l) e g o)
 theorem AE.Gap.gap_fixed : ∀ {V W : Type} (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop), AE.Gap.Safe fit possible permit ∧ AE.Gap.Sparing fit possible permit ↔ ∀ (v : V), permit v ↔ ∀ (w : W), possible w → fit v w
+theorem AE.Gap.till_then : ∀ (v : AE.Gap.Interim) (T : Nat), (∀ (d : Nat), T ≤ d → AE.Gap.fits v d) ↔ ¬v.spoils ∧ (v.yields ∨ v.takes ≤ T)
 theorem AE.Going.a_reason_for : ∀ {G : Type} (want : G), ∃ (ok : (G → Prop) → Prop → Prop), ok (fun (x : G) => False) False ∧ ¬ok (fun (g : G) => g = want) False ∧ ok (fun (g : G) => g = want) True
 theorem AE.Going.from_going_on : ∀ {R C : Type} (L : AE.Begun.Law R C), AE.Begun.Finishes L → AE.Begun.Blind L → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R), ¬L A h x → ∀ (y : R), L A (AE.Begun.E.use x :: h) y ↔ L A h y) → (∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x) → ∀ (A : R → Prop) (h : List (AE.Begun.E R C)) (x : R) (c : C), L A (AE.Begun.E.use x :: AE.Begun.E.happens c :: h) x ↔ L A (AE.Begun.E.happens c :: AE.Begun.E.use x :: h) x
 theorem AE.Going.names_the_moment : ∀ {G : Type} (begins goes : G → Prop) (ok : (G → Prop) → Prop), ¬ok begins → ok goes → ∃ (g : G), ¬(begins g ↔ goes g)
@@ -804,6 +806,8 @@ theorem AE.Kept.refused_once : ∀ (free : Nat), 0 < free → (¬AE.Kept.MayTake
 theorem AE.KeptByAWrong.keeping_like_taking : ∀ {A L : Type} (counts : L → Prop) (tells : L → A → Prop) (may : A → Prop), (∀ (a : A), may a ↔ ∀ (l : L), counts l → ¬tells l a) → ∀ (take keep : A), (∀ (l : L), tells l take → tells l keep) → ¬may take → ¬may keep
 theorem AE.Keys.key_only : ∀ (f : List (AE.Ledger.Entry Bool) → Option Bool), ¬∀ (h : List (Bool × AE.Ledger.Entry Bool)), f (List.map Prod.snd h) = AE.Keys.truly h
 theorem AE.Kinds.proportion : ∀ {K : Type} (counts force act : K → Prop), AE.Kinds.Within counts force act ↔ ∀ (k : K), counts k → force k → act k
+theorem AE.LastChoice.one_step : ∀ (left : Nat → Nat), (∀ (n : Nat), left (n + 1) ≤ left n) → ∀ (enough n : Nat), enough ≤ left 0 → left n < enough → ∃ (k : Nat), k < n ∧ enough ≤ left k ∧ left (k + 1) < enough ∧ ∀ (j : Nat), enough ≤ left j → left (j + 1) < enough → j = k
+theorem AE.LastChoice.till_then : ∀ (left : Nat → Nat), (∀ (n : Nat), left (n + 1) ≤ left n) → ∀ (enough k : Nat), enough ≤ left k → ∀ (j : Nat), j ≤ k → enough ≤ left j
 theorem AE.LastLoaf.doer_goes_without : ∀ (doer other : Prop), doer ∨ other → ¬other → doer
 theorem AE.LastThree.tool_and_care : ∀ (owed : (Nat → Prop) → Nat) (tool life : Nat → Prop), (∀ (d : Nat), tool d ↔ life d) → tool 0 → 0 < owed tool → owed life = owed tool ∧ ¬∀ (d : Nat), life d → owed life ≤ d
 theorem AE.Later.may_not_bar : ∀ {A : Type} (day cost : A → Nat) (may : A → Prop), (∀ (a b : A), day b < day a → cost b ≤ cost a → ¬may a) → ∀ (bar allow : A), day allow < day bar → cost allow ≤ cost bar → ¬may bar
@@ -1137,6 +1141,7 @@ type AE.Form.Directed : Type → Type → Type → Type
 type AE.Full.Ev : Type → Type → Type
 type AE.Full.Layer : Type → Type → Type
 type AE.Full.St : Type → Type → Type
+type AE.Gap.Interim : Type
 type AE.Ground.Kept : {W : Type} → (W → Prop) → (W → Prop) → Prop → Prop
 type AE.Guarded.Means : Type
 type AE.Guarded.Order : (AE.Guarded.Means → Prop) → (AE.Guarded.Means → Prop) → Prop
