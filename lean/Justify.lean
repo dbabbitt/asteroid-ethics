@@ -26318,3 +26318,18 @@ theorem ends_with_who_meant {R : Type} (meant : R → Prop) (asks : R → R → 
   Classical.byContradiction fun n => rests m (rule w m hm n)
 
 end AE.Together464
+
+namespace AE.AtTheDoor
+
+/-- **There is always one outside.** With more robots than rooms, each room for one, some robot has none, however they are seated. So if a norm doesn't bind whoever is outside, and that one may put out whoever is inside, there is always somebody who may, and the one put out may do it next. -/
+theorem one_outside {n m : Nat} (few : m < n) (seat : Fin n → Option (Fin m)) (alone : ∀ i j r, seat i = some r → seat j = some r → i = j) : ∃ i, seat i = none := by
+  refine Classical.byContradiction fun none_out => ?_
+  have inside : ∀ i, ∃ r, seat i = some r := fun i => by
+    cases h : seat i with
+    | none => exact absurd ⟨i, h⟩ none_out
+    | some r => exact ⟨r, rfl⟩
+  have room := fun i => Classical.choose_spec (inside i)
+  have fits := AE.inj_le n m (fun i => Classical.choose (inside i)) fun i j e => alone i j _ (room i) (by have e : Classical.choose (inside i) = Classical.choose (inside j) := e; rw [e]; exact room j)
+  exact Nat.not_lt.2 fits few
+
+end AE.AtTheDoor

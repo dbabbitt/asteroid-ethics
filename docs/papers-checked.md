@@ -48,6 +48,8 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #229 | #416 | not named there |
 | #237 | #246 | kept up |
 | #240 | #273 | kept up |
+| #242 | #465 | not named there |
+| #243 | #465 | not named there |
 | #246 | #341 | kept up |
 | #247 | #341 | not named there |
 | #248 | #373 | *corrected:* when a hold ends |

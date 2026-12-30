@@ -11205,3 +11205,84 @@ pub(super) fn together_by_mistake() -> Check {
     counts(format!("{found:?}"), "[[34, 56, 0, 0, 0], [0, 22, 10, 1, 17], [0, 0, 0, 2, 0]]")?;
     Ok(cases)
 }
+
+/// Whom does a norm leave able? (#465) By R38 a norm binds only whom it leaves able to find it and check it. Read plainly (#242), title doesn't bind one that is kept out of every room, so it may go into any. Up to three robots and three rooms, each for one, some of the idle ones shut.
+/// Three norms on who may go in: title, by which an idle room that isn't shut is open to whoever has none (#113, #246); the plain reading, by which one outside may go into any room, and whoever is in it goes out; and that reading, but not into a room that somebody is using (#243).
+/// Counted for each: the moves against somebody that stand on a loop of lawful moves, whatever the robots are called; the states in which one outside may go in by it and not by title, by what is in its way, somebody or a shut door; those of the first that aren't on a loop; and the states in which one is outside and may go in nowhere, by whether a room is idle.
+/// Then the one that went in by breaking the door beside one that found it open, by the table on conduct (#248): the cases in which only one of them may be put out to die, or be harmed for it, and those in which the first may.
+pub(super) fn at_the_door() -> Check {
+    #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+    struct At { seat: Vec<Option<usize>>, shut: Vec<bool> }
+    let mut cases = 0u64;
+    let mut found = [[0usize; 6]; 3];
+    for (rule, bad) in found.iter_mut().enumerate() {
+        for (n, rooms) in (1..4usize).flat_map(|n| (1..4usize).map(move |r| (n, r))) {
+            // names of robots and of rooms don't matter: who is in which room is told by the rooms, shut and open, taken and idle
+            let alike = |s: &At| {
+                let mut each: Vec<_> = (0..rooms).map(|r| (s.seat.contains(&Some(r)), s.shut[r] && !s.seat.contains(&Some(r)))).collect();
+                each.sort();
+                let mut seat: Vec<Option<usize>> = (0..rooms).filter(|r| each[*r].0).map(Some).collect();
+                seat.resize(n, None);
+                At { seat, shut: each.into_iter().map(|e| e.1).collect() }
+            };
+            let next = |s: &At| {
+                let mut to = vec![];
+                for (i, r) in (0..n).filter(|i| s.seat[*i].is_none()).flat_map(|i| (0..rooms).map(move |r| (i, r))) {
+                    let there = s.seat.iter().position(|x| *x == Some(r));
+                    let may = match (there, s.shut[r]) {
+                        (Some(_), _) => rule == 1,
+                        (None, true) => rule > 0,
+                        (None, false) => true,
+                    };
+                    let mut t = s.clone();
+                    if let Some(j) = there {
+                        t.seat[j] = None;
+                    }
+                    t.seat[i] = Some(r);
+                    t.shut[r] = false;
+                    to.push((t, may, there.is_some() || s.shut[r]));
+                }
+                to
+            };
+            let mut start = vec![];
+            for inside in 0..=n.min(rooms) {
+                for shut in 0..1u32 << rooms {
+                    let s = At { seat: (0..n).map(|i| (i < inside).then_some(i)).collect(), shut: (0..rooms).map(|r| r >= inside && shut >> r & 1 == 1).collect() };
+                    start.push(alike(&s));
+                }
+            }
+            start.sort();
+            start.dedup();
+            for s in &start {
+                cases += 1;
+                let idle = s.seat.iter().flatten().count() < rooms;
+                let out = s.seat.contains(&None);
+                let moves = next(s);
+                bad[1] += usize::from(moves.iter().any(|m| m.1 && m.2 && m.0.seat.iter().flatten().count() == s.seat.iter().flatten().count()));
+                bad[2] += usize::from(moves.iter().any(|m| m.1 && m.2 && m.0.seat.iter().flatten().count() > s.seat.iter().flatten().count()));
+                bad[4] += usize::from(out && idle && !moves.iter().any(|m| m.1));
+                bad[5] += usize::from(out && !idle && !moves.iter().any(|m| m.1));
+            }
+            // every move by which somebody is put out leads to a state from which it may be done to the one that did it
+            let went = goes_round(start.clone(), alike, next);
+            bad[0] += went[1];
+            let pushes: usize = start.iter().map(|s| next(s).iter().filter(|m| m.1 && m.2 && m.0.seat.iter().flatten().count() == s.seat.iter().flatten().count()).count()).sum();
+            bad[3] += pushes - went[1];
+        }
+    }
+    // to put out, and to harm so as to get it out
+    let (mut unlike, mut may) = ([0u32; 2], [0u32; 2]);
+    for (k, force) in [Force::Hold, Force::Harm].into_iter().enumerate() {
+        for (stake, is) in [0u8, 2, 3].into_iter().flat_map(|s| [Is::Surely, Is::DoubtByWrong, Is::Doubt, Is::SurelyNot].map(|i| (s, i))) {
+            for (worse, (milder, clear)) in [Worse::No, Worse::Perhaps, Worse::Surely].into_iter().flat_map(|w| [(false, false), (false, true), (true, false), (true, true)].map(|m| (w, m))) {
+                let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake, may_die: false, dies: true, worse, told_to_go: true, barred: false, milder, clear, force };
+                let (broke, found_open) = (one_rule(&f), one_rule(&Facts { doing: Doing::WithoutLeave, ..f }));
+                cases += 1;
+                unlike[k] += u32::from(broke != found_open);
+                may[k] += u32::from(broke);
+            }
+        }
+    }
+    counts(format!("{found:?} {unlike:?} {may:?}"), "[[0, 0, 0, 0, 14, 3], [24, 15, 25, 0, 0, 0], [0, 0, 25, 0, 0, 3]] [0, 6] [6, 6]")?;
+    Ok(cases)
+}
