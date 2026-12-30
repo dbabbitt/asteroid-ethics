@@ -357,6 +357,7 @@ results proved in Lean, written a second time and tested over small cases
   without its consent                              #493        holds in all 256 cases
   asked of each conduct                            #494        holds in all 4096 cases
   against whom                                     #495        holds in all 4110 cases
+  when an act has begun                            #496        holds in all 4096 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

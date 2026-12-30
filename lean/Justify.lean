@@ -26992,3 +26992,34 @@ theorem nobody_asks (asks : Nat → Prop) (first : ∀ n, asks n → ∃ m, m < 
   | _ n ih => exact fun a => let ⟨m, l, b⟩ := first n a; ih m l b
 
 end AE.AgainstWhom
+
+/-! ## When an act has begun (#496)
+
+By #495 an act goes only against what was begun before it. Somebody that set out at dawn began before you sat down on its path. May it tread on you? So it has to be said what begins: the use of this place, and not the walk. -/
+
+namespace AE.WhenBegun
+
+/-- **Counted use by use, whoever was first on a thing is in the right, and nobody else.** A use goes against another if it is of the same thing and began later. Nothing is said of owners, and nothing of who is first: only that what goes against a right use is wrong. -/
+theorem first_only {A X : Type} (thing : A → X) (time : A → Nat) (wrong : A → Prop) (h : ∀ a, wrong a ↔ ∃ b, (thing b = thing a ∧ time b < time a) ∧ ¬ wrong b) (a : A) :
+    wrong a ↔ ∃ b, thing b = thing a ∧ time b < time a := by
+  refine ⟨fun w => let ⟨b, g, _⟩ := (h a).1 w; ⟨b, g⟩, fun ⟨b, s, l⟩ => (h a).2 (Classical.byContradiction fun none => ?_)⟩
+  have w : wrong b := Classical.byContradiction fun n => none ⟨b, ⟨s, l⟩, n⟩
+  have ⟨c, ⟨s', l'⟩, n⟩ := (h b).1 w
+  exact none ⟨c, ⟨s'.trans s, Nat.lt_trans l' l⟩, n⟩
+
+/-- **Two that begin at the same moment** fare alike: both are in the right, or neither. -/
+theorem tie {A X : Type} (thing : A → X) (time : A → Nat) (wrong : A → Prop) (h : ∀ a, wrong a ↔ ∃ b, (thing b = thing a ∧ time b < time a) ∧ ¬ wrong b) (a b : A) (same : thing a = thing b) (at_once : time a = time b) :
+    wrong a ↔ wrong b := by
+  rw [h a, h b, same, at_once]
+
+/-- **Counted by the whole of what somebody does, two may each be late**: I was first at this, and you at that. Counted use by use each is wrong just where it came second. -/
+theorem crossing (time : Bool → Bool → Nat) (here : time true true < time false true) (there : time false false < time true false) (wrong : Bool × Bool → Prop)
+    (h : ∀ a : Bool × Bool, wrong a ↔ ∃ b : Bool × Bool, (b.2 = a.2 ∧ time b.1 b.2 < time a.1 a.2) ∧ ¬ wrong b) :
+    (∀ c d : Bool, c ≠ d → ∃ x, time d x < time c x) ∧ ¬ wrong (true, true) ∧ wrong (false, true) ∧ ¬ wrong (false, false) ∧ wrong (true, false) := by
+  have f := first_only (fun a : Bool × Bool => a.2) (fun a => time a.1 a.2) wrong h
+  refine ⟨fun c d n => ?_, fun w => ?_, (f _).2 ⟨(true, true), rfl, here⟩, fun w => ?_, (f _).2 ⟨(false, false), rfl, there⟩⟩
+  · cases c <;> cases d <;> first | exact absurd rfl n | exact ⟨true, here⟩ | exact ⟨false, there⟩
+  · obtain ⟨⟨r, x⟩, s, l⟩ := (f _).1 w; cases s; dsimp only at l; cases r <;> omega
+  · obtain ⟨⟨r, x⟩, s, l⟩ := (f _).1 w; cases s; dsimp only at l; cases r <;> omega
+
+end AE.WhenBegun

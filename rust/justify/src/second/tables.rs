@@ -12140,3 +12140,33 @@ pub(super) fn against_whom() -> Check {
     counts(format!("{wrongly:?}"), "[[1, 2, 3, 4, 5, 6, 14], [3, 4, 5, 6, 14], [6, 13, 14], [8, 13, 14], [13, 14]]")?;
     Ok(cases)
 }
+
+/// When an act has begun (#496). Three robots and two things; each comes to each of them never, or at one of three moments: 4096 cases. A use goes against another if it is of the same thing and began later, and it is wrong if it goes against one that isn't.
+/// Counted: cases with one verdict on all uses; cases in which that verdict clears just those that were first at their thing; the same asked of whole conducts, one going against another if it came later anywhere: no verdict fits, one, more.
+/// Then if a conduct counts from when it set out: cases in which somebody is cleared at a thing where another was before it. Last, cases in which two were first at one thing.
+pub(super) fn when_begun() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 7];
+    for k in 0..4096u32 {
+        cases += 1;
+        // 0: never
+        let time = |r: u32, x: u32| k >> (2 * (2 * r + x)) & 3;
+        let after = |r: u32, q: u32, x: u32| time(q, x) > 0 && time(r, x) > time(q, x);
+        let uses: Vec<(u32, u32)> = (0..3).flat_map(|r| (0..2).map(move |x| (r, x))).filter(|&(r, x)| time(r, x) > 0).collect();
+        // verdicts on the uses, as sets of the wrong ones
+        let fits: Vec<u32> = (0..1u32 << uses.len())
+            .filter(|w| uses.iter().enumerate().all(|(a, &(r, x))| (w >> a & 1 == 1) == uses.iter().enumerate().any(|(b, &(q, y))| x == y && after(r, q, x) && w >> b & 1 == 0)))
+            .collect();
+        let first = |r: u32, x: u32| (0..3).all(|q| !after(r, q, x));
+        found[0] += u32::from(fits.len() == 1);
+        found[1] += u32::from(fits.iter().all(|w| uses.iter().enumerate().all(|(a, &(r, x))| (w >> a & 1 == 0) == first(r, x))));
+        let whole = (0..8u32).filter(|w| (0..3).all(|r| (w >> r & 1 == 1) == (0..3).any(|q| (0..2).any(|x| after(r, q, x)) && w >> q & 1 == 0))).count();
+        found[2 + whole.min(2)] += 1;
+        let set_out = |r: u32| (0..2).map(|x| time(r, x)).filter(|&t| t > 0).min();
+        let on_its_way = (0..3).any(|r| (0..3).any(|q| (0..2).any(|x| after(r, q, x)) && set_out(r) < set_out(q)));
+        found[5] += u32::from(on_its_way);
+        found[6] += u32::from((0..2).any(|x| (0..3).any(|r| (0..r).any(|q| time(r, x) > 0 && time(r, x) == time(q, x) && first(r, x)))));
+    }
+    counts(format!("{found:?}"), "[4096, 4096, 0, 3658, 438, 498, 2247]")?;
+    Ok(cases)
+}

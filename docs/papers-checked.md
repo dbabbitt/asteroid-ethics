@@ -238,3 +238,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #490 | #491 | the papers cite none of what is new |
 | #491 | #494 | the papers cite none of the two theorems |
 | #493 | #495 | the short paper gives it as mended |
+| #495 | #496 | the short paper says it of each use since |
