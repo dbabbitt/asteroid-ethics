@@ -483,6 +483,23 @@ fn rust_and_lean_agree_on_the_premises() {
     assert_eq!(rust.lines().count(), lean.lines().count());
 }
 
+/// lean/Small.lean stands by itself: it imports nothing, leaves nothing unproved, and prints the axioms of each theorem that its head names (reproduce.sh runs it).
+#[test]
+fn the_small_file_stands_by_itself() {
+    let small = read("lean/Small.lean");
+    for word in ["sorry", "native_decide", "\nimport ", "\naxiom ", "set_option"] {
+        assert!(!small.contains(word), "lean/Small.lean has `{}`", word.trim());
+    }
+    let (head, body) = small.split_once("namespace Small").unwrap();
+    let mut named = 0;
+    for name in head.lines().filter(|l| l.starts_with("| ")).flat_map(|l| l.split('`').skip(1).step_by(2)).filter(|n| n.contains('_') || *n == "title") {
+        named += 1;
+        assert!(body.contains(&format!("theorem {name} ")), "lean/Small.lean names `{name}` at its head and doesn't prove it");
+        assert!(name == "hears_everyone" || body.contains(&format!("#print axioms Small.{name}\n")), "lean/Small.lean doesn't print the axioms of `{name}`");
+    }
+    assert!(named >= 10, "{named}");
+}
+
 /// docs/a-priori.md sorts every reading of premises.md §1 by who has to grant it: each stands in exactly one of its tables.
 #[test]
 fn a_priori_page_lists_every_reading_once() {

@@ -328,6 +328,7 @@ cargo build --release
 cargo test --release                      # every report against its golden file (about a minute)
 
 cd ../lean
+lean Small.lean                           # the small model by itself (about a second): prints axioms only
 lean Justify.lean                         # no output means every proof checks (about 15 s)
 ./axioms.sh                               # the axioms each theorem rests on
 ```
@@ -393,6 +394,7 @@ tool is `ae`.
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
 | [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
+| [`lean/Small.lean`](lean/Small.lean) | **the small model's proofs by themselves,** some 460 lines: the body, goods, a rule for each premise that does without it, and force. Start here if you read Lean |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](rust/README.md) | the exhaustive checks (`rust/justify/`), the engine and the sampler (`rust/engine/`), and the command that runs them |
 

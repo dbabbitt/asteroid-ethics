@@ -30,6 +30,10 @@ cat "$out/VERSION"
 echo "== Lean: every theorem, and the axioms each depends on"
 # no pipe around a step that can fail: sh's set -e doesn't see a failure inside a pipeline
 (cd lean && lean Justify.lean)
+# the small model by itself: it prints the axioms of its theorems, and nothing but Lean's three may be among them
+(cd lean && lean Small.lean) > "$out/lean-small.txt"
+if grep -vE "^'Small\.[a-z_]+' (does not depend on any axioms|depends on axioms: \[((propext|Classical\.choice|Quot\.sound)(, )?)+\])$" "$out/lean-small.txt" >&2; then echo "lean/Small.lean says something else than its axioms" >&2; exit 1; fi
+echo "lean/Small.lean: $(wc -l < "$out/lean-small.txt") theorems by themselves"
 (cd lean && sh axioms.sh) > "$out/lean-axioms.txt"
 tail -6 "$out/lean-axioms.txt"
 # Lean's executable model's verdicts, which the Rust test rust_and_lean_agree_on_the_test compares with Rust's
