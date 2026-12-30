@@ -11674,3 +11674,24 @@ pub(super) fn threatened_into_it() -> Check {
     counts(format!("{found:?}"), "[[18, 0], [18, 27], [12, 9], [0, 0]]")?;
     Ok(cases)
 }
+
+/// Lent till a day (#479). A lender said "till the third day", "until I need it", or nothing of when. It asks for the thing on the first day, the second or the third. Does it get it back?
+/// Whenever it asks (#82 as worded); as far as its word let the other see; or once the other is done, which isn't before the fourth.
+/// Counted for each: the cases in which the borrower loses what it had been given, by an act of the lender's (R5, #474); and those in which the lender is kept from what it hadn't given (R24, #365).
+pub(super) fn lent_till_a_day() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Said { TillTheThird, UntilINeedIt, Nothing }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 3];
+    for (said, asks) in [Said::TillTheThird, Said::UntilINeedIt, Said::Nothing].into_iter().flat_map(|s| (1..4u32).map(move |d| (s, d))) {
+        let given = said == Said::TillTheThird && asks < 3;
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let back = match rule { 0 => true, 1 => !given, _ => false };
+            bad[0] += u32::from(back && given);
+            bad[1] += u32::from(!back && !given);
+        }
+    }
+    counts(format!("{found:?}"), "[[2, 0], [0, 0], [0, 7]]")?;
+    Ok(cases)
+}

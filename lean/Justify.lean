@@ -26456,3 +26456,11 @@ theorem then_the_hand (loss author hand : Nat) : min loss author + min (loss - m
   constructor <;> omega
 
 end AE.ThreatenedInto
+
+namespace AE.LentTill
+
+/-- **As far as it was given.** If a lender may have a thing back on a day exactly if it hasn't given the use of it for that day, and it gave it till a day, then it may from that day on, and not before. -/
+theorem from_that_day {given back : Nat → Prop} {till : Nat} (told : ∀ d, back d ↔ ¬ given d) (gave : ∀ d, given d ↔ d < till) (d : Nat) : back d ↔ till ≤ d := by
+  rw [told, gave]; omega
+
+end AE.LentTill
