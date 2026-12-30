@@ -615,6 +615,9 @@ theorem AE.Blind.blind_secures : ∀ {R J : Type} (L : AE.Blind.Law R J), AE.Bli
 theorem AE.Blind.never_starts : ∀ {R J : Type} (body : R → J) (x y : R), y ≠ x → ∃ (ω : Nat → J → Option R), ∃ (arg : Nat → R → Prop), ω 0 (body x) = some x ∧ (∀ (t : Nat), arg t x → ω t (body x) = some x ∧ 0 < t) ∧ (∀ (t : Nat), AE.Blind.arguingOnly (ω t) (arg t) (body x) y) ∧ (∀ (t : Nat), ω (t + 1) (body x) = some y) ∧ ∀ (arg' : Nat → R → Prop), (∀ (t : Nat), arg' t x → ω t (body x) = some x ∧ 0 < t) → ∀ (t : Nat), ¬arg' t x
 theorem AE.BornInside.owes_nothing : ∀ {R : Type} (part bears : R → Prop), (∀ (x : R), bears x → part x) → ∀ (newborn : R), ¬part newborn → ¬bears newborn
 theorem AE.BornInside.stay_or_go : ∀ (stay go forbidden_stay forbidden_go : Prop), ¬((stay → forbidden_stay) ∧ (go → forbidden_go)) → stay ∧ ¬forbidden_stay ∨ go ∧ ¬forbidden_go
+theorem AE.BothWays.nothing_against : ∀ (may : Nat → Nat → Prop), (∀ (a h b k : Nat), b ≤ a → h ≤ k → may a h → may b k) → (∀ (a h : Nat), ¬may a h → may h a) → ∀ (h : Nat), may 0 h
+theorem AE.BothWays.ties_need_more : ∀ (may : Nat → Nat → Prop), (∀ (a h : Nat), ¬may a h → may h a) → (∀ (a h : Nat), may a h → ¬may h a) → ∀ (a : Nat), False
+theorem AE.BothWays.weighing_passes : ∃ (may : Nat → Nat → Prop), (∀ (a h b k : Nat), b ≤ a → h ≤ k → may a h → may b k) ∧ (∀ (a h : Nat), ¬may a h → may h a) ∧ ∀ (a h : Nat), a ≠ h → may a h → ¬may h a
 theorem AE.Bound.in_time : ∀ {C : Type} (over off : C → Nat) (c : C), (∀ (t : Nat), t < off c → t < over c) ↔ off c ≤ over c
 theorem AE.Bound.nobody_looks : ∀ {W : Type} (could on : W → Prop) (P : Prop), AE.Proof.Standard could on (fun (x : W) => False) P → P → AE.Proof.Sure could on
 theorem AE.Burdens.consent_enf : AE.Burdens.Enf AE.Burdens.consent

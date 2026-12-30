@@ -26526,3 +26526,27 @@ theorem a_guess_may_be_right : ∃ says right : Bool → Prop, (∀ w, says w) �
   ⟨fun _ => True, fun w => w = true, fun _ => trivial, rfl, fun e => Bool.noConfusion e⟩
 
 end AE.FoundRight
+
+/-! ## The same rule for doing and for stopping (#486)
+
+What tells *for* an act is what tells against stopping it. `may a h`: something may be done that has `a` against it, and against the stopping of which there is `h`. To stop it is something done as well, with the two the other way round. -/
+
+namespace AE.BothWays
+
+/-- **Whatever has no more against it than its stopping has is permitted**, if more against an act never helps it, more against stopping it never hurts it, and what is forbidden may be stopped. -/
+theorem no_more_against (may : Nat → Nat → Prop) (steady : ∀ a h b k, b ≤ a → h ≤ k → may a h → may b k) (stopped : ∀ a h, ¬ may a h → may h a) (a h : Nat) (le : a ≤ h) : may a h :=
+  Classical.byContradiction fun n => n (steady h a a h le le (stopped a h n))
+
+/-- **So nothing is forbidden that nothing tells against.** -/
+theorem nothing_against (may : Nat → Nat → Prop) (steady : ∀ a h b k, b ≤ a → h ≤ k → may a h → may b k) (stopped : ∀ a h, ¬ may a h → may h a) (h : Nat) : may 0 h :=
+  no_more_against may steady stopped 0 h (Nat.zero_le h)
+
+/-- **Where as much tells against the one as against the other, no such rule settles it**: something else has to say who may go on. -/
+theorem ties_need_more (may : Nat → Nat → Prop) (stopped : ∀ a h, ¬ may a h → may h a) (one : ∀ a h, may a h → ¬ may h a) (a : Nat) : False :=
+  Classical.byCases (fun m : may a a => one a a m m) fun n => n (stopped a a n)
+
+/-- **To weigh the two passes**, so need isn't shut out by this. -/
+theorem weighing_passes : ∃ may : Nat → Nat → Prop, (∀ a h b k, b ≤ a → h ≤ k → may a h → may b k) ∧ (∀ a h, ¬ may a h → may h a) ∧ ∀ a h, a ≠ h → may a h → ¬ may h a :=
+  ⟨fun a h => a ≤ h, fun _ _ _ _ x y m => Nat.le_trans x (Nat.le_trans m y), fun _ _ n => Nat.le_of_lt (Nat.lt_of_not_le n), fun _ _ d m k => d (Nat.le_antisymm m k)⟩
+
+end AE.BothWays

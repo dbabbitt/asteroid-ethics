@@ -11825,3 +11825,31 @@ pub(super) fn found_right() -> Check {
     counts(format!("{found:?}"), "[9, 4]")?;
     Ok(cases)
 }
+
+/// May something tell for an act (#486)? An act and the stopping of it are each something done, and a rule judges both by the same: how much tells against it, and how much against stopping it (0, 1 or 2). All 512 such rules.
+/// Counted: those by which more against an act never helps it and more against stopping it never hurts it; the cases in which they forbid something though nothing tells against it;
+/// those by which whatever is forbidden may be stopped; the cases in which these permit what has no more against it than its stopping has (six for each); those by which nothing permitted may be stopped; and those by which that holds but for ties.
+pub(super) fn both_ways() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 6];
+    let all = || (0..3u32).flat_map(|a| (0..3u32).map(move |h| (a, h)));
+    for rule in 0..512u32 {
+        cases += 1;
+        let may = |a: u32, h: u32| rule >> (3 * a + h) & 1 == 1;
+        let steady = all().all(|(a, h)| !may(a, h) || all().all(|(b, k)| b > a || k < h || may(b, k)));
+        if !steady {
+            continue;
+        }
+        found[0] += 1;
+        found[1] += (0..3).filter(|&h| !may(0, h)).count() as u32;
+        if !all().all(|(a, h)| may(a, h) || may(h, a)) {
+            continue;
+        }
+        found[2] += 1;
+        found[3] += all().filter(|&(a, h)| a <= h && may(a, h)).count() as u32;
+        found[4] += u32::from(all().all(|(a, h)| !(may(a, h) && may(h, a))));
+        found[5] += u32::from(all().all(|(a, h)| a == h || !(may(a, h) && may(h, a))));
+    }
+    counts(format!("{found:?}"), "[20, 15, 5, 30, 0, 1]")?;
+    Ok(cases)
+}
