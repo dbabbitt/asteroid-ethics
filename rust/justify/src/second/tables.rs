@@ -11853,3 +11853,24 @@ pub(super) fn both_ways() -> Check {
     counts(format!("{found:?}"), "[20, 15, 5, 30, 0, 1]")?;
     Ok(cases)
 }
+
+/// Does whoever has found a rule right grant that a verdict doesn't turn on who argues (#487)? A rule says whether others may take what somebody uses, by whether its user argues and whether anybody else speaks for it. All 16 rules.
+/// Counted: those that let nobody take from a user that argues; of these, those by which a leave to take holds when its user answers (#276). And which are left if it is the same whoever speaks up (#192): title (0), and the one that opens only what nobody at all speaks for (1).
+pub(super) fn found_and_silent() -> Check {
+    let mut cases = 0u64;
+    let (mut found, mut same) = ([0u32; 2], Vec::new());
+    for rule in 0..16u32 {
+        cases += 1;
+        let open = |argues: usize, spoken_for: usize| rule >> (2 * argues + spoken_for) & 1 == 1;
+        if open(1, 0) || open(1, 1) {
+            continue;
+        }
+        found[0] += 1;
+        if open(0, 1) == open(1, 0) {
+            same.push(rule);
+        }
+        found[1] += u32::from((0..2).all(|s| !open(0, s) || open(1, s)));
+    }
+    counts(format!("{found:?} {same:?}"), "[4, 1] [0, 1]")?;
+    Ok(cases)
+}

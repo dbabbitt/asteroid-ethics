@@ -26550,3 +26550,23 @@ theorem weighing_passes : ∃ may : Nat → Nat → Prop, (∀ a h b k, b ≤ a 
   ⟨fun a h => a ≤ h, fun _ _ _ _ x y m => Nat.le_trans x (Nat.le_trans m y), fun _ _ n => Nat.le_of_lt (Nat.lt_of_not_le n), fun _ _ d m k => d (Nat.le_antisymm m k)⟩
 
 end AE.BothWays
+
+/-! ## Found, and the silent one (#487)
+
+`may argues spoken`: others may take what somebody uses, by whether it argues and whether anybody else speaks for it. -/
+
+namespace AE.FoundAndSilent
+
+/-- **By the rival every complaint comes too late to be one**: whoever puts it finds its thing its own while it does. So the rival can be heard out by everyone, and still open a thing whose user is silent. -/
+theorem heard_out_and_open : ∃ may : Bool → Bool → Prop, (∀ s, ¬ may true s) ∧ may false false ∧ may false true :=
+  ⟨fun a _ => a = false, fun _ e => Bool.noConfusion e, rfl, rfl⟩
+
+/-- **If it is the same whoever speaks up, only what nobody at all speaks for is left open.** -/
+theorem only_unspoken (may : Bool → Bool → Prop) (argued : ∀ s, ¬ may true s) (whoever : may false true ↔ may true false) (a s : Bool) (m : may a s) : a = false ∧ s = false := by
+  cases a
+  · cases s
+    · exact ⟨rfl, rfl⟩
+    · exact (argued false (whoever.1 m)).elim
+  · exact (argued s m).elim
+
+end AE.FoundAndSilent
