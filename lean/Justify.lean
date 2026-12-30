@@ -26496,3 +26496,11 @@ theorem neither_alone {R : Type _} (may : R → Prop) (a b : R) (alike : may a �
   ⟨fun h => opposed ⟨h, alike.1 h⟩, fun h => opposed ⟨alike.2 h, h⟩⟩
 
 end AE.TwoInOneBody
+
+namespace AE.WorthMore
+
+/-- **Used up to the debt, a thing that is worth more pays it in full, and the rest is the debtor's still.** -/
+theorem pays_and_leaves_the_rest (owed worth : Nat) (more : owed ≤ worth) : min owed worth = owed ∧ min owed worth + (worth - owed) = worth :=
+  ⟨Nat.min_eq_left more, by rw [Nat.min_eq_left more]; exact Nat.add_sub_cancel' more⟩
+
+end AE.WorthMore

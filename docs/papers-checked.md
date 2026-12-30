@@ -24,6 +24,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #125 | #134 | kept up |
 | #126 | #312 | kept up |
 | #127 | #387 | not named there |
+| #129 | #484 | not named there |
 | #133 | #370 | kept up |
 | #136 | #382 | *corrected:* which claim goes first |
 | #148 | #377 | *corrected:* who killed in defence |

@@ -11783,3 +11783,25 @@ pub(super) fn two_in_one_body() -> Check {
     counts(format!("{found:?}"), "[[2, 0], [0, 2], [2, 4], [0, 0]]")?;
     Ok(cases)
 }
+
+/// Worth more than the debt (#484). A debtor owes one to three rounds of use and has one thing, good for one to four, that it doesn't need so as to live or be heard. It serves round by round, or is used up in one go. What may the creditor do with it?
+/// Take it for good; leave it, if it is worth more than the debt; use it up to the debt and give it back, where it serves round by round; or the same, and what is used up in one go the debtor may not use up before it has paid.
+/// Counted for each: the cases in which the debtor loses more than it owes (R7″), and in which the creditor has nothing while the debtor goes on using what answers for the debt (#136).
+pub(super) fn worth_more_than_the_debt() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 4];
+    for (owed, worth) in (1..4u32).flat_map(|o| (1..5u32).map(move |w| (o, w))) {
+        for in_parts in [true, false] {
+            for (rule, bad) in found.iter_mut().enumerate() {
+                cases += 1;
+                let whole = worth <= owed;
+                let takes = match rule { 0 => worth, 1 => if whole { worth } else { 0 }, _ => if whole { worth } else if in_parts { owed } else { 0 } };
+                let debtor_waits = rule == 3;
+                bad[0] += u32::from(takes > owed);
+                bad[1] += u32::from(takes == 0 && !debtor_waits);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[12, 0], [0, 12], [0, 6], [0, 0]]")?;
+    Ok(cases)
+}
