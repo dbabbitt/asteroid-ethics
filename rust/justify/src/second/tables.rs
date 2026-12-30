@@ -11573,3 +11573,31 @@ pub(super) fn sure_seat() -> Check {
     counts(format!("{found:?}"), "[[3, 0, 0], [0, 0, 0], [0, 1, 1], [0, 0, 2]]")?;
     Ok(cases)
 }
+
+/// Back in time (#475). A room stands idle, and one that wants to come in can surely be gone by the first day, the second, the third, the fourth, or never. When may its owner need it? What can be seen leaves some days open: it has long been gone, can't be reached, or was asked and is silent (any day, or never); it can't be there before the third, or said that it won't need it before then (the third, the fourth, never); or it is dead and left it to nobody (never).
+/// May the one come in? If it is gone by the first day that is left open; the same, but one that has long been gone never comes; the same, but one that is silent has let it be; or only where the owner is dead.
+/// Counted for each: the cases in which the owner may come and find it there, on some day that is left open (R27); and those in which it is kept out though it would be gone on each of them (P2).
+pub(super) fn back_in_time() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Sign { LongGone, OutOfReach, Silent, FarAway, SaidSo, Dead }
+    const NEVER: u8 = 5;
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 4];
+    for (sign, gone_by) in [Sign::LongGone, Sign::OutOfReach, Sign::Silent, Sign::FarAway, Sign::SaidSo, Sign::Dead].into_iter().flat_map(|s| (1..NEVER + 1).map(move |g| (s, g))) {
+        let first = match sign { Sign::Dead => NEVER, Sign::FarAway | Sign::SaidSo => 3, _ => 1 };
+        let meets = (first..NEVER + 1).any(|day| gone_by > day);
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let may = match rule {
+                0 => gone_by <= first,
+                1 => gone_by <= first || sign == Sign::LongGone,
+                2 => gone_by <= first || sign == Sign::Silent,
+                _ => sign == Sign::Dead,
+            };
+            bad[0] += u32::from(may && meets);
+            bad[1] += u32::from(!may && !meets);
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 0], [4, 0], [4, 0], [0, 9]]")?;
+    Ok(cases)
+}

@@ -261,6 +261,8 @@ holder lasting title. That is an exception made by a premise, not something the 
 
 **What one that is willing can do (#472).** One adrift is kept out of an idle room since it couldn't go again when its owner comes. If somebody has given it a seat to go to, and not only its word (`word_is_no_seat`, #474), it can, and may come in, whether the owner likes it or not. It takes one seat for each (`seat_for_each`). So nobody needs to be made to keep a room open for the idle rooms to be of use, and the price falls on those to whom nobody at all gives a seat.
 
+**"Its owner surely won't need it."** That is told by days (#475): one may come in if it will surely be gone by the first day on which the owner may be back (`gone_by_the_first`). Years of absence don't make that sure, nor does silence when asked. So one that needs a roof till a ship comes finds many rooms open, and one with no way out at all hardly any.
+
 **What the accepted price comes to.** One adrift may use an empty room only if its owner surely won't need it, and once inside isn't put out to die (#341, #469). It may not be pumped out either. But the owner may stop what it supplies, so where the air or the bread is the owner's to give, it dies there (#349). With too few berths, whoever has the ship chooses among equal claims (#347), since "you passed me over" could be said whoever was chosen (`passed_over`, #405). And one may die beside open land that it can't get to (#338). Whoever wants an owner to keep a supply running has to name a duty that the model doesn't have (#155), as for bread (#237).
 
 **What remains open under R18′.**

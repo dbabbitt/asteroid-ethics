@@ -26424,3 +26424,11 @@ theorem word_is_no_seat {E : Type} {ends of_giver : E → Prop} {sure : Prop} (t
   ⟨fun ⟨e, g, d⟩ s => told.1 s e g d, fun h => told.2 fun e g d => h e d g⟩
 
 end AE.SureSeat
+
+namespace AE.BackInTime
+
+/-- **Gone by the first day that is left open.** One that will be gone by a day is in nobody's way, on whichever of the days left open the owner comes, exactly if it is gone by the first of them. -/
+theorem gone_by_the_first {left_open : Nat → Prop} {first gone_by : Nat} (among : left_open first) (least : ∀ d, left_open d → first ≤ d) : (∀ d, left_open d → gone_by ≤ d) ↔ gone_by ≤ first :=
+  ⟨fun h => h first among, fun h d o => Nat.le_trans h (least d o)⟩
+
+end AE.BackInTime
