@@ -11330,3 +11330,32 @@ pub(super) fn in_the_doorway() -> Check {
     counts(format!("{both_sides:?} {held:?} {want_counts} {found:?}"), "[4, 0, 8, 0] [2, 0, 0, 0] 0 [[4, 0, 0], [0, 8, 0], [2, 4, 6], [0, 4, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// One fire (#467). A wrongdoer has one home to give, and two have lost theirs by it: by one fire, or the one's before the other's. One of them lives in it by now: it got there first by itself, the wrongdoer handed it over, or told it alone. The other comes, and would die without.
+/// Who has it? Whoever got there, always; the older claim, and else whoever got there; the same, but not if the wrongdoer had favoured it; the older claim, and else a lot; the older claim, and else nobody.
+/// Counted for each: the cases in which an older claim goes without for a later act of the wrongdoer or of another (P4, #463); in which somebody that did nothing is put out for one that has no older claim and loses just the same (P1, P2), a lot counted as both its outcomes; and in which nobody has the home.
+pub(super) fn one_fire() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Older { Neither, Inside, Outside }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 5];
+    for (older, favoured) in [Older::Neither, Older::Inside, Older::Outside].into_iter().flat_map(|o| [(o, false), (o, true)]) {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            // whether the one inside may stay in the end, in each way it may come out; none if nobody has it
+            let ends: Vec<bool> = match (rule, older) {
+                (0, _) | (_, Older::Inside) => vec![true],
+                (_, Older::Outside) => vec![false],
+                (1, _) => vec![true],
+                (2, _) => vec![!favoured],
+                (3, _) => vec![true, false],
+                _ => vec![],
+            };
+            bad[0] += u32::from(older == Older::Outside && ends.contains(&true));
+            bad[1] += u32::from(older != Older::Outside && ends.contains(&false));
+            bad[2] += u32::from(ends.is_empty());
+        }
+    }
+    counts(format!("{found:?}"), "[[2, 0, 0], [0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 0, 2]]")?;
+    Ok(cases)
+}

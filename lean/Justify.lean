@@ -26343,3 +26343,11 @@ theorem bars_iff (bars comes loses : Prop) (one : bars ↔ ¬ comes) (nothing_lo
   · exact ⟨fun b => absurd (nothing_lost h) (one.1 b), fun l => absurd l h⟩
 
 end AE.Doorway
+
+namespace AE.OneFire
+
+/-- **Among those that lose alike whoever is in stays.** If one may be put out only for somebody whose claim is older, and of two whose homes went in one fire neither has the older claim, then neither may put the other out, however it came in. -/
+theorem neither_puts_out {R : Type} (older puts_out : R → R → Prop) (only : ∀ a b, puts_out a b → older a b) {a b : R} (h : ¬ older a b) (g : ¬ older b a) : ¬ puts_out a b ∧ ¬ puts_out b a :=
+  ⟨fun p => h (only a b p), fun p => g (only b a p)⟩
+
+end AE.OneFire
