@@ -11961,3 +11961,42 @@ pub(super) fn can_be_met() -> Check {
     counts(format!("{found:?}"), "[[22302, 11802], [11802, 11802]]")?;
     Ok(cases)
 }
+
+/// What is asked of a rule can be met (#491). Four rules that a theorem calls the only one: whom an owner may put out (#164), whom one may kill that was or wasn't told to stand down (#160), the same in a hurry,
+/// and whose a thing is by what was done with it. Every case is asked: do the demands say one thing of it, nothing, or two things that can't both be? As they are; with the first demand left out; and with one more.
+pub(super) fn rules_met() -> Check {
+    type Demand = fn(&[bool]) -> Option<bool>;
+    let mut cases = 0u64;
+    let mut say = |bits: u32, real: fn(&[bool]) -> bool, asks: &[Demand], more: Demand| -> [[u32; 3]; 3] {
+        let mut told = [[0u32; 3]; 3];
+        for k in 0..1u32 << bits {
+            let c: Vec<bool> = (0..bits).map(|i| k >> i & 1 == 1).collect();
+            if !real(&c) {
+                continue;
+            }
+            cases += 1;
+            let mut all = asks.to_vec();
+            all.push(more);
+            for (n, set) in told.iter_mut().zip([asks, &asks[1..], &all[..]]) {
+                let (yes, no) = (set.iter().any(|d| d(&c) == Some(true)), set.iter().any(|d| d(&c) == Some(false)));
+                n[if yes && no { 2 } else if yes || no { 0 } else { 1 }] += 1;
+            }
+        }
+        told
+    };
+    // it was agreed to leave it there; it can live outside; it is a danger. One more: an owner may always put out
+    let aboard = say(3, |_| true, &[|c| (c[0] && !c[2]).then_some(false), |c| (!c[1] && !c[2]).then_some(false), |c| (!c[0] && c[1] && !c[2]).then_some(true), |c| c[2].then_some(true)], |_| Some(true));
+    // armed, asked to stand down, did so, less would do. One more: whoever is armed may be killed
+    let truce = say(4, |c| c[1] || !c[2], &[|c| (c[1] == c[2]).then_some(false), |c| (c[0] && c[1] && !c[2] && !c[3]).then_some(true), |c| (!c[0] || c[3]).then_some(false)], |c| c[0].then_some(true));
+    // and there is no time to ask
+    let hurry = say(
+        5,
+        |c| c[1] || !c[2],
+        &[|c| ((c[1] || !c[4]) && c[1] == c[2]).then_some(false), |c| (c[0] && (c[1] || c[4]) && !c[2] && !c[3]).then_some(true), |c| (!c[0] || c[3]).then_some(false)],
+        |c| c[0].then_some(true),
+    );
+    // somebody had it; the act is by the one that had it (or by one of the two, if nobody had); the act is a use. Asked: does the one that acted have it after? One more: whoever used it last has it
+    let whose = say(3, |_| true, &[|c| (!c[0]).then_some(c[2]), |c| (c[0] && !c[1]).then_some(false), |c| (c[0] && c[1]).then_some(c[2])], |c| c[2].then_some(true));
+    counts(format!("{aboard:?} {truce:?} {hurry:?} {whose:?}"), "[[8, 0, 0], [7, 1, 0], [5, 0, 3]] [[12, 0, 0], [10, 2, 0], [7, 0, 5]] [[24, 0, 0], [21, 3, 0], [15, 0, 9]] [[8, 0, 0], [4, 4, 0], [7, 0, 1]]")?;
+    Ok(cases)
+}

@@ -26711,3 +26711,164 @@ theorem title_from_less [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop
     simp [eq_comm]
 
 end AE.CanBeMet
+
+/-! ## The other rules, asked the same (#491)
+
+#490 found two premises of one theorem that no rule for two robots could meet. This part asks the same of the rest. A program went through every notion of this file that states a rule or a set of demands:
+for each one that some theorem supposes, is it shown anywhere that something meets it? For most it was, as the theorems that say "this is the only rule" mostly come with one that says "and it is one". Here it is
+shown for the others: each time by the very rule that the theorem says is the only one, and together with whatever else the theorem supposes. None was found that can't be met. -/
+
+namespace AE.RulesMet
+
+/-- **Aboard**: the rule on putting out that #164 finds. -/
+theorem aboard : AE.Aboard.Fair fun leave livable danger => danger || (!leave && livable) := by
+  constructor <;> decide
+
+/-- **An order to stand down** (#160), all three demands at once. -/
+theorem truce : ∃ f : AE.Truce.Rule, AE.Truce.Avoidable f ∧ AE.Truce.Guards f ∧ AE.Truce.Least f :=
+  ⟨fun armed asked complies lesser => armed && asked && !complies && !lesser, by unfold AE.Truce.Avoidable; decide, by unfold AE.Truce.Guards; decide, by unfold AE.Truce.Least; decide⟩
+
+/-- **And in a hurry.** -/
+theorem hurry : ∃ f : AE.Hurry.Rule, AE.Hurry.Avoidable f ∧ AE.Hurry.Guards f ∧ AE.Hurry.Least f :=
+  ⟨fun armed asked complies lesser hurry => armed && !lesser && !complies && (asked || hurry), by unfold AE.Hurry.Avoidable; decide, by unfold AE.Hurry.Guards; decide, by unfold AE.Hurry.Least; decide⟩
+
+/-- **A threat and a bargain**: void is just what one may not say one will do. -/
+theorem threats {A : Type} (may : A → Prop) : AE.Threats.Fair may fun a => ¬ may a := ⟨fun _ p n => n p, fun _ n => n⟩
+
+/-- **To take a drone out**, whatever is known. -/
+theorem rescue {W : Type} (could breach : W → Prop) :
+    AE.Guarded.Rescue could breach (∃ w, could w ∧ breach w) ((∃ w, could w) ∧ ∀ w, could w → breach w) where
+  idle n := fun ⟨w, c, b⟩ => n w c b
+  bear := id
+  sure w c n g := n (g.2 w c)
+  ends s a := ⟨s, a⟩
+
+/-- **The mildest that works**, whatever works. -/
+theorem order (does : AE.Guarded.Means → Prop) : AE.Guarded.Order does fun a => does a ∧ ∀ b, AE.Guarded.rank b < AE.Guarded.rank a → ¬ does b where
+  works _ p := p.1
+  first _ b p l := p.2 b l
+  defended := by
+    rintro ⟨a, d⟩
+    by_cases h : does .hold
+    · exact ⟨.hold, h, fun b l => by cases b <;> simp [AE.Guarded.rank] at l⟩
+    · by_cases s : does .sender
+      · exact ⟨.sender, s, fun b l => by cases b <;> simp [AE.Guarded.rank] at l; exact h⟩
+      · cases a with
+        | hold => exact absurd d h
+        | sender => exact absurd d s
+        | harm => exact ⟨.harm, d, fun b l => by cases b <;> simp [AE.Guarded.rank] at l <;> assumption⟩
+
+/-- Whose a thing is, by what was done with it: the first that used it since it was last let go. -/
+def whose {R : Type} [DecidableEq R] : List (AE.Asked.Act R) → Option R
+  | [] => none
+  | .use r :: h => some ((whose h).getD r)
+  | .drop r :: h => if whose h = some r then none else whose h
+
+/-- **Let alone**: what whoever says "leave it alone" asks for can be had. -/
+theorem let_alone {R : Type} [DecidableEq R] : AE.Asked.LetAlone (whose (R := R)) where
+  start := rfl
+  opens h r e := by simp [whose, e]
+  idle h r e := by simp [whose, e]
+  alone h r a e n := by cases a <;> simp_all [whose, AE.Asked.Act.by_]; exact fun x => n x.symm
+  keeps h r e := by simp [whose, e]
+  lets h r e := by simp [whose, e]
+
+/-- **One answer to every ground**: what may be stopped is what isn't permitted, and what is permitted is what no ground tells against. -/
+theorem tribute {C : Type} (G : (C → Prop) → Prop) : AE.Tribute.Both G (fun c => ∀ k, G k → ¬ k c) fun c => ¬ ∀ k, G k → ¬ k c where
+  conduct := ⟨fun c _ n => Classical.byContradiction fun e => n fun k g t => e ⟨fun c _ => k c, ⟨k, g, rfl⟩, t⟩, fun _ ⟨k, g, e⟩ c _ t p => p k g (by rw [e] at t; exact t)⟩
+  body := ⟨fun c _ n => ⟨_, rfl, Classical.byContradiction n⟩, fun _ e c _ t n => n (by rw [e] at t; exact t)⟩
+
+/-- **One's word counts alone**, whoever else gave theirs. -/
+theorem word {R : Type} (l : Nat) : ∃ owe : (R → Prop) → R → Nat, AE.Word.Alone owe l := by
+  classical
+  exact ⟨fun S x => if S x then l else 0, fun x => by simp, fun x => by simp, fun S T x e => by simp [e]⟩
+
+/-- **Presumed**: held just where some way it could have been was meant. -/
+theorem presumed {E W : Type} (could : E → W → Prop) (meant : W → Prop) : AE.Fault.Presumed could meant fun e => ∃ w, could e w ∧ meant w :=
+  ⟨fun _ w c m => ⟨w, c, m⟩, fun _ h => h⟩
+
+/-- **Neglect**: the three things that `neglect_only` supposes. -/
+theorem neglect {R W : Type} (ground told able did : R → W → Prop) : ∃ answers : R → W → Prop, AE.Duty.ByActs ground answers ∧
+    (∀ x w, answers x w → AE.Duty.Wilful told able did x w) ∧ ∀ x w, ground x w → AE.Duty.Wilful told able did x w → answers x w :=
+  ⟨fun x w => ground x w ∧ AE.Duty.Wilful told able did x w, fun _ _ h => h.1, fun _ _ h => h.2, fun _ _ a b => ⟨a, b⟩⟩
+
+/-- **Blind to who argues, and what it proposes is secure**: whoever has a thing may use it, arguing or not. -/
+theorem blind {R J : Type} : ∃ L : AE.Blind.Law R J, AE.Blind.Blind L ∧ AE.Blind.ProposalsSecure L ∧ ∀ s arg j x, s j = some x → L s arg j x :=
+  ⟨fun s _ j y => s j = some y, fun _ _ _ _ _ => Iff.rfl, fun _ _ _ _ _ _ m _ h => Option.some.inj (h.symm.trans m), fun _ _ _ _ e => e⟩
+
+section endpoint
+open AE.Endpoint
+variable {R : Type}
+
+theorem law_look : ∀ (h : List (AE.Endpoint.Ev R)) y, law true h y ↔ law true (h.map look) y
+  | [], _ => Iff.rfl
+  | .use x l :: h, y => by simp [law, look, ← law_look h]
+  | .quit x :: h, y => by simp [law, look, ← law_look h]
+
+/-- **The end of an act** (#83, #84): title meets what `unseen_title` supposes, and tenure by the act what `per_act_unique` does. -/
+theorem end_of_act : (Base (law (R := R) true) ∧ ∀ h h' : List (AE.Endpoint.Ev R), h.map look = h'.map look → ∀ y, law true h y ↔ law true h' y) ∧
+    Base (law (R := R) false) ∧ ∀ (h : List (AE.Endpoint.Ev R)) x, law false h x → ∀ y, law false (.use x true :: h) y :=
+  ⟨⟨base_both true, fun h h' e y => by rw [law_look h, law_look h', e]⟩, base_both false, fun h x p y => Or.inl ⟨p, Or.inr ⟨rfl, rfl⟩⟩⟩
+
+/-- **Arguing makes no difference to title**, and that is what `open_claims_title` supposes besides. -/
+theorem open_claims : ∀ (h : List (Kind R)) x y, law true ((Kind.use x true true :: h).map Kind.ev) y ↔ law true ((Kind.use x false true :: h).map Kind.ev) y := by
+  intro h x y
+  simp [law, Kind.ev]
+
+end endpoint
+
+/-- **An heir** (R30, R31): the three things that `no_will_open` supposes. -/
+theorem estate {R : Type} [Inhabited R] : ∃ V : AE.Estate.Rule R, AE.Estate.Acts V ∧ AE.Estate.Alike V ∧ AE.Estate.Used V :=
+  ⟨fun _ _ _ => True, fun _ _ _ _ => Iff.rfl, fun _ _ _ _ _ => Iff.rfl, fun _ _ => ⟨default, trivial⟩⟩
+
+/-- **No difference by names, and never two at once**: possession. -/
+theorem room {K R : Type} : ∃ L : AE.Room.Rule K R, AE.Room.Impartial L ∧ ∀ h k y z, L h k y → L h k z → y = z := by
+  refine ⟨fun h k y => ∃ g, h.head? = some g ∧ g k = some y, fun σ inj h k y => ?_, fun h k y z ⟨g, e, a⟩ ⟨g', e', b⟩ => ?_⟩
+  · cases h with
+    | nil => simp [AE.Room.renameAll]
+    | cons g h =>
+      cases e : g k with
+      | none => simp [AE.Room.renameAll, e]
+      | some z => simp [AE.Room.renameAll, e]; exact ⟨fun h => inj h, fun h => h ▸ rfl⟩
+  · rw [e] at e'; cases e'; rw [a] at b; exact Option.some.inj b
+
+/-- **Whoever has found it** (#485): the three things that `any_method` supposes, where everybody is heard. -/
+theorem found {R O : Type} (answered : O → Prop) : ∃ says : (R → O → Prop) → Prop,
+    (∀ a b : R → O → Prop, (∀ r o, a r o ↔ b r o) → (says a ↔ says b)) ∧ ∀ has : R → O → Prop, says has ↔ ∀ r o, has r o → answered o :=
+  ⟨fun has => ∀ r o, has r o → answered o, fun _ _ e => ⟨fun h r o y => h r o ((e r o).2 y), fun h r o x => h r o ((e r o).1 x)⟩, fun _ => Iff.rfl⟩
+
+/-- **Two in want** (P1, P2, and two that rest): the three things that `title_or_need` supposes. Need meets them, so they don't choose title. -/
+theorem title_or_need {R : Type} (want : R → Bool) : ∃ takes : R → R → Prop, (∀ a b, want a = true → ¬ takes a b) ∧
+    (∀ a b c d, want a = want c → want b = want d → takes a b → takes c d) ∧ (∀ a b, takes a b → ¬ takes b a) ∧ ((∃ a, want a = true) → (∃ a, want a = false) → ∃ a b, takes a b) :=
+  ⟨fun a b => want a = false ∧ want b = true, fun _ _ w h => by simp [w] at h, fun _ _ _ _ e f h => ⟨e ▸ h.1, f ▸ h.2⟩, fun _ _ h k => by simp [h.1] at k, fun ⟨a, x⟩ ⟨b, y⟩ => ⟨b, a, y, x⟩⟩
+
+/-- **Whoever may be arguing** (#187): safe and no wider, both at once. -/
+theorem silent {W R : Type} (argues : W → R → Prop) (known : W → Prop) : AE.Silent.Safe argues known (AE.Silent.might argues known) ∧ AE.Silent.Tight argues known (AE.Silent.might argues known) :=
+  ⟨fun _ m => m, fun _ m => m⟩
+
+/-- **Who bears the doubt** (#156, R15): the one rule that is left. -/
+theorem standard {W : Type} (could g made : W → Prop) : AE.Proof.Standard could g made ((∀ w, could w → g w ∨ made w) ∧ ∃ w, could w ∧ g w) := by
+  refine (AE.Ground.standard_iff could g made _).2 ⟨fun w c n m p => (p.1 w c).elim n m, fun a => ⟨fun w c h => ⟨a, w, c, h⟩, fun p => p.2⟩⟩
+
+/-- **A ground that is neither given nor taken** (R15). -/
+theorem kept {W : Type} (could g : W → Prop) : AE.Ground.Kept could g (∃ w, could w ∧ g w) := ⟨fun w c h => ⟨w, c, h⟩, id⟩
+
+/-- **Said without grounds**: title meets the four. -/
+theorem plain {R : Type} [DecidableEq R] : AE.Counts.Plain fun (h : List (AE.Why.Ev R)) x => ∀ y, AE.Why.own h = some y → y = x where
+  start _ _ e := by simp [AE.Why.own] at e
+  use h x l y := by
+    cases e : AE.Why.own h with
+    | none => simp [AE.Why.own, e, eq_comm]
+    | some z => have := l z e; subst this; simp [AE.Why.own, e, eq_comm]
+  quit h x l y := by
+    cases e : AE.Why.own h with
+    | none => simp [AE.Why.own, e]
+    | some z => have := l z e; subst this; simp [AE.Why.own, e]
+  force h x n y := by
+    cases e : AE.Why.own h with
+    | none => exact absurd (fun z k => by rw [e] at k; cases k) n
+    | some z =>
+      have ne : z ≠ x := fun k => n fun w q => by rw [e] at q; cases q; exact k
+      simp [AE.Why.own, e, ne]
+
+end AE.RulesMet

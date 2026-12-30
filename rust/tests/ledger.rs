@@ -255,6 +255,17 @@ fn exemption_table_lists_every_result() {
     assert_eq!(listed, named, "the duration table and the results naming R7 differ");
 }
 
+/// A theorem whose premises can't all be met proves nothing (#490, #491). `lean/met.txt` lists, from Lean itself, every set of demands that some theorem supposes, with one that shows something to meet it.
+#[test]
+fn every_set_of_demands_can_be_met() {
+    let met = read("lean/met.txt");
+    let demands: Vec<&str> = met.lines().filter(|l| l.starts_with("demands ")).collect();
+    assert!(demands.len() > 20, "lean/met.txt lists {} sets of demands", demands.len());
+    for d in demands {
+        assert!(!d.ends_with(": -"), "nothing is shown to meet {d}");
+    }
+}
+
 /// A result names every premise its theorems assume. `lean/premise_map.txt` lists, from Lean itself, the
 /// theorems that take a premise as a hypothesis and which (`a|b`: either name will do); every result of
 /// docs/premises.md that cites one of them in its evidence column names those premises in its premise

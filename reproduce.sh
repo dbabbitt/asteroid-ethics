@@ -45,6 +45,11 @@ echo "lean/exec_table.txt is Lean's output ($(wc -l < lean/exec_table.txt) cells
 (cd lean && sh premise_map.sh) > "$out/lean-premise-map.txt"
 if ! cmp -s "$out/lean-premise-map.txt" lean/premise_map.txt; then echo "lean/premise_map.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/premise_map.txt is Lean's output ($(wc -l < lean/premise_map.txt) theorems)"
+# that each set of demands some theorem supposes is met by something, which the Rust test
+# every_set_of_demands_can_be_met reads
+(cd lean && sh met.sh) > "$out/lean-met.txt"
+if ! cmp -s "$out/lean-met.txt" lean/met.txt; then echo "lean/met.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/met.txt is Lean's output ($(grep -c '^demands' lean/met.txt) sets of demands)"
 # what the theorems cited in the short paper and the README say, with the definitions they use
 (cd lean && sh headlines.sh) > "$out/lean-headlines.txt"
 if ! cmp -s "$out/lean-headlines.txt" lean/headlines.txt; then echo "lean/headlines.txt is not Lean's output: a cited theorem, or a definition under it, says something else than before" >&2; exit 1; fi

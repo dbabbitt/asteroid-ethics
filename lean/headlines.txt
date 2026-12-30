@@ -71,6 +71,7 @@ case AE.Full.Ev.stop : {R P : Type} → R → R → Nat → AE.Full.Ev R P
 case AE.Full.Ev.use : {R P : Type} → R → P → AE.Full.Ev R P
 case AE.Full.Layer.mk : {R P : Type} → AE.Full.St R P → (P → List R → R → Nat) → (P → Option (List R × R)) → AE.Full.Layer R P
 case AE.Full.St.mk : {R P : Type} → (P → Bool) → (P → List R) → (P → Option R) → (P → Option (List R)) → (List R → R → Nat) → (R → R → Bool) → (R → Bool) → AE.Full.St R P
+case AE.Ground.Kept.mk : ∀ {W : Type} {could g : W → Prop} {P : Prop}, (∀ (w : W), could w → g w → P) → (P → ∃ (w : W), could w ∧ g w) → AE.Ground.Kept could g P
 case AE.Guarded.Means.harm : AE.Guarded.Means
 case AE.Guarded.Means.hold : AE.Guarded.Means
 case AE.Guarded.Means.sender : AE.Guarded.Means
@@ -201,6 +202,8 @@ def AE.Arrive.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : Decidable
 def AE.Arrive.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (own : P → Option R) (x_1 : R) (p : P), AE.Arrive.step own (AE.Arrive.Ev.leaves x_1 p) = fun (q : P) => if q = p ∧ own p = some x_1 then none else own q
 def AE.Arrive.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (own : P → Option R) (x_1 : R) (p : P), AE.Arrive.step own (AE.Arrive.Ev.takes x_1 p) = fun (q : P) => if q = p ∧ own p = none then some x_1 else own q
 def AE.Arrive.step : ∀ {R P : Type} [inst : DecidableEq R] [inst_1 : DecidableEq P] (own : P → Option R) (x_1 y : R) (p : P), AE.Arrive.step own (AE.Arrive.Ev.gives x_1 y p) = fun (q : P) => if q = p ∧ own p = some x_1 then some y else own q
+def AE.Asked.Act.by_ : ∀ {R : Type} (r : R), (AE.Asked.Act.drop r).by_ = r
+def AE.Asked.Act.by_ : ∀ {R : Type} (r : R), (AE.Asked.Act.use r).by_ = r
 def AE.Bear.total : ∀ {R : Type} (l : List R) (f : R → Nat), AE.Bear.total l f = (List.map f l).sum
 def AE.Begun.holder : ∀ {R : Type} [inst : DecidableEq R] (c : R) (h : List (AE.Begun.E R R)), AE.Begun.holder (AE.Begun.E.happens c :: h) = AE.Begun.holder h
 def AE.Begun.holder : ∀ {R : Type} [inst : DecidableEq R] (x_1 : R) (h : List (AE.Begun.E R R)), AE.Begun.holder (AE.Begun.E.quit x_1 :: h) = if AE.Begun.holder h = some x_1 then none else AE.Begun.holder h
@@ -911,6 +914,8 @@ theorem AE.RobbedWard.robbed_owes_nothing : ∀ (owes keeps own_act sent : Prop)
 theorem AE.Room.forum_elsewhere : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 k : K), k ≠ k0 → (∀ (h : List (K → Option R)) (y : R), AE.Room.forum π k0 h k y ↔ AE.Room.possession h k y) ∧ AE.Room.TenureAt (AE.Room.forum π k0) k
 theorem AE.Room.forum_secure : ∀ {R K : Type} [inst : DecidableEq R] [inst_1 : DecidableEq K] (π : R → Nat) (k0 : K), AE.Room.Secure (AE.Room.forum π k0)
 theorem AE.Room.tenure_bars : ∀ {R K : Type} (L : AE.Room.Rule K R) (a x : R), x ≠ a → (∀ (k : K), AE.Room.TenureAt L k) → (∀ (n : Nat), 0 < n → ∀ (k : K), ¬L (AE.Room.upto (fun (x : Nat) (x_1 : K) => some a) n) k x) ∧ ¬AE.Room.Secure L
+theorem AE.RulesMet.kept : ∀ {W : Type} (could g : W → Prop), AE.Ground.Kept could g (∃ (w : W), could w ∧ g w)
+theorem AE.RulesMet.title_or_need : ∀ {R : Type} (want : R → Bool), ∃ (takes : R → R → Prop), (∀ (a b : R), want a = true → ¬takes a b) ∧ (∀ (a b c d : R), want a = want c → want b = want d → takes a b → takes c d) ∧ (∀ (a b : R), takes a b → ¬takes b a) ∧ ((∃ (a : R), want a = true) → (∃ (a : R), want a = false) → ∃ (a : R), ∃ (b : R), takes a b)
 theorem AE.SameState.goes_back_iff : ∀ (back holder_loses owner_loses own_doing : Prop), (¬holder_loses → back) → (holder_loses → ¬owner_loses → ¬back) → (holder_loses → owner_loses → own_doing → back) → (holder_loses → owner_loses → ¬own_doing → ¬back) → (back ↔ ¬holder_loses ∨ owner_loses ∧ own_doing)
 theorem AE.Saving.turns_on_whose : ∀ {R : Type} (stopper other : R), other ≠ stopper → ∃ (without : R → Prop), (∀ (owner : R), without owner ↔ owner ≠ stopper) ∧ ¬AE.Saving.Worse (without stopper) False ∧ AE.Saving.Worse (without other) False
 theorem AE.Scarce.reserve_iff : ∀ (n m s : Nat), 0 < m → ((∀ (title : Fin m → Option (Fin n)), ∃ (a : Fin m → Option (Fin n)), ∃ (b : Fin s → Option (Fin n)), AE.Scarce.Meets title a b) ↔ n ≤ s + 1)
@@ -1120,6 +1125,7 @@ type AE.Form.Directed : Type → Type → Type → Type
 type AE.Full.Ev : Type → Type → Type
 type AE.Full.Layer : Type → Type → Type
 type AE.Full.St : Type → Type → Type
+type AE.Ground.Kept : {W : Type} → (W → Prop) → (W → Prop) → Prop → Prop
 type AE.Guarded.Means : Type
 type AE.Guarded.Order : (AE.Guarded.Means → Prop) → (AE.Guarded.Means → Prop) → Prop
 type AE.Holding.Fair : {W S : Type} → (W → S) → (W → Prop) → (S → Prop) → (S → Prop) → (S → Prop) → Prop

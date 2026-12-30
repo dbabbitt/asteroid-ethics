@@ -230,3 +230,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #471 | #473 | *corrected:* an owner that burns its other home |
 | #472 | #474 | *corrected:* a seat given, and not promised |
 | #477 | #481 | not named there |
+| #490 | #491 | the papers cite none of what is new |
