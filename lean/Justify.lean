@@ -26570,3 +26570,19 @@ theorem only_unspoken (may : Bool → Bool → Prop) (argued : ∀ s, ¬ may tru
   · exact (argued s m).elim
 
 end AE.FoundAndSilent
+
+/-! ## Weighed, and by whom (#488)
+
+Whoever loses more goes on (#486). Others can tell of a taker only that it loses between `lt` and `ht`, and of a holder between `lh` and `hh`. -/
+
+namespace AE.WeighedByWhom
+
+/-- **Others can tell that the taker loses more exactly if the least it may lose is more than the most the holder may.** -/
+theorem can_tell_iff (lt ht lh hh : Nat) (t : lt ≤ ht) (h : lh ≤ hh) : (∀ x y, lt ≤ x → x ≤ ht → lh ≤ y → y ≤ hh → y < x) ↔ hh < lt :=
+  ⟨fun k => k lt hh (Nat.le_refl _) t h (Nat.le_refl _), fun k _ _ a _ _ d => Nat.lt_of_le_of_lt d (Nat.lt_of_lt_of_le k a)⟩
+
+/-- **From one that might lose as much as anybody can, nobody surely may take**, whatever the taker loses. -/
+theorem greatest_never_outweighed (most lt ht lh : Nat) (t : lt ≤ ht) (h : lh ≤ most) (none_more : ht ≤ most) : ¬ ∀ x y, lt ≤ x → x ≤ ht → lh ≤ y → y ≤ most → y < x :=
+  fun k => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le ((can_tell_iff lt ht lh most t h).1 k) (Nat.le_trans t none_more))
+
+end AE.WeighedByWhom

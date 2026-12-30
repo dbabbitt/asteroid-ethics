@@ -11874,3 +11874,31 @@ pub(super) fn found_and_silent() -> Check {
     counts(format!("{found:?} {same:?}"), "[4, 1] [0, 1]")?;
     Ok(cases)
 }
+
+/// Who loses more, as far as others can tell (#488)? A taker and a holder each stand to lose something between 0 and 3, 3 being the greatest there is; others can tell of each only between what and what. All 100 pairs of such ranges.
+/// Counted: the pairs in which the taker surely loses more; of these, those in which the holder surely doesn't lose the greatest (all of them); the pairs in which it surely doesn't lose more; and of the rest, in which nobody can tell, those in which the holder might lose the greatest.
+/// Then every way things may in fact be (in 400 of them): how often a rule that goes by the middle of each range takes from one that loses as much or more, how often it leaves the thing though the taker loses more, and and for a rule that takes only where it is sure, how often it takes, how often it is right to by that measure (each time), and how often it leaves the thing though the taker loses more.
+pub(super) fn weighed_by_whom() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 10];
+    let ranges = || (0..4u32).flat_map(|lo| (lo..4u32).map(move |hi| (lo, hi)));
+    for (taker, holder) in ranges().flat_map(|t| ranges().map(move |h| (t, h))) {
+        cases += 1;
+        let sure = taker.0 > holder.1;
+        let likely = taker.0 + taker.1 > holder.0 + holder.1;
+        found[0] += u32::from(sure);
+        found[1] += u32::from(sure && holder.1 < 3);
+        found[2] += u32::from(taker.1 <= holder.0);
+        found[3] += u32::from(!sure && taker.1 > holder.0 && holder.1 == 3);
+        for (t, h) in (taker.0..=taker.1).flat_map(|t| (holder.0..=holder.1).map(move |h| (t, h))) {
+            found[4] += 1;
+            found[5] += u32::from(likely && t <= h);
+            found[6] += u32::from(!likely && t > h);
+            found[7] += u32::from(sure);
+            found[8] += u32::from(sure && t > h);
+            found[9] += u32::from(!sure && t > h);
+        }
+    }
+    counts(format!("{found:?}"), "[15, 15, 35, 20, 400, 53, 40, 28, 28, 120]")?;
+    Ok(cases)
+}
