@@ -266,6 +266,18 @@ fn every_set_of_demands_can_be_met() {
     }
 }
 
+/// A set of demands asked several times over with a shared answer may clash though each asking can be met (#494). `lean/met.txt` lists the theorems that do so; each is here with the reason why it may.
+#[test]
+fn no_demand_is_asked_of_each_with_one_answer() {
+    let may = [
+        ("AE.AskedOfEach.asked_of_each", "it shows the clash"),
+        ("AE.Undo.any_doubt_stops_all", "what may be stopped is said of each thing by itself; only what might be so is shared"),
+    ];
+    let met = read("lean/met.txt");
+    let asked: BTreeSet<&str> = met.lines().filter(|l| l.starts_with("each ") || l.starts_with("twice ")).map(|l| l.split([' ', ':']).nth(1).unwrap()).collect();
+    assert_eq!(asked, may.iter().map(|m| m.0).collect(), "theorems that ask one set of demands several times over");
+}
+
 /// A result names every premise its theorems assume. `lean/premise_map.txt` lists, from Lean itself, the
 /// theorems that take a premise as a hypothesis and which (`a|b`: either name will do); every result of
 /// docs/premises.md that cites one of them in its evidence column names those premises in its premise

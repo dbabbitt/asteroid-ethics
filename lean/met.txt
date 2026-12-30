@@ -194,3 +194,5 @@ says AE.countsS: -
 says AE.coversAt: AE.covered_admits_every
 says AE.keepsSome: -
 says AE.needs: -
+each AE.AskedOfEach.asked_of_each: AE.Holding.Fair shares wrong less hold
+each AE.Undo.any_doubt_stops_all: AE.Undo.Stop shares could fun x => False fun x x_1 => False
