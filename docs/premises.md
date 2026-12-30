@@ -739,8 +739,8 @@ characterisation and persistence, #1–#4, #32–#33, among others) don't use th
 | #439 | who owes what finding a thing cost | nothing owed beyond return | whoever took it with its own hand | nothing | as R7″ |
 | #446 | how much of a dear search is owed | nothing owed beyond return | what the cheapest way cost | nothing | as R7″ |
 | #447 | a search for what several thieves took | nothing owed beyond return | each leg by whoever had a part in it, once | nothing | as R7″ |
-| #464 | which of several that did it together gives up its last home | nothing after the act | what each of them owes, whole and once | nothing | as R7″ |
 | #456 | a home stolen or destroyed | nothing after the act; a stolen home is its owner's own | the doer's goods to the last, its only home too, to one that is lost by that wrong otherwise; never its body | nothing | as R7″ |
+| #464 | which of several that did it together gives up its last home | nothing after the act | what each of them owes, whole and once | nothing | as R7″ |
 
 So the headline results don't depend on the duration: self-ownership, possession, the characterisation,
 persistence and the refutation of excess force hold under every reading. What does depend on it is force

@@ -195,7 +195,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #452 | #457 | told in criticisms.md |
 | #453 | #458 | kept up |
 | #454 | #455 | mended in both papers |
-| #455 | #462 | kept up |
+| #455 | #462 | in both papers now |
 | #456 | #459 | kept up |
 | #456 | #461 | kept up |
 | #459 | #463 | kept up |
