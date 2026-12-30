@@ -26464,3 +26464,11 @@ theorem from_that_day {given back : Nat → Prop} {till : Nat} (told : ∀ d, ba
   rw [told, gave]; omega
 
 end AE.LentTill
+
+namespace AE.MistakeThatKills
+
+/-- **Its own act, meant or not.** If one that is about to end a life may be stopped by killing it exactly if that is an act of its own, then so may one that acts and doesn't mean it, and never one that does nothing itself. -/
+theorem own_act_and_not_blame {D : Type} (own_act meant may : D → Prop) (told : ∀ d, may d ↔ own_act d) : (∀ d, own_act d → ¬ meant d → may d) ∧ ∀ d, ¬ own_act d → ¬ may d :=
+  ⟨fun d a _ => (told d).2 a, fun d n m => n ((told d).1 m)⟩
+
+end AE.MistakeThatKills

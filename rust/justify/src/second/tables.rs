@@ -11695,3 +11695,25 @@ pub(super) fn lent_till_a_day() -> Check {
     counts(format!("{found:?}"), "[[2, 0], [0, 0], [0, 7]]")?;
     Ok(cases)
 }
+
+/// A mistake that kills (#480). Somebody is about to end your life, nothing less than killing it stops that, and everybody can tell how it is: it means to; it takes you for an attacker; it was threatened into it; a fault drives its body; or it is an infant that can't tell.
+/// Who may be killed? Only one that means it; whoever does it by an act of its own; whoever is the danger; or nobody.
+/// Counted for each: the cases in which you, who had no part, are lost for another's own act (P1, P4); in which somebody is killed that did nothing itself (R21, #163); and in which a mistake is told otherwise of a life than of a home (#461).
+pub(super) fn mistake_that_kills() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Danger { MeansIt, Mistaken, Threatened, Fault, Infant }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for danger in [Danger::MeansIt, Danger::Mistaken, Danger::Threatened, Danger::Fault, Danger::Infant] {
+        let own_act = matches!(danger, Danger::MeansIt | Danger::Mistaken | Danger::Threatened);
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let may = match rule { 0 => danger == Danger::MeansIt, 1 => own_act, 2 => true, _ => false };
+            bad[0] += u32::from(!may && own_act);
+            bad[1] += u32::from(may && !own_act);
+            bad[2] += u32::from(!may && danger == Danger::Mistaken);
+        }
+    }
+    counts(format!("{found:?}"), "[[2, 0, 1], [0, 0, 0], [0, 2, 0], [3, 0, 1]]")?;
+    Ok(cases)
+}

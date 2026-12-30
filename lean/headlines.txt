@@ -815,6 +815,7 @@ theorem AE.Lost.who_may_reclaim : ∀ {R W : Type} (poss : W → Prop) (owner : 
 theorem AE.MadeToAgree.assent_shows_nothing : ∀ {M Rule : Type} (assents : M → Rule → Bool) (made : M → Prop) (r s : Rule), (∀ (m : M), made m → assents m r = assents m s) → (∀ (m : M), ¬made m → assents m r = assents m s) → ∀ (m : M), assents m r = assents m s
 theorem AE.MadeToAgree.built_to_say_yes : ∀ {Offer : Type} (says_yes could_refuse : Offer → Prop), (∀ (o : Offer), ¬could_refuse o) → ∀ (o : Offer), ¬AE.MadeToAgree.agreed says_yes could_refuse o
 theorem AE.MarkedMinimum.newcomer_unmarks : ∀ {T R : Type} (before after : T → R) (newcomer : R), (∀ (t : T), before t ≠ newcomer) → ∀ (t : T), after t = newcomer → after t ≠ before t
+theorem AE.MistakeThatKills.own_act_and_not_blame : ∀ {D : Type} (own_act meant may : D → Prop), (∀ (d : D), may d ↔ own_act d) → (∀ (d : D), own_act d → ¬meant d → may d) ∧ ∀ (d : D), ¬own_act d → ¬may d
 theorem AE.Mover.must_repay : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → AE.Mover.OnDoer doer before after → k ≤ r
 theorem AE.Mover.only_a_loan : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → (∀ (x : R), x ≠ doer → x ≠ from_ → before x ≤ after x) → (AE.Mover.OnDoer doer before after ↔ k ≤ r)
 theorem AE.Nature.adds_nothing : ∀ (l : List (Nat × Nat)) (owed : Nat), AE.Nature.gets ((owed, 0) :: l) = AE.Nature.gets l
