@@ -11764,3 +11764,22 @@ pub(super) fn whose_doubt() -> Check {
     counts(format!("{found:?}"), "[[1, 0, 2], [1, 2, 0], [0, 1, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Two in one body (#483). Two robots have had one body from the start, and want different things of it: to go one way or the other, to rest or go on, to take something that harms it for good, or to be cut apart, of which one dies. Who decides?
+/// Whoever says it first; only both together; one of them, always the same; or neither alone for what can't be made good, and each in its turn for the rest.
+/// Counted for each: the cases in which one loses for good what it didn't agree to (P1), and in which one has its way every time though nothing tells the two apart (P2). A "no" that always holds is one's way as well.
+pub(super) fn two_in_one_body() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 4];
+    for for_good in [false, false, true, true] {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let one_alone_may = match rule { 0 | 2 => true, 1 => false, _ => !for_good };
+            let always_the_same = match rule { 0 | 3 => false, 1 => !for_good, _ => true };
+            bad[0] += u32::from(one_alone_may && for_good);
+            bad[1] += u32::from(always_the_same);
+        }
+    }
+    counts(format!("{found:?}"), "[[2, 0], [0, 2], [2, 4], [0, 0]]")?;
+    Ok(cases)
+}

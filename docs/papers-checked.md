@@ -15,6 +15,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #30 | #381, #383 | *corrected:* lies and prices |
 | #40 | #386 | kept up |
 | #43 | #439 | *corrected:* the paper had the cost of the search as a premise, and holding one that cannot pay as if it were adopted |
+| #60 | #483 | not named there |
 | #82 | #479 | kept up |
 | #88 | #377 | kept up |
 | #111 | #377 | not named there |

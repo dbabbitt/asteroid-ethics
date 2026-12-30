@@ -26488,3 +26488,11 @@ theorem follows_from_two {doer victim wrong part : Prop} (one : doer ∨ victim)
   one.elim id fun v => absurd v (Classical.byCases (five made) eight)
 
 end AE.WhoseDoubt
+
+namespace AE.TwoInOneBody
+
+/-- **Where nothing tells the two apart and both can't have their way, neither may have it by its word alone.** -/
+theorem neither_alone {R : Type _} (may : R → Prop) (a b : R) (alike : may a ↔ may b) (opposed : ¬ (may a ∧ may b)) : ¬ may a ∧ ¬ may b :=
+  ⟨fun h => opposed ⟨h, alike.1 h⟩, fun h => opposed ⟨alike.2 h, h⟩⟩
+
+end AE.TwoInOneBody
