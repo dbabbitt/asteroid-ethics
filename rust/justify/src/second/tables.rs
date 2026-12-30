@@ -11650,3 +11650,27 @@ pub(super) fn at_its_price() -> Check {
     counts(format!("{found:?}"), "[[6, 0, 1], [3, 0, 0], [0, 0, 0], [0, 3, 0]]")?;
     Ok(cases)
 }
+
+/// Threatened into it (#478). "Break its machine, or I kill you." It breaks it, and could tell what it did. A loss of up to three; the one that threatened and the one that was threatened have up to three each to pay with. Who bears it?
+/// The one that threatened alone, as the other is excused; the hand alone; each a half; or the one that threatened, and the hand for what is missing.
+/// Counted for each: the cases in which the victim is left short though one of the two still has something (R31, #370); and those in which the hand is out of pocket though the one that threatened still has something (P4).
+pub(super) fn threatened_into_it() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 4];
+    for (loss, author, hand) in (1..4u32).flat_map(|l| (0..4u32).flat_map(move |a| (0..4u32).map(move |h| (l, a, h)))) {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let (from_author, from_hand) = match rule {
+                0 => (loss.min(author), 0),
+                1 => (0, loss.min(hand)),
+                2 => ((loss - loss / 2).min(author), (loss / 2).min(hand)),
+                _ => (loss.min(author), (loss - loss.min(author)).min(hand)),
+            };
+            let (left_author, left_hand) = (author - from_author, hand - from_hand);
+            bad[0] += u32::from(from_author + from_hand < loss && left_author + left_hand > 0);
+            bad[1] += u32::from(from_hand > 0 && left_author > 0);
+        }
+    }
+    counts(format!("{found:?}"), "[[18, 0], [18, 27], [12, 9], [0, 0]]")?;
+    Ok(cases)
+}

@@ -26448,3 +26448,11 @@ theorem to_pay_is_no_leave {A : Type} (passes by_owner : A → Prop) (only : ∀
   fun p => h (only pay p)
 
 end AE.AtItsPrice
+
+namespace AE.ThreatenedInto
+
+/-- **First the one that threatened, then the hand.** If the first pays as much of a loss as it can, and the second what is missing as far as it can, the victim has all that the two have between them, up to its loss; and the second pays nothing where the first has enough. -/
+theorem then_the_hand (loss author hand : Nat) : min loss author + min (loss - min loss author) hand = min loss (author + hand) ∧ (loss ≤ author → min (loss - min loss author) hand = 0) := by
+  constructor <;> omega
+
+end AE.ThreatenedInto

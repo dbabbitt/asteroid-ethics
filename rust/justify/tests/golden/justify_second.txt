@@ -339,6 +339,7 @@ results proved in Lean, written a second time and tested over small cases
   back in time                                     #475        holds in all 120 cases
   to sell and to eat                               #476        holds in all 18 cases
   at its price                                     #477        holds in all 36 cases
+  threatened into it                               #478        holds in all 192 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
