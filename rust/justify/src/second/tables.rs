@@ -11127,3 +11127,34 @@ pub(super) fn enough_for_both() -> Check {
     counts(format!("{cases} {clash} {silent} {overruled} {faults:?} {asked:?}"), "720 96 0 30 [[144, 0], [12, 64], [72, 6], [0, 0]] [360, 72, 96, 192]")?;
     Ok(cases)
 }
+
+/// The buyer that would die too (#463). One wrongdoer and its one home. It does one thing after another, up to four, each to somebody else: it burns that one's only home, or sells it its own, for which that one gives up the place it had. All could tell nothing. Whoever hasn't the home in the end dies. Who has it?
+/// Whoever was first; whoever came last; the first buyer; the first whose home was burnt, before any buyer; or whoever has it in hand, where a sale hands it over and one that was burnt out fetches it if nobody has it yet.
+/// Counted for each: the acts of the wrongdoer by which somebody loses what it had till then (P4); and, of the histories that begin with a sale, before any wrong, those in which that buyer loses what it bought (P2, R5).
+pub(super) fn buyer_would_die_too() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 5];
+    let has = |rule: usize, acts: &[bool]| -> usize { // true: a sale
+        let first = |sale: bool| acts.iter().position(|a| *a == sale);
+        match rule {
+            0 => 0,
+            1 => acts.len() - 1,
+            2 => first(true).unwrap_or(0),
+            3 => first(false).unwrap_or(0),
+            _ => acts.iter().rposition(|a| *a).unwrap_or(0),
+        }
+    };
+    for n in 1..5usize {
+        for code in 0..1u32 << n {
+            cases += 1;
+            let acts: Vec<bool> = (0..n).map(|k| code >> k & 1 == 1).collect();
+            for (rule, bad) in found.iter_mut().enumerate() {
+                let now = has(rule, &acts);
+                bad[0] += u32::from(n > 1 && now != has(rule, &acts[..n - 1]));
+                bad[1] += u32::from(acts[0] && now != 0);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 0], [28, 14], [3, 0], [3, 11], [14, 11]]")?;
+    Ok(cases)
+}

@@ -26298,3 +26298,11 @@ theorem you_go_iff (go mine yours let_in : Prop) (not_me : yours → ¬ mine →
   by_cases a : mine <;> by_cases b : yours <;> by_cases c : let_in <;> simp_all
 
 end AE.EnoughForBoth
+
+namespace AE.WouldDieToo
+
+/-- **The buyer that would die too.** If whoever bought before the wrong keeps the home, if one that bought after it keeps it where the one that was wronged let it be seen as free, and if nothing else that the wrongdoer does takes the claim, then the buyer keeps it exactly in those two cases. -/
+theorem buyer_keeps_iff (keeps before shown : Prop) (its_own : before → keeps) (went_by : shown → keeps) (no_gain : ¬ before → ¬ shown → ¬ keeps) : keeps ↔ before ∨ shown := by
+  by_cases a : before <;> by_cases b : shown <;> simp_all
+
+end AE.WouldDieToo
