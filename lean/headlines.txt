@@ -628,6 +628,7 @@ theorem AE.Careless.careless_pays_only : ∀ (force owes could saw could_tell : 
 theorem AE.Causes.cap_least : ∀ (averts : Bool) (l c : Nat), AE.Causes.capped averts l c = 0 ↔ AE.Causes.lost averts l c = min l c
 theorem AE.Caution.each_may_stop : ∀ {N A : Type} (live : N → Prop) (forbids : N → A → Prop) (stop : A → A) (may_stop : A → Prop), (∀ (a : A), AE.Caution.Doubted live forbids a → may_stop a) → ∀ (a : A) (theirs ours : N), live theirs → live ours → forbids theirs a → forbids ours (stop a) → may_stop a ∧ may_stop (stop a)
 theorem AE.ChancesAndUses.chance_shuts_all : ∀ {R : Type} (wants may : R → Prop), (∀ (r : R), (∃ (s : R), s ≠ r ∧ wants s) → ¬may r) → ∀ (a b : R), a ≠ b → wants a → wants b → ∀ (r : R), ¬may r
+theorem AE.ChoseIt.whoever_chose_goes : ∀ {chose you_go i_go : Prop}, you_go ∨ i_go → ¬(chose ∧ you_go) → chose → i_go
 theorem AE.Claim.liberty_without_claim : ∀ {R K : Type} (a b : R), a ≠ b → (∀ (x : R) (k : K), (fun (x : R) (x_1 : K) => True) x k) ∧ ∀ (x : R) (k : K), ¬AE.Claim.SecureUse (fun (x : R) (x_1 : K) => True) AE.Claim.rival x k
 theorem AE.Claim.secure_iff_exclusive : ∀ {R K : Type} (may : R → K → Prop) (x : R) (k : K), AE.Claim.SecureUse may AE.Claim.rival x k ↔ ∀ (y : R), may y k ↔ y = x
 theorem AE.Claims.feud : ∀ {R : Type} [inst : DecidableEq R] (x y : R) (k n : Nat), AE.Claims.ok (AE.Claims.judged (AE.Claims.feudH x y k n)) (AE.Claims.feudAct x y k n) = decide (n % 2 = 1)

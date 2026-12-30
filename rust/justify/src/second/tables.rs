@@ -11517,3 +11517,34 @@ pub(super) fn taken_in() -> Check {
     counts(format!("{found:?}"), "[[0, 27], [9, 0], [0, 0]]")?;
     Ok(cases)
 }
+
+/// Whoever chose it (#473). You are in my first home and would die outside; I live in my second. Now my second home is lost: I end it by choice, I set it on fire by a slip, or a storm takes it. You came in by a wrong of your own, I let you in, or a wave threw you in. Who goes?
+/// Whoever came in by a wrong, and then whose act it was (#462, #471); whose act it was, however you came; you, unless I let you in; never you, as you are inside; or whoever ended it by choice, then whoever came in by a wrong, then whoever ended it by a slip, and then leave and title.
+/// Counted for each: the cases in which you go for what I chose, though nothing you may do keeps you heard and I had only to leave it standing (P1); in which I go for what I didn't choose, though you are there by a wrong (P4); in which you go though you did no wrong and only I had a part (P1); and in which neither had a part and it isn't told by leave and title.
+pub(super) fn whoever_chose_it() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum End { Chosen, Slip, Storm }
+    #[derive(Clone, Copy, PartialEq)]
+    enum Came { ByWrong, LetIn, Wave }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 5];
+    for (end, came) in [End::Chosen, End::Slip, End::Storm].into_iter().flat_map(|e| [Came::ByWrong, Came::LetIn, Came::Wave].map(|c| (e, c))) {
+        let (wrong, title) = (came == Came::ByWrong, came != Came::LetIn);
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let you_go = match rule {
+                0 => wrong || end == End::Storm && title,
+                1 => end == End::Storm && title,
+                2 => title,
+                3 => false,
+                _ => end != End::Chosen && (wrong || end == End::Storm && title),
+            };
+            bad[0] += u32::from(you_go && end == End::Chosen);
+            bad[1] += u32::from(!you_go && wrong && end != End::Chosen);
+            bad[2] += u32::from(you_go && !wrong && end == End::Slip);
+            bad[3] += u32::from(end == End::Storm && !wrong && you_go != title);
+        }
+    }
+    counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 1, 0, 0], [2, 0, 1, 0], [0, 2, 0, 1], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

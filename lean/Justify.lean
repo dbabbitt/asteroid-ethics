@@ -26408,3 +26408,11 @@ theorem seat_for_each (inside seats : Nat) : (∀ back, back ≤ inside → back
   ⟨fun h => h inside (Nat.le_refl _), fun h _ b => Nat.le_trans b h⟩
 
 end AE.TakenIn
+
+namespace AE.ChoseIt
+
+/-- **Whoever chose it goes.** If one of the two has to go once my other place is gone, and it isn't the one that could do nothing against my choice, then where I chose to end that place I go, however the other came in. -/
+theorem whoever_chose_goes {chose you_go i_go : Prop} (one_goes : you_go ∨ i_go) (heard : ¬ (chose ∧ you_go)) (c : chose) : i_go :=
+  one_goes.resolve_left fun y => heard ⟨c, y⟩
+
+end AE.ChoseIt
