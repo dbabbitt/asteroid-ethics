@@ -108,7 +108,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 
 | Refused | What stands then | Is it consistent? |
 |---|---|---|
-| 1 | a claim is open if one answers whatever reaches one | yes; and by it whoever silences everybody has the most open claim |
+| 1 | a claim is open if one answers whatever reaches one | yes; and by it whoever silences everybody has the most open claim. *Not for one that says it has found its rule right* (`any_method`, #485); it can only guess |
 | 1, read as a promise | everybody has to be left a way, provided if need be | yes, for a community that keeps a room open; title then ends at that room (`owned_leaves_none`) |
 | 2 | something may tell *for* an act too, such as need | yes; without a limit it forbids what nothing tells against |
 | 3, for what is surely to spare | who lacks may take what is surely more than its holder could need | yes. *This is the strongest rival.* It has to know how long the holder will live, what it may need at worst, and how many may come into its care; with enough owners nothing is to spare (`it_stands`, `enough_owners`, #395) |
@@ -121,7 +121,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 | 10 | a wrongdoer may be harmed for what is over | yes, with an exception to being heard, for wrongdoers |
 | 11 | the victim bears the doubt | only with 5 or 8 refused as well (#482) |
 
-*So this isn't proved from nothing.* The first is granted by whoever claims to be right and means by it that its errors may come out. The others can each be refused without contradiction. What the model shows is what one gives up with each.
+*So this isn't proved from nothing.* The first is granted by whoever claims to have found that a rule is right, and not by one that guesses (#485). The others can each be refused without contradiction. What the model shows is what one gives up with each.
 
 **What was left out, and what it would add.**
 - *Drones* (R8, R9): that whoever may argue one day may not be kept from it, and what a guardian may do.

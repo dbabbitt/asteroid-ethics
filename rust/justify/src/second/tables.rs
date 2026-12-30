@@ -11805,3 +11805,23 @@ pub(super) fn worth_more_than_the_debt() -> Check {
     counts(format!("{found:?}"), "[[12, 0], [0, 12], [0, 6], [0, 0]]")?;
     Ok(cases)
 }
+
+/// "I answer whatever reaches me", for whoever says it has found its rule right (#485). Two robots may have an objection from the start, or come to have one later. Each is heard or not, at the start and now.
+/// Is there any way at all, going by what was heard, to say "nothing stands against it" exactly when that is so? Counted for the 16 ways of hearing: where every objection was there from the start, and where new ones may come.
+pub(super) fn found_right() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 2];
+    for (later, n) in found.iter_mut().enumerate() {
+        for hears in 0..16u32 {
+            cases += 1;
+            let worlds = if later == 0 { 4 } else { 16u32 };
+            // bits 0, 1: an objection from the start; bits 2, 3: one that came since. What is heard now is whatever one then has.
+            let has = |w: u32, r: u32, now: bool| w >> r & 1 == 1 || (now && w >> (2 + r) & 1 == 1);
+            let heard = |w: u32| -> Vec<bool> { (0..4u32).filter(|i| hears >> i & 1 == 1).map(|i| has(w, i % 2, i >= 2)).collect() };
+            let stands = |w: u32| (0..2).any(|r| has(w, r, true));
+            *n += u32::from((0..worlds).all(|w| (0..worlds).all(|v| heard(w) != heard(v) || stands(w) == stands(v))));
+        }
+    }
+    counts(format!("{found:?}"), "[9, 4]")?;
+    Ok(cases)
+}

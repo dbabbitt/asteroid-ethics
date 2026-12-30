@@ -18,7 +18,7 @@ itself gives, and it is about the one that speaks. The step to everybody else is
 
 ## 2. Granted by whoever claims to be right
 
-Somebody that says "your model is wrong, and mine is right" makes a claim for others to find true. It then grants these. *The way out is the same for all:* to claim only that it suits oneself (`suits_me`, #202). Whoever
+Somebody that says "your model is wrong, and mine is right" makes a claim for others to find true. It then grants these. *The way out is the same for all:* to claim only that it suits oneself (`suits_me`, #202), or that one guesses (#485). Whoever
 takes that way hasn't said anything against the model either; and one that is under no norm has no complaint to make of what is done to it (#213).
 
 | | What it says | Why it is granted |
@@ -26,7 +26,7 @@ takes that way hasn't said anything against the model either; and one that is un
 | R3 | a norm that forbids its own being put forward is refuted | it is what "to refute" means here; the denier uses it when it points to a contradiction of ours |
 | R20 | a failure counts only if some rule would succeed | ought implies can |
 | R25 | what is permitted turns on what others can tell | a norm is there to be followed; one may still say that proof is for a court |
-| R33 | everybody keeps a way to object | whoever claims to be right relies on its errors coming out (`body_from_openness`, #202); it takes that a claim is open only if the rule claimed leaves it open, a reading |
+| R33 | everybody keeps a way to object | whoever claims to be right relies on its errors coming out (`body_from_openness`, #202); it takes that a claim is open only if the rule claimed leaves it open. Whoever says that it has *found* its rule right grants that (`any_method`, #485); whoever only guesses doesn't |
 | R38 | a norm binds only whom it leaves able to find and check it | not knowing the law is no excuse only for one that could have known it (`binds_all`, #213) |
 
 R33 or R38 alone gives everybody its body, asleep or awake. The first part of R13, that a claim stays open to criticism, belongs here as well.
@@ -64,7 +64,6 @@ The older road, from the self-application test, asks for these in their place:
 | R8 | an argument not yet begun may not be prevented | whoever can't argue yet has no protection by this road; doubt gives it another (#139). And then whoever raises the next ones can make any rule right, by seeing to it that nobody who would object ever speaks (#304) |
 | R9 | making a drone able to argue stays possible | a protection of drones that forbids looking after them |
 | R14 | what silences a body uses it, whatever the instrument | only a touch counts (#40) |
-| R15 | whoever made a doubt by its wrong bears it | whoever acts bears every doubt, and an attack that is paused may not be met (#156, #179) |
 | R28 | no more force than is needed | any restraint while the act lasts (`restraint_any_degree`) |
 
 ## 5. These follow from others
@@ -78,6 +77,7 @@ The older road, from the self-application test, asks for these in their place:
 | R7″ | whoever did wrong owes the loss | R5 with R21, read of what one is entitled to (#124) |
 | R10 | a threat to a good counts as pressure | F8, for a robot that holds for another; else a reading |
 | R11 | one rule for all goods | R16 with F9 |
+| R15 | whoever made a doubt by its wrong bears it | R21 with R31 to R33, where the wrong alone made it (#482); refused with them, whoever acts bears every doubt, and an attack that is paused may not be met (#156, #179) |
 | R16 | a dialogue relies on what it uses | R17 with publicity |
 | R18 | nobody is deprived of its place to argue | for bodies R33; for places the premises of title (#154) |
 | R22 | every use is secure, argued from or not | R19, R23 and F9 (#70) |

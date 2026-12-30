@@ -26504,3 +26504,25 @@ theorem pays_and_leaves_the_rest (owed worth : Nat) (more : owed ≤ worth) : mi
   ⟨Nat.min_eq_left more, by rw [Nat.min_eq_left more]; exact Nat.add_sub_cancel' more⟩
 
 end AE.WorthMore
+
+/-! ## Found right (#485)
+
+Whoever says that it has *found* a rule to be right says something that it wouldn't say if the rule were wrong. `has r o`: robot `r` has objection `o`; `says`: whatever way it has of coming to its claim. -/
+
+namespace AE.FoundRight
+
+/-- **Whatever way it has, only hearing everyone will do**: if what it says goes by what those it hears have to object, and it says that nothing stands exactly when nothing does, then it hears everyone, as long as there could be one objection it has no answer to. -/
+theorem any_method {R O : Type} (answered : O → Prop) (o : O) (hard : ¬ answered o) (heard : R → Prop) (says : (R → O → Prop) → Prop)
+    (by_heard : ∀ a b : R → O → Prop, (∀ r, heard r → ∀ o, a r o ↔ b r o) → (says a ↔ says b))
+    (finds : ∀ has : R → O → Prop, says has ↔ ∀ r o, has r o → answered o) : ∀ r, heard r := by
+  intro p
+  refine Classical.byContradiction fun n => hard ?_
+  have quiet : says fun _ _ => False := (finds _).2 fun _ _ f => f.elim
+  have same := by_heard (fun _ _ => False) (fun r _ => r = p) fun r k _ => ⟨fun f => f.elim, fun e => n (e ▸ k)⟩
+  exact (finds _).1 (same.1 quiet) p o rfl
+
+/-- **A guess is no contradiction**: a rule may be right though its claimant would have said so in any case. -/
+theorem a_guess_may_be_right : ∃ says right : Bool → Prop, (∀ w, says w) ∧ right true ∧ ¬ right false :=
+  ⟨fun _ => True, fun w => w = true, fun _ => trivial, rfl, fun e => Bool.noConfusion e⟩
+
+end AE.FoundRight
