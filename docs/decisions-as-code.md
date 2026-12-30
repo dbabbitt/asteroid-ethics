@@ -1,6 +1,6 @@
 # The decisions as code
 
-Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 164 questions, 239 rivals, 33 facts, 1162 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 166 questions, 241 rivals, 33 facts, 1186 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
 
 **How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
 
@@ -16,9 +16,9 @@ Every decision that says whom something goes against stands in `rust/justify/src
 4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
 5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
 6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it.
-7. **Rivals mostly leave something out.** They drop a fact that we ask 288 times, and bring one in that we don't 108 times. What they drop most is that it had a part in it, and what becomes of the other. *So 139 of the 239 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 62 only bring something in, and 35 do both.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 290 times, and bring one in that we don't 108 times. What they drop most is that it had a part in it, and what becomes of the other. *So 141 of the 241 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 62 only bring something in, and 35 do both.
 
-*In the program's words:* rivals that drop facts only: 139; that bring facts in only: 62; that do both: 35; that ask the same: 3.
+*In the program's words:* rivals that drop facts only: 141; that bring facts in only: 62; that do both: 35; that ask the same: 3.
 
 ## What had not been decided
 
@@ -30,39 +30,48 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 
 | What is at stake | against it | for it | |
 |---|---|---|---|
+| gives up a thing or a place | it had a part in it, by its own act | it had the thing first | who had it first, and did the other a wrong since, goes (#456); who bought it before that, and helped the wrong on: #502 (4) |
+| gives up a thing or a place | what it did, or does, is a wrong | it had the thing first | the same (#456) |
 | gives up a thing or a place | it saw it coming, or was told | the other's own chosen act left it so | #498: whose step came last |
 | gives up a thing or a place | it saw it coming, or was told | the other agreed | whoever agreed bears it (#431), so it doesn't go; #499 (1) |
+| gives up a thing or a place | it could have averted it | it had the thing first | #410 and #473: who had it first goes too, if it chose the last step |
 | gives up a thing or a place | it could have averted it | it is there, or has it, by the other's leave | #410: a guest that could have gone in time |
 | gives up a thing or a place | it could have averted it | the other's own chosen act left it so | #498: whose step came last |
 | gives up a thing or a place | it could have averted it | the other agreed | as #499 (1) |
 | owes, or bears the loss | it could have averted it | somebody else answers for it, or caused it | #370 (3): it owes only if it helped the wrong on |
 | owes, or bears the loss | it could have averted it | the other knew of it | #440 and #445, which ask it as "could have told" |
+| gives up a thing or a place | the time it was given is over | it had the thing first | can't both be: to whom it was given, that one wasn't first |
 | gives up a thing or a place | the time it was given is over | it is there, or has it, by the other's leave | the same thing said twice: the leave is what is over |
 | gives up a thing or a place | the time it was given is over | the other's own chosen act left it so | #498; its host may not end the last way out and then ask it to go |
+| gives up a thing or a place | it let go, by its own word or hand | it had the thing first | nothing hangs on it: it was first, and let go (R5) |
 | gives up a thing or a place | it let go, by its own word or hand | it is there, or has it, by the other's leave | nothing hangs on it: what one has let go isn't one's own |
 | gives up a thing or a place | it let go, by its own word or hand | the other agreed | nothing hangs on it |
+| gives up a thing or a place | it can surely spare it | it had the thing first | P3: who was first keeps also what it can spare (#393, #497) |
 | gives up a thing or a place | it can surely spare it | it is there, or has it, by the other's leave | who has it by leave goes by the leave (#82, #479) |
 | gives up a thing or a place | it can surely spare it | it would lose its life or its voice | can't both be: what one lives by can't be spared |
 | gives up a thing or a place | it can surely spare it | the other agreed | a debt that was forgiven (#397) |
+| gives up a thing or a place | it makes no use of it now | it had the thing first | #113: it is open to who can give it back |
 | gives up a thing or a place | it makes no use of it now | it is there, or has it, by the other's leave | goes by the leave (#82, #479) |
 | gives up a thing or a place | it makes no use of it now | it would lose its life or its voice | #469: it counts as needed |
 | gives up a thing or a place | it makes no use of it now | the other agreed | nothing hangs on it |
+| gives up a thing or a place | that on which it turns is sure | it had the thing first | goes by what is sure (#438) |
 | gives up a thing or a place | that on which it turns is sure | it is there, or has it, by the other's leave | goes by the leave |
 | gives up a thing or a place | that on which it turns is sure | it would lose its life or its voice | #341: that it is sure makes no difference |
 | gives up a thing or a place | the other loses its life or its voice otherwise | the other's own chosen act left it so | #498 |
 | is held, struck or touched | the other loses its life or its voice otherwise | others can tell what tells for it | one that others can tell is no danger is a bystander (#174, #206) |
+| gives up a thing or a place | the other can give it back and go again | it had the thing first | #113 |
 | gives up a thing or a place | the other can give it back and go again | it is there, or has it, by the other's leave | goes by the leave |
 | gives up a thing or a place | the other can give it back and go again | it would lose its life or its voice | its own use goes first (#469) |
 | gives up a thing or a place | the other can give it back and go again | the other agreed | nothing hangs on it |
 
-*The search sees pairs only,* and only facts on the list. It missed a clash that shows only with a third robot. The author's example led to that one (#500).
+*The search sees pairs only,* and only facts on the list. It missed a clash that shows only with a third robot. The author's example led to that one (#500). Three facts at a time are in #502.
 
 ## Sentences tried on every decision
 
 | The sentence | decisions it speaks of | where it fails |
 |---|---|---|
 | nobody goes without for good, unless the other would too | 16 | – |
-| the other's life alone doesn't go against one that did nothing | 41 | #131, #174, #341, #348, #352 (1), #382, #406 (4), #455, #459, #463 |
+| the other's life alone doesn't go against one that did nothing | 43 | #131, #174, #341, #502 (4), #348, #352 (1), #382, #406 (4), #455, #459, #463 |
 | nobody owes that did nothing | 46 | #170, #179, #375 (1) |
 | no force where something milder does | 11 | #171 |
 | nobody goes, or is forced, for having been careless only | 5 | – |
@@ -76,10 +85,10 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | The fact | asked in | turns | against it | for it | rivals that drop it | rivals that bring it in |
 |---|---|---|---|---|---|---|
 | it had a part in it, by its own act | 47 | 42 | 42 | 0 | 33 | 5 |
-| the other loses its life or its voice otherwise | 41 | 32 | 32 | 0 | 32 | 12 |
-| what it did, or does, is a wrong | 23 | 22 | 22 | 0 | 12 | 1 |
+| the other loses its life or its voice otherwise | 43 | 34 | 34 | 0 | 32 | 12 |
+| what it did, or does, is a wrong | 24 | 23 | 23 | 0 | 12 | 1 |
 | that on which it turns is sure | 23 | 21 | 18 | 3 | 20 | 2 |
-| it saw it coming, or was told | 21 | 16 | 16 | 0 | 19 | 5 |
+| it saw it coming, or was told | 23 | 18 | 18 | 0 | 21 | 5 |
 | it would lose its life or its voice | 17 | 15 | 0 | 15 | 12 | 2 |
 | it is still at it | 14 | 14 | 14 | 0 | 10 | 0 |
 | others can tell what tells for it | 16 | 14 | 1 | 13 | 14 | 2 |
@@ -88,17 +97,17 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | it could have told, had it looked | 18 | 11 | 11 | 0 | 12 | 7 |
 | it could have averted it | 11 | 10 | 10 | 0 | 13 | 1 |
 | it let others see or told them so | 14 | 9 | 8 | 1 | 14 | 5 |
+| somebody else answers for it, or caused it | 21 | 9 | 2 | 7 | 11 | 12 |
 | the other agreed | 9 | 9 | 0 | 9 | 6 | 0 |
 | it has the thing in hand | 14 | 8 | 5 | 3 | 5 | 6 |
-| somebody else answers for it, or caused it | 20 | 8 | 2 | 6 | 11 | 12 |
 | the time it was given is over | 8 | 7 | 7 | 0 | 4 | 1 |
 | it refuses | 13 | 7 | 2 | 5 | 6 | 6 |
 | it makes no use of it now | 10 | 7 | 7 | 0 | 3 | 3 |
 | the other knew of it | 8 | 7 | 0 | 7 | 5 | 1 |
+| it had the thing first | 5 | 5 | 0 | 5 | 4 | 0 |
 | it is there, or has it, by the other's leave | 5 | 5 | 0 | 5 | 6 | 0 |
 | it agreed | 6 | 5 | 5 | 0 | 3 | 1 |
 | the other's own chosen act left it so | 8 | 5 | 0 | 5 | 6 | 3 |
-| it had the thing first | 4 | 4 | 0 | 4 | 4 | 0 |
 | what it loses can be made good | 7 | 4 | 4 | 0 | 6 | 3 |
 | it can surely spare it | 9 | 4 | 4 | 0 | 6 | 7 |
 | the other had the thing first | 4 | 4 | 4 | 0 | 2 | 0 |
@@ -123,11 +132,14 @@ Both hold, one tells against it and the other for it. Which one wins?
 | it had a part in it, by its own act | the other knew of it | – | #419, #424, #429 | – |
 | what it did, or does, is a wrong | it is there, or has it, by the other's leave | #462 | – | #473 |
 | what it did, or does, is a wrong | something milder does as well | – | #160, #446 | – |
+| what it did, or does, is a wrong | somebody else answers for it, or caused it | – | #500 | #502 (3) |
 | what it did, or does, is a wrong | the other's own chosen act left it so | – | #498, #473 | – |
 | what it did, or does, is a wrong | the other agreed | #368 | #128 | #367 |
 | it is still at it | something milder does as well | – | #160, #162, #163, #480 | – |
+| it saw it coming, or was told | it had the thing first | – | – | #502 (4), #431 |
 | it saw it coming, or was told | it would lose its life or its voice | – | – | #407, #410, #411 |
 | it saw it coming, or was told | something milder does as well | – | #146 | #410 |
+| it saw it coming, or was told | somebody else answers for it, or caused it | – | – | #502 (3), #415 |
 | it could have told, had it looked | somebody else answers for it, or caused it | – | #360, #421, #428 | #415 |
 | it could have told, had it looked | the other knew of it | – | #419, #440 | – |
 | it could have averted it | it would lose its life or its voice | – | – | #371 (2), #407, #410 |
@@ -135,9 +147,11 @@ Both hold, one tells against it and the other for it. Which one wins?
 | the time it was given is over | it would lose its life or its voice | – | #371 (3), #408 | #157, #407, #410 |
 | that on which it turns is sure | it refuses | – | – | #181, #186 |
 | that on which it turns is sure | others can tell what tells for it | – | #444 | #186 |
+| the other loses its life or its voice otherwise | it had the thing first | – | #463 | #502 (4) |
 | the other loses its life or its voice otherwise | it is there, or has it, by the other's leave | – | – | #341, #406 (4), #461 |
 | the other loses its life or its voice otherwise | it would lose its life or its voice | – | – | #157, #167, #326, #341, #499 (3), #352 (1), #371 (2), #406 (4), #407, #410, #411, #455 |
 | the other loses its life or its voice otherwise | something milder does as well | – | #150, #162, #163, #480 | #410 |
+| the other loses its life or its voice otherwise | somebody else answers for it, or caused it | – | #500 | #502 (3) |
 
 *Only one pair is decided both ways:* a wrong, and that the other agreed. In #128 the victim of an attack pardons its attacker, and knows what it does. In #368 a seller said "it is yours at once" to a liar. *So what somebody agreed to counts as far as it could tell what it was agreeing to* (#365).
 
@@ -150,6 +164,7 @@ The first fact turns the decision only where the second holds. In how many decis
 | the other loses its life or its voice otherwise | it would lose its life or its voice | 11 |
 | it had a part in it, by its own act | the other loses its life or its voice otherwise | 10 |
 | the other loses its life or its voice otherwise | it had a part in it, by its own act | 9 |
+| it saw it coming, or was told | the other loses its life or its voice otherwise | 6 |
 | it had a part in it, by its own act | it could have told, had it looked | 5 |
 | it saw it coming, or was told | it could have told, had it looked | 5 |
 | it would lose its life or its voice | the time it was given is over | 5 |
@@ -158,10 +173,10 @@ The first fact turns the decision only where the second holds. In how many decis
 | the other loses its life or its voice otherwise | it is still at it | 5 |
 | it is still at it | the other loses its life or its voice otherwise | 4 |
 | it saw it coming, or was told | it had a part in it, by its own act | 4 |
-| it saw it coming, or was told | the other loses its life or its voice otherwise | 4 |
 | it could have averted it | the other loses its life or its voice otherwise | 4 |
 | something milder does as well | it is still at it | 4 |
 | somebody else answers for it, or caused it | it could have told, had it looked | 4 |
+| somebody else answers for it, or caused it | the other loses its life or its voice otherwise | 4 |
 | the other loses its life or its voice otherwise | it could have averted it | 4 |
 | the other can give it back and go again | it makes no use of it now | 4 |
 
@@ -174,16 +189,17 @@ The first fact turns the decision only where the second holds. In how many decis
 | it had a part in it, by its own act | gives up a thing or a place | 14 | 0 |
 | it had a part in it, by its own act | owes, or bears the loss | 25 | 0 |
 | it had a part in it, by its own act | is held, struck or touched | 3 | 0 |
-| what it did, or does, is a wrong | gives up a thing or a place | 9 | 0 |
+| what it did, or does, is a wrong | gives up a thing or a place | 10 | 0 |
 | what it did, or does, is a wrong | owes, or bears the loss | 5 | 0 |
 | what it did, or does, is a wrong | is held, struck or touched | 6 | 0 |
 | it is still at it | is held, struck or touched | 10 | 0 |
-| it saw it coming, or was told | gives up a thing or a place | 8 | 0 |
+| it saw it coming, or was told | gives up a thing or a place | 10 | 0 |
 | it saw it coming, or was told | owes, or bears the loss | 7 | 0 |
 | it could have told, had it looked | owes, or bears the loss | 11 | 0 |
 | it could have averted it | gives up a thing or a place | 4 | 0 |
 | it could have averted it | owes, or bears the loss | 6 | 0 |
 | it has the thing in hand | owes, or bears the loss | 3 | 0 |
+| it had the thing first | gives up a thing or a place | 0 | 3 |
 | it is there, or has it, by the other's leave | gives up a thing or a place | 0 | 5 |
 | the time it was given is over | gives up a thing or a place | 6 | 0 |
 | it let go, by its own word or hand | gives up a thing or a place | 13 | 0 |
@@ -199,9 +215,9 @@ The first fact turns the decision only where the second holds. In how many decis
 | that on which it turns is sure | is held, struck or touched | 5 | 1 |
 | that on which it turns is sure | is bound, or has no say | 5 | 0 |
 | others can tell what tells for it | is held, struck or touched | 0 | 10 |
-| somebody else answers for it, or caused it | gives up a thing or a place | 2 | 1 |
+| somebody else answers for it, or caused it | gives up a thing or a place | 2 | 2 |
 | somebody else answers for it, or caused it | owes, or bears the loss | 0 | 5 |
-| the other loses its life or its voice otherwise | gives up a thing or a place | 22 | 0 |
+| the other loses its life or its voice otherwise | gives up a thing or a place | 24 | 0 |
 | the other loses its life or its voice otherwise | is held, struck or touched | 8 | 0 |
 | the other's own chosen act left it so | gives up a thing or a place | 0 | 4 |
 | the other agreed | gives up a thing or a place | 0 | 5 |
@@ -298,6 +314,8 @@ The first fact turns the decision only where the second holds. In how many decis
 | #498 | Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong? | whoever meant a wrong goes | 1 of 8 |
 | #498 | Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong? | the wrong is asked first | 2 of 8 |
 | #500 | Several burnt one home each of the same robot. Does it go, that burnt one before the last? | any of them may be asked | 1 of 8 |
+| #502 (3) | It burnt one before the last, and saw that the other would burn that. Does it go? | whoever took the last step goes | 1 of 16 |
+| #502 (4) | It bought the wrongdoer's home before the wrong, and saw what was coming. Does it go? | whoever bought before keeps it | 1 of 8 |
 | #499 (1) | Does it give up its last home for one that it destroyed with the other's leave? | whoever did it | 1 of 8 |
 | #499 (2) | Does a thief owe that had said that it would come? | to be told is to bear the risk | 1 of 4 |
 | #499 (3) | It sold the only home it has. Does it go? | a deal is a deal | 1 of 8 |

@@ -223,6 +223,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #462 | #468 | not named there |
 | #462 | #471 | not named there |
 | #462 | #473 | *corrected:* an owner that burns its other home |
+| #463 | #502 | not named there |
 | #464 | #498 | *corrected:* that a wrong goes before whose step was the last |
 | #464 | #500 | not named there |
 | #465 | #466 | not named there |
@@ -242,3 +243,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #491 | #494 | the papers cite none of the two theorems |
 | #493 | #495 | the short paper gives it as mended |
 | #495 | #496 | both papers say it of each use since |
+| #500 | #502 | not named there |

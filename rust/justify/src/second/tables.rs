@@ -12309,3 +12309,45 @@ pub(super) fn one_by_one() -> Check {
     counts(format!("{found:?} {parted}"), "[[72, 0, 0], [88, 52, 0], [0, 46, 88], [0, 0, 44], [0, 0, 0], [0, 0, 0]] 28")?;
     Ok(cases)
 }
+
+/// When whoever answers has nothing (#502). You burnt my first home, another my last; each of you has a home to give or hasn't; the last was burnt on purpose by one that could tell, or by a slip; you meant yours or slipped; and when you did it you could tell that the other would burn the last, or you couldn't.
+/// Four rules say who may have to go. Counted for each: cases in which I go without, though one that burnt a home of mine has one; in which you may, though the other chose the last step, has a home, and you couldn't tell; and in which the two of you both chose it, both have a home, and just one of you may be asked.
+pub(super) fn nothing_to_give() -> Check {
+    let (mut cases, mut found) = (0u64, [[0u32; 3]; 4]);
+    for code in 0..32u32 {
+        let [yours, others, chose, meant, told] = [0, 1, 2, 3, 4].map(|i| code >> i & 1 == 1);
+        // to see the other's fire coming, and to light the first all the same, is to mean it
+        if told && !(meant && chose) {
+            continue;
+        }
+        cases += 1;
+        // who may be asked, among those that have a home: 0 you, 1 the other
+        let has = [yours, others];
+        // of two that burnt one, whoever slipped asks on of one that meant it (#464)
+        let any: Vec<usize> = match (meant, chose) {
+            (true, false) => vec![0],
+            (false, true) => vec![1],
+            _ => vec![0, 1],
+        };
+        let with = |who: &[usize]| who.iter().copied().filter(|&r| has[r]).collect::<Vec<_>>();
+        let or = |first: Vec<usize>, then: Vec<usize>| if first.is_empty() { then } else { first };
+        let both = with(&[0, 1]);
+        let rules = [
+            // the last one, and nobody else (#500 by its letter)
+            if chose { with(&[1]) } else { with(&any) },
+            // the last one, and then whoever has a home
+            if chose { or(with(&[1]), both.clone()) } else { or(with(&any), both.clone()) },
+            // any that has one
+            both.clone(),
+            // the same as the second, but whoever could tell that the last would follow chose that step as well
+            if told { both.clone() } else if chose { or(with(&[1]), both.clone()) } else { or(with(&any), both.clone()) },
+        ];
+        for (n, goes) in found.iter_mut().zip(rules) {
+            n[0] += u32::from(goes.is_empty() && !both.is_empty());
+            n[1] += u32::from(goes.contains(&0) && chose && others && !told);
+            n[2] += u32::from(told && both.len() == 2 && goes.len() == 1);
+        }
+    }
+    counts(format!("{found:?}"), "[[4, 0, 1], [0, 0, 1], [0, 2, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

@@ -12,12 +12,12 @@ macro_rules! facts {
     ($($name:ident: $says:literal),* $(,)?) => {
         #[allow(non_camel_case_types)]
         #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-        enum F { $($name),* }
+        pub(super) enum F { $($name),* }
         const SAYS: &[(F, &str)] = &[$((F::$name, $says)),*];
         /// One scenario: which facts hold.
         #[derive(Clone, Copy, Debug)]
         #[allow(dead_code)]
-        struct W { $($name: bool),* }
+        pub(super) struct W { $($name: bool),* }
         impl W {
             fn of(on: &dyn Fn(F) -> bool) -> W { W { $($name: on(F::$name)),* } }
         }
@@ -62,7 +62,7 @@ facts! {
 
 /// What goes against it, if it does.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-enum Kind {
+pub(super) enum Kind {
     /// it gives up a thing or a place, or has to share it
     Goes,
     /// it pays, or bears the loss itself
@@ -85,14 +85,14 @@ fn of_kind(k: Kind) -> &'static str {
     }
 }
 
-type Rule = fn(&W) -> bool;
+pub(super) type Rule = fn(&W) -> bool;
 
-struct Decided {
-    of: &'static str,
-    kind: Kind,
+pub(super) struct Decided {
+    pub(super) of: &'static str,
+    pub(super) kind: Kind,
     asks: &'static str,
-    facts: &'static [F],
-    ours: Rule,
+    pub(super) facts: &'static [F],
+    pub(super) ours: Rule,
     rivals: Vec<(&'static str, Rule)>,
 }
 
@@ -102,7 +102,7 @@ macro_rules! d {
     };
 }
 
-fn decided() -> Vec<Decided> {
+pub(super) fn decided() -> Vec<Decided> {
     vec![
         // the decisions of the author, up to #345
         d!("#128" Force "May it still be held after its attack on a life?" [wrong shown o_agreed] |w| w.wrong && !w.shown && !w.o_agreed; "nobody is held once the act is over" false; "until it is pardoned, shown harmless or not" w.wrong && !w.o_agreed),
@@ -163,6 +163,8 @@ fn decided() -> Vec<Decided> {
         // asked here for the first time (#499, #498): facts that had not been put together
         d!("#498" Goes "Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong?" [wrong meant o_part] |w| w.wrong && !w.o_part; "whoever meant a wrong goes" w.wrong && (w.meant || !w.o_part); "the wrong is asked first" w.wrong),
         d!("#500" Goes "Several burnt one home each of the same robot. Does it go, that burnt one before the last?" [wrong third o_grave] |w| w.wrong && w.o_grave && !w.third; "any of them may be asked" w.wrong && w.o_grave),
+        d!("#502 (3)" Goes "It burnt one before the last, and saw that the other would burn that. Does it go?" [wrong saw third o_grave] |w| w.wrong && w.o_grave && (!w.third || w.saw); "whoever took the last step goes" w.wrong && w.o_grave && !w.third),
+        d!("#502 (4)" Goes "It bought the wrongdoer's home before the wrong, and saw what was coming. Does it go?" [first saw o_grave] |w| w.o_grave && (!w.first || w.saw); "whoever bought before keeps it" w.o_grave && !w.first),
         d!("#499 (1)" Goes "Does it give up its last home for one that it destroyed with the other's leave?" [did o_agreed o_grave] |w| w.did && w.o_grave && !w.o_agreed; "whoever did it" w.did && w.o_grave),
         d!("#499 (2)" Owes "Does a thief owe that had said that it would come?" [wrong o_knew] |w| w.wrong; "to be told is to bear the risk" w.wrong && !w.o_knew),
         d!("#499 (3)" Goes "It sold the only home it has. Does it go?" [let_go grave o_grave] |w| w.let_go && (!w.grave || w.o_grave); "a deal is a deal" w.let_go; "never, where it would die" w.let_go && !w.grave),
@@ -276,13 +278,13 @@ fn decided() -> Vec<Decided> {
 
 /// Decisions that say nothing of whom something goes against, with the reason.
 const ELSEWHERE: &[(&str, &str)] = &[
-    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497"),
+    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501"),
-    ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472"),
+    ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472 503"),
 ];
 
-fn worlds(facts: &[F]) -> Vec<(u32, W)> {
+pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
     (0..1u32 << facts.len())
         .filter_map(|k| {
             let on = |f: F| facts.iter().position(|&g| g == f).map(|i| k >> i & 1 == 1);
@@ -425,7 +427,7 @@ pub(super) fn decisions_as_code() -> Check {
     here.extend(ELSEWHERE.iter().flat_map(|e| e.1.split(' ').map(String::from)));
     let list = LIST.split("## The rows by the rule").next().unwrap_or("");
     let asked = list.lines().filter(|l| l.starts_with("| #")).chain(LEDGER.lines().filter(|l| l.starts_with("| ") && number(l) != "" && ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author"].iter().any(|p| l.contains(p))));
-    let missing: Vec<String> = asked.map(number).filter(|n| !here.contains(n) && n != "498" && n != "499").collect();
+    let missing: Vec<String> = asked.map(number).filter(|n| !here.contains(n) && n != "499").collect();
     if !missing.is_empty() {
         return fail("decisions that are neither coded nor excused", missing);
     }
