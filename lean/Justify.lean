@@ -26333,3 +26333,13 @@ theorem one_outside {n m : Nat} (few : m < n) (seat : Fin n → Option (Fin m)) 
   exact Nat.not_lt.2 fits few
 
 end AE.AtTheDoor
+
+namespace AE.Doorway
+
+/-- **An owner bars its door for a loss, and for nothing else.** If just one of the two may act, the one that comes in or the owner that bars the way; if one may come in where nothing is lost by it (P2); and if it may not where a use would be stopped or a thing spoiled (P3); then the owner may bar the way exactly where it loses something. Its word alone gives no leave, and the other's want takes none away. -/
+theorem bars_iff (bars comes loses : Prop) (one : bars ↔ ¬ comes) (nothing_lost : ¬ loses → comes) (lets_finish : loses → ¬ comes) : bars ↔ loses := by
+  by_cases h : loses
+  · exact ⟨fun _ => h, fun _ => one.2 (lets_finish h)⟩
+  · exact ⟨fun b => absurd (nothing_lost h) (one.1 b), fun l => absurd l h⟩
+
+end AE.Doorway

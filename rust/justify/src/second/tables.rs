@@ -11286,3 +11286,47 @@ pub(super) fn at_the_door() -> Check {
     counts(format!("{found:?} {unlike:?} {may:?}"), "[[0, 0, 0, 0, 14, 3], [24, 15, 25, 0, 0, 0], [0, 0, 25, 0, 0, 3]] [0, 6] [6, 6]")?;
     Ok(cases)
 }
+
+/// In the doorway (#466). Somebody stands before another's room, and its owner stands in the door. May the one come in, and may the owner hold it off? Asked of the table on conduct (#248) from both sides at once, which nobody had done: whether the owner surely needs the room now, may need it, or surely won't; whether to come in spoils a lock; whether the one outside would die out there, and be left worse than without coming.
+/// Counted: the cases in which both may, in which only the one may come in, in which only the owner may hold it off, and in which neither may; those in which it may be held off though it would spoil nothing, by how sure it is that the owner needs the room; and those in which the want of the one outside makes a difference.
+/// Then five rules on when an owner may bar the way: whenever it says so; never; never against one that would die; if a use of its own would surely be stopped; or if that is so or something would be spoiled.
+/// Counted for each: the cases in which somebody is barred though nothing is lost by its coming (P2); in which it comes in though that stops a use or spoils a thing (P3); and in which two are told otherwise though the owner loses the same (P2).
+pub(super) fn in_the_doorway() -> Check {
+    let mut cases = 0u64;
+    let (mut both_sides, mut held, mut want_counts) = ([0u32; 4], [0u32; 4], 0u32);
+    let mut found = [[0u32; 3]; 5];
+    for (is, spoils) in [Is::Surely, Is::Doubt, Is::SurelyNot].into_iter().flat_map(|i| [(i, false), (i, true)]) {
+        let of = |dies: bool| {
+            let base = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold };
+            // to spoil the lock uses up a thing that its owner surely uses, whatever it does with the room
+            let comes_in = one_rule(&Facts { on: On::Thing, force: if spoils { Force::ForGood } else { Force::Hold }, is: if spoils { Is::Surely } else { is }, ..base });
+            let held_off = one_rule(&Facts { is: if spoils { Is::Surely } else { is }, ..base });
+            (comes_in, held_off)
+        };
+        want_counts += u32::from(of(false) != of(true));
+        for dies in [false, true] {
+            cases += 1;
+            let (comes_in, held_off) = of(dies);
+            both_sides[usize::from(!comes_in) * 2 + usize::from(held_off == comes_in)] += 1;
+            held[is as usize] += u32::from(held_off && !spoils);
+        }
+        let loses = is == Is::Surely || spoils;
+        for (rule, bad) in found.iter_mut().enumerate() {
+            let bars = |dies: bool| match rule {
+                0 => true,
+                1 => false,
+                2 => !dies,
+                3 => is == Is::Surely,
+                _ => loses,
+            };
+            for dies in [false, true] {
+                cases += 1;
+                bad[0] += u32::from(bars(dies) && !loses);
+                bad[1] += u32::from(!bars(dies) && loses);
+            }
+            bad[2] += u32::from(bars(false) != bars(true));
+        }
+    }
+    counts(format!("{both_sides:?} {held:?} {want_counts} {found:?}"), "[4, 0, 8, 0] [2, 0, 0, 0] 0 [[4, 0, 0], [0, 8, 0], [2, 4, 6], [0, 4, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}
