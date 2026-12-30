@@ -20,6 +20,7 @@ the answers. You need no philosophy and no programming to follow the idea and th
 | the philosophy | [For philosophers](#for-philosophers) |
 | the code, or AI agents | [For builders](#for-builders-and-ai-users) |
 | something to write about | [The story](#the-story) |
+| to know what comes next | [Where it is going](#where-it-is-going) |
 | to see the robots | [Watch it run](#watch-it-run) |
 | to ask your own questions | [Explore it with an AI](#explore-it-with-an-ai-no-coding-needed) |
 | to check it yourself | [Run the checks](#run-the-checks) |
@@ -43,7 +44,7 @@ If that works, it is a big deal. Moral philosophy has a famous rule, Hume's law:
 from an "is". Most people treat rights as opinions, traditions or deals. Hoppe's argument says some rights
 are more like the rules of logic: deny them and you're tripping over your own feet.
 
-For 35 years people have debated it in essays, and the essays mostly talk past each other. Is a
+People have debated it in essays for almost forty years, and the essays mostly talk past each other. Is a
 "performative contradiction" a real contradiction? Does it cover your phone, or only your vocal cords?
 What about the punch, the thief, the debt, next week?
 
@@ -85,9 +86,12 @@ runs.**
   what force takes, does, and we make it ([more on this](#is-it-serious)).
 - **No magic titles.** A majority's vote, an arbiter's ruling, a forced sale at a fair price, or simple
   need doesn't make another's fuel cell yours. Neither does buying it in good faith from the thief.
+- **You owe what you break, and paying isn't permission.** Whoever does a wrong owes what was surely lost by it. A wrong that is paid for is still one, and may be stopped. Nothing here punishes: once it is over, what is left is what is owed.
 - **No intellectual property.** A copy takes nothing from the one who has the original.
 - **You can't sell yourself into slavery.** A robot that argues presupposes its body is its own while
   the argument lasts, so a rule that lets it give the body away for good contradicts its own dialogue.
+
+- **And it has a price.** Somebody may starve beside a full store, and its owner has wronged nobody. A creature that surely never will argue isn't protected for its own sake. We list such verdicts instead of hiding them ([`docs/core.md`](docs/core.md), section 6).
 
 Where this goes against famous libertarians, see [Is it serious?](#is-it-serious).
 
@@ -111,7 +115,7 @@ anyone who rejects it can say which line they reject.
 
 ## Is it serious?
 
-For libertarians who have heard the argumentation-ethics debate go round for 35 years: this is the whole
+For libertarians who have heard the argumentation-ethics debate go round for almost forty years: this is the whole
 debate in one place, put to the test claim by claim. Those who built and defended the argument (Hoppe, Kinsella, Van Dun,
 Eabrasu, Slenzok, Dominiak and more) and those who object to it (Murphy and Callahan, Long, Frederick, Avalos and
 more) are read with page numbers. Every defence is matched with the result that bears it out or the premise it needs, and every
@@ -158,8 +162,15 @@ is B's while the argument goes on. The rule "the gift sticks" contradicts B's ow
 
 ## For philosophers
 
-**What the argument rests on.** Equal standing in argument: everyone a rule binds may argue for it or against it.
-That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
+**The argument in five sentences.** This is the road that the short paper takes. Each sentence can be refused, and [`docs/core.md`](docs/core.md) says what is left then.
+
+1. *Being heard.* Whoever claims that a rule is right has to leave everybody a way to object to it. One objects with one's body, so each body is its robot's.
+2. *Only what tells against it.* What a rule says of an act turns on what tells against the act, and on nothing else.
+3. *Let me finish.* Whoever may begin to argue from a thing may finish. This gives title to goods, and for most goods it follows from the first two. It is a premise of its own only for what somebody can surely spare, and there the case for need stands.
+4. *Arguing finds, it doesn't make.* Whose a thing is doesn't turn on who is arguing, and nobody gains by a wrong.
+5. *One measure of what counts as a loss,* for all and throughout.
+
+**The older road** starts from a test that a rule has to pass, and gives the body, first use and defence a second time. *What it rests on* is equal standing in argument: everyone a rule binds may argue for it or against it. That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
 slavery contradicts nothing just then; the rule fails the slave. But if a rule has to treat whoever is in a
 place alike, the master's own argument would contradict it with their places exchanged, and that is proved
 (`own_iff`, #161). There is a second road that doesn't start from equal standing. The slave's objection, that it may not even
@@ -213,7 +224,7 @@ justified to the master either: a rule that lets somebody be silenced is justifi
 
 ## The story
 
-A 35-year-old quarrel in political philosophy, put on an asteroid, argued out by robots, and settled,
+A quarrel in political philosophy that is almost forty years old, put on an asteroid, argued out by robots, and settled,
 where it can be settled, by a proof assistant and a brute-force search through trillions of histories,
 written by a developer and an AI. Some of the threads:
 
@@ -235,6 +246,7 @@ written by a developer and an AI. Some of the threads:
 
 Honesty is the point, so here are the limits:
 
+- **That anybody outside has checked it.** No philosopher and no Lean expert from outside has reviewed it yet. Many of its smaller choices were adopted by an AI and wait for the author's review ([`docs/decisions.md`](docs/decisions.md)).
 - **That robot "dialogues" are really arguments.** The model shows only that its results don't depend on
   the details critics usually target.
 - **Why anyone should argue at all.** If you'd rather not, the argument has nothing to say to you. It has
@@ -327,42 +339,76 @@ tool is `ae`.
 
 ## Map
 
+**Read first**
+
 | Where | What |
 |---|---|
-| [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
+| [`docs/core.md`](docs/core.md) | a draft of a small model: thirteen premises, what follows from them, and what they cost |
 | [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 7,900 words with its references): what a rule must answer, the body, goods, when force may be used |
+| [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
 | [`docs/explainer/index.html`](docs/explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
+
+**What was found**
+
+| Where | What |
+|---|---|
 | [`docs/premises.md`](docs/premises.md) | every result in a few lines: what it says, what it assumes, its evidence, the criticisms it answers |
 | [`docs/results/`](docs/results/) | the longer results in full: the reasoning, the rivals tried and the limits |
-| [`docs/roots.md`](docs/roots.md) | the small graph: seven conclusions, each joined straight to the premises it rests on |
-| [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
+| [`docs/rules.md`](docs/rules.md) | what may be done to whom: every rule on conduct in one table, checked together |
 | [`docs/without-agreement.md`](docs/without-agreement.md) | what holds between strangers without a word, what agreement can change, and what it can't |
 | [`docs/principles.md`](docs/principles.md) | the Universal Principles of Liberty next to the model, article by article: what is derived, and where the two part |
-| [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
+| [`docs/routes.md`](docs/routes.md) | twelve steps from "I may speak now" to "I may sell it", and where each argument stops |
+
+**What tells against it**
+
+| Where | What |
+|---|---|
 | [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
+| [`docs/reply-panopticon-tax.md`](docs/reply-panopticon-tax.md) | a short reply to an outside critique: what it got right, and what lies outside the model |
+| [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/a-priori.md`](docs/a-priori.md) | how much a denier already grants: every premise, by who can refuse it and what is left then |
-| [`docs/rules.md`](docs/rules.md) | what may be done to whom: every rule on conduct in one table, checked together |
+| [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |
 | [`inquiry/`](inquiry/README.md) | a small separate model: which criticisms of a proposed ethic count, and what each can change |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
-| [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
-| [`docs/core.md`](docs/core.md) | a draft of a small model: thirteen premises, what follows from them, and what they cost |
+
+**How it hangs together**
+
+| Where | What |
+|---|---|
+| [`docs/roots.md`](docs/roots.md) | the small graph: seven conclusions, each joined straight to the premises it rests on |
+| [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
 | [`docs/simplify.md`](docs/simplify.md) | how few of the premises and choices one has to hold, and what a smaller model would be |
-| [`docs/variants.md`](docs/variants.md) | what would change if a choice had been made the other way |
 | [`docs/exceptions.md`](docs/exceptions.md) | what to ask before an exception is made, and what each one rests on |
-| [`docs/routes.md`](docs/routes.md) | twelve steps from "I may speak now" to "I may sell it", and where each argument stops |
-| [`docs/patterns.md`](docs/patterns.md) | why results had to be corrected, sorted by cause, and what the program can do against each |
 | [`docs/terms.md`](docs/terms.md) | words with all their values, their names in the literature, and which table asks what |
-| [`docs/tests.md`](docs/tests.md) | what the tests cover and don't, how to break them, and what to put together |
-| [`docs/reply-panopticon-tax.md`](docs/reply-panopticon-tax.md) | a short reply to an outside critique: what it got right, and what lies outside the model |
-| [`docs/if-it-works.md`](docs/if-it-works.md) | speculation, kept apart: what could follow if the project reached its goal, early or late, for good and ill |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
-| [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
-| [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
+
+**How it is checked**
+
+| Where | What |
+|---|---|
 | [`docs/assurance.md`](docs/assurance.md) | what supports each headline claim: Lean theorems, exhaustive checks and bounds, assumptions, premises |
 | [`docs/review-guide.md`](docs/review-guide.md) | for outside reviewers, Lean and philosophy: where to start, the definitions and premises that carry the weight, the questions most worth an answer |
-| [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
+| [`docs/tests.md`](docs/tests.md) | what the tests cover and don't, how to break them, and what to put together |
+| [`docs/patterns.md`](docs/patterns.md) | why results had to be corrected, sorted by cause, and what the program can do against each |
+| [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
+| [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
+| [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](rust/README.md) | the exhaustive checks (`rust/justify/`), the engine and the sampler (`rust/engine/`), and the command that runs them |
+
+**Plans**
+
+| Where | What |
+|---|---|
+| [`docs/roadmap.md`](docs/roadmap.md) | what comes next: outside review, what to build, what could become a business, and what would end it |
+| [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
+| [`docs/if-it-works.md`](docs/if-it-works.md) | speculation, kept apart: what could follow if the project reached its goal, early or late, for good and ill |
+
+## Where it is going
+
+The next step isn't more results. It is to have a small part of this attacked by people who want it to fail: a Lean reader, and philosophers who can say which premise they refuse. After that come an economic model beside this one, and a use of the method on other people's rules, which doesn't need this theory to be right. [`docs/roadmap.md`](docs/roadmap.md) has the steps, and what would end the project.
+
+**If you could review a part of it,** start at [`docs/review-guide.md`](docs/review-guide.md) and open an issue. One premise refused, with a reason, helps more than praise.
 
 ## Contributing
 
