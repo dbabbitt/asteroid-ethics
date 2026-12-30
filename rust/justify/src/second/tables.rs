@@ -11626,3 +11626,27 @@ pub(super) fn sell_or_eat() -> Check {
     counts(format!("{found:?}"), "[[0, 0, 3, 0], [2, 2, 1, 0], [0, 0, 0, 3]]")?;
     Ok(cases)
 }
+
+/// A wrong at its price (#477). Somebody rich takes a thing, uses one, or strikes, and pays what is owed each time. Is it under way, has it said that it will do it again and pay, or is it over and nothing said?
+/// Whoever pays may; or it may be stopped while it is under way; or then and as long as its word stands; or from the first time on, for good.
+/// Counted for each: the cases in which a wrong under way or announced has to be suffered (P1, #6); those in which somebody is held though nothing is under way or announced (R15, #169); and those in which a thing passes though its owner didn't let it go (R5).
+pub(super) fn at_its_price() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Wrong { Takes, Uses, Strikes }
+    #[derive(Clone, Copy, PartialEq)]
+    enum When { UnderWay, Announced, Over }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for (wrong, when) in [Wrong::Takes, Wrong::Uses, Wrong::Strikes].into_iter().flat_map(|w| [When::UnderWay, When::Announced, When::Over].map(|t| (w, t))) {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let stopped = match rule { 0 => false, 1 => when == When::UnderWay, 2 => when != When::Over, _ => true };
+            bad[0] += u32::from(!stopped && when != When::Over);
+            bad[1] += u32::from(stopped && when == When::Over);
+            // paid for, it stays with its taker only if paying is enough
+            bad[2] += u32::from(rule == 0 && wrong == Wrong::Takes && when == When::Over);
+        }
+    }
+    counts(format!("{found:?}"), "[[6, 0, 1], [3, 0, 0], [0, 0, 0], [0, 3, 0]]")?;
+    Ok(cases)
+}

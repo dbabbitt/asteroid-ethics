@@ -26440,3 +26440,11 @@ theorem kind_says_nothing {U L : Type} (loss : U → L) (counts : U → Prop) : 
   fun by_loss eat sell same h => h.2 ((by_loss eat sell same).1 h.1)
 
 end AE.SellOrEat
+
+namespace AE.AtItsPrice
+
+/-- **To pay is no leave.** If a thing passes only by an act of its owner's, and to pay for a wrong is an act of its doer's, then paying passes nothing. -/
+theorem to_pay_is_no_leave {A : Type} (passes by_owner : A → Prop) (only : ∀ a, passes a → by_owner a) {pay : A} (h : ¬ by_owner pay) : ¬ passes pay :=
+  fun p => h (only pay p)
+
+end AE.AtItsPrice
