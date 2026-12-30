@@ -14,7 +14,7 @@ The rules are in [rules.md](rules.md), and the choices made by Claude and not ye
 |---|---|---|---|---|---|---|---|---|
 | one without leave may be put out to die, if left no worse than without coming | #341 | 28 | 0 | 16 | 12 | 0 | 0 | #341 |
 | a guest too, where a life is surely lost otherwise | #157 | 8 | 0 | 4 | 0 | 8 | 0 | #157 |
-| one there by its own wrong bears the doubt whether it is left worse | #248 | 14 | 0 | 0 | 0 | 0 | 0 | #157, #167, #246 |
+| one there by its own wrong bears the doubt whether it is left worse | #248 | 12 | 0 | 0 | 0 | 0 | 0 | #157, #167, #246 |
 | whoever acts may count that it may die, and not surely | #248 | 124 | 0 | 16 | 64 | 0 | 0 | #157, #164, #167, #246, #341 |
 | a danger may be killed that has done no wrong | #163 | 3 | 0 | 3 | 0 | 3 | 0 | #163, #188 |
 | whoever does wrong may be killed, whatever is at stake | #164 | 105 | 0 | 0 | 66 | 0 | 0 | #157, #164, #167, #246, #341 |

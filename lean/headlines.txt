@@ -576,10 +576,11 @@ theorem AE.AE.Reach.unreached_silent : ∀ {U : Type} (allowed direct : U → Pr
 theorem AE.AE.Reach.use_protects_iff : ∀ {U : Type} (held serves : U → Prop) (u : U), (∀ (allowed : U → Prop), AE.AE.Reach.ByUse held serves allowed → allowed u) ↔ held u ∧ serves u
 theorem AE.Able.kept_out : ∀ {R T : Type} (uses : R → T → Prop) (act : T → Prop) (p : R), (∀ (t : T), act t → ¬uses p t) → ¬AE.Able.Takes uses act p
 theorem AE.Able.one_seat : ∀ {R : Type} (sits : R → Prop), (∀ (p q : R), sits p → sits q → p = q) → ∀ (p q : R), p ≠ q → ¬∀ (x : R), sits x
+theorem AE.AbleToGo.may_not_enter : ∀ {R : Type} (enters gives_way dies : R → Prop), (∀ (a : R), enters a → gives_way a) → (∀ (a : R), dies a → ¬gives_way a) → ∀ {a : R}, dies a → ¬enters a
+theorem AE.AbleToGo.past_is_silent : ∀ {R : Type} (enters gives_way : R → Prop), (∀ (a : R), enters a ↔ gives_way a) → ∀ {a b : R}, (gives_way a ↔ gives_way b) → (enters a ↔ enters b)
 theorem AE.Aboard.put_out_only : ∀ (f : Bool → Bool → Bool → Bool), AE.Aboard.Fair f → ∀ (leave livable danger : Bool), f leave livable danger = (danger || !leave && livable)
 theorem AE.Adrift.circle : ∀ (enter out : Prop), (enter ↔ out) → (out ↔ ¬enter) → False
 theorem AE.Adrift.each_breaks_one : ∀ (enter out : Bool), (List.filter (fun (x : Bool) => !x) (AE.Adrift.rules enter out)).length = 1
-theorem AE.Adrift.mended : ∀ {W : Type} (possible : W → Prop) (without left : W → Nat) (enter out : Prop), (enter ↔ out) → (out ↔ ∀ (w : W), possible w → AE.Dropped.loss (without w) (left w) = 0) → (enter ↔ ∀ (w : W), possible w → without w ≤ left w)
 theorem AE.Adrift.put_back_the_same : ∀ {W : Type} (possible : W → Prop) (without left : W → Nat), (∀ (w : W), possible w → without w ≤ left w) → ∀ (w : W), possible w → AE.Dropped.loss (without w) (left w) = 0
 theorem AE.Ahead.veto : ∀ {A O : Type} (breach : A → O → Prop) (may : A → Prop), (∀ (a : A), (∃ (o : O), breach a o) → ¬may a) → (∀ (a : A), ∃ (o : O), breach a o) → ∀ (a : A), ¬may a
 theorem AE.Ahead.way_on : ∀ {S : Type} (own : S → Prop) (move ok : S → S → Prop) (s : S), own s → ¬AE.Ahead.Doomed own move ok s → ∃ (t : S), move s t ∧ ok s t ∧ ¬AE.Ahead.Doomed own move ok t
@@ -860,7 +861,6 @@ theorem AE.PutOut.leave_off : ∀ (idle told : Nat), told = idle → ¬told < id
 theorem AE.PutOut.put_out_heard : ∀ (needs noWorse taker sooner other put : Prop), (¬needs → ¬put) → (¬noWorse → ¬put) → (taker → ¬put) → (sooner → ¬other → ¬put) → (needs → noWorse → ¬taker → ¬sooner ∨ other → put) → (put ↔ needs ∧ noWorse ∧ ¬taker ∧ (¬sooner ∨ other))
 theorem AE.PutOutAndThen.a_refusal_ends_nothing : ∀ {S L : Type} (loss : S → L) (ends : S → Prop), (∀ (s s' : S), loss s = loss s' → (ends s ↔ ends s')) → ∀ (gives_way refuses : S), loss gives_way = loss refuses → ¬ends gives_way → ¬ends refuses
 theorem AE.PutOutAndThen.no_lawful_keeper : ∀ {A : Type} (lawful silenced_by : A → Prop), (∀ (a : A), silenced_by a → ¬lawful a) → ∀ (keeping : A), silenced_by keeping → ¬lawful keeping
-theorem AE.PutOutBeside.leave_ends : ∃ (enter : Prop), ∃ (ends : Prop), ∃ (put : Prop), (enter ↔ ends) ∧ enter ∧ ¬put
 theorem AE.Quiet.only_word : ∀ (moves : Bool → Bool → Bool → Prop), (∀ (s g : Bool), moves true s g ↔ moves false s g) → (∀ (s : Bool), ¬moves false s false) → (∀ (s : Bool), moves false s true) → ∀ (t s g : Bool), moves t s g ↔ g = true
 theorem AE.Quiet.stays_unshown : ∀ (shown : Nat → Prop), (∀ (s t : Nat), s ≤ t → shown t → shown s) → ∀ (s : Nat), ¬shown s → ∀ (t : Nat), s ≤ t → ¬shown t
 theorem AE.Quiet.word_saves : ∀ (before after : Nat), before + after - after = before ∧ before ≤ before + after

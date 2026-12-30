@@ -51,6 +51,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #242 | #465 | not named there |
 | #243 | #465 | not named there |
 | #246 | #341 | kept up |
+| #246 | #469 | *corrected:* who may use an empty room |
 | #247 | #341 | not named there |
 | #248 | #373 | *corrected:* when a hold ends |
 | #248 | #437 | kept up |
@@ -88,6 +89,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #341 | #410 | *corrected:* a guest whose leave is over |
 | #341 | #455 | mended in core.md |
 | #341 | #456 | kept up |
+| #342 | #469 | *corrected:* who may use an empty room |
 | #343 | #345 | not named there |
 | #343 | #408 | not named there |
 | #344 | #345 | kept up |
@@ -179,11 +181,13 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #436 | #442 | not named there |
 | #436 | #453 | not named there |
 | #436 | #458 | kept up |
+| #436 | #469 | kept up |
 | #439 | #446 | not named there |
 | #439 | #447 | not named there |
 | #440 | #445 | not named there |
 | #441 | #444 | kept up |
 | #442 | #458 | kept up |
+| #442 | #469 | not named there |
 | #448 | #449 | not named there |
 | #448 | #450 | in both papers now |
 | #448 | #454 | mended in the short paper |
@@ -198,8 +202,11 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #455 | #462 | in both papers now |
 | #456 | #459 | kept up |
 | #456 | #461 | kept up |
+| #458 | #469 | not named there |
 | #459 | #463 | kept up |
 | #461 | #462 | kept up |
 | #461 | #464 | kept up |
 | #462 | #468 | not named there |
 | #465 | #466 | not named there |
+| #465 | #469 | not named there |
+| #466 | #469 | *corrected:* when an owner may bar the way |

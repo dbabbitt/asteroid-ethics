@@ -26368,3 +26368,15 @@ theorem none_no_part {R : Type} [BEq R] (k : Nat) (bits : List R) (who : R) (gon
   omega
 
 end AE.BitByBit
+
+namespace AE.AbleToGo
+
+/-- **One that couldn't go again may not come in.** If whoever uses what its owner may want again has to give way when it does (#113), and one that would die outside doesn't give way, since nobody puts it out (#341), then it may not come in while the owner may need the room. -/
+theorem may_not_enter {R : Type} (enters gives_way dies : R → Prop) (only : ∀ a, enters a → gives_way a) (stays : ∀ a, dies a → ¬ gives_way a) {a : R} (h : dies a) : ¬ enters a :=
+  fun e => stays a h (only a e)
+
+/-- **How it came to stand there says nothing.** If one may come in exactly if one gives way, two that give way alike are told alike, whatever each did before. -/
+theorem past_is_silent {R : Type} (enters gives_way : R → Prop) (told : ∀ a, enters a ↔ gives_way a) {a b : R} (same : gives_way a ↔ gives_way b) : enters a ↔ enters b :=
+  (told a).trans (same.trans (told b).symm)
+
+end AE.AbleToGo

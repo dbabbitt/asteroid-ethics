@@ -189,17 +189,13 @@ fn heard_things(t: &Thing, c: Clauses) -> Option<bool> {
 }
 
 fn heard_conduct(f: &Facts, c: Clauses) -> Option<bool> {
-    let Facts { on, why, is, stake, dies, worse, barred, milder, clear, force, .. } = *f;
+    let Facts { on, why, is, stake, barred, milder, clear, .. } = *f;
     if on == On::Robot {
         // for its own sake: not against its word, nor where it may lose more by it than without
         let not_for_it = why == Why::ForItsSake && (barred || takes(f) >= stake || is == Is::SurelyNot || (is > Is::Surely && takes(f) > 0));
         return (ends_hearing(f, c) || not_for_it).then_some(false);
     }
-    match why {
-        Why::Danger => (!shielded(f) && clear && !milder).then_some(true),
-        Why::AtOnesThing => (is == Is::Doubt && force == Force::Hold && dies && worse > Worse::No).then_some(false),
-        Why::ForItsSake => None,
-    }
+    (why == Why::Danger && !shielded(f) && clear && !milder).then_some(true)
 }
 
 /// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act and dies of it, for less than a life; or it dies of it though it was let in.
@@ -221,10 +217,10 @@ fn against_things(t: &Thing, _: Clauses) -> Option<bool> {
 }
 
 fn against_conduct(f: &Facts, c: Clauses) -> Option<bool> {
-    let Facts { on, why, is, dies, worse, clear, force, .. } = *f;
+    let Facts { on, why, is, dies, clear, force, .. } = *f;
     let nothing_against = match (on, why) {
         (On::Robot, Why::ForItsSake) => least(f) && heard_conduct(f, c).is_none(),
-        (On::Thing, Why::AtOnesThing) => clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !(dies && worse > Worse::No))),
+        (On::Thing, Why::AtOnesThing) => clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !dies)),
         _ => false,
     };
     nothing_against.then_some(true)
@@ -242,12 +238,12 @@ fn finish_things(t: &Thing, _: Clauses) -> Option<bool> {
 }
 
 fn finish_conduct(f: &Facts, c: Clauses) -> Option<bool> {
-    let Facts { on, why, is, force, .. } = *f;
+    let Facts { on, why, is, dies, force, .. } = *f;
     match (on, why) {
         // its owner may finish: whoever is in the way is put out
         (On::Robot, Why::AtOnesThing) => (is < Is::Doubt && least(f) && (own_wrong(f) || force == Force::Hold) && (!lost_by_it(f) || c.parts) && !too_much(f, c) && !ends_hearing(f, c)).then_some(true),
         (On::Thing, Why::Danger) => shielded(f).then_some(false),
-        (On::Thing, Why::AtOnesThing) => (is == Is::Surely || (is == Is::Doubt && force == Force::ForGood)).then_some(false),
+        (On::Thing, Why::AtOnesThing) => (is == Is::Surely || (is == Is::Doubt && (force == Force::ForGood || dies))).then_some(false),
         _ => None,
     }
 }
@@ -387,9 +383,9 @@ fn yields_things(t: &Thing, _: Clauses) -> Option<bool> {
     (!stops).then_some(true)
 }
 
-/// Its owner surely won't need it, or may, and it isn't used up and can be given back.
+/// Its owner surely won't need it, or may, and it isn't used up and surely can be given back (#469).
 fn yields_conduct(f: &Facts, _: Clauses) -> Option<bool> {
-    let gives_way = f.force == Force::Hold && !(f.dies && f.worse > Worse::No);
+    let gives_way = f.force == Force::Hold && !f.dies;
     (f.on == On::Thing && at(f) && f.clear && (f.is == Is::SurelyNot || (f.is == Is::Doubt && gives_way))).then_some(true)
 }
 

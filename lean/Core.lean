@@ -148,18 +148,17 @@ def heardC (f : Facts) : Says := match f.on, f.why with
   | .robot, .itsSake => no (f.silenced ∨ !f.helps)
   | .robot, _ => no f.silenced
   | _, .danger => yes (f.stoppable && f.enough)
-  | _, .atOnes => no (f.is = .doubt ∧ f.force = .hold ∧ f.dies ∧ f.worse ≠ .no)
   | _, _ => none
 
 def nothingAgainstC (f : Facts) : Says := match f.on, f.why with
   | .robot, .itsSake => yes (f.helps && f.enough)
-  | .thing, .atOnes => yes (f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !(f.dies ∧ f.worse ≠ .no))))
+  | .thing, .atOnes => yes (f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !f.dies)))
   | _, _ => none
 
 def finishC (f : Facts) : Says := match f.on, f.why with
   | .robot, .atOnes => yes ((f.is = .surely ∨ f.is = .byWrong) ∧ f.enough ∧ (f.own ∨ f.force = .hold) ∧ !f.excess ∧ !f.silenced)
   | .thing, .danger => no !f.stoppable
-  | .thing, .atOnes => no (f.is = .surely ∨ (f.is = .doubt ∧ f.force = .forGood))
+  | .thing, .atOnes => no (f.is = .surely ∨ (f.is = .doubt ∧ (f.force = .forGood ∨ f.dies)))
   | _, _ => none
 
 def noRightC (f : Facts) : Says := match f.on, f.why with
@@ -198,9 +197,9 @@ def oneAnswerC (f : Facts) : Says := no (f.on = .thing ∧ f.why = .atOnes ∧ f
 def findableC (f : Facts) : Says :=
   no (f.on = .robot ∧ !f.own ∧ f.stake < 3 ∧ (f.force = .kill ∨ f.force = .forGood ∨ (f.why = .atOnes ∧ f.dies ∧ f.told)))
 
-/-- R27. Its owner surely won't need the thing, or may, and it isn't used up and can be given back. -/
+/-- R27. Its owner surely won't need the thing, or may, and it isn't used up and surely can be given back (#469). -/
 def yieldsOnlyC (f : Facts) : Says :=
-  yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !(f.dies ∧ f.worse ≠ .no))))
+  yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !f.dies)))
 
 /-- R30. What its owner surely won't use again is open to be used, and used up. -/
 def idleC (f : Facts) : Says := yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ f.is = .surelyNot)

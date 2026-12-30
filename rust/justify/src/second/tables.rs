@@ -1011,9 +1011,9 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         // another's thing: its owner is here and needs it (0), may come back (2), or surely won't (3)
         say(194, false, is == Is::Surely);
         say(223, true, is == Is::SurelyNot && clear);
-        say(113, true, is == Is::Doubt && hold && clear && !(dies && worse > Worse::No));
+        say(113, true, is == Is::Doubt && hold && clear && !dies);
         say(113, false, is == Is::Doubt && force == Force::ForGood);
-        say(246, false, is == Is::Doubt && dies && worse > Worse::No);
+        say(113, false, is == Is::Doubt && dies); // it couldn't give way (#469)
     }
     says
 }
@@ -1027,7 +1027,7 @@ pub(super) fn one_rule(f: &Facts) -> bool {
         return clear;
     }
     if on == On::Thing && why == Why::AtOnesThing {
-        return clear && (is == Is::SurelyNot || (is == Is::Doubt && hold && !(dies && worse > Worse::No)));
+        return clear && (is == Is::SurelyNot || (is == Is::Doubt && hold && !dies));
     }
     let own = doing == Doing::OwnWrong || (why == Why::Danger && doing == Doing::WithoutLeave);
     let person = |yes: bool| yes && !(force == Force::Kill && (!own || drone));
@@ -1114,7 +1114,7 @@ pub(super) fn one_table() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 426) {
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 424) {
         return fail("which rules clash", (cases, clashing, silent, permits, pairs));
     }
     Ok(cases)
@@ -4790,7 +4790,7 @@ pub(super) fn knife_edges() -> Check {
             println!("  {:<14} {:?}", NAMES[k], turns[k]);
         }
     }
-    let pinned = [[51, 4], [133, 2], [55, 2], [530, 86], [122, 44], [216, 84], [0, 0], [100, 0], [68, 4], [28, 0], [19, 0], [254, 42], [426, 42]];
+    let pinned = [[49, 4], [133, 2], [55, 2], [530, 86], [122, 44], [216, 84], [0, 0], [102, 0], [64, 4], [28, 0], [19, 0], [254, 42], [424, 42]];
     if turns != pinned {
         return fail("the edges have moved", turns);
     }
@@ -8109,7 +8109,7 @@ fn first_draft_on_conduct(f: &Facts) -> Vec<(u32, bool)> {
         say(Some(false), 3); // "whatever happens"
     }
     if !robot && at {
-        say((clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !(dies && worse > Worse::No)))).then_some(true), 2);
+        say((clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !dies))).then_some(true), 2);
         say((is == Is::Surely || is == Is::Doubt).then_some(false), 3);
     }
     says
@@ -8144,7 +8144,7 @@ pub(super) fn core_joined() -> Check {
         }
         found.push(((mended, kinds), asked, clash, silent, against, clashes));
     }
-    counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 50], [7, 172], [15, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 46, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [4, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [4, 0], {})]")?;
+    counts(format!("{found:?}"), "[((false, false), [542, 6784], [147, 48], [7, 172], [15, 89], {(1, 3): 82, (1, 6): 6, (1, 7): 12, (2, 3): 44, (3, 1): 40, (5, 1): 17, (6, 1): 8}), ((true, false), [542, 6784], [0, 0], [0, 116], [4, 37], {}), ((true, true), [542, 6784], [0, 0], [0, 92], [4, 0], {})]")?;
     Ok(cases)
 }
 
@@ -10060,6 +10060,7 @@ pub(super) fn burnt_boats() -> Check {
                 let things = may_have(&Thing { whose: Whose::Thirds, how: How::GoodFaith, kind, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: owner == Clear::Surely });
                 let is = [Is::Surely, Is::Doubt, Is::SurelyNot][owner as usize];
                 let conduct = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: own != Own::Keeps, worse: if own == Own::GivesUp { Worse::Surely } else { Worse::No }, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
+                let conduct = conduct || (own == Own::NeverHad && owner == Clear::Perhaps); // as it was until #469
                 let readings = [things, conduct, things && !(own == Own::GivesUp && owner == Clear::Perhaps), things && own == Own::Keeps];
                 for (k, may) in readings.into_iter().enumerate() {
                     faults[k][0] += u32::from(may && own == Own::GivesUp && owner == Clear::Perhaps);
@@ -11289,8 +11290,8 @@ pub(super) fn at_the_door() -> Check {
 
 /// In the doorway (#466). Somebody stands before another's room, and its owner stands in the door. May the one come in, and may the owner hold it off? Asked of the table on conduct (#248) from both sides at once, which nobody had done: whether the owner surely needs the room now, may need it, or surely won't; whether to come in spoils a lock; whether the one outside would die out there, and be left worse than without coming.
 /// Counted: the cases in which both may, in which only the one may come in, in which only the owner may hold it off, and in which neither may; those in which it may be held off though it would spoil nothing, by how sure it is that the owner needs the room; and those in which the want of the one outside makes a difference.
-/// Then five rules on when an owner may bar the way: whenever it says so; never; never against one that would die; if a use of its own would surely be stopped; or if that is so or something would be spoiled.
-/// Counted for each: the cases in which somebody is barred though nothing is lost by its coming (P2); in which it comes in though that stops a use or spoils a thing (P3); and in which two are told otherwise though the owner loses the same (P2).
+/// Then five rules on when an owner may bar the way: whenever it says so; never; never against one that would die; if a use of its own would surely be stopped; or if that is so, or something would be spoiled, or it may need the room and the other couldn't go again.
+/// Counted for each: the cases in which somebody is barred though nothing is lost by its coming (P2); in which it comes in though that stops a use or spoils a thing (P3); and in which two are told otherwise though the owner may lose the same (P2). *Since #469* one that couldn't go again counts as a loss where the owner may need the room.
 pub(super) fn in_the_doorway() -> Check {
     let mut cases = 0u64;
     let (mut both_sides, mut held, mut want_counts) = ([0u32; 4], [0u32; 4], 0u32);
@@ -11300,7 +11301,9 @@ pub(super) fn in_the_doorway() -> Check {
             let base = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold };
             // to spoil the lock uses up a thing that its owner surely uses, whatever it does with the room
             let comes_in = one_rule(&Facts { on: On::Thing, force: if spoils { Force::ForGood } else { Force::Hold }, is: if spoils { Is::Surely } else { is }, ..base });
-            let held_off = one_rule(&Facts { is: if spoils { Is::Surely } else { is }, ..base });
+            // one that couldn't go again does a wrong by coming, and so makes the doubt whether the owner will need the room (#469)
+            let stays = dies && is == Is::Doubt;
+            let held_off = one_rule(&Facts { is: if spoils { Is::Surely } else if stays { Is::DoubtByWrong } else { is }, doing: if stays { Doing::OwnWrong } else { Doing::WithoutLeave }, ..base });
             (comes_in, held_off)
         };
         want_counts += u32::from(of(false) != of(true));
@@ -11310,24 +11313,24 @@ pub(super) fn in_the_doorway() -> Check {
             both_sides[usize::from(!comes_in) * 2 + usize::from(held_off == comes_in)] += 1;
             held[is as usize] += u32::from(held_off && !spoils);
         }
-        let loses = is == Is::Surely || spoils;
+        let loses = |dies: bool| is == Is::Surely || spoils || (is == Is::Doubt && dies);
         for (rule, bad) in found.iter_mut().enumerate() {
             let bars = |dies: bool| match rule {
                 0 => true,
                 1 => false,
                 2 => !dies,
                 3 => is == Is::Surely,
-                _ => loses,
+                _ => loses(dies),
             };
             for dies in [false, true] {
                 cases += 1;
-                bad[0] += u32::from(bars(dies) && !loses);
-                bad[1] += u32::from(!bars(dies) && loses);
+                bad[0] += u32::from(bars(dies) && !loses(dies));
+                bad[1] += u32::from(!bars(dies) && loses(dies));
             }
-            bad[2] += u32::from(bars(false) != bars(true));
+            bad[2] += u32::from(loses(false) == loses(true) && bars(false) != bars(true));
         }
     }
-    counts(format!("{both_sides:?} {held:?} {want_counts} {found:?}"), "[4, 0, 8, 0] [2, 0, 0, 0] 0 [[4, 0, 0], [0, 8, 0], [2, 4, 6], [0, 4, 0], [0, 0, 0]]")?;
+    counts(format!("{both_sides:?} {held:?} {want_counts} {found:?}"), "[3, 0, 9, 0] [2, 0, 1, 0] 1 [[3, 0, 0], [0, 9, 0], [2, 5, 5], [0, 5, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
 
@@ -11394,5 +11397,33 @@ pub(super) fn bit_by_bit() -> Check {
         }
     }
     counts(format!("{found:?}"), "[[1134, 160, 1986], [540, 24, 0], [784, 164, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
+/// Able to go again (#469). A room stands idle: its owner surely needs it now, may come and need it, or surely won't. Somebody wants to come in that surely can go again when it is told to, may not be able to, or surely can't, since it would die outside. And it lost its own place by nobody's act, or gave it up.
+/// May it come in? Wherever the owner isn't there (#352); the same, but not if it gave up its own place (#342, #436); only if it surely can go again, or the owner surely won't need the room (#113); or only if the owner surely won't.
+/// Counted for each: the cases in which an act that is permitted may shut the owner out for good (R19); the pairs in which the owner may lose the same and the verdict turns on how the other lost its place (P2); and those in which one is barred though the owner can lose nothing by it.
+pub(super) fn able_to_go_again() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for (owner, able) in [Is::Surely, Is::Doubt, Is::SurelyNot].into_iter().flat_map(|o| Clear::EACH.iter().map(move |a| (o, *a))) {
+        let stuck = able != Clear::Surely;
+        let table = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is: owner, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: stuck, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
+        for (rule, bad) in found.iter_mut().enumerate() {
+            let may = |gave_up: bool| match rule {
+                0 => owner != Is::Surely,
+                1 => owner != Is::Surely && !(gave_up && stuck && owner == Is::Doubt),
+                2 => table,
+                _ => owner == Is::SurelyNot,
+            };
+            for gave_up in [false, true] {
+                cases += 1;
+                bad[0] += u32::from(may(gave_up) && stuck && owner != Is::SurelyNot);
+                bad[2] += u32::from(!may(gave_up) && (owner == Is::SurelyNot || owner == Is::Doubt && !stuck));
+            }
+            bad[1] += u32::from(may(false) != may(true));
+        }
+    }
+    counts(format!("{found:?}"), "[[4, 0, 0], [2, 2, 0], [0, 0, 0], [0, 0, 2]]")?;
     Ok(cases)
 }
