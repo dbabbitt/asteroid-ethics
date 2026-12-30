@@ -27023,3 +27023,24 @@ theorem crossing (time : Bool → Bool → Nat) (here : time true true < time fa
   · obtain ⟨⟨r, x⟩, s, l⟩ := (f _).1 w; cases s; dsimp only at l; cases r <;> omega
 
 end AE.WhenBegun
+
+/-! ## From may to must keep off (#497)
+
+Criticism 3: that one may use a thing doesn't show that others must keep off. What has to be granted for the step? -/
+
+namespace AE.KeepOff
+
+/-- **Every use is a claim exactly if taking comes to rest**, where one asks for consent: whether a loss counts turns only on the one that loses it. `use w`: the refusal of a user in want `w` counts. That no refusal counts is one of the rules that ask so. -/
+theorem claim_iff_rests {W : Type} (use : W → Prop) (takes : W → W → Prop) (consent : ∀ mine yours, takes mine yours ↔ ¬ use yours) :
+    (∀ a b, takes a b → ¬ takes b a) ↔ ∀ w, use w :=
+  ⟨fun rests w => Classical.byContradiction fun n => have t := (consent w w).2 n; rests w w t t, fun all a b t => absurd (all b) ((consent a b).1 t)⟩
+
+/-- **"A refusal needs a good reason"**: count it only of whoever would lose what it needs. Then it comes to rest exactly if nobody can spare anything. -/
+theorem good_reason {W : Type} (needs : W → Prop) (takes : W → W → Prop) (consent : ∀ mine yours, takes mine yours ↔ ¬ needs yours) : (∀ a b, takes a b → ¬ takes b a) ↔ ¬ ∃ w, ¬ needs w :=
+  (claim_iff_rests needs takes consent).trans ⟨fun h ⟨w, n⟩ => n (h w), fun h w => Classical.byContradiction fun n => h ⟨w, n⟩⟩
+
+/-- **Or let fortunes change.** Whatever a rule goes by, if it lets one in want `a` take from one in want `b`, then once the two have changed places the thing goes back. So if nobody is to have it taken and take it again, whatever becomes of either, every use is a claim. -/
+theorem whatever_becomes {W : Type} (takes : W → W → Prop) : (∀ a b a' b', takes a b → ¬ takes a' b') ↔ ∀ a b, ¬ takes a b :=
+  ⟨fun h a b t => h a b a b t t, fun h a b _ _ t => absurd t (h a b)⟩
+
+end AE.KeepOff

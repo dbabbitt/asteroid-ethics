@@ -12170,3 +12170,28 @@ pub(super) fn when_begun() -> Check {
     counts(format!("{found:?}"), "[4096, 4096, 0, 3658, 438, 498, 2247]")?;
     Ok(cases)
 }
+
+/// From may to must keep off (#497). Two robots, each in one of three wants, and every rule on who may take what the other uses, by the wants of both: 512. Counted for all: those that ask for consent, so that whether a loss counts turns on the loser alone;
+/// of these, those that come to rest while nobody's want changes; those of all that come to rest so; those that come to rest whatever becomes of either; and those by which every use is a claim. Last, of the 512, those that come to rest and treat a use as no claim: all of them weigh.
+pub(super) fn keep_off() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 6];
+    for k in 0..512u32 {
+        cases += 1;
+        let takes = |mine: u32, yours: u32| k >> (3 * mine + yours) & 1 == 1;
+        let pairs = || (0..3u32).flat_map(|a| (0..3u32).map(move |b| (a, b)));
+        let consent = pairs().all(|(a, b)| takes(a, b) == takes(0, b));
+        let rests = pairs().all(|(a, b)| !takes(a, b) || !takes(b, a));
+        // it may be taken, and later, in whatever want the two are then, taken back
+        let for_good = !pairs().any(|(a, b)| takes(a, b) && pairs().any(|(c, d)| takes(c, d)));
+        let claim = pairs().all(|(a, b)| !takes(a, b));
+        if consent && rests != claim || for_good != claim {
+            return fail("a claim", k);
+        }
+        for (n, yes) in found.iter_mut().zip([consent, consent && rests, rests, for_good, claim, rests && !claim && !consent]) {
+            *n += u32::from(yes);
+        }
+    }
+    counts(format!("{found:?}"), "[8, 1, 27, 1, 1, 26]")?;
+    Ok(cases)
+}
