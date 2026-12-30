@@ -12065,3 +12065,30 @@ pub(super) fn without_consent() -> Check {
     counts(format!("{found:?} {} {}", kinds[0].len(), kinds[1].len()), "[[256, 64, 16, 8, 12, 48], [16, 4, 2, 1, 1, 4]] 2 1")?;
     Ok(cases)
 }
+
+/// One rule, asked for each conduct by itself (#494). Two ways to conduct oneself, three ways things may be, every way each looks (two signs), and whether the attack then goes on: 4096 cases; and each of the four rules that hold by the sign.
+/// A rule is right if it holds where the attack goes on, and not under a sign under which it surely doesn't. Counted: the cases in which some rule is right for each conduct taken alone; how many rules are right for all that may be seen (one in each case);
+/// in which by one conduct the attack may go on under a sign, and by the other it surely doesn't; of those, in which no rule is right for each alone; and in which by one conduct it might go on and by the other it is seen to be over, and of those again.
+pub(super) fn asked_of_each() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 6];
+    for (looks, goes) in (0..64u32).flat_map(|k| (0..64u32).map(move |g| (k, g))) {
+        cases += 1;
+        let sees = |c: u32, w: u32| looks >> (3 * c + w) & 1;
+        let on = |c: u32, w: u32| goes >> (3 * c + w) & 1 == 1;
+        // under this sign the attack may go on, by this conduct
+        let open = |c: u32, s: u32| (0..3).any(|w| sees(c, w) == s && on(c, w));
+        let each = (0..4u32).any(|hold| (0..2).all(|s| (0..2).all(|c| (hold >> s & 1 == 1) == open(c, s))));
+        // it holds wherever the attack goes on, and nowhere under a sign under which it surely doesn't: how many rules do that
+        let once = (0..4u32).filter(|hold| (0..6).all(|k| !on(k / 3, k % 3) || hold >> sees(k / 3, k % 3) & 1 == 1) && (0..2).all(|s| hold >> s & 1 == 0 || open(0, s) || open(1, s))).count() as u32;
+        found[1] += once;
+        let apart = (0..2).any(|s| open(0, s) != open(1, s));
+        // by one it may go on, and by the other it is plain that it is over
+        let ended = (0..2).any(|c| (0..2).any(|s| open(c, s)) && (0..3).all(|w| !open(0, sees(1 - c, w)) && !open(1, sees(1 - c, w))));
+        for (n, yes) in found.iter_mut().zip([each, false, apart, apart && !each, ended, ended && !each]) {
+            *n += u32::from(yes);
+        }
+    }
+    counts(format!("{found:?}"), "[1110, 4096, 2986, 2986, 76, 76]")?;
+    Ok(cases)
+}

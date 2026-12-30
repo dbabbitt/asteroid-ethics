@@ -480,14 +480,15 @@ pub(super) fn way_out() -> Check {
     for (looks, goes, less) in (0..64u32).flat_map(|k| (0..64u32).flat_map(move |g| (0..4u32).map(move |l| (k, g, l)))) {
         let sees = |c: u32, w: u32| looks >> (3 * c + w) & 1;
         let on = |c: u32, w: u32| goes >> (3 * c + w) & 1 == 1;
-        let open = |c: u32, w: u32| (0..3).any(|v| sees(c, v) == sees(c, w) && on(c, v));
+        // others go by what they see, and not by the conduct itself (#494)
+        let open = |c: u32, w: u32| (0..2).any(|d| (0..3).any(|v| sees(d, v) == sees(c, w) && on(d, v)));
         let spare = |s: u32| less >> s & 1 == 1;
         for w in 0..3u32 {
             cases += 1;
             // #169's rule, and its way out
             let held = |c: u32| open(c, w) && !spare(sees(c, w));
             let out = (0..2).any(|c| !held(c));
-            if out != (0..2).any(|c| (0..3).all(|v| sees(c, v) != sees(c, w) || !on(c, v)) || spare(sees(c, w))) {
+            if out != (0..2).any(|c| (0..6).all(|k| sees(k / 3, k % 3) != sees(c, w) || !on(k / 3, k % 3)) || spare(sees(c, w))) {
                 return fail("a way out", (looks, goes, less, w));
             }
             shut += !out as u32;
@@ -503,7 +504,7 @@ pub(super) fn way_out() -> Check {
             }
         }
     }
-    if shut != 9522 {
+    if shut != 15612 {
         return fail("no conduct ends it", shut);
     }
     Ok(cases)

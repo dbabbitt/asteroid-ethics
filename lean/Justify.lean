@@ -19633,21 +19633,21 @@ open AE.Holding (Fair hold_only)
 
 variable {W C S : Type}
 
-/-- **It can end the hold exactly if** by some lawful conduct it would be seen to be over, or something less would then do. -/
-theorem way_out (seen : C → W → S) (goes : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : ∀ c, Fair (seen c) (goes c) wrong less hold) (w : W) (did : ∀ c, wrong (seen c w)) :
-    (∃ c, lawful c ∧ ¬ hold (seen c w)) ↔ ∃ c, lawful c ∧ ((∀ v, seen c v = seen c w → ¬ goes c v) ∨ less (seen c w)) := by
+/-- **It can end the hold exactly if** by some lawful conduct it would be seen to be over, or something less would then do. What others see is all they go by, so one rule is asked of every conduct together. (Till #494 it was asked of each taken alone, which contradicts itself where a conduct ends the danger: `asked_of_each`.) -/
+theorem way_out (seen : C → W → S) (goes : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : Fair (fun p : C × W => seen p.1 p.2) (fun p => goes p.1 p.2) wrong less hold) (w : W) (did : ∀ c, wrong (seen c w)) :
+    (∃ c, lawful c ∧ ¬ hold (seen c w)) ↔ ∃ c, lawful c ∧ ((∀ d v, seen d v = seen c w → ¬ goes d v) ∨ less (seen c w)) := by
   constructor
   · rintro ⟨c, l, n⟩
-    refine ⟨c, l, Classical.byContradiction fun k => n ((hold_only _ _ _ _ _ (f c) _).2 ⟨did c, ?_, fun m => k (Or.inr m)⟩)⟩
-    exact Classical.byContradiction fun o => k (Or.inl fun v e g => o ⟨v, e, g⟩)
+    refine ⟨c, l, Classical.byContradiction fun k => n ((hold_only _ _ _ _ _ f _).2 ⟨did c, ?_, fun m => k (Or.inr m)⟩)⟩
+    exact Classical.byContradiction fun o => k (Or.inl fun d v e g => o ⟨(d, v), e, g⟩)
   · rintro ⟨c, l, o | m⟩
-    · exact ⟨c, l, (f c).sure _ o⟩
-    · exact ⟨c, l, (f c).spared _ m⟩
+    · exact ⟨c, l, f.sure _ fun p e => o p.1 p.2 e⟩
+    · exact ⟨c, l, f.spared _ m⟩
 
 /-- **Giving up what the attack needs, for others to see, is enough**: `has c v`, that it still has it. -/
-theorem gives_up (seen : C → W → S) (goes has : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : ∀ c, Fair (seen c) (goes c) wrong less hold) (needs : ∀ c v, goes c v → has c v)
-    (w : W) (c : C) (l : lawful c) (plain : ∀ v, seen c v = seen c w → ¬ has c v) : ∃ c, lawful c ∧ ¬ hold (seen c w) :=
-  ⟨c, l, (f c).sure _ fun v e g => plain v e (needs c v g)⟩
+theorem gives_up (seen : C → W → S) (goes has : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : Fair (fun p : C × W => seen p.1 p.2) (fun p => goes p.1 p.2) wrong less hold) (needs : ∀ c v, goes c v → has c v)
+    (w : W) (c : C) (l : lawful c) (plain : ∀ d v, seen d v = seen c w → ¬ has d v) : ∃ c, lawful c ∧ ¬ hold (seen c w) :=
+  ⟨c, l, f.sure _ fun p e g => plain p.1 p.2 e (needs p.1 p.2 g)⟩
 
 /-- **Then whoever is still held chose it**: it conducts itself otherwise than it might. -/
 theorem own_choice (seen : C → W → S) (lawful : C → Prop) (hold : S → Prop) (w : W) (now : C) (held : hold (seen now w)) (out : ∃ c, lawful c ∧ ¬ hold (seen c w)) : ∃ c, lawful c ∧ c ≠ now ∧ ¬ hold (seen c w) := by
@@ -26931,3 +26931,23 @@ theorem need_asks_none : ∃ takes : Bool → Bool → Prop, (∀ a b, takes a b
     fun ⟨_, h⟩ => absurd ((h false false).2 ((h true false).1 ⟨rfl, rfl⟩)).1 (by simp)⟩
 
 end AE.WithoutConsent
+
+/-! ## One rule, asked for each conduct by itself (#494)
+
+Till now `way_out` and `gives_up` (#198) asked that one rule on holding be right for each conduct *taken alone*. -/
+
+namespace AE.AskedOfEach
+open AE.Holding (Fair)
+variable {W C S : Type}
+
+/-- **It asked too much**: if by one conduct the attack may go on under some sign, and by another it surely doesn't under that sign, no rule can be right for each of the two taken alone. So the premise said that a danger is never ended by conduct. -/
+theorem asked_of_each (seen : C → W → S) (goes : C → W → Prop) (wrong less hold : S → Prop) (f : ∀ c, Fair (seen c) (goes c) wrong less hold) (c d : C) (v : W) (g : goes c v) (did : wrong (seen c v)) (n : ¬ less (seen c v))
+    (over : ∀ w, seen d w = seen c v → ¬ goes d w) : False := (f d).sure _ over ((f c).defended v g did n)
+
+/-- **Asked once, of every conduct together, it can be met**, whatever is seen: and one that puts the weapon down for all to see is let go, while the one that keeps it is held. -/
+theorem put_down : ∃ (seen : Bool → Bool → Bool) (goes : Bool → Bool → Prop) (hold : Bool → Prop), Fair (fun p : Bool × Bool => seen p.1 p.2) (fun p => goes p.1 p.2) (fun _ => True) (fun _ => False) hold ∧
+    (∃ w, goes true w ∧ hold (seen true w)) ∧ ∀ w, ¬ goes false w ∧ ¬ hold (seen false w) :=
+  ⟨fun c _ => c, fun c w => c = true ∧ w = true, fun s => s = true, ⟨fun _ n => absurd trivial n, fun _ l => l.elim, fun _ o h => o (true, true) h.symm ⟨rfl, rfl⟩, fun _ g _ _ => g.1⟩,
+    ⟨true, ⟨rfl, rfl⟩, rfl⟩, fun _ => ⟨fun g => (nomatch g.1), fun h => (nomatch h)⟩⟩
+
+end AE.AskedOfEach

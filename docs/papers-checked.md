@@ -48,6 +48,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #191 | #193 | kept up |
 | #192 | #193 | kept up |
 | #194 | #196 | kept up |
+| #198 | #494 | `gives_up` isn't cited there |
 | #200 | #391 | kept up |
 | #212 | #313 | kept up |
 | #219 | #237 | not named there |
@@ -235,3 +236,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |
 | #490 | #491 | the papers cite none of what is new |
+| #491 | #494 | the papers cite none of the two theorems |
