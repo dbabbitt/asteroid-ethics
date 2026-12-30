@@ -12035,3 +12035,33 @@ pub(super) fn everybody_else() -> Check {
     counts(format!("{found:?}"), "[150, 57, 60, 4000, 852, 672, 1480, 630, 396]")?;
     Ok(cases)
 }
+
+/// Whose loss asks for consent (#493)? Two robots, each in want of a thing or able to spare it, and one thing. An account says of eight losses whether they count: the chance of one that is in want or not, taken by one that is or isn't;
+/// and likewise a use it has begun. One may do what brings the other, which refuses, no loss that counts. 256 accounts; 16 of them don't look at what the doer would lose.
+/// Counted for all, and for those 16: the accounts there are; that let one of two in like want begin with what nobody has; that let one in want finish as well; by which moreover the two can't take the thing from each other for ever;
+/// that let begin and come to rest, with nothing said of who is in want; and that come to rest, with nothing said of beginning. Of the fourth, how many differ in who may take what from whom.
+pub(super) fn without_consent() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 6]; 2];
+    let mut kinds = [std::collections::BTreeSet::new(), std::collections::BTreeSet::new()];
+    for k in 0..256u32 {
+        cases += 1;
+        // whose loss, and whose doing: 1 is in want
+        let chance = |whose: u32, by: u32| k >> (2 * whose + by) & 1 == 1;
+        let used = |whose: u32, by: u32| k >> (4 + 2 * whose + by) & 1 == 1;
+        let consent = (0..2).all(|w| chance(w, 0) == chance(w, 1) && used(w, 0) == used(w, 1));
+        let begins = (0..2).all(|w| !chance(w, w));
+        let heard = (0..2).all(|by| used(1, by));
+        let rests = (0..2).all(|a| (0..2).all(|b| used(a, b) || used(b, a)));
+        for (n, kind) in found.iter_mut().zip(&mut kinds).take(1 + usize::from(consent)) {
+            for (n, yes) in n.iter_mut().zip([true, begins, begins && heard, begins && heard && rests, begins && rests, rests]) {
+                *n += u32::from(yes);
+            }
+            if begins && heard && rests {
+                kind.insert(k >> 4);
+            }
+        }
+    }
+    counts(format!("{found:?} {} {}", kinds[0].len(), kinds[1].len()), "[[256, 64, 16, 8, 12, 48], [16, 4, 2, 1, 1, 4]] 2 1")?;
+    Ok(cases)
+}

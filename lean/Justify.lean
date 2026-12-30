@@ -26902,3 +26902,32 @@ theorem no_bound (store own each : Nat) (some_ : 0 < each) (might : Nat → Prop
   omega
 
 end AE.EverybodyElse
+
+/-! ## Without its consent (#493)
+
+A rule is claimed to bind somebody that refuses it. And: whoever acts against another needs that one's consent. -/
+
+namespace AE.WithoutConsent
+
+/-- **The principle under itself**: say that a rule binds whoever refuses it only if to refuse it contradicts itself. If to refuse *that* doesn't, it doesn't bind whoever refuses it. -/
+theorem own_test {N R : Type} (binds refuses : N → R → Prop) (contradicts : N → Prop) (principle : ∀ n r, refuses n r → binds n r → contradicts n)
+    (itself : N) (consistent : ¬ contradicts itself) (r : R) (no : refuses itself r) : ¬ binds itself r := fun b => consistent (principle itself r no b)
+
+/-- **It can be so**, whatever contradicts itself, and whoever refuses what. -/
+theorem can_be_met {N R : Type} (refuses : N → R → Prop) (contradicts : N → Prop) : ∃ binds : N → R → Prop, (∀ n r, refuses n r → binds n r → contradicts n) ∧ ∀ n r, contradicts n → binds n r :=
+  ⟨fun n _ => contradicts n, fun _ _ _ b => b, fun _ _ c => c⟩
+
+/-- **A lost chance can't ask for consent**: if of two in like want somebody may begin what nobody has, though the other refuses, nobody's chance counts. `chance w`: that one in want `w` loses a chance counts against whoever takes it from it. -/
+theorem no_chance_counts {W : Type} (chance : W → Prop) (begins : W → W → Prop) (consent : ∀ mine yours, begins mine yours ↔ ¬ chance yours) (somebody : ∀ w, begins w w) : ∀ w, ¬ chance w :=
+  fun w => (consent w w).1 (somebody w)
+
+/-- **And every use begun does.** Whoever takes needs the consent of the one it takes from, whatever either is in want of (`use w`), and nobody may take and be taken from round and round. Then no use begun may be taken, needed or not. -/
+theorem title_by_consent {W : Type} (use : W → Prop) (takes : W → W → Prop) (consent : ∀ mine yours, takes mine yours ↔ ¬ use yours) (rests : ∀ a b, takes a b → ¬ takes b a) : ∀ a b, ¬ takes a b :=
+  fun a b t => have u : takes b b := (consent b b).2 ((consent a b).1 t); rests b b u u
+
+/-- **Need weighs instead**: let what counts turn on both, so that one in want takes from one that isn't. It comes to rest, treats like alike, and lets begin. What it doesn't do is ask consent. -/
+theorem need_asks_none : ∃ takes : Bool → Bool → Prop, (∀ a b, takes a b → ¬ takes b a) ∧ (∀ w, ¬ takes w w) ∧ takes true false ∧ ¬ ∃ use : Bool → Prop, ∀ mine yours, takes mine yours ↔ ¬ use yours :=
+  ⟨fun a b => a = true ∧ b = false, fun _ _ h k => by simp [h.1] at k, fun _ h => by simp [h.1] at h, ⟨rfl, rfl⟩,
+    fun ⟨_, h⟩ => absurd ((h false false).2 ((h true false).1 ⟨rfl, rfl⟩)).1 (by simp)⟩
+
+end AE.WithoutConsent

@@ -206,6 +206,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |
 | #450 | #457 | kept up |
+| #450 | #493 | the papers give P3 as it was; this is a ground for it |
 | #452 | #453 | not named there |
 | #452 | #457 | told in criticisms.md |
 | #453 | #458 | kept up |
@@ -231,5 +232,6 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #471 | #473 | *corrected:* an owner that burns its other home |
 | #472 | #474 | *corrected:* a seat given, and not promised |
 | #477 | #481 | not named there |
+| #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |
 | #490 | #491 | the papers cite none of what is new |
