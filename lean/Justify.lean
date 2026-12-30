@@ -22860,9 +22860,9 @@ def rest : List (E R C) → List C
   | .use _ :: h => rest h
   | .quit _ :: h => rest h
 
-/-- **Title, whatever happens.** `back`: whoever lets go leaves the thing as if it hadn't used it, and what happened meanwhile has happened. `none_s`: to let go what is open to all changes nothing. -/
+/-- **Title, whatever happens.** `back`: whoever began when the thing was open to all, and lets go, leaves it as if it hadn't used it, and what happened meanwhile has happened. (Till #490 it was asked of whoever *might* use it, its owner too, and that contradicts the rest: `asked_too_much`.) `none_s`: to let go what is open to all changes nothing. -/
 theorem only_title (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
-    (back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
     (same : ∀ A h x c, L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (h : List (E R C)) (y : R) :
     L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y := by
   have key : ∀ h : List (E R C), (AE.Why.own (acts h) = none ∧ ∀ y, L A h y) ∨ ∃ z l h', AE.Why.own (acts h) = some z ∧ h = l ++ .use z :: h' ∧ E.quit z ∉ l ∧ ∀ y, L A h' y := by
@@ -22883,7 +22883,7 @@ theorem only_title (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f :
           · subst k
             refine .inl ⟨by simp [acts, AE.Why.own, o], fun y => ?_⟩
             rw [eq]
-            exact (back h' l z (m z) q y).2 (AE.Before.however_many L f b wrong same A h' y (m y) (rest l))
+            exact (back h' l z m q y).2 (AE.Before.however_many L f b wrong same A h' y (m y) (rest l))
           · exact .inr ⟨z, .quit x :: l, h', by simp [acts, AE.Why.own, o, k], by rw [eq]; rfl, by simp [q, k], m⟩
   rcases key h with ⟨o, all⟩ | ⟨z, l, h', o, eq, q, m⟩
   · exact ⟨fun _ => .inl o, fun _ => all y⟩
@@ -23030,7 +23030,7 @@ theorem from_going_on (L : Law R C) (f : Finishes L) (b : Blind L) (wrong : ∀ 
 
 /-- **Title from grounds**: `only_title` with R37 in the place of the condition on the moment. -/
 theorem title_from_grounds [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
-    (back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
     (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
     (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (h : List (E R C)) (y : R) :
     L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y :=
@@ -25560,10 +25560,10 @@ namespace AE.CoreQuestions
 /-- **Shut from the outset**: the rule that nobody may ever use a thing meets every condition of `title_from_grounds` but the first, that the thing is open at the outset. So that one has to be said. -/
 theorem shut_meets_the_rest {R C G : Type} (g : G) : ∃ (L : AE.Begun.Law R C) (against : List (AE.Begun.E R C) → R → G → Prop) (ok : (G → Prop) → Prop),
     AE.Begun.Finishes L ∧ AE.Begun.Blind L ∧ (∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y) ∧
-    (∀ A h l x, L A h x → AE.Begun.E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((AE.LetFinish.rest l).map .happens ++ h) y) ∧
+    (∀ A h l x, (∀ y, L A h y) → AE.Begun.E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((AE.LetFinish.rest l).map .happens ++ h) y) ∧
     (∀ A h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y) ∧ (∀ A h x, L A h x ↔ ok (against h x)) ∧
     (∀ h x c k, against (.happens c :: h) x k ↔ against (.happens c :: .use x :: h) x k) ∧ ∀ A h x, ¬ L A h x :=
-  ⟨fun _ _ _ => False, fun _ _ _ => True, fun s => ¬ s g, fun _ _ _ _ m => m.elim, fun _ _ _ _ => Iff.rfl, fun _ _ _ _ _ => Iff.rfl, fun _ _ _ _ m => m.elim,
+  ⟨fun _ _ _ => False, fun _ _ _ => True, fun s => ¬ s g, fun _ _ _ _ m => m.elim, fun _ _ _ _ => Iff.rfl, fun _ _ _ _ _ => Iff.rfl, fun _ _ _ x m => (m x).elim,
     fun _ _ _ m y => m y, fun _ _ _ => ⟨False.elim, fun n => n trivial⟩, fun _ _ _ _ => Iff.rfl, fun _ _ _ m => m⟩
 
 /-- **Open at the outset**, if whatever is forbidden has something that tells against it, and nothing tells against an act but a loss to somebody that can object. It is the same step for a stone and for a body with which nobody ever will argue. -/
@@ -26602,3 +26602,112 @@ theorem walking_off_can {W V : Type} (look : W → V) (done : W → Prop) (gone 
   ⟨fun _ _ e => by rw [e], w, off, n⟩
 
 end AE.WalkedOff
+
+/-! ## Premises that can be met (#490)
+
+A theorem whose premises contradict each other proves nothing. `title_from_grounds` was one: it asked of letting go that it leave a thing as if it hadn't been used by whoever let go, its owner too, that used it once more. -/
+
+namespace AE.CanBeMet
+open AE.Begun AE.LetFinish
+
+variable {R C : Type}
+
+/-- Title, on a record of acts and of whatever else happens. -/
+def byTitle [DecidableEq R] : Law R C := fun _ h y => AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y
+
+theorem owner_stays [DecidableEq R] (h : List (E R C)) (x : R) (o : AE.Why.own (acts h) = some x) (l : List (E R C)) (q : E.quit x ∉ l) : AE.Why.own (acts (l ++ h)) = some x := by
+  induction l with
+  | nil => exact o
+  | cons e l ih =>
+    have i := ih fun k => q (List.mem_cons_of_mem _ k)
+    cases e with
+    | use z => simp [acts, AE.Why.own, i]
+    | happens c => simpa [acts] using i
+    | quit z => simp [acts, AE.Why.own, i, show x ≠ z from fun k => q (by rw [k]; exact List.mem_cons_self ..)]
+
+theorem owner_begins [DecidableEq R] (h : List (E R C)) (x : R) (m : byTitle (fun _ => True) h x) : AE.Why.own (acts (.use x :: h)) = some x := by
+  rcases m with m | m <;> simp [acts, AE.Why.own, m]
+
+theorem acts_happen (h : List (E R C)) (l : List C) : acts (l.map .happens ++ h) = acts h := by
+  induction l with
+  | nil => rfl
+  | cons c l ih => exact ih
+
+/-- **As it was first asked, no rule meets it**: if letting go undoes a use for whoever might use the thing, and not only for one that began when it was open to all, the conditions of `only_title` contradict each other as soon as there are two robots. -/
+theorem asked_too_much [DecidableEq R] (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (same : ∀ A h x c, L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (x y : R) (ne : y ≠ x) : False := by
+  have t := only_title L A start f b wrong (fun h l x all => back h l x (all x)) none_s same
+  have k := (back [.use x] [] x ((t _ _).2 (.inr (by simp [acts, AE.Why.own]))) (by simp) y).1 ((t _ _).2 (.inl (by simp [acts, AE.Why.own])))
+  rcases (t _ _).1 k with n | n <;> simp [acts, rest, AE.Why.own] at n
+  exact ne n.symm
+
+/-- **As it is asked now, title meets it all.** -/
+theorem title_can_be_met [DecidableEq R] : ∃ (L : Law R C) (against : List (E R C) → R → R → Prop) (ok : (R → Prop) → Prop),
+    (∀ A y, L A [] y) ∧ Finishes L ∧ Blind L ∧ (∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y) ∧
+    (∀ A h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) ∧
+    (∀ A h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y) ∧ (∀ A h x, L A h x ↔ ok (against h x)) ∧
+    ∀ h x c k, against (.happens c :: h) x k ↔ against (.happens c :: .use x :: h) x k := by
+  refine ⟨byTitle, fun h x z => AE.Why.own (acts h) = some z ∧ z ≠ x, fun s => ∀ z, ¬ s z, fun _ _ => .inl rfl, fun A h x _ may l q y => ?_, fun _ _ _ _ => Iff.rfl, fun A h x no y => ?_,
+    fun A h l x all q y => ?_, fun A h x all y => ?_, fun A h x => ⟨?_, fun k => ?_⟩, fun h x c z => ?_⟩
+  · simp [byTitle, owner_stays _ x (owner_begins h x may) l q, eq_comm]
+  · cases e : AE.Why.own (acts h) with
+    | none => exact absurd (.inl e) no
+    | some z => simp [byTitle, acts, AE.Why.own, e]
+  · have o := owner_stays _ x (owner_begins h x (all x)) l q
+    exact ⟨fun _ => by simpa [byTitle, acts_happen] using all y, fun _ => .inl (by simp [acts, AE.Why.own, o])⟩
+  · rcases all x with o | o <;> exact .inl (by simp [acts, AE.Why.own, o])
+  · rintro (e | e) z ⟨e', ne⟩ <;> rw [e] at e'
+    · cases e'
+    · exact ne (Option.some.inj e').symm
+  · cases e : AE.Why.own (acts h) with
+    | none => exact .inl e
+    | some z =>
+      have same : z = x := Classical.byContradiction fun ne => k z ⟨e, ne⟩
+      exact .inr (by rw [e, same])
+  · show (AE.Why.own (acts h) = some z ∧ z ≠ x) ↔ (AE.Why.own (acts (.use x :: h)) = some z ∧ z ≠ x)
+    cases e : AE.Why.own (acts h) with
+    | none => simp [acts, AE.Why.own, e, eq_comm]
+    | some w => simp [acts, AE.Why.own, e]
+
+/-- What merely happens doesn't close what is open, by grounds and being let finish, and with nothing said of wrongs. -/
+theorem stays_open {G : Type} (L : Law R C) (f : Finishes L) (b : Blind L) (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (A : R → Prop) (h : List (E R C)) (x : R) (may : L A h x) (l : List C) : L A (l.map .happens ++ h) x := by
+  induction l with
+  | nil => exact may
+  | cons c l ih => exact (AE.Going.same_verdict L against ok r37 alike A _ x c).2 ((lasts L f b A _ x ih [.happens c] (by simp) x).2 rfl)
+
+/-- **Title from less**: `title_from_grounds` without the premise that a forbidden use changes nothing (R21). -/
+theorem title_from_less [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L) (b : Blind L)
+    (back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (h : List (E R C)) (y : R) :
+    L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y := by
+  have key : ∀ h : List (E R C), (AE.Why.own (acts h) = none ∧ ∀ y, L A h y) ∨ ∃ z l h', AE.Why.own (acts h) = some z ∧ h = l ++ .use z :: h' ∧ E.quit z ∉ l ∧ ∀ y, L A h' y := by
+    intro h
+    induction h with
+    | nil => exact .inl ⟨rfl, start⟩
+    | cons e h ih =>
+      rcases ih with ⟨o, all⟩ | ⟨z, l, h', o, eq, q, m⟩
+      · cases e with
+        | use x => exact .inr ⟨x, [], h, by simp [acts, AE.Why.own, o], rfl, by simp, all⟩
+        | quit x => exact .inl ⟨by simp [acts, AE.Why.own, o], none_s h x all⟩
+        | happens c => exact .inl ⟨o, fun y => stays_open L f b against ok r37 alike A h y (all y) [c]⟩
+      · cases e with
+        | use x => exact .inr ⟨z, .use x :: l, h', by simp [acts, AE.Why.own, o], by rw [eq]; rfl, by simp [q], m⟩
+        | happens c => exact .inr ⟨z, .happens c :: l, h', o, by rw [eq]; rfl, by simp [q], m⟩
+        | quit x =>
+          by_cases k : z = x
+          · subst k
+            refine .inl ⟨by simp [acts, AE.Why.own, o], fun y => ?_⟩
+            rw [eq]
+            exact (back h' l z m q y).2 (stays_open L f b against ok r37 alike A h' y (m y) (rest l))
+          · exact .inr ⟨z, .quit x :: l, h', by simp [acts, AE.Why.own, o, k], by rw [eq]; rfl, by simp [q, k], m⟩
+  rcases key h with ⟨o, all⟩ | ⟨z, l, h', o, eq, q, m⟩
+  · exact ⟨fun _ => .inl o, fun _ => all y⟩
+  · have t := lasts L f b A h' z (m z) l q y
+    rw [← eq] at t
+    rw [t, o]
+    simp [eq_comm]
+
+end AE.CanBeMet

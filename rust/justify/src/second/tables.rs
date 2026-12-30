@@ -11931,3 +11931,33 @@ pub(super) fn walked_off() -> Check {
     counts(format!("{found:?}"), "[[224, 0, 0], [0, 98, 8], [0, 36, 64], [0, 0, 64], [0, 0, 128]]")?;
     Ok(cases)
 }
+
+/// Premises that can be met (#490). Two robots, one thing and one happening: every record of up to four events, every one of up to two events after a use, and who might use the thing before it.
+/// Does title meet what is asked of letting go, that the thing is then as if it hadn't been used? Asked of whoever might use the thing, as #279 had it; and of whoever began when it was open to all.
+/// Counted for each: how often the premise speaks, and how often title does what it says.
+pub(super) fn can_be_met() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 2];
+    // events: 0, 1 a use by that robot; 2, 3 its letting go; 4 what merely happens
+    let records = |most: u32| -> Vec<Vec<u32>> {
+        (0..=most).flat_map(|n| (0..5u32.pow(n)).map(move |k| (0..n).map(|i| k / 5u32.pow(i) % 5).collect())).collect()
+    };
+    let owner = |acts: &mut dyn Iterator<Item = u32>| acts.fold(2, |has, e| match e { 0 | 1 if has == 2 => e, 2 | 3 if has == e - 2 => 2, _ => has });
+    let later = records(2);
+    for before in records(4) {
+        let had = owner(&mut before.iter().copied());
+        for (after, x) in later.iter().flat_map(|a| (0..2u32).map(move |x| (a, x))).filter(|(a, x)| !a.contains(&(2 + x))) {
+            cases += 1;
+            let left = owner(&mut before.iter().copied().chain([x]).chain(after.iter().copied()).chain([2 + x]));
+            let open = |has: u32, y: u32| has == 2 || has == y;
+            for (n, asked) in found.iter_mut().zip([open(had, x), had == 2]) {
+                if asked {
+                    n[0] += 1;
+                    n[1] += u32::from((0..2).all(|y| open(left, y) == open(had, y)));
+                }
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[22302, 11802], [11802, 11802]]")?;
+    Ok(cases)
+}

@@ -58,7 +58,7 @@ pub(super) const PREMISES: [Premise; 11] = [
     },
     Premise {
         n: 6, name: "Letting go", ledger: "R5",
-        lean: &[("theorem title_from_grounds", "(back : ∀ h l x, L A h x → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y)"), ("def R5 (c : Change)", "¬ (c.worse = true ∧ c.whose = .another)")],
+        lean: &[("theorem title_from_grounds", "(back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y)"), ("def R5 (c : Change)", "¬ (c.worse = true ∧ c.whose = .another)")],
         of_things: letting_go_things, of_conduct: silent,
     },
     Premise {

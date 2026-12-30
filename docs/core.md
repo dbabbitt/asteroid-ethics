@@ -28,7 +28,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 >
 > **4. Arguing finds, it doesn't make** (R23). Whose a thing is doesn't turn on who happens to be arguing.
 >
-> **5. No right from a wrong** (R21). A forbidden act gives its doer nothing, and takes no claim from anybody else. (Whoever's proof was burnt has its claim still, though it can't show it.)
+> **5. No right from a wrong** (R21). A forbidden act gives its doer nothing, and takes no claim from anybody else. (Whoever's proof was burnt has its claim still, though it can't show it.) *For who may use a thing this follows from 2, 3, 4 and 6 (`title_from_less`, #490); it is a premise for what is owed.*
 >
 > **6. Letting go** (R5). One lets a thing go by leaving it or handing it over, and by nothing that others do. The last thing that one can speak with isn't let go so.
 

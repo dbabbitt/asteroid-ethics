@@ -95,7 +95,7 @@ People argue to find out what a rule says, so the answer shouldn't change with t
 
 *What merely happens,* a drought, an illness, want, doesn't end a use once it has begun, by P3. Suppose the want comes first. What the one in want loses is the same whether the other begins or goes on. So by P2, unless something tells against beginning that doesn't tell against going on, the beginning is open too (`from_going_on`), and whoever thinks otherwise has to name it (`names_the_moment`).
 
-Say last that letting go leaves a thing as if one hadn't used it. Then **first possession is the only rule** (`only_title`, `title_from_grounds`). On any record of acts and of whatever else happens, what nobody has is open to all, and what somebody rightly began to use is its alone until it lets go. The rules it is chosen from may look at anything, want included, and none of the conditions names an answer, a first user or need. Whoever refuses the conclusion has to refuse one of them.
+Say last that whoever began when a thing was open, and lets it go, leaves it as if it hadn't used it. Then **first possession is the only rule** (`only_title`, `title_from_grounds`), and it does meet all of this (`title_can_be_met`). The second half of P4 isn't needed for it (`title_from_less`). On any record of acts and of whatever else happens, what nobody has is open to all, and what somebody rightly began to use is its alone until it lets go. The rules it is chosen from may look at anything, want included, and none of the conditions names an answer, a first user or need. Whoever refuses the conclusion has to refuse one of them.
 
 **The same from the answer that counts.** Suppose that the one answer to "why may I not use this?" is
 

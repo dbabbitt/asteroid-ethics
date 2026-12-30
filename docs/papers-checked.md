@@ -70,8 +70,10 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #263 | #267 | kept up |
 | #264 | #268 | not named there |
 | #269 | #273 | kept up |
+| #279 | #490 | the premise on letting go is worded anew |
 | #282 | #342 | not named there |
 | #283 | #393 | kept up |
+| #283 | #490 | the premise on letting go is worded anew |
 | #284 | #285 | not named there |
 | #286 | #341 | kept up |
 | #288 | #341 | kept up |
