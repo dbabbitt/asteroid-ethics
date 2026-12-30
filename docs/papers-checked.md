@@ -207,7 +207,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #449 | #452 | not named there |
 | #450 | #452 | mended in both papers |
 | #450 | #457 | kept up |
-| #450 | #493 | the papers give P3 as it was; this is a ground for it |
+| #450 | #493 | the papers give P3 as it was; the short one has this as a ground for it since 30 December |
 | #452 | #453 | not named there |
 | #452 | #457 | told in criticisms.md |
 | #453 | #458 | kept up |
