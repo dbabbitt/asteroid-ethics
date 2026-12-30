@@ -26872,3 +26872,33 @@ theorem plain {R : Type} [DecidableEq R] : AE.Counts.Plain fun (h : List (AE.Why
       simp [AE.Why.own, e, ne]
 
 end AE.RulesMet
+
+/-! ## And everybody else (#492)
+
+#488 weighed a taker's loss against its holder's. But its holder might give the thing away, and then somebody else loses it by the taking. `might r n`: as far as others can tell, `r` might have it if it were let be, and lose
+`n` without it. -/
+
+namespace AE.EverybodyElse
+
+/-- **If anybody that might have had it might lose as much as can be lost, nobody surely loses more than whoever would have had it.** -/
+theorem somebody_might {R : Type} (might : R → Nat → Prop) (most taker : Nat) (none_more : taker ≤ most) (r : R) (m : might r most) : ¬ ∀ r n, might r n → n < taker :=
+  fun k => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (k r most m) none_more)
+
+/-- **To look at the holder alone is to leave that out**: surely more than the holder, and still not surely more than whoever would have had it. -/
+theorem holder_alone (most taker : Nat) (none_more : taker ≤ most) (some_loss : 0 < taker) : ∃ might : Bool → Nat → Prop, (∀ n, might true n → n < taker) ∧ ¬ ∀ r n, might r n → n < taker :=
+  ⟨fun r n => (r = true ∧ n = 0) ∨ (r = false ∧ n = most), fun _ h => h.elim (fun a => a.2 ▸ some_loss) (fun a => nomatch a.1),
+    somebody_might (fun r n => (r = true ∧ n = 0) ∨ (r = false ∧ n = most)) most taker none_more false (Or.inr ⟨rfl, rfl⟩)⟩
+
+/-- **From a great store**: a unit is surely to spare for all if what its holder needs, what the most that might be given to need, and the one unit, are there. -/
+theorem enough_for_all (store own each most : Nat) (might : Nat → Prop) (bound : ∀ k, might k → k ≤ most) (enough : own + most * each + 1 ≤ store) : ∀ k, might k → own + k * each + 1 ≤ store :=
+  fun k m => Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_right each (bound k m)) own) 1) enough
+
+/-- **If nobody can say how many that is, no store is great enough.** -/
+theorem no_bound (store own each : Nat) (some_ : 0 < each) (might : Nat → Prop) (no_most : ∀ n, ∃ m, n ≤ m ∧ might m) : ¬ ∀ k, might k → own + k * each + 1 ≤ store := by
+  intro h
+  obtain ⟨m, le, p⟩ := no_most store
+  have a := h m p
+  have b : m ≤ m * each := Nat.le_mul_of_pos_right m some_
+  omega
+
+end AE.EverybodyElse

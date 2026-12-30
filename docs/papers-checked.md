@@ -152,6 +152,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #393 | #448 | *corrected:* the papers say that P1 closes it |
 | #394 | #448 | *corrected:* the condition is gone from the papers |
 | #395 | #438 | *corrected:* the paper had "far more than it could ever use", and it is need that is known there; what surely nobody uses is open |
+| #395 | #492 | one thing more has to be known; the papers say "surely spare" and give no list |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |
@@ -230,4 +231,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #471 | #473 | *corrected:* an owner that burns its other home |
 | #472 | #474 | *corrected:* a seat given, and not promised |
 | #477 | #481 | not named there |
+| #488 | #492 | the papers speak of the owner only, and what they say of it stands |
 | #490 | #491 | the papers cite none of what is new |

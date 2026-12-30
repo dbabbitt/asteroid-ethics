@@ -12000,3 +12000,38 @@ pub(super) fn rules_met() -> Check {
     counts(format!("{aboard:?} {truce:?} {hurry:?} {whose:?}"), "[[8, 0, 0], [7, 1, 0], [5, 0, 3]] [[12, 0, 0], [10, 2, 0], [7, 0, 5]] [[24, 0, 0], [21, 3, 0], [15, 0, 9]] [[8, 0, 0], [4, 4, 0], [7, 0, 1]]")?;
     Ok(cases)
 }
+
+/// And everybody else (#492). As in #488, but the holder might give the thing to a third robot. All 1000 triples of what others can tell of the three losses, each between 0 and 3.
+/// Counted: the triples in which the taker surely loses more than the holder; those in which it surely loses more than either; those of the first in which the third might lose the greatest.
+/// Then every way things may be if the third would in fact have it: how often a rule that goes by the likely losses of the first two takes though the third loses as much or more, how often it leaves the thing though the taker loses more than the third,
+/// and how often the thing is so left if it is always left. Then a store of up to 12 units: how often one is surely more than its holder needs, and how often also more than all that might be given one need.
+pub(super) fn everybody_else() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 9];
+    let ranges = || (0..4u32).flat_map(|lo| (lo..4u32).map(move |hi| (lo, hi)));
+    for (taker, holder) in ranges().flat_map(|t| ranges().map(move |h| (t, h))) {
+        for third in ranges() {
+            cases += 1;
+            let sure = taker.0 > holder.1;
+            let likely = taker.0 + taker.1 > holder.0 + holder.1;
+            found[0] += u32::from(sure);
+            found[1] += u32::from(sure && taker.0 > third.1);
+            found[2] += u32::from(sure && third.1 == 3);
+            for (t, z) in (taker.0..=taker.1).flat_map(|t| (third.0..=third.1).map(move |z| (t, z))) {
+                found[3] += 1;
+                found[4] += u32::from(likely && t <= z);
+                found[5] += u32::from(!likely && t > z);
+                found[6] += u32::from(t > z);
+            }
+        }
+    }
+    for (store, own) in (1..=12u32).flat_map(|s| (0..4u32).map(move |o| (s, o))) {
+        for (others, each) in (0..5u32).flat_map(|k| (1..4u32).map(move |e| (k, e))) {
+            cases += 1;
+            found[7] += u32::from(own < store);
+            found[8] += u32::from(own + others * each < store);
+        }
+    }
+    counts(format!("{found:?}"), "[150, 57, 60, 4000, 852, 672, 1480, 630, 396]")?;
+    Ok(cases)
+}
