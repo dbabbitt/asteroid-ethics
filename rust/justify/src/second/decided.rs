@@ -162,6 +162,7 @@ fn decided() -> Vec<Decided> {
         d!("#341" Goes "May it be put out to die?" [grave o_grave let_in] |w| !w.grave || (w.o_grave && !w.let_in); "whenever its leave is over" true; "never" !w.grave),
         // asked here for the first time (#499, #498): facts that had not been put together
         d!("#498" Goes "Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong?" [wrong meant o_part] |w| w.wrong && !w.o_part; "whoever meant a wrong goes" w.wrong && (w.meant || !w.o_part); "the wrong is asked first" w.wrong),
+        d!("#500" Goes "Several burnt one home each of the same robot. Does it go, that burnt one before the last?" [wrong third o_grave] |w| w.wrong && w.o_grave && !w.third; "any of them may be asked" w.wrong && w.o_grave),
         d!("#499 (1)" Goes "Does it give up its last home for one that it destroyed with the other's leave?" [did o_agreed o_grave] |w| w.did && w.o_grave && !w.o_agreed; "whoever did it" w.did && w.o_grave),
         d!("#499 (2)" Owes "Does a thief owe that had said that it would come?" [wrong o_knew] |w| w.wrong; "to be told is to bear the risk" w.wrong && !w.o_knew),
         d!("#499 (3)" Goes "It sold the only home it has. Does it go?" [let_go grave o_grave] |w| w.let_go && (!w.grave || w.o_grave); "a deal is a deal" w.let_go; "never, where it would die" w.let_go && !w.grave),

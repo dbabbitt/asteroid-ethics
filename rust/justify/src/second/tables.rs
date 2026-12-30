@@ -12252,3 +12252,60 @@ pub(super) fn last_choice() -> Check {
     counts(format!("{found:?} {both_chose}"), "[[28, 0], [18, 0], [56, 18], [0, 0]] 156")?;
     Ok(cases)
 }
+
+/// One after the other (#500). Somebody has up to three homes, and two others one each. Its homes go one by one: by itself, by either of them, or by nobody; by a slip or on purpose; and of the last also whether whoever burnt it could tell that it was the last.
+/// Six rules say who may have to go without at the end. Counted for each: histories in which one may, though another burnt the last on purpose and could tell; in which one may that only slipped, though another meant a wrong; and in which the one that lost its homes does, though it chose nothing that it could tell and was wronged. And how often the last two rules part.
+pub(super) fn one_by_one() -> Check {
+    #[derive(Clone, Copy)]
+    struct Loss {
+        by: Option<usize>,
+        meant: bool,
+        told: bool,
+    }
+    let nobody = Loss { by: None, meant: false, told: false };
+    let earlier: Vec<Loss> = (0..3).flat_map(|r| [false, true].map(|meant| Loss { by: Some(r), meant, told: false })).chain([nobody]).collect();
+    let last_ones: Vec<Loss> = (0..3).flat_map(|r| [(false, false), (true, false), (true, true)].map(|(meant, told)| Loss { by: Some(r), meant, told })).chain([nobody]).collect();
+    let mut pasts = vec![vec![]];
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 6];
+    let mut parted = 0;
+    for _ in 0..3 {
+        for past in &pasts {
+            for &last in &last_ones {
+                cases += 1;
+                let all: Vec<Loss> = past.iter().copied().chain([last]).collect();
+                let burnt = |r: usize| all.iter().any(|l| l.by == Some(r));
+                let meant = |r: usize| all.iter().any(|l| l.by == Some(r) && l.meant);
+                // any of those that burnt one, and one that slipped asks on of one that meant it (#464)
+                let any: Vec<usize> = match (1..3).any(meant) {
+                    true => (1..3).filter(|&r| meant(r)).collect(),
+                    false => (1..3).filter(|&r| burnt(r)).collect(),
+                };
+                let any = if any.is_empty() { vec![0] } else { any };
+                let the_last = |counts: bool| match last.by {
+                    Some(r) if counts => vec![r],
+                    _ => any.clone(),
+                };
+                let first = all.iter().find_map(|l| l.by.filter(|&r| r > 0));
+                let rules = [
+                    any.clone(),
+                    first.map_or(vec![0], |r| vec![r]),
+                    the_last(true),
+                    the_last(last.meant),
+                    // whoever burnt what isn't its own needn't have been able to tell
+                    the_last(last.told || (last.meant && last.by != Some(0))),
+                    the_last(last.told),
+                ];
+                parted += u32::from(rules[4] != rules[5]);
+                for (n, goes) in found.iter_mut().zip(rules) {
+                    n[0] += u32::from(last.told && goes.iter().any(|&g| last.by != Some(g)));
+                    n[1] += u32::from(goes.iter().any(|&g| burnt(g) && !meant(g) && (1..3).any(|r| r != g && meant(r))));
+                    n[2] += u32::from(goes.contains(&0) && !last.told && (burnt(1) || burnt(2)));
+                }
+            }
+        }
+        pasts = pasts.iter().flat_map(|p| earlier.iter().map(|l| p.iter().copied().chain([*l]).collect())).collect();
+    }
+    counts(format!("{found:?} {parted}"), "[[72, 0, 0], [88, 52, 0], [0, 46, 88], [0, 0, 44], [0, 0, 0], [0, 0, 0]] 28")?;
+    Ok(cases)
+}
