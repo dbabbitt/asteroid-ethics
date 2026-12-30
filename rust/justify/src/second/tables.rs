@@ -11456,3 +11456,38 @@ pub(super) fn small_losses() -> Check {
     counts(format!("{found:?}"), "[[0, 0, 0, 12], [20, 0, 0, 0], [8, 0, 12, 0], [0, 8, 0, 8]]")?;
     Ok(cases)
 }
+
+/// Adrift, once more (#471). #462 replayed 720 histories of two homes and three losses, and one in four has somebody come into my first home "adrift", which counted as nobody's wrong. By #469 to come in while I may need the room is one, unless I owe a place. Only those histories, with one more thing asked: did it come by its own act, or did a wave throw it in?
+/// Is it a wrong? Never, as #462 had it; always; or only if it came by its own act.
+/// Counted for each: the histories in which I go without though only the other had a part, its coming in told by #469 (P1); those in which one that a wave threw in goes as a wrongdoer, though it did nothing (R31); and those in which the verdict isn't that of #462.
+pub(super) fn adrift_once_more() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum By { Nobody, Me, You, Third }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 3];
+    for (last, mine_by, yours_by) in (0..3u8).flat_map(|l| [By::Nobody, By::Me, By::You, By::Third].into_iter().flat_map(move |m| [By::Nobody, By::Me, By::You, By::Third].map(|y| (l, m, y)))) {
+        // last: 0 my second home is lost, 1 yours is, 2 you come in
+        let i_wronged = yours_by == By::Me;
+        // whether you ended your own last makes no difference here: one that came adrift was never let in, so title says the same
+        let i_ended = last == 0 && mine_by == By::Me;
+        let four = |came_by_wrong: bool| {
+            let you_wronged = mine_by == By::You || came_by_wrong;
+            // one that came adrift was never let in
+            if i_wronged != you_wronged { you_wronged } else { i_wronged || !i_ended }
+        };
+        for own_act in [true, false] {
+            let is_wrong = own_act && !i_wronged;
+            for (rule, bad) in found.iter_mut().enumerate() {
+                cases += 1;
+                let you_go = four(match rule { 0 => false, 1 => !i_wronged, _ => is_wrong });
+                let only_yours = (mine_by == By::You || is_wrong) && !i_wronged;
+                let nothing = mine_by != By::You && !is_wrong;
+                bad[0] += u32::from(!you_go && only_yours);
+                bad[1] += u32::from(you_go && nothing && !four(false));
+                bad[2] += u32::from(you_go != four(false));
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[3, 0, 0], [0, 3, 6], [0, 0, 3]]")?;
+    Ok(cases)
+}

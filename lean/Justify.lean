@@ -26392,3 +26392,11 @@ theorem refused_in_the_end (term ask : Nat) (h : 0 < ask) : ∃ gone, gone ≤ t
   ⟨term, Nat.le_refl _, by omega⟩
 
 end AE.SmallLoss
+
+namespace AE.AdriftOnceMore
+
+/-- **Its own act brought it there.** If to come in is a wrong exactly if one comes by one's own act and is owed no place, and of two whoever alone wronged the other goes, then one that came so to somebody that did it no wrong goes; and one that a wave threw in did no wrong by it. -/
+theorem goes_for_its_own_act {own_act owed wrong i_wronged goes : Prop} (told : wrong ↔ own_act ∧ ¬ owed) (first : wrong → ¬ i_wronged → goes) : (own_act → ¬ owed → ¬ i_wronged → goes) ∧ (¬ own_act → ¬ wrong) :=
+  ⟨fun a o i => first (told.2 ⟨a, o⟩) i, fun n w => n (told.1 w).1⟩
+
+end AE.AdriftOnceMore
