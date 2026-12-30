@@ -26400,3 +26400,11 @@ theorem goes_for_its_own_act {own_act owed wrong i_wronged goes : Prop} (told : 
   ⟨fun a o i => first (told.2 ⟨a, o⟩) i, fun n w => n (told.1 w).1⟩
 
 end AE.AdriftOnceMore
+
+namespace AE.TakenIn
+
+/-- **A seat for each, and no more is asked.** Those inside can all go, whichever owners come back and however many of them together, exactly if there are as many seats as there are inside. -/
+theorem seat_for_each (inside seats : Nat) : (∀ back, back ≤ inside → back ≤ seats) ↔ inside ≤ seats :=
+  ⟨fun h => h inside (Nat.le_refl _), fun h _ b => Nat.le_trans b h⟩
+
+end AE.TakenIn

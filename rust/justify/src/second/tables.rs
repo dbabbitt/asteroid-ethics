@@ -11491,3 +11491,29 @@ pub(super) fn adrift_once_more() -> Check {
     counts(format!("{found:?}"), "[[3, 0, 0], [0, 3, 6], [0, 0, 3]]")?;
     Ok(cases)
 }
+
+/// One that takes it in (#472). Up to three are adrift, before up to three idle rooms, each with its own owner, who may come back at any time. Somebody has promised seats for whoever has to leave: none to three. By #469 one may come in only if it surely can go again.
+/// Who may come in? Nobody; whoever comes, if there is a seat at all; or whoever has a seat that nobody before it counts on.
+/// Counted for each, over all sets of owners that may come back together: those in which somebody has to go and has no seat, so that an owner is shut out (P3); and, of the starts, those in which one is kept out that surely could go again, with a room idle (P2).
+pub(super) fn taken_in() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 2]; 3];
+    for (adrift, rooms, seats) in (1..4u32).flat_map(|a| (1..4u32).flat_map(move |r| (0..4u32).map(move |s| (a, r, s)))) {
+        for (rule, bad) in found.iter_mut().enumerate() {
+            let mut inside = 0u32;
+            for _ in 0..adrift {
+                let may = match rule { 0 => false, 1 => seats > 0, _ => inside < seats };
+                inside += u32::from(may && inside < rooms);
+            }
+            for back in 0..1u32 << rooms {
+                cases += 1;
+                // those in the first rooms are inside; one has to go for each of these whose owner is back
+                let have_to_go = (back & ((1 << inside) - 1)).count_ones();
+                bad[0] += u32::from(have_to_go > seats);
+            }
+            bad[1] += u32::from(inside < adrift.min(rooms).min(seats));
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 27], [9, 0], [0, 0]]")?;
+    Ok(cases)
+}

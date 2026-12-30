@@ -951,6 +951,7 @@ theorem AE.Superseded.as_a_stranger : ∀ {C : Type} (may : Bool → C → Prop)
 theorem AE.Surplus.binds_all : ∀ {R : Type} (spare bound : R → Prop), (∀ (x y : R), spare x → spare y → (bound x ↔ bound y)) → ∀ (x : R), spare x → bound x → ∀ (y : R), spare y → bound y
 theorem AE.Table.goods_alone : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat), (∀ (w : W), possible w → saves w = 0) → (AE.Table.However possible takes saves ↔ ∀ (w : W), possible w → takes w = 0)
 theorem AE.Table.may_bars : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W), possible w → saves w < takes w → ¬AE.Table.However possible takes saves
+theorem AE.TakenIn.seat_for_each : ∀ (inside seats : Nat), (∀ (back : Nat), back ≤ inside → back ≤ seats) ↔ inside ≤ seats
 theorem AE.ThirdRobot.exactly_every_word : ∀ {R : Type} (has may : R → Prop) (word : R → R → Prop), (∀ (p : R), has p → ∀ (q : R), q ≠ p → may q → has q ∨ word p q) → (∀ (q : R), ¬has q → (∀ (p : R), has p → word p q) → may q) → ∀ (q : R), ¬has q → (may q ↔ ∀ (p : R), has p → word p q)
 theorem AE.Threats.held_while_open : ∀ {W S : Type} (seen : W → S) (does : W → Prop) (said less hold : S → Prop), AE.Holding.Fair seen does said less hold → ∀ (s : S), hold s ↔ said s ∧ AE.Seized.Open seen does s ∧ ¬less s
 theorem AE.Threats.later_isnt_now : ∀ {S : Type} (now later strike : S → Prop), (∀ (s : S), strike s → now s) → (∀ (s : S), later s → ¬now s) → ∀ (s : S), later s → ¬strike s

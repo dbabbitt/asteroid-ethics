@@ -213,3 +213,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #466 | #469 | *corrected:* when an owner may bar the way |
 | #466 | #470 | kept up |
 | #469 | #471 | kept up |
+| #469 | #472 | kept up |
