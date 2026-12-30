@@ -392,6 +392,7 @@ tool is `ae`.
 | [`docs/review-guide.md`](docs/review-guide.md) | for outside reviewers, Lean and philosophy: where to start, the definitions and premises that carry the weight, the questions most worth an answer |
 | [`docs/tests.md`](docs/tests.md) | what the tests cover and don't, how to break them, and what to put together |
 | [`docs/patterns.md`](docs/patterns.md) | why results had to be corrected, sorted by cause, and what the program can do against each |
+| [`docs/ai-part.md`](docs/ai-part.md) | what an AI did in this project, what the author did, and what neither proves |
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
 | [`docs/decisions-as-code.md`](docs/decisions-as-code.md) | every decision and its rivals run on the same facts, and the patterns across them |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |
