@@ -1,0 +1,451 @@
+# The decisions as code
+
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 163 questions, 238 rivals, 33 facts, 1154 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+
+**How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
+
+**What this can't show.** The rows were written from the words of the decisions, by hand. So they show how the decisions hang together, *and not that any is right.* A decision may have had a circumstance in mind that its words leave out. How many rows a pattern has says nothing about how often such cases happen. The decisions that aren't here, with the reason, are listed at `ELSEWHERE` in the same file.
+
+**To add a decision,** add a row to `decided`. If a row of [decisions.md](decisions.md), or a decision of the author's in the ledger, is neither coded nor excused, the test names it.
+
+## What it shows
+
+1. **Want never decides.** Nine decisions ask whether the other is in want, short of losing its life or its voice, and it turns none of them. Ten rivals bring it in. It is the most common thing that rivals add.
+2. **What one did decides most.** That it had a part turns more decisions than any other fact, and always against it. What becomes of the other comes second, and hardly ever by itself (5).
+3. **No fact cuts both ways within a decision** (the program stops at one that does). Whatever tells against it in one circumstance never tells for it in another. So there are no traps, where one would do better by having done worse.
+4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
+5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
+6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 287 times, and bring one in that we don't 108 times. What they drop most is that it had a part in it, and what becomes of the other. *So 138 of the 238 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 62 only bring something in, and 35 do both.
+
+*In the program's words:* rivals that drop facts only: 138; that bring facts in only: 62; that do both: 35; that ask the same: 3.
+
+## What had not been decided
+
+Two facts may each turn several decisions of one kind, one for *it* and one against it, and no decision may have asked about both. There the priority is open. The program lists such pairs, and each was looked up. **One was undecided, and there two of our results met:** that it meant a wrong, and that the other then chose to end its own last way out. It is #498, and found by this. Three more had an answer that nobody had written down. They have rows of their own now:
+
+- **#499 (1)** Whoever destroyed another's home *with its leave* doesn't give up its own last one. (What one agreed to is no wrong to it: #363, #431.)
+- **#499 (2)** A thief that said it would come owes all the same. A warning frees whoever keeps a danger, and not whoever does a wrong (#370, #477).
+- **#499 (3)** Whoever sold the only home it has stays while it would die outside, and owes for that, unless the buyer would die as well (#341, #371, #462).
+
+| What is at stake | against it | for it | |
+|---|---|---|---|
+| gives up a thing or a place | it saw it coming, or was told | the other's own chosen act left it so | #498: whose step came last |
+| gives up a thing or a place | it saw it coming, or was told | the other agreed | whoever agreed bears it (#431), so it doesn't go; #499 (1) |
+| gives up a thing or a place | it could have averted it | it is there, or has it, by the other's leave | #410: a guest that could have gone in time |
+| gives up a thing or a place | it could have averted it | the other's own chosen act left it so | #498: whose step came last |
+| gives up a thing or a place | it could have averted it | the other agreed | as #499 (1) |
+| owes, or bears the loss | it could have averted it | somebody else answers for it, or caused it | #370 (3): it owes only if it helped the wrong on |
+| owes, or bears the loss | it could have averted it | the other knew of it | #440 and #445, which ask it as "could have told" |
+| gives up a thing or a place | the time it was given is over | it is there, or has it, by the other's leave | the same thing said twice: the leave is what is over |
+| gives up a thing or a place | the time it was given is over | the other's own chosen act left it so | #498; its host may not end the last way out and then ask it to go |
+| gives up a thing or a place | it let go, by its own word or hand | it is there, or has it, by the other's leave | nothing hangs on it: what one has let go isn't one's own |
+| gives up a thing or a place | it let go, by its own word or hand | the other agreed | nothing hangs on it |
+| gives up a thing or a place | it can surely spare it | it is there, or has it, by the other's leave | who has it by leave goes by the leave (#82, #479) |
+| gives up a thing or a place | it can surely spare it | it would lose its life or its voice | can't both be: what one lives by can't be spared |
+| gives up a thing or a place | it can surely spare it | the other agreed | a debt that was forgiven (#397) |
+| gives up a thing or a place | it makes no use of it now | it is there, or has it, by the other's leave | goes by the leave (#82, #479) |
+| gives up a thing or a place | it makes no use of it now | it would lose its life or its voice | #469: it counts as needed |
+| gives up a thing or a place | it makes no use of it now | the other agreed | nothing hangs on it |
+| gives up a thing or a place | that on which it turns is sure | it is there, or has it, by the other's leave | goes by the leave |
+| gives up a thing or a place | that on which it turns is sure | it would lose its life or its voice | #341: that it is sure makes no difference |
+| gives up a thing or a place | the other loses its life or its voice otherwise | the other's own chosen act left it so | #498 |
+| is held, struck or touched | the other loses its life or its voice otherwise | others can tell what tells for it | one that others can tell is no danger is a bystander (#174, #206) |
+| gives up a thing or a place | the other can give it back and go again | it is there, or has it, by the other's leave | goes by the leave |
+| gives up a thing or a place | the other can give it back and go again | it would lose its life or its voice | its own use goes first (#469) |
+| gives up a thing or a place | the other can give it back and go again | the other agreed | nothing hangs on it |
+
+*The search sees pairs only,* and only facts on the list.
+
+## Sentences tried on every decision
+
+| The sentence | decisions it speaks of | where it fails |
+|---|---|---|
+| nobody goes without for good, unless the other would too | 16 | – |
+| the other's life alone doesn't go against one that did nothing | 40 | #131, #174, #341, #348, #352 (1), #382, #406 (4), #455, #459, #463 |
+| nobody owes that did nothing | 46 | #170, #179, #375 (1) |
+| no force where something milder does | 11 | #171 |
+| nobody goes, or is forced, for having been careless only | 5 | – |
+| no force against one that is over with it, as others can tell | 10 | #135, #186 |
+| nothing is taken from one that only is without leave | 5 | #341, #406 (4), #462, #473 |
+
+*The exceptions.* #170 and #179 are about doubts and proofs, and #375 (1) is about what one didn't refuse. In #171 it isn't sure that the milder thing does. In #135 others can tell that it is safe but its victim hasn't agreed, and #186 is help, not defence. The last sentence isn't ours: whoever is there without leave may have to go (#341, #406, #462, #473), though not to die for the room alone.
+
+## Which fact turns how many decisions
+
+| The fact | asked in | turns | against it | for it | rivals that drop it | rivals that bring it in |
+|---|---|---|---|---|---|---|
+| it had a part in it, by its own act | 47 | 42 | 42 | 0 | 33 | 5 |
+| the other loses its life or its voice otherwise | 40 | 31 | 31 | 0 | 32 | 12 |
+| what it did, or does, is a wrong | 22 | 21 | 21 | 0 | 12 | 1 |
+| that on which it turns is sure | 23 | 21 | 18 | 3 | 20 | 2 |
+| it saw it coming, or was told | 21 | 16 | 16 | 0 | 19 | 5 |
+| it would lose its life or its voice | 17 | 15 | 0 | 15 | 12 | 2 |
+| it is still at it | 14 | 14 | 14 | 0 | 10 | 0 |
+| others can tell what tells for it | 16 | 14 | 1 | 13 | 14 | 2 |
+| it let go, by its own word or hand | 13 | 13 | 13 | 0 | 0 | 0 |
+| something milder does as well | 14 | 13 | 0 | 13 | 14 | 2 |
+| it could have told, had it looked | 18 | 11 | 11 | 0 | 12 | 7 |
+| it could have averted it | 11 | 10 | 10 | 0 | 13 | 1 |
+| it let others see or told them so | 14 | 9 | 8 | 1 | 14 | 5 |
+| the other agreed | 9 | 9 | 0 | 9 | 6 | 0 |
+| it has the thing in hand | 14 | 8 | 5 | 3 | 5 | 6 |
+| the time it was given is over | 8 | 7 | 7 | 0 | 4 | 1 |
+| it refuses | 13 | 7 | 2 | 5 | 6 | 6 |
+| it makes no use of it now | 10 | 7 | 7 | 0 | 3 | 3 |
+| somebody else answers for it, or caused it | 19 | 7 | 2 | 5 | 10 | 12 |
+| the other knew of it | 8 | 7 | 0 | 7 | 5 | 1 |
+| it is there, or has it, by the other's leave | 5 | 5 | 0 | 5 | 6 | 0 |
+| it agreed | 6 | 5 | 5 | 0 | 3 | 1 |
+| the other's own chosen act left it so | 8 | 5 | 0 | 5 | 6 | 3 |
+| it had the thing first | 4 | 4 | 0 | 4 | 4 | 0 |
+| what it loses can be made good | 7 | 4 | 4 | 0 | 6 | 3 |
+| it can surely spare it | 9 | 4 | 4 | 0 | 6 | 7 |
+| the other had the thing first | 4 | 4 | 4 | 0 | 2 | 0 |
+| the other can give it back and go again | 4 | 4 | 4 | 0 | 5 | 0 |
+| the other paid, or gave up its own, in good faith | 3 | 3 | 2 | 1 | 2 | 0 |
+| it meant it | 8 | 1 | 1 | 0 | 1 | 7 |
+| it can wait, or have it by turns | 3 | 1 | 1 | 0 | 2 | 2 |
+| it gave up its own for it, in good faith | 2 | 0 | 0 | 0 | 0 | 2 |
+| the other is in want, short of that | 9 | 0 | 0 | 0 | 0 | 10 |
+
+## Where two facts pull apart
+
+Both hold, one tells against it and the other for it. Which one wins?
+
+| Against it | for it | it always goes against it | never | it turns on more |
+|---|---|---|---|---|
+| it had a part in it, by its own act | it is there, or has it, by the other's leave | #462 | – | #406 (4), #461 |
+| it had a part in it, by its own act | it would lose its life or its voice | – | – | #157, #326, #406 (4) |
+| it had a part in it, by its own act | that on which it turns is sure | – | #399, #405 (2) | – |
+| it had a part in it, by its own act | others can tell what tells for it | – | #149, #169, #173, #346 (3), #372 | – |
+| it had a part in it, by its own act | the other agreed | – | #499 (1), #363 (4) | – |
+| it had a part in it, by its own act | the other knew of it | – | #419, #424, #429 | – |
+| what it did, or does, is a wrong | it is there, or has it, by the other's leave | #462 | – | #473 |
+| what it did, or does, is a wrong | something milder does as well | – | #160, #446 | – |
+| what it did, or does, is a wrong | the other's own chosen act left it so | – | #498, #473 | – |
+| what it did, or does, is a wrong | the other agreed | #368 | #128 | #367 |
+| it is still at it | something milder does as well | – | #160, #162, #163, #480 | – |
+| it saw it coming, or was told | it would lose its life or its voice | – | – | #407, #410, #411 |
+| it saw it coming, or was told | something milder does as well | – | #146 | #410 |
+| it could have told, had it looked | somebody else answers for it, or caused it | – | #360, #421, #428 | #415 |
+| it could have told, had it looked | the other knew of it | – | #419, #440 | – |
+| it could have averted it | it would lose its life or its voice | – | – | #371 (2), #407, #410 |
+| it has the thing in hand | something milder does as well | – | #146, #150 | – |
+| the time it was given is over | it would lose its life or its voice | – | #371 (3), #408 | #157, #407, #410 |
+| that on which it turns is sure | it refuses | – | – | #181, #186 |
+| that on which it turns is sure | others can tell what tells for it | – | #444 | #186 |
+| the other loses its life or its voice otherwise | it is there, or has it, by the other's leave | – | – | #341, #406 (4), #461 |
+| the other loses its life or its voice otherwise | it would lose its life or its voice | – | – | #157, #167, #326, #341, #499 (3), #352 (1), #371 (2), #406 (4), #407, #410, #411, #455 |
+| the other loses its life or its voice otherwise | something milder does as well | – | #150, #162, #163, #480 | #410 |
+
+*Only one pair is decided both ways:* a wrong, and that the other agreed. In #128 the victim of an attack pardons its attacker, and knows what it does. In #368 a seller said "it is yours at once" to a liar. *So what somebody agreed to counts as far as it could tell what it was agreeing to* (#365).
+
+## What turns nothing by itself
+
+The first fact turns the decision only where the second holds. In how many decisions?
+
+| This | only with this | decisions |
+|---|---|---|
+| the other loses its life or its voice otherwise | it would lose its life or its voice | 11 |
+| it had a part in it, by its own act | the other loses its life or its voice otherwise | 10 |
+| the other loses its life or its voice otherwise | it had a part in it, by its own act | 9 |
+| it had a part in it, by its own act | it could have told, had it looked | 5 |
+| it saw it coming, or was told | it could have told, had it looked | 5 |
+| it would lose its life or its voice | the time it was given is over | 5 |
+| something milder does as well | the other loses its life or its voice otherwise | 5 |
+| others can tell what tells for it | it had a part in it, by its own act | 5 |
+| the other loses its life or its voice otherwise | it is still at it | 5 |
+| it is still at it | the other loses its life or its voice otherwise | 4 |
+| it saw it coming, or was told | it had a part in it, by its own act | 4 |
+| it saw it coming, or was told | the other loses its life or its voice otherwise | 4 |
+| it could have averted it | the other loses its life or its voice otherwise | 4 |
+| something milder does as well | it is still at it | 4 |
+| somebody else answers for it, or caused it | it could have told, had it looked | 4 |
+| the other loses its life or its voice otherwise | it could have averted it | 4 |
+| the other can give it back and go again | it makes no use of it now | 4 |
+
+**The combination that comes up most** is that it had a part in it, and that the other would lose its life or its voice. In ten decisions its part counts only if that would happen to the other, and in nine that counts only if it had a part.
+
+## By what is at stake
+
+| The fact | what happens to it | tells against it in | tells for it in |
+|---|---|---|---|
+| it had a part in it, by its own act | gives up a thing or a place | 14 | 0 |
+| it had a part in it, by its own act | owes, or bears the loss | 25 | 0 |
+| it had a part in it, by its own act | is held, struck or touched | 3 | 0 |
+| what it did, or does, is a wrong | gives up a thing or a place | 8 | 0 |
+| what it did, or does, is a wrong | owes, or bears the loss | 5 | 0 |
+| what it did, or does, is a wrong | is held, struck or touched | 6 | 0 |
+| it is still at it | is held, struck or touched | 10 | 0 |
+| it saw it coming, or was told | gives up a thing or a place | 8 | 0 |
+| it saw it coming, or was told | owes, or bears the loss | 7 | 0 |
+| it could have told, had it looked | owes, or bears the loss | 11 | 0 |
+| it could have averted it | gives up a thing or a place | 4 | 0 |
+| it could have averted it | owes, or bears the loss | 6 | 0 |
+| it has the thing in hand | owes, or bears the loss | 3 | 0 |
+| it is there, or has it, by the other's leave | gives up a thing or a place | 0 | 5 |
+| the time it was given is over | gives up a thing or a place | 6 | 0 |
+| it let go, by its own word or hand | gives up a thing or a place | 13 | 0 |
+| it refuses | is held, struck or touched | 1 | 2 |
+| it let others see or told them so | gives up a thing or a place | 3 | 1 |
+| it let others see or told them so | is bound, or has no say | 3 | 0 |
+| it would lose its life or its voice | gives up a thing or a place | 0 | 14 |
+| it can surely spare it | gives up a thing or a place | 3 | 0 |
+| it makes no use of it now | gives up a thing or a place | 7 | 0 |
+| something milder does as well | is held, struck or touched | 0 | 10 |
+| that on which it turns is sure | gives up a thing or a place | 6 | 0 |
+| that on which it turns is sure | owes, or bears the loss | 2 | 2 |
+| that on which it turns is sure | is held, struck or touched | 5 | 1 |
+| that on which it turns is sure | is bound, or has no say | 5 | 0 |
+| others can tell what tells for it | is held, struck or touched | 0 | 10 |
+| somebody else answers for it, or caused it | owes, or bears the loss | 0 | 5 |
+| the other loses its life or its voice otherwise | gives up a thing or a place | 21 | 0 |
+| the other loses its life or its voice otherwise | is held, struck or touched | 8 | 0 |
+| the other's own chosen act left it so | gives up a thing or a place | 0 | 4 |
+| the other agreed | gives up a thing or a place | 0 | 5 |
+| the other knew of it | owes, or bears the loss | 0 | 5 |
+| the other can give it back and go again | gives up a thing or a place | 4 | 0 |
+
+## Every decision and its rivals
+
+| Decision | What it asks | The rival | says otherwise in |
+|---|---|---|---|
+| #128 | May it still be held after its attack on a life? | nobody is held once the act is over | 1 of 8 |
+| #128 | May it still be held after its attack on a life? | until it is pardoned, shown harmless or not | 1 of 8 |
+| #131 | Is only a killer held, or whoever attacked a life? | only one that killed | 2 of 4 |
+| #133 | Does a victim bear what it could have averted at less cost? | never | 2 of 4 |
+| #133 | Does a victim bear what it could have averted at less cost? | only what it saw | 1 of 4 |
+| #135 | Does a held attacker stay held, though its victim would let it go? | its victim's word is enough | 1 of 4 |
+| #146 | May an armed stranger be struck? | whoever is armed | 7 of 16 |
+| #146 | May an armed stranger be struck? | never | 1 of 16 |
+| #147 | May it be silenced for what it proposes? | whatever its hearer finds undermining | 1 of 4 |
+| #149 | Is whoever struck for good held, if it may have been a mistake? | only if it surely meant it | 1 of 4 |
+| #149 | Is whoever struck for good held, if it may have been a mistake? | in any case | 1 of 4 |
+| #150 | May it be struck without being asked, where asking costs a life? | never unasked | 1 of 8 |
+| #150 | May it be struck without being asked, where asking costs a life? | whoever is armed | 3 of 8 |
+| #154 | Must it keep a room open for one that has none? | whoever can spare one | 2 of 8 |
+| #154 | Must it keep a room open for one that has none? | everybody | 2 of 8 |
+| #155 | Does it owe for a harm that it could have averted? | whoever could have averted it | 2 of 8 |
+| #155 | Does it owe for a harm that it could have averted? | for a life only | 2 of 8 |
+| #157 | May it be put off another's ship? | whenever its leave is over | 5 of 16 |
+| #157 | May it be put off another's ship? | never where it can't live | 3 of 16 |
+| #160 | May a victim use some force on it? | nobody uses force | 1 of 8 |
+| #160 | May a victim use some force on it? | also when the wrong is over | 3 of 8 |
+| #162 | May it be killed in defence? | for any wrong that nothing less stops | 1 of 8 |
+| #162 | May it be killed in defence? | never | 1 of 8 |
+| #163 | May a danger be killed that does nothing itself? | if a life hangs on it | 1 of 8 |
+| #166 | May it be killed for seizing a body? | only if it surely kills | 2 of 8 |
+| #167 | May force take from it what can't be made good? | whatever stops it | 1 of 8 |
+| #167 | May force take from it what can't be made good? | never | 1 of 8 |
+| #169 | May an attacker be held? | until it is pardoned | 3 of 8 |
+| #169 | May an attacker be held? | only while it is seen to attack | 1 of 8 |
+| #170 | Does its refusal to show something count against it? | always | 1 of 4 |
+| #170 | Does its refusal to show something count against it? | never | 1 of 4 |
+| #171 | May a stronger means be used on it, where a milder one might do? | never where a milder one might do | 1 of 4 |
+| #173 | Does it answer for one that it left tied up? | not once it has gone away | 1 of 4 |
+| #174 | May a bystander be hit in defence? | if a life hangs on it | 1 of 4 |
+| #174 | May a bystander be hit in defence? | never | 1 of 4 |
+| #176 | Is what was handed to it under a threat not its own? | after any threat, also one to do what it may do | 1 of 4 |
+| #179 | Does a doubt fall on it? | only what is sure counts | 1 of 4 |
+| #180 | Does it owe for what it had another do? | only the hand that did it | 1 of 8 |
+| #181 | May one that can't be asked be touched for its own sake? | only if it agreed | 1 of 8 |
+| #181 | May one that can't be asked be touched for its own sake? | unless it said no | 3 of 8 |
+| #182 | May its danger be stopped, that has hurt nobody yet? | only when it is sure | 1 of 16 |
+| #182 | May its danger be stopped, that has hurt nobody yet? | on any doubt | 6 of 16 |
+| #184 | Must it give up a danger that the other keeps too? | whatever the other keeps | 1 of 2 |
+| #185 | May it be touched for being the danger, on a doubt that nobody made? | on any doubt | 1 of 4 |
+| #186 | May it be helped against a "no" that may not be its word? | any no is a bar | 1 of 8 |
+| #186 | May it be helped against a "no" that may not be its word? | whenever the danger is sure | 1 of 8 |
+| #187 | May a guardian's choice be set aside? | on a doubt too | 2 of 4 |
+| #187 | May a guardian's choice be set aside? | whatever lasts | 2 of 4 |
+| #188 (harm) | Does a guardian owe for what its drone does? | only for its own fault | 1 of 4 |
+| #188 (kill) | May a drone be killed? | if a life hangs on it | 1 of 4 |
+| #188 (kill) | May a drone be killed? | as a thing | 2 of 4 |
+| #190 | May a drone be taken out of its hands on a doubt? | only when it is sure | 1 of 4 |
+| #195 | Is its use over? | once it is idle | 1 of 4 |
+| #197 | Pay or be seized? | if the other is in want | 3 of 8 |
+| #198 | Is it still held? | not if it did all it could | 1 of 8 |
+| #203 | Is it still held after quiet days? | not once it has been quiet | 1 of 8 |
+| #208 | Does it owe a voice to one that has none? | whoever could give one | 2 of 8 |
+| #208 | Does it owe a voice to one that has none? | nobody | 2 of 8 |
+| #217 | Is it bound to a state? | though it refuses | 1 of 2 |
+| #222 | Does its title pass by silence? | unless it objects | 1 of 4 |
+| #223 | May a group have back what it holds, when nobody knows the owner? | whoever may be the owner | 1 of 2 |
+| #223 | May a group have back what it holds, when nobody knows the owner? | nobody | 1 of 2 |
+| #237 | Must it let one that starves have what it can spare? | if it can spare it | 1 of 8 |
+| #237 | Must it let one that starves have what it can spare? | in any case | 2 of 8 |
+| #244 | May it be stopped, since its norm may be wrong? | on a doubt about the norm | 2 of 4 |
+| #251 | Is it spared, since stopping it takes many attackers' lives? | numbers count | 1 of 8 |
+| #252 | May a norm that isn't settled be forced on it? | yes, one has to hold | 1 of 2 |
+| #263 | May it be sent elsewhere to argue? | if another place does | 1 of 4 |
+| #290 | Does it owe for a harm that it didn't see coming? | only for what it saw | 1 of 6 |
+| #290 | Does it owe for a harm that it didn't see coming? | for all that came of it | 1 of 6 |
+| #295 | Does it bear another's wrong? | whoever is nearest | 1 of 4 |
+| #297 | Does it owe for smoke that many made? | each of them | 1 of 4 |
+| #297 | Does it owe for smoke that many made? | nobody, as no one act did it | 1 of 4 |
+| #300 | Does any effect on another count? | every effect | 1 of 4 |
+| #300 | Does any effect on another count? | only a large one | 1 of 4 |
+| #308 | Does one born in another's room owe for its stay? | whoever is there | 2 of 4 |
+| #314 | Is a thing open that it has only spoken of? | a word is enough to keep it | 1 of 4 |
+| #326 | Does its debt take its last? | to the last, for any debt | 3 of 8 |
+| #326 | Does its debt take its last? | never the last | 1 of 8 |
+| #340 | Does its way end? | when it hasn't been walked | 2 of 8 |
+| #340 | Does its way end? | when there is another way | 2 of 8 |
+| #341 | May it be put out to die? | whenever its leave is over | 3 of 8 |
+| #341 | May it be put out to die? | never | 1 of 8 |
+| #498 | Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong? | whoever meant a wrong goes | 1 of 8 |
+| #498 | Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong? | the wrong is asked first | 2 of 8 |
+| #499 (1) | Does it give up its last home for one that it destroyed with the other's leave? | whoever did it | 1 of 8 |
+| #499 (2) | Does a thief owe that had said that it would come? | to be told is to bear the risk | 1 of 4 |
+| #499 (3) | It sold the only home it has. Does it go? | a deal is a deal | 1 of 8 |
+| #499 (3) | It sold the only home it has. Does it go? | never, where it would die | 1 of 8 |
+| #346 (3) | May a helper hold one of two that fight, when it can't tell who began? | it stands by | 1 of 4 |
+| #346 (6) | May its food be eaten that it surely can't have any more? | it is left to rot | 2 of 4 |
+| #346 (6) | May its food be eaten that it surely can't have any more? | whoever is in want | 2 of 4 |
+| #348 | Does a claim follow what a debtor gave away? | it follows any gift | 3 of 8 |
+| #348 | Does a claim follow what a debtor gave away? | none | 5 of 8 |
+| #349 | May what keeps it alive be stopped? | not by hand nor by machine | 1 of 2 |
+| #349 | May what keeps it alive be stopped? | all may be taken | 1 of 2 |
+| #351 | Does its no give way to whoever has the drone in hand? | whoever has it decides all | 3 of 4 |
+| #351 | Does its no give way to whoever has the drone in hand? | nobody decides | 1 of 4 |
+| #352 (1) | Is a debtor's gift taken from it, though it lives in it? | at once | 3 of 8 |
+| #353 (2) | Does a gift that came back to it still answer for the debt? | it is its own again | 2 of 2 |
+| #353 (2) | Does a gift that came back to it still answer for the debt? | unless it bought it back | 1 of 2 |
+| #355 | Is a surgeon made to finish? | whoever began | 2 of 8 |
+| #355 | Is a surgeon made to finish? | whoever agreed to | 4 of 8 |
+| #356 | Is its machine's slip binding? | only what it meant | 2 of 4 |
+| #358 (5) | Is it bound by an agent that went too far? | only as far as it told the agent | 2 of 4 |
+| #360 | Does a friend that lives in the gift owe for the wait? | from when it could tell | 3 of 8 |
+| #360 | Does a friend that lives in the gift owe for the wait? | not while the debtor is asked | 1 of 8 |
+| #363 (4) | Must whoever put a patient to sleep see that it wakes? | it is the patient's risk | 1 of 4 |
+| #365 | Is it held to what wasn't said? | only words count | 2 of 4 |
+| #365 | Is it held to what wasn't said? | what it meant counts | 2 of 4 |
+| #367 | Does it give back what it got, when what it was for didn't come? | it passed by the handing over | 3 of 8 |
+| #368 | Does "it is yours at once" pass over a lie? | it passes over both | 1 of 4 |
+| #370 (2) | Does a victim bear what it could have averted before the wrong? | of any loss | 1 of 4 |
+| #370 (3) | Does it answer for another's wrong? | whatever it could have thought of | 3 of 6 |
+| #371 (2) | Does a buyer that didn't pay give up the home, that has no other? | like a thief, also if it couldn't pay | 1 of 8 |
+| #371 (2) | Does a buyer that didn't pay give up the home, that has no other? | like one in good faith | 1 of 8 |
+| #371 (3) | Does a creditor have from it what its debtor could have back? | only what the debtor has | 1 of 4 |
+| #372 | Does whoever struck owe, if nobody saw how it began? | whoever asks has to show it | 1 of 4 |
+| #375 (1) | Does it answer for what was handed to it unasked? | whatever is handed over passes | 1 of 2 |
+| #377 (1) | Does a killer go without its partner's share? | it has the whole, like any partner that is left | 1 of 2 |
+| #377 (2) | Is whoever killed kept from what is left? | whoever ended somebody | 1 of 4 |
+| #377 (3) | Must it keep a thing since another's claim shows in it? | for any open claim | 1 of 4 |
+| #378 | May its goods be used at once to turn a harm away? | it pays afterwards | 1 of 4 |
+| #381 | Is its thing the buyer's, while a thief has it? | not till it is handed over | 1 of 4 |
+| #382 | Does an older claim wait for one in danger? | never | 1 of 4 |
+| #382 | Does an older claim wait for one in danger? | always | 1 of 4 |
+| #383 | Does it lose what a later buyer paid for? | never | 1 of 4 |
+| #383 | Does it lose what a later buyer paid for? | whoever paid keeps it | 1 of 4 |
+| #387 | Must it bear a change to its thing? | its word is enough | 2 of 8 |
+| #387 | Must it bear a change to its thing? | never | 2 of 8 |
+| #392 | Does being put out end its use? | whoever is out has no use there | 1 of 4 |
+| #399 | Does a killer owe the care of its victim? | nothing, as nobody is left | 1 of 4 |
+| #402 | Must it provide a way to be heard? | whoever can | 1 of 4 |
+| #405 (2) | Does the care go on, when something only may have ended it? | it ends there | 1 of 4 |
+| #406 (4) | One of two goes without for good, and neither did wrong. Is it the one that isn't the owner? | the thing is its owner's | 5 of 16 |
+| #406 (4) | One of two goes without for good, and neither did wrong. Is it the one that isn't the owner? | whoever is in stays | 3 of 16 |
+| #407 | Does a borrowed voice go back? | when its time is up | 7 of 32 |
+| #407 | Does a borrowed voice go back? | never | 9 of 32 |
+| #408 | Does it go back when both could have it by turns? | when its time is up | 1 of 6 |
+| #408 | Does it go back when both could have it by turns? | by turns, though its owner doesn't want it | 1 of 6 |
+| #410 | Is a guest put out for its host's life? | no guest is put out where it can't live | 1 of 64 |
+| #410 | Is a guest put out for its host's life? | every guest | 7 of 64 |
+| #411 | Does a careless guest go without for good? | whoever could have found out | 1 of 12 |
+| #412 | Is it taken to have known? | only what it took in | 3 of 6 |
+| #412 | Is it taken to have known? | whatever it could have found out | 3 of 6 |
+| #413 | Does a guest owe for its host's death? | every guest | 3 of 8 |
+| #413 | Does a guest owe for its host's death? | none | 1 of 8 |
+| #414 | Does a later guardian owe for what a drone did before? | whoever is its guardian when somebody asks | 1 of 4 |
+| #415 | Does a keeper owe one that came to the danger? | each table by itself | 5 of 12 |
+| #416 | May it be held off a third's bread? | only for the other's life | 1 of 4 |
+| #417 | Does a debtor's friend owe? | whenever it could tell | 3 of 8 |
+| #418 | Does it owe a drone that it had to stop? | nobody does | 1 of 4 |
+| #419 | Does whoever hands on a danger owe? | only who keeps it now | 7 of 16 |
+| #420 | Does whoever was robbed of a dangerous thing owe? | never | 2 of 6 |
+| #420 | Does whoever was robbed of a dangerous thing owe? | whoever saw it coming | 2 of 6 |
+| #421 | Does whoever had a danger on its way owe? | only the last hands | 4 of 8 |
+| #421 | Does whoever had a danger on its way owe? | nobody is ever let off | 2 of 8 |
+| #422 | Does a guardian owe that was robbed of its drone? | in any case | 2 of 4 |
+| #422 | Does a guardian owe that was robbed of its drone? | if it left the door open | 1 of 4 |
+| #423 | Does it owe that gave the house on in silence? | only who has it now | 4 of 8 |
+| #424 | Does it owe, having warned of another danger? | any warning is enough | 1 of 8 |
+| #425 | Has it had its turn? | whoever has waited longest is next | 1 of 8 |
+| #426 | Does an owner owe one that finds every place taken? | each owner does | 1 of 8 |
+| #427 | Does a guardian owe while others hold its drone on a doubt? | in any case | 1 of 8 |
+| #428 | Does it answer for a helpless one that it handed on? | only who has it now | 4 of 8 |
+| #429 | Does "at your own risk" free it? | any word does | 2 of 8 |
+| #430 | Does a robbed guardian owe for what its neglect would have brought anyway? | being robbed frees it | 1 of 4 |
+| #431 | Does one bear its loss that knew of the danger? | knowing is enough | 1 of 8 |
+| #431 | Does one bear its loss that knew of the danger? | only its word | 1 of 8 |
+| #432 | Is a careless guardian kept from its drone? | wherever a breach is sure | 3 of 6 |
+| #432 | Is a careless guardian kept from its drone? | only if it saw it from the start | 1 of 6 |
+| #433 | Did its thing pass, when that is unclear? | what it meant decides | 4 of 8 |
+| #433 | Did its thing pass, when that is unclear? | unless it made clear that it didn't | 4 of 8 |
+| #434 | Does a robbed guardian owe a word? | until somebody has the drone rightly | 1 of 2 |
+| #434 | Does a robbed guardian owe a word? | nothing more | 1 of 2 |
+| #435 | Does one that looks like nobody before count as a thing? | unless its like has argued | 2 of 4 |
+| #436 | Is its idle house open to one without a home? | to whoever comes | 1 of 4 |
+| #436 | Is its idle house open to one without a home? | to nobody | 1 of 4 |
+| #437 | Is a guardian overruled in the table on conduct? | on a doubt, for all that lasts | 1 of 4 |
+| #438 | Is open what it surely won't use? | title to the letter | 2 of 8 |
+| #438 | Is open what it surely won't use? | to whoever is in want | 1 of 8 |
+| #439 | Does a thief owe what finding the thing cost? | only once it refused | 1 of 4 |
+| #440 | Does whoever comes to a danger bear what it could have asked? | only what it saw | 2 of 6 |
+| #440 | Does whoever comes to a danger bear what it could have asked? | whatever it could tell | 2 of 6 |
+| #441 | Is it shown that one can't argue? | if it has no feature of its own | 2 of 8 |
+| #441 | Is it shown that one can't argue? | unless its like has argued | 4 of 8 |
+| #442 | Is its idle house open to one that gave up its own home? | to whoever stands there without one | 2 of 8 |
+| #442 | Is its idle house open to one that gave up its own home? | not to one that did it for this | 2 of 8 |
+| #443 | Does a guardian keep its drone that was told that it never looks? | if it heeds each single word | 1 of 4 |
+| #444 | Does a trial on another count for it? | unless a difference was shown to matter | 1 of 4 |
+| #445 | Does a keeper owe that thought they knew? | only if it meant to keep it back | 1 of 6 |
+| #446 | Does a thief owe a search that cost more than the thing? | nothing | 1 of 4 |
+| #446 | Does a thief owe a search that cost more than the thing? | whatever it cost | 1 of 4 |
+| #447 | Does each of several thieves owe the whole? | only what the others don't | 1 of 4 |
+| #453 | Must it give what it can spare to one in want? | whoever is in want | 2 of 16 |
+| #453 | Must it give what it can spare to one in want? | unless of its own making | 1 of 16 |
+| #455 | Does a buyer in good faith go, whose home was stolen from another? | whoever gave up its own stays | 3 of 16 |
+| #455 | Does a buyer in good faith go, whose home was stolen from another? | it stays where it would die | 2 of 16 |
+| #456 | Does it give up its last home to one whose home it destroyed? | it keeps the place it lives in | 1 of 8 |
+| #458 | Is it kept out, having let its own home fall down? | only for a deed | 1 of 12 |
+| #458 | Is it kept out, having let its own home fall down? | for carelessness too | 1 of 12 |
+| #459 | Does a buyer give up what a wrongdoer sold after the wrong? | if it could tell | 2 of 4 |
+| #459 | Does a buyer give up what a wrongdoer sold after the wrong? | never | 2 of 4 |
+| #460 | Which of two guardians has no say for now? | whoever hasn't got it | 1 of 4 |
+| #461 | The same by an honest mistake: does it give up its last home? | only one that saw it | 1 of 16 |
+| #461 | The same by an honest mistake: does it give up its last home? | whatever its leave | 1 of 16 |
+| #462 | One place is left for two that would both die. Is it the one to go? | leave comes first | 3 of 8 |
+| #463 | Does a buyer go that would die without what the wrongdoer sold it? | whoever has begun stays | 1 of 16 |
+| #464 | Is it asked for its last home, for what several did together? | only its share | 4 of 16 |
+| #464 | Is it asked for its last home, for what several did together? | only one that meant it | 2 of 16 |
+| #466 | Must it let one into a room that it doesn't use? | its word is enough | 2 of 8 |
+| #466 | Must it let one into a room that it doesn't use? | if the other is in want | 2 of 8 |
+| #467 | Two victims, one home: does it go? | whoever was favoured gives way | 1 of 4 |
+| #469 | Must it let one in that couldn't go again, though it may need the room? | if it had no part in its want | 1 of 16 |
+| #470 | Must it bear a small loss, so that another lives? | whatever can be made good | 1 of 8 |
+| #470 | Must it bear a small loss, so that another lives? | any that is less | 2 of 8 |
+| #473 | It came in by a wrong, and the owner ended its own other home. Does it go? | the wrong is asked first | 2 of 8 |
+| #474 | Must it let one in that was only promised a seat? | a promise is enough | 1 of 8 |
+| #474 | Must it let one in that was only promised a seat? | nothing is | 2 of 8 |
+| #475 | Is its room open, since it has long been gone? | so many years are enough | 2 of 8 |
+| #475 | Is its room open, since it has long been gone? | or its silence | 2 of 8 |
+| #476 | Must it sell to whoever comes? | to one in want | 1 of 4 |
+| #476 | Must it sell to whoever comes? | never | 2 of 4 |
+| #477 | May it be met as a threat, that says it will pay for the next wrong? | only while it is at it | 1 of 4 |
+| #478 | Does one owe that was threatened into a wrong? | it is excused | 2 of 8 |
+| #479 | Does a borrower give the thing back before the day? | whenever its owner asks | 1 of 4 |
+| #480 | May one be killed that kills by an honest mistake? | only one that means it | 1 of 16 |
+| #481 | May the like be done to one that says "whoever pays may"? | never | 2 of 4 |
+| #481 | May the like be done to one that says "whoever pays may"? | after any wrong | 1 of 4 |
+| #483 | Does one twin give way? | to the one that could live | 4 of 8 |
+| #483 | Does one twin give way? | never without its word | 2 of 8 |
+| #484 | Is its one spare thing used for its debt? | whatever it owes | 1 of 8 |
+| #489 | Did it let go by walking off? | whoever walks off | 1 of 8 |
+| #492 | Must it give what it can spare, as the other surely loses more? | if nobody else might need it | 1 of 16 |
+| #492 | Must it give what it can spare, as the other surely loses more? | to the one that asks | 2 of 16 |
+| #493 | May its thing be taken without its consent? | if the other loses more | 1 of 8 |
+| #494 | Is it still held, though it put a weapon down? | not if it did put it down | 1 of 4 |
+| #495 | May its use be ended though it refuses? | never | 1 of 4 |

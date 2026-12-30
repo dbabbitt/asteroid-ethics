@@ -1,0 +1,488 @@
+//! The decisions as code (#499): each row of docs/decisions.md, and each decision of the author's in docs/premises.md, that says what may be done or what is owed, with its rivals. All are asked of the same facts in the same words, so that they can be compared.
+//!
+//! **How to read a row.** Every decision judges one robot, called *it*; whoever is on the other side is *the other*. `ours` and each rival answer one question: does it go against *it*? (It has to go, or owes, or may be stopped, or loses its say.) A fact always means the same.
+//! A row is written from the words of the decision, by hand. It shows what follows from those words, and not that they were understood rightly: the check named after the same number in this folder looks at the thing itself.
+//!
+//! To add one: a line in `decided`, then `AE_SHOW=1 ae justify second` prints the tables for docs/decisions-as-code.md. A decision that no row fits goes into `ELSEWHERE`, with the reason.
+
+use super::*;
+use std::collections::{BTreeMap, BTreeSet};
+
+macro_rules! facts {
+    ($($name:ident: $says:literal),* $(,)?) => {
+        #[allow(non_camel_case_types)]
+        #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+        enum F { $($name),* }
+        const SAYS: &[(F, &str)] = &[$((F::$name, $says)),*];
+        /// One scenario: which facts hold.
+        #[derive(Clone, Copy, Debug)]
+        #[allow(dead_code)]
+        struct W { $($name: bool),* }
+        impl W {
+            fn of(on: &dyn Fn(F) -> bool) -> W { W { $($name: on(F::$name)),* } }
+        }
+    };
+}
+
+facts! {
+    did: "it had a part in it, by its own act",
+    wrong: "what it did, or does, is a wrong",
+    going: "it is still at it",
+    meant: "it meant it",
+    saw: "it saw it coming, or was told",
+    could: "it could have told, had it looked",
+    avert: "it could have averted it",
+    keeps: "it has the thing in hand",
+    first: "it had the thing first",
+    let_in: "it is there, or has it, by the other's leave",
+    over: "the time it was given is over",
+    let_go: "it let go, by its own word or hand",
+    agreed: "it agreed",
+    says_no: "it refuses",
+    showed: "it let others see or told them so",
+    gave_up: "it gave up its own for it, in good faith",
+    grave: "it would lose its life or its voice",
+    undo: "what it loses can be made good",
+    spare: "it can surely spare it",
+    idle: "it makes no use of it now",
+    turns: "it can wait, or have it by turns",
+    less: "something milder does as well",
+    sure: "that on which it turns is sure",
+    shown: "others can tell what tells for it",
+    third: "somebody else answers for it, or caused it",
+    o_first: "the other had the thing first",
+    o_grave: "the other loses its life or its voice otherwise",
+    o_wants: "the other is in want, short of that",
+    o_part: "the other's own chosen act left it so",
+    o_agreed: "the other agreed",
+    o_knew: "the other knew of it",
+    o_paid: "the other paid, or gave up its own, in good faith",
+    o_back: "the other can give it back and go again",
+}
+
+/// What goes against it, if it does.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+enum Kind {
+    /// it gives up a thing or a place, or has to share it
+    Goes,
+    /// it pays, or bears the loss itself
+    Owes,
+    /// it may be held, struck or touched
+    Force,
+    /// its word doesn't count any more, or it is bound
+    Say,
+    /// it is made to do something
+    Made,
+}
+
+fn of_kind(k: Kind) -> &'static str {
+    match k {
+        Kind::Goes => "gives up a thing or a place",
+        Kind::Owes => "owes, or bears the loss",
+        Kind::Force => "is held, struck or touched",
+        Kind::Say => "is bound, or has no say",
+        Kind::Made => "is made to act",
+    }
+}
+
+type Rule = fn(&W) -> bool;
+
+struct Decided {
+    of: &'static str,
+    kind: Kind,
+    asks: &'static str,
+    facts: &'static [F],
+    ours: Rule,
+    rivals: Vec<(&'static str, Rule)>,
+}
+
+macro_rules! d {
+    ($of:literal $kind:ident $asks:literal [$($f:ident)*] |$w:ident| $ours:expr; $($name:literal $rival:expr);+ $(;)?) => {
+        Decided { of: $of, kind: Kind::$kind, asks: $asks, facts: &[$(F::$f),*], ours: |$w| { let _ = $w; $ours }, rivals: vec![$(($name, |$w| { let _ = $w; $rival })),+] }
+    };
+}
+
+fn decided() -> Vec<Decided> {
+    vec![
+        // the decisions of the author, up to #345
+        d!("#128" Force "May it still be held after its attack on a life?" [wrong shown o_agreed] |w| w.wrong && !w.shown && !w.o_agreed; "nobody is held once the act is over" false; "until it is pardoned, shown harmless or not" w.wrong && !w.o_agreed),
+        d!("#131" Force "Is only a killer held, or whoever attacked a life?" [o_grave did] |w| w.o_grave; "only one that killed" w.did),
+        d!("#133" Owes "Does a victim bear what it could have averted at less cost?" [avert saw] |w| w.avert; "never" false; "only what it saw" w.avert && w.saw),
+        d!("#135" Force "Does a held attacker stay held, though its victim would let it go?" [o_agreed shown] |w| !(w.o_agreed && w.shown); "its victim's word is enough" !w.o_agreed),
+        d!("#146" Force "May an armed stranger be struck?" [keeps saw says_no less] |w| w.keeps && w.saw && w.says_no && !w.less; "whoever is armed" w.keeps; "never" false),
+        d!("#147" Force "May it be silenced for what it proposes?" [showed going] |w| w.going; "whatever its hearer finds undermining" w.showed || w.going),
+        d!("#149" Force "Is whoever struck for good held, if it may have been a mistake?" [did shown] |w| w.did && !w.shown; "only if it surely meant it" false; "in any case" w.did),
+        d!("#150" Force "May it be struck without being asked, where asking costs a life?" [keeps o_grave less] |w| w.keeps && w.o_grave && !w.less; "never unasked" false; "whoever is armed" w.keeps),
+        d!("#154" Goes "Must it keep a room open for one that has none?" [did o_grave spare] |w| w.did && w.o_grave; "whoever can spare one" w.spare && w.o_grave; "everybody" w.o_grave),
+        d!("#155" Owes "Does it owe for a harm that it could have averted?" [did avert o_grave] |w| w.did && w.avert; "whoever could have averted it" w.avert; "for a life only" w.avert && w.o_grave),
+        d!("#157" Goes "May it be put off another's ship?" [over grave did o_grave] |w| (w.over && !w.grave) || (w.did && w.o_grave); "whenever its leave is over" w.over; "never where it can't live" (w.over || w.did) && !w.grave),
+        d!("#160" Force "May a victim use some force on it?" [wrong going less] |w| w.wrong && w.going && !w.less; "nobody uses force" false; "also when the wrong is over" w.wrong),
+        d!("#162" Force "May it be killed in defence?" [going o_grave less] |w| w.going && w.o_grave && !w.less; "for any wrong that nothing less stops" w.going && !w.less; "never" false),
+        d!("#163" Force "May a danger be killed that does nothing itself?" [going o_grave less] |w| w.going && w.o_grave && !w.less; "if a life hangs on it" w.o_grave && !w.less),
+        d!("#166" Force "May it be killed for seizing a body?" [going shown sure] |w| w.going && !w.shown; "only if it surely kills" w.going && w.sure),
+        d!("#167" Force "May force take from it what can't be made good?" [going grave o_grave] |w| w.going && (!w.grave || w.o_grave); "whatever stops it" w.going; "never" w.going && !w.grave),
+        d!("#169" Force "May an attacker be held?" [did shown less] |w| w.did && !w.shown && !w.less; "until it is pardoned" w.did; "only while it is seen to attack" false),
+        d!("#170" Owes "Does its refusal to show something count against it?" [says_no sure] |w| w.says_no && w.sure; "always" w.says_no; "never" false),
+        d!("#171" Force "May a stronger means be used on it, where a milder one might do?" [less sure] |w| !(w.less && w.sure); "never where a milder one might do" !w.less),
+        d!("#173" Owes "Does it answer for one that it left tied up?" [did shown] |w| w.did && !w.shown; "not once it has gone away" false),
+        d!("#174" Force "May a bystander be hit in defence?" [o_grave sure] |w| w.o_grave && w.sure; "if a life hangs on it" w.o_grave; "never" false),
+        d!("#176" Say "Is what was handed to it under a threat not its own?" [wrong showed] |w| w.wrong; "after any threat, also one to do what it may do" w.wrong || w.showed),
+        d!("#179" Owes "Does a doubt fall on it?" [wrong sure] |w| w.wrong || w.sure; "only what is sure counts" w.sure),
+        d!("#180" Owes "Does it owe for what it had another do?" [did saw third] |w| w.did && w.saw; "only the hand that did it" w.did && w.saw && !w.third),
+        d!("#181" Force "May one that can't be asked be touched for its own sake?" [agreed says_no sure] |w| w.agreed || (!w.says_no && w.sure); "only if it agreed" w.agreed; "unless it said no" !w.says_no),
+        d!("#182" Goes "May its danger be stopped, that has hurt nobody yet?" [undo o_agreed less sure] |w| w.undo && !w.o_agreed && !w.less; "only when it is sure" w.undo && !w.o_agreed && !w.less && w.sure; "on any doubt" !w.o_agreed),
+        d!("#184" Goes "Must it give up a danger that the other keeps too?" [o_part] |w| !w.o_part; "whatever the other keeps" true),
+        d!("#185" Force "May it be touched for being the danger, on a doubt that nobody made?" [sure wrong] |w| w.sure || w.wrong; "on any doubt" true),
+        d!("#186" Force "May it be helped against a \"no\" that may not be its word?" [says_no shown sure] |w| w.sure && !(w.says_no && w.shown); "any no is a bar" w.sure && !w.says_no; "whenever the danger is sure" w.sure),
+        d!("#187" Say "May a guardian's choice be set aside?" [sure undo] |w| w.sure; "on a doubt too" true; "whatever lasts" !w.undo),
+        d!("#188 (harm)" Owes "Does a guardian owe for what its drone does?" [keeps did] |w| w.keeps; "only for its own fault" w.keeps && w.did),
+        d!("#188 (kill)" Force "May a drone be killed?" [o_grave less] |w| false; "if a life hangs on it" w.o_grave && !w.less; "as a thing" !w.less),
+        d!("#190" Goes "May a drone be taken out of its hands on a doubt?" [undo sure] |w| w.undo || w.sure; "only when it is sure" w.sure),
+        d!("#195" Goes "Is its use over?" [let_go idle] |w| w.let_go; "once it is idle" w.let_go || w.idle),
+        d!("#197" Force "Pay or be seized?" [going wrong o_wants] |w| w.going && w.wrong; "if the other is in want" (w.going && w.wrong) || w.o_wants),
+        d!("#198" Force "Is it still held?" [shown did less] |w| !w.shown && !w.less; "not if it did all it could" !w.shown && !w.less && !w.did),
+        d!("#203" Force "Is it still held after quiet days?" [shown less idle] |w| !w.shown && !w.less; "not once it has been quiet" !w.shown && !w.less && !w.idle),
+        d!("#208" Owes "Does it owe a voice to one that has none?" [did avert o_grave] |w| w.did && w.o_grave; "whoever could give one" w.avert && w.o_grave; "nobody" false),
+        d!("#217" Say "Is it bound to a state?" [agreed] |w| w.agreed; "though it refuses" true),
+        d!("#222" Goes "Does its title pass by silence?" [let_go says_no] |w| w.let_go; "unless it objects" w.let_go || !w.says_no),
+        d!("#223" Goes "May a group have back what it holds, when nobody knows the owner?" [sure] |w| w.sure; "whoever may be the owner" true; "nobody" false),
+        d!("#237" Goes "Must it let one that starves have what it can spare?" [spare o_grave let_go] |w| w.let_go; "if it can spare it" w.let_go || (w.spare && w.o_grave); "in any case" w.let_go || w.o_grave),
+        d!("#244" Force "May it be stopped, since its norm may be wrong?" [wrong sure] |w| w.wrong && w.sure; "on a doubt about the norm" w.wrong || !w.sure),
+        d!("#251" Force "Is it spared, since stopping it takes many attackers' lives?" [going o_grave third] |w| w.going && w.o_grave; "numbers count" w.going && w.o_grave && !w.third),
+        d!("#252" Say "May a norm that isn't settled be forced on it?" [agreed] |w| w.agreed; "yes, one has to hold" true),
+        d!("#263" Goes "May it be sent elsewhere to argue?" [let_go turns] |w| w.let_go; "if another place does" w.let_go || w.turns),
+        d!("#290" Owes "Does it owe for a harm that it didn't see coming?" [did could saw] |w| w.did && w.could; "only for what it saw" w.did && w.saw; "for all that came of it" w.did),
+        d!("#295" Owes "Does it bear another's wrong?" [wrong third] |w| w.wrong; "whoever is nearest" w.wrong || w.third),
+        d!("#297" Owes "Does it owe for smoke that many made?" [did first] |w| w.did && !w.first; "each of them" w.did; "nobody, as no one act did it" false),
+        d!("#300" Owes "Does any effect on another count?" [did o_first] |w| w.did && w.o_first; "every effect" w.did; "only a large one" w.did && w.o_first && w.could),
+        d!("#308" Owes "Does one born in another's room owe for its stay?" [avert keeps] |w| w.avert; "whoever is there" w.keeps),
+        d!("#314" Goes "Is a thing open that it has only spoken of?" [first showed] |w| !w.first; "a word is enough to keep it" !w.first && !w.showed),
+        d!("#326" Goes "Does its debt take its last?" [grave did o_grave] |w| !w.grave || (w.did && w.o_grave); "to the last, for any debt" true; "never the last" !w.grave),
+        d!("#340" Goes "Does its way end?" [let_go idle third] |w| w.let_go; "when it hasn't been walked" w.let_go || w.idle; "when there is another way" w.let_go || w.third),
+        d!("#341" Goes "May it be put out to die?" [grave o_grave let_in] |w| !w.grave || (w.o_grave && !w.let_in); "whenever its leave is over" true; "never" !w.grave),
+        // asked here for the first time (#499, #498): facts that had not been put together
+        d!("#498" Goes "Each of two chose a part in it that one home is left for both. Does it go, that did the other a wrong?" [wrong meant o_part] |w| w.wrong && !w.o_part; "whoever meant a wrong goes" w.wrong && (w.meant || !w.o_part); "the wrong is asked first" w.wrong),
+        d!("#499 (1)" Goes "Does it give up its last home for one that it destroyed with the other's leave?" [did o_agreed o_grave] |w| w.did && w.o_grave && !w.o_agreed; "whoever did it" w.did && w.o_grave),
+        d!("#499 (2)" Owes "Does a thief owe that had said that it would come?" [wrong o_knew] |w| w.wrong; "to be told is to bear the risk" w.wrong && !w.o_knew),
+        d!("#499 (3)" Goes "It sold the only home it has. Does it go?" [let_go grave o_grave] |w| w.let_go && (!w.grave || w.o_grave); "a deal is a deal" w.let_go; "never, where it would die" w.let_go && !w.grave),
+        // docs/decisions.md
+        d!("#346 (3)" Force "May a helper hold one of two that fight, when it can't tell who began?" [did shown] |w| w.did && !w.shown; "it stands by" false),
+        d!("#346 (6)" Goes "May its food be eaten that it surely can't have any more?" [sure o_wants] |w| w.sure; "it is left to rot" false; "whoever is in want" w.o_wants),
+        d!("#348" Goes "Does a claim follow what a debtor gave away?" [spare third o_grave] |w| w.spare || (w.o_grave && w.third); "it follows any gift" true; "none" false),
+        d!("#349" Goes "May what keeps it alive be stopped?" [keeps] |w| !w.keeps; "not by hand nor by machine" false; "all may be taken" true),
+        d!("#351" Say "Does its no give way to whoever has the drone in hand?" [undo o_part] |w| w.undo && !w.o_part; "whoever has it decides all" true; "nobody decides" false),
+        d!("#352 (1)" Goes "Is a debtor's gift taken from it, though it lives in it?" [grave o_grave third] |w| !w.grave || (w.o_grave && w.third); "at once" true),
+        d!("#353 (2)" Goes "Does a gift that came back to it still answer for the debt?" [gave_up] |w| true; "it is its own again" false; "unless it bought it back" !w.gave_up),
+        d!("#355" Made "Is a surgeon made to finish?" [did o_grave agreed] |w| false; "whoever began" w.did && w.o_grave; "whoever agreed to" w.agreed),
+        d!("#356" Say "Is its machine's slip binding?" [o_knew meant] |w| !w.o_knew; "only what it meant" w.meant),
+        d!("#358 (5)" Say "Is it bound by an agent that went too far?" [showed meant] |w| w.showed; "only as far as it told the agent" w.meant),
+        d!("#360" Owes "Does a friend that lives in the gift owe for the wait?" [going could third] |w| w.going && w.could && !w.third; "from when it could tell" w.could; "not while the debtor is asked" false),
+        d!("#363 (4)" Owes "Must whoever put a patient to sleep see that it wakes?" [did o_agreed] |w| w.did && !w.o_agreed; "it is the patient's risk" false),
+        d!("#365" Say "Is it held to what wasn't said?" [showed meant] |w| w.showed; "only words count" false; "what it meant counts" w.meant),
+        d!("#367" Goes "Does it give back what it got, when what it was for didn't come?" [o_agreed wrong grave] |w| (!w.o_agreed || w.wrong) && !w.grave; "it passed by the handing over" false),
+        d!("#368" Goes "Does \"it is yours at once\" pass over a lie?" [o_agreed wrong] |w| !w.o_agreed || w.wrong; "it passes over both" !w.o_agreed),
+        d!("#370 (2)" Owes "Does a victim bear what it could have averted before the wrong?" [avert over] |w| w.avert && w.over; "of any loss" w.avert),
+        d!("#370 (3)" Owes "Does it answer for another's wrong?" [did saw could] |w| w.did && w.saw; "whatever it could have thought of" w.could),
+        d!("#371 (2)" Goes "Does a buyer that didn't pay give up the home, that has no other?" [avert grave o_grave] |w| !w.grave || (w.avert && w.o_grave); "like a thief, also if it couldn't pay" !w.grave || w.o_grave; "like one in good faith" !w.grave),
+        d!("#371 (3)" Goes "Does a creditor have from it what its debtor could have back?" [over grave] |w| w.over && !w.grave; "only what the debtor has" false),
+        d!("#372" Owes "Does whoever struck owe, if nobody saw how it began?" [did shown] |w| w.did && !w.shown; "whoever asks has to show it" false),
+        d!("#375 (1)" Owes "Does it answer for what was handed to it unasked?" [says_no] |w| !w.says_no; "whatever is handed over passes" true),
+        d!("#377 (1)" Goes "Does a killer go without its partner's share?" [wrong] |w| w.wrong; "it has the whole, like any partner that is left" false),
+        d!("#377 (2)" Goes "Is whoever killed kept from what is left?" [did wrong] |w| w.did && w.wrong; "whoever ended somebody" w.did),
+        d!("#377 (3)" Goes "Must it keep a thing since another's claim shows in it?" [o_first o_wants] |w| w.o_first; "for any open claim" w.o_wants || w.o_first),
+        d!("#378" Goes "May its goods be used at once to turn a harm away?" [did o_grave] |w| w.did && w.o_grave; "it pays afterwards" false),
+        d!("#381" Goes "Is its thing the buyer's, while a thief has it?" [o_paid keeps] |w| w.o_paid; "not till it is handed over" w.o_paid && !w.keeps),
+        d!("#382" Goes "Does an older claim wait for one in danger?" [o_grave spare] |w| w.o_grave && w.spare; "never" false; "always" w.o_grave),
+        d!("#383" Goes "Does it lose what a later buyer paid for?" [showed o_paid] |w| w.showed && w.o_paid; "never" false; "whoever paid keeps it" w.o_paid),
+        d!("#387" Goes "Must it bear a change to its thing?" [shown showed says_no] |w| w.shown && !w.showed; "its word is enough" w.shown && !w.says_no; "never" false),
+        d!("#392" Goes "Does being put out end its use?" [let_go third] |w| w.let_go; "whoever is out has no use there" w.let_go || w.third),
+        d!("#399" Owes "Does a killer owe the care of its victim?" [did sure] |w| w.did && !w.sure; "nothing, as nobody is left" false),
+        d!("#402" Goes "Must it provide a way to be heard?" [did o_grave] |w| w.did && w.o_grave; "whoever can" w.o_grave),
+        d!("#405 (2)" Owes "Does the care go on, when something only may have ended it?" [did sure] |w| w.did && !w.sure; "it ends there" false),
+        d!("#406 (4)" Goes "One of two goes without for good, and neither did wrong. Is it the one that isn't the owner?" [let_in did o_grave grave] |w| if w.grave && w.o_grave { w.did || !w.let_in } else { !w.grave }; "the thing is its owner's" true; "whoever is in stays" !w.grave),
+        d!("#407" Goes "Does a borrowed voice go back?" [over grave saw avert o_grave] |w| w.over && (!w.grave || (w.saw && w.avert && w.o_grave)); "when its time is up" w.over; "never" false),
+        d!("#408" Goes "Does it go back when both could have it by turns?" [over grave turns] |w| w.over && !w.grave; "when its time is up" w.over; "by turns, though its owner doesn't want it" w.over && !w.grave && !w.turns),
+        d!("#410" Goes "Is a guest put out for its host's life?" [over grave avert saw o_grave less] |w| w.over && (!w.grave || (w.saw && w.avert && w.o_grave && !w.less)); "no guest is put out where it can't live" w.over && !w.grave; "every guest" w.over && (!w.grave || w.o_grave)),
+        d!("#411" Goes "Does a careless guest go without for good?" [could saw grave o_grave] |w| !w.grave || (w.saw && w.o_grave); "whoever could have found out" !w.grave || (w.could && w.o_grave)),
+        d!("#412" Say "Is it taken to have known?" [showed saw could] |w| w.showed; "only what it took in" w.saw; "whatever it could have found out" w.could),
+        d!("#413" Owes "Does a guest owe for its host's death?" [avert could o_grave] |w| w.o_grave && w.avert && w.could; "every guest" w.o_grave; "none" false),
+        d!("#414" Owes "Does a later guardian owe for what a drone did before?" [did keeps] |w| w.did; "whoever is its guardian when somebody asks" w.did || w.keeps),
+        d!("#415" Owes "Does a keeper owe one that came to the danger?" [o_agreed third saw could] |w| w.could && !w.o_agreed && (!w.third || w.saw); "each table by itself" w.could),
+        d!("#416" Force "May it be held off a third's bread?" [wrong o_grave] |w| w.wrong; "only for the other's life" w.wrong && w.o_grave),
+        d!("#417" Owes "Does a debtor's friend owe?" [going could spare] |w| w.going && w.could && w.spare; "whenever it could tell" w.could),
+        d!("#418" Owes "Does it owe a drone that it had to stop?" [did third] |w| w.did && !w.third; "nobody does" false),
+        d!("#419" Owes "Does whoever hands on a danger owe?" [did could o_knew keeps] |w| (w.did || w.keeps) && w.could && !w.o_knew; "only who keeps it now" w.keeps),
+        d!("#420" Owes "Does whoever was robbed of a dangerous thing owe?" [did could saw] |w| w.did && w.could; "never" false; "whoever saw it coming" w.saw),
+        d!("#421" Owes "Does whoever had a danger on its way owe?" [could third keeps] |w| w.could && !w.third; "only the last hands" w.keeps; "nobody is ever let off" w.could),
+        d!("#422" Owes "Does a guardian owe that was robbed of its drone?" [did could] |w| w.did; "in any case" true; "if it left the door open" w.did || w.could),
+        d!("#423" Owes "Does it owe that gave the house on in silence?" [saw did keeps] |w| w.saw && w.did; "only who has it now" w.keeps),
+        d!("#424" Owes "Does it owe, having warned of another danger?" [did o_knew showed] |w| w.did && !w.o_knew; "any warning is enough" w.did && !w.o_knew && !w.showed),
+        d!("#425" Goes "Has it had its turn?" [let_go agreed o_wants] |w| w.let_go || w.agreed; "whoever has waited longest is next" w.let_go || w.agreed || w.o_wants),
+        d!("#426" Owes "Does an owner owe one that finds every place taken?" [did o_first o_grave] |w| w.did && w.o_first; "each owner does" w.did && (w.o_first || w.o_grave)),
+        d!("#427" Owes "Does a guardian owe while others hold its drone on a doubt?" [did saw keeps] |w| w.did || w.saw || w.keeps; "in any case" true),
+        d!("#428" Owes "Does it answer for a helpless one that it handed on?" [could third keeps] |w| w.could && !w.third; "only who has it now" w.keeps),
+        d!("#429" Owes "Does \"at your own risk\" free it?" [did o_knew showed] |w| w.did && !w.o_knew; "any word does" w.did && !w.showed),
+        d!("#430" Owes "Does a robbed guardian owe for what its neglect would have brought anyway?" [did could] |w| w.did && w.could; "being robbed frees it" false),
+        d!("#431" Owes "Does one bear its loss that knew of the danger?" [agreed saw first] |w| w.agreed || (w.saw && !w.first); "knowing is enough" w.agreed || w.saw; "only its word" w.agreed),
+        d!("#432" Goes "Is a careless guardian kept from its drone?" [saw going could] |w| w.saw && w.going; "wherever a breach is sure" w.could; "only if it saw it from the start" w.saw),
+        d!("#433" Goes "Did its thing pass, when that is unclear?" [showed meant says_no] |w| w.showed; "what it meant decides" w.meant; "unless it made clear that it didn't" !w.says_no),
+        d!("#434" Owes "Does a robbed guardian owe a word?" [avert] |w| w.avert; "until somebody has the drone rightly" true; "nothing more" false),
+        d!("#435" Say "Does one that looks like nobody before count as a thing?" [sure shown] |w| w.sure; "unless its like has argued" !w.shown),
+        d!("#436" Goes "Is its idle house open to one without a home?" [idle o_back] |w| w.idle && w.o_back; "to whoever comes" w.idle; "to nobody" false),
+        d!("#437" Say "Is a guardian overruled in the table on conduct?" [sure undo] |w| w.sure; "on a doubt, for all that lasts" w.sure || !w.undo),
+        d!("#438" Goes "Is open what it surely won't use?" [sure idle o_wants] |w| w.sure && w.idle; "title to the letter" false; "to whoever is in want" w.sure && w.idle && w.o_wants),
+        d!("#439" Owes "Does a thief owe what finding the thing cost?" [wrong says_no] |w| w.wrong; "only once it refused" w.wrong && w.says_no),
+        d!("#440" Owes "Does whoever comes to a danger bear what it could have asked?" [could saw o_knew] |w| w.could && !w.o_knew; "only what it saw" w.saw; "whatever it could tell" w.could),
+        d!("#441" Say "Is it shown that one can't argue?" [sure shown third] |w| w.sure; "if it has no feature of its own" w.sure || w.third; "unless its like has argued" !w.shown),
+        d!("#442" Goes "Is its idle house open to one that gave up its own home?" [idle o_back o_part] |w| w.idle && w.o_back; "to whoever stands there without one" w.idle; "not to one that did it for this" w.idle && !w.o_part),
+        d!("#443" Goes "Does a guardian keep its drone that was told that it never looks?" [saw going] |w| w.saw && w.going; "if it heeds each single word" false),
+        d!("#444" Say "Does a trial on another count for it?" [shown sure] |w| w.sure && !w.shown; "unless a difference was shown to matter" !w.shown),
+        d!("#445" Owes "Does a keeper owe that thought they knew?" [saw o_knew meant] |w| w.saw && !w.o_knew; "only if it meant to keep it back" w.meant && !w.o_knew),
+        d!("#446" Owes "Does a thief owe a search that cost more than the thing?" [wrong less] |w| w.wrong && !w.less; "nothing" false; "whatever it cost" w.wrong),
+        d!("#447" Owes "Does each of several thieves owe the whole?" [did third] |w| w.did; "only what the others don't" w.did && !w.third),
+        d!("#453" Goes "Must it give what it can spare to one in want?" [spare o_wants o_part let_go] |w| w.let_go; "whoever is in want" w.let_go || (w.spare && w.o_wants); "unless of its own making" w.let_go || (w.spare && w.o_wants && !w.o_part)),
+        d!("#455" Goes "Does a buyer in good faith go, whose home was stolen from another?" [o_first o_grave grave gave_up] |w| w.o_first && (w.o_grave || !w.grave); "whoever gave up its own stays" w.o_first && !w.gave_up && (w.o_grave || !w.grave); "it stays where it would die" w.o_first && !w.grave),
+        d!("#456" Goes "Does it give up its last home to one whose home it destroyed?" [did o_grave grave] |w| w.did && w.o_grave; "it keeps the place it lives in" w.did && w.o_grave && !w.grave),
+        d!("#458" Goes "Is it kept out, having let its own home fall down?" [did saw avert could] |w| w.did || (w.saw && w.avert); "only for a deed" w.did; "for carelessness too" w.did || (w.could && w.avert)),
+        d!("#459" Goes "Does a buyer give up what a wrongdoer sold after the wrong?" [o_grave could] |w| w.o_grave; "if it could tell" w.could; "never" false),
+        d!("#460" Say "Which of two guardians has no say for now?" [wrong keeps] |w| w.wrong || !w.keeps; "whoever hasn't got it" !w.keeps),
+        d!("#461" Goes "The same by an honest mistake: does it give up its last home?" [did saw let_in o_grave] |w| w.did && w.o_grave && (!w.let_in || w.saw); "only one that saw it" w.did && w.o_grave && w.saw; "whatever its leave" w.did && w.o_grave),
+        d!("#462" Goes "One place is left for two that would both die. Is it the one to go?" [wrong did let_in] |w| w.wrong || w.did || !w.let_in; "leave comes first" !w.let_in),
+        d!("#463" Goes "Does a buyer go that would die without what the wrongdoer sold it?" [o_grave first o_knew grave] |w| w.o_grave && !w.first && !w.o_knew; "whoever has begun stays" w.o_grave && !w.first && !w.o_knew && !w.grave),
+        d!("#464" Goes "Is it asked for its last home, for what several did together?" [did meant o_part third] |w| w.did && (!w.o_part || w.meant); "only its share" w.did && !w.third; "only one that meant it" w.did && w.meant),
+        d!("#466" Goes "Must it let one into a room that it doesn't use?" [idle says_no o_wants] |w| w.idle; "its word is enough" w.idle && !w.says_no; "if the other is in want" w.idle && w.o_wants),
+        d!("#467" Goes "Two victims, one home: does it go?" [keeps third] |w| !w.keeps; "whoever was favoured gives way" !w.keeps || w.third),
+        d!("#469" Goes "Must it let one in that couldn't go again, though it may need the room?" [idle sure o_back o_part] |w| w.idle && (w.sure || w.o_back); "if it had no part in its want" w.idle && (w.sure || w.o_back || !w.o_part)),
+        d!("#470" Goes "Must it bear a small loss, so that another lives?" [undo o_grave let_go] |w| w.let_go; "whatever can be made good" w.let_go || (w.undo && w.o_grave); "any that is less" w.let_go || w.o_grave),
+        d!("#473" Goes "It came in by a wrong, and the owner ended its own other home. Does it go?" [wrong o_part let_in] |w| !w.o_part && (w.wrong || !w.let_in); "the wrong is asked first" w.wrong || (!w.o_part && !w.let_in)),
+        d!("#474" Goes "Must it let one in that was only promised a seat?" [idle o_back third] |w| w.idle && w.o_back; "a promise is enough" w.idle && (w.o_back || w.third); "nothing is" false),
+        d!("#475" Goes "Is its room open, since it has long been gone?" [sure over says_no] |w| w.sure; "so many years are enough" w.sure || w.over; "or its silence" w.sure || !w.says_no),
+        d!("#476" Goes "Must it sell to whoever comes?" [showed o_wants] |w| w.showed; "to one in want" w.showed || w.o_wants; "never" false),
+        d!("#477" Force "May it be met as a threat, that says it will pay for the next wrong?" [going showed] |w| w.going || w.showed; "only while it is at it" w.going),
+        d!("#478" Owes "Does one owe that was threatened into a wrong?" [did o_paid third] |w| w.did && !w.o_paid; "it is excused" w.did && !w.third),
+        d!("#479" Goes "Does a borrower give the thing back before the day?" [over o_agreed] |w| w.over || !w.o_agreed; "whenever its owner asks" true),
+        d!("#480" Force "May one be killed that kills by an honest mistake?" [going o_grave less meant] |w| w.going && w.o_grave && !w.less; "only one that means it" w.going && w.o_grave && !w.less && w.meant),
+        d!("#481" Force "May the like be done to one that says \"whoever pays may\"?" [showed wrong] |w| w.showed; "never" false; "after any wrong" w.showed || w.wrong),
+        d!("#483" Say "Does one twin give way?" [undo turns o_grave] |w| w.undo && w.turns; "to the one that could live" w.o_grave; "never without its word" false),
+        d!("#484" Goes "Is its one spare thing used for its debt?" [did spare let_go] |w| w.let_go || (w.did && w.spare); "whatever it owes" w.let_go || w.did),
+        d!("#489" Goes "Did it let go by walking off?" [let_go idle saw] |w| w.let_go || (w.idle && w.saw); "whoever walks off" w.let_go || w.idle),
+        d!("#492" Goes "Must it give what it can spare, as the other surely loses more?" [spare o_grave third let_go] |w| w.let_go; "if nobody else might need it" w.let_go || (w.spare && w.o_grave && !w.third); "to the one that asks" w.let_go || (w.spare && w.o_grave)),
+        d!("#493" Goes "May its thing be taken without its consent?" [says_no spare o_wants] |w| !w.says_no; "if the other loses more" !w.says_no || (w.spare && w.o_wants)),
+        d!("#494" Force "Is it still held, though it put a weapon down?" [shown did] |w| !w.shown; "not if it did put it down" !w.shown && !w.did),
+        d!("#495" Goes "May its use be ended though it refuses?" [says_no wrong] |w| !w.says_no || w.wrong; "never" !w.says_no),
+    ]
+}
+
+/// Decisions that say nothing of whom something goes against, with the reason.
+const ELSEWHERE: &[(&str, &str)] = &[
+    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497"),
+    ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468"),
+    ("a line between kinds, or what counts as arguing", "145 168 304 336"),
+    ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472"),
+];
+
+fn worlds(facts: &[F]) -> Vec<(u32, W)> {
+    (0..1u32 << facts.len())
+        .filter_map(|k| {
+            let on = |f: F| facts.iter().position(|&g| g == f).map(|i| k >> i & 1 == 1);
+            // whoever meant it saw it, and whoever saw it could tell; a life isn't made good, and whoever can wait doesn't lose it
+            let holds = |a: F, b: F| on(a) != Some(true) || on(b) != Some(false);
+            let sound = holds(F::meant, F::saw) && holds(F::saw, F::could) && holds(F::meant, F::could) && on(F::grave).is_none_or(|g| !g || (on(F::undo) != Some(true) && on(F::turns) != Some(true)));
+            sound.then(|| (k, W::of(&|f| on(f) == Some(true))))
+        })
+        .collect()
+}
+
+/// How a rule turns on a fact: how often it tells against it, and for it, all else being alike.
+fn turns_on(rule: Rule, worlds: &[(u32, W)], i: usize) -> (u32, u32) {
+    let at: BTreeMap<u32, bool> = worlds.iter().map(|(k, w)| (*k, rule(w))).collect();
+    let (mut against, mut for_it) = (0, 0);
+    for (k, v) in &at {
+        if k >> i & 1 == 0 {
+            if let Some(on) = at.get(&(k | 1 << i)) {
+                against += u32::from(*on && !v);
+                for_it += u32::from(!on && *v);
+            }
+        }
+    }
+    (against, for_it)
+}
+
+/// A sentence that might hold of all decisions: what it says, whom it speaks of, and when a scenario goes against it. `on` says of a fact whether it holds, and nothing if the decision doesn't ask it.
+type Asked<'a> = &'a dyn Fn(F) -> Option<bool>;
+type Sentence = (&'static str, fn(Kind, Asked) -> bool, fn(Asked) -> bool, Option<F>);
+
+const DOING: &[F] = &[F::did, F::wrong, F::going, F::saw, F::could, F::avert, F::keeps, F::agreed, F::let_go, F::showed];
+
+/// Sentences tried on every decision: where it goes against *it*, though the sentence says that it doesn't. With a fact at the end, only where the verdict turns on that fact.
+const SENTENCES: &[Sentence] = &[
+    ("nobody goes without for good, unless the other would too", |k, on| k == Kind::Goes && on(F::grave).is_some(), |on| on(F::grave) == Some(true) && on(F::o_grave) != Some(true), None),
+    ("the other's life alone doesn't go against one that did nothing", |_, on| on(F::o_grave).is_some(), |on| on(F::o_grave) == Some(true) && !DOING.iter().any(|&f| on(f) == Some(true)), Some(F::o_grave)),
+    ("nobody owes that did nothing", |k, _| k == Kind::Owes, |on| !DOING.iter().any(|&f| on(f) == Some(true)), None),
+    ("no force where something milder does", |k, on| k == Kind::Force && on(F::less).is_some(), |on| on(F::less) == Some(true), None),
+    ("nobody goes, or is forced, for having been careless only", |k, on| k != Kind::Owes && on(F::could).is_some(), |on| on(F::could) == Some(true) && on(F::saw) != Some(true) && !DOING.iter().any(|&f| f != F::could && on(f) == Some(true)), Some(F::could)),
+    ("no force against one that is over with it, as others can tell", |k, on| k == Kind::Force && on(F::shown).is_some(), |on| on(F::shown) == Some(true), None),
+    ("nothing is taken from one that only is without leave", |k, on| k == Kind::Goes && on(F::let_in).is_some(), |on| on(F::let_in) == Some(false) && on(F::did) != Some(true) && on(F::wrong) != Some(true), None),
+];
+
+/// The decisions as code (#499): every one that says whom something goes against, asked of every scenario that its facts allow, beside its rivals. Every row of docs/decisions.md and every decision of the author's is here or named with a reason, and the tables in docs/decisions-as-code.md are these.
+pub(super) fn decisions_as_code() -> Check {
+    const PAGE: &str = include_str!("../../../../docs/decisions-as-code.md");
+    const LIST: &str = include_str!("../../../../docs/decisions.md");
+    const LEDGER: &str = include_str!("../../../../docs/premises.md");
+    let all = decided();
+    let mut cases = 0u64;
+    let mut rows = vec![];
+    let (mut scenarios, mut rivals) = (0, 0);
+    let mut idle = vec![];
+    // rivals that ask the same facts, that drop some, that bring some in, and that do both
+    let mut shapes = [0u32; 4];
+    let mut breaks = vec![(0u32, vec![]); SENTENCES.len()];
+    let mut together: BTreeSet<(Kind, F, F)> = Default::default();
+    // for each fact: asked, turns, against it, for it; rivals that leave it out, and that bring it in
+    let mut facts: BTreeMap<F, [u32; 6]> = Default::default();
+    // against it, for it, by what is at stake
+    let mut kinds: BTreeMap<(F, Kind), [u32; 2]> = Default::default();
+    // of two facts that pull apart, where both hold: which decisions go against it always, never, or by what else holds
+    let mut pulls: BTreeMap<(F, F), [Vec<&str>; 3]> = Default::default();
+    // a fact that turns nothing unless another holds
+    let mut only_with: BTreeMap<(F, F), u32> = Default::default();
+    for d in &all {
+        let ws = worlds(d.facts);
+        scenarios += ws.len();
+        let turn: Vec<(u32, u32)> = (0..d.facts.len()).map(|i| turns_on(d.ours, &ws, i)).collect();
+        for (name, rival) in &d.rivals {
+            rivals += 1;
+            cases += ws.len() as u64;
+            let apart = ws.iter().filter(|(_, w)| (d.ours)(w) != rival(w)).count();
+            if apart == 0 {
+                return fail("a rival that says the same", (d.of, name));
+            }
+            rows.push((d.of, d.asks, *name, apart, ws.len()));
+            let its: Vec<bool> = (0..d.facts.len()).map(|i| turns_on(*rival, &ws, i) != (0, 0)).collect();
+            let less = (0..its.len()).any(|i| turn[i] != (0, 0) && !its[i]);
+            let more = (0..its.len()).any(|i| turn[i] == (0, 0) && its[i]);
+            shapes[usize::from(less) + 2 * usize::from(more)] += 1;
+            for (i, &f) in d.facts.iter().enumerate() {
+                let its = its[i];
+                let n = facts.entry(f).or_default();
+                n[4] += u32::from(turn[i] != (0, 0) && !its);
+                n[5] += u32::from(turn[i] == (0, 0) && its);
+            }
+        }
+        for (s, (n, list)) in SENTENCES.iter().zip(&mut breaks) {
+            let on = |k: u32| move |f: F| d.facts.iter().position(|&g| g == f).map(|i| k >> i & 1 == 1);
+            if s.1(d.kind, &on(0)) {
+                *n += 1;
+                let without = |k: u32, f: F| d.facts.iter().position(|&g| g == f).is_some_and(|i| ws.iter().any(|(j, w)| *j == k & !(1 << i) && !(d.ours)(w)));
+                if ws.iter().any(|(k, w)| (d.ours)(w) && s.2(&on(*k)) && s.3.is_none_or(|f| without(*k, f))) {
+                    list.push(d.of);
+                }
+            }
+        }
+        together.extend(d.facts.iter().flat_map(|&f| d.facts.iter().map(move |&g| (d.kind, f, g))));
+        for (i, &f) in d.facts.iter().enumerate() {
+            let n = facts.entry(f).or_default();
+            n[0] += 1;
+            let (a, b) = turn[i];
+            // a fact that tells against it here and for it there would be a trap: whoever codes one should look at it
+            if a.min(b) > 0 {
+                return fail("a fact that cuts both ways", (d.of, f));
+            }
+            n[1] += u32::from(a + b > 0);
+            n[2] += u32::from(a > 0);
+            n[3] += u32::from(b > 0);
+            if a + b == 0 {
+                // each fact of a row has to turn ours, or a rival
+                if d.rivals.iter().all(|r| turns_on(r.1, &ws, i) == (0, 0)) {
+                    idle.push((d.of, f));
+                }
+                continue;
+            }
+            let k = kinds.entry((f, d.kind)).or_default();
+            k[0] += u32::from(a > 0);
+            k[1] += u32::from(b > 0);
+            for (j, &g) in d.facts.iter().enumerate() {
+                if a > 0 && turn[j].1 > 0 {
+                    let both: BTreeSet<bool> = ws.iter().filter(|(k, _)| k >> i & 1 == 1 && k >> j & 1 == 1).map(|(_, w)| (d.ours)(w)).collect();
+                    let at = match (both.contains(&true), both.contains(&false)) { (true, false) => 0, (false, true) => 1, (true, true) => 2, _ => continue };
+                    pulls.entry((f, g)).or_default()[at].push(d.of);
+                }
+                if i != j {
+                    let off: Vec<(u32, W)> = ws.iter().filter(|(k, _)| k >> j & 1 == 0).copied().collect();
+                    *only_with.entry((f, g)).or_default() += u32::from(turns_on(d.ours, &off, i) == (0, 0));
+                }
+            }
+        }
+    }
+    if !idle.is_empty() {
+        return fail("facts that turn nothing", idle);
+    }
+    // every decision is here, or named with a reason
+    let number = |s: &str| s.trim_start_matches(['#', '|', ' ']).chars().take_while(char::is_ascii_digit).collect::<String>();
+    let mut here: BTreeSet<String> = all.iter().map(|d| number(d.of)).collect();
+    here.extend(ELSEWHERE.iter().flat_map(|e| e.1.split(' ').map(String::from)));
+    let list = LIST.split("## The rows by the rule").next().unwrap_or("");
+    let asked = list.lines().filter(|l| l.starts_with("| #")).chain(LEDGER.lines().filter(|l| l.starts_with("| ") && number(l) != "" && ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author"].iter().any(|p| l.contains(p))));
+    let missing: Vec<String> = asked.map(number).filter(|n| !here.contains(n) && n != "498" && n != "499").collect();
+    if !missing.is_empty() {
+        return fail("decisions that are neither coded nor excused", missing);
+    }
+    let mut page = vec![String::from("== count"), format!("{} questions, {} rivals, {} facts, {} scenarios", all.len(), rivals, facts.len(), scenarios), format!("rivals that drop facts only: {}; that bring facts in only: {}; that do both: {}; that ask the same: {}", shapes[1], shapes[2], shapes[3], shapes[0])];
+    page.push("== facts".into());
+    let mut by_turn: Vec<_> = facts.iter().collect();
+    by_turn.sort_by_key(|(f, n)| (std::cmp::Reverse(n[1]), **f));
+    for (f, n) in by_turn {
+        let says = SAYS.iter().find(|s| s.0 == *f).map_or("", |s| s.1);
+        page.push(format!("| {says} | {} | {} | {} | {} | {} | {} |", n[0], n[1], n[2], n[3], n[4], n[5]));
+    }
+    let say = |f: F| SAYS.iter().find(|s| s.0 == f).map_or("", |s| s.1);
+    page.push("== pulls".into());
+    for ((f, g), [yes, no, else_]) in &pulls {
+        if yes.len() + no.len() + else_.len() > 1 {
+            let list = |v: &Vec<&str>| if v.is_empty() { "–".into() } else { v.join(", ") };
+            page.push(format!("| {} | {} | {} | {} | {} |", say(*f), say(*g), list(yes), list(no), list(else_)));
+        }
+    }
+    page.push("== pairs".into());
+    let mut pairs: Vec<_> = only_with.iter().filter(|p| *p.1 > 3).collect();
+    pairs.sort_by_key(|p| (std::cmp::Reverse(p.1), p.0));
+    for ((f, g), n) in pairs {
+        page.push(format!("| {} | {} | {n} |", say(*f), say(*g)));
+    }
+    page.push("== sentences".into());
+    for (s, (n, list)) in SENTENCES.iter().zip(&breaks) {
+        page.push(format!("| {} | {n} | {} |", s.0, if list.is_empty() { "–".into() } else { list.join(", ") }));
+    }
+    page.push("== unasked".into());
+    // two facts that each turn several decisions of one kind, one against it and one for it, and that no decision of that kind has asked together
+    for ((f, k), n) in &kinds {
+        for ((g, _), m) in kinds.iter().filter(|e| e.0.1 == *k) {
+            if n[0] > 2 && n[1] == 0 && m[1] > 2 && m[0] == 0 && !together.contains(&(*k, *f, *g)) {
+                page.push(format!("| {} | {} | {} |", of_kind(*k), say(*f), say(*g)));
+            }
+        }
+    }
+    page.push("== kinds".into());
+    for ((f, k), n) in kinds.iter().filter(|e| e.1[0] + e.1[1] > 2) {
+        page.push(format!("| {} | {} | {} | {} |", say(*f), of_kind(*k), n[0], n[1]));
+    }
+    page.push("== rows".into());
+    for (of, asks, name, apart, of_all) in &rows {
+        page.push(format!("| {of} | {asks} | {name} | {apart} of {of_all} |"));
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("{cases}\n{}", page.join("\n"));
+    } else if let Some(row) = page.iter().find(|r| !r.starts_with("==") && !PAGE.contains(r.as_str())) {
+        return fail("docs/decisions-as-code.md is out of date", row);
+    } else {
+        // and the other way round: every line of a table there is one of these, but for its head
+        let lines: Vec<&str> = PAGE.lines().collect();
+        for (i, l) in lines.iter().enumerate().filter(|(_, l)| l.starts_with("| ")) {
+            if !lines.get(i + 1).is_some_and(|n| n.starts_with("|--")) && !page.iter().any(|r| l.starts_with(r.as_str())) {
+                return fail("docs/decisions-as-code.md has a line that the program doesn't", l);
+            }
+        }
+    }
+    Ok(cases)
+}
