@@ -1,7 +1,7 @@
 # The strongest criticisms of the model
 
-This page makes the case against the project, as strongly as its author and tools can. It lists only criticisms that hold up
-against the definitions as they stand, ranked by how much would fall with them. Objections the model answers are in
+This page makes the case against the project, as strongly as its author and tools can. The first table lists the criticisms that hold up,
+in whole or in part, against the definitions as they stand, ranked by how much would fall with them. What is fully answered has a table of its own, [below it](#resolved). Objections the model answers are in
 [literature.md](literature.md), and unfinished work is in [open.md](open.md).
 
 Each entry gives the criticism, why it is valid, the best reply, and what would settle it. "Valid" means that the point is
@@ -29,7 +29,7 @@ The criticisms below are of the first three kinds.
 | the claim as it stands, by a rival at the same standard | 1 (what can surely be spared; whoever has it in hand), 2, 7, 9 (the line at arguing; a guardian's leave to kill, #398) |
 | what the claim covers, by a case that it leaves open | 8 |
 | words only: "derived", "contradicts himself", "the only standard", "proved" | 1, 3, 4, 5 and 7 for the rest; 10 and 11 |
-| what was changed since | 6, 12; 9 (a death that was owed nothing, #399) |
+| what was changed since | 6; and what stands under [Resolved](#resolved) |
 
 How many of the premises and choices one has to hold at all is in [simplify.md](simplify.md). Nothing here reaches it by a clash or by a premise shown to be false, as far as we know. One that did would come before all others.
 
@@ -37,16 +37,64 @@ How many of the premises and choices one has to hold at all is in [simplify.md](
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test, whose own demand settles 24 of 26 kinds of case, and not of the road by being let finish, where no premise settles more than 8 (#388), and 4 of these need only that somebody can finish, the other 4 being the dispute with need (#389); that whoever begins may finish is a premise only for what it can surely spare (#393, #448); a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use a room that nobody will need, and one whose owner may come back only if it could go again, say as somebody has given it a seat (#469, #472, #474); once inside it isn't put out to die unless somebody else would be lost (#341); and it has no place that is its own. It may die beside open land that it can't get to (#338). The owners together have no more part in that than each alone, and may not fence out whoever has gone about there (#426). That title doesn't bind it, read plainly, comes to idle rooms that are shut, or whose owner may come back (#465, #469) |
-| 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19), which for bodies has a ground (#193); title is left to 1 and 5 (#63) |
+| 3 | From using to having a right | everything, self-ownership included | narrowed: for bodies a claim follows from being heard (#193), and for goods from being let finish, which is a premise only for what somebody can surely spare (#393); on the route by the test it still rests on security (R19), and title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, or that an objection counts whoever raises it (#192), and the papers now say so |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70); for the things one speaks from, finishing there follows from being heard, as long as others can't tell that they aren't needed (#322) |
-| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what a trial has shown stays shown, so holds don't come back for old faults (#336); what is left rests on R21, R28 and on who bears a doubt (R15) |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what a trial has shown stays shown, so holds don't come back for old faults (#336); who bears a doubt follows from premises that weren't made for defence (#482); what is left rests on R21, R28, on which losses count, and on taking whoever surely attacks a life to do it itself (#177) |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); need reaches only what its user can surely spare, and there it stands (#391): arguing yields to it, or the moment at which somebody began decides (#320, #321); a last loaf it leaves where it is |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | narrowed: ten of the fifteen conventions have an answer now, by premises that ask more than the test does (R25, R31), and the other five have one where nothing was said (#383, #384); the rules stand in joint tables (#248, #352, #368, #371, #378). It holds for what is a matter of fact and price: what a use is worth, what both could tell; and for its hard verdicts. *Most of the answers are adopted by Claude, to be reviewed* |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); a rival that protects them by a further mark is consistent, costs R30 alone and leaves title standing, and no condition here chooses its mark (#334); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168), and the first of a new make unless it is shown to be unable (#435); intuitions are now held to one standard, and five count against the model (#165) |
-| 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
+
+### Resolved
+
+*Fully answered,* so that nothing of the criticism is left. The number stays, since other pages use it. What was a price stays one, and is named where it is paid.
+
+| # | Resolved criticism | How | Shown by |
+|---|---|---|---|
+| 12 | Rights that shift with numbers | no title shifts when others come: whoever comes has a place or gets one from its maker. *The price is criticism 2's:* one whose place is gone has no claim to another | `maker_supplies` (#138), `title_stays` (#154) |
+
+*Points inside the other criticisms that are answered as well.* The rest of these entries stands.
+
+| Of | Resolved point | How | Shown by |
+|---|---|---|---|
+| 2 | An owner may put a castaway out to die, for its own use | it may not (`put_out_heard`) | #341 |
+| 6 | That a wrongdoer bears the doubt is a premise made for defence | it follows from two that weren't (`follows_from_two`) | #482 |
+| 8 | Whoever can pay may wrong others | to pay is no leave (`to_pay_is_no_leave`); what is left is that the certain loss may be less than what was lost | #477, #481 |
+| 8 | Who answers for what somebody was threatened into was left open | the one that threatened, then the hand (`then_the_hand`) | #478 |
+| 8 | One state had two verdicts, by how it was described | one verdict (`one_state_one_verdict`) | #408 |
+| 8 | Two tables disagreed over one act | mended | #409 |
+| 9 | Infants are left out | they are a kind of their own, and whoever harms one lastingly wrongs it (`only_three`) | #188 |
+| 9 | A death is owed nothing | the care is owed that would have stood in for what the blow took (`never_short`). What is left is that the life itself has no price | #399 |
+
+### What the program says
+
+Verdicts that the entries speak of, asked of the two joint tables (things, #352; conduct, #248). A test compares this table with the program, line by line. *What it doesn't show* is that the premises are right, nor what the tables have no word for: that a sleeper keeps its body, say, stands in the entries with its theorem.
+
+| # | May somebody | The program says |
+|---|---|---|
+| 1 | take what nobody has | yes |
+| 1 | take what another uses in its own right | **no** |
+| 1 | take one's own back from a thief | yes |
+| 2 | live in an idle room, and give way to its owner | yes |
+| 2 | keep an idle room that is a third's | **no** |
+| 2 | put somebody out to die whom the sea washed in, so as to use the room | **no** |
+| 2 | do so where the owner would die otherwise | yes |
+| 2 | do so to a guest that was let in | **no** |
+| 6 | hold somebody that surely attacks a life | yes |
+| 6 | kill it, where nothing milder does | yes |
+| 6 | kill a thief over goods | **no** |
+| 6 | do anything to somebody whose attack is surely over | **no** |
+| 6 | hold it while it is open whether its attack is over | yes |
+| 7 | take another's loaf since one is starving | **no** |
+| 8 | take a wrongdoer's goods for what it owes | yes |
+| 8 | take its last loaf | **no** |
+| 8 | take its last loaf, being in want by that very wrong | yes |
+| 9 | use one that surely never will argue, that nobody has | yes |
+| 9 | hold a blameless danger | yes |
+| 9 | kill a blameless danger to save a life | **no** |
+| 9 | kill a child that is a danger | **no** |
 
 ## The foundations
 
@@ -737,26 +785,6 @@ making a mistake in logic. The first is the heaviest, and it bears on a decision
 
 **A body within a body (#284).** Two of the model's own rules clash over a pregnancy, or a mind that runs in another's head: whoever would die outside isn't put out, and nobody's body is used against its word. The rule adopted is the second: the bearer may end the use, may not cut the one inside, and lets it be taken out alive where that can be done. For its own drone that is a breach, and never a reason to hold it. *The price (#285):* where the use could be ended only by cutting one that could live, the bearer may die of it. And one at the door may be kept out where one inside may not be put out. What tells the two apart is that the first is told to leave off and the second to go (#341), and that is telling acts from omissions. A critic may count each of these against the premises.
 
-### 12. Rights that shift with numbers
-
-**The criticism.** If what others owe me depends on how many of us there are and how much there is, my rights change when someone arrives, or when
-something is destroyed, though neither I nor my neighbour did anything.
-
-**Why it is valid.** A reserve just large enough is too small after one arrival (`reserve_arrival`), so title that was safe yesterday may have to give way
-today. Someone could bring this about on purpose, by building more robots or by using things up, without aggressing against anyone. And someone has to decide
-who is counted. Where there is too little for all, the theory falls silent just where a rule is needed most: it can't choose, and no impartial rule can
-(`impartial_serves_none`).
-
-**The best reply.** The instability is confined to claims to be provided with something. Self-ownership and claims against interference
-can be met by everyone at any level of supply, and whoever comes keeps the place it came with (#154). Conditional rights are also familiar: the theorem
-is fixed, and only the facts change.
-
-**What has been done (#138).** If nobody's title may shrink by another's act, whoever makes a newcomer supplies the unit it needs (`maker_supplies`), and then the reserve is never too small (`reserve_kept`), so nobody
-can dilute the others' title by building robots. Where there is too little, serving claims in the order they arose is the only full division in which an arrival takes nothing from those already there (`turn_unique`).
-
-**Met (#154).** A newcomer that nobody here made came with a place of its own, and no owner has to find it another. So no title shifts with numbers. The cost is on the other side: one whose maker has nothing, or whose place is destroyed, has no claim,
-which many will find as hard as shifting rights.
-
 ## The method
 
 ### 10. The proofs verify the easy part
@@ -796,6 +824,28 @@ makes the work checkable. It doesn't make it checked.
 
 **What would settle it.** Reviews by a Lean expert on the definitions and by a philosopher unsympathetic to argumentation ethics, with the
 objections published alongside.
+
+## Resolved entries
+
+### 12. Rights that shift with numbers
+
+**The criticism.** If what others owe me depends on how many of us there are and how much there is, my rights change when someone arrives, or when
+something is destroyed, though neither I nor my neighbour did anything.
+
+**Why it is valid.** A reserve just large enough is too small after one arrival (`reserve_arrival`), so title that was safe yesterday may have to give way
+today. Someone could bring this about on purpose, by building more robots or by using things up, without aggressing against anyone. And someone has to decide
+who is counted. Where there is too little for all, the theory falls silent just where a rule is needed most: it can't choose, and no impartial rule can
+(`impartial_serves_none`).
+
+**The best reply.** The instability is confined to claims to be provided with something. Self-ownership and claims against interference
+can be met by everyone at any level of supply, and whoever comes keeps the place it came with (#154). Conditional rights are also familiar: the theorem
+is fixed, and only the facts change.
+
+**What has been done (#138).** If nobody's title may shrink by another's act, whoever makes a newcomer supplies the unit it needs (`maker_supplies`), and then the reserve is never too small (`reserve_kept`), so nobody
+can dilute the others' title by building robots. Where there is too little, serving claims in the order they arose is the only full division in which an arrival takes nothing from those already there (`turn_unique`).
+
+**Met (#154).** A newcomer that nobody here made came with a place of its own, and no owner has to find it another. So no title shifts with numbers. The cost is on the other side: one whose maker has nothing, or whose place is destroyed, has no claim,
+which many will find as hard as shifting rights.
 
 ## What survives
 

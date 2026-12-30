@@ -668,6 +668,38 @@ fn the_page_has_the_six_questions() {
     }
 }
 
+/// docs/criticisms.md says of each verdict what the program says of it, and nothing more, so that the page can't go on criticising (or defending) what the model gave up.
+#[test]
+fn the_criticisms_say_what_the_program_says() {
+    let page = read("docs/criticisms.md");
+    let given = ae_justify::second::verdicts();
+    let lines: Vec<String> = given.iter().map(|(n, what, may)| format!("| {n} | {what} | {} |", if *may { "yes" } else { "**no**" })).collect();
+    let printed: Vec<&str> = page.split("| # | May somebody | The program says |\n").nth(1).expect("the table of verdicts").lines().skip(1).take_while(|l| l.starts_with('|')).collect();
+    assert_eq!(printed, lines, "docs/criticisms.md and rust/justify/src/second/verdicts.rs differ");
+}
+
+/// Every criticism stands in one table, what still holds or what is resolved, and has its section. Whatever is called resolved names a result that `ae justify second` checks.
+#[test]
+fn every_criticism_is_in_one_table() {
+    let page = read("docs/criticisms.md");
+    let golden = read("rust/justify/tests/golden/justify_second.txt");
+    let rows = |head: &str| -> Vec<Vec<String>> {
+        let table = page.split(head).nth(1).unwrap_or_else(|| panic!("no table {head}"));
+        table.lines().skip(2).take_while(|l| l.starts_with('|')).map(|l| l.trim_matches('|').split(" | ").map(|c| c.trim().to_string()).collect()).collect()
+    };
+    let (open, resolved, points) = (rows("| # | Criticism | What it threatens | Standing |"), rows("| # | Resolved criticism | How | Shown by |"), rows("| Of | Resolved point | How | Shown by |"));
+    let mut numbers: Vec<u32> = open.iter().chain(&resolved).map(|r| r[0].parse().expect("a number")).collect();
+    numbers.sort_unstable();
+    assert_eq!(numbers, (1..=12).collect::<Vec<_>>(), "each criticism once");
+    for n in &numbers {
+        assert_eq!(page.lines().filter(|l| l.starts_with(&format!("### {n}. "))).count(), 1, "one section for {n}");
+    }
+    for r in resolved.iter().chain(&points) {
+        let checked = r[3].split('#').skip(1).map(|s| s.chars().take_while(char::is_ascii_digit).collect::<String>()).any(|n| golden.lines().any(|l| l.contains(&format!("#{n} "))));
+        assert!(checked, "called resolved, and no check in `ae justify second` is named: {r:?}");
+    }
+}
+
 /// A decision that a later result amended says so in its own row, so that nobody confirms or reverses a sentence that no longer stands
 /// by itself (as the row of #348 did, until a review of 28 December 2026).
 #[test]

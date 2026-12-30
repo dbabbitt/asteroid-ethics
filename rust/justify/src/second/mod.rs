@@ -10,7 +10,8 @@
 //! - `tables.rs`: the joint checks: many rules put on the same situations, looking for two that disagree;
 //! - `terms.rs`: the words that several tables use, with all their values;
 //! - `premises.rs`: the premises of the small model, each in one place, and what rests on them;
-//! - `variants.rs`: rivals of our choices, switched on in the two tables.
+//! - `variants.rs`: rivals of our choices, switched on in the two tables;
+//! - `verdicts.rs`: what docs/criticisms.md says that the model permits, asked of the two tables.
 
 mod goods;
 mod need;
@@ -21,11 +22,12 @@ mod tables;
 mod terms;
 mod premises;
 mod variants;
+mod verdicts;
 
 use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*};
 use rustc_hash::FxHashSet;
 
-pub use {premises::{core, core_table}, tables::SIX};
+pub use {premises::{core, core_table}, tables::SIX, verdicts::verdicts};
 
 type Check = Result<u64, String>;
 
