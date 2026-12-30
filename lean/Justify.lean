@@ -26480,3 +26480,11 @@ theorem no_longer_than_its_word {goes_on effect for_all may : Prop} (told : may 
   ⟨fun n m => n (told.1 m).1, fun e f m => (told.1 m).2.elim e f⟩
 
 end AE.LikeForLike
+
+namespace AE.WhoseDoubt
+
+/-- **Whoever made the doubt bears it, and no premise says so by itself.** One of the two bears it. Nobody bears what it had no part in while the other had one (sentence 8), and no wrong costs its victim what the victim had by right (sentence 5). Then a doubt that took the doer's wrong to make falls on the doer, whether the victim had a part in it by what it was free to do or not. -/
+theorem follows_from_two {doer victim wrong part : Prop} (one : doer ∨ victim) (made : wrong) (eight : ¬ part → ¬ victim) (five : wrong → part → ¬ victim) : doer :=
+  one.elim id fun v => absurd v (Classical.byCases (five made) eight)
+
+end AE.WhoseDoubt

@@ -513,7 +513,7 @@ Where nothing would show it, every rule that goes by what is seen holds it whate
 
 **What ends a hold (#203).** "Until it is seen to be over" was left to judgement. Now it says what has to be seen: that no fault which fits the attack, has a precedent and would have escaped the trials can show where nothing wards it (`held_iff`). Time without an attack doesn't show that (`quiet_rounds`), nor a trial it may have held still for (`holds_still`). A critic can still ask who says which faults have a precedent.
 
-**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), now has a ground made for something else: a wrong changes nobody's entitlement but its doer's, which is why anything is owed at all (#124, #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
+**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), isn't a premise of its own any more: it follows from two that weren't made for defence, that a wrong takes no claim from anybody else and that nobody goes without for what it had no part in (`follows_from_two`, #482; before that #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
 ### 7. "The only standard" means the only one of this form
 

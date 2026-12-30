@@ -11741,3 +11741,26 @@ pub(super) fn like_for_like() -> Check {
     counts(format!("{found:?}"), "[[4, 0, 0], [0, 0, 0], [0, 2, 0], [0, 2, 6]]")?;
     Ok(cases)
 }
+
+/// Whose doubt (#482). Something can't be told: whether an attack is over, or what was lost. What made the doubt: nobody's act, the wrong alone, the wrong together with something its victim was free to do, or the victim alone. Who bears it?
+/// The one accused, always; the victim, always; whoever alone had a part in it; or whoever's wrong it took to make it.
+/// Counted for each: the cases in which somebody bears what only the other had a part in (8); in which a wrong gains its doer something (5); and in which somebody is acted on though no wrong of its own made the doubt (#156).
+pub(super) fn whose_doubt() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Made { Nobody, TheWrong, TheWrongAndTheVictim, TheVictim }
+    use Made::*;
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for made in [Nobody, TheWrong, TheWrongAndTheVictim, TheVictim] {
+        let by_wrong = matches!(made, TheWrong | TheWrongAndTheVictim);
+        for (rule, bad) in found.iter_mut().enumerate() {
+            cases += 1;
+            let on_accused = match rule { 0 => true, 1 => false, 2 => made == TheWrong, _ => by_wrong };
+            bad[0] += u32::from((!on_accused && made == TheWrong) || (on_accused && made == TheVictim));
+            bad[1] += u32::from(!on_accused && by_wrong);
+            bad[2] += u32::from(on_accused && !by_wrong);
+        }
+    }
+    counts(format!("{found:?}"), "[[1, 0, 2], [1, 2, 0], [0, 1, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

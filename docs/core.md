@@ -44,7 +44,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 > **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
 >
-> **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer.
+> **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer. *This follows from 5 and 8 (`follows_from_two`, #482), and is kept as a sentence since it is used so often.*
 
 These are thirteen premises in the ledger, as the first and the third are two there. The third is needed as a *premise* only where somebody surely has more than it could ever use. For the rest it follows from the first two (#393), if want is told as it would be without the thing (#391).
 
@@ -119,7 +119,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 | 8 | want, or being able to help, may make one answer | yes; an air pump once started may never be stopped (`never_stop`, #349) |
 | 9 | no rule at all is without fault, as soon as there is too little for all | yes |
 | 10 | a wrongdoer may be harmed for what is over | yes, with an exception to being heard, for wrongdoers |
-| 11 | the victim bears the doubt | yes; then it pays to destroy the evidence |
+| 11 | the victim bears the doubt | only with 5 or 8 refused as well (#482) |
 
 *So this isn't proved from nothing.* The first is granted by whoever claims to be right and means by it that its errors may come out. The others can each be refused without contradiction. What the model shows is what one gives up with each.
 

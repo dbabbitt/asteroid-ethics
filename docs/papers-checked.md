@@ -35,6 +35,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #168 | #435 | *corrected:* the paper said that whoever looks like someone found to argue is protected; whoever resembles nobody is too |
 | #168 | #441 | kept up |
 | #178 | #399 | kept up |
+| #179 | #482 | kept up |
 | #180 | #370 | kept up |
 | #180 | #478 | kept up |
 | #184 | #481 | kept up |
