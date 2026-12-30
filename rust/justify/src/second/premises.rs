@@ -88,8 +88,8 @@ pub(super) const PREMISES: [Premise; 11] = [
     },
 ];
 
-/// Four that the small model leaves out, since they follow from the eleven (R24) or are another way to the same (R7, R35, R38). They are said in their own words and asked beside the eleven, which they may not contradict.
-pub(super) const MORE: [Premise; 4] = [
+/// Six that the small model leaves out, since they follow from the eleven (R24) or are another way to the same (R7, R27, R30, R35, R38). They are said in their own words and asked beside the eleven, which they may not contradict.
+pub(super) const MORE: [Premise; 6] = [
     Premise {
         n: 12, name: "The exemption", ledger: "R7",
         lean: &[("def PassesNow (g : List Nat → Nat)", "∀ ks, g ks ≤ defence ks")],
@@ -110,7 +110,24 @@ pub(super) const MORE: [Premise; 4] = [
         lean: &[("theorem binds_all", "(found : ∀ p, binds p → Heard may finds p)")],
         of_things: found_things, of_conduct: found_conduct,
     },
+    Premise {
+        n: 16, name: "It yields only to security", ledger: "R27",
+        lean: &[("def Public (L : Law R)", "∀ h y, A h y → (∀ z, L h z → z = y) → L h y")],
+        of_things: yields_things, of_conduct: yields_conduct,
+    },
+    Premise {
+        n: 17, name: "No idle prohibition", ledger: "R30",
+        lean: &[("def Tight (L : Law R)", "Rest L ∧ ∀ M : Law R, Rest M → (∀ h y, L h y → M h y) → ∀ h y, M h y → L h y")],
+        of_things: idle_things, of_conduct: idle_conduct,
+    },
 ];
+
+/// One that speaks of drones only. The small model leaves them out, so it is asked beside the table on conduct (#248) and not beside the eleven, and lean/Core.lean doesn't have it.
+pub(super) const OF_DRONES: Premise = Premise {
+    n: 18, name: "Prevention", ledger: "R8",
+    lean: &[("def preventsAt (k d : Nat)", "k ≤ d"), ("theorem prevention_shield (k : Nat)", "¬ preventsAt k m")],
+    of_things: silent, of_conduct: prevents_conduct,
+};
 
 /// What each of them says of a thing. Being heard goes first: where it speaks, the sentences on goods don't.
 pub(super) fn on_thing(t: &Thing, c: Clauses) -> Vec<(u32, bool)> {
@@ -358,6 +375,46 @@ fn found_conduct(f: &Facts, _: Clauses) -> Option<bool> {
     (f.on == On::Robot && !own_wrong(f) && f.stake < 3 && ends).then_some(false)
 }
 
+// R27. It yields only to security
+
+/// Whoever could use a thing may, unless that stops a use that somebody has in it. Of taking it from one that has it, it says nothing.
+fn yields_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let stops = match t.act {
+        Act::Use => t.busy && t.whose != Whose::Askers,
+        Act::Have => t.whose != Whose::Nobodys,
+        Act::KeepForOwner => true,
+    };
+    (!stops).then_some(true)
+}
+
+/// Its owner surely won't need it, or may, and it isn't used up and can be given back.
+fn yields_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    let gives_way = f.force == Force::Hold && !(f.dies && f.worse > Worse::No);
+    (f.on == On::Thing && at(f) && f.clear && (f.is == Is::SurelyNot || (f.is == Is::Doubt && gives_way))).then_some(true)
+}
+
+// R30. No idle prohibition
+
+/// What nobody loses anything by isn't forbidden: to take what is nobody's, or what surely would be gone before its owner had it.
+fn idle_things(t: &Thing, _: Clauses) -> Option<bool> {
+    let nobodys = t.whose == Whose::Nobodys && t.act < Act::KeepForOwner;
+    let lost_anyway = gone_anyway(t) && t.act == Act::Have;
+    (nobodys || lost_anyway).then_some(true)
+}
+
+/// Or to use, or use up, what its owner surely won't use again.
+fn idle_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    (f.on == On::Thing && at(f) && f.clear && f.is == Is::SurelyNot).then_some(true)
+}
+
+// R8. Prevention
+
+/// One that can't argue yet isn't kept by force from ever starting: not killed, and not put out to die for less than a life.
+fn prevents_conduct(f: &Facts, _: Clauses) -> Option<bool> {
+    let ends = f.force == Force::Kill || (at(f) && f.dies && f.told_to_go && f.stake < 3);
+    (f.on == On::Drone && ends).then_some(false)
+}
+
 // what several of them use
 
 fn at(f: &Facts) -> bool {
@@ -389,7 +446,7 @@ fn put_out(t: &Thing) -> bool {
 
 /// Everything that two of the premises disagree on, that a table denies, or that they leave open; by whom, how often, and the first such case. All should be empty.
 #[derive(Default)]
-struct Found { apart: std::collections::BTreeMap<String, (u32, String)>, said: [[u32; 2]; 16], alone: [u32; 16], cases: u32 }
+struct Found { apart: std::collections::BTreeMap<String, (u32, String)>, said: [[u32; 2]; 18], alone: [u32; 18], cases: u32 }
 
 impl Found {
     fn add(&mut self, what: String, case: &dyn std::fmt::Debug) {
@@ -417,7 +474,7 @@ impl Found {
         }
     }
 
-    /// The other four, beside what the eleven say.
+    /// The others, beside what the eleven say.
     fn beside(&mut self, more: &[(u32, bool)], says: &[(u32, bool)], case: &dyn std::fmt::Debug) {
         for m in more {
             self.said[m.0 as usize][usize::from(m.1)] += 1;
@@ -475,7 +532,7 @@ pub fn core(id: Option<&str>) -> String {
         }
         out += "\n";
     }
-    out += "\nfour more, said in their own words beside these (they add nothing that the eleven don't say, and may not contradict them)\n";
+    out += "\nsix more, said in their own words beside these (they add nothing that the eleven don't say, and may not contradict them)\n";
     for p in &MORE {
         write!(out, "{:<44}", format!("    {} ({})", p.name, p.ledger)).unwrap();
         for f in &found {
@@ -548,10 +605,14 @@ fn rests_on(id: &str) -> String {
         return format!("no premise {id} in docs/premises.md\n");
     };
     let mut out = format!("{}\n\n", line.trim_matches(['|', ' ']));
-    match PREMISES.iter().chain(&MORE).find(|p| p.ledger.split(", ").any(|l| l == id)) {
+    match PREMISES.iter().chain(&MORE).chain([&OF_DRONES]).find(|p| p.ledger.split(", ").any(|l| l == id)) {
         Some(p) => {
-            let place = if p.n < 12 { format!("sentence {} of the small model", p.n) } else { "beside the small model".to_string() };
-            writeln!(out, "in the code: {place}, rust/justify/src/second/premises.rs and lean/Core.lean").unwrap();
+            let place = match p.n {
+                1..=11 => format!("sentence {} of the small model, rust/justify/src/second/premises.rs and lean/Core.lean", p.n),
+                18 => "of drones only, and so beside the table on conduct, rust/justify/src/second/premises.rs".to_string(),
+                _ => "beside the small model, rust/justify/src/second/premises.rs and lean/Core.lean".to_string(),
+            };
+            writeln!(out, "in the code: {place}").unwrap();
             for (what, words) in p.lean {
                 writeln!(out, "assumed in lean/Justify.lean: {what}: {words}").unwrap();
             }
@@ -578,6 +639,23 @@ mod tests {
         assert!(bad.is_empty(), "{bad:#?}");
     }
 
+    /// What R8 says of drones, beside the table on conduct. It speaks only of drones, and the table permits more than it does nowhere.
+    #[test]
+    fn prevention_agrees_with_the_table() {
+        let (mut spoke, mut denied) = (0, vec![]);
+        for f in every_conduct() {
+            if let Some(yes) = (OF_DRONES.of_conduct)(&f, NOW) {
+                assert!(f.on == On::Drone, "{f:?}");
+                spoke += 1;
+                if yes != one_rule(&f) {
+                    denied.push(f);
+                }
+            }
+        }
+        assert!(denied.is_empty(), "{} cases, the first {:?}", denied.len(), denied[0]);
+        assert_eq!(spoke, 3424);
+    }
+
     /// Without it something would be left open, so a premise that has come to do nothing is noticed.
     #[test]
     fn each_premise_is_needed() {
@@ -593,7 +671,7 @@ mod tests {
     #[test]
     fn lean_assumes_what_it_did() {
         let proofs = include_str!("../../../../lean/Justify.lean");
-        for p in PREMISES.iter().chain(&MORE) {
+        for p in PREMISES.iter().chain(&MORE).chain([&OF_DRONES]) {
             assert!(!p.lean.is_empty(), "{} has no counterpart in Lean", p.name);
             for (what, words) in p.lean {
                 let there = proofs.match_indices(&format!("\n{what}")).any(|(i, _)| proofs[i + 1..].split("\n\n").next().unwrap().contains(words));

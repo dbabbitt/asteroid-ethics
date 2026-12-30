@@ -103,6 +103,15 @@ def oneAnswer (t : Thing) : Says := match t.whose, t.act with
 /-- R38. No norm that binds one may be taken to let its own voice be taken. -/
 def findable (t : Thing) : Says := no (t.sort = .part ∧ t.whose = .holders ∧ t.takes)
 
+/-- R27. Whoever could use a thing may, unless that stops a use that somebody has in it. -/
+def yieldsOnly (t : Thing) : Says := match t.act with
+  | .use => yes (!t.busy || t.whose = .askers)
+  | .have_ => yes (t.whose = .nobodys)
+  | .keep => none
+
+/-- R30. What nobody loses anything by isn't forbidden. -/
+def idleThing (t : Thing) : Says := yes ((t.whose = .nobodys ∧ t.act ≠ .keep) ∨ (t.gone ∧ t.act = .have_))
+
 /-! ## Of conduct -/
 
 namespace Facts
@@ -189,6 +198,13 @@ def oneAnswerC (f : Facts) : Says := no (f.on = .thing ∧ f.why = .atOnes ∧ f
 def findableC (f : Facts) : Says :=
   no (f.on = .robot ∧ !f.own ∧ f.stake < 3 ∧ (f.force = .kill ∨ f.force = .forGood ∨ (f.why = .atOnes ∧ f.dies ∧ f.told)))
 
+/-- R27. Its owner surely won't need the thing, or may, and it isn't used up and can be given back. -/
+def yieldsOnlyC (f : Facts) : Says :=
+  yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !(f.dies ∧ f.worse ≠ .no))))
+
+/-- R30. What its owner surely won't use again is open to be used, and used up. -/
+def idleC (f : Facts) : Says := yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ f.is = .surelyNot)
+
 /-! ## Every case, in the order of their digits -/
 
 def bools : List Bool := [false, true]
@@ -236,9 +252,9 @@ def tell (l : List Says) : String :=
   s!"{(l.filter (· = some true)).length} {(l.filter (· = some false)).length} {sum}"
 
 def ofThings : List (String × (Thing → Says)) :=
-  [("1", heard), ("2", nothingAgainst), ("3", finish), ("5", noRight), ("6", lettingGo), ("7", canTell), ("10", leastThing), ("R24", goingOn), ("R35", oneAnswer), ("R38", findable)]
+  [("1", heard), ("2", nothingAgainst), ("3", finish), ("5", noRight), ("6", lettingGo), ("7", canTell), ("10", leastThing), ("R24", goingOn), ("R35", oneAnswer), ("R38", findable), ("R27", yieldsOnly), ("R30", idleThing)]
 def ofConduct : List (String × (Facts → Says)) :=
-  [("1", heardC), ("2", nothingAgainstC), ("3", finishC), ("5", noRightC), ("7", canTellC), ("8", actsC), ("10", leastC), ("11", doubtC), ("R7", exemptC), ("R35", oneAnswerC), ("R38", findableC)]
+  [("1", heardC), ("2", nothingAgainstC), ("3", finishC), ("5", noRightC), ("7", canTellC), ("8", actsC), ("10", leastC), ("11", doubtC), ("R7", exemptC), ("R35", oneAnswerC), ("R38", findableC), ("R27", yieldsOnlyC), ("R30", idleC)]
 
 def table : List String :=
   (ofThings.flatMap fun (n, s) => [("Nobodys", Whose.nobodys), ("Holders", .holders), ("Askers", .askers), ("Thirds", .thirds), ("Untold", .untold)].map fun (w, whose) => s!"{n} {w}: {tell ((things whose).map s)}")

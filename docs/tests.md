@@ -133,7 +133,7 @@ The eleven sentences of the small model ([core.md](core.md), thirteen premises o
 
 - `ae justify core` asks each of them of all 7326 cases, in no time: how often it speaks, and how often it alone does. *If two contradict each other, if one denies what a table says or what the papers print, or if a case is left open,* it says which, how often, and gives a case.
 - `ae justify core R31` lists what rests on a premise: every result that names it, and whether that has a program or a proof. It also shows the words in which Lean's proofs assume it.
-- *Four more stand beside them* (R7, R24, R35, R38). They follow from the eleven, or are another way to the same, and are said in words of their own. The command fails if one contradicts the eleven.
+- *Six more stand beside them* (R7, R24, R27, R30, R35, R38). They follow from the eleven, or are another way to the same, and are said in words of their own. The command fails if one contradicts the eleven. *R8 speaks of drones,* which the small model leaves out: it is in the same file, and a test asks it beside the table on conduct.
 - *Each is said twice,* in Rust and in `lean/Core.lean`. A test compares the two in every case, by groups, and names the group in which they part.
 
 **To change a premise:**

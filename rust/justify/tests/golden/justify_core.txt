@@ -15,11 +15,13 @@ the premises of the small model (docs/core.md), each asked of every case in two 
 10. The least that is enough (R28)                 0       0       0       0    5212     477
 11. Whoever made the doubt bears it (R15)          0       0       0       8       0       8
 
-four more, said in their own words beside these (they add nothing that the eleven don't say, and may not contradict them)
+six more, said in their own words beside these (they add nothing that the eleven don't say, and may not contradict them)
     The exemption (R7)                             0       0              54     440
     Going on (R24)                                28      34               0       0
     The answer that counts (R35)                 198     146               0      32
     A norm can be found (R38)                      0      22               0    1984
+    It yields only to security (R27)              72       0              20       0
+    No idle prohibition (R30)                     14       0              16       0
 
 on things, 542 cases: nothing contradicts, nothing is left open, and the table and the papers agree
 
