@@ -11359,3 +11359,40 @@ pub(super) fn one_fire() -> Check {
     counts(format!("{found:?}"), "[[2, 0, 0], [0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 0, 2]]")?;
     Ok(cases)
 }
+
+/// Bit by bit (#468). You live in my first home, adrift, and I live in my second, which wears away: three bits are gone, and it can't be lived in any more. Each bit went by nobody's act, by my act, by yours, or by my living there, which I can't leave undone while you are in the other. Every history of up to six bits in which it comes to that.
+/// Whose part is it (#462)? The one's that took the last bit it could stand; the one's that took most; anybody's that took any; or anybody's without whose bits it would still stand now.
+/// If just one of us two had a part, that one goes; else it is my home, and you go.
+/// Counted for each: the histories in which I go though it would be gone as well without me; those in which one of us goes though only the other's bits were needed for it; and those told otherwise than the same bits in another order (P2).
+pub(super) fn bit_by_bit() -> Check {
+    const STANDS: usize = 3; // bits until it can't be lived in
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for n in STANDS..7 {
+        for code in 0..4u32.pow(n as u32) {
+            cases += 1;
+            let bits: Vec<u32> = (0..n).map(|k| code / 4u32.pow(k as u32) % 4).collect(); // 0 nobody, 1 I, 2 you, 3 my living there
+            let of = |who: u32| bits.iter().filter(|b| **b == who).count();
+            let needed = |who: u32| n - of(who) < STANDS;
+            let i_go = |rule: usize, bits: &[u32]| {
+                let part = |who: u32| match rule {
+                    0 => bits[STANDS - 1] == who,
+                    1 => (0..4).all(|k| k == who || of(k) < of(who)),
+                    2 => of(who) > 0,
+                    _ => needed(who),
+                };
+                part(1) && !part(2)
+            };
+            let mut sorted = bits.clone();
+            sorted.sort();
+            for (rule, bad) in found.iter_mut().enumerate() {
+                let goes = i_go(rule, &bits);
+                bad[0] += u32::from(goes && !needed(1));
+                bad[1] += u32::from(if goes { needed(2) && !needed(1) } else { needed(1) && !needed(2) });
+                bad[2] += u32::from(goes != i_go(rule, &sorted));
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[1134, 160, 1986], [540, 24, 0], [784, 164, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

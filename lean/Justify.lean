@@ -26351,3 +26351,20 @@ theorem neither_puts_out {R : Type} (older puts_out : R → R → Prop) (only : 
   ⟨fun p => h (only a b p), fun p => g (only b a p)⟩
 
 end AE.OneFire
+
+namespace AE.BitByBit
+
+/-- Somebody's bits were needed: a home stands until `k` bits are gone, and without those that it took fewer would be. -/
+def Needed {R : Type} [BEq R] (k : Nat) (bits : List R) (who : R) : Prop := bits.length - bits.count who < k
+
+/-- **In which order the bits went makes no difference** to whose bits were needed. "Whoever took the last one" does turn on the order, though the same is gone by the same hands. -/
+theorem order_says_nothing {R : Type} [BEq R] (k : Nat) {one other : List R} (same : one.Perm other) (who : R) : Needed k one who ↔ Needed k other who := by
+  unfold Needed
+  rw [same.length_eq, same.count_eq who]
+
+/-- And whoever took none had no part in it. -/
+theorem none_no_part {R : Type} [BEq R] (k : Nat) (bits : List R) (who : R) (gone : k ≤ bits.length) (none : bits.count who = 0) : ¬ Needed k bits who := by
+  unfold Needed
+  omega
+
+end AE.BitByBit
