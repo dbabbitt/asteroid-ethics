@@ -26472,3 +26472,11 @@ theorem own_act_and_not_blame {D : Type} (own_act meant may : D → Prop) (told 
   ⟨fun d a _ => (told d).2 a, fun d n m => n ((told d).1 m)⟩
 
 end AE.MistakeThatKills
+
+namespace AE.LikeForLike
+
+/-- **As long as it stands by it, and no longer.** If the like may be done to somebody exactly while it goes on, and only where what it does is an effect that it puts on others itself or its word gave leave to all, then nothing may be done to it for what is over, and its bare wrong is no leave. -/
+theorem no_longer_than_its_word {goes_on effect for_all may : Prop} (told : may ↔ goes_on ∧ (effect ∨ for_all)) : (¬ goes_on → ¬ may) ∧ (¬ effect → ¬ for_all → ¬ may) :=
+  ⟨fun n m => n (told.1 m).1, fun e f m => (told.1 m).2.elim e f⟩
+
+end AE.LikeForLike

@@ -11717,3 +11717,27 @@ pub(super) fn mistake_that_kills() -> Check {
     counts(format!("{found:?}"), "[[2, 0, 1], [0, 0, 0], [0, 2, 0], [3, 0, 1]]")?;
     Ok(cases)
 }
+
+/// The like for the like (#481). Somebody rich puts up with paying. It makes a noise at its neighbours' (an effect, #300), or takes and uses their things (a wrong). It says "whoever pays may", "I may", or nothing; and it goes on, or has stopped and taken its word back. May others do the like to it, at the same price?
+/// Never; while it goes on, if what it does is an effect or its word was for all; while it goes on, in any case; or in any case, and afterwards too.
+/// Counted for each: the cases in which it keeps others from what it does to them itself, or gave leave for (R3, #184); in which its wrong is taken for a leave that it never gave (R5, #220); and in which something is done to it for what is over (R7, #218).
+pub(super) fn like_for_like() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Says { WhoeverPaysMay, IMay, Nothing }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 4];
+    for (effect, says) in [true, false].into_iter().flat_map(|e| [Says::WhoeverPaysMay, Says::IMay, Says::Nothing].map(|s| (e, s))) {
+        for goes_on in [true, false] {
+            let ground = effect || says == Says::WhoeverPaysMay;
+            for (rule, bad) in found.iter_mut().enumerate() {
+                cases += 1;
+                let may = match rule { 0 => false, 1 => goes_on && ground, 2 => goes_on, _ => true };
+                bad[0] += u32::from(!may && goes_on && ground);
+                bad[1] += u32::from(may && goes_on && !ground);
+                bad[2] += u32::from(may && !goes_on);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[4, 0, 0], [0, 0, 0], [0, 2, 0], [0, 2, 6]]")?;
+    Ok(cases)
+}
