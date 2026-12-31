@@ -698,3 +698,59 @@ mod tests {
         assert_eq!(untried, ["R22"], "R22 is derived, and has a proof");
     }
 }
+
+/// Premises of the ledger that have no function above, and where the code has them: the file, and the words there (#505).
+const IN_THE_MODEL: &[(&str, &str, &str)] = &[
+    ("R3", "justify.rs", include_str!("../justify.rs")),
+    ("R9", "force.rs", include_str!("../force.rs")),
+    ("R12", "characterise.rs", include_str!("../characterise.rs")),
+    ("R13", "openness.rs", include_str!("../openness.rs")),
+    ("R14", "burdens.rs", include_str!("../burdens.rs")),
+    ("R39", "second/tables.rs", include_str!("tables.rs")),
+];
+
+/// The words by which each of them is known there.
+const WORDS: [&str; 6] = ["refuted", "upgrade", "**M (fresh start):**", "**(b) openness:**", "**instrument:**", "fn one_measure"];
+
+/// Where each premise of the ledger is (#505): one function here, or the part of the model that is made so, or what it follows from, or why it isn't used. docs/papers-and-code.md has the table. Fails if one is nowhere.
+pub(super) fn where_they_are() -> Check {
+    const LEDGER: &str = include_str!("../../../../docs/premises.md");
+    const SORTED: &str = include_str!("../../../../docs/a-priori.md");
+    const PAGE: &str = include_str!("../../../../docs/papers-and-code.md");
+    let first = |l: &'static str| l.strip_prefix("| ").and_then(|l| l.split(" | ").next()).filter(|id| id.starts_with('R') && id[1..].starts_with(|c: char| c.is_ascii_digit()));
+    // the first table of the ledger has them all
+    let table = LEDGER.split("| R1 |").nth(1).and_then(|t| t.split("\n\n").next()).unwrap_or("");
+    let ids: Vec<&str> = std::iter::once("R1").chain(table.lines().filter_map(first)).collect();
+    let part = |from: &str, to: &str| SORTED.split(from).nth(1).and_then(|t| t.split(to).next()).unwrap_or("");
+    let row = |section: &'static str, id: &str| section.lines().find(|l| first(l) == Some(id)).and_then(|l| l.trim_end_matches(" |").rsplit(" | ").next());
+    let (derived, unused) = (part("## 5.", "## 6."), part("## 6.", "## What"));
+    let mut nowhere = vec![];
+    let mut rows = vec![];
+    let mut kinds = [0u32; 4];
+    for id in &ids {
+        let own: Vec<&str> = PREMISES.iter().chain(&MORE).chain([&OF_DRONES]).filter(|p| p.ledger.split(", ").any(|l| l == *id)).map(|p| p.name).collect();
+        let model = IN_THE_MODEL.iter().zip(WORDS).find(|(m, _)| m.0 == *id);
+        if let Some((m, _)) = model.filter(|(m, w)| !m.2.contains(w)) {
+            return fail("a premise that isn't where it is said to be", (m.0, m.1));
+        }
+        let (kind, says) = match (own.as_slice(), model, row(derived, id), row(unused, id)) {
+            ([name], None, _, _) => (0, format!("a function of its own: *{name}*")),
+            ([], Some((m, _)), _, None) => (1, format!("the model in `{}`", m.1)),
+            ([], None, Some(from), None) => (2, format!("no function; it follows from {}", from.split(" (#").next().unwrap_or(from))),
+            ([], None, None, Some(why)) => (3, format!("not used: {why}")),
+            _ => { nowhere.push(*id); continue; }
+        };
+        kinds[kind] += 1;
+        rows.push(format!("| {id} | {says} |"));
+    }
+    if !nowhere.is_empty() || ids.len() < 40 {
+        return fail("premises that are nowhere in the code, or in two places", (nowhere, ids.len()));
+    }
+    if std::env::var("AE_SHOW").is_ok() {
+        println!("== where\n{}\n== end", rows.join("\n"));
+    } else if let Some(r) = rows.iter().find(|r| !PAGE.contains(r.as_str())) {
+        return fail("docs/papers-and-code.md is out of date", r);
+    }
+    counts(format!("{kinds:?}"), "[20, 6, 13, 4]")?;
+    Ok(ids.len() as u64)
+}

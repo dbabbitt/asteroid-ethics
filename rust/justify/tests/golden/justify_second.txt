@@ -366,6 +366,7 @@ results proved in Lean, written a second time and tested over small cases
   whoever answers has nothing to give              #502        holds in all 20 cases
   sold, and wanted back                            #503        holds in all 27648 cases
   questions for a new case, in order               #504        holds in all 1186 cases
+  where each premise is in the code                #505        holds in all 43 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
