@@ -17,7 +17,7 @@ rejects the conclusion. AE does not need an obligation to argue. What it tests a
 permitting unprovoked coercion is refuted whoever proposes it (the coercer, a third party or a sceptic),
 and whether or not the coercer ever speaks. The coercer's silence doesn't help it either: what makes its
 act an aggression is the victim's presupposition, which counts even when force prevented the victim from
-arguing. Justification is needed only in conflicts over scarce means. Within them, non-coercive interaction
+arguing. Justification is needed only in conflicts over rivalrous means. Within them, non-coercive interaction
 takes the form of a symmetric `justify-first → respond` strategy whose response is bounded: force up to the
 aggression's degree, while the aggression lasts. Radical uncertainty about others' intentions seems to
 favour pre-emptive strikes. It doesn't. A rule permitting force against someone who has done nothing fails
@@ -111,7 +111,7 @@ afresh gives that rule's verdict (AE-M `characterise_title`).
 Then a second robot arrives. Neither can justify taking what the other controls, and title moves only by
 its holder's own release, whatever the other does (AE-M `title_moves_only_by_release`). So each is in a
 deadlock that only the other's act can end. One move asks for that act without using the other's means: a
-proposal. That is why argument is where conflicts over scarce means turn, and not because anyone is
+proposal. That is why argument is where conflicts over rivalrous means turn, and not because anyone is
 obliged to argue.
 
 ---
@@ -121,9 +121,9 @@ obliged to argue.
 A common misreading takes AE to require that every truth claim or solitary act be justified. Routine
 assertions, private evaluations and acts that interfere with no one create no normative friction and need
 no validation by others. Justification is needed only in **interpersonal conflict**: when an agent's act
-interferes with another's body, excludes another from a scarce means, or imposes an enforceable rule.
+interferes with another's body, excludes another from a rivalrous means, or imposes an enforceable rule.
 
-Scarcity is essential, not incidental. Where a means can be copied without taking anything from its holder
+Rivalry is essential, not incidental: that one use stops another. Where a means can be copied without taking anything from its holder
 (information, designs), one agent's use excludes no other's, and argument yields no right to exclude. In
 the model, wherever two robots hold copies only "anyone may use it" meets both their dialogues. A rule
 giving the first holder control of every copy (intellectual property) is refuted (AE-M #7,
@@ -444,7 +444,7 @@ that this leaves coercion untouched:
 - AE tests norms, and every norm permitting unprovoked coercion fails the test, whoever asserts it.
 - The silent coercer's act counts as aggression because of its victim's presupposition, which counts even
   when force prevented the victim from arguing.
-- Within conflicts over scarce means, `justify-first → respond` is the strategy that respects this. Its
+- Within conflicts over rivalrous means, `justify-first → respond` is the strategy that respects this. Its
   response is bounded to the aggression's degree while the aggression lasts, comes from one responder at a
   time, and is never triggered by mere capacity: a threat may be answered with a threat, a capacity with
   nothing.

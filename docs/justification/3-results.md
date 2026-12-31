@@ -30,7 +30,7 @@ use is forced to one robot. Of the named rules:
   after `[AAA AA*]`: it says A; but B argues from round 1, which presupposes that it may use the good";
 - **whoever holds it** is refuted where B takes A's only copy.
 
-So argument gives no exclusive right in what can be copied. Possession of a scarce good rests on the
+So argument gives no exclusive right in what can be copied. Possession of a rivalrous good rests on the
 conflict over a single means; a copy removes the conflict, and with it the right to exclude.
 
 **Gifts** (`ae justify --gifts`, answerability, 3 rounds: 14,424 histories). AE is unique, with title

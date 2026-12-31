@@ -13,6 +13,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   (exclusive cover of the first holder until it lets go; justification.md §5). For bodies its
   counterfactual dialogue is part of the definitions. R4 is derived from openness (R13) and R5 the same
   way (#33).
+- **Rivalrous and scarce.** A thing is *rivalrous* if one use of it stops another (F4). It is *scarce* if there is less of it than is wanted. The model needs the first: a song may be wanted by everybody and is taken from nobody by copying (F5), and the one seat in a room is rivalrous though nobody else wants it today. Hoppe and others say "scarce" for the first, and where we report them the word is theirs. We keep "scarcity" for the second: fewer units than robots (#64, #65), too little time to pass (#77), a world with little in it (kernel.md).
 - **Rule** (or norm): a candidate answer to *who may use each resource after each history*. Rules are
   checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
