@@ -142,6 +142,23 @@ fn readme_counts_match_sources() {
     assert!(bad.is_empty(), "counts that disagree with their sources:\n{}", bad.join("\n"));
 }
 
+/// The README's dashboard says how many open questions are closed and how many criticisms are fully answered, as docs/open.md and docs/criticisms.md have them.
+#[test]
+fn readme_dashboard_matches_sources() {
+    let readme = read("README.md");
+    let open = read("docs/open.md");
+    let status: Vec<&str> = open.lines().filter(|l| l.starts_with("| 0")).filter_map(|l| l.split(" | ").nth(3)).collect();
+    let closed = status.iter().filter(|s| s.starts_with("resolved")).count();
+    let said = format!("{closed} of {} open questions", status.len());
+    assert!(readme.contains(&said), "README lacks {said:?}");
+    let criticisms = read("docs/criticisms.md");
+    let rows = |part: &str| part.lines().filter(|l| l.strip_prefix("| ").and_then(|r| r.split(" |").next()).is_some_and(|c| !c.is_empty() && c.chars().all(|d| d.is_ascii_digit()))).count();
+    let (stand, rest) = criticisms.split_once("### Resolved").expect("a table of what is resolved");
+    let answered = rows(rest.split("*Points inside").next().unwrap());
+    let said = format!("{answered} of {} criticisms", rows(stand) + answered);
+    assert!(readme.contains(&said), "README lacks {said:?}");
+}
+
 /// Names from other people's formalisations, cited as theirs: Fuenmayor and Benzmüller's Isabelle theorems,
 /// and Devrim's Lean theorems (literature.md).
 const EXTERNAL: [&str; 4] = ["PGC_strong", "PGC_weak", "criterion_clash", "time_turnabout"];
