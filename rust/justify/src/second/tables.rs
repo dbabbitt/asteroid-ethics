@@ -12530,3 +12530,22 @@ pub(super) fn every_time_another() -> Check {
     counts(format!("{found:?}"), "[[70, 0, 0], [56, 0, 0], [0, 90, 154], [0, 0, 151], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Sold with my beam in it (#511). Two things can't be parted for now, and whoever has the use of the whole sells it. Who joined them: the other, or nobody. The other's part comes out at once, or once the whole falls, or never. And then it stands, falls, or is burnt on purpose. Four rules, each saying: is a share of the price paid, does the other keep its title, does it keep its turns if nobody joined them, and is it owed for what is burnt. Counted: a title ends by somebody else's act; one is paid for what it put there itself; one that did nothing loses its turns for nothing; and what could have come out is burnt for nothing.
+pub(super) fn sold_with_it() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 4];
+    for (by_other, out, end) in (0..18u32).map(|i| (i % 2 == 0, i / 2 % 3, i / 6)) {
+        cases += 1;
+        let (never, burnt) = (out == 2, end == 2);
+        let rules = [(true, false, false, false), (false, false, false, false), (false, true, false, false), (false, true, !by_other, !never)];
+        for ((paid, title, turns, owed), n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(!title && !burnt);
+            n[1] += u32::from(paid && by_other);
+            n[2] += u32::from(!by_other && !turns && !paid);
+            n[3] += u32::from(burnt && !never && !owed && !paid);
+        }
+    }
+    counts(format!("{found:?}"), "[[12, 9, 0, 0], [12, 0, 9, 4], [0, 0, 9, 4], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

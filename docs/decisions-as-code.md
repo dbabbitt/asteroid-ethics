@@ -1,6 +1,6 @@
 # The decisions as code
 
-Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 170 questions, 250 rivals, 33 facts, 1222 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 171 questions, 252 rivals, 33 facts, 1226 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
 
 **How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
 
@@ -16,9 +16,9 @@ Every decision that says whom something goes against stands in `rust/justify/src
 4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
 5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
 6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it.
-7. **Rivals mostly leave something out.** They drop a fact that we ask 304 times, and bring one in that we don't 113 times. What they drop most is that it had a part in it, and what becomes of the other. *So 148 of the 250 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 62 only bring something in, and 35 do both.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 307 times, and bring one in that we don't 113 times. What they drop most is that it had a part in it, and what becomes of the other. *So 150 of the 252 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 62 only bring something in, and 35 do both.
 
-*In the program's words:* rivals that drop facts only: 148; that bring facts in only: 64; that do both: 35; that ask the same: 3.
+*In the program's words:* rivals that drop facts only: 150; that bring facts in only: 64; that do both: 35; that ask the same: 3.
 
 ## What had not been decided
 
@@ -77,13 +77,13 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 |---|---|---|
 | nobody goes without for good, unless the other would too | 16 | – |
 | the other's life alone doesn't go against one that did nothing | 45 | #131, #174, #341, #502 (4), #348, #352 (1), #382, #406 (4), #455, #459, #463 |
-| nobody owes that did nothing | 47 | #170, #179, #375 (1) |
+| nobody owes that did nothing | 48 | #170, #179, #511, #375 (1) |
 | no force where something milder does | 11 | #171 |
 | nobody goes, or is forced, for having been careless only | 5 | – |
 | no force against one that is over with it, as others can tell | 10 | #135, #186 |
 | nothing is taken from one that only is without leave | 5 | #341, #406 (4), #462, #473 |
 
-*The exceptions.* #170 and #179 are about doubts and proofs, and #375 (1) is about what one didn't refuse. In #171 it isn't sure that the milder thing does. In #135 others can tell that it is safe but its victim hasn't agreed, and #186 is help, not defence. The last sentence isn't ours: whoever is there without leave may have to go (#341, #406, #462, #473), though not to die for the room alone.
+*The exceptions.* #170 and #179 are about doubts and proofs, and #375 (1) is about what one didn't refuse. #511 is about a price for something that wasn't its to sell. In #171 it isn't sure that the milder thing does. In #135 others can tell that it is safe but its victim hasn't agreed, and #186 is help, not defence. The last sentence isn't ours: whoever is there without leave may have to go (#341, #406, #462, #473), though not to die for the room alone.
 
 ## Which fact turns how many decisions
 
@@ -109,10 +109,10 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | it refuses | 13 | 7 | 2 | 5 | 6 | 6 |
 | it makes no use of it now | 10 | 7 | 7 | 0 | 3 | 3 |
 | the other knew of it | 8 | 7 | 0 | 7 | 5 | 1 |
+| it agreed | 7 | 6 | 6 | 0 | 4 | 1 |
+| the other's own chosen act left it so | 9 | 6 | 0 | 6 | 8 | 3 |
 | it had the thing first | 5 | 5 | 0 | 5 | 4 | 0 |
 | it is there, or has it, by the other's leave | 5 | 5 | 0 | 5 | 6 | 0 |
-| it agreed | 6 | 5 | 5 | 0 | 3 | 1 |
-| the other's own chosen act left it so | 8 | 5 | 0 | 5 | 6 | 3 |
 | what it loses can be made good | 7 | 4 | 4 | 0 | 6 | 3 |
 | it can surely spare it | 9 | 4 | 4 | 0 | 6 | 7 |
 | the other had the thing first | 4 | 4 | 4 | 0 | 2 | 0 |
@@ -333,6 +333,8 @@ The first fact turns the decision only where the second holds. In how many decis
 | #508 | Its thing and the other's can't be parted any more. Does it leave the use of the whole to the other? | whoever joined them, though they can be parted | 1 of 4 |
 | #510 | It stole from somebody else. Does it owe a stranger for what that one put up against it? | only whom it robbed | 1 of 8 |
 | #510 | It stole from somebody else. Does it owe a stranger for what that one put up against it? | whether or not the stranger spent anything | 1 of 8 |
+| #511 | It sells the whole, with the other's part in it that can't come out. Does it owe a share of the price? | always | 1 of 4 |
+| #511 | It sells the whole, with the other's part in it that can't come out. Does it owe a share of the price? | only if it agreed to | 1 of 4 |
 | #499 (1) | Does it give up its last home for one that it destroyed with the other's leave? | whoever did it | 1 of 8 |
 | #499 (2) | Does a thief owe that had said that it would come? | to be told is to bear the risk | 1 of 4 |
 | #499 (3) | It sold the only home it has. Does it go? | a deal is a deal | 1 of 8 |

@@ -246,4 +246,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #495 | #496 | both papers say it of each use since |
 | #500 | #502 | not named there |
 | #505 | #506 | the papers say nothing of where the code has a premise |
+| #508 | #511 | the papers say nothing of goods that were joined |
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |

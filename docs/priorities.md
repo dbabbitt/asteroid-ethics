@@ -11,15 +11,15 @@
 | 1 | Would it be made to act? | 16 | 0 | nobody is made to serve | #355, #361 |
 | 2 | Does it surely cost it nothing, or can it have the thing back when it wants it? | 13 | 0 | then it is open to the other | #113, #436 |
 | 3 | Would it lose its life or its voice, and the other wouldn't? | 69 | 0 | then it stays | #341 |
-| 4 | Did it let go of it, or agree? | 63 | 0 | then it is bound by that | R5, #195 |
-| 5 | Did the other bring it on itself: agree, know, or choose the last step? | 85 | 1 | then the other bears it | #498, #431, #440 |
+| 4 | Did it let go of it, or agree? | 65 | 0 | then it is bound by that | R5, #195 |
+| 5 | Did the other bring it on itself: agree, know, or choose the last step? | 86 | 1 | then the other bears it | #498, #431, #440 |
 | 6 | Does something milder do, or is it shown to be over? | 82 | 2 | then no more than that, or nothing | R28, #160, #339 |
 | 7 | Is there somebody who answers for it first? | 42 | 3 | then that one is asked | #370, #500; *and can that one?* #502 |
 | 8 | Did it have every part in it that is asked about? | 115 | 4 | then it goes against it | #155, R31 |
 | 9 | Did it have none? | 69 | 0 | then it doesn't | R31 |
 | 10 | Is that on which it turns in doubt, by nobody's wrong? | 34 | 1 | then it is left alone | #156, R25 |
 
-They speak in 588 of 1222 scenarios. In the others the case turns on something finer, and the decisions are 395 for it and 239 against it.
+They speak in 591 of 1226 scenarios. In the others the case turns on something finer, and the decisions are 395 for it and 240 against it.
 
 ## Does the order matter?
 
@@ -33,7 +33,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 | 2 before 7 | 1 | 0 |
 | 3 before 4 | 1 | 0 |
 | 3 before 8 | 4 | 0 |
-| 4 before 5 | 4 | 0 |
+| 4 before 5 | 5 | 0 |
 | 4 before 7 | 5 | 0 |
 | 4 before 10 | 2 | 0 |
 | 5 before 8 | 12 | 0 |
@@ -71,6 +71,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 - **A device that only its maker can stop** (#507). Is it hurt until it tells? The first question says no in every scenario. Is the code taken from it? They answer in seven scenarios of sixteen, all of them no, and are silent on the one that matters, where it did the wrong and the other would die. There the premises say yes.
 - **Goods poured together** (#508). They answer in one scenario of four: whoever joined what can't be parted gives way (question eight). That neither gives way if neither did it, and that what can be parted is parted, they leave open.
 - **A thief that robs somebody else each time** (#510). They answer in four scenarios of eight, where nobody did a wrong (question nine). Where there was one they are silent, also where a stranger had to spend something because of it.
+- **The whole is sold, with another's part in it** (#511). They answer in three of four, and as the premises do: whoever agreed to share owes (question four), and whoever put its part there itself is paid nothing (question five).
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 
