@@ -1778,7 +1778,7 @@ What it doesn't have: how many witnesses are enough and whether they share a sou
 
 ## Illies, *The Grounds of Ethical Judgement* (2003)
 
-Read on 31 December 2026 in a scan turned into text: the preface, the first pages of chapters 1 and 6, and chapter 5 (pp. 129–167), which has his own argument. Chapters 2 to 4 weren't read.
+Read on 31 December 2026 in a scan turned into text: the preface, the first pages of chapters 1 and 6, chapters 2 and 3, chapter 4 from p. 108, and chapter 5 (pp. 129–167), which has his own argument.
 
 | | Claim | Page | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1791,10 +1791,17 @@ Read on 31 December 2026 in a scan turned into text: the preface, the first page
 | IL7 | Freedom counts only as far as it doesn't cut off somebody else's | 160–161 | A | **open between him and us for goods**: whose act cuts whose off is the question whose the thing is (#539) |
 | IL8 | Whoever has the least capacity to judge or act is to be respected, children and the handicapped too, for what they may become | 165–167 | B | **agrees for whoever may argue** (#139, #188); wider than we are where it is enough to act (criticism 9) |
 | IL9 | Only somebody that is already a little moral will be moved by such an argument | 155–156 | A | **agrees**: a proof moves nobody that doesn't care for proofs (#265) |
+| IL10 | Such an argument derives nothing. It shows that a judgement can't be doubted without relying on it, so it begs no question | 45–49, 54–55 | A | **agrees**, for judgements about arguing itself. What comes after P1 is derived, from premises that can be refused |
+| IL11 | What can't be denied may be so for this speaker only, here and now, such as "I speak no English", said in English | 52–54 | A | **agrees**: it is why P1 is asked of a rule for all, and not of whoever speaks just now |
+| IL12 | Against Apel: to aim at what is true isn't to aim at everybody's agreement. All might agree and be wrong | 82–85 | A | **agrees**, and we ask for less: that whoever has an objection can bring it (#485) |
+| IL13 | Against Apel: whoever talks with some hasn't accepted the rules for talking with everyone. It may refuse to talk with most | 86 | A | **agrees**. What brings everybody in is that the rule is said to be right for them |
+| IL14 | Against Apel: others are then respected only for what they may contribute. One might "beat him mercilessly until he agreed to carry on" (Phillips-Griffiths), and whoever has little to say counts for little | 87–89 | A | **not against P1**: it lets others object and has no use for what they bring, nobody is made to act (#525), and how likely an objection is doesn't count. Whoever surely never will argue is left out by us as well (criticism 9) |
+| IL15 | Against Gewirth: whoever acts values being free for that act, and not for the rest of its life | 118–121 | B | we don't start from what one values. That one may finish is a premise with us (P3), and this is a reason to say so |
+| IL16 | Against Gewirth: that I must value my freedom doesn't say that you must. "Good for me" says nothing yet of others | 121–125 | A | **agrees**. His own step from the one to the other rests on IL4 |
 
 ## Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017)
 
-In hand since 31 December 2026, and read in part, in a copy without the page numbers of the printed book; the chapter is given instead. Read: Illies, "Neither for Beasts nor for Gods". Read in part: Stern, Rähme, Badenhop, Kuhlmann and Kettner. The rest wasn't read.
+In hand since 31 December 2026, and read in part, in a copy without the page numbers of the printed book; the chapter is given instead. Read: Illies, "Neither for Beasts nor for Gods". Read in part: Stern, Rähme, Badenhop, Kuhlmann, Kettner, Reinmuth, Beyleveld, Düwell, Werner and Brune. The rest wasn't read.
 
 | | Claim | Chapter | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1804,6 +1811,11 @@ In hand since 31 December 2026, and read in part, in a copy without the page num
 | TX4 | Many who do wrong deny no principle. They don't count the others among those it is for | Badenhop | A | **a good observation, and it is what #139 and R25 are for**: whoever may argue is covered, and one has to go by what can be told. That this is learnt from experience, and not a priori, is so for *who* argues, and not for what follows |
 | TX5 | One can't seriously ask whether one may contest the rules of argument, as to ask it is to take part. So here one can't be wrong | Kuhlmann | B | **narrower than it sounds**: it reaches whoever puts the question, and says nothing of what the rules allow outside the talk |
 | TX6 | Some talk of transcendental arguments that only a reasoner who is already committed can be brought to accept | Illies | A | as IL9 |
+| TX7 | No rule of logic makes anybody accept what follows from what it said. That takes a rule for talking: if asked, accept it or take back what you said | Reinmuth | A | **agrees**, and we say it so: whoever is answered keeps its claim or withdraws it. What a claim is, is taken from what it is to make one, and not from logic alone |
+| TX8 | Whoever denies that all may have what acting takes denies that it acts itself | Beyleveld | B | **the step from my need to your duty** is the one that IL16 denies. For goods it would be need, and #240 has its strongest form |
+| TX9 | Norms that speakers share bind only somebody that already sees it has to reckon with others. So talk among several needs a ground in each | Düwell | A | **agrees**: P1 starts from what one claims oneself, though what it claims is for all |
+| TX10 | Nobody has to be brought back that leaves the practice of giving reasons. It can't complain of being held to the rules, as to complain is to take part again | Werner | A | **agrees**: #265 (4) says the same. *It tells for whatever rule holds among those that argue,* and so doesn't say which |
+| TX11 | That I exist while I speak is only a fact about me. What counts is what an utterance needs so as to be an assertion at all | Brune | B | **agrees** as far as it goes. We lean on what a claim says, and not on who is there to make it |
 
 ## Parfit, *Reasons and Persons* (1984), part three
 
@@ -1953,8 +1965,7 @@ In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (
 
 | Text | Why here |
 |---|---|
-| Illies, *The Grounds of Ethical Judgement* (2003), chapters 2 to 4 | what such an argument can do at all, against Stroud and others; and his case against Apel and Gewirth |
-| Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017), the rest | Reinmuth on Gewirth, Beyleveld and Düwell on agency, Brune and Werner on Apel |
+| Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017), the rest | Baiasu on Korsgaard, Schönrich on values, Ott on speaking and norms, Kellerwessel on C. I. Lewis; and the rest of the chapters read in part |
 | Dominiak, "Principle of voluntariness", in *Reinterpreting Libertarianism* (2026), chapter 1 | working on another's thing (#508, #538), fraud and blackmail, from one principle. It may leave us fewer sentences on deals |
 | Šimo, "Strict liability, fault principle, and libertarianism", the same, chapter 6 | against answering for what one couldn't help, as we do (#115, #461) |
 | Trzcionka, "Against libertarian slavery", the same, chapter 7 | that one can't sell oneself, argued from Steiner; beside #8 |
