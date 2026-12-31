@@ -299,6 +299,7 @@ const REGISTER: &[Entry] = &[
     ("513", InUse, Shapes, &[Own, Least], "A new house may not take light that another's use already lives by"),
     ("514", InUse, Shapes, &[Acts], "Several thieves that each made one lock necessary each owe it whole, once"),
     ("515", InUse, Telling, &[Same], "A decision shapes the model if its rival gives up one of six priorities, and is a convention otherwise"),
+    ("516", InUse, Telling, &[Same], "That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
@@ -550,4 +551,53 @@ pub(super) fn register() -> Check {
         }
     }
     Ok(r.cases)
+}
+
+/// Under which priority each sentence of the small model stands (docs/core.md, in its order). Five says two things: that a wrong takes no claim from others is Own as much.
+const UNDER: [Priority; 11] = [Heard, Same, Own, Same, Acts, Own, Told, Acts, Heard, Least, Acts];
+
+/// The premises under the six priorities (#516). *First,* whether each priority is needed: in how many cases of the two tables no other speaks. *Then* how much of "the least that is enough" follows: a force is made of what it takes from the attacker, and `stops` says which are enough. If each part of a force has to be permitted, in whatever order it comes, and whoever has been stopped has its own like everybody else, then a force is permitted only if no part of it is enough. Beside that the sentence itself, which counts.
+pub(super) fn under_priorities() -> Check {
+    let mut cases = 0u64;
+    let mut alone: BTreeMap<Priority, [u32; 2]> = Default::default();
+    let mut hear = |says: Vec<(u32, bool)>, table: usize| {
+        cases += 1;
+        let who: BTreeSet<Priority> = says.iter().map(|s| UNDER[s.0 as usize - 1]).collect();
+        if let (1, Some(p)) = (who.len(), who.first()) {
+            alone.entry(*p).or_default()[table] += 1;
+        }
+    };
+    every_thing().iter().for_each(|t| hear(on_thing(t, NOW), 0));
+    conduct_without_drones().iter().for_each(|f| hear(on_conduct(f, NOW), 1));
+
+    // which sets of four things that a force may take would stop the act: whatever holds an enough one is enough
+    let (mut kinds, mut same, mut more) = (0u32, 0u32, 0u32);
+    // forces that hold more than is enough: let pass by "whatever stops it", by the count, and by the order
+    let mut excess = [0u32; 3];
+    for stops in 0u32..1 << 16 {
+        let on = |force: u32| stops >> force & 1 == 1;
+        if (0..16u32).any(|a| on(a) && (0..4).any(|i| !on(a | 1 << i))) || stops == 0 || on(0) {
+            continue;
+        }
+        kinds += 1;
+        cases += 16;
+        let least = (0..16u32).filter(|&a| on(a)).map(u32::count_ones).min().unwrap_or(0);
+        // taking them one after another, in any order: none once it is stopped
+        fn passes(force: u32, took: u32, on: &dyn Fn(u32) -> bool) -> bool {
+            took == force || (!on(took) && bits(force & !took, 4).all(|i| passes(force, took | 1 << i, on)))
+        }
+        let by_order: Vec<u32> = (0..16).filter(|&a| on(a) && passes(a, 0, &on)).collect();
+        let by_count: Vec<u32> = (0..16).filter(|&a| on(a) && a.count_ones() == least).collect();
+        if let Some(a) = by_count.iter().find(|a| !by_order.contains(a)) {
+            return fail("the least force, and a part of it is forbidden", (stops, a));
+        }
+        if by_order == by_count { same += 1 } else { more += 1 }
+        for a in (0..16u32).filter(|&a| on(a) && bits(a, 4).any(|i| on(a & !(1 << i)))) {
+            excess[0] += 1;
+            excess[1] += u32::from(by_count.contains(&a));
+            excess[2] += u32::from(by_order.contains(&a));
+        }
+    }
+    counts(format!("{alone:?}; {kinds} {same} {more}; {excess:?}"), "{Heard: [110, 239], Own: [278, 192], Acts: [72, 359], Told: [32, 86], Least: [0, 477], Same: [50, 25]}; 166 94 72; [875, 0, 0]")?;
+    Ok(cases)
 }

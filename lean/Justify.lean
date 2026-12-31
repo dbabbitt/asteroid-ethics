@@ -27098,3 +27098,38 @@ theorem to_check_is_enough {W A : Type} (right : W → A → Prop) (handed : W �
   fun w a h => (checks w a h).2
 
 end AE.Handed
+
+namespace AE.SixPriorities
+open AE.Begun AE.LetFinish
+
+/-- **Who is arguing drops out by itself.** If the verdict turns only on what tells against the act, and what tells against it is told without asking who is arguing, then arguing makes no difference (R23). -/
+theorem blind_from_grounds {R C G : Type} (L : Law R C) (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x)) : Blind L :=
+  fun A B h y => (r37 A h y).trans (r37 B h y).symm
+
+/-- **Title from two priorities.** What one rightly began is one's own until one lets it go, and what counts, counts the same: then first possession is the only rule, where a thing is open at the outset. Neither R21 (#490) nor R23 is asked for. -/
+theorem title_from_two {R C : Type} [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L)
+    (back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) (h : List (E R C)) (y : R) :
+    L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y :=
+  AE.CanBeMet.title_from_less L A start f (blind_from_grounds L against ok r37) back none_s against ok r37 alike h y
+
+/-- And only then: a rule that protects whoever is arguing turns on what tells against the act as well, once "it would cut off an argument" counts. So what R23 adds is what may be named. -/
+theorem or_names_who_argues {R : Type} (x y : R) (ne : y ≠ x) : ∃ (against : (R → Prop) → R → Prop) (L : (R → Prop) → R → Prop), (∀ A z, L A z ↔ ¬ against A z) ∧ L (fun _ => False) y ∧ ¬ L (fun r => r = x) y :=
+  ⟨fun A z => A x ∧ z ≠ x, fun A z => ¬ (A x ∧ z ≠ x), fun _ _ => Iff.rfl, fun h => h.1, fun h => h ⟨rfl, ne⟩⟩
+
+/-- **Force beyond what is enough is force on somebody that is at nothing any more.** `may took u`: with `took` taken from it already, may `u` be taken from it as well? A force is permitted only if each part of it is, in whatever order it comes. Whoever has been stopped has its uses like everybody else. Then no permitted force holds a smaller one that would have stopped the act. -/
+theorem excess_is_late {U : Type} (stops : (U → Prop) → Prop) (may : (U → Prop) → U → Prop) (own : ∀ took u, stops took → ¬ may took u)
+    (force : U → Prop) (each : ∀ took, (∀ u, took u → force u) → ∀ u, force u → ¬ took u → may took u)
+    (less : U → Prop) (inside : ∀ u, less u → force u) (enough : stops less) (u : U) (m : force u) : less u :=
+  Classical.byContradiction fun n => own less u enough (each less inside u m n)
+
+/-- **Where neither of two ways is part of the other, it says nothing**: each passes, though the one takes more. That the milder goes first there is a premise still (R28). -/
+theorem two_ways_apart : ∃ (stops : (Fin 3 → Prop) → Prop) (one two : Fin 3 → Prop), stops one ∧ stops two ∧ (∀ less, (∀ u, less u → one u) → stops less → ∀ u, one u → less u) ∧
+    (∀ less, (∀ u, less u → two u) → stops less → ∀ u, two u → less u) ∧ one 0 ∧ ¬ one 1 ∧ ¬ one 2 ∧ ¬ two 0 ∧ two 1 ∧ two 2 :=
+  ⟨fun s => s 0 ∨ (s 1 ∧ s 2), fun u => u = 0, fun u => u = 1 ∨ u = 2, .inl rfl, .inr ⟨.inl rfl, .inr rfl⟩,
+    fun _ i e u o => o ▸ e.elim id fun h => absurd (i 1 h.1) (by decide),
+    fun _ i e u o => (e.elim (fun h => absurd (i 0 h) (by decide)) fun h => o.elim (fun e => e ▸ h.1) fun e => e ▸ h.2),
+    rfl, by decide, by decide, by decide, .inl rfl, .inr rfl⟩
+
+end AE.SixPriorities

@@ -240,8 +240,10 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #473 | #498 | *corrected:* that a wrong goes before whose step was the last |
 | #477 | #481 | not named there |
 | #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
+| #487 | #516 | the papers count P4 as a premise; a line says that its first half is a clause of P2 |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |
 | #490 | #491 | the papers cite none of what is new |
+| #490 | #516 | a line says that the first half of P4 is a clause of P2 |
 | #491 | #494 | the papers cite none of the two theorems |
 | #493 | #495 | the short paper gives it as mended |
 | #495 | #496 | both papers say it of each use since |

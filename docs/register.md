@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-254 decisions: 245 in use, 9 not. Of those in use 162 have a row of their own beside their rivals and a check, 5 a row, 74 a check, and 4 neither. The four are #31, #145, #151, #165: on the kernel's record, on which beings count, on leaving enough, and on what an intuition shows. Their proofs or texts are in the ledger.
+255 decisions: 246 in use, 9 not. Of those in use 162 have a row of their own beside their rivals and a check, 5 a row, 75 a check, and 4 neither. The four are #31, #145, #151, #165: on the kernel's record, on which beings count, on leaving enough, and on what an intuition shows. Their proofs or texts are in the ledger.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-221 shape the model, 2 are conventions, and 22 say how something is told.
+221 shape the model, 2 are conventions, and 23 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -95,6 +95,29 @@ In one decision a fact of the first tells against it, and one of the second for 
 | Told | Heard | – | – | #507 (1) |
 | Told | Own | – | – | #181, #186 |
 | Told | Told | – | #387, #444 | #186 |
+
+## The premises under the priorities
+
+*Can the priorities take the place of the premises (#516)?* Not as they stand, since a heading proves nothing. But some of them say one thing twice, or follow in part.
+
+What is left to suppose under each, by the numbers of [core.md](core.md):
+
+- **Heard** (1, 9): 1. That no rule is blamed for what none can do (9) is its last clause.
+- **Own** (3, 6, and half of 5): 3, and that letting go undoes a use. That a claim ends by nothing that others do is in 3 already, wrongs included (`lasts`).
+- **Acts** (8, 5, 11): 8, and that a wrong gives its doer nothing. 11 follows (#482).
+- **Told** (7): 7.
+- **Least** (10): which of two different ways is the milder, and which losses count. That no force goes beyond what is enough follows from 3 (`excess_is_late`).
+- **Same** (2, 4): 2, said so that who is arguing isn't among what tells against an act. Then 4 is said already (`blind_from_grounds`).
+
+**So title rests on two of the six,** Own and Same, where a thing is open at the outset (`title_from_two`).
+
+**None of the six can go.** In the tables of things and of conduct each has cases of which no other says anything.
+
+**Three conflicts were found,** and none is new in its verdict:
+
+1. *Heard, Own and Acts contradict each other if each is said without its limits.* The limits are in sentences 1, 8 and 10, and they all ask whose act it was. That is why no order of the three will do.
+2. *What a victim could have averted (#133)* was defended by saying that otherwise more would be lost than need be. That is economics, and none of the six. It stands on another ground: what one saw coming and could have stopped is one's own doing (#458).
+3. *Sentence 4 was assumed twice* in the proof of title, once by itself and once in how sentence 2 was put.
 
 ## The register
 
@@ -345,3 +368,4 @@ In one decision a fact of the first tells against it, and one of the second for 
 | #513 | A new house may not take light that another's use already lives by | Own, Least |
 | #514 | Several thieves that each made one lock necessary each owe it whole, once | Acts |
 | #515 | A decision shapes the model if its rival gives up one of six priorities, and is a convention otherwise | told: Same |
+| #516 | That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3 | told: Same |

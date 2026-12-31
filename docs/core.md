@@ -26,7 +26,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 >
 > **3. Let me finish** (R17, R19). Whoever may begin to argue from a thing may finish there, whatever happens and whatever others do meanwhile, and nobody else may stop that till then. A use that would stop another's isn't covered.
 >
-> **4. Arguing finds, it doesn't make** (R23). Whose a thing is doesn't turn on who happens to be arguing.
+> **4. Arguing finds, it doesn't make** (R23). Whose a thing is doesn't turn on who happens to be arguing. *It is a clause of 2, if who is arguing isn't among what tells against an act (`blind_from_grounds`, #516).*
 >
 > **5. No right from a wrong** (R21). A forbidden act gives its doer nothing, and takes no claim from anybody else. (Whoever's proof was burnt has its claim still, though it can't show it.) *For who may use a thing this follows from 2, 3, 4 and 6 (`title_from_less`, #490); it is a premise for what is owed.*
 >
@@ -42,7 +42,7 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 **Force**
 
-> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
+> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. (*Where the milder force is a part of the stronger this follows from 3,* `excess_is_late`, #516.) And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
 >
 > **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer. *This follows from 5 and 8 (`follows_from_two`, #482), and is kept as a sentence since it is used so often.*
 
