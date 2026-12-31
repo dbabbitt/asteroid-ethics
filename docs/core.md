@@ -106,6 +106,8 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 
 ## 7. Who may refuse what
 
+*The plainest case that is lost with each is in [drop-one.md](drop-one.md) (#526).*
+
 | Refused | What stands then | Is it consistent? |
 |---|---|---|
 | 1 | a claim is open if one answers whatever reaches one | yes; and by it whoever silences everybody has the most open claim. *Not for one that says it has found its rule right* (`any_method`, #485); it can only guess |

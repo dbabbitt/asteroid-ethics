@@ -951,3 +951,45 @@ pub(super) fn tried_blind() -> Check {
     counts(format!("{wrong:?} {gifts:?}"), "[9, 22] [[48, 32], [48, 12], [12, 0]]")?;
     Ok(cases)
 }
+
+/// Each of the eleven sentences left out by itself (#526). Of every case in the two tables: what do the ten that are left say? Nothing, or something else than the table, or the same. And of the cases that are lost, the plainest one: the one that differs in the fewest facts from somebody who has a loaf of its own that another would have, or from a robot that surely attacks a life and is held.
+/// docs/drop-one.md has the numbers in its table, and fails here if they are out of date.
+pub(super) fn left_out() -> Check {
+    const PAGE: &str = include_str!("../../../../docs/drop-one.md");
+    let mut cases = 0u64;
+    let mut plainest = vec![];
+    for n in 1..=11u32 {
+        let rest = || PREMISES.iter().filter(move |p| p.n != n);
+        // open, and otherwise than the table
+        let (mut things, mut conduct) = ([0u32; 2], [0u32; 2]);
+        let mut first: [(u32, String); 2] = [(99, String::new()), (99, String::new())];
+        let mut look = |says: Vec<bool>, table: bool, far: u32, case: &dyn std::fmt::Debug, k: usize| {
+            cases += 1;
+            let count = if k == 0 { &mut things } else { &mut conduct };
+            let lost = if says.is_empty() { 0 } else if says.contains(&!table) { 1 } else { return };
+            count[lost] += 1;
+            if far < first[k].0 {
+                first[k] = (far, format!("{case:?} {table}"));
+            }
+        };
+        for t in every_thing() {
+            // being heard goes first, if it is there
+            let heard = if n == 1 { None } else { heard_things(&t, NOW) };
+            let says = heard.map_or_else(|| rest().filter_map(|p| (p.of_things)(&t, NOW)).collect(), |yes| vec![yes]);
+            let far = [t.whose != Whose::Holders, t.how != How::InOwnRight, t.kind != Sort::Loaf, t.act != Act::Have, t.debt != Debt::Nothing, t.last, t.givers_last, t.want, t.spoils, t.busy];
+            look(says, may_have(&t), far.into_iter().map(u32::from).sum(), &t, 0);
+        }
+        for f in conduct_without_drones() {
+            let says = rest().filter_map(|p| (p.of_conduct)(&f, NOW)).collect();
+            let far = [f.on != On::Robot, f.why != Why::Danger, f.is != Is::Surely, f.doing != Doing::OwnWrong, f.stake != 3, f.may_die, f.dies, f.worse != Worse::No, f.told_to_go, f.barred, f.milder, !f.clear, f.force != Force::Hold];
+            look(says, one_rule(&f), far.into_iter().map(u32::from).sum(), &f, 1);
+        }
+        let row = format!("| {n} | {} | {} | {} | {} |", things[0], things[1], conduct[0], conduct[1]);
+        if !PAGE.contains(&row) {
+            return Err(format!("docs/drop-one.md is out of date: {row} {first:?}"));
+        }
+        plainest.push(first.map(|f| f.0));
+    }
+    counts(format!("{plainest:?}"), "[[2, 1], [2, 2], [0, 1], [99, 99], [1, 0], [2, 99], [2, 1], [99, 1], [99, 99], [99, 1], [99, 1]]")?;
+    Ok(cases)
+}

@@ -115,7 +115,7 @@ Not finished. Here is the honest dashboard.
 What stands behind it:
 
 - **2417 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **525 results, each listing its assumptions.**
+- **526 results, each listing its assumptions.**
 - **805 published claims** checked, from 75 sources (fans, critics and neighbours).
 - One tiny asteroid (two miners, one rogue, three shifts) has 14.7 trillion possible histories. The checker counted every one. Bigger worlds, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).
@@ -250,7 +250,7 @@ That last question is the exciting part. **It ends the shouting and starts the s
 
 You're busy, so we did your homework. Hit it here:
 
-1. **Refuse "let me finish".** Say that need beats ownership of things people can spare. You won't contradict yourself. You'll only have to live with the price.
+1. **Refuse "let me finish".** Say that need beats ownership of things people can spare. You won't contradict yourself. You'll only have to live with the price. ([The price list](docs/drop-one.md), for all eleven.)
 2. **Say that a proof can't check its own assumptions.** Correct. It can't.
 3. **Point out that nobody outside reviewed it.** Correct. And one author chose the assumptions.
 4. **Say that some answers are awful.** We [keep a list](docs/criticisms.md).

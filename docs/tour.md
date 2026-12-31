@@ -397,6 +397,7 @@ tool is `ae`.
 | [`ai-part.md`](ai-part.md) | what an AI did in this project, what the author did, and what neither proves |
 | [`papers-and-code.md`](papers-and-code.md) | where each premise is in the code, and whether that says what the papers say |
 | [`register.md`](register.md) | every decision, whether it is in use, and the six priorities they serve; printed from the program, whose list counts |
+| [`drop-one.md`](drop-one.md) | what you lose with each sentence of the small model: the plainest case, what may stand in its place, and what that costs |
 | [`six.md`](six.md) | a draft of the small model from nine suppositions under those six priorities, for comparison with `docs/core.md` |
 | [`six-tried.md`](six-tried.md) | sixty cases answered by the six priorities before the program was asked, and what came out |
 | [`priorities.md`](priorities.md) | ten questions for a new case, in the order in which to ask them |
