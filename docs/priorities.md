@@ -79,6 +79,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 - **One lock against several thieves** (#514). They answer in three of four, as the premises do, and are silent on the one that matters: where the others would have been enough.
 
 - **One of a crowd is about to kill** (#530). *Read off afterwards, as this and the next two have no row in the program.* Question ten says that one isn't held on a doubt that it didn't make, and so do the premises. Who may be held then they leave open.
+- **A robot is copied** (#531). The new one owes nothing for what the old one did (question nine). Who has the house, and what if nobody can tell the two apart, they leave open.
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 

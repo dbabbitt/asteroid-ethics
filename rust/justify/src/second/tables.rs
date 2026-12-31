@@ -13106,3 +13106,31 @@ pub(super) fn one_of_several() -> Check {
     counts(format!("{faults:?} stopped {stopped:?}"), "[[2394, 0, 0], [0, 4422, 846], [2394, 4422, 564], [0, 0, 0]] stopped [5904, 0, 1968, 3375]")?;
     Ok(cases)
 }
+
+/// Copied (#531). A robot is copied, mind and all. Both remember every act of the one there was, and both argue. It had up to four things and owed up to four. It had itself copied, or a stranger did it without asking, or it came about by a fault; and others can tell which body is the old one, or can't. Who has the things, and who owes?
+/// Five rules. Counted: a thing is each one's alone; one that surely never did anything has what another began to use; one that surely began to use it loses by what it had no part in; two are told apart that nobody can tell apart; and whoever is owed gets less than before, though the things are all there.
+pub(super) fn copied() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 5]; 5]);
+    for (things, owed, by, told) in (0..5u32).flat_map(|t| (0..5u32).flat_map(move |o| (0..3u32).flat_map(move |b| [(t, o, b, true), (t, o, b, false)]))) {
+        cases += 1;
+        // in halves; the old one first
+        let (all, half, none) = (2 * things, things, 0);
+        let (due, due_half) = (2 * owed, owed);
+        let rules: [([u32; 2], [u32; 2]); 5] = [
+            ([all, all], [due, due]),                                                           // both are it
+            ([all, none], [due, none]),                                                         // the old one, whether or not anybody can tell
+            ([half, half], [due_half, due_half]),                                               // they share, always
+            if told { ([all, none], [due, none]) } else { ([half, half], [none, none]) },       // the old one if it can be told; else they share the things, and each says that the other owes
+            if told { ([all, none], [due, none]) } else { ([half, half], [due_half, due_half]) }, // the old one if it can be told; else they share both
+        ];
+        for ((has, owes), f) in rules.into_iter().zip(&mut faults) {
+            f[0] += u32::from(has[0] + has[1] > all);
+            f[1] += u32::from(told && has[1] > 0);
+            f[2] += u32::from(told && by != 0 && has[0] < all);
+            f[3] += u32::from(!told && (has[0] != has[1] || owes[0] != owes[1]));
+            f[4] += u32::from(owes[0].min(has[0]) + owes[1].min(has[1]) < due.min(all));
+        }
+    }
+    counts(format!("{faults:?}"), "[[120, 60, 0, 0, 0], [0, 0, 0, 72, 0], [0, 60, 40, 0, 0], [0, 0, 0, 0, 48], [0, 0, 0, 0, 0]]")?;
+    Ok(cases)
+}
