@@ -13393,3 +13393,25 @@ pub(super) fn somebody_elses_drought() -> Check {
     counts(format!("{faults:?}"), "[[5, 0], [0, 2], [0, 0]]")?;
     Ok(happens.len() as u64)
 }
+
+/// What is added (#542). Something doesn't argue as it is, and would with what is in hand: a robot that is switched off; a broken one, with a spare part; a machine that learns, and somebody to teach it; an animal, with a link that puts into words what it wants; an empty machine, with a stored mind, whole or in two parts; a machine that sweeps, with a stored mind; an animal, with a stored mind; an animal, with an interpreter that can argue by itself.
+/// Five rules on whether it is somebody already, to be guarded until then. Counted: what needs only a repair or a lesson is a thing; the animal with its link is a thing; a tool may not be used, since a mind could be put into it; and somebody is guarded for what another would say.
+pub(super) fn what_is_added() -> Check {
+    // (it does something by itself already; what is added: 0 nothing, 1 what argues nothing by itself, 2 a mind in parts, 3 a whole mind; which fault it would be to get it wrong)
+    let sorts = [(false, 0u32, 0usize), (true, 1, 0), (false, 1, 0), (true, 1, 1), (false, 3, 2), (false, 2, 2), (true, 3, 2), (true, 3, 3), (true, 3, 3)];
+    let mut faults = [[0u32; 4]; 5];
+    for (acts, added, fault) in sorts {
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let somebody = match rule {
+                0 => added == 0,               // only what would argue just as it is
+                1 => true,                     // whatever would argue by the means in hand
+                2 => added == 0 || acts,       // what does something already
+                3 => added != 3,               // unless one thing that is added would argue without it
+                _ => added < 2,                // unless all that is added would argue without it
+            };
+            f[fault] += u32::from(somebody != (added < 2));
+        }
+    }
+    counts(format!("{faults:?}"), "[[2, 1, 0, 0], [0, 0, 3, 2], [1, 0, 1, 2], [0, 0, 1, 0], [0, 0, 0, 0]]")?;
+    Ok(sorts.len() as u64)
+}

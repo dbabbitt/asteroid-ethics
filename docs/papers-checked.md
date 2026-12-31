@@ -29,6 +29,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #133 | #515 | § on what is owed gives no ground for it |
 | #136 | #382 | *corrected:* which claim goes first |
 | #145 | #536 | the papers have who may argue, and nothing on stores |
+| #145 | #542 | the papers say only that new means may change the category |
 | #148 | #377 | *corrected:* who killed in defence |
 | #149 | #372 | not named there |
 | #155 | #370 | *corrected:* a wrong done with another's thing |
@@ -280,3 +281,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #531 | #535 | the papers have no copies |
 | #534 | #541 | the papers say the sentence whole, as core.md does (#406) |
 | #535 | #540 | the papers have no copies |
+| #536 | #542 | the papers have no stored minds |
