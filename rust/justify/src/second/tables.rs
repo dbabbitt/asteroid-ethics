@@ -3087,12 +3087,11 @@ pub(super) fn one_measure() -> Check {
             continue;
         }
         pass += 1;
-        let by_need = rule & one_kind == rule >> (NEEDS * NEEDS);
-        let by_kind = [rule & one_kind, rule >> (NEEDS * NEEDS)].iter().all(|&k| k == 0 || k == one_kind);
-        if by_need || by_kind != (rule == title) {
+        let by_one = super::premises::by_one_measure(NEEDS, |ends_a_use, loser, taker| tells(if ends_a_use { use_ } else { chance }, loser, taker));
+        if by_one != (rule == title) {
             return fail("one measure is title", rule);
         }
-        one += u32::from(by_kind);
+        one += u32::from(by_one);
     }
     if (cases, pass, one) != (262144, 1728, 1) {
         return fail("counts", (cases, pass, one));

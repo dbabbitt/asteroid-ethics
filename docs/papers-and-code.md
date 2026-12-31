@@ -4,7 +4,7 @@
 
 ## The premises in the code
 
-Each premise of the ledger (R1 to R39, with the primed ones) has one place, and `ae justify second` fails if one is nowhere, or in two places. 20 have a function of their own, 6 are what a model is made of, 13 follow from others and need none, and 4 aren't used.
+Each premise of the ledger (R1 to R39, with the primed ones) has one place, and `ae justify second` fails if one is nowhere, or in two places. 21 have a function of their own, 5 are what a model is made of, 13 follow from others and need none, and 4 aren't used.
 
 | Premise | In the code |
 |---|---|
@@ -50,17 +50,38 @@ Each premise of the ledger (R1 to R39, with the primed ones) has one place, and 
 | R36 | no function; it follows from the second part of R13 with R23 |
 | R37 | a function of its own: *Only what tells against it* |
 | R38 | a function of its own: *A norm can be found* |
-| R39 | the model in `second/tables.rs` |
+| R39 | a function of its own: *One measure for a loss* |
 
 *The functions* are in `rust/justify/src/second/premises.rs`. Each says yes, no or nothing of every case in the table of things and in that of conduct. Beside each stand the words in which Lean's proofs assume it, and a test fails if those change. Lean says them a second time (`lean/Core.lean`), and the answers are compared case by case.
 
 **What is less clean than that:**
 
-- *Two functions say nothing of any single case:* R23 (arguing finds, it doesn't make) and R20 (no blame for what can't be done). They are about whole rules, and are asked where rules are gone through.
-- *Six premises are only in the shape of a model,* R39 among them, which is P5 of the papers. To change one of these is to change a model, and not a line.
+- *Two of the eleven say nothing of any single case:* R23 (arguing finds, it doesn't make) and R20 (no blame for what can't be done). They are about whole rules, and are asked where rules are gone through.
+- *Five premises are only in the shape of a model.* To change one of these is to change a model, and not a line.
+- *P5 of the papers* (R39) is a function since #506, `by_one_measure`. It is about a whole rule as well. It is asked of every rule on losses (#325) and of our own table of things, which passes.
 - *"No function; it follows" is only as good as the derivation.* Where that has a condition, as R10 and R29 have, a rule may lean on the reading without saying so.
 - *R6, R26 and R34 have no name in the code at all.* To look for them there finds nothing.
-- *The facts (F1 to F11) aren't in the register.* F5, F7, F8, F10 and F11 aren't named in the code. They are in what the models can say.
+- *Where the code supposes a fact it seldom gives its number.* The table below says where each stands.
+
+## The facts in the code
+
+Each fact is supposed by some model, and a check fails if the place no longer has it (#506). Named is one place for each; others may suppose it too.
+
+| Fact | In the code | How |
+|---|---|---|
+| F1 | `burdens.rs` | whoever is silenced can't argue meanwhile |
+| F2 | `justify.rs` | two robots, and either may hold, take or propose |
+| F3 | `necessity.rs` | no unit in one round, no arguing in the next |
+| F4 | `characterise.rs` | one holder in each round, and everybody sees it; `cotenancy.rs` lets go of this |
+| F5 | `justify.rs` | a switch, off unless asked for (`--copyable`) |
+| F6 | `justify.rs` | a switch as well (`--resets`), with the rival reading beside it |
+| F7 | `force.rs` | custody that bars a strike and lets one operate the drone |
+| F8 | `justify.rs` | two robots of one owner that never argues |
+| F9 | `justify.rs` | the switch `reliance`: what one holds is what one argues from |
+| F10 | `second/force.rs` | the interests that an act engages, and those that force takes (#107) |
+| F11 | `second/goods.rs` | a use that may be only paused, as far as was seen (#125) |
+
+*That each is only supposed is as it should be:* these are about the world, and no program can find them true. What goes if one is refused is in the [ledger](premises.md).
 
 ## The papers against the code
 

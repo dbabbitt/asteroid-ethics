@@ -129,6 +129,21 @@ pub(super) const OF_DRONES: Premise = Premise {
     of_things: silent, of_conduct: prevents_conduct,
 };
 
+/// One that is about a whole rule, and says nothing of a single case: P5 of the papers. The function is `by_one_measure`, asked of every rule on losses (#325) and of the table of things (#506).
+pub(super) const OF_RULES: Premise = Premise {
+    n: 19, name: "One measure for a loss", ledger: "R39",
+    lean: &[("theorem kind_alone_is_title", "(by_kind : ∀ k a b c d, tells k a b → tells k c d)"), ("theorem need_alone_shuts", "(by_need : ∀ a b, tells true a b ↔ tells false a b)")],
+    of_things: silent, of_conduct: silent,
+};
+
+/// Whether a rule tells every loss by one measure (R39). `tells(ends_a_use, loser, taker)`: does the loss tell against whoever would take the thing, if the two need it that much? Need is counted from none up to `needs`. By the kind of loss alone, or by the need alone; not by one here and the other there.
+pub(super) fn by_one_measure(needs: usize, tells: impl Fn(bool, usize, usize) -> bool) -> bool {
+    let pairs = || (0..needs).flat_map(|loser| (0..needs).map(move |taker| (loser, taker)));
+    let by_kind = [false, true].iter().all(|&k| pairs().all(|(a, b)| tells(k, a, b) == tells(k, 0, 0)));
+    let by_need = pairs().all(|(a, b)| tells(false, a, b) == tells(true, a, b));
+    by_kind || by_need
+}
+
 /// What each of them says of a thing. Being heard goes first: where it speaks, the sentences on goods don't.
 pub(super) fn on_thing(t: &Thing, c: Clauses) -> Vec<(u32, bool)> {
     match heard_things(t, c) {
@@ -601,7 +616,7 @@ fn rests_on(id: &str) -> String {
         return format!("no premise {id} in docs/premises.md\n");
     };
     let mut out = format!("{}\n\n", line.trim_matches(['|', ' ']));
-    match PREMISES.iter().chain(&MORE).chain([&OF_DRONES]).find(|p| p.ledger.split(", ").any(|l| l == id)) {
+    match PREMISES.iter().chain(&MORE).chain([&OF_DRONES, &OF_RULES]).find(|p| p.ledger.split(", ").any(|l| l == id)) {
         Some(p) => {
             let place = match p.n {
                 1..=11 => format!("sentence {} of the small model, rust/justify/src/second/premises.rs and lean/Core.lean", p.n),
@@ -667,7 +682,7 @@ mod tests {
     #[test]
     fn lean_assumes_what_it_did() {
         let proofs = include_str!("../../../../lean/Justify.lean");
-        for p in PREMISES.iter().chain(&MORE).chain([&OF_DRONES]) {
+        for p in PREMISES.iter().chain(&MORE).chain([&OF_DRONES, &OF_RULES]) {
             assert!(!p.lean.is_empty(), "{} has no counterpart in Lean", p.name);
             for (what, words) in p.lean {
                 let there = proofs.match_indices(&format!("\n{what}")).any(|(i, _)| proofs[i + 1..].split("\n\n").next().unwrap().contains(words));
@@ -706,11 +721,25 @@ const IN_THE_MODEL: &[(&str, &str, &str)] = &[
     ("R12", "characterise.rs", include_str!("../characterise.rs")),
     ("R13", "openness.rs", include_str!("../openness.rs")),
     ("R14", "burdens.rs", include_str!("../burdens.rs")),
-    ("R39", "second/tables.rs", include_str!("tables.rs")),
 ];
 
 /// The words by which each of them is known there.
-const WORDS: [&str; 6] = ["refuted", "upgrade", "**M (fresh start):**", "**(b) openness:**", "**instrument:**", "fn one_measure"];
+const WORDS: [&str; 5] = ["refuted", "upgrade", "**M (fresh start):**", "**(b) openness:**", "**instrument:**"];
+
+/// The facts, and the words by which each is known where the code supposes it (#506).
+const FACTS: [(&str, &str, &str, &str); 11] = [
+    ("F1", "burdens.rs", include_str!("../burdens.rs"), "a robot argues with its body only while it controls it"),
+    ("F2", "justify.rs", include_str!("../justify.rs"), "Two robots, A and B, each with a body"),
+    ("F3", "necessity.rs", include_str!("../necessity.rs"), "a robot argues in a round only if it held a unit in the round"),
+    ("F4", "characterise.rs", include_str!("../characterise.rs"), "holds the good, round by round"),
+    ("F5", "justify.rs", include_str!("../justify.rs"), "pub copyable: bool"),
+    ("F6", "justify.rs", include_str!("../justify.rs"), "pub resets: bool"),
+    ("F7", "force.rs", include_str!("../force.rs"), "by those dialogues against a strike only"),
+    ("F8", "justify.rs", include_str!("../justify.rs"), "A and B act for the same human owner"),
+    ("F9", "justify.rs", include_str!("../justify.rs"), "reliance: bool"),
+    ("F10", "second/force.rs", include_str!("force.rs"), "fn interests"),
+    ("F11", "second/goods.rs", include_str!("goods.rs"), "fn pauses"),
+];
 
 /// Where each premise of the ledger is (#505): one function here, or the part of the model that is made so, or what it follows from, or why it isn't used. docs/papers-and-code.md has the table. Fails if one is nowhere.
 pub(super) fn where_they_are() -> Check {
@@ -728,7 +757,7 @@ pub(super) fn where_they_are() -> Check {
     let mut rows = vec![];
     let mut kinds = [0u32; 4];
     for id in &ids {
-        let own: Vec<&str> = PREMISES.iter().chain(&MORE).chain([&OF_DRONES]).filter(|p| p.ledger.split(", ").any(|l| l == *id)).map(|p| p.name).collect();
+        let own: Vec<&str> = PREMISES.iter().chain(&MORE).chain([&OF_DRONES, &OF_RULES]).filter(|p| p.ledger.split(", ").any(|l| l == *id)).map(|p| p.name).collect();
         let model = IN_THE_MODEL.iter().zip(WORDS).find(|(m, _)| m.0 == *id);
         if let Some((m, _)) = model.filter(|(m, w)| !m.2.contains(w)) {
             return fail("a premise that isn't where it is said to be", (m.0, m.1));
@@ -751,6 +780,45 @@ pub(super) fn where_they_are() -> Check {
     } else if let Some(r) = rows.iter().find(|r| !PAGE.contains(r.as_str())) {
         return fail("docs/papers-and-code.md is out of date", r);
     }
-    counts(format!("{kinds:?}"), "[20, 6, 13, 4]")?;
-    Ok(ids.len() as u64)
+    // the facts have a table of their own, and each is supposed in one place at least
+    let stated: Vec<&str> = LEDGER.lines().filter_map(|l| l.strip_prefix("| ")?.split(" | ").next()).filter(|id| id.starts_with('F') && id[1..].parse::<u32>().is_ok()).collect();
+    for id in &stated {
+        match FACTS.iter().find(|f| f.0 == *id) {
+            Some(f) if f.2.contains(f.3) && PAGE.contains(&format!("| {} | `{}` |", f.0, f.1)) => {}
+            _ => return fail("a fact that isn't where it is said to be", id),
+        }
+    }
+    if FACTS.iter().any(|f| !stated.contains(&f.0)) {
+        return fail("a fact that the ledger doesn't have", stated);
+    }
+    counts(format!("{kinds:?}"), "[21, 5, 13, 4]")?;
+    Ok((ids.len() + FACTS.len()) as u64)
+}
+
+/// P5 as a function, asked of the table of things (#506). Two that have done nothing to each other: somebody has a thing in its own right, or nobody has it. Each may need it or not. Whose loss tells against the taker, by the table? And by two rivals: need goes first until somebody has begun; and what its holder doesn't need is open to whoever does.
+pub(super) fn one_measure_of_things() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    let mut last_ones = 0;
+    for kind in [Sort::Loaf, Sort::Place] {
+        let mut thing = |used: bool, loser: usize, taker: usize| {
+            cases += 1;
+            Thing { whose: if used { Whose::Holders } else { Whose::Nobodys }, how: if used { How::InOwnRight } else { How::NotInHand }, kind, act: Act::Have, debt: Debt::Nothing, last: used && loser == 1, givers_last: false, want: taker == 1, spoils: false, busy: false }
+        };
+        let mut table = [[[false; 2]; 2]; 2];
+        for (used, loser, taker) in (0..8usize).map(|i| (i & 1, i >> 1 & 1, i >> 2)) {
+            let t = thing(used == 1, loser, taker);
+            if !thing_fits(&t) {
+                return fail("no such thing", t);
+            }
+            last_ones += u32::from(t.last);
+            table[used][loser][taker] = !may_have(&t);
+        }
+        let ours = |used: bool, loser: usize, taker: usize| table[usize::from(used)][loser][taker];
+        let need_first = |used: bool, loser: usize, taker: usize| if used { ours(used, loser, taker) } else { loser > taker };
+        let spare_is_open = |used: bool, loser: usize, taker: usize| ours(used, loser, taker) && !(used && taker > loser);
+        found.push([by_one_measure(2, ours), by_one_measure(2, need_first), by_one_measure(2, spare_is_open), by_one_measure(2, |_, loser, taker| loser >= taker)]);
+    }
+    counts(format!("{found:?} {last_ones}"), "[[true, false, false, true], [true, false, false, true]] 4")?;
+    Ok(cases)
 }

@@ -244,3 +244,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #493 | #495 | the short paper gives it as mended |
 | #495 | #496 | both papers say it of each use since |
 | #500 | #502 | not named there |
+| #505 | #506 | the papers say nothing of where the code has a premise |

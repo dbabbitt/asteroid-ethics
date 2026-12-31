@@ -278,7 +278,7 @@ pub(super) fn decided() -> Vec<Decided> {
 
 /// Decisions that say nothing of whom something goes against, with the reason.
 const ELSEWHERE: &[(&str, &str)] = &[
-    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505"),
+    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501"),
     ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472 503"),
