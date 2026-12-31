@@ -66,7 +66,7 @@ These are thirteen premises in the ledger, as the first and the third are two th
 
 ## 4. Force
 
-One table says what may be done to whom, and six questions come to the same in each of the 14,240 cases they are asked of (#248, #396). *Who chose the step that left room for only one* is asked in the sixth since #523. Two at once (row f below, #346) still have a check of their own. In short: *Is there something to stop? Is that sure? Does the act take no more than it saves? Does nothing milder do? Is nobody uninvolved left worse off? And where it takes most, is that for a wrong of the other's own, or for a last step that it chose and that left room for only one?*
+One table says what may be done to whom, and six questions come to the same in each of the 14,240 cases they are asked of (#248, #396). *Who chose the step that left room for only one* is asked in the sixth since #523. Two that fight (row f below, #346) are asked one by one (#527). In short: *Is there something to stop? Is that sure? Does the act take no more than it saves? Does nothing milder do? Is nobody uninvolved left worse off? And where it takes most, is that for a wrong of the other's own, or for a last step that it chose and that left room for only one?*
 
 | | What follows | Theorem | Result |
 |---|---|---|---|
@@ -75,7 +75,7 @@ One table says what may be done to whom, and six questions come to the same in e
 | c | No force takes a kind of loss that the wrong wouldn't | `proportion` | #167 |
 | d | Nobody uninvolved is left worse off | `must_be_sure` | #174 |
 | e | Whoever is a danger by no act of its own may be held and not killed | `blameless_only`, `own_act_and_not_blame` | #163, #480 |
-| f | Whoever comes late to a fight may kill neither, and may hold both until it can ask | `late_may_kill_none`, `both_alike` | #346 |
+| f | Whoever comes late to a fight may kill neither, and may hold both, if both were seen to strike, until it can ask | `late_may_kill_none`, `both_alike` | #346 |
 | g | Nobody is put out of a place to die, unless somebody else couldn't be heard if it stayed; and whoever was let in, not even then. An owner that ended its other place by its own act since doesn't count as such; if it was by a slip and the other came in by a wrong, it does (#473). Of several that each chose a step, the one goes that knowingly took the step after which too little was left (#498, #500) | `put_out_heard`, `back_iff`, `you_go_iff`, `whoever_chose_goes` | #341, #455, #462, #473, #498 |
 
 ## 5. What is owed

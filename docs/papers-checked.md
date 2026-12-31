@@ -110,6 +110,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #345 | #407 | *corrected:* who goes without, in P1 |
 | #345 | #408 | *corrected:* who goes without, in P1 |
 | #345 | #455 | kept up |
+| #346 | #527 | the papers speak of two that were seen to strike |
 | #347 | #405 | not named there |
 | #348 | #524 | the papers say nothing of when a gift is reached |
 | #350 | #437 | not named there |
@@ -139,6 +140,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #370 | #418 | kept up |
 | #370 | #431 | not named there |
 | #370 | #440 | not named there |
+| #372 | #527 | the papers say it of whoever struck |
 | #373 | #377 | kept up |
 | #374 | #376 | kept up |
 | #376 | #380 | not named there |
@@ -162,6 +164,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #395 | #492 | one thing more has to be known; the papers say "surely spare" and give no list |
 | #396 | #523 | both papers name the last step in the sixth question |
 | #396 | #525 | the short form in the papers is asked of a stop, and a stop is what the clause asks for |
+| #396 | #527 | the papers have the second question in short |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |

@@ -7685,7 +7685,7 @@ pub(super) fn great_stores() -> Check {
 /// Whoever changes a question changes it here, and in `six` below, or the build fails.
 pub const SIX: [&str; 6] = [
     "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186). And what is done has to stop it by itself: no robot is made to act by force, not even whoever did the wrong (#355, #507).",
-    "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437).",
+    "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437). *Whoever was seen to strike* may be held until it is shown that it had to, since that it struck is sure, and so may both of two that fight (#346, #372).",
     "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
     "**Is nobody uninvolved left worse off?** (#174)",
@@ -12979,5 +12979,67 @@ pub(super) fn only_it_can_stop_in_six() -> Check {
         apart[2] += u32::from(six_told_all(&hurt, Step::Nobody, Helps::ByMakingItAct).iter().all(|yes| *yes));
     }
     counts(format!("{turned} {taken} {apart:?}"), "437 4 [0, 2, 0]")?;
+    Ok(cases)
+}
+
+/// Two at once, one by one (#527). The fights of #346: two robots, five rounds, seen from any round on. Of each of the two the second question is asked by itself: is it sure that it is in the wrong, or that it isn't; or was it seen to strike, so that only its excuse is in doubt (#372); or was it not seen to strike? Do the six questions then say what #346 says?
+/// Counted over what may be seen: how often each may be held, and killed; how often they say otherwise than #346, by which both are held or neither; how often one that was seen to strike is held while the other, that was seen to strike as well and isn't surely in the right, is left free. Over the histories: how often somebody in the right is killed, and how often one is held that nobody saw strike.
+pub(super) fn one_by_one_in_a_fight() -> Check {
+    const N: u32 = 5;
+    let strikes = |h: u32, x: u32, t: u32| h >> (2 * t + x) & 1 == 1;
+    let first = |h: u32, z: u32| (0..N).find(|s| strikes(h, z, *s)).unwrap_or(N);
+    let right = |h: u32, x: u32, t: u32| t > 0 && strikes(h, 1 - x, t - 1) && first(h, 1 - x) < first(h, x);
+    let mut cases = 0u64;
+    // the last three as (it is so, it isn't): the other is held as well; the one killed is in the wrong; the one held was seen to strike, surely did, neither
+    let (mut held, mut killed, mut apart, mut both, mut wrong_one, mut was_seen) = (0u32, 0u32, 0u32, [0u32; 2], [0u32; 2], [0u32; 3]);
+    for sees in 1..=N {
+        let hidden = 2 * (N - sees);
+        for shown in 0..1u32 << (2 * sees) {
+            let now = shown << hidden;
+            if !strikes(now, 0, N - 1) && !strikes(now, 1, N - 1) {
+                continue; // nobody strikes any more
+            }
+            let all: Vec<u32> = (0..1u32 << hidden).map(|past| now | past).collect();
+            // in the wrong: it strikes now and may not, or it began and struck a round ago, so that the other answers it
+            let wrong = |h: u32, x: u32| if strikes(h, x, N - 1) { !right(h, x, N - 1) } else { right(h, 1 - x, N - 1) };
+            let seen = |x: u32| (N - sees..N).any(|t| strikes(now, x, t));
+            let sure = |x: u32| all.iter().all(|h| wrong(*h, x));
+            let sure_not = |x: u32| all.iter().all(|h| !wrong(*h, x));
+            let may = |x: u32, force: Force| {
+                let (is, doing) = match () {
+                    _ if sure(x) => (Is::Surely, Doing::OwnWrong),
+                    _ if sure_not(x) => (Is::SurelyNot, Doing::NoWrong),
+                    _ if seen(x) => (Is::DoubtByWrong, Doing::OwnWrong),
+                    _ => (Is::Doubt, Doing::NoWrong),
+                };
+                let f = Facts { on: On::Robot, guards: false, why: Why::Danger, is, doing, stake: 3, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force };
+                six_told_all(&f, Step::Nobody, Helps::ByItself).iter().all(|yes| *yes)
+            };
+            let hold = [may(0, Force::Hold), may(1, Force::Hold)];
+            let kill = [may(0, Force::Kill), may(1, Force::Kill)];
+            // #346: whoever is surely in the wrong, and otherwise both
+            let older = if sure(0) || sure(1) { [sure(0), sure(1)] } else { [true, true] };
+            for x in 0..2u32 {
+                cases += 1;
+                let (i, o) = (x as usize, 1 - x as usize);
+                held += u32::from(hold[i]);
+                killed += u32::from(kill[i]);
+                apart += u32::from(hold[i] != older[i]);
+                if hold[i] && seen(1 - x) && !sure_not(1 - x) {
+                    both[usize::from(!hold[o])] += 1;
+                }
+                for h in &all {
+                    cases += 1;
+                    if kill[i] {
+                        wrong_one[usize::from(!wrong(*h, x))] += 1;
+                    }
+                    if hold[i] {
+                        was_seen[if seen(x) { 0 } else if sure(x) { 1 } else { 2 }] += 1;
+                    }
+                }
+            }
+        }
+    }
+    counts(format!("{held} {killed} {apart} {both:?} {wrong_one:?} {was_seen:?}"), "1362 1106 44 [678, 0] [2474, 0] [5802, 0, 0]")?;
     Ok(cases)
 }

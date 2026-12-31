@@ -310,6 +310,7 @@ const REGISTER: &[Entry] = &[
     ("524", InUse, Shapes, &[Acts], "A debtor's gift isn't reached while the debtor itself can still pay, and the seventh question asks whether whoever answers first can"),
     ("525", InUse, Telling, &[Acts], "That nobody is made to act is asked in the first of the six questions, and what only a wrongdoer can stop is asked there with it"),
     ("526", InUse, Telling, &[Same], "What is lost with each of the eleven sentences is told by the plainest case that nothing decides without it"),
+    ("527", InUse, Shapes, &[Acts, Told], "Of two that fight each is asked by itself: whoever was seen to strike may be held until it is shown that it had to"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
