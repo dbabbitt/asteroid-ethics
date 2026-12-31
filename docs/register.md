@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 59 | 45 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 59 | 61 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 123 | 116 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 124 | 116 |
 | **Told** | Only what others can tell counts. | R25 | 81 | 43 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 40 | 29 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-286 decisions: 277 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 100 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+287 decisions: 278 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 101 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-240 shape the model, 2 are conventions, and 35 say how something is told.
+241 shape the model, 2 are conventions, and 35 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -401,3 +401,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #545 | Whoever could tell that it wouldn't be able to go on the day, and let the owner count on it, goes where one of the two has to; told in time, the owner may not end its other place | Acts, Told |
 | #546 | That one was let in counts, by the word alone, as far as the word reached; that it counts after that is a decision (#406) and doesn't follow | told: Acts, Own |
 | #547 | What both did tells them apart no more than what neither did, and the next question is asked | Acts, Same |
+| #548 | Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | Acts |

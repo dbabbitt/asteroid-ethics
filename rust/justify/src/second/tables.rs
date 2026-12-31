@@ -13571,3 +13571,29 @@ pub(super) fn and_if_both() -> Check {
     counts(format!("{faults:?}"), "[[3, 0, 0, 0], [0, 1, 0, 1], [0, 0, 0, 2], [0, 0, 2, 0], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Turned from one of us (#548). A flood comes to two. Somebody could turn it from both. It had a part in it or none; and it does nothing, turns it from both, turns it from one, or turns it from one so that it is worse for the other.
+/// Four rules on what it owes the other. Counted: one without a part owes for what it didn't do; what its act added isn't owed for; and one that had a part lets it come and owes nothing.
+pub(super) fn turned_from_one() -> Check {
+    let mut faults = [[0u32; 3]; 4];
+    let mut cases = 0;
+    for part in [false, true] {
+        for does in 0..4u32 {
+            cases += 1;
+            let (spared, worse) = (does == 1, does == 3);
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let owes = match rule {
+                    0 => !spared,                    // it could have saved both
+                    1 => false,                      // whoever helps owes nothing
+                    2 => worse,                      // only what its act added
+                    _ => worse || (part && !spared), // that, and what it had a part in and let come
+                };
+                f[0] += u32::from(owes && !part && !worse);
+                f[1] += u32::from(!owes && worse);
+                f[2] += u32::from(!owes && part && !spared && !worse);
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[2, 0, 0], [0, 2, 2], [0, 0, 2], [0, 0, 0]]")?;
+    Ok(cases)
+}
