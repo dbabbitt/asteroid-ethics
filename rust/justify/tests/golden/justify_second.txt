@@ -360,17 +360,18 @@ results proved in Lean, written a second time and tested over small cases
   when an act has begun                            #496        holds in all 4096 cases
   from may to must keep off                        #497        holds in all 512 cases
   the last that could have kept both               #498        holds in all 910 cases
-  the decisions as code                            #499        holds in all 1902 cases
+  the decisions as code                            #499        holds in all 1918 cases
   one after the other                              #500        holds in all 570 cases
   what can be handed on                            #501        holds in all 81152 cases
   whoever answers has nothing to give              #502        holds in all 20 cases
   sold, and wanted back                            #503        holds in all 27648 cases
-  questions for a new case, in order               #504        holds in all 1214 cases
+  questions for a new case, in order               #504        holds in all 1222 cases
   where each premise is in the code                #505        holds in all 54 cases
   P5 asked of the table of things                  #506        holds in all 16 cases
   what only it can stop                            #507        holds in all 32 cases
   poured together                                  #508        holds in all 153 cases
   stolen twice                                     #509        holds in all 280 cases
+  every time somebody else                         #510        holds in all 168 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

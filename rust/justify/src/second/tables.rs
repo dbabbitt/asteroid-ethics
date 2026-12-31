@@ -12501,3 +12501,32 @@ pub(super) fn stolen_twice() -> Check {
     counts(format!("{seen:?} {found:?}"), "[16, 0, 12, 33] [[24, 9, 0, 0], [0, 0, 6, 0], [0, 8, 0, 24], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Every time somebody else (#510). A thief takes from a different robot each time. Up to three strangers, each of which spent nothing against it, or the least that keeps it off, or twice that, or spent it anyway against everybody; and the thief offered something that does as well before, or didn't. What does it owe them? Five rules. Counted: a stranger bears a cost that the thief made; it gets more than it spent; the thief pays for what it didn't make necessary.
+pub(super) fn every_time_another() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 5];
+    for (n, offered) in (1..=3u32).flat_map(|n| [(n, false), (n, true)]) {
+        for all in 0..4u32.pow(n) {
+            cases += 1;
+            let mut wrong = [[false; 3]; 5];
+            for i in 0..n {
+                let how = all / 4u32.pow(i) % 4;
+                let (spent, needed) = ([0, 1, 2, 1][how as usize], u32::from((how == 1 || how == 2) && !offered));
+                let rules = [0, if i == 0 { needed } else { 0 }, 1, spent, needed];
+                for (gets, w) in rules.into_iter().zip(&mut wrong) {
+                    w[0] |= gets < needed;
+                    w[1] |= gets > spent;
+                    w[2] |= gets > needed;
+                }
+            }
+            for (w, f) in wrong.iter().zip(&mut found) {
+                for (bad, m) in w.iter().zip(f) {
+                    *m += u32::from(*bad);
+                }
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[70, 0, 0], [56, 0, 0], [0, 90, 154], [0, 0, 151], [0, 0, 0]]")?;
+    Ok(cases)
+}
