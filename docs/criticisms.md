@@ -472,7 +472,9 @@ dialogue that never took place. Every way uses the body, so nobody else may use 
 
 **No dialogue that wasn't held is needed for goods either (#279, #393).** On the road by being let finish a use is protected since it was *begun*, and beginning is an act that others can see. Nothing is said of what its user might have argued. That whose a thing is doesn't turn on who is arguing (R23) does the rest, and it is a premise. *What this road takes instead* is that a use may be finished at all, which is a premise only for what one can surely spare (criticism 3).
 
-**What remains.** For goods the rival to R23 stands: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
+**The same price as criticism 3 (#521).** Let a thing be its user's only while that one speaks for it. Then two that sleep by turns take it from each other for ever. If it goes back as soon as the first one speaks, that is what we hold of idle things (#113), but for what is used up. So whoever grants for criticism 3 that things come to rest has granted this too, and nothing more is asked here.
+
+**What remains.** For goods the rival to R23 stands, for whoever doesn't mind that: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
 that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for the body of whoever is awake the criticism is met by what it is to be heard (#193), and for a
 sleeper's as far as R18 or R23 is accepted. For goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
 anything held could be argued from.

@@ -241,6 +241,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #477 | #481 | not named there |
 | #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
 | #487 | #516 | the papers count P4 as a premise; a line says that its first half is a clause of P2 |
+| #487 | #521 | the papers keep the first half of P4 as a sentence |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |
 | #490 | #491 | the papers cite none of what is new |
 | #490 | #516 | a line says that the first half of P4 is a clause of P2 |

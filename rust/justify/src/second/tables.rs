@@ -12747,3 +12747,44 @@ pub(super) fn what_others_say_of_a_use() -> Check {
     counts(format!("{left:?} {part:?} {forbids}"), "[64, 4, 2] [2] 8")?;
     Ok(cases)
 }
+
+/// Taken while it was silent (#521). Somebody may say that a thing is one's own only while one speaks for it. Every rule on when whoever is without a thing may take it from the one that has it, by whether each of them speaks: 16, and of these the ones that let whoever speaks finish. What is taken lawfully is its taker's by the same rule; or else its taker gives it back as soon as the first one speaks.
+/// Two robots, and all that they may do for eight rounds: each speaks or is silent in turn. Counted: the rules; those that let a speaker finish; of these, those by which the thing is taken for ever to and fro if both sleep by turns; and those that rest.
+/// If it is given back: cases of the table of things in which somebody may use what another has and doesn't use, all of which our table permits as well; and those in which what was taken is used up, so that it can't be given back, which our table forbids.
+pub(super) fn while_it_was_silent() -> Check {
+    let mut cases = 0u64;
+    let mut found = [0u32; 4];
+    for rule in 0..16u32 {
+        let takes = |holder: bool, other: bool| rule >> (2 * u32::from(holder) + u32::from(other)) & 1 == 1;
+        found[0] += 1;
+        if takes(true, false) || takes(true, true) {
+            continue;
+        }
+        found[1] += 1;
+        // some course of speaking and sleeping by which it goes to and fro in every round
+        let mut round = false;
+        for course in 0..1u32 << 16 {
+            cases += 1;
+            let speaks = |r: usize, n: u32| course >> (2 * n + r as u32) & 1 == 1;
+            let (mut has, mut moves) = (0usize, 0u32);
+            for n in 0..8 {
+                if takes(speaks(has, n), speaks(1 - has, n)) {
+                    has = 1 - has;
+                    moves += 1;
+                }
+            }
+            round |= moves == 8;
+        }
+        found[2 + usize::from(!round)] += 1;
+    }
+    let mut lent = [[0u32; 2]; 2];
+    for t in every_thing() {
+        let anothers = matches!(t.whose, Whose::Holders | Whose::Thirds) && matches!(t.how, How::InOwnRight) && !t.busy && t.debt == Debt::Nothing;
+        if anothers && t.act < Act::KeepForOwner {
+            cases += 1;
+            lent[usize::from(t.act == Act::Have)][usize::from(may_have(&t))] += 1;
+        }
+    }
+    counts(format!("{found:?} {lent:?}"), "[16, 4, 3, 1] [[0, 4], [12, 0]]")?;
+    Ok(cases)
+}

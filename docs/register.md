@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-259 decisions: 250 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 74 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+260 decisions: 251 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 75 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-221 shape the model, 2 are conventions, and 27 say how something is told.
+221 shape the model, 2 are conventions, and 28 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -373,3 +373,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #518 | The six priorities are headings, and a case is decided by the sentences under them | told: Same |
 | #519 | Of two that Heard speaks for, it is asked whose act left it so, and where a case is its own mirror image nobody may use force | told: Same |
 | #520 | Being let finish stays a premise, for the one case that the other priorities leave open | told: Own |
+| #521 | That a thing is one's own only while one speaks for it is told as costing what criticism 3 costs, and no more | told: Own |
