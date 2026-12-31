@@ -252,3 +252,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #508 | #511 | the papers say nothing of goods that were joined |
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |
 | #510 | #514 | the papers say nothing of who pays for keeping a thief off |
+| #515 | #519 | the papers name no priorities |

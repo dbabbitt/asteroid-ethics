@@ -302,6 +302,7 @@ const REGISTER: &[Entry] = &[
     ("516", InUse, Telling, &[Same], "That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3"),
     ("517", InUse, Telling, &[Same], "The small model can be told from nine suppositions under the six priorities, and the eleven sentences stay for now"),
     ("518", InUse, Telling, &[Same], "The six priorities are headings, and a case is decided by the sentences under them"),
+    ("519", InUse, Telling, &[Same], "Of two that Heard speaks for, it is asked whose act left it so, and where a case is its own mirror image nobody may use force"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
@@ -601,5 +602,60 @@ pub(super) fn under_priorities() -> Check {
         }
     }
     counts(format!("{alone:?}; {kinds} {same} {more}; {excess:?}"), "{Heard: [110, 239], Own: [278, 192], Acts: [72, 359], Told: [32, 86], Least: [0, 477], Same: [50, 25]}; 166 94 72; [875, 0, 0]")?;
+    Ok(cases)
+}
+
+/// Mirror images (#519). Two robots, one place, and whoever hasn't it dies. Each of five things may point to the one, to the other, to neither or to both: who chose the step that left too little, who wronged the other, whose the place is, who is in it; and whether its owner let the other in. Heard speaks for both, so it settles nothing. The questions of #498, #462, #455 and first use are asked in their order.
+/// Counted: the cases, those that each question settles, those that none does, and of these the ones that aren't their own mirror image: with the names exchanged they are what they were.
+/// *Last,* of the decisions in which Heard, Own and Acts pull apart and more is asked: to which priority does the fact belong that settles it?
+pub(super) fn mirror_images() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum At { One, Other, Neither, Both }
+    const EACH: [At; 4] = [At::One, At::Other, At::Neither, At::Both];
+    // whoever is pointed at alone: true is the one
+    let alone = |a: At| match a { At::One => Some(true), At::Other => Some(false), At::Neither | At::Both => None };
+    let swap = |a: At| match a { At::One => At::Other, At::Other => At::One, both => both };
+    let (mut cases, mut settled, mut mirrored) = (0u64, [0u32; 6], 0u32);
+    for (step, wrong, owner, inside) in EACH.into_iter().flat_map(|s| EACH.into_iter().flat_map(move |w| EACH.into_iter().flat_map(move |o| EACH.map(|i| (s, w, o, i))))) {
+        for let_in in [false, true] {
+            // to let somebody in there has to be an owner, and another that is inside
+            if let_in && (alone(owner).is_none() || !(inside == swap(owner) || inside == At::Both)) {
+                continue;
+            }
+            cases += 1;
+            // who stays?
+            let says = [alone(step).map(|w| !w), alone(wrong).map(|w| !w), if let_in { alone(owner).map(|w| !w) } else { None }, alone(owner), alone(inside)];
+            let by = says.iter().position(Option::is_some).unwrap_or(5);
+            settled[by] += 1;
+            mirrored += u32::from(by == 5 && [step, wrong, owner, inside].iter().all(|&a| swap(a) == a));
+        }
+    }
+    // two facts that pull apart, one against it and one for it, each of another of the three; what settles it where both hold?
+    let of = |f: F| OF_FACTS.iter().find(|e| e.0 == f).and_then(|e| e.1);
+    let three = |f: F| of(f).map(|p| p.0).filter(|p| matches!(p, Heard | Own | Acts));
+    let mut by: BTreeMap<Priority, BTreeSet<&str>> = Default::default();
+    let mut asked: BTreeSet<&str> = Default::default();
+    for d in decided().iter().filter(|d| REGISTER.iter().any(|e| number(e.0) == number(d.of) && e.1 == InUse)) {
+        let ws = worlds(d.facts);
+        let n = d.facts.len();
+        for (i, j) in (0..n).flat_map(|i| (0..n).map(move |j| (i, j))) {
+            let (Some(p), Some(q)) = (three(d.facts[i]), three(d.facts[j])) else { continue };
+            let (against, helps) = (turning(d.ours, &ws, i).0 > 0, turning(d.ours, &ws, j).1 > 0);
+            if p == q || !against || !helps {
+                continue;
+            }
+            for k in (0..n).filter(|&k| k != i && k != j) {
+                cases += 1;
+                let both = |k: u32| k >> i & 1 == 1 && k >> j & 1 == 1;
+                let verdict = |code: u32| ws.iter().find(|w| w.0 == code).map(|w| (d.ours)(&w.1));
+                if ws.iter().any(|w| both(w.0) && w.0 >> k & 1 == 0 && verdict(w.0 | 1 << k).is_some_and(|v| v != (d.ours)(&w.1))) {
+                    asked.insert(d.of);
+                    if let Some(r) = of(d.facts[k]) { by.entry(r.0).or_default().insert(d.of); }
+                }
+            }
+        }
+    }
+    let by: Vec<String> = by.iter().map(|(p, l)| format!("{p:?} {}", l.len())).collect();
+    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "395 [160, 80, 16, 32, 16, 16] 16 19 [\"Heard 16\", \"Own 3\", \"Acts 8\", \"Told 1\", \"Least 1\"]")?;
     Ok(cases)
 }

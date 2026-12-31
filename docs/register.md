@@ -16,14 +16,14 @@
 **They are no ranking.** Two of them set limits to all the others, and three have to be read together:
 
 - *Told and Least are limits.* Where others can tell what speaks for somebody, or something milder would do, another priority never wins against that. Two decisions ask one thing more there: whether giving less is enough (#410), and whether the victim agrees (#135).
-- *Heard, Own and Acts can't be put in one order.* Now the one wins and now the other (see [below](#apart)). What settles it is always the same question: **whose act left it so that not both can be had?** (#406, #462, #498). If neither's did, title decides (#455).
+- *Heard, Own and Acts can't be put in one order.* Now the one wins and now the other (see [below](#apart)). What settles it are two questions. *Would both lose as much?* If not, whoever would lose its life or its voice goes first (#341, #157). If so: **whose act left it so that not both can be had?** (#406, #462, #498). If neither's did, title decides (#455). That leaves nothing open but cases that are their own mirror image (#519).
 - *Same* is about the rule and not about a case, so no fact of a case can show it.
 
 **Want isn't among them,** nor how many are served, nor what pays. No decision turns on them.
 
 ## Which are in use
 
-257 decisions: 248 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 72 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+258 decisions: 249 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 73 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-221 shape the model, 2 are conventions, and 25 say how something is told.
+221 shape the model, 2 are conventions, and 26 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -371,3 +371,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #516 | That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3 | told: Same |
 | #517 | The small model can be told from nine suppositions under the six priorities, and the eleven sentences stay for now | told: Same |
 | #518 | The six priorities are headings, and a case is decided by the sentences under them | told: Same |
+| #519 | Of two that Heard speaks for, it is asked whose act left it so, and where a case is its own mirror image nobody may use force | told: Same |

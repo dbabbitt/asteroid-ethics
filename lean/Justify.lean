@@ -27154,3 +27154,13 @@ theorem goods_from_less {R C : Type} [DecidableEq R] {G : Type} (L : Law R C) (A
   · exact (b A (fun _ => True) _ x).2 ((f (fun _ => True) h x trivial ((b A _ h x).1 m) l q x).2 rfl)
 
 end AE.FromNine
+
+namespace AE.MirrorImages
+
+/-- **A case that is its own mirror image has no winner.** `ex` exchanges the two robots, and `swap` the parts they play. A rule that treats both alike says the same of both where nothing tells them apart. So where not both can stay, it can't say which. -/
+theorem mirror_is_silent {S R : Type} (swap : S → S) (ex : R → R) (stays : S → R → Prop) (alike : ∀ s r, stays s r ↔ stays (swap s) (ex r)) (s : S) (mirror : swap s = s) (r : R) :
+    stays s r ↔ stays s (ex r) := by
+  have k := alike s r
+  rwa [mirror] at k
+
+end AE.MirrorImages
