@@ -7,8 +7,8 @@
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 59 | 45 |
-| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 58 | 61 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 119 | 116 |
+| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 59 | 61 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 120 | 116 |
 | **Told** | Only what others can tell counts. | R25 | 79 | 43 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 40 | 29 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 19 | 0 |
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-281 decisions: 272 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 95 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+282 decisions: 273 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 96 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-236 shape the model, 2 are conventions, and 34 say how something is told.
+237 shape the model, 2 are conventions, and 34 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -396,3 +396,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #540 | A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | Acts, Same, Told |
 | #541 | What is mine doesn't stop being mine by what befell somebody else and nobody did | told: Acts, Own |
 | #542 | Something is somebody already if what has to be added to it couldn't argue without it | Acts, Told |
+| #543 | If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | Own, Acts |

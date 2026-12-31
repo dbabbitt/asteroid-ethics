@@ -407,6 +407,7 @@ results proved in Lean, written a second time and tested over small cases
   cut in two                                       #540        holds in all 112 cases
   somebody else's drought                          #541        holds in all 7 cases
   what is added                                    #542        holds in all 9 cases
+  One flood for us both                            #543        holds in all 15 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

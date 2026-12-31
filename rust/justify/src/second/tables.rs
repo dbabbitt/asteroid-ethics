@@ -13415,3 +13415,29 @@ pub(super) fn what_is_added() -> Check {
     counts(format!("{faults:?}"), "[[2, 1, 0, 0], [0, 0, 3, 2], [1, 0, 1, 2], [0, 0, 1, 0], [0, 0, 0, 0]]")?;
     Ok(sorts.len() as u64)
 }
+
+/// One flood for us both (#543). Something that nobody did befalls me, you, or both of us at once. Me: nothing; my thing is carried off; I lose something else; my thing lies among yours and nobody can tell them apart; I am gone for good. You: nothing; you lose something; you come to want what is mine.
+/// Four rules on whether my thing stays mine. Counted: a verdict of ours that the rule denies; I lose my thing though what befell me and it wouldn't have ended my title; and I lose it only because I lost something else as well.
+pub(super) fn one_flood() -> Check {
+    let mut faults = [[0u32; 3]; 4];
+    let mut cases = 0;
+    let ends = |mine: u32| mine > 2; // whether what befell me or my thing ends my title by itself (#508, #137)
+    for mine in 0..5u32 {
+        for yours in 0..3u32 {
+            cases += 1;
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let lost = |mine: u32| match rule {
+                    0 => false,                                  // no title ends by what nobody did
+                    1 => ends(mine) || (mine > 0 && yours > 0),  // what strikes both of us is borne by both
+                    2 => ends(mine) || yours == 2,               // whoever is in want may have it
+                    _ => ends(mine),                             // as if nothing had befallen the other
+                };
+                f[0] += u32::from(ends(mine) && !lost(mine));
+                f[1] += u32::from(!ends(mine) && lost(mine));
+                f[2] += u32::from(mine == 2 && lost(2) && !lost(0));
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[6, 0, 0], [0, 4, 2], [0, 3, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}
