@@ -1072,6 +1072,7 @@ theorem AE.Why.title_only : ∀ {R : Type} [inst : DecidableEq R] (L : List (AE.
 theorem AE.Within.one_rule : ∀ (may : AE.Within.Act → Prop), (∀ (a : AE.Within.Act) (b : Bool), AE.Within.uses a = some b → ¬may a) → (∀ (a : AE.Within.Act), AE.Within.uses a = none → may a) → ∀ (a : AE.Within.Act), may a ↔ a = AE.Within.Act.leave
 theorem AE.WithoutConsent.need_asks_none : ∃ (takes : Bool → Bool → Prop), (∀ (a b : Bool), takes a b → ¬takes b a) ∧ (∀ (w : Bool), ¬takes w w) ∧ takes true false ∧ ¬∃ (use : Bool → Prop), ∀ (mine yours : Bool), takes mine yours ↔ ¬use yours
 theorem AE.WithoutConsent.no_chance_counts : ∀ {W : Type} (chance : W → Prop) (begins : W → W → Prop), (∀ (mine yours : W), begins mine yours ↔ ¬chance yours) → (∀ (w : W), begins w w) → ∀ (w : W), ¬chance w
+theorem AE.WithoutConsent.own_test : ∀ {N R : Type} (binds refuses : N → R → Prop) (contradicts : N → Prop), (∀ (n : N) (r : R), refuses n r → binds n r → contradicts n) → ∀ (itself : N), ¬contradicts itself → ∀ (r : R), refuses itself r → ¬binds itself r
 theorem AE.WithoutConsent.title_by_consent : ∀ {W : Type} (use : W → Prop) (takes : W → W → Prop), (∀ (mine yours : W), takes mine yours ↔ ¬use yours) → (∀ (a b : W), takes a b → ¬takes b a) → ∀ (a b : W), ¬takes a b
 theorem AE.Word.both_cover : ∀ (m n l : Nat), (∃ (p : Nat), ∃ (q : Nat), p ≤ m ∧ q ≤ n ∧ p + q = l) ↔ l ≤ m + n
 theorem AE.Word.each_whole : ∀ {R : Type} (owe : (R → Prop) → R → Nat) (l : Nat), AE.Word.Alone owe l → ∀ (S : R → Prop) (x : R), (S x → owe S x = l) ∧ (¬S x → owe S x = 0)
