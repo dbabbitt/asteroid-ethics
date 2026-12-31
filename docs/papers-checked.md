@@ -114,6 +114,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #346 | #527 | the papers speak of two that were seen to strike |
 | #347 | #405 | not named there |
 | #348 | #524 | the papers say nothing of when a gift is reached |
+| #349 | #532 | the papers have the hand and the machine, and no such device |
 | #350 | #437 | not named there |
 | #351 | #460 | kept up |
 | #352 | #360, #371, #373 | not named there |

@@ -315,6 +315,7 @@ const REGISTER: &[Entry] = &[
     ("529", InUse, Shapes, &[Told, Heard], "A word counts for the occasion it was said for, and of a mind that comes and goes the last clear word counts, as late as one can wait"),
     ("530", InUse, Shapes, &[Acts, Told], "Of several of whom one is a danger, only those are held that let themselves be, or that can't be asked and would die otherwise, or the only one left"),
     ("531", InUse, Shapes, &[Own, Acts], "If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both"),
+    ("532", InUse, Shapes, &[Acts, Least], "A device may do to whoever comes only what a hand might do to each that may come"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

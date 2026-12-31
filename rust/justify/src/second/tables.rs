@@ -13134,3 +13134,38 @@ pub(super) fn copied() -> Check {
     counts(format!("{faults:?}"), "[[120, 60, 0, 0, 0], [0, 0, 0, 72, 0], [0, 60, 40, 0, 0], [0, 0, 0, 0, 48], [0, 0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Left to a machine (#532). Somebody leaves a device at its own door that can't tell who comes, and does the same to each. Who may come: a thief that would go if it were told, a thief that wouldn't, one that a wave brought, a guest, a child; any of these, 31 sets. Goods are behind the door, or a life. The device keeps out, by a lock or a voice; or it shuts in whoever has come; or strikes; or kills.
+/// By #349 a hand and a machine are judged alike. So each that may come is put to the one rule. Four rules: whatever one likes on one's own ground; whatever one likes behind a sign, against whoever can read it; no device at all; and what the hand might do to each that may come. Counted: somebody suffers what the hand might not do; and a device is forbidden though the hand might do the same to all that may come.
+pub(super) fn left_to_a_machine() -> Check {
+    let (mut cases, mut faults, mut may) = (0u64, [[0u32; 2]; 4], [[0u32; 2]; 4]);
+    for who in 1..32u32 {
+        for (l, stake) in [0u8, 3].into_iter().enumerate() {
+            for (k, force) in [Force::Hold, Force::Hold, Force::Harm, Force::Kill].into_iter().enumerate() {
+                cases += 1;
+                let hand = |v: u32| {
+                    let f = Facts {
+                        on: if v == 4 { On::Drone } else { On::Robot },
+                        guards: false, why: Why::AtOnesThing, is: Is::Surely,
+                        doing: match v { 0 | 1 => Doing::OwnWrong, 3 => Doing::NoWrong, _ => Doing::WithoutLeave },
+                        stake, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false,
+                        // to keep it out, or a word, would do for all but the second
+                        milder: v != 1 && k > 0,
+                        clear: true, force,
+                    };
+                    one_rule(&f)
+                };
+                let comes = || (0..5u32).filter(|v| who >> v & 1 == 1);
+                let all = comes().all(hand);
+                let rules = [true, comes().all(|v| v < 2 || hand(v)), false, all];
+                for (on, f) in rules.into_iter().zip(&mut faults) {
+                    f[0] += u32::from(on && comes().any(|v| !hand(v)));
+                    f[1] += u32::from(!on && all);
+                }
+                may[k][l] += u32::from(all);
+            }
+        }
+    }
+    counts(format!("{faults:?} {may:?}"), "[[182, 0], [14, 0], [0, 66], [0, 0]] [[31, 31], [1, 1], [0, 1], [0, 1]]")?;
+    Ok(cases)
+}
