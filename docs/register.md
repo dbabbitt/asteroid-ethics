@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-279 decisions: 270 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 93 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+280 decisions: 271 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 94 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-235 shape the model, 2 are conventions, and 33 say how something is told.
+235 shape the model, 2 are conventions, and 34 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -394,3 +394,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #538 | An owner that silently watches another build in good faith keeps its ground, and owes for what was spent since it saw | Acts, Told |
 | #539 | Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does | Heard, Told |
 | #540 | A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | Acts, Same, Told |
+| #541 | What is mine doesn't stop being mine by what befell somebody else and nobody did | told: Acts, Own |

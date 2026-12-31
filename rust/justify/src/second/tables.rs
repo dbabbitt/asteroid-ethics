@@ -13372,3 +13372,24 @@ pub(super) fn cut_in_two() -> Check {
     counts(format!("{faults:?}"), "[[0, 48, 56], [112, 24, 0], [0, 30, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Somebody else's drought (#541). Something happens that nobody did. A drought or an illness puts another in want of my thing; the wind pours our grain together; my beam is washed into its wall; nobody can tell any more which of two I am; I am gone for good; or I never will argue again.
+/// Three sentences on what then happens to whose a thing is. Counted: a verdict of ours that the sentence denies; and somebody loses what was its own though nothing befell it or its thing.
+pub(super) fn somebody_elses_drought() -> Check {
+    // whom it befell: 0 another, 1 the thing, 2 its owner; and whether whose the thing is changes by our rules
+    let happens = [(0u32, false), (0, false), (1, true), (1, true), (2, true), (2, true), (2, true)];
+    let mut faults = [[0u32; 2]; 3];
+    for (whom, changes) in happens {
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let may_change = match rule {
+                0 => false,      // whose a thing is never changes by what nobody did
+                1 => true,       // it may
+                _ => whom != 0,  // not by what befell somebody else
+            };
+            f[0] += u32::from(changes && !may_change);
+            f[1] += u32::from(whom == 0 && may_change);
+        }
+    }
+    counts(format!("{faults:?}"), "[[5, 0], [0, 2], [0, 0]]")?;
+    Ok(happens.len() as u64)
+}
