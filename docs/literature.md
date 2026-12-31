@@ -371,8 +371,7 @@ rows below are what it adds.
 ## Slenzok, "Non-Aggression, Freedom, and Argumentation Ethics: Avoiding Circularity" (2026)
 
 Chapter 8 of Ł. Dominiak, I. Wysocki, S. Wójtowicz and D. Megger (eds.), *Reinterpreting Libertarianism: New Directions in
-Libertarian Studies* (Routledge, 2026), 134–56, doi:10.4324/9781003585428-9. Read in full, notes included; the rest of the
-book wasn't read. A defender's development of AE, and his latest statement of it, so where it differs from the 2022 article it
+Libertarian Studies* (Routledge, 2026), 134–56, doi:10.4324/9781003585428-9. Read in full, notes included; of the rest of the book only chapter 1 was read (LV1–LV9). A defender's development of AE, and his latest statement of it, so where it differs from the 2022 article it
 stands for his view. It takes up a charge against libertarian ethics at large and uses AE to answer it. Rows are SL1–SL12.
 
 | | Claim | p. | Kind | Where it stands |
@@ -396,6 +395,26 @@ wanted: the uniqueness step (SL8). The model answers it twice: by its own premis
 (#61). On his route the conclusion holds, with the weight on freedom more than on peace. Peace alone is kept by a law that lets nobody
 use anything, and it says nothing about what follows a theft. The formal reading of "no physical conflict would occur" is the
 model's (two robots permitted to hold a held good next), and he may reject it.
+
+## Dominiak, "Principle of voluntariness and its surprising consequences for the libertarian theory of justice" (2026)
+
+Chapter 1 of Ł. Dominiak, I. Wysocki, S. Wójtowicz and D. Megger (eds.), *Reinterpreting Libertarianism: New Directions in
+Libertarian Studies* (Routledge, 2026), 8–20, doi:10.4324/9781003585428-2. Read in full, notes included. It gathers three years of
+papers under one principle: force, threat and innocent mistake each keep a title where it was, since the act wasn't voluntary. Rows are LV1–LV9.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| LV1 | Fraud isn't a condition that failed. That view doesn't tell fraud from a plain default, dates it wrongly, makes it an omission, and misses a deal whose condition was kept: "pay, or I show the photos", with no photos | 9–10 | A | **met, mostly**. By #367 a thing goes back if what it was handed over for didn't come, and there were no photos. A lie and a default both send it back, so for that we needn't tell them apart; the chapter needs to, since it asks who is to be punished, and we punish nobody |
+| LV2 | What counts is that the giver was mistaken, and not by its own fault | 10–12 | B | **differs**. We ask what the giver showed (#365, #433), and not what it thought. A mistake that nobody could tell moves nothing back from a later buyer (#383). Money sent to the wrong account goes back on either view, as nothing showed a gift |
+| LV3 | A forces B to clear land that nobody has. It is B's, though B didn't mean to own it | 12–13 | C | **agrees**, by two sentences and no result of its own: A gains nothing by its wrong (R21), and it was B that used the land. To *mean* to own isn't asked for here either; it matters that others can tell (#316) |
+| LV4 | People that used land for ages, and wrongly took it for the state's, may own it all the same | 13 | C | **compatible**: the model has no state in it, and asks who used what first |
+| LV5 | Forced to carve C's marble, B still has its labour in the statue. The lesser part goes with the more prominent one, and is paid for: a fifth way to come to own | 13–14 | C | **differs**. For us that is a convention (#508): whoever joined them gives way, whichever part is greater. Here A made B do it, so A owes B (#478). No fifth way is needed |
+| LV6 | Whoever knowingly improves another's thing has given its labour to the owner. So a thief keeps nothing of what it made of the loot | 14–15 | A | **agrees** (#508 (4), #115): the thing goes back with its fruits, and that is no punishment |
+| LV7 | What was built with taxes belongs to the taxpayers in common | 15 | C | **not taken up**. By our rules each would have a claim for what was taken from it; that this makes one common property is a step more |
+| LV8 | Whoever got something by another's mistake has no duty to hand it over, since to keep it is no act. But nearly anything it does with the thing is a wrong | 16 | A | **near**: whoever has it in good faith does no wrong until told (#74), and then the owner may have it back |
+| LV9 | Blackmail is no force, and it is fraud if the blackmailer lies about what it has or would do | 16–17 | A | **agrees**: only a threat to do what one may not do voids a handing over (#176), and a lie sends the thing back (#367) |
+
+*What we hoped for* was fewer sentences on deals. One principle does there what letting go (R5) and what others can tell (R25) do here together. The two part on LV2: a principle of what was *voluntary* asks what was in somebody's mind.
 
 ## "Hoppe's Argument, Checked by Machine" (2026)
 
@@ -1797,7 +1816,7 @@ Read on 31 December 2026 in a scan turned into text: the preface, the first page
 | IL13 | Against Apel: whoever talks with some hasn't accepted the rules for talking with everyone. It may refuse to talk with most | 86 | A | **agrees**. What brings everybody in is that the rule is said to be right for them |
 | IL14 | Against Apel: others are then respected only for what they may contribute. One might "beat him mercilessly until he agreed to carry on" (Phillips-Griffiths), and whoever has little to say counts for little | 87–89 | A | **not against P1**: it lets others object and has no use for what they bring, nobody is made to act (#525), and how likely an objection is doesn't count. Whoever surely never will argue is left out by us as well (criticism 9) |
 | IL15 | Against Gewirth: whoever acts values being free for that act, and not for the rest of its life | 118–121 | B | we don't start from what one values. That one may finish is a premise with us (P3), and this is a reason to say so |
-| IL16 | Against Gewirth: that I must value my freedom doesn't say that you must. "Good for me" says nothing yet of others | 121–125 | A | **agrees**. His own step from the one to the other rests on IL4 |
+| IL16 | Against Gewirth: that I must value my freedom doesn't say that you must. "Good for me" says nothing yet of others | 121–125 | A | **agrees**. Illies's own step from the one to the other rests on IL4 |
 
 ## Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017)
 
@@ -1966,7 +1985,6 @@ In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (
 | Text | Why here |
 |---|---|
 | Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017), the rest | Baiasu on Korsgaard, Schönrich on values, Ott on speaking and norms, Kellerwessel on C. I. Lewis; and the rest of the chapters read in part |
-| Dominiak, "Principle of voluntariness", in *Reinterpreting Libertarianism* (2026), chapter 1 | working on another's thing (#508, #538), fraud and blackmail, from one principle. It may leave us fewer sentences on deals |
 | Šimo, "Strict liability, fault principle, and libertarianism", the same, chapter 6 | against answering for what one couldn't help, as we do (#115, #461) |
 | Trzcionka, "Against libertarian slavery", the same, chapter 7 | that one can't sell oneself, argued from Steiner; beside #8 |
 | Wójtowicz, "Weakly absolute rights", the same, chapter 4 | whether rights may be outweighed; beside sentence 9 |
