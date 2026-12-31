@@ -426,6 +426,59 @@ fn prevents_conduct(f: &Facts, _: Clauses) -> Option<bool> {
     (f.on == On::Drone && ends).then_some(false)
 }
 
+// The same from nine suppositions (#517)
+
+/// What is left to suppose under the six priorities, docs/six.md: what the tables can be asked for. What docs/core.md has as sentence 4 is a clause of `Same`, 9 one of `Heard`; 11 is `Gains` and `Part`; and of 10 what is a part of a stronger force, or comes when it is over, is `Finish`.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum Nine { Heard, Finish, LetGo, Part, Gains, Told, Milder, Losses, Same }
+
+fn nine_on_thing(t: &Thing) -> Vec<(Nine, bool)> {
+    if let Some(yes) = heard_things(t, NOW) {
+        return vec![(Nine::Heard, yes)];
+    }
+    let says = [(Nine::Same, against_things(t, NOW)), (Nine::Finish, finish_things(t, NOW)), (Nine::Finish, least_things(t, NOW)), (Nine::Gains, wrong_things(t, NOW)), (Nine::LetGo, letting_go_things(t, NOW)), (Nine::Told, tell_things(t, NOW))];
+    says.into_iter().filter_map(|(n, s)| s.map(|yes| (n, yes))).collect()
+}
+
+/// `doubt`: whether `Gains` takes in that a doubt which a wrong made is no gain of its doer.
+fn nine_on_conduct(f: &Facts, doubt: bool) -> Vec<(Nine, bool)> {
+    let robot = f.on == On::Robot;
+    let more_than_needed = f.milder && (robot || f.why == Why::Danger);
+    let harm_on_a_doubt = robot && f.why == Why::Danger && f.is == Is::DoubtByWrong && own_wrong(f) && least(f) && f.force >= Force::Harm;
+    let over = robot && f.why != Why::ForItsSake && f.is == Is::SurelyNot;
+    let says = [
+        (Nine::Heard, heard_conduct(f, NOW)), (Nine::Same, against_conduct(f, NOW)), (Nine::Finish, finish_conduct(f, NOW)), (Nine::Finish, over.then_some(false)), (Nine::Gains, wrong_conduct(f, NOW)),
+        (Nine::Gains, if doubt { doubt_conduct(f, NOW) } else { None }), (Nine::Told, tell_conduct(f, NOW)), (Nine::Part, acts_conduct(f, NOW)), (Nine::Milder, (more_than_needed || harm_on_a_doubt).then_some(false)), (Nine::Losses, too_much(f, NOW).then_some(false)),
+    ];
+    says.into_iter().filter_map(|(n, s)| s.map(|yes| (n, yes))).collect()
+}
+
+/// The small model from nine suppositions in place of eleven sentences (#517): do they say of every case in the two tables what the tables say? And what if one is left out: in how many cases does nothing speak then? Last, in how many nothing would speak if a doubt that a wrong made weren't counted among what its doer gains.
+pub(super) fn from_nine() -> Check {
+    let mut cases = 0u64;
+    let mut alone: std::collections::BTreeMap<Nine, u32> = Default::default();
+    let mut no_doubt = 0u32;
+    let mut hear = |says: Vec<(Nine, bool)>, table: bool, case: &dyn std::fmt::Debug| -> Result<(), String> {
+        cases += 1;
+        if says.is_empty() || says.iter().any(|s| s.1 != table) {
+            return Err(format!("the nine say {says:?}, and the table {table}: {case:?}"));
+        }
+        if says.iter().all(|s| s.0 == says[0].0) {
+            *alone.entry(says[0].0).or_default() += 1;
+        }
+        Ok(())
+    };
+    for t in every_thing() {
+        hear(nine_on_thing(&t), may_have(&t), &t)?;
+    }
+    for f in conduct_without_drones() {
+        hear(nine_on_conduct(&f, true), one_rule(&f), &f)?;
+        no_doubt += u32::from(nine_on_conduct(&f, false).is_empty());
+    }
+    counts(format!("{alone:?} {no_doubt}"), "{Heard: 349, Finish: 486, LetGo: 64, Part: 209, Gains: 161, Told: 118, Milder: 197, Losses: 37, Same: 75} 8")?;
+    Ok(cases)
+}
+
 // what several of them use
 
 fn at(f: &Facts) -> bool {

@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-255 decisions: 246 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 70 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+256 decisions: 247 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 71 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-221 shape the model, 2 are conventions, and 23 say how something is told.
+221 shape the model, 2 are conventions, and 24 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -369,3 +369,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #514 | Several thieves that each made one lock necessary each owe it whole, once | Acts |
 | #515 | A decision shapes the model if its rival gives up one of six priorities, and is a convention otherwise | told: Same |
 | #516 | That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3 | told: Same |
+| #517 | The small model can be told from nine suppositions under the six priorities, and the eleven sentences stay for now | told: Same |

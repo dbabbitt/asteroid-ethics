@@ -27133,3 +27133,24 @@ theorem two_ways_apart : ∃ (stops : (Fin 3 → Prop) → Prop) (one two : Fin 
     rfl, by decide, by decide, by decide, .inl rfl, .inr rfl⟩
 
 end AE.SixPriorities
+
+namespace AE.FromNine
+open AE.Begun AE.LetFinish
+
+/-- **What core.md supposes of goods, from less.** Suppose that a thing is open at the outset, that a use may be finished, that letting go undoes it, and that a verdict turns only on what tells against the act, told without naming who is arguing. Then who argues makes no difference (sentence 4), a forbidden use changes nothing for anybody (5), nothing that others do ends a use (half of 6), and first use is the only rule. -/
+theorem goods_from_less {R C : Type} [DecidableEq R] {G : Type} (L : Law R C) (A : R → Prop) (start : ∀ y, L A [] y) (f : Finishes L)
+    (back : ∀ h l x, (∀ y, L A h y) → E.quit x ∉ l → ∀ y, L A (.quit x :: (l ++ .use x :: h)) y ↔ L A ((rest l).map .happens ++ h) y) (none_s : ∀ h x, (∀ y, L A h y) → ∀ y, L A (.quit x :: h) y)
+    (against : List (E R C) → R → G → Prop) (ok : (G → Prop) → Prop) (r37 : ∀ A h x, L A h x ↔ ok (against h x))
+    (alike : ∀ h x c g, against (.happens c :: h) x g ↔ against (.happens c :: .use x :: h) x g) :
+    Blind L ∧ (∀ h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y) ∧ (∀ h x, L A h x → ∀ l, E.quit x ∉ l → L A (l ++ .use x :: h) x) ∧
+      ∀ h y, L A h y ↔ AE.Why.own (acts h) = none ∨ AE.Why.own (acts h) = some y := by
+  have b := AE.SixPriorities.blind_from_grounds L against ok r37
+  have t := fun h y => AE.SixPriorities.title_from_two L A start f back none_s against ok r37 alike h y
+  refine ⟨b, fun h x wrong y => ?_, fun h x m l q => ?_, t⟩
+  · rw [t, t]
+    cases o : AE.Why.own (acts h) with
+    | none => exact absurd ((t h x).2 (.inl o)) wrong
+    | some z => simp [acts, AE.Why.own, o]
+  · exact (b A (fun _ => True) _ x).2 ((f (fun _ => True) h x trivial ((b A _ h x).1 m) l q x).2 rfl)
+
+end AE.FromNine

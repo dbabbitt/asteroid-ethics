@@ -1,6 +1,6 @@
 # What a Rule Must Leave: a small model of argumentation ethics
 
-*Draft of 28 December 2026, for the author to review. A part of the project that stands by itself: thirteen premises out of the forty-odd in [premises.md](premises.md), what follows from them, and what they cost. Why these is in [simplify.md](simplify.md). The papers ([paper-short.md](paper-short.md), [paper.md](paper.md)) have the literature, the rivals and the second road. A test checks that every result cited in sections 3 to 5 uses none but these premises and what follows from them. The sentences of section 2 were asked of every case in two tables (#402); as first worded they clashed, and they stand here as mended.*
+*Draft of 28 December 2026, for the author to review. A part of the project that stands by itself: thirteen premises out of the forty-odd in [premises.md](premises.md), what follows from them, and what they cost. Why these is in [simplify.md](simplify.md). *A draft that supposes the same in nine sentences, under six priorities, is [six.md](six.md) (#517).* The papers ([paper-short.md](paper-short.md), [paper.md](paper.md)) have the literature, the rivals and the second road. A test checks that every result cited in sections 3 to 5 uses none but these premises and what follows from them. The sentences of section 2 were asked of every case in two tables (#402); as first worded they clashed, and they stand here as mended.*
 
 ## 1. The question
 
