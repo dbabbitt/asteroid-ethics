@@ -1,6 +1,6 @@
 # The Small Model from Six Priorities: a draft
 
-*Draft of 31 December 2026, by Claude, for the author to compare with [core.md](core.md). Nothing is replaced by it. The rules are the same; only what is supposed is told in another order, and in fewer sentences (#516, #517).*
+*Draft of 31 December 2026, by Claude. **The author decided the same day to keep the eleven sentences of [core.md](core.md).** This page stays as a second way to tell them. Nothing is replaced by it. The rules are the same; only what is supposed is told in another order, and in fewer sentences (#516, #517).*
 
 **What it is for.** [core.md](core.md) supposes eleven sentences, and three of them say in part what others say. Here the same model stands on nine, under the six headings that all our decisions serve ([register.md](register.md)). Facts, terms and costs are as there.
 
@@ -82,4 +82,4 @@
 - The papers have P1 to P5. The nine fall under them too, but not one to one.
 - *The six headings came from our own decisions.* That they fit is no ground for them (#515).
 
-**Which one should stand?** Our advice: keep core.md as the text that is cited, and take this one in its place only once somebody who doesn't know the project has read both and finds this one clearer.
+**Which one stands?** The eleven of core.md (the author, 31 December 2026). They are the text to cite. What could reopen it: somebody who doesn't know the project reads both, and finds this one clearer.
