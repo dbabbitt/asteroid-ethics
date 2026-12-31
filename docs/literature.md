@@ -1872,6 +1872,30 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (1984) and M. Taylor (1987), all but the pages named; Ostrom (1990), all but the pages named; Epstein (1973), all but the pages named; Miller (2013) and Cuneo (2007), all but the pages named in [inquiry's list](../inquiry/literature.md); de Jasay (1989) and Parfit (1984), all but the pages named; Steiner (1994), chapters 2 to 6 but for the pages named; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000), the rest: Grunebaum from p. 62, Van Parijs from p. 133 and the parts of Kirzner not named; Buchanan (1991), the rest, and Macedo and Buchanan (eds.), *Secession and Self-Determination* (2003; mostly on law and constitutions), all but Moore's chapter; Mackie, all but the pages named; Nozick, the rest of Part I (chapters 1 to 6 but for the pages named above; none of it bears on an open question); Schelling, Olson and Joyce, all but the pages named; Hoppe (1989): chapters 2 and 7 are read whole, chapter 6 but for pp. 128–131 and from 140 on, and of chapters 3–5 and 8–10 only the places that bear on norms (pp. 33–38, 61–62, 83–89, 94–95, 173–178, 180–181, 189–191, 203–206, 212–214, 231–234, 238–239), the rest being economics; Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
+**In the notes folder and not read, by what they may be good for (31 December 2026).** Only openings and lists of contents were looked at.
+
+| Text | Why here |
+|---|---|
+| Parfit, *Reasons and Persons* (1984), part three, chapters 10 to 13 | copying, destroying and going over; the strongest case that it doesn't matter whether one is *the same*. A rival to #531 and #535 |
+| Dominiak, "Principle of voluntariness", in *Reinterpreting Libertarianism* (2026), chapter 1 | working on another's thing (#508, #538), fraud and blackmail, from one principle. It may leave us fewer sentences on deals |
+| Šimo, "Strict liability, fault principle, and libertarianism", the same, chapter 6 | against answering for what one couldn't help, as we do (#115, #461) |
+| Trzcionka, "Against libertarian slavery", the same, chapter 7 | that one can't sell oneself, argued from Steiner; beside #8 |
+| Wójtowicz, "Weakly absolute rights", the same, chapter 4 | whether rights may be outweighed; beside sentence 9 |
+| Molyneux, *Universally Preferable Behaviour* (2007) | a neighbour of argumentation ethics: what somebody grants by debating. No page of ours mentions it |
+| Hoppe, "The Private Production of Defense" (1998); Hülsmann, "Secession and the Production of Defense", in *The Myth of National Defense* (2003) | who defends, and alliances (#261). Mostly economics |
+
+**Not in hand, for the gap in [a-priori.md](a-priori.md) (31 December 2026).** Known from abstracts, reviews and lists of contents only.
+
+| Text | Which gap |
+|---|---|
+| Illies, *The Grounds of Ethical Judgement: New Transcendental Arguments in Moral Philosophy* (Oxford, 2003) | from judging, instead of arguing or acting, to a respect for freedom. It would reach whoever only guesses and claims nothing (#485) |
+| Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (De Gruyter, 2017) | the state of the question in one book, on Apel's and Gewirth's roads among others |
+| Kuhlmann, *Reflexive Letztbegründung* (1985) | the fullest case that such a ground can be final |
+| Wright, "Warrant for Nothing" (2004) | that one may rest on what every inquiry takes for granted, without a proof. It may say what standing P1 has |
+| Ripstein, *Force and Freedom* (2009) | why another's want gives no claim on what is mine: the second sentence of #534 |
+| Van der Vossen (2015) and Spafford (2020), listed above | whether taking a thing makes new duties, or sets off one that was there |
+| Feinberg, "Voluntary Euthanasia and the Inalienable Right to Life" (1978), on the cabin in the storm; *Ploof v. Putnam* (1908) and *Vincent v. Lake Erie* (1910) | the hardest case of #528: a boat may not be cast off, and what it breaks is paid for. Compare #341 and #533 |
+
 ## Adding a source
 
 1. Read the text; quote nothing you haven't read.
