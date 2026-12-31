@@ -74,8 +74,10 @@ Each premise of the ledger (R1 to R39, with the primed ones) has one place, and 
 | the counts that they print, as "336 cases", are in the program's output | looked up on 31 December 2026 |
 | who counts as somebody that argues | read: "whoever others can't rule out will argue is covered, asleep, ill or still growing" is what `faculties.rs` says (#501) |
 | every sentence of the short paper from section 2 to section 9 | read on that day, beside the results |
-| every sentence of the long paper | *not read again;* only what the rows above cover, and the passages on who goes without |
+| every sentence of the long paper | read on the same day, beside the results that amended or added to it |
 
 **One mismatch was found, in the short paper, and is mended.** It said that of two of whom one has to go, it is the one that did the wrong. Since #498 the last step goes before the wrong. The register of amendments had these down as "not named there". *That was so of the number, and not of the matter.* So whoever adds a row there has to look for what a result says, and not only for its number. The long paper has the sentence now as well.
+
+**Three more were found when the long paper was read as a whole.** Appendix A still said that a wrongdoer keeps the place it lives in, though section 6 had it right since #456. Section 6 left it to a reading whether a robot that was threatened into a wrong answers for it, which #478 had settled. And section 1.1 let a critic that answers only what reaches it claim more than #485 allows. *All three were cases that one place had right and another hadn't.* The register asks whether a paper was looked at, and not whether every place in it was.
 
 **Proved in Lean, and not run a second time.** Of the 195 that the short paper names, for 15 the ledger names no run beside the proof. For the long one it is 74 of 468. That is no gap in the proofs. But a run has found what a proof can't show, that the premises can be met (#490). Those of the short paper are: `actual_fails_every`, `answers_belong`, `bridge_needed`, `bridge_of_publicity`, `certain`, `hurry_only`, `never_closed`, `never_good`, `no_price`, `place_kept`, `refuted`, `rivals_every_length`, `ruined`, `secure_iff_exclusive`, `unseen_title`.
