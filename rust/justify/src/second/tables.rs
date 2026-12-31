@@ -13441,3 +13441,37 @@ pub(super) fn one_flood() -> Check {
     counts(format!("{faults:?}"), "[[6, 0, 0], [0, 4, 2], [0, 3, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Half of the thinking (#544). Two things argue together, and one asks of the first whether it is somebody already. #542 asked only whether what is added could argue without it. Asked from the other side, that makes the store, the link and the spare part somebody as well.
+/// Three abilities can't be handed on (#501): to understand, to hold two things together, to settle. Six rules. Counted: one that lacks only a help is a thing; a mere thing is somebody; and somebody is guarded for what another settles.
+pub(super) fn half_of_the_thinking() -> Check {
+    // (it has a body of its own; what is added argues alone; how many of the three it brings; it does most of the work; which fault it would be to get it wrong)
+    let sorts = [
+        (true, false, 0u32, false, 0usize), // a broken robot, and a blank part
+        (true, false, 0, false, 0),         // one that learns, and a lesson
+        (true, false, 0, false, 0),         // an animal, and a link that speaks for it
+        (true, false, 0, true, 0),          // an animal, and a link that remembers and reckons for it as well
+        (true, false, 1, false, 2),         // an animal, and a link that settles for it
+        (true, true, 3, true, 2),           // an animal, and an interpreter that argues by itself
+        (true, true, 3, true, 1),           // an empty machine, and a stored mind
+        (false, false, 0, false, 1),        // the stored mind, and an empty machine
+        (false, false, 3, true, 1),         // the link, and an animal
+        (false, false, 2, true, 1),         // the blank part, and the broken robot
+    ];
+    let mut faults = [[0u32; 3]; 6];
+    for (body, alone, brings, most, fault) in sorts {
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let somebody = match rule {
+                0 => !alone,                  // what is added couldn't argue without it (#542)
+                1 => body && !alone,          // the same, of what has a body of its own (#536)
+                2 => body && !most,           // it does the greater part of the work itself
+                3 => body && brings == 0 && !most, // what is added does no thinking of any kind
+                4 => brings == 0,             // what is added brings none of the three
+                _ => body && brings == 0,     // both
+            };
+            f[fault] += u32::from(somebody != (body && brings == 0));
+        }
+    }
+    counts(format!("{faults:?}"), "[[0, 3, 1], [0, 0, 1], [1, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, 0]]")?;
+    Ok(sorts.len() as u64)
+}

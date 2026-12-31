@@ -327,6 +327,7 @@ const REGISTER: &[Entry] = &[
     ("541", InUse, Telling, &[Acts, Own], "What is mine doesn't stop being mine by what befell somebody else and nobody did"),
     ("542", InUse, Shapes, &[Acts, Told], "Something is somebody already if what has to be added to it couldn't argue without it"),
     ("543", InUse, Shapes, &[Own, Acts], "If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone"),
+    ("544", InUse, Shapes, &[Acts, Told], "Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
