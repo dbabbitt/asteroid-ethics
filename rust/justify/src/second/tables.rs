@@ -12568,3 +12568,22 @@ pub(super) fn over_the_fence() -> Check {
     counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 6, 4, 6], [0, 0, 2, 3], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Light from the side (#513). A house would stand between somebody's garden and the sun. Who was first there, the garden, the house, or neither yet; whether what grows still has enough light, or has as much by what the builder puts up, or is stopped; and whether others could tell that the light was used. May the house be kept from being built? Four rules. Counted: a use that was first, and that others could tell of, is stopped; a house is barred that stops nothing; one is barred that was there first, or before anybody used the light; and one is barred for a use that nobody could tell of.
+pub(super) fn light_from_the_side() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 4];
+    for (first, left, told) in (0..18u32).map(|i| (i % 3, i / 3 % 3, i / 9 == 1)) {
+        cases += 1;
+        let (garden_first, stops) = (first == 0, left == 2);
+        let rules = [false, true, garden_first && stops, garden_first && stops && told];
+        for (barred, n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(!barred && garden_first && stops && told);
+            n[1] += u32::from(barred && !stops);
+            n[2] += u32::from(barred && !garden_first);
+            n[3] += u32::from(barred && garden_first && !told);
+        }
+    }
+    counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 12, 12, 3], [0, 0, 0, 1], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
