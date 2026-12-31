@@ -145,7 +145,7 @@ Every theorem named here is proved in `lean/Justify.lean`, for any number of rob
 
 ## 9. Four questions, and how they were answered
 
-*Answered by Claude on 28 December 2026 (#406), for the author to review. The reading behind the fourth is confirmed by the author.*
+*Answered by Claude on 28 December 2026 (#406), and reviewed by the author since. The reading behind the fourth is confirmed by the author.*
 
 1. **Is the third premise to be stated whole, or only for what can surely be spared?** *Whole.* The narrow form isn't less. It has to say in addition how want is told (#391) and what can surely be spared. Section 2 says where the premise is really needed, and section 7 what stands without it.
 2. **Is cost 3 to stay, though the premise it rests on (R30) isn't among these?** *Yes, and it has the same ground as first use.* Both need that nothing tells against an act but a loss to somebody who can object. The draft used that for goods and didn't say so. Now section 2 does.

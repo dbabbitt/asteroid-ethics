@@ -36,7 +36,7 @@ and that nobody answer for what it had no part in (R31), and they answer most of
 | §6 | whether dropping a thing one worked on lets it go (C7) | it does; not using it doesn't (#340, #384) |
 | §3, §6 | whether need gives title | on this account of claims, no. The test allows an account by which a claim yields to need as well (#142), so what excludes it is a premise ([criticisms.md](criticisms.md), 7) |
 
-Many of these were adopted by Claude and are to be reviewed ([decisions.md](decisions.md)). [#384](results/301-350.md#384) has all fifteen conventions.
+Many of these were adopted by Claude, and reviewed by the author since ([decisions.md](decisions.md)). [#384](results/301-350.md#384) has all fifteen conventions.
 
 **Contents.** The model is in eleven parts, one file each. References elsewhere to "justification.md §N" are
 to part N.

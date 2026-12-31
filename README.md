@@ -194,7 +194,7 @@ Then you didn't show that you're right. You showed that you have a gun. No proof
 
 <details><summary><b>Did an AI write this?</b></summary><br>
 
-Mostly, yes. A human steers, asks the hard questions and pushes back. Over a hundred of the AI's smaller choices still wait for that human's review.
+Mostly, yes. A human steers, asks the hard questions and pushes back. That human has reviewed the AI's choices too. Nobody outside has.
 
 So don't trust the AI. [Rerun the checks](#run-it). [This page](docs/ai-part.md) says who did what.
 </details>

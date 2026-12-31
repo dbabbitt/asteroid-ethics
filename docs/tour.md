@@ -248,7 +248,7 @@ written by a developer and an AI. Some of the threads:
 
 Honesty is the point, so here are the limits:
 
-- **That anybody outside has checked it.** No philosopher and no Lean expert from outside has reviewed it yet. Many of its smaller choices were adopted by an AI and wait for the author's review ([`decisions.md`](decisions.md)).
+- **That anybody outside has checked it.** No philosopher and no Lean expert from outside has reviewed it yet. Many of its smaller choices were adopted by an AI, and only the author has reviewed them ([`decisions.md`](decisions.md)).
 - **That robot "dialogues" are really arguments.** The model shows only that its results don't depend on
   the details critics usually target.
 - **Why anyone should argue at all.** If you'd rather not, the argument has nothing to say to you. It has
@@ -401,7 +401,7 @@ tool is `ae`.
 | [`six-tried.md`](six-tried.md) | sixty cases answered by the six priorities before the program was asked, and what came out |
 | [`priorities.md`](priorities.md) | ten questions for a new case, in the order in which to ask them |
 | [`faculties.md`](faculties.md) | what it takes to argue, and what of it can be handed on |
-| [`decisions.md`](decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
+| [`decisions.md`](decisions.md) | choices made by Claude and reviewed by the author, with their rivals, and how to reverse one |
 | [`decisions-as-code.md`](decisions-as-code.md) | every decision and its rivals run on the same facts, and the patterns across them |
 | [`justification.md`](justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`justification/`](justification/) |
 | [`kernel.md`](kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |

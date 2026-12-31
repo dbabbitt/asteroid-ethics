@@ -7,7 +7,7 @@
 - **Bodies:** whoever claims a rule to be right for all has granted that each body is its robot's. The case is strong.
 - **Goods:** first use gives title on premises that can be refused, and each refusal has a named price ([core.md](core.md), section 7).
 - **Checks:** every result in the small model has a proof or an exhaustive check, and the whole can be rerun with one command.
-- **What is missing:** *nobody outside has reviewed it.* Over a hundred choices were adopted by an AI and wait for the author ([decisions.md](decisions.md)). No proof makes up for either.
+- **What is missing:** *nobody outside has reviewed it.* Over a hundred choices were adopted by an AI, and only the author has reviewed them ([decisions.md](decisions.md)). No proof makes up for that.
 
 So the next step isn't more results. It is to make a small part firm, and to have it attacked by people who want it to fail.
 
@@ -15,7 +15,7 @@ So the next step isn't more results. It is to make a small part firm, and to hav
 
 | Step | Done when |
 |---|---|
-| The author goes through the choices that others rest on, first those marked in [decisions.md](decisions.md) as bearing the most | each is confirmed, changed or thrown out |
+| *Done on 31 December 2026, as a whole:* the author goes through the choices that others rest on, first those marked in [decisions.md](decisions.md) as bearing the most | each is confirmed, changed or thrown out |
 | The small model is frozen: thirteen premises, twenty-odd results, one page of costs | a tagged version that reviewers can cite, with a DOI from an archive |
 | *Done on 30 December 2026:* the small model has a Lean file of its own, [`lean/Small.lean`](../lean/Small.lean), some 460 lines. **Next: go through the big file for theorems whose premises can't be met together,** as two were found (#490) | a Lean reader can go through it in an afternoon |
 | The part that an AI had in it is written down plainly | a reviewer finds it in the paper and not by surprise. Most venues ask, and some restrict it |
