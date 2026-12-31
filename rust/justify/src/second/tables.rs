@@ -12452,3 +12452,52 @@ pub(super) fn poured_together() -> Check {
     counts(format!("{heap:?} {joined:?}"), "[[87, 47, 12], [60, 56, 10], [0, 62, 0], [0, 0, 0]] [[2, 2, 6], [4, 0, 6], [4, 0, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Stolen twice (#509). First, what is seen. On an occasion one could take a thing or not, wanted it or not, was watched or not, and it looked like its own or not. Six robots: one that can't hold back; one that won't; one that steals when nobody looks; one that takes what looks like its own; one that holds back; and one that never does anything. Over every two occasions: how often are two thefts seen of the first; how often does that fit no other; how often does it rule out the one that waits till nobody looks. And how often does no theft in two show that it is none of the four that take.
+/// Then what follows from a second theft. Why it took, whether somebody will be its guardian, what it has, and what the least costs that keeps it off. Four rules. Counted: one that argues is made a ward; its victim bears something though the thief has goods left; the thief gives up more than the loss and that cost; and what failed is relied on again.
+pub(super) fn stolen_twice() -> Check {
+    type Takes = fn(bool, bool, bool, bool) -> bool;
+    let robots: [Takes; 6] = [
+        |could, wanted, _, _| could && wanted,
+        |could, wanted, _, _| could && wanted,
+        |could, wanted, watched, _| could && wanted && !watched,
+        |could, wanted, _, looks_own| could && wanted && looks_own,
+        |_, _, _, _| false,
+        |_, _, _, _| false,
+    ];
+    let mut cases = 0u64;
+    let mut seen = [0u32; 4];
+    for two in 0..256u32 {
+        cases += 1;
+        let does = |r: usize| [two & 15, two >> 4].map(|o| (robots[r])(o & 1 == 1, o & 2 > 0, o & 4 > 0, o & 8 > 0));
+        let fits = |what: [bool; 2]| (0..6).filter(|&r| does(r) == what).collect::<Vec<_>>();
+        if does(0) == [true; 2] {
+            let fit = fits([true; 2]);
+            seen[0] += 1;
+            seen[1] += u32::from(fit == [0]);
+            seen[2] += u32::from(!fit.contains(&2));
+        }
+        seen[3] += u32::from(fits([false; 2]) == [4, 5]);
+    }
+    let mut found = [[0u32; 4]; 4];
+    for (guardian, has, costs) in (0..2u32).flat_map(|g| (0..4u32).flat_map(move |h| (0..3u32).map(move |c| (g == 1, h, c)))) {
+        cases += 1;
+        let loss = 1;
+        let owed = loss + costs;
+        // who is a ward; what the thief gives up; what somebody else pays for it; is something else asked of it now than its word
+        let rules = [
+            (true, 0, if guardian { owed } else { 0 }, true),
+            (false, has, 0, true),
+            (false, has.min(loss), 0, false),
+            (false, has.min(owed), 0, true),
+        ];
+        for ((ward, gives, other, new_terms), n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(ward);
+            n[1] += u32::from(gives + other < owed && gives < has);
+            n[2] += u32::from(gives > owed);
+            n[3] += u32::from(!new_terms);
+        }
+    }
+    counts(format!("{seen:?} {found:?}"), "[16, 0, 12, 33] [[24, 9, 0, 0], [0, 0, 6, 0], [0, 8, 0, 24], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

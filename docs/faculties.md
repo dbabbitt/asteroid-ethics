@@ -34,6 +34,13 @@ These belong to it by reading, and not by a test:
 - to foresee roughly what an act does to others, for otherwise one keeps to a rule only by luck;
 - to have been able to say something else, for a yes that couldn't have been a no shows nothing (#309).
 
+## Holding back
+
+*The author's proposal* (31 December 2026): agency shows in self-restraint, and property is what comes of it where several hold back (#509).
+
+- **What holds.** A norm asks nobody for what it can't do (R20). So it binds those that can hold back, and whoever argues does so already: it lets the other finish. That somebody could have taken a thing, wanted it, and wasn't watched, and left it, shows that it can.
+- **What doesn't.** That it took the thing doesn't show that it can't. One that won't hold back does the same as one that can't, on every occasion. *And whose the thing is can't come from restraint:* to hold back from what is another's one has to know what is.
+
 ## Which parts of a body
 
 *This is about how things are, and no proof covers it.* In a human nothing can stand in, as far as is known today, for the living parts of the brain that do the five above. Heart, lungs and kidneys can be stood in for. One way in and one way out are enough, and people have talked by blinking. For a robot it is the running mind and its state, something to run on, one way in and one way out.

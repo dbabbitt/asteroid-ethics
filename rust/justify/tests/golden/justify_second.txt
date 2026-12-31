@@ -370,6 +370,7 @@ results proved in Lean, written a second time and tested over small cases
   P5 asked of the table of things                  #506        holds in all 16 cases
   what only it can stop                            #507        holds in all 32 cases
   poured together                                  #508        holds in all 153 cases
+  stolen twice                                     #509        holds in all 280 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

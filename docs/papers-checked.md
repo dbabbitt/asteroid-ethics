@@ -68,6 +68,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #249 | #416 | kept up |
 | #250 | #342 | kept up |
 | #256 | #308 | kept up |
+| #259 | #509 | the papers say nothing of who pays for keeping a thief off |
 | #263 | #267 | kept up |
 | #264 | #268 | not named there |
 | #269 | #273 | kept up |
