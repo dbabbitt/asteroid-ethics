@@ -12376,3 +12376,34 @@ pub(super) fn sold_loaf() -> Check {
     counts(format!("{found:?} {by_word}"), "[[1, 1], [512, 1]] 511")?;
     Ok(cases)
 }
+
+/// What only it can stop (#507). A device will kill somebody. One set it off, or a stranger did, or nobody. Whoever stands here knows how to stop it, or doesn't, and others can tell which, or can't. What it knows is in its hand, or in its head where it can be read, or comes out only if it says it. To take it costs the one nothing for good, or its voice.
+/// Counted under five rules: hurt though it can't end that by anything it does; made to serve by force; touched though it had no part; loses its voice on a doubt; and nothing is done though the code lay there to be taken from whoever set the device off, surely, or perhaps and at no lasting cost.
+pub(super) fn only_it_can_stop() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum To { Leave, Take, Hurt }
+    let mut cases = 0u64;
+    let mut found = [[0u32; 5]; 5];
+    for (set_it, knows, told, says_only, costs) in (0..32u32).map(|i| (i & 1 == 1, i & 2 > 0, i & 4 > 0, i & 8 > 0, i & 16 > 0)) {
+        cases += 1;
+        let surely = told && knows;
+        let may_know = !told || knows;
+        let there = !says_only;
+        let rules = [
+            To::Leave,
+            if may_know { To::Hurt } else { To::Leave },
+            if set_it && surely { To::Hurt } else { To::Leave },
+            if set_it && may_know && there { To::Take } else { To::Leave },
+            if set_it && there && (surely || (may_know && !costs)) { To::Take } else { To::Leave },
+        ];
+        for (to, n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(to == To::Hurt && !knows);
+            n[1] += u32::from(to == To::Hurt && knows);
+            n[2] += u32::from(to != To::Leave && !set_it);
+            n[3] += u32::from(to == To::Take && costs && !surely);
+            n[4] += u32::from(to == To::Leave && set_it && there && (surely || (may_know && !costs)));
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 0, 0, 0, 4], [8, 16, 12, 0, 0], [0, 4, 0, 0, 2], [0, 0, 0, 2, 0], [0, 0, 0, 0, 0]]")?;
+    Ok(cases)
+}

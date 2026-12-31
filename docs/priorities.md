@@ -8,18 +8,18 @@
 
 | | Question | answers first in | otherwise than decided | If so | From |
 |---|---|---|---|---|---|
-| 1 | Would it be made to act? | 8 | 0 | nobody is made to serve | #355, #361 |
+| 1 | Would it be made to act? | 16 | 0 | nobody is made to serve | #355, #361 |
 | 2 | Does it surely cost it nothing, or can it have the thing back when it wants it? | 13 | 0 | then it is open to the other | #113, #436 |
-| 3 | Would it lose its life or its voice, and the other wouldn't? | 65 | 0 | then it stays | #341 |
+| 3 | Would it lose its life or its voice, and the other wouldn't? | 69 | 0 | then it stays | #341 |
 | 4 | Did it let go of it, or agree? | 63 | 0 | then it is bound by that | R5, #195 |
 | 5 | Did the other bring it on itself: agree, know, or choose the last step? | 85 | 1 | then the other bears it | #498, #431, #440 |
 | 6 | Does something milder do, or is it shown to be over? | 82 | 2 | then no more than that, or nothing | R28, #160, #339 |
 | 7 | Is there somebody who answers for it first? | 42 | 3 | then that one is asked | #370, #500; *and can that one?* #502 |
 | 8 | Did it have every part in it that is asked about? | 114 | 4 | then it goes against it | #155, R31 |
-| 9 | Did it have none? | 64 | 0 | then it doesn't | R31 |
-| 10 | Is that on which it turns in doubt, by nobody's wrong? | 32 | 1 | then it is left alone | #156, R25 |
+| 9 | Did it have none? | 65 | 0 | then it doesn't | R31 |
+| 10 | Is that on which it turns in doubt, by nobody's wrong? | 34 | 1 | then it is left alone | #156, R25 |
 
-They speak in 568 of 1186 scenarios. In the others the case turns on something finer, and the decisions are 383 for it and 235 against it.
+They speak in 583 of 1210 scenarios. In the others the case turns on something finer, and the decisions are 389 for it and 238 against it.
 
 ## Does the order matter?
 
@@ -63,6 +63,14 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #481 | 8 | 1 | the wrong is over, so what it did is no part in what is asked |
 
 *None of the eight decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in one the word stands for something else (#467). #135 has two grounds for one hold. **The other two showed a gap in question 7:** the one that answers first may have nothing to give. The search over three facts came to the same (#502). So ask it as: *is there somebody who answers for it first, and can?*
+
+## Cases put to them since
+
+*They were made for this:* so here are the cases, none of which any result had, and what the questions said before anything was decided.
+
+- **A device that only its maker can stop** (#507). Is it hurt until it tells? The first question says no in every scenario. Is the code taken from it? They answer in seven scenarios of sixteen, all of them no, and are silent on the one that matters, where it did the wrong and the other would die. There the premises say yes.
+
+*What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 
 ## Five questions about the decision itself
 
