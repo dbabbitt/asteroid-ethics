@@ -182,6 +182,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #407 | #408 | *corrected:* who goes without, in P1 |
 | #407 | #411 | *corrected:* what counts as its doing |
 | #407 | #455 | kept up |
+| #407 | #545 | the papers say only that what was lent goes back |
 | #409 | #455 | mended in both papers |
 | #410 | #411 | *corrected:* what counts as its doing |
 | #411 | #412 | kept up |
@@ -266,6 +267,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #495 | #496 | both papers say it of each use since |
 | #497 | #520 | the papers say that P3 is a premise for what can be spared |
 | #498 | #523 | the papers have the rule already |
+| #498 | #545 | the papers say who chose it, and a silence is a choice by #458 |
 | #500 | #502 | not named there |
 | #501 | #529 | the papers say nothing of seals |
 | #504 | #524 | the papers name no such questions |

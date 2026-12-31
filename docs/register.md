@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 59 | 45 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 59 | 61 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 121 | 116 |
-| **Told** | Only what others can tell counts. | R25 | 80 | 43 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 122 | 116 |
+| **Told** | Only what others can tell counts. | R25 | 81 | 43 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 40 | 29 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 19 | 0 |
 
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-283 decisions: 274 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 97 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+284 decisions: 275 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 98 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-238 shape the model, 2 are conventions, and 34 say how something is told.
+239 shape the model, 2 are conventions, and 34 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -398,3 +398,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #542 | Something is somebody already if what has to be added to it couldn't argue without it | Acts, Told |
 | #543 | If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | Own, Acts |
 | #544 | Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | Acts, Told |
+| #545 | Whoever could tell that it wouldn't be able to go on the day, and let the owner count on it, goes where one of the two has to; told in time, the owner may not end its other place | Acts, Told |

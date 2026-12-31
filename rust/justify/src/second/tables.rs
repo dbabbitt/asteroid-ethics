@@ -13475,3 +13475,41 @@ pub(super) fn half_of_the_thinking() -> Check {
     counts(format!("{faults:?}"), "[[0, 3, 1], [0, 0, 1], [1, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, 0]]")?;
     Ok(sorts.len() as u64)
 }
+
+/// Until Friday (#545). A home is lent until a day that is set. Its borrower's own place goes, by a storm or by choice; the owner's other home goes, by a storm or sold; one of them first; and if the borrower's went first, it told the owner, kept silent, or couldn't tell it in time. On the day one place is left, and whoever goes dies.
+/// Four rules on who goes. Counted: somebody goes though the other chose the last step and could tell; somebody goes though the other kept back the word that would have kept both, or gave up its own while it counted on another's; and the owner puts out one that it let in and that had no part.
+pub(super) fn until_friday() -> Check {
+    let mut faults = [[0u32; 3]; 4];
+    let mut cases = 0;
+    for gave_up in [false, true] {
+        for sold in [false, true] {
+            for owner_last in [false, true] {
+                for word in 0..3u32 {
+                    cases += 1;
+                    let (told, hid) = (word == 0, word == 1);
+                    // who goes, and by which ground
+                    let (borrower, ground) = if owner_last && sold && told {
+                        (false, 0) // the owner chose the last step, and could tell (#498, #500)
+                    } else if !owner_last && gave_up {
+                        (true, 0)
+                    } else if gave_up || (owner_last && sold && hid) {
+                        (true, 1) // it gave up its own (#442), or let the owner count on the day (#407)
+                    } else {
+                        (false, 2) // it was let in, and had no part (#406)
+                    };
+                    for (rule, f) in faults.iter_mut().enumerate() {
+                        let goes = match rule {
+                            0 => true,                       // its time is over
+                            1 => false,                      // never one that was let in
+                            2 => !owner_last && gave_up,     // whoever chose the last step, told or not; else it was let in
+                            _ => borrower,
+                        };
+                        f[ground] += u32::from(goes != borrower);
+                    }
+                }
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[2, 0, 10], [6, 6, 0], [0, 6, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}
