@@ -301,6 +301,7 @@ const REGISTER: &[Entry] = &[
     ("515", InUse, Telling, &[Same], "A decision shapes the model if its rival gives up one of six priorities, and is a convention otherwise"),
     ("516", InUse, Telling, &[Same], "That who argues makes no difference is a clause of P2, and that force stops with the act follows from P3"),
     ("517", InUse, Telling, &[Same], "The small model can be told from nine suppositions under the six priorities, and the eleven sentences stay for now"),
+    ("518", InUse, Telling, &[Same], "The six priorities are headings, and a case is decided by the sentences under them"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

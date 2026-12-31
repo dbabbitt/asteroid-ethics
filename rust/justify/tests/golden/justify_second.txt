@@ -383,6 +383,7 @@ results proved in Lean, written a second time and tested over small cases
   the decisions in one register                    #515        holds in all 3404 cases
   the premises under six priorities                #516        holds in all 9982 cases
   the small model from nine suppositions           #517        holds in all 7326 cases
+  the six priorities, tried blind                  #518        holds in all 156 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

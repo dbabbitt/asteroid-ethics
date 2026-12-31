@@ -875,3 +875,79 @@ pub(super) fn one_measure_of_things() -> Check {
     counts(format!("{found:?} {last_ones}"), "[[true, false, false, true], [true, false, false, true]] 4")?;
     Ok(cases)
 }
+
+/// The 48 cases of docs/six-tried.md, in its order, each with the answer that was committed before the program was asked (#518). Where do the two part? And in how many cases of the table would a gift from a debtor go another way, if no claim came with it: that is how the answers that were wrong had read it. By what the thing is.
+pub(super) fn tried_blind() -> Check {
+    let things = [
+        (true, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Place, act: Act::Have, debt: Debt::InWantByIt, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (false, Thing { whose: Whose::Thirds, how: How::GoodFaith, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: false, spoils: false, busy: true }),
+        (false, Thing { whose: Whose::Askers, how: How::ByWrong, kind: Sort::Part, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: false, spoils: false, busy: true }),
+        (false, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Loaf, act: Act::Have, debt: Debt::ForAWrong, last: false, givers_last: true, want: true, spoils: true, busy: true }),
+        (true, Thing { whose: Whose::Holders, how: How::InOwnRight, kind: Sort::Loaf, act: Act::Have, debt: Debt::InWantByIt, last: true, givers_last: false, want: true, spoils: true, busy: false }),
+        (true, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Loaf, act: Act::Have, debt: Debt::ForAWrong, last: false, givers_last: false, want: false, spoils: true, busy: true }),
+        (true, Thing { whose: Whose::Holders, how: How::InOwnRight, kind: Sort::Loaf, act: Act::Have, debt: Debt::InWantByIt, last: true, givers_last: false, want: true, spoils: false, busy: false }),
+        (false, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Place, act: Act::Have, debt: Debt::InWantByIt, last: true, givers_last: true, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Askers, how: How::GoodFaith, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: true }),
+        (false, Thing { whose: Whose::Untold, how: How::InOwnRight, kind: Sort::Part, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (false, Thing { whose: Whose::Untold, how: How::InOwnRight, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Place, act: Act::Use, debt: Debt::ForAWrong, last: false, givers_last: true, want: false, spoils: false, busy: false }),
+        (false, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: false }),
+        (true, Thing { whose: Whose::Askers, how: How::NotInHand, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: false }),
+        (true, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Askers, how: How::GoodFaith, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: false }),
+        (true, Thing { whose: Whose::Thirds, how: How::ByWrong, kind: Sort::Part, act: Act::KeepForOwner, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Holders, how: How::InOwnRight, kind: Sort::Place, act: Act::Have, debt: Debt::InWantByIt, last: false, givers_last: false, want: true, spoils: false, busy: false }),
+        (true, Thing { whose: Whose::Holders, how: How::InOwnRight, kind: Sort::Loaf, act: Act::Have, debt: Debt::InWantByIt, last: false, givers_last: false, want: true, spoils: false, busy: false }),
+        (false, Thing { whose: Whose::Thirds, how: How::ByWrong, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: false, spoils: true, busy: true }),
+        (false, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Loaf, act: Act::Have, debt: Debt::ForAWrong, last: true, givers_last: false, want: false, spoils: true, busy: true }),
+        (false, Thing { whose: Whose::Thirds, how: How::NotInHand, kind: Sort::Place, act: Act::KeepForOwner, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: false }),
+        (true, Thing { whose: Whose::Thirds, how: How::GoodFaith, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: false }),
+    ];
+    let conduct = [
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::NoWrong, stake: 3, may_die: false, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::WithoutLeave, stake: 2, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Kill }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: Doing::NoWrong, stake: 2, may_die: true, dies: true, worse: Worse::No, told_to_go: true, barred: false, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 0, may_die: true, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 2, may_die: true, dies: true, worse: Worse::Surely, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::SurelyNot, doing: Doing::OwnWrong, stake: 2, may_die: true, dies: true, worse: Worse::Perhaps, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 2, may_die: true, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (true, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: Doing::WithoutLeave, stake: 3, may_die: false, dies: true, worse: Worse::Surely, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Hold }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::WithoutLeave, stake: 2, may_die: false, dies: true, worse: Worse::Perhaps, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::ForItsSake, is: Is::SurelyNot, doing: Doing::NoWrong, stake: 2, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: true, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies: true, worse: Worse::No, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Hold }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 3, may_die: false, dies: true, worse: Worse::No, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::NoWrong, stake: 0, may_die: false, dies: true, worse: Worse::No, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Kill }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::OwnWrong, stake: 2, may_die: true, dies: true, worse: Worse::Perhaps, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Kill }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::SurelyNot, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::SurelyNot, doing: Doing::WithoutLeave, stake: 3, may_die: false, dies: true, worse: Worse::Surely, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::DoubtByWrong, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::WithoutLeave, stake: 2, may_die: true, dies: true, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::ForGood }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Harm }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::ForItsSake, is: Is::Surely, doing: Doing::NoWrong, stake: 0, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: true, milder: false, clear: true, force: Force::Kill }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::SurelyNot, doing: Doing::WithoutLeave, stake: 3, may_die: false, dies: true, worse: Worse::Surely, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Kill }),
+        (false, Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Doubt, doing: Doing::OwnWrong, stake: 0, may_die: true, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Kill }),
+    ];
+    let mut wrong = vec![];
+    for (i, (said, t)) in things.iter().enumerate() {
+        if may_have(t) != *said {
+            wrong.push(i + 1);
+        }
+    }
+    for (i, (said, f)) in conduct.iter().enumerate() {
+        if one_rule(f) != *said {
+            wrong.push(things.len() + i + 1);
+        }
+    }
+    let mut gifts = [[0u32; 2]; 3];
+    for t in every_thing().into_iter().filter(|t| t.how == How::Gift) {
+        let clean = Thing { how: How::InOwnRight, debt: Debt::Nothing, givers_last: false, ..t };
+        gifts[t.kind as usize][0] += 1;
+        gifts[t.kind as usize][1] += u32::from(may_have(&t) != may_have(&clean));
+    }
+    let cases = (things.len() + conduct.len()) as u64 + gifts.iter().map(|g| u64::from(g[0])).sum::<u64>();
+    counts(format!("{wrong:?} {gifts:?}"), "[9, 22] [[48, 32], [48, 12], [12, 0]]")?;
+    Ok(cases)
+}

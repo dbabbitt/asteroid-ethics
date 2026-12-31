@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#517; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#518; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 //!
 //! - `goods.rs`: whose a thing is, what a use needs, when it is over, and what a ledger can show;
@@ -74,7 +74,7 @@ fn counts(got: String, quoted: &str) -> Result<(), String> {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 382] = [
+    let checks: [(&str, &str, fn() -> Check); 383] = [
         ("a proposal in disguise", "#31", disguised),
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
@@ -457,6 +457,7 @@ pub fn report() -> String {
         ("the decisions in one register", "#515", register),
         ("the premises under six priorities", "#516", under_priorities),
         ("the small model from nine suppositions", "#517", from_nine),
+        ("the six priorities, tried blind", "#518", tried_blind),
     ];
     for (what, result, check) in checks {
         out += &match check() {
