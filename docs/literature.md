@@ -1776,6 +1776,83 @@ Read on 27 December 2026 for witnesses and ledgers (#159, #172, #175), from a co
 
 What it doesn't have: how many witnesses are enough and whether they share a source (#159, #172), and who bears a doubt (#156), which is the question of right. Trials (#203) and testimony that may be false lie outside it, as it asks for one check without error.
 
+## Illies, *The Grounds of Ethical Judgement* (2003)
+
+Read on 31 December 2026 in a scan turned into text: the preface, the first pages of chapters 1 and 6, and chapter 5 (pp. 129–167), which has his own argument. Chapters 2 to 4 weren't read.
+
+| | Claim | Page | Kind | Where it stands |
+|---|---|---|---|---|
+| IL1 | Whoever judges that something is so shows by it that it holds judging rightly for good, in public or in silence | 133–134 | A | **taken over** as the wish to be right. For whoever wants to find out it gives P1 (`wants_to_find_out`, #539) |
+| IL2 | By itself this is about one's own judging, and says nothing of what others must hold good. Finnis and Gewirth jump here | 134–137, 142 | A | **agrees**: it is why we start from a rule said to be right *for all* |
+| IL3 | The force of it is no stronger than one's wish not to contradict oneself; other motives may be stronger | 142 | A | **agrees**, and it is the way out that #539 leaves |
+| IL4 | A value judgement is true if everybody must hold it, and it fits whatever else one must hold | 143–145 | B | **a premise that he brings in.** Whoever says that something may be good for the one that must value it keeps out of the argument (#539) |
+| IL5 | "Good for me alone" has no reason for it, and leads to an endless row of the same question | 148–151 | C | **no contradiction**: the same can be said on each level (#539) |
+| IL6 | So everybody's judging rightly is good for all, and with it everybody's freedom to act | 151–153, 159–161 | B | for bodies **the same verdict** as P1 gives. It rests on IL4 |
+| IL7 | Freedom counts only as far as it doesn't cut off somebody else's | 160–161 | A | **open between him and us for goods**: whose act cuts whose off is the question whose the thing is (#539) |
+| IL8 | Whoever has the least capacity to judge or act is to be respected, children and the handicapped too, for what they may become | 165–167 | B | **agrees for whoever may argue** (#139, #188); wider than we are where it is enough to act (criticism 9) |
+| IL9 | Only somebody that is already a little moral will be moved by such an argument | 155–156 | A | **agrees**: a proof moves nobody that doesn't care for proofs (#265) |
+
+## Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017)
+
+In hand since 31 December 2026, and read in part, in a copy without the page numbers of the printed book; the chapter is given instead. Read: Illies, "Neither for Beasts nor for Gods". Read in part: Stern, Rähme, Badenhop, Kuhlmann and Kettner. The rest wasn't read.
+
+| | Claim | Chapter | Kind | Where it stands |
+|---|---|---|---|---|
+| TX1 | Such an argument may show only how one has to think, and not that it is so (Stroud). In ethics that is less of a trouble, as fewer people think of the good as something out there | Stern | A | **agrees with what we claim**: what can be kept up in arguing, and no more |
+| TX2 | To convict somebody of contradicting itself needs nothing transcendental: to doubt all reason just *is* to reason | Stern | A | **agrees**, and we don't use the word |
+| TX3 | If what is right is only what can be asserted, then "you can't deny it" gives "it is so". But that "if" is a weighty premise, and it does nothing against whoever doubts all morals | Rähme | A | **agrees**: the way from the one to the other is a premise. We stop before it |
+| TX4 | Many who do wrong deny no principle. They don't count the others among those it is for | Badenhop | A | **a good observation, and it is what #139 and R25 are for**: whoever may argue is covered, and one has to go by what can be told. That this is learnt from experience, and not a priori, is so for *who* argues, and not for what follows |
+| TX5 | One can't seriously ask whether one may contest the rules of argument, as to ask it is to take part. So here one can't be wrong | Kuhlmann | B | **narrower than it sounds**: it reaches whoever puts the question, and says nothing of what the rules allow outside the talk |
+| TX6 | Some talk of transcendental arguments that only a reasoner who is already committed can be brought to accept | Illies | A | as IL9 |
+
+## Parfit, *Reasons and Persons* (1984), part three
+
+Read on 31 December 2026 for #531 and #535, in the same copy: sections 75, 77, 78, 84 to 86, 89 to 91, 97, 99, 109 and 110, some of them in part.
+
+| | Claim | Section | Kind | Where it stands |
+|---|---|---|---|---|
+| PF1 | Somebody is destroyed and made anew elsewhere: "it is the same one" and "it is only just like it" are two descriptions of one outcome | 75, 84–86 | A | **agrees that there is nothing further to find out.** What others may hold the new one to differs with the description, and that is what #535 asks (#540 (5)) |
+| PF2 | Being the same isn't what matters in going on living. To be destroyed and copied is about as good | 89, 90, 97 | A | **not disputed**: whoever thinks so may do it. No excuse for doing it to somebody else (#535 (6)) |
+| PF3 | A brain is halved, and each half goes on. Neither is the old one, and that is no loss to it | 89, 90 | C | **a case that #535 left out.** Both answer for what the old one did (`cut_in_two`, #540) |
+| PF4 | From Williams: whether somebody is me later can't depend on what happens to others | 91 | A | **agrees**, and it is the ground of #535: the rule that asks whether another copy is still about fails by it in 6 of 15 cases |
+| PF5 | Changed part by part, there is no point at which one stops being the same | 84–86 | C | **no trouble for us**: what went on is the same one, however much of it was changed (#535, #540 (4)) |
+| PF6 | With less left of what one was, one deserves less, and is less bound | 109, 110 | B | **not taken over**: nobody is punished here, and a debt goes by what a body did |
+
+## Tschentscher, *Kantische Letztbegründung* (2001)
+
+In German; read on 31 December 2026: the list of theses and the last chapter (pp. 95–104 and 111–113).
+
+| | Claim | Page | Kind | Where it stands |
+|---|---|---|---|---|
+| TS1 | Apel's proof needs somebody that objects. Whoever keeps silent grants nothing, and to call silence a sickness doesn't help | 102–103 | A | **agrees** (#265). That is why we say "nobody can put a rival norm for all" and not "nobody can live so" |
+| TS2 | So Kant's road, from what one does in thinking alone, claims more than Apel's, and not less | 103 | B | **so it is for whoever thinks it over by itself**: whoever wants to find out grants P1 without a word (#539). Whoever doesn't want to is as much out of reach on Kant's road |
+| TS3 | Apel's ultimate ground reaches the form of arguing, and not any single norm | 39 | A | **agrees for goods**: from being heard alone no title follows ([a-priori.md](a-priori.md) §3) |
+
+## Zentgraf, "Kritische Überlegungen zum Versuch einer philosophischen Letztbegründung der Ethik" (1985)
+
+In German; read whole on 31 December 2026, in a scan turned into text.
+
+| | Claim | Page | Kind | Where it stands |
+|---|---|---|---|---|
+| ZG1 | Hegel against Kant's deposit: "whoever keeps what was left with it destroys all deposits" shows only that there would be none. That there *ought* to be property isn't shown by it | 226–228 | C | **agrees**, and it is our own finding: title can be refused without contradiction |
+| ZG2 | Apel's reply: truthfulness isn't like property, since nobody can step out of speaking | 228 | A | **the same line that we draw** between being heard and goods |
+| ZG3 | Whoever does evil seldom denies the rule. It asks for an exception | 231, note | A | **agrees**; an exception by name fails R31 and P2 |
+| ZG4 | Whoever never can take part in talk isn't covered, such as the incurably ill. So dignity can't be grounded in this way | 231–232 | C | criticism 9, which stands |
+| ZG5 | A ground doesn't move anybody to act by it. For that it takes hope, and so religion | 225, 229–234 | B | the first is **granted** (#265); the second isn't a question here |
+
+## Van der Vossen and Brennan, *In Defense of Openness* (2018)
+
+On open borders and trade. Searched on 31 December 2026 for what bears on whose things are, and read there only: pp. 27–28, 76–78, 120–126 and 133–142. Most of the book is economics, which is outside the model.
+
+| | Claim | Page | Kind | Where it stands |
+|---|---|---|---|---|
+| VB1 | Whoever would stop another has to give the reason, and not whoever acts | 28 | A | **agrees** (R37, P2), and we needn't take it from liberalism |
+| VB2 | A drowning man agrees to pay nine tenths of all that he will ever earn. Nearly everybody finds that deal wrong | 77 | C | **by us he owes no more than what makes the rescuer whole** (#235), and nobody can sell its work to come (#8) |
+| VB3 | To forbid a bad offer takes away the best choice that somebody had | 78 | B | **no trouble**: we forbid no such offer. What isn't owed is left over |
+| VB4 | People aren't answerable for what their group did, though a government may be for its own past | 120–122 | A | **agrees**: one answers for one's own acts (R31) |
+| VB5 | If oil belongs to "the people", whoever comes to be counted as the people has it, by force or not. Only owners by what they did will do | 134–138 | C | **agrees** (R31) |
+| VB6 | That force must be agreed to by whoever it is used on can't be so: whoever attacks children may be stopped | 139–141 | A | **agrees** (R7, #196), and it is as #495 has it: consent is asked for where one acts against somebody that did nothing |
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
@@ -1876,7 +1953,8 @@ In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (
 
 | Text | Why here |
 |---|---|
-| Parfit, *Reasons and Persons* (1984), part three, chapters 10 to 13 | copying, destroying and going over; the strongest case that it doesn't matter whether one is *the same*. A rival to #531 and #535 |
+| Illies, *The Grounds of Ethical Judgement* (2003), chapters 2 to 4 | what such an argument can do at all, against Stroud and others; and his case against Apel and Gewirth |
+| Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (2017), the rest | Reinmuth on Gewirth, Beyleveld and Düwell on agency, Brune and Werner on Apel |
 | Dominiak, "Principle of voluntariness", in *Reinterpreting Libertarianism* (2026), chapter 1 | working on another's thing (#508, #538), fraud and blackmail, from one principle. It may leave us fewer sentences on deals |
 | Šimo, "Strict liability, fault principle, and libertarianism", the same, chapter 6 | against answering for what one couldn't help, as we do (#115, #461) |
 | Trzcionka, "Against libertarian slavery", the same, chapter 7 | that one can't sell oneself, argued from Steiner; beside #8 |
@@ -1888,8 +1966,6 @@ In hand and not read whole: Cohen (1995), all but the pages named; of Habermas (
 
 | Text | Which gap |
 |---|---|
-| Illies, *The Grounds of Ethical Judgement: New Transcendental Arguments in Moral Philosophy* (Oxford, 2003) | from judging, instead of arguing or acting, to a respect for freedom. It would reach whoever only guesses and claims nothing (#485) |
-| Brune, Stern and Werner (eds.), *Transcendental Arguments in Moral Theory* (De Gruyter, 2017) | the state of the question in one book, on Apel's and Gewirth's roads among others |
 | Kuhlmann, *Reflexive Letztbegründung* (1985) | the fullest case that such a ground can be final |
 | Wright, "Warrant for Nothing" (2004) | that one may rest on what every inquiry takes for granted, without a proof. It may say what standing P1 has |
 | Ripstein, *Force and Freedom* (2009) | why another's want gives no claim on what is mine: the second sentence of #534 |
