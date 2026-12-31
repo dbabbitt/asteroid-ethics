@@ -261,6 +261,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #497 | #520 | the papers say that P3 is a premise for what can be spared |
 | #498 | #523 | the papers have the rule already |
 | #500 | #502 | not named there |
+| #501 | #529 | the papers say nothing of seals |
 | #504 | #524 | the papers name no such questions |
 | #505 | #506 | the papers say nothing of where the code has a premise |
 | #507 | #525 | the papers have no such device |

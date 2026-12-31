@@ -30,9 +30,16 @@ A robot holds a claim. Somebody objects. Whether the objection tells against the
 
 **How far the table goes.** *Yes* and *no* are about one small exchange: a claim, an objection and a fact, each of them true or false. The helpers may do whatever they like there, and may all lie together. Left out are
 
-- an old message that is passed off as a new one, a seal that is broken, and what holds after a secret was stolen;
+- a seal that is broken;
+
 - words that mean two things, and helpers that explain a word well enough for one to catch them when they err;
-- a faculty that is there by halves, or on some days only. In doubt it counts as there (#188), and that is our choice of who bears the doubt.
+- a faculty that is there by halves. In doubt it counts as there (#188), and that is our choice of who bears the doubt.
+
+**Three things were tried since (#529).**
+
+- *An old message* passes for a new one if the seal is all there is. So what is sealed has to say what it answers. The table above takes that for granted.
+- *Once the secret is stolen* no seal helps. One says so before others that know one, and takes a new secret.
+- *A mind that comes and goes* is a robot that sleeps at times. What can wait waits for a clear hour. What can't goes by its last clear word, and without any it is dealt with as one that can't be asked.
 
 *A seal shows that whoever has the secret sent it.* It doesn't show who that is, nor that it was free to refuse.
 

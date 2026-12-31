@@ -312,6 +312,7 @@ const REGISTER: &[Entry] = &[
     ("526", InUse, Telling, &[Same], "What is lost with each of the eleven sentences is told by the plainest case that nothing decides without it"),
     ("527", InUse, Shapes, &[Acts, Told], "Of two that fight each is asked by itself: whoever was seen to strike may be held until it is shown that it had to"),
     ("528", InUse, Telling, &[Own], "That one may finish with what one can surely spare is as much as one verdict, on the hardest case, and no easier case will do"),
+    ("529", InUse, Shapes, &[Told, Heard], "A word counts for the occasion it was said for, and of a mind that comes and goes the last clear word counts, as late as one can wait"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

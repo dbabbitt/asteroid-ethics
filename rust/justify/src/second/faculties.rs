@@ -174,3 +174,60 @@ pub(super) fn handed_on() -> Check {
     counts(format!("{found:?}"), "[(4, 144, 0), (16, 89, 14)]")?;
     Ok(cases + who_argues()?)
 }
+
+/// Old words, stolen keys, and faculties that come and go (#529).
+/// *A message.* Somebody says one thing today and said something once before, and a helper carries it: as it is, or the old one in its place, or altered, or not at all. It carries no seal, or a seal, or a seal and the occasion that it is for, which the one that waits for it has named. The secret is safe, or the helper has it. Counted for each: whoever goes by what it can check is led wrong; and is right if the helper is honest.
+/// *A mind that comes and goes.* Four rounds, clear or not in each; in each it says yes or no; by one of them the matter has to be settled, or something is lost for good. Four rules on what counts. Counted: it goes against its last clear word; something is settled for it though a clear round was still to come in time; the time runs out with nothing settled.
+pub(super) fn old_words() -> Check {
+    let mut cases = 0u64;
+    let mut carried = vec![];
+    for stolen in [false, true] {
+        for sealed in 0..3u32 {
+            let (mut misled, mut honest_right) = (0u32, 0u32);
+            for (now, before) in [(0u32, 0u32), (0, 1), (1, 0), (1, 1)] {
+                for does in 0..4u32 {
+                    cases += 1;
+                    // what arrives, whether its seal is right, and whether it names the occasion
+                    let (says, seal, occasion) = match does {
+                        0 => (now, true, true),
+                        1 => (before, true, stolen),
+                        2 => (1 - now, stolen, stolen),
+                        _ => continue,
+                    };
+                    let taken = (sealed == 0 || seal) && (sealed < 2 || occasion);
+                    misled += u32::from(taken && says != now);
+                    honest_right += u32::from(does == 0 && taken && says == now);
+                }
+            }
+            carried.push((misled, honest_right));
+        }
+    }
+    let mut minds = [[0u32; 3]; 4];
+    for clear in 0..16u32 {
+        for word in 0..16u32 {
+            for due in 0..4u32 {
+                cases += 1;
+                let is_clear = |t: u32| clear >> t & 1 == 1;
+                let says = |t: u32| word >> t & 1 == 1;
+                let last_clear = |t: u32| (0..=t).rev().find(|s| is_clear(*s)).map(says);
+                let known = last_clear(due);
+                // when each rule settles it, and how; nothing if it never does in time
+                let rules: [Option<(u32, Option<bool>)>; 4] = [
+                    Some((due, Some(says(due)))),                              // its last word, clear or not
+                    Some((0, if is_clear(0) { Some(says(0)) } else { None })), // whoever isn't clear now is a drone: its guardian settles it at once
+                    known.map(|k| (due, Some(k))),                             // wait for a clear word, however long
+                    Some((due, known)),                                        // wait as long as one can; its last clear word; without any, what is done for one that can't be asked
+                ];
+                for (settled, n) in rules.into_iter().zip(&mut minds) {
+                    match settled {
+                        None => n[2] += 1,
+                        Some((_, Some(yes))) => n[0] += u32::from(known.is_some_and(|k| k != yes)),
+                        Some((at, None)) => n[1] += u32::from((at..=due).any(is_clear)),
+                    }
+                }
+            }
+        }
+    }
+    counts(format!("{carried:?} {minds:?}"), "[(6, 4), (2, 4), (0, 4), (6, 4), (6, 4), (6, 4)] [[136, 0, 0], [136, 272, 0], [0, 0, 240], [0, 0, 0]]")?;
+    Ok(cases)
+}
