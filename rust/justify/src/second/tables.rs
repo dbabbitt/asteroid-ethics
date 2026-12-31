@@ -13243,3 +13243,28 @@ pub(super) fn moved_or_dead() -> Check {
     counts(format!("{faults:?}"), "[[0, 3, 2, 1], [0, 0, 4, 0], [6, 0, 2, 1], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// A mind on a shelf (#536). There is a store with all that somebody thinks and remembers, and nothing runs it; or a machine that would argue once somebody switched it on; or an empty machine that such a store could be put into. There are one to three that are the same. Whoever has it made it, or found it.
+/// Four rules on what is a drone, so that whoever has it may not end it. Counted: somebody that only sleeps is a thing; whoever found a thing owes it a machine to live in; there are more to be guarded because somebody copied a file; and an empty machine may not be used up, as it might be somebody one day.
+pub(super) fn on_a_shelf() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 4]; 4]);
+    // what: 0 a store, 1 a machine that is switched off, 2 an empty machine
+    let drone = |rule: usize, what: u32| match rule {
+        0 => false,     // whatever doesn't run is a thing
+        1 => what < 2,  // whoever is stored is somebody
+        2 => true,      // whatever might argue by some means in hand
+        _ => what == 1, // what would argue in its own body
+    };
+    for (what, many, found) in (0..3u32).flat_map(|w| (1..4u32).flat_map(move |m| [(w, m, false), (w, m, true)])) {
+        cases += 1;
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let it = drone(rule, what);
+            f[0] += u32::from(what == 1 && !it);
+            f[1] += u32::from(what == 0 && it && found);
+            f[2] += u32::from(what == 0 && it && many > 1);
+            f[3] += u32::from(what == 2 && it);
+        }
+    }
+    counts(format!("{faults:?}"), "[[6, 0, 0, 0], [0, 3, 4, 0], [0, 3, 4, 6], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

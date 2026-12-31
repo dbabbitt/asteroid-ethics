@@ -400,6 +400,7 @@ results proved in Lean, written a second time and tested over small cases
   taken off its back                               #533        holds in all 24 cases
   not by the weather                               #534        holds in all 512 cases
   moved or dead                                    #535        holds in all 15 cases
+  on a shelf                                       #536        holds in all 18 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

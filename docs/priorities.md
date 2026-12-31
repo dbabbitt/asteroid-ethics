@@ -83,6 +83,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 - **A device at the door that can't tell who comes** (#532). They say no wherever something milder would do (question six). What may be left to a device that can't look they don't ask.
 - **The coat on its back** (#533). *From here on read off as well.* Question three answers it, and as the premises do: it would lose its life, and the other wouldn't. But it would say the same of the loaf in its hand, and there the premises say no.
 - **A robot is copied, and the old body destroyed** (#535). They are asked of somebody whose acts are known. Whose acts they were is the question here, and they don't speak of it.
+- **A mind on a shelf** (#536). They ask what goes against a robot, and here the question is whether there is one. They don't speak of it.
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 

@@ -28,6 +28,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #133 | #370 | kept up |
 | #133 | #515 | § on what is owed gives no ground for it |
 | #136 | #382 | *corrected:* which claim goes first |
+| #145 | #536 | the papers have who may argue, and nothing on stores |
 | #148 | #377 | *corrected:* who killed in defence |
 | #149 | #372 | not named there |
 | #155 | #370 | *corrected:* a wrong done with another's thing |
