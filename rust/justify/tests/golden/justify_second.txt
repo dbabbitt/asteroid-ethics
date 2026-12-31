@@ -387,6 +387,7 @@ results proved in Lean, written a second time and tested over small cases
   mirror images                                    #519        holds in all 395 cases
   what the others say of a use                     #520        holds in all 8832 cases
   taken while it was silent                        #521        holds in all 262160 cases
+  careless                                         #522        holds in all 76 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

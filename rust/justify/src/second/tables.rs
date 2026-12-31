@@ -12788,3 +12788,43 @@ pub(super) fn while_it_was_silent() -> Check {
     counts(format!("{found:?} {lent:?}"), "[16, 4, 3, 1] [[0, 4], [12, 0]]")?;
     Ok(cases)
 }
+
+/// Careless (#522). A harm comes of what somebody did or keeps, and it hadn't seen it coming. Did something show it that there was something to ask? Would it have been told, had it asked? Could it ask without giving up what it lives by? Could it have averted the harm, had it known?
+/// Rules: only what it saw counts; whatever it would have been told had it asked (#290, by its letter); whatever it was shown to ask about; that, if to ask would have helped; and that, if it could afford it as well. Counted for each: cases in which it answers though nothing showed it that it should ask (P1's "no part", R25); in which it answers though to ask would have changed nothing (R31);
+/// in which it answers for not having given up what it lives by (#458); and in which it is let off though it saw that there was something to ask, could have, and it would have helped, so that whoever looks away does better than whoever looks (#458, #290).
+/// *Then the coded decisions:* in how many does carelessness alone turn the verdict against somebody that didn't see it, by what happens to it? And in how many situations, where it loses nothing that can't be made good, and where it does?
+pub(super) fn careless() -> Check {
+    let (mut cases, mut found) = (0u64, [[0u32; 4]; 5]);
+    for code in 0..16u32 {
+        let [sign, told, afford, avert] = [0, 1, 2, 3].map(|i| code >> i & 1 == 1);
+        cases += 1;
+        let helps = told && avert;
+        for (n, answers) in found.iter_mut().zip([false, helps && afford, sign, sign && helps, sign && helps && afford]) {
+            n[0] += u32::from(answers && !sign);
+            n[1] += u32::from(answers && !helps);
+            n[2] += u32::from(answers && !afford);
+            n[3] += u32::from(!answers && sign && helps && afford);
+        }
+    }
+    let mut kinds: std::collections::BTreeMap<decided::Kind, [u32; 3]> = Default::default();
+    for d in decided::decided() {
+        let at = |f: decided::F| d.facts.iter().position(|&g| g == f);
+        let Some(could) = at(decided::F::could) else { continue };
+        let (mut turns, mut times) = (false, [0u32; 2]);
+        for (k, w) in decided::worlds(d.facts) {
+            let on = |i: Option<usize>| i.is_some_and(|i| k >> i & 1 == 1);
+            if on(Some(could)) || on(at(decided::F::saw)) {
+                continue;
+            }
+            cases += 1;
+            let careless = decided::worlds(d.facts).into_iter().find(|(j, _)| *j == k | 1 << could).is_some_and(|(_, v)| (d.ours)(&v) && !(d.ours)(&w));
+            turns |= careless;
+            times[usize::from(on(at(decided::F::grave)))] += u32::from(careless);
+        }
+        let n = kinds.entry(d.kind).or_default();
+        n[0] += u32::from(turns);
+        (0..2).for_each(|i| n[1 + i] += times[i]);
+    }
+    counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 15, 0], Say: [0, 0, 0]}")?;
+    Ok(cases)
+}

@@ -83,6 +83,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #289 | #414 | *corrected:* a drone whose guardian is dead |
 | #289 | #415 | kept up |
 | #289 | #419 | kept up |
+| #290 | #522 | the papers say nothing of carelessness |
 | #291 | #439 | not named there |
 | #292 | #408 | not named there |
 | #297 | #426 | *corrected:* what counts as a harm there |
@@ -142,6 +143,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #378 | #379, #382 | kept up |
 | #378 | #459 | kept up |
 | #379 | #459 | kept up |
+| #379 | #522 | the papers say nothing of such a buyer |
 | #382 | #463 | kept up |
 | #388 | #389 | kept up |
 | #389 | #392 | kept up |

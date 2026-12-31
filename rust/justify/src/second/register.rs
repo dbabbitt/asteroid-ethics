@@ -305,6 +305,7 @@ const REGISTER: &[Entry] = &[
     ("519", InUse, Telling, &[Same], "Of two that Heard speaks for, it is asked whose act left it so, and where a case is its own mirror image nobody may use force"),
     ("520", InUse, Telling, &[Own], "Being let finish stays a premise, for the one case that the other priorities leave open"),
     ("521", InUse, Telling, &[Own], "That a thing is one's own only while one speaks for it is told as costing what criticism 3 costs, and no more"),
+    ("522", InUse, Shapes, &[Acts, Told], "Whoever didn't see a harm coming answers for it only if something showed it that there was something to ask"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
