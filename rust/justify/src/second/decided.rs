@@ -172,6 +172,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#511" Owes "It sells the whole, with the other's part in it that can't come out. Does it owe a share of the price?" [o_part agreed] |w| w.agreed || !w.o_part; "always" true; "only if it agreed to" w.agreed),
         d!("#512" Goes "Its tree has grown into where the other works. May the other cut it there?" [o_first less] |w| w.o_first && !w.less; "whoever has the ground has all above it" !w.less; "nobody did it, so nobody may" false),
         d!("#513" Goes "Its new house would shut off light that the other uses. May it be kept from building it there?" [o_first less] |w| w.o_first && !w.less; "one builds on one's own what one likes" false; "whoever loses light may object" !w.less),
+        d!("#514" Owes "Several thieves made one lock necessary. Does it owe the whole of it?" [did third] |w| w.did; "not where the others would have been enough" w.did && !w.third; "whichever thief is caught" true),
         d!("#499 (1)" Goes "Does it give up its last home for one that it destroyed with the other's leave?" [did o_agreed o_grave] |w| w.did && w.o_grave && !w.o_agreed; "whoever did it" w.did && w.o_grave),
         d!("#499 (2)" Owes "Does a thief owe that had said that it would come?" [wrong o_knew] |w| w.wrong; "to be told is to bear the risk" w.wrong && !w.o_knew),
         d!("#499 (3)" Goes "It sold the only home it has. Does it go?" [let_go grave o_grave] |w| w.let_go && (!w.grave || w.o_grave); "a deal is a deal" w.let_go; "never, where it would die" w.let_go && !w.grave),

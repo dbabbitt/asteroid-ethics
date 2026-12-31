@@ -1,6 +1,6 @@
 # The decisions as code
 
-Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 173 questions, 256 rivals, 33 facts, 1234 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 174 questions, 258 rivals, 33 facts, 1238 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
 
 **How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
 
@@ -16,9 +16,9 @@ Every decision that says whom something goes against stands in `rust/justify/src
 4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
 5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
 6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it.
-7. **Rivals mostly leave something out.** They drop a fact that we ask 313 times, and bring one in that we don't 113 times. What they drop most is that it had a part in it, and what becomes of the other. *So 154 of the 256 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 64 only bring something in, and 35 do both.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 314 times, and bring one in that we don't 114 times. What they drop most is that it had a part in it, and what becomes of the other. *So 155 of the 258 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 65 only bring something in, and 35 do both.
 
-*In the program's words:* rivals that drop facts only: 154; that bring facts in only: 64; that do both: 35; that ask the same: 3.
+*In the program's words:* rivals that drop facts only: 155; that bring facts in only: 65; that do both: 35; that ask the same: 3.
 
 ## What had not been decided
 
@@ -81,7 +81,7 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 |---|---|---|
 | nobody goes without for good, unless the other would too | 16 | – |
 | the other's life alone doesn't go against one that did nothing | 45 | #131, #174, #341, #502 (4), #348, #352 (1), #382, #406 (4), #455, #459, #463 |
-| nobody owes that did nothing | 48 | #170, #179, #511, #375 (1) |
+| nobody owes that did nothing | 49 | #170, #179, #511, #375 (1) |
 | no force where something milder does | 11 | #171 |
 | nobody goes, or is forced, for having been careless only | 5 | – |
 | no force against one that is over with it, as others can tell | 10 | #135, #186 |
@@ -93,7 +93,7 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 
 | The fact | asked in | turns | against it | for it | rivals that drop it | rivals that bring it in |
 |---|---|---|---|---|---|---|
-| it had a part in it, by its own act | 48 | 43 | 43 | 0 | 34 | 5 |
+| it had a part in it, by its own act | 49 | 44 | 44 | 0 | 35 | 5 |
 | the other loses its life or its voice otherwise | 45 | 35 | 35 | 0 | 33 | 14 |
 | what it did, or does, is a wrong | 27 | 25 | 25 | 0 | 15 | 2 |
 | that on which it turns is sure | 25 | 22 | 19 | 3 | 22 | 4 |
@@ -106,7 +106,7 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | it could have told, had it looked | 18 | 11 | 11 | 0 | 12 | 7 |
 | it could have averted it | 11 | 10 | 10 | 0 | 13 | 1 |
 | it let others see or told them so | 14 | 9 | 8 | 1 | 14 | 5 |
-| somebody else answers for it, or caused it | 21 | 9 | 2 | 7 | 11 | 12 |
+| somebody else answers for it, or caused it | 22 | 9 | 2 | 7 | 11 | 13 |
 | the other agreed | 9 | 9 | 0 | 9 | 6 | 0 |
 | it has the thing in hand | 14 | 8 | 5 | 3 | 5 | 6 |
 | the time it was given is over | 8 | 7 | 7 | 0 | 4 | 1 |
@@ -199,7 +199,7 @@ The first fact turns the decision only where the second holds. In how many decis
 | The fact | what happens to it | tells against it in | tells for it in |
 |---|---|---|---|
 | it had a part in it, by its own act | gives up a thing or a place | 15 | 0 |
-| it had a part in it, by its own act | owes, or bears the loss | 25 | 0 |
+| it had a part in it, by its own act | owes, or bears the loss | 26 | 0 |
 | it had a part in it, by its own act | is held, struck or touched | 3 | 0 |
 | what it did, or does, is a wrong | gives up a thing or a place | 10 | 0 |
 | what it did, or does, is a wrong | owes, or bears the loss | 6 | 0 |
@@ -345,6 +345,8 @@ The first fact turns the decision only where the second holds. In how many decis
 | #512 | Its tree has grown into where the other works. May the other cut it there? | nobody did it, so nobody may | 1 of 4 |
 | #513 | Its new house would shut off light that the other uses. May it be kept from building it there? | one builds on one's own what one likes | 1 of 4 |
 | #513 | Its new house would shut off light that the other uses. May it be kept from building it there? | whoever loses light may object | 1 of 4 |
+| #514 | Several thieves made one lock necessary. Does it owe the whole of it? | not where the others would have been enough | 1 of 4 |
+| #514 | Several thieves made one lock necessary. Does it owe the whole of it? | whichever thief is caught | 2 of 4 |
 | #499 (1) | Does it give up its last home for one that it destroyed with the other's leave? | whoever did it | 1 of 8 |
 | #499 (2) | Does a thief owe that had said that it would come? | to be told is to bear the risk | 1 of 4 |
 | #499 (3) | It sold the only home it has. Does it go? | a deal is a deal | 1 of 8 |

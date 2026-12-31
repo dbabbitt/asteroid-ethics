@@ -12587,3 +12587,35 @@ pub(super) fn light_from_the_side() -> Check {
     counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 12, 12, 3], [0, 0, 0, 1], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// One lock against several (#514). Up to three thieves, any one of which would have made the lock necessary. Each stole before the lock was bought and can pay, or can't pay; or it stole only after that; or had put up something as good by then. And the lock would have been bought in any case, or not. Who owes for it? Five rules. Counted: the buyer keeps a cost though somebody that made it necessary could pay; one is asked that had no part in it; and the buyer gets more than it spent.
+pub(super) fn one_lock() -> Check {
+    const COST: u32 = 6;
+    let mut cases = 0u64;
+    let mut found = [[0u32; 3]; 5];
+    for (all, anyway) in (0..125u32).flat_map(|a| [(a, false), (a, true)]) {
+        cases += 1;
+        let thieves: Vec<u32> = (0..3).map(|i| all / 5u32.pow(i) % 5).filter(|&t| t > 0).collect();
+        let part = |t: u32| t <= 2 && !anyway;
+        let can_pay = |t: u32| t != 2;
+        let with_part = thieves.iter().filter(|&&t| part(t)).count() as u32;
+        // what each is asked for, and whether the buyer has it only once
+        let rules: [(&dyn Fn(u32) -> u32, bool); 5] = [
+            (&|t| if part(t) { COST / with_part } else { 0 }, false),
+            (&|t| if part(t) && with_part == 1 { COST } else { 0 }, false),
+            (&|_| COST, true),
+            (&|t| if part(t) { COST } else { 0 }, false),
+            (&|t| if part(t) { COST } else { 0 }, true),
+        ];
+        let somebody = thieves.iter().any(|&t| part(t) && can_pay(t));
+        for ((asked, once), n) in rules.into_iter().zip(&mut found) {
+            let paid: u32 = thieves.iter().filter(|&&t| can_pay(t)).map(|&t| asked(t)).sum();
+            let gets = if once { paid.min(COST) } else { paid };
+            n[0] += u32::from(somebody && gets < COST);
+            n[1] += u32::from(thieves.iter().any(|&t| !part(t) && asked(t) > 0));
+            n[2] += u32::from(gets > COST);
+        }
+    }
+    counts(format!("{found:?}"), "[[24, 0, 0], [34, 0, 0], [0, 222, 0], [0, 0, 13], [0, 0, 0]]")?;
+    Ok(cases)
+}
