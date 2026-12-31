@@ -19,7 +19,7 @@
 | 9 | Did it have none? | 69 | 0 | then it doesn't | R31 |
 | 10 | Is that on which it turns in doubt, by nobody's wrong? | 34 | 1 | then it is left alone | #156, R25 |
 
-They speak in 591 of 1226 scenarios. In the others the case turns on something finer, and the decisions are 395 for it and 240 against it.
+They speak in 591 of 1230 scenarios. In the others the case turns on something finer, and the decisions are 398 for it and 241 against it.
 
 ## Does the order matter?
 
@@ -72,6 +72,8 @@ Two questions may both have an answer, and not the same one. How often do our de
 - **Goods poured together** (#508). They answer in one scenario of four: whoever joined what can't be parted gives way (question eight). That neither gives way if neither did it, and that what can be parted is parted, they leave open.
 - **A thief that robs somebody else each time** (#510). They answer in four scenarios of eight, where nobody did a wrong (question nine). Where there was one they are silent, also where a stranger had to spend something because of it.
 - **The whole is sold, with another's part in it** (#511). They answer in three of four, and as the premises do: whoever agreed to share owes (question four), and whoever put its part there itself is paid nothing (question five).
+- **A tree that has grown over the fence** (#512). They are silent in all four.
+- *Four more were thought of, and had an answer already:* a beast that bites (#188), a false tale that drives others away (#180), somebody whose illness is a danger to whoever comes near (#163, #185), and a threat to tell what is true (#176).
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 

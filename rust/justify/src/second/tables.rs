@@ -12549,3 +12549,22 @@ pub(super) fn sold_with_it() -> Check {
     counts(format!("{found:?}"), "[[12, 9, 0, 0], [12, 0, 9, 4], [0, 0, 9, 4], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Over the fence (#512). A tree has grown into the room above the other's ground. Who used that room first: the other, the tree, or nobody but the tree now; does it stop the other's use; and does its owner take it back when asked. May the other cut it? Four rules. Counted: a use that was first is stopped and nothing can be done; what stops nobody is cut; what was there first is cut; and it is cut though its owner would have taken it back.
+pub(super) fn over_the_fence() -> Check {
+    let mut cases = 0u64;
+    let mut found = [[0u32; 4]; 4];
+    for (first, stops, takes_back) in (0..12u32).map(|i| (i % 3, i / 3 % 2 == 1, i / 6 == 1)) {
+        cases += 1;
+        let (other_first, tree_first) = (first == 0, first == 1);
+        let rules = [false, true, stops, other_first && stops && !takes_back];
+        for (cut, n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(!cut && other_first && stops && !takes_back);
+            n[1] += u32::from(cut && !stops);
+            n[2] += u32::from(cut && tree_first);
+            n[3] += u32::from(cut && takes_back);
+        }
+    }
+    counts(format!("{found:?}"), "[[1, 0, 0, 0], [0, 6, 4, 6], [0, 0, 2, 3], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
