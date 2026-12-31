@@ -65,7 +65,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #467 | 7 | 1 | the wrongdoer favoured one of two victims, and answers for nothing by that |
 | #481 | 8 | 1 | the wrong is over, so what it did is no part in what is asked |
 
-*None of the eleven decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in two the word stands for something else (#311, #467). In two somebody's body is at stake, which goes before the questions (#284, #285). #135 has two grounds for one hold. **The other two showed a gap in question 7:** the one that answers first may have nothing to give. The search over three facts came to the same (#502). So ask it as: *is there somebody who answers for it first, and can?*
+*None of the eleven decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in two the word stands for something else (#311, #467). In two somebody's body is at stake, which goes before the questions (#284, #285). #135 has two grounds for one hold. **The other two showed a gap in question 7:** the one that answers first may have nothing to give. The search over three facts came to the same (#502). So ask it as: *is there somebody who answers for it first, and can?* The program still asks the first half only, and the two are counted above as disagreeing.
 
 ## Cases put to them since
 

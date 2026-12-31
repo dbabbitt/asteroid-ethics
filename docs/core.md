@@ -66,7 +66,7 @@ These are thirteen premises in the ledger, as the first and the third are two th
 
 ## 4. Force
 
-One table says what may be done to whom, and six questions come to the same in each of the 14,240 cases they are asked of (#248, #396). In short: *Is there something to stop? Is that sure? Does the act take no more than it saves? Does nothing milder do? Is nobody uninvolved left worse off? And where it takes most, is that for a wrong of the other's own?*
+One table says what may be done to whom, and six questions come to the same in each of the 14,240 cases they are asked of (#248, #396). *Those cases have one that acts and one that is touched, and don't say who chose the step that left room for only one.* So rows f and g below, as far as they rest on #346, #473 and #498, have checks of their own. In short: *Is there something to stop? Is that sure? Does the act take no more than it saves? Does nothing milder do? Is nobody uninvolved left worse off? And where it takes most, is that for a wrong of the other's own?*
 
 | | What follows | Theorem | Result |
 |---|---|---|---|

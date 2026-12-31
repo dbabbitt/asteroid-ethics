@@ -21,6 +21,12 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *Two cases that the second question has to be read with.* Whoever struck somebody may be held unless it is shown that it had to, or that by all it could tell it had to: that it struck is sure, and what is in doubt is its excuse (#372). Of two that fight one surely attacks, and a helper that can't tell which may hold both, alike, until it can ask (#346).
 
+*What the six don't ask.* Three things are decided beside them, by checks of their own. So that the six come to the table's answer in every case says nothing about these.
+
+- **Who chose the step that left room for only one** (#473, #498). The six have no such fact. By them alone somebody that came in by its own wrong may be put out where a life is lost otherwise, though the owner ended its own other home.
+- **What only a wrongdoer can stop** (#507): whether a code may be taken from its hand or its head.
+- **Two at once** (#346): an act of the table touches one.
+
 ## The table
 
 | What is done | to a robot | to a drone |
