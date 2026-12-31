@@ -838,6 +838,7 @@ theorem AE.Lost.who_may_reclaim : ∀ {R W : Type} (poss : W → Prop) (owner : 
 theorem AE.MadeToAgree.assent_shows_nothing : ∀ {M Rule : Type} (assents : M → Rule → Bool) (made : M → Prop) (r s : Rule), (∀ (m : M), made m → assents m r = assents m s) → (∀ (m : M), ¬made m → assents m r = assents m s) → ∀ (m : M), assents m r = assents m s
 theorem AE.MadeToAgree.built_to_say_yes : ∀ {Offer : Type} (says_yes could_refuse : Offer → Prop), (∀ (o : Offer), ¬could_refuse o) → ∀ (o : Offer), ¬AE.MadeToAgree.agreed says_yes could_refuse o
 theorem AE.MarkedMinimum.newcomer_unmarks : ∀ {T R : Type} (before after : T → R) (newcomer : R), (∀ (t : T), before t ≠ newcomer) → ∀ (t : T), after t = newcomer → after t ≠ before t
+theorem AE.MirrorImages.mirror_is_silent : ∀ {S R : Type} (swap : S → S) (ex : R → R) (stays : S → R → Prop), (∀ (s : S) (r : R), stays s r ↔ stays (swap s) (ex r)) → ∀ (s : S), swap s = s → ∀ (r : R), stays s r ↔ stays s (ex r)
 theorem AE.MistakeThatKills.own_act_and_not_blame : ∀ {D : Type} (own_act meant may : D → Prop), (∀ (d : D), may d ↔ own_act d) → (∀ (d : D), own_act d → ¬meant d → may d) ∧ ∀ (d : D), ¬own_act d → ¬may d
 theorem AE.Mover.must_repay : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → AE.Mover.OnDoer doer before after → k ≤ r
 theorem AE.Mover.only_a_loan : ∀ {R : Type} (doer from_ : R), from_ ≠ doer → ∀ (before after : R → Nat) (k r : Nat), k ≤ before from_ → after from_ = before from_ - k + r → (∀ (x : R), x ≠ doer → x ≠ from_ → before x ≤ after x) → (AE.Mover.OnDoer doer before after ↔ k ≤ r)
@@ -856,6 +857,7 @@ theorem AE.OneMeasure.need_alone_shuts : ∀ {N : Type} (tells : Bool → N → 
 theorem AE.OneMeasure.other_rules_mix : ∀ {N : Type} (tells : Bool → N → N → Prop) (last : N), tells true last last → (∀ (a b : N), ¬(tells false a b ∧ tells false b a)) → ¬((∀ (a b : N), tells true a b) ∧ ∀ (a b : N), ¬tells false a b) → (¬∀ (a b : N), tells true a b ↔ tells false a b) ∧ ¬∀ (k : Bool) (a b c d : N), tells k a b → tells k c d
 theorem AE.OnlyTheLast.alike_so_none : ∀ {T : Type} (serves may : T → Prop), (∀ (took : T → Prop), (∀ (t : T), took t → may t) → ∃ (t : T), serves t ∧ ¬took t) → (∀ (t u : T), serves t → serves u → may t → may u) → ∀ (t : T), serves t → ¬may t
 theorem AE.Orders.way_left : ∀ {M : Type} (would table : M → Prop) (s d : M), would d → table d → ∃ (m : M), would m ∧ table m ∧ (m = d → ¬(would s ∧ table s) ∨ s = d)
+theorem AE.OthersOfAUse.only_to_greater_want : ∀ {W : Type} (le takes : W → W → Prop), (∀ (w : W), ¬takes w w) → (∀ (u o o' : W), takes u o → le o o' → takes u o') → ∀ (u o : W), takes u o → ¬le o u
 theorem AE.Outvoted.but_that_much : ∀ (worth leaving : Int) (later : List Int), ∃ (taken : Int), AE.Outvoted.has worth leaving (taken :: later) = -leaving
 theorem AE.Outvoted.never_more : ∀ (worth leaving : Int), 0 ≤ leaving → ∀ (takes : List Int), -leaving ≤ AE.Outvoted.has worth leaving takes
 theorem AE.Outvoted.with_a_bound : ∀ (worth leaving : Int) (takes : List Int), (∀ (t : Int), t ∈ takes → t ≤ worth) → 0 ≤ AE.Outvoted.has worth leaving takes

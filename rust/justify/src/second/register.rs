@@ -609,7 +609,7 @@ pub(super) fn under_priorities() -> Check {
 }
 
 /// Mirror images (#519). Two robots, one place, and whoever hasn't it dies. Each of five things may point to the one, to the other, to neither or to both: who chose the step that left too little, who wronged the other, whose the place is, who is in it; and whether its owner let the other in. Heard speaks for both, so it settles nothing. The questions of #498, #462, #455 and first use are asked in their order.
-/// Counted: the cases, those that each question settles, those that none does, and of these the ones that aren't their own mirror image: with the names exchanged they are what they were.
+/// Counted: the cases, those that each question settles, those that none does, and of these the ones that are their own mirror image: with the names exchanged they are what they were.
 /// *Last,* of the decisions in which Heard, Own and Acts pull apart and more is asked: to which priority does the fact belong that settles it?
 pub(super) fn mirror_images() -> Check {
     #[derive(Clone, Copy, PartialEq, Eq)]

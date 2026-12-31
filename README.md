@@ -395,6 +395,8 @@ tool is `ae`.
 | [`docs/ai-part.md`](docs/ai-part.md) | what an AI did in this project, what the author did, and what neither proves |
 | [`docs/papers-and-code.md`](docs/papers-and-code.md) | where each premise is in the code, and whether that says what the papers say |
 | [`docs/register.md`](docs/register.md) | every decision, whether it is in use, and the six priorities they serve; printed from the program, whose list counts |
+| [`docs/six.md`](docs/six.md) | a draft of the small model from nine suppositions under those six priorities, for comparison with `docs/core.md` |
+| [`docs/six-tried.md`](docs/six-tried.md) | sixty cases answered by the six priorities before the program was asked, and what came out |
 | [`docs/priorities.md`](docs/priorities.md) | ten questions for a new case, in the order in which to ask them |
 | [`docs/faculties.md`](docs/faculties.md) | what it takes to argue, and what of it can be handed on |
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
