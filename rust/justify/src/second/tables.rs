@@ -13348,3 +13348,27 @@ pub(super) fn only_a_guess() -> Check {
     counts(format!("{fits:?} {for_all} {for_one} {both}"), "[8, 2, 5, 2] 1 4 0")?;
     Ok(cases + 3)
 }
+
+/// Cut in two (#540). A robot has things and debts, and is cut into two halves. Each is made whole and goes on thinking, and remembers all of it. One of them may waste its part. The robot was attacking somebody when it was cut, or it wasn't.
+/// Four rules. Counted: two that nothing tells apart are told apart; whoever is owed gets less than it would have if nobody had been cut; and an attack that goes on may not be stopped, as whoever began it is said to be gone.
+pub(super) fn cut_in_two() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 3]; 4]);
+    for (had, owed, wastes, attacks) in (0..4i32).flat_map(|h| (0..7i32).flat_map(move |o| (0..4u32).map(move |x| (2 * h, o, x & 1 == 1, x & 2 == 2)))) {
+        cases += 1;
+        let left = if wastes { had / 2 } else { had };
+        for (rule, f) in faults.iter_mut().enumerate() {
+            // what whoever is owed can get, of what is left
+            let gets = match rule {
+                0 => owed.min(had),                                 // it has died: debts are paid from what it left, and no more
+                1 => owed.min(had / 2),                             // one of them is the old one, and has the debts
+                2 => (0..2).map(|i| owed.min(had).min(if i == 1 && wastes { 0 } else { had }) / 2).sum(), // half of the things, and half of the debts
+                _ => owed.min(left),                                // each owes all until it is paid, and has half of it back
+            };
+            f[0] += u32::from(rule == 1);
+            f[1] += u32::from(gets < owed.min(left) || rule == 0 && owed > had);
+            f[2] += u32::from(attacks && rule == 0);
+        }
+    }
+    counts(format!("{faults:?}"), "[[0, 48, 56], [112, 24, 0], [0, 30, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

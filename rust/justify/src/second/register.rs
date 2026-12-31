@@ -323,6 +323,7 @@ const REGISTER: &[Entry] = &[
     ("537", InUse, Shapes, &[Own, Acts], "What was agreed for being late is due as far as it was handed over beforehand, and not if the other made one late"),
     ("538", InUse, Shapes, &[Acts, Told], "An owner that silently watches another build in good faith keeps its ground, and owes for what was spent since it saw"),
     ("539", InUse, Shapes, &[Heard, Told], "Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does"),
+    ("540", InUse, Shapes, &[Acts, Same, Told], "A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

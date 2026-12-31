@@ -86,6 +86,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 - **A mind on a shelf** (#536). They ask what goes against a robot, and here the question is whether there is one. They don't speak of it.
 - **Ten times if I'm late** (#537). Question four says that whoever agreed is bound by that. *That is too much here:* a bare word passes nothing, and one has to ask whether anything was handed over.
 - **You watched me build** (#538). Question eight goes against the builder, who did it all itself. The owner's silence comes in only if one asks the questions of the owner as well. *So where both did something, ask them of both.*
+- **A robot is cut in two** (#540). Question eight, asked twice: both did it.
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 
