@@ -17,7 +17,7 @@ None that we know of. (Three were found between 27 and 29 December 2026 and are 
 | Only a loss that ends a hearing counts | R39's use against need (criticisms 1, 5, 7) | yes, #327, #328 and #330 |
 | Need at the first taking, and title after it | R31, R39 (criticism 7) | yes, #275, #283, #321 and #325 |
 | Need of what somebody can surely spare | P3 (R17, R19), where every bound is known (criticisms 1, 7) | yes, #391, #393 and #395 |
-| Whoever has a thing in hand, however it came by it | that being put out interrupts a use (criticism 1) | yes, #392 and #394; it has to deny liability as well |
+| Whoever has a thing in hand, however it came by it | that being put out interrupts a use (criticism 1) | yes, #392 and #394, for what can surely be spared (#448); it has to deny liability as well |
 | Some that never argue are protected, by a further mark | R30 (criticism 9) | yes, #334 |
 | Nobody may be killed for saving itself from a blameless danger | #162 and #163 together (criticism 9) | yes, #398 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
@@ -43,7 +43,7 @@ None that we know of. (Three were found between 27 and 29 December 2026 and are 
 | 12. Rights that shift with numbers | `clash` with lasting title | #138, #154 |
 | An owner may put a castaway out to die (criticism 2) | `clash` with being heard (R33) | #341, #342 |
 | Two verdicts on one state: whoever gives a borrowed voice back is owed a turn, and whoever never had it isn't (criticism 8; the author) | `clash` with #208 | #408 |
-| Two of our tables part over one act: somebody bought a stolen home in good faith and gave up its own for it (criticism 8) | `clash` | #409 |
+| Two of our tables part over one act: somebody bought a stolen home in good faith and gave up its own for it (criticism 8) | `clash` | #409, decided for the owner in #455 |
 | The exception for hunger | none by itself; but it let a wrong get its doer a protection | withdrawn, #237 |
 
 ## 5. Changes nothing as it stands

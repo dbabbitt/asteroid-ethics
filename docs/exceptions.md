@@ -52,7 +52,7 @@ Each question needs the answer to the ones before it. So this is an order of *qu
 | X6 | #17: a claim reaches all that its debtor has | not the last it lives by and speaks from (#326) | R33 | premise |
 | X7 | #326: a debtor's last is left to it | not towards a victim in want by that very wrong (#337) | X5, #124 | premise |
 | X8 | #288: whoever has no leave may be put out | not to die of it (#341) | R33 | premise |
-| X9 | #341: nobody is put out to die | but where somebody else couldn't be heard if it stayed | X5 | premise |
+| X9 | #341: nobody is put out to die | but where somebody else couldn't be heard if it stayed, and didn't itself choose the last step to that (#498) | X5 | premise |
 | X10 | #129: a claim goes along with a gift | it waits while somebody lives in it (#352) | X8 | premise |
 | X11 | #82: a body is touched only by leave | one that can't be asked may be helped, if it is surely no worse for it (#181, #366) | R30, R33 | premise |
 | X12 | #156: whoever acts has to be sure | a danger may be stopped on a doubt, if the stop can be made good (#182, #183) | #164, #124 | premise |
@@ -60,7 +60,7 @@ Each question needs the answer to the ones before it. So this is an order of *qu
 | X14 | #115: the certain loss is owed | of what grew afterwards by itself, not more than it would have cost its victim to avert it (#133, #366, #370 (2)) | C12 | convention |
 | X15 | #113: nobody uses up what is another's | found food that surely spoils before its owner could have it (#346) | R30 | premise |
 | X16 | #156: whoever acts has to be sure | a helper that can't tell who began may hold both (#346) | #372, X12 | premise |
-| X17 | #298: whoever got another's voice keeps it if it would be left worse | not a thief, if its victim is silent without it (#345 (1)) | X5, #124 | premise |
+| X17 | #298: whoever got another's voice keeps it if it would be left worse | not if the one it was taken from is silent without it, whether a thief has it or somebody in good faith (#345 (1), #455) | X5, #124 | premise |
 
 ## Exceptions that fell
 

@@ -25,7 +25,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 
 | Article | Verdict | The model |
 |---|---|---|
-| 1. Non-aggression; joint wrongdoers may answer for each other | same in part | Whoever chose the loss owes the whole, others nothing (#180). The article names the relation and doesn't say which one counts |
+| 1. Non-aggression; joint wrongdoers may answer for each other | same in part | Whoever chose the loss owes the whole, others nothing (#180); one that was threatened into it owes what the one that threatened can't pay (#478). The article names the relation and doesn't say which one counts |
 | 2. Self-ownership, incapacity or not | same | #1, #70, #202, #206 |
 | 2, 10. It "may be forfeited" by aggression | differs | Nothing is forfeited. An attacker is stopped for what goes on, not for what it did (`from_the_start`, #196) |
 | 3. The first to demarcate, occupy or transform a thing owns it | same in part | First use gives title (#66, #194), to the uses made, and to the whole only where they fill it (`whole_refuses`, #112). A mark alone is no use |
@@ -42,7 +42,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | 10. Severe remedies need more proof | same in part | One standard for all, and it is the strict one: whoever acts has to be sure (`actor_bears`, #156) |
 | 10. Nobody is tried twice | same in part | What answers a wrong never comes to more than the wrong (`never_over`, #114). That bars a second payment, and says nothing of a second hearing |
 | 10. Where someone was killed, those closest may forgive | same in part | The heir may, if nobody else is put at risk unwarned (#135) |
-| 10. Grave or repeated aggression makes a standing threat | same in part | Whoever attacked a life may be held while it is open whether that is over (#169, #203). A thief may be held until it gives the thing back, and not for fear that it will steal again |
+| 10. Grave or repeated aggression makes a standing threat | same in part | Whoever attacked a life may be held while it is open whether that is over (#169, #203). A thief may be held until it gives the thing back, and not for fear that it will steal again; it owes what the least surely costs that keeps it off (#509, #510) |
 | 11. Talk first, go to an arbiter, don't judge your own case | agreement | Asking before a strike is owed (#146); an arbiter isn't (#120). Those that judge everybody's cases judge their own as well (`final_judge`, #217) |
 | 12. No monopoly of law | same | Nobody may be made to join (#217), nor to pay (`no_tribute`, #197) |
 | 13. Communities may add registers and procedures | agreement | A register records title and doesn't make it (#15) |
@@ -52,7 +52,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | Law | Verdict | The model |
 |---|---|---|
 | Taxation, forced labour, obligations nobody took on | same | R31, `no_tribute` (#155, #197, #217) |
-| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in one case: whoever is in another's place and couldn't live if put out, unless it has no leave and somebody else couldn't be heard if it stayed (#157, #341). It passes no title |
+| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in one case: whoever is in another's place and couldn't live if put out, unless it has no leave and somebody else couldn't be heard if it stayed (#157, #341), and didn't bring that about itself (#498). It passes no title |
 | Bans on substances and on arms; control of money | same | The model has no result on any of them by name. Whoever uses its own and stops nobody's use may not be stopped (R26, `no_tribute`). A dangerous thing falls under article 8 |
 | Intellectual property | same | #7 |
 | Reputation as property | same | Speech uses nothing of another's (#48), so to stop it needs a wrong it is part of (#180) |

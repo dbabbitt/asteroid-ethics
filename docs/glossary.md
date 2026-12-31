@@ -82,7 +82,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Regain** (#160): to have back a use one was permitted, which a wrong has taken away. It is what defence does.
 - **Seizure** (#166): taking hold of another's body against its will with no limit in sight. The victim may treat it as an attack on its life.
 - **Intuition** (#165): a judgement on a case. It counts for or against the premises that give the verdict, taken together, if it passes the four conditions in criticisms.md §9. It never refutes a proof.
-- **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, harmed where nothing milder stops it (#177), and never killed.
+- **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, harmed where nothing milder stops it (#177), and never killed. One that takes you for an attacker, or is threatened into killing you, isn't one of these: it acts itself (#480).
 - **Shared ledger** (#158): a record of first uses and signed transfers, kept by those that joined it. It shows whose a thing is and doesn't make it so. Joining takes a deposit, which holds a member to the duties it took on.
 - **Banishment** (#158): leave to be on the members' land, withdrawn. It takes nothing that is the banished one's own.
 - **Sure** (#156): true in every way things may be, for all others can tell. A doubt counts if some finding could settle it. Whoever acts against another has to be sure, unless the other made the doubt by its own wrong.
