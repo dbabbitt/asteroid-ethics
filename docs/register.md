@@ -6,11 +6,11 @@
 
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
-| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 56 | 42 |
-| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 55 | 54 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 107 | 110 |
-| **Told** | Only what others can tell counts. | R25 | 70 | 42 |
-| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 39 | 28 |
+| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 56 | 45 |
+| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 55 | 61 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 107 | 116 |
+| **Told** | Only what others can tell counts. | R25 | 70 | 43 |
+| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 39 | 29 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 17 | 0 |
 
 **They are no ranking.** Two of them set limits to all the others, and three have to be read together:
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-255 decisions: 246 in use, 9 not. Of those in use 162 have a row of their own beside their rivals and a check, 5 a row, 75 a check, and 4 neither. The four are #31, #145, #151, #165: on the kernel's record, on which beings count, on leaving enough, and on what an intuition shows. Their proofs or texts are in the ledger.
+255 decisions: 246 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 70 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -69,7 +69,7 @@ Each fact that a decision can turn on belongs to one priority, and tells one way
 | #467 | it has the thing in hand | to have the home in hand is to have begun |
 | #478 | the other paid, or gave up its own, in good faith | whoever threatened has paid the victim already, so nothing is left to pay |
 
-*The rivals:* 28 rivals turn a fact round, or bring in one that belongs to no priority; 140 leave out all that some priority says there; 90 do neither.
+*The rivals:* 28 rivals turn a fact round, or bring in one that belongs to no priority; 154 leave out all that some priority says there; 94 do neither.
 
 *What this can't show.* The priorities were drawn from the decisions, so that they fit is no evidence that they are right. What it shows is that no decision needs a priority of its own, and that none turns one round.
 
@@ -81,15 +81,15 @@ In one decision a fact of the first tells against it, and one of the second for 
 |---|---|---|---|---|
 | Heard | Heard | – | – | #157, #167, #326, #341, #507 (1), #499 (3), #352 (1), #371 (2), #406 (4), #407, #410, #411, #455 |
 | Heard | Own | – | #182, #499 (1), #463 | #341, #502 (4), #406 (4), #461 |
-| Heard | Acts | – | #500, #351, #463 | #502 (3) |
+| Heard | Acts | – | #31, #500, #351, #463 | #502 (3) |
 | Heard | Least | – | #150, #162, #163, #182, #480 | #410 |
 | Own | Heard | – | #371 (3), #408 | #157, #499 (3), #407, #410, #455 |
-| Own | Own | #181, #431, #479 | – | – |
-| Own | Acts | #511 | – | – |
+| Own | Own | #181, #431, #479 | – | #282 |
+| Own | Acts | #511 | #311 | – |
 | Own | Least | – | #146, #512, #513 | #410 |
 | Acts | Heard | – | #367 | #157, #167, #326, #507 (1), #352 (1), #371 (2), #406 (4), #407, #410, #411 |
-| Acts | Own | #368, #462, #495 | #297, #499 (1), #363 (4), #415 | #502 (4), #367, #406 (4), #431, #461, #473 |
-| Acts | Acts | #460 | #498, #500, #360, #418, #419, #421, #424, #428, #429, #440, #445, #473, #478 | #502 (3), #415, #464 |
+| Acts | Own | #368, #379, #462, #495 | #297, #499 (1), #363 (4), #415 | #502 (4), #367, #406 (4), #431, #461, #473 |
+| Acts | Acts | #460 | #31, #498, #500, #360, #418, #419, #421, #424, #428, #429, #440, #445, #473, #478 | #502 (3), #415, #464 |
 | Acts | Told | – | #149, #166, #169, #173, #346 (3), #372, #399, #405 (2) | – |
 | Acts | Least | – | #146, #150, #160, #162, #163, #169, #508, #510, #446, #480 | #410 |
 | Told | Heard | – | – | #507 (1) |

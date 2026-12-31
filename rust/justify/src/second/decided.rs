@@ -109,6 +109,7 @@ macro_rules! d {
 pub(super) fn decided() -> Vec<Decided> {
     vec![
         // the decisions of the author, up to #345
+        d!("#31" Force "What it proposed took over whoever accepted it. May it be held for that?" [did o_grave o_knew] |w| w.did && w.o_grave && !w.o_knew; "to propose is speech" false; "for anything that it kept to itself" w.did && !w.o_knew),
         d!("#128" Force "May it still be held after its attack on a life?" [wrong shown o_agreed] |w| w.wrong && !w.shown && !w.o_agreed; "nobody is held once the act is over" false; "until it is pardoned, shown harmless or not" w.wrong && !w.o_agreed),
         d!("#131" Force "Is only a killer held, or whoever attacked a life?" [o_grave did] |w| w.o_grave; "only one that killed" w.did),
         d!("#133" Owes "Does a victim bear what it could have averted at less cost?" [avert saw] |w| w.avert; "never" false; "only what it saw" w.avert && w.saw),
@@ -117,6 +118,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#147" Force "May it be silenced for what it proposes?" [showed going] |w| w.going; "whatever its hearer finds undermining" w.showed || w.going),
         d!("#149" Force "Is whoever struck for good held, if it may have been a mistake?" [did shown] |w| w.did && !w.shown; "only if it surely meant it" false; "in any case" w.did),
         d!("#150" Force "May it be struck without being asked, where asking costs a life?" [keeps o_grave less] |w| w.keeps && w.o_grave && !w.less; "never unasked" false; "whoever is armed" w.keeps),
+        d!("#151" Goes "It takes the last there is. Must it leave it for one that is in need?" [did o_first o_grave spare] |w| w.o_first || (w.did && w.o_grave); "if it can spare it" w.o_first || (w.o_grave && w.spare); "in any case" w.o_first || w.o_grave),
         d!("#154" Goes "Must it keep a room open for one that has none?" [did o_grave spare] |w| w.did && w.o_grave; "whoever can spare one" w.spare && w.o_grave; "everybody" w.o_grave),
         d!("#155" Owes "Does it owe for a harm that it could have averted?" [did avert o_grave] |w| w.did && w.avert; "whoever could have averted it" w.avert; "for a life only" w.avert && w.o_grave),
         d!("#157" Goes "May it be put off another's ship?" [over grave did o_grave] |w| (w.over && !w.grave) || (w.did && w.o_grave); "whenever its leave is over" w.over; "never where it can't live" (w.over || w.did) && !w.grave),
@@ -152,14 +154,20 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#223" Goes "May a group have back what it holds, when nobody knows the owner?" [sure] |w| w.sure; "whoever may be the owner" true; "nobody" false),
         d!("#237" Goes "Must it let one that starves have what it can spare?" [spare o_grave let_go] |w| w.let_go; "if it can spare it" w.let_go || (w.spare && w.o_grave); "in any case" w.let_go || w.o_grave),
         d!("#244" Force "May it be stopped, since its norm may be wrong?" [wrong sure] |w| w.wrong && w.sure; "on a doubt about the norm" w.wrong || !w.sure),
+        d!("#249" Force "Another wants the same thing. May it be met by force over that?" [o_first going] |w| w.o_first && w.going; "whoever is the stronger" w.going; "nobody may use force" false),
         d!("#251" Force "Is it spared, since stopping it takes many attackers' lives?" [going o_grave third] |w| w.going && w.o_grave; "numbers count" w.going && w.o_grave && !w.third),
         d!("#252" Say "May a norm that isn't settled be forced on it?" [agreed] |w| w.agreed; "yes, one has to hold" true),
+        d!("#253" Force "May it be stopped for what its act would lead to?" [did o_grave sure] |w| w.did && w.o_grave && w.sure; "if it is only likely" w.did && w.o_grave; "not before it has happened" false),
         d!("#263" Goes "May it be sent elsewhere to argue?" [let_go turns] |w| w.let_go; "if another place does" w.let_go || w.turns),
+        d!("#282" Goes "It has begun to use what another had. May it be stopped before it has finished?" [o_first let_in over] |w| w.o_first && (!w.let_in || w.over); "whatever was begun is finished" false; "leave holds till one has finished" w.o_first && !w.let_in),
+        d!("#284" Goes "Somebody lives inside it. Must it let its body be used for that, against its word?" [did says_no o_grave] |w| !w.says_no; "if the other would die" !w.says_no || w.o_grave; "if it had a part in that" !w.says_no || w.did),
+        d!("#285" Force "It is inside another that wants to end that. May it be cut?" [grave less o_agreed] |w| !w.o_agreed && !w.less; "never, if it dies of it" !w.o_agreed && !w.less && !w.grave; "in whatever way" !w.o_agreed),
         d!("#290" Owes "Does it owe for a harm that it didn't see coming?" [did could saw] |w| w.did && w.could; "only for what it saw" w.did && w.saw; "for all that came of it" w.did),
         d!("#295" Owes "Does it bear another's wrong?" [wrong third] |w| w.wrong; "whoever is nearest" w.wrong || w.third),
         d!("#297" Owes "Does it owe for smoke that many made?" [did first] |w| w.did && !w.first; "each of them" w.did; "nobody, as no one act did it" false),
         d!("#300" Owes "Does any effect on another count?" [did o_first] |w| w.did && w.o_first; "every effect" w.did; "only a large one" w.did && w.o_first && w.could),
         d!("#308" Owes "Does one born in another's room owe for its stay?" [avert keeps] |w| w.avert; "whoever is there" w.keeps),
+        d!("#311" Say "Is it held to orders that its maker locked against question?" [agreed o_first o_part] |w| w.agreed && !w.o_part; "it says yes to them" w.agreed; "whoever made it may bind it" w.agreed || w.o_first),
         d!("#314" Goes "Is a thing open that it has only spoken of?" [first showed] |w| !w.first; "a word is enough to keep it" !w.first && !w.showed),
         d!("#326" Goes "Does its debt take its last?" [grave did o_grave] |w| !w.grave || (w.did && w.o_grave); "to the last, for any debt" true; "never the last" !w.grave),
         d!("#340" Goes "Does its way end?" [let_go idle third] |w| w.let_go; "when it hasn't been walked" w.let_go || w.idle; "when there is another way" w.let_go || w.third),
@@ -206,6 +214,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#377 (2)" Goes "Is whoever killed kept from what is left?" [did wrong] |w| w.did && w.wrong; "whoever ended somebody" w.did),
         d!("#377 (3)" Goes "Must it keep a thing since another's claim shows in it?" [o_first o_wants] |w| w.o_first; "for any open claim" w.o_wants || w.o_first),
         d!("#378" Goes "May its goods be used at once to turn a harm away?" [did o_grave] |w| w.did && w.o_grave; "it pays afterwards" false),
+        d!("#379" Goes "May what it bought be had back for a neglect of the seller's?" [could gave_up] |w| w.could || !w.gave_up; "the claim goes along with the thing" true; "whoever paid keeps it" !w.gave_up),
         d!("#381" Goes "Is its thing the buyer's, while a thief has it?" [o_paid keeps] |w| w.o_paid; "not till it is handed over" w.o_paid && !w.keeps),
         d!("#382" Goes "Does an older claim wait for one in danger?" [o_grave spare] |w| w.o_grave && w.spare; "never" false; "always" w.o_grave),
         d!("#383" Goes "Does it lose what a later buyer paid for?" [showed o_paid] |w| w.showed && w.o_paid; "never" false; "whoever paid keeps it" w.o_paid),
@@ -290,10 +299,10 @@ pub(super) fn decided() -> Vec<Decided> {
 
 /// Decisions that say nothing of whom something goes against, with the reason.
 const ELSEWHERE: &[(&str, &str)] = &[
-    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516"),
+    ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472 503"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {

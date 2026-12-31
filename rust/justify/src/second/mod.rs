@@ -74,7 +74,8 @@ fn counts(got: String, quoted: &str) -> Result<(), String> {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 377] = [
+    let checks: [(&str, &str, fn() -> Check); 381] = [
+        ("a proposal in disguise", "#31", disguised),
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -95,7 +96,9 @@ pub fn report() -> String {
         ("whom doubt protects", "#139", protection),
         ("need and consent on record: one verdict each", "#142", accounts),
         ("the needy first, or enough left for them", "#143", spare),
+        ("the line at arguing", "#145", line_at_arguing),
         ("strangers: ask to stand down first", "#146", asking),
+        ("what leaving enough costs", "#151", enough_left),
         ("one standard of proof, and no degree short of it", "#156", proof),
         ("whom a ship's owner may put out", "#157", aboard),
         ("title read off a ledger of signed entries", "#158", ledger),
@@ -105,6 +108,7 @@ pub fn report() -> String {
         ("killing in defence", "#162", lethal),
         ("a danger that has done no wrong", "#163", blameless),
         ("how much force is too much", "#164", stakes),
+        ("what an intuition can show", "#165", intuitions),
         ("seizing a body and taking a thing", "#166", seized),
         ("lesser force, kind by kind", "#167", kinds),
         ("someone who may be there", "#168", precedent),

@@ -12619,3 +12619,101 @@ pub(super) fn one_lock() -> Check {
     counts(format!("{found:?}"), "[[24, 0, 0], [34, 0, 0], [0, 222, 0], [0, 0, 13], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// A proposal in disguise (#31). Whoever took a proposal in says afterwards what comes of its own word and of what the proposer put there: every way in which it may, 16. It was told what the thing does, or not. Is it still heard? Only if some objection of its own still makes a difference to what it says.
+/// Rules on when the proposer attacked it: never, since to propose is speech; whenever what it was told was false or left out; or if it can't be heard any more, and wasn't told.
+/// Counted for each: cases in which somebody is silenced that was never told and nobody attacked it; and in which one counts as attacked that is heard as before (#147). What was told and silences all the same is #493's: no word can give that up.
+pub(super) fn disguised() -> Check {
+    let (mut cases, mut found) = (0u64, [[0u32; 2]; 3]);
+    for says in 0..16u32 {
+        let said = |own: u32, put: u32| says >> (2 * own + put) & 1;
+        let heard = (0..2).any(|put| said(0, put) != said(1, put));
+        for told in [false, true] {
+            cases += 1;
+            for (n, attacked) in found.iter_mut().zip([false, !told, !told && !heard]) {
+                n[0] += u32::from(!heard && !told && !attacked);
+                n[1] += u32::from(heard && attacked);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[4, 0], [0, 12], [0, 0]]")?;
+    Ok(cases)
+}
+
+/// The line at arguing (#145). A being argues by some of its ways, each a set of three things that it takes; it may have none. A thing is somebody's body if that one never argues without it. *First* what follows for things: one that has no way has no body, whatever is one's body is in each of one's ways, and a new way never makes the body larger.
+/// *Then* where to draw the line: at whoever argues now, at whoever may one day, at whoever acts, or at whoever could by any means that can be thought of. Counted for each: beings that may argue one day and count as goods (P1); and those that surely never will and are shut to everybody, though nobody could object (R30).
+pub(super) fn line_at_arguing() -> Check {
+    let mut cases = 0u64;
+    let mut let_go = 0u32;
+    let body = |ways: u32| if ways == 0 { 0 } else { bits(ways, 8).fold(7u32, |b, way| b & way) };
+    for ways in 0..256u32 {
+        cases += 1;
+        let_go += (0..8u32).filter(|&w| ways != 0 && body(ways | 1 << w) != body(ways)).count() as u32;
+        if (0..8u32).any(|w| ways != 0 && !sub(body(ways | 1 << w), body(ways))) || bits(ways, 8).any(|w| !sub(body(ways), w)) {
+            return fail("a new way makes the body larger", ways);
+        }
+    }
+    let mut found = [[0u32; 2]; 4];
+    for code in 0..8u32 {
+        let [now, one_day, acts] = [0, 1, 2].map(|i| code >> i & 1 == 1);
+        if now && !(one_day && acts) {
+            continue; // to argue is to act, and whoever argues now may
+        }
+        cases += 1;
+        for (n, counts) in found.iter_mut().zip([now, one_day, acts, true]) {
+            n[0] += u32::from(one_day && !counts);
+            n[1] += u32::from(!one_day && counts);
+        }
+    }
+    counts(format!("{let_go} {found:?}"), "163 [[2, 0], [0, 0], [1, 1], [0, 2]]")?;
+    Ok(cases)
+}
+
+/// What leaving enough costs (#151). Up to three robots and up to four things alike; one takes one or two; some are in need now, and others may be later. A taking may leave less than enough (R31); it has to leave one for each that is in need now; or one for each that has none.
+/// Counted for each: takings after which somebody in need now finds nothing; after which somebody comes to be in need later and finds nothing; second things that may be taken though there are no more than there are robots; and takings that are lawful and wouldn't be if one more robot had come, which is nothing that the taker did.
+pub(super) fn enough_left() -> Check {
+    let (mut cases, mut found) = (0u64, [[0u32; 4]; 3]);
+    for (robots, things) in (1..4u32).flat_map(|r| (1..5u32).map(move |t| (r, t))) {
+        for (takes, now, later) in (1..=2u32.min(things)).flat_map(|k| (0..robots).flat_map(move |n| (n..robots).map(move |l| (k, n, l)))) {
+            cases += 1;
+            let left = things - takes;
+            let may = |rule: usize, others: u32, need: u32| left >= [0, need, others][rule];
+            for (rule, n) in found.iter_mut().enumerate() {
+                if may(rule, robots - 1, now) {
+                    n[0] += u32::from(left < now);
+                    n[1] += u32::from(left >= now && left < later);
+                    n[2] += u32::from(takes == 2 && things <= robots);
+                    n[3] += u32::from(!may(rule, robots, now + 1));
+                }
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[10, 10, 15, 0], [0, 10, 10, 20], [0, 0, 0, 20]]")?;
+    Ok(cases)
+}
+
+/// What an intuition can show (#165). *A wrong verdict* tells against the premises together: of three that give a verdict together, which may be the false one if the verdict is? *Places:* two robots stand in two places, and an intuition says which of them may have a thing, by who it is and where it stands. Which intuitions does some rule fit that asks only for the place?
+pub(super) fn intuitions() -> Check {
+    let mut cases = 0u64;
+    let mut alone = [0u32; 3];
+    // the verdict is false, so they aren't all three true
+    for premises in 0..7u32 {
+        cases += 1;
+        (0..3).for_each(|i| alone[i] += u32::from(premises == 7 & !(1 << i)));
+    }
+    // by the robot and its place; a rule asks only for the place
+    let (mut fits, mut changes) = (0u32, 0u32);
+    for feels in 0..16u32 {
+        cases += 1;
+        let says = |who: u32, place: u32| feels >> (2 * who + place) & 1;
+        let swaps = (0..2).any(|place| says(0, place) != says(1, place));
+        let fit = (0..4u32).any(|rule| (0..4).all(|i| says(i / 2, i % 2) == rule >> (i % 2) & 1));
+        if fit == swaps {
+            return fail("an intuition that changes with places", feels);
+        }
+        fits += u32::from(fit);
+        changes += u32::from(swaps);
+    }
+    counts(format!("{alone:?} {fits} {changes}"), "[1, 1, 1] 4 12")?;
+    Ok(cases)
+}
