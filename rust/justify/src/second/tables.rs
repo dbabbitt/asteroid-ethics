@@ -13291,3 +13291,31 @@ pub(super) fn if_i_am_late() -> Check {
     counts(format!("{faults:?}"), "[[9, 0, 6], [9, 2, 6], [0, 0, 3], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// You watched me build (#538). Somebody builds on another's ground. It knew whose it was, or could have asked, or couldn't tell. The owner saw it, could have seen it, or couldn't. What it spent was spent before the owner could have spoken, or after.
+/// Five rules: who has the ground, and does the owner owe what was spent? Counted: an owner loses its ground though it showed nobody that it lets go; somebody loses by a silence that the owner chose, and couldn't tell or hadn't thought to ask; the owner owes what it couldn't have spared the other; and somebody is paid that knew whose it was.
+pub(super) fn you_watched_me_build() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 4]; 5]);
+    for (knew, saw, after) in (0..3u32).flat_map(|k| (0..3u32).flat_map(move |s| [(k, s, false), (k, s, true)])) {
+        if saw != 0 && after {
+            continue; // one that saw nothing had nothing to say
+        }
+        cases += 1;
+        let silent = saw == 0 && after; // it saw, and could have spared the other this
+        let rules = [
+            (silent, false),               // silence is a yes: the ground is the builder's
+            (false, false),                // nothing is owed
+            (false, saw == 0),             // whoever saw it owes for all of it
+            (false, silent),               // for what was spent since then
+            (false, silent && knew != 0),  // the same, unless the builder knew
+        ];
+        for ((lost, owes), f) in rules.into_iter().zip(&mut faults) {
+            f[0] += u32::from(lost);
+            f[1] += u32::from(silent && knew != 0 && !owes && !lost);
+            f[2] += u32::from(owes && !silent);
+            f[3] += u32::from(knew == 0 && (owes || lost));
+        }
+    }
+    counts(format!("{faults:?}"), "[[3, 0, 0, 1], [0, 2, 0, 0], [0, 0, 3, 2], [0, 0, 0, 1], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
