@@ -276,6 +276,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #507 | #525 | the papers have no such device |
 | #508 | #511 | the papers say nothing of goods that were joined |
 | #508 | #538 | the papers have no such case |
+| #508 | #547 | the papers say nothing of goods that were joined |
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |
 | #510 | #514 | the papers say nothing of who pays for keeping a thief off |
 | #515 | #519 | the papers name no priorities |

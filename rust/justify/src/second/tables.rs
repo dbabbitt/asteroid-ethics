@@ -13541,3 +13541,33 @@ pub(super) fn as_far_as_the_word() -> Check {
     counts(format!("{faults:?}"), "[[0, 1, 0, 0], [2, 0, 1, 0], [0, 0, 1, 0], [0, 1, 0, 2], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// And if both did it? (#547) "Whoever did it gives way to the other." Neither of two did it, or one, or the other, or both; and the thing is the one's, the other's, or nothing tells whose it is.
+/// Five rules. Counted: neither may use what one of them might; two that are alike in all that was asked are told apart; whoever did nothing gives way to one that did; and an owner gives way to one that did just as much.
+pub(super) fn and_if_both() -> Check {
+    let mut faults = [[0u32; 4]; 5];
+    let mut cases = 0;
+    for did in [[false, false], [true, false], [false, true], [true, true]] {
+        for owner in 0..3usize {
+            cases += 1;
+            let whose = [owner != 1, owner != 0]; // both, if nothing tells
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let may = match (rule, did) {
+                    (3, _) => whose,                     // it is its owner's, whoever did what
+                    (_, [true, false]) => [false, true],
+                    (_, [false, true]) => [true, false],
+                    (0, [true, true]) => [false, false], // as it is worded
+                    (1, [true, true]) => [false, true],  // whoever is asked first gives way
+                    (2, [true, true]) => [true, true],   // they share it, whosever it was
+                    _ => whose,                          // what both did tells no more than what neither did: ask the next question
+                };
+                f[0] += u32::from(may == [false, false]);
+                f[1] += u32::from(did[0] == did[1] && owner == 2 && may[0] != may[1]);
+                f[2] += u32::from((0..2).any(|i| !did[i] && did[1 - i] && !may[i]));
+                f[3] += u32::from(did[0] == did[1] && owner < 2 && may[1 - owner]);
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[3, 0, 0, 0], [0, 1, 0, 1], [0, 0, 0, 2], [0, 0, 2, 0], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

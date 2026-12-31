@@ -27209,3 +27209,12 @@ theorem wants_to_find_out {R O : Type} (answered : O → Prop) (o : O) (hard : �
   exact gives_up _ (same.1 guesses) p o rfl
 
 end AE.OnlyAGuess
+
+namespace AE.BothDid
+
+/-- **What both did tells nobody apart.** A rule that looks only at who did it, and says of any two that one gives way and the other doesn't, has no answer where both did it. Nor where neither did. -/
+theorem both_is_neither (gives_way : Bool → Bool → Bool) (one_does : ∀ mine yours, gives_way mine yours = !gives_way yours mine) (did : Bool) : False := by
+  have h := one_does did did
+  cases e : gives_way did did <;> simp [e] at h
+
+end AE.BothDid
