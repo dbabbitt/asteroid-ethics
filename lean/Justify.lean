@@ -27185,3 +27185,12 @@ theorem no_easier_case_is {S : Type} (le : S → S → Prop) (refl : ∀ a, le a
   ⟨fun a => le a s, fun a b h k => trans a b s h k, refl s, less⟩
 
 end AE.OneCase
+
+namespace AE.NotByTheWeather
+
+/-- **A mild case is enough, if whose a thing is doesn't change by the weather.** `stands p w`: its user's claim stands in place `p`, though another is in want `w`. Suppose that the want makes no difference to whose it is, and that a claim that stands in a harder place stands in an easier one. Then whoever grants it in the hardest place against the mildest wish has granted it in all. -/
+theorem mild_case_is_enough {P W : Type} (le : P → P → Prop) (stands : P → W → Prop) (weather : ∀ p v w, stands p v → stands p w) (easier : ∀ p q w, le p q → stands q w → stands p w)
+    (hard : P) (hardest : ∀ p, le p hard) (mild : W) (granted : stands hard mild) (p : P) (w : W) : stands p w :=
+  easier p hard w (hardest p) (weather hard mild w granted)
+
+end AE.NotByTheWeather

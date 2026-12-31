@@ -13195,3 +13195,27 @@ pub(super) fn taken_off_its_back() -> Check {
     counts(format!("{faults:?}"), "[[3, 0, 4, 0], [6, 0, 0, 0], [0, 12, 0, 8], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Two mild sentences in place of a hard one (#534). The cases of #528 again: its user has the thing in hand, has laid it down, or another is there; and that other would like it, is in want of it, or dies without it. More of a loss to its user never weakens its claim, and more of a loss to the other never strengthens it.
+/// Now a third demand: whose a thing is doesn't change by what nobody did, as when a drought comes over one of the two. Of the rules that are left, how many are there once one single verdict is granted, for each of the nine? And of all of them, how many keep the demand and how many come through a change of weather with the claim as it was: these are to be the same.
+pub(super) fn not_by_the_weather() -> Check {
+    let mut cases = 0u64;
+    let (mut left, mut still): (Vec<u32>, Vec<u32>) = (vec![], vec![]);
+    for rule in 0..1u32 << 9 {
+        cases += 1;
+        let stands = |place: u32, want: u32| rule >> (3 * place + want) & 1 == 1;
+        let steady = (0..3).all(|p| (0..=p).all(|q| (0..3).all(|w| (0..=w).all(|v| !stands(p, w) || stands(q, v)))));
+        if !steady {
+            continue;
+        }
+        left.push(rule);
+        // the weather goes any way for three days; the claim is asked for each day
+        let same = (0..3).all(|p| (0..27u32).all(|days| (0..2).all(|d| stands(p, days / 3u32.pow(d) % 3) == stands(p, days / 3u32.pow(d + 1) % 3))));
+        if same {
+            still.push(rule);
+        }
+    }
+    let after = |rules: &[u32]| -> Vec<usize> { (0..9).map(|i| rules.iter().filter(|r| *r >> i & 1 == 1).count()).collect() };
+    counts(format!("{} {:?} {} {:?}", left.len(), after(&left), still.len(), after(&still)), "20 [19, 16, 10, 16, 10, 4, 10, 4, 1] 4 [3, 3, 3, 2, 2, 2, 1, 1, 1]")?;
+    Ok(cases)
+}

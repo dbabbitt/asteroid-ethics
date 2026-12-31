@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-272 decisions: 263 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 86 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+273 decisions: 264 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 87 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-229 shape the model, 2 are conventions, and 32 say how something is told.
+229 shape the model, 2 are conventions, and 33 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -387,3 +387,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #531 | If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both | Own, Acts |
 | #532 | A device may do to whoever comes only what a hand might do to each that may come | Acts, Least |
 | #533 | What keeps somebody alive while it does nothing isn't taken off it so that it dies; what it would first have to take up or eat may be | Heard, Own |
+| #534 | That one may finish with what one can surely spare comes to two mild sentences: one may lay a thing down and have it back, and whose it is doesn't change by the weather | told: Acts, Own |

@@ -317,6 +317,7 @@ const REGISTER: &[Entry] = &[
     ("531", InUse, Shapes, &[Own, Acts], "If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both"),
     ("532", InUse, Shapes, &[Acts, Least], "A device may do to whoever comes only what a hand might do to each that may come"),
     ("533", InUse, Shapes, &[Heard, Own], "What keeps somebody alive while it does nothing isn't taken off it so that it dies; what it would first have to take up or eat may be"),
+    ("534", InUse, Telling, &[Acts, Own], "That one may finish with what one can surely spare comes to two mild sentences: one may lay a thing down and have it back, and whose it is doesn't change by the weather"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
