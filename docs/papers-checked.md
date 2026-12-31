@@ -183,6 +183,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #407 | #411 | *corrected:* what counts as its doing |
 | #407 | #455 | kept up |
 | #407 | #545 | the papers say only that what was lent goes back |
+| #407 | #546 | the papers say that it isn’t one that the other let in or lent to; so it stands, as a decision |
 | #409 | #455 | mended in both papers |
 | #410 | #411 | *corrected:* what counts as its doing |
 | #411 | #412 | kept up |
@@ -286,3 +287,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #536 | #542 | the papers have no stored minds |
 | #541 | #543 | the papers say nothing of common mishaps |
 | #542 | #544 | the papers have no links and no stored minds |
+| #545 | #546 | the papers have no such case |

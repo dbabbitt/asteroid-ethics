@@ -13513,3 +13513,31 @@ pub(super) fn until_friday() -> Check {
     counts(format!("{faults:?}"), "[[2, 0, 10], [6, 6, 0], [0, 6, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// As far as the word reaches (#546). One is in another's home, one of the two dies, and nobody did wrong. The owner let it in and the leave still runs, or let it in and the leave is over, or never let it in; and the owner's act took it from where it would have lived, or didn't.
+/// Five rules on who has to go. Counted: the days that were given are taken back; one stays by a word that had ended; one is put out that the owner's own act brought to this; and one stays that the owner never had a part in.
+pub(super) fn as_far_as_the_word() -> Check {
+    let mut faults = [[0u32; 4]; 5];
+    let mut cases = 0;
+    for leave in 0..3u32 {
+        for brought in [false, true] {
+            cases += 1;
+            let (runs, over, never) = (leave == 0, leave == 1, leave == 2);
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let goes = match rule {
+                    0 => never,                 // whoever was let in stays (#406)
+                    1 => true,                  // the thing is its owner's in every case
+                    2 => !runs,                 // it stays as long as its leave runs, and no longer
+                    3 => false,                 // whoever is in stays
+                    _ => !runs && !(over && brought), // and after that only if the owner's act brought it to this
+                };
+                f[0] += u32::from(runs && goes);
+                f[1] += u32::from(over && !brought && !goes);
+                f[2] += u32::from(over && brought && goes);
+                f[3] += u32::from(never && !goes);
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[0, 1, 0, 0], [2, 0, 1, 0], [0, 0, 1, 0], [0, 1, 0, 2], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

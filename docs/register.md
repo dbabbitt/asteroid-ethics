@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-284 decisions: 275 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 98 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+285 decisions: 276 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 99 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-239 shape the model, 2 are conventions, and 34 say how something is told.
+239 shape the model, 2 are conventions, and 35 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -399,3 +399,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #543 | If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | Own, Acts |
 | #544 | Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | Acts, Told |
 | #545 | Whoever could tell that it wouldn't be able to go on the day, and let the owner count on it, goes where one of the two has to; told in time, the owner may not end its other place | Acts, Told |
+| #546 | That one was let in counts, by the word alone, as far as the word reached; that it counts after that is a decision (#406) and doesn't follow | told: Acts, Own |
