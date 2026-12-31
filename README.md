@@ -145,7 +145,7 @@ refuses them can keep his answer ([where each argument stands](docs/literature.m
 | **Proofs** | 2409 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
-| **Bookkeeping** | 503 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
+| **Bookkeeping** | 504 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
 | **The literature** | 805 published claims from 75 sources (defenders such as Kinsella, Van Dun and Slenzok; critics such as Murphy and Callahan, Long and Frederick; neighbours such as Gewirth and Habermas), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
 | **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; resampling the stories each round keeps the estimates steady at long horizons. |
 
@@ -196,7 +196,7 @@ justified to the master either: a rule that lets somebody be silenced is justifi
   permitting an act permits its parts) it gives the bridge, and each of the three is shown to be needed
   (`bridge_of_publicity`, `publicity_needed`, `use_needed`, `closure_needed`). Claims against others need a second
   premise, *security*: no one may stop a proposal the rule permits (`liberty_without_claim`).
-- **Every premise has a price tag.** [`docs/premises.md`](docs/premises.md) lists 503 results, each with
+- **Every premise has a price tag.** [`docs/premises.md`](docs/premises.md) lists 504 results, each with
   the premises it uses; a countermodel for dropping each premise; and minimal premise sets for the headline
   claims.
 - **Readings, not verdicts by fiat.** Where the argument leaves a question open (how long an aggressor
@@ -393,6 +393,7 @@ tool is `ae`.
 | [`docs/tests.md`](docs/tests.md) | what the tests cover and don't, how to break them, and what to put together |
 | [`docs/patterns.md`](docs/patterns.md) | why results had to be corrected, sorted by cause, and what the program can do against each |
 | [`docs/ai-part.md`](docs/ai-part.md) | what an AI did in this project, what the author did, and what neither proves |
+| [`docs/priorities.md`](docs/priorities.md) | ten questions for a new case, in the order in which to ask them |
 | [`docs/faculties.md`](docs/faculties.md) | what it takes to argue, and what of it can be handed on |
 | [`docs/decisions.md`](docs/decisions.md) | choices made by Claude that the author hasn't reviewed yet, and how to reverse one |
 | [`docs/decisions-as-code.md`](docs/decisions-as-code.md) | every decision and its rivals run on the same facts, and the patterns across them |

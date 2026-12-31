@@ -1,0 +1,75 @@
+# Questions for a new case, in order
+
+*The author asked* for a list of priorities that helps with decisions still to come. Here it is, as ten questions. They are in `rust/justify/src/second/priorities.rs`, and are put to every scenario of every decision that we have (#504). The numbers are the program's, and a test fails if they differ.
+
+**How to use it.** Say whom the case may go against: whoever would have to give something up, pay, be held, be bound or be made to act. Call that one *it*. Ask from the top. *The first question that has an answer settles the case.* If none has, the case is new: look for the decisions that are most like it, and see [exceptions.md](exceptions.md) before you make one.
+
+**What this isn't.** The questions were drawn from the decisions, so that they agree with most of them is no evidence for either. *An order of questions isn't a ranking of what matters more.* Each can be asked only when those before it are answered. The grounds are in the last column.
+
+| | Question | answers first in | otherwise than decided | If so | From |
+|---|---|---|---|---|---|
+| 1 | Would it be made to act? | 8 | 0 | nobody is made to serve | #355, #361 |
+| 2 | Does it surely cost it nothing, or can it have the thing back when it wants it? | 13 | 0 | then it is open to the other | #113, #436 |
+| 3 | Would it lose its life or its voice, and the other wouldn't? | 65 | 0 | then it stays | #341 |
+| 4 | Did it let go of it, or agree? | 63 | 0 | then it is bound by that | R5, #195 |
+| 5 | Did the other bring it on itself: agree, know, or choose the last step? | 85 | 1 | then the other bears it | #498, #431, #440 |
+| 6 | Does something milder do, or is it shown to be over? | 82 | 2 | then no more than that, or nothing | R28, #160, #339 |
+| 7 | Is there somebody who answers for it first? | 42 | 3 | then that one is asked | #370, #500; *and can that one?* #502 |
+| 8 | Did it have every part in it that is asked about? | 114 | 4 | then it goes against it | #155, R31 |
+| 9 | Did it have none? | 64 | 0 | then it doesn't | R31 |
+| 10 | Is that on which it turns in doubt, by nobody's wrong? | 32 | 1 | then it is left alone | #156, R25 |
+
+They speak in 568 of 1186 scenarios. In the others the case turns on something finer, and the decisions are 383 for it and 235 against it.
+
+## Does the order matter?
+
+Two questions may both have an answer, and not the same one. How often do our decisions go with the one that comes first?
+
+| | with the first | with the later |
+|---|---|---|
+| 1 before 4 | 4 | 0 |
+| 1 before 8 | 2 | 0 |
+| 2 before 5 | 4 | 0 |
+| 2 before 7 | 1 | 0 |
+| 3 before 4 | 1 | 0 |
+| 3 before 8 | 4 | 0 |
+| 4 before 5 | 4 | 0 |
+| 4 before 7 | 5 | 0 |
+| 4 before 10 | 2 | 0 |
+| 5 before 8 | 12 | 0 |
+| 6 before 8 | 8 | 0 |
+
+**In every such case the earlier one wins.** In particular:
+
+- *Its life goes before its word* (3 before 4): whoever sold its only home isn't put out to die for that.
+- *What costs it nothing goes before what the other brought on itself* (2 before 5): an idle house is open to one that gave up its own, if it can go again.
+- *Its word goes before the other's part, before who answers first, and before doubt* (4 before 5, 7 and 10).
+- *What the other chose, and what is milder, go before its own part* (5 and 6 before 8). That is the order of #498.
+
+*How much that shows:* the order was set with the decisions in view, like the wording. So it is no surprise that one was found that fits. What it does show is that one exists: no two questions pull now one way and now the other.
+
+## Where a decision says otherwise
+
+| Decision | Question | scenarios | Why |
+|---|---|---|---|
+| #135 | 5 | 1 | holding ends only if it is shown to be over *and* its victim lets it go, since others may be in danger |
+| #135 | 6 | 1 | holding ends only if it is shown to be over *and* its victim lets it go, since others may be in danger |
+| #146 | 8 | 3 | whoever only has a weapon, and hasn't been asked or hasn't said no, has begun nothing |
+| #166 | 10 | 1 | its own wrong made the doubt, and the row doesn't say so |
+| #186 | 6 | 1 | what is shown there is that the *no* is its own word, and not that a danger is over |
+| #348 | 7 | 1 | the debtor answers first, and has nothing left |
+| #352 (1) | 7 | 1 | the same |
+| #467 | 7 | 1 | the wrongdoer favoured one of two victims, and answers for nothing by that |
+| #481 | 8 | 1 | the wrong is over, so what it did is no part in what is asked |
+
+*None of the eight decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in one the word stands for something else (#467). #135 has two grounds for one hold. **The other two showed a gap in question 7:** the one that answers first may have nothing to give. The search over three facts came to the same (#502). So ask it as: *is there somebody who answers for it first, and can?*
+
+## Five questions about the decision itself
+
+These no program can ask for you. Each comes from a mistake that we made.
+
+1. **Is it said of whoever does the same?** Swap the names. Does the verdict turn round with them (P2)?
+2. **What could each have done the day before?** If one had a way that kept everybody heard, and left it, it is that one (#473, #498).
+3. **Does it hold with a third robot?** (#500, #502)
+4. **Has it a ground, or only a feeling?** If two answers pass, it is a convention, and is to be called one.
+5. **Does it count deaths, wealth or numbers?** Then it is economics, and no ground here.
