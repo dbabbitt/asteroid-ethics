@@ -27164,3 +27164,11 @@ theorem mirror_is_silent {S R : Type} (swap : S → S) (ex : R → R) (stays : S
   rwa [mirror] at k
 
 end AE.MirrorImages
+
+namespace AE.OthersOfAUse
+
+/-- **Whatever ends a use for want ends it for a greater one.** `takes u o`: from a user in want `u` the thing may be taken by one in want `o`. Two alike don't send each other away, and what a want ends a greater want ends. Then nobody loses a thing to one that is no worse off, however many degrees of want there are. So of all that being let finish says, only this is left to suppose: that a greater want doesn't count either. -/
+theorem only_to_greater_want {W : Type} (le : W → W → Prop) (takes : W → W → Prop) (alike : ∀ w, ¬ takes w w) (more : ∀ u o o', takes u o → le o o' → takes u o') (u o : W) (t : takes u o) : ¬ le o u :=
+  fun k => alike u (more u o u t k)
+
+end AE.OthersOfAUse

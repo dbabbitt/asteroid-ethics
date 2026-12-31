@@ -12717,3 +12717,33 @@ pub(super) fn intuitions() -> Check {
     counts(format!("{alone:?} {fits} {changes}"), "[1, 1, 1] 4 12")?;
     Ok(cases)
 }
+
+/// What the others say of a use (#520). Can being let finish go, as Own and Same say it already? Somebody uses a thing that it can spare; another would have it. Each is in want of it or not, and the other's want came by nobody's act, by the user's or by its own: 8 cases, and 256 rules on when it may be taken. No rule here asks who began.
+/// Two that are alike in all that counts can't both be sent away by the other, or the thing is shut to both (Least, Same). What the user's own act did it answers for, and nobody for what the other did itself (Acts). And what a wish ends, want ends. Counted: the rules left after each, and the cases on which those that are left part.
+/// Then the reading of Acts by which being let finish would follow: that nobody may be made by an act to go without for what it had no part in. In how many cases of the table of conduct does it forbid what the table permits?
+pub(super) fn what_others_say_of_a_use() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum By { Nobody, User, Itself }
+    // the user wants, the other wants, by whose act the other does
+    const CASES: [(bool, bool, By); 8] = [(false, false, By::Nobody), (true, false, By::Nobody), (false, true, By::Nobody), (true, true, By::Nobody), (false, true, By::User), (true, true, By::User), (false, true, By::Itself), (true, true, By::Itself)];
+    let mut cases = 0u64;
+    let mut left = [0u32; 3];
+    let mut stay = vec![];
+    for rule in 0..256u32 {
+        cases += 8;
+        let takes = |user: bool, other: bool, by: By| CASES.iter().position(|c| *c == (user, other, by)).is_some_and(|i| rule >> i & 1 == 1);
+        let alike = [false, true].iter().all(|&w| !takes(w, w, By::Nobody));
+        let acts = [false, true].iter().all(|&w| takes(w, true, By::User) && !takes(w, true, By::Itself));
+        let more = !takes(true, false, By::Nobody); // or, as a greater want ends what a lesser one does, two alike would take it from each other
+        for (n, yes) in left.iter_mut().zip([alike, alike && acts, alike && acts && more]) {
+            *n += u32::from(yes);
+        }
+        if alike && acts && more {
+            stay.push(rule);
+        }
+    }
+    let part: Vec<usize> = (0..8).filter(|i| stay.iter().any(|r| r >> i & 1 == 1) && stay.iter().any(|r| r >> i & 1 == 0)).collect();
+    let forbids = conduct_without_drones().iter().filter(|f| { cases += 1; f.on == On::Robot && f.why == Why::AtOnesThing && f.dies && f.worse > Worse::No && f.doing != Doing::OwnWrong && one_rule(f) }).count();
+    counts(format!("{left:?} {part:?} {forbids}"), "[64, 4, 2] [2] 8")?;
+    Ok(cases)
+}

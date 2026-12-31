@@ -303,6 +303,7 @@ const REGISTER: &[Entry] = &[
     ("517", InUse, Telling, &[Same], "The small model can be told from nine suppositions under the six priorities, and the eleven sentences stay for now"),
     ("518", InUse, Telling, &[Same], "The six priorities are headings, and a case is decided by the sentences under them"),
     ("519", InUse, Telling, &[Same], "Of two that Heard speaks for, it is asked whose act left it so, and where a case is its own mirror image nobody may use force"),
+    ("520", InUse, Telling, &[Own], "Being let finish stays a premise, for the one case that the other priorities leave open"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
