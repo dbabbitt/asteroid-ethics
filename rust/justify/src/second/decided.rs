@@ -75,6 +75,10 @@ pub(super) enum Kind {
     Made,
 }
 
+pub(super) fn say(f: F) -> &'static str {
+    SAYS.iter().find(|s| s.0 == f).map_or("", |s| s.1)
+}
+
 fn of_kind(k: Kind) -> &'static str {
     match k {
         Kind::Goes => "gives up a thing or a place",
@@ -93,7 +97,7 @@ pub(super) struct Decided {
     asks: &'static str,
     pub(super) facts: &'static [F],
     pub(super) ours: Rule,
-    rivals: Vec<(&'static str, Rule)>,
+    pub(super) rivals: Vec<(&'static str, Rule)>,
 }
 
 macro_rules! d {
@@ -286,7 +290,7 @@ pub(super) fn decided() -> Vec<Decided> {
 
 /// Decisions that say nothing of whom something goes against, with the reason.
 const ELSEWHERE: &[(&str, &str)] = &[
-    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506"),
+    ("about method, or how something is said", "31 151 161 165 177 191 192 194 196 202 204 213 248 250 253 284 307 311 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
     ("the same question as another row here", "193 242 246 249 255 282 283 285 286 289 292 301 315 316 322 325 363 379 397 409 454 465 471 472 503"),
@@ -305,7 +309,7 @@ pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
 }
 
 /// How a rule turns on a fact: how often it tells against it, and for it, all else being alike.
-fn turns_on(rule: Rule, worlds: &[(u32, W)], i: usize) -> (u32, u32) {
+pub(super) fn turning(rule: Rule, worlds: &[(u32, W)], i: usize) -> (u32, u32) {
     let at: BTreeMap<u32, bool> = worlds.iter().map(|(k, w)| (*k, rule(w))).collect();
     let (mut against, mut for_it) = (0, 0);
     for (k, v) in &at {
@@ -361,7 +365,7 @@ pub(super) fn decisions_as_code() -> Check {
     for d in &all {
         let ws = worlds(d.facts);
         scenarios += ws.len();
-        let turn: Vec<(u32, u32)> = (0..d.facts.len()).map(|i| turns_on(d.ours, &ws, i)).collect();
+        let turn: Vec<(u32, u32)> = (0..d.facts.len()).map(|i| turning(d.ours, &ws, i)).collect();
         for (name, rival) in &d.rivals {
             rivals += 1;
             cases += ws.len() as u64;
@@ -370,7 +374,7 @@ pub(super) fn decisions_as_code() -> Check {
                 return fail("a rival that says the same", (d.of, name));
             }
             rows.push((d.of, d.asks, *name, apart, ws.len()));
-            let its: Vec<bool> = (0..d.facts.len()).map(|i| turns_on(*rival, &ws, i) != (0, 0)).collect();
+            let its: Vec<bool> = (0..d.facts.len()).map(|i| turning(*rival, &ws, i) != (0, 0)).collect();
             let less = (0..its.len()).any(|i| turn[i] != (0, 0) && !its[i]);
             let more = (0..its.len()).any(|i| turn[i] == (0, 0) && its[i]);
             shapes[usize::from(less) + 2 * usize::from(more)] += 1;
@@ -405,7 +409,7 @@ pub(super) fn decisions_as_code() -> Check {
             n[3] += u32::from(b > 0);
             if a + b == 0 {
                 // each fact of a row has to turn ours, or a rival
-                if d.rivals.iter().all(|r| turns_on(r.1, &ws, i) == (0, 0)) {
+                if d.rivals.iter().all(|r| turning(r.1, &ws, i) == (0, 0)) {
                     idle.push((d.of, f));
                 }
                 continue;
@@ -421,7 +425,7 @@ pub(super) fn decisions_as_code() -> Check {
                 }
                 if i != j {
                     let off: Vec<(u32, W)> = ws.iter().filter(|(k, _)| k >> j & 1 == 0).copied().collect();
-                    *only_with.entry((f, g)).or_default() += u32::from(turns_on(d.ours, &off, i) == (0, 0));
+                    *only_with.entry((f, g)).or_default() += u32::from(turning(d.ours, &off, i) == (0, 0));
                 }
             }
         }
@@ -444,10 +448,9 @@ pub(super) fn decisions_as_code() -> Check {
     let mut by_turn: Vec<_> = facts.iter().collect();
     by_turn.sort_by_key(|(f, n)| (std::cmp::Reverse(n[1]), **f));
     for (f, n) in by_turn {
-        let says = SAYS.iter().find(|s| s.0 == *f).map_or("", |s| s.1);
+        let says = say(*f);
         page.push(format!("| {says} | {} | {} | {} | {} | {} | {} |", n[0], n[1], n[2], n[3], n[4], n[5]));
     }
-    let say = |f: F| SAYS.iter().find(|s| s.0 == f).map_or("", |s| s.1);
     page.push("== pulls".into());
     for ((f, g), [yes, no, else_]) in &pulls {
         if yes.len() + no.len() + else_.len() > 1 {

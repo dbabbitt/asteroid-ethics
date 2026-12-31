@@ -1874,6 +1874,7 @@ pub fn run(args: &[String]) -> String {
         Some("wrongs") => crate::wrongs::report(),
         Some("second") => crate::second::report(),
         Some("core") => crate::second::core(rest.get(1).map(String::as_str)),
+        Some("decisions") => crate::second::decisions(),
         Some("core-table") => crate::second::core_table(),
         Some("together") => crate::together::report(),
         Some("union-table") => crate::wrongs::union_table(),

@@ -26,6 +26,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #127 | #387 | not named there |
 | #129 | #484 | not named there |
 | #133 | #370 | kept up |
+| #133 | #515 | § on what is owed gives no ground for it |
 | #136 | #382 | *corrected:* which claim goes first |
 | #148 | #377 | *corrected:* who killed in defence |
 | #149 | #372 | not named there |

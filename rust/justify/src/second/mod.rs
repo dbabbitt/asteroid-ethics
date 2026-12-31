@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#514; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../../docs/premises.md #107–#112, #122–#164 and #166–#515; the searches of the withdrawn #215, #224, #233 and #234 are gone). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 //!
 //! - `goods.rs`: whose a thing is, what a use needs, when it is over, and what a ledger can show;
@@ -14,7 +14,8 @@
 //! - `verdicts.rs`: what docs/criticisms.md says that the model permits, asked of the two tables;
 //! - `decided.rs`: the decisions and their rivals as code, over one list of facts;
 //! - `faculties.rs`: what it takes to argue, which of it can be handed on, and what one is that has lost some;
-//! - `priorities.rs`: ten questions for a new case, in order, put to every decision.
+//! - `priorities.rs`: ten questions for a new case, in order, put to every decision;
+//! - `register.rs`: every decision, whether it is in use, its weight, and the six priorities.
 
 mod goods;
 mod need;
@@ -29,11 +30,12 @@ mod verdicts;
 mod decided;
 mod faculties;
 mod priorities;
+mod register;
 
-use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*, decided::decisions_as_code, faculties::handed_on, priorities::priorities};
+use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*, decided::decisions_as_code, faculties::handed_on, priorities::priorities, register::register};
 use rustc_hash::FxHashSet;
 
-pub use {premises::{core, core_table}, tables::SIX, verdicts::verdicts};
+pub use {premises::{core, core_table}, register::decisions, tables::SIX, verdicts::verdicts};
 
 type Check = Result<u64, String>;
 
@@ -72,7 +74,7 @@ fn counts(got: String, quoted: &str) -> Result<(), String> {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 375] = [
+    let checks: [(&str, &str, fn() -> Check); 376] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -448,6 +450,7 @@ pub fn report() -> String {
         ("over the fence", "#512", over_the_fence),
         ("light from the side", "#513", light_from_the_side),
         ("one lock against several", "#514", one_lock),
+        ("the decisions in one register", "#515", register),
     ];
     for (what, result, check) in checks {
         out += &match check() {

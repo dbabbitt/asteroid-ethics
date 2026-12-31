@@ -376,6 +376,7 @@ results proved in Lean, written a second time and tested over small cases
   over the fence                                   #512        holds in all 12 cases
   light from the side                              #513        holds in all 18 cases
   one lock against several                         #514        holds in all 250 cases
+  the decisions in one register                    #515        holds in all 3188 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
