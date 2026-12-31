@@ -332,6 +332,7 @@ const REGISTER: &[Entry] = &[
     ("546", InUse, Telling, &[Acts, Own], "That one was let in counts, by the word alone, as far as the word reached; that it counts after that is a decision (#406) and doesn't follow"),
     ("547", InUse, Shapes, &[Acts, Same], "What both did tells them apart no more than what neither did, and the next question is asked"),
     ("548", InUse, Shapes, &[Acts], "Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one"),
+    ("549", InUse, Telling, &[Told, Own], "Want that its owner couldn't tell of ends no claim, whoever speaks for need; what is left in question is want that is plain"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

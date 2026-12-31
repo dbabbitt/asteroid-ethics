@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-287 decisions: 278 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 101 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+288 decisions: 279 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 102 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-241 shape the model, 2 are conventions, and 35 say how something is told.
+241 shape the model, 2 are conventions, and 36 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -402,3 +402,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #546 | That one was let in counts, by the word alone, as far as the word reached; that it counts after that is a decision (#406) and doesn't follow | told: Acts, Own |
 | #547 | What both did tells them apart no more than what neither did, and the next question is asked | Acts, Same |
 | #548 | Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | Acts |
+| #549 | Want that its owner couldn't tell of ends no claim, whoever speaks for need; what is left in question is want that is plain | told: Told, Own |

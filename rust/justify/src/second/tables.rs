@@ -13597,3 +13597,29 @@ pub(super) fn turned_from_one() -> Check {
     counts(format!("{faults:?}"), "[[2, 0, 0], [0, 2, 2], [0, 0, 2], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Nobody told me (#549). Another comes to be in want of what I can surely spare. Nobody can tell me; or it tells one of the two that have such a thing; or it is plain to both of them. And I use mine meanwhile, or don't.
+/// Four rules on when my claim ends. Counted: I use what isn't mine any more, and nothing could have told me; whoever is in want picks by its word which of two loses; and my claim ends though nothing befell me and nobody did anything.
+pub(super) fn nobody_told_me() -> Check {
+    let mut faults = [[0u32; 3]; 4];
+    let mut cases = 0;
+    for known in 0..3u32 {
+        for uses in [false, true] {
+            cases += 1;
+            let (hidden, told, plain) = (known == 0, known == 1, known == 2);
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let ends = match rule {
+                    0 => true,    // as the want comes
+                    1 => !hidden, // as soon as I can tell
+                    2 => plain,   // only if everybody can tell without a word
+                    _ => false,   // it doesn't
+                };
+                f[0] += u32::from(ends && hidden && uses);
+                f[1] += u32::from(ends && told && rule > 0);
+                f[2] += u32::from(ends && !(told && rule > 0));
+            }
+        }
+    }
+    counts(format!("{faults:?}"), "[[1, 0, 6], [0, 2, 2], [0, 0, 2], [0, 0, 0]]")?;
+    Ok(cases)
+}
