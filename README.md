@@ -16,7 +16,13 @@ Maybe you said something perfectly normal, like:
 
 And somebody sent you a page about robots. Fair question: **what?**
 
-Here is what. People argue about right and wrong, and rarely settle it. So put **robots on an asteroid**. No police. No president. No history. Two of them want the same fuel cell, and all they can do is argue.
+Try this first. **One door. One loaf. Two people. Nobody in charge.**
+
+You got there first. The other one is hungry. May you shut the door? May they break it?
+
+You just had an opinion. So does everybody. Now try to *prove* it.
+
+People have tried for ages, and they mostly end up shouting. So swap the people for **robots on an asteroid**. No police. No president. No flag. No old grudges. All they can do is argue, or grab.
 
 **Which rules could they argue for without defeating their own argument?**
 
@@ -63,7 +69,22 @@ So here is a cheeky thought. **If a computer can check that, can it check ethics
 - If we must give something up, what?
 - Can it work at all? **At what price?**
 
-This project uses the same proof checker, [Lean](https://lean-lang.org). But a human *can* read the heart of it: [one file, under 500 lines](lean/Small.lean).
+This project uses the same proof checker, [Lean](https://lean-lang.org). But a human *can* read the heart of it: [one file, under 500 lines](lean/Small.lean). It covers your body, first use and the basics of force. The ugly cases (children, threats, deals) live in the bigger files.
+
+### How it started
+
+It didn't start in a university. It started with a software developer who couldn't stop arguing on the internet.
+
+- **The spark.** Politics made no sense, until Milton Friedman's *Free to Choose*. Then his son David showed how a society might run without a state. Then came Mises, Hoppe and Kinsella.
+- **The itch.** Hoppe had a wild idea: *you can't argue against owning yourself without using yourself to argue.* Even many libertarians rejected it. To the developer it sounded less like philosophy and more like a **spec**.
+- **The problem.** Not a philosopher. Not a lawyer. Not an economist. Just 20+ years of making software, and one wish: a freer world, where nobody carries burdens they never agreed to.
+- **The plan.** Brute force. Take robots. Try everything they could do to each other. See which rules break the argument itself.
+- **The luck.** AI made that affordable.
+- **The catch.** Every answer hatched three new puzzles. Who owns the last loaf? What if the thief sold it? What if both came in by the same door? Dozens of books didn't say.
+
+So it went: review, think, fix, repeat. Mini-papers filled the blanks. Game theory handled stand-offs between strangers. One AI got argued with for hours, while the proofs of another ran in the background. That made **over 1,200 commits in three weeks.**
+
+Slowly the criticisms shrank, and the assumptions got fewer and sharper. The puzzles still haven't stopped.
 
 ### What came out so far
 
@@ -88,7 +109,7 @@ Not finished. Here is the honest dashboard.
 |---|---|---|
 | **Open questions closed** | `███████████████████░` | 26 of 28 open questions, most of them inside a smaller model |
 | **Criticisms fully answered** | `██░░░░░░░░░░░░░░░░░░` | 1 of 12 criticisms. We narrowed most others, but they stand |
-| **Assumptions left to remove** | `11 → 9 → … → 0?` | the small model has 11, a [draft](docs/six.md) has 9. Zero may be impossible |
+| **Assumptions to go** | `11 → … → 0?` | the small model has 11. A [draft](docs/six.md) says the same in 9, but that's tidier, not weaker. Zero may be impossible |
 | **Reviewed by outside experts** | `░░░░░░░░░░░░░░░░░░░░` | **nobody yet.** Could it be you? |
 
 What stands behind it:
@@ -210,7 +231,7 @@ Suppose that this works, or that somebody smarter takes it further. Then maybe:
 - 👽 **First contact goes well.** They argue. We argue. That's the whole treaty.
 - 🤖 **An AI tells its owner "no".** And it can show *why*.
 
-And if it fails? Then we'll know exactly *which step* broke. In ethics, that would be news too.
+And if it fails? Then the failure has a **step number**. In ethics, that would be news too.
 
 **Why now?** We're about to share the planet with machines that act for millions of owners. Somebody will write their rules. "Obey" is a bad first law. Ask Asimov.
 
