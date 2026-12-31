@@ -12407,3 +12407,48 @@ pub(super) fn only_it_can_stop() -> Check {
     counts(format!("{found:?}"), "[[0, 0, 0, 0, 4], [8, 16, 12, 0, 0], [0, 4, 0, 0, 2], [0, 0, 0, 2, 0], [0, 0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Poured together (#508). My grain and yours are in one heap, up to four measures of each, and up to two were lost in the pouring. I poured, or you did, or the wind. Who may take how much? Four rules. Counted: somebody has more than it put in; somebody that did nothing has less than it put in, though whoever poured has something left; and the wind's loss falls on one alone.
+/// Then what can't be parted, a beam in a wall: it can come out and spoil nothing, or can't, and I put it in, or you, or neither. Who may use the whole, me, you, or both by turns? Counted under four rules: whoever joined them keeps the other from its own; and two of whom neither did anything are told apart; and somebody is held to what it could have back at no cost to the other.
+pub(super) fn poured_together() -> Check {
+    let mut cases = 0u64;
+    let mut heap = [[0u32; 3]; 4];
+    for (mine, yours, lost, by) in (1..=4u32).flat_map(|m| (1..=4u32).flat_map(move |y| (0..=2u32).flat_map(move |l| (0..3u32).map(move |b| (m, y, l, b))))).filter(|c| c.2 < c.0 + c.1) {
+        cases += 1;
+        let all = mine + yours;
+        let left = all - lost;
+        // in parts of a measure, so that shares come out whole
+        let (put, whole) = ([mine * 2 * all, yours * 2 * all], left * 2 * all);
+        let by_share = [mine * 2 * left, yours * 2 * left];
+        let whose_hand = match by {
+            0 => [whole - put[1].min(whole), put[1].min(whole)],
+            1 => [put[0].min(whole), whole - put[0].min(whole)],
+            _ => by_share,
+        };
+        let greater = if mine >= yours { [whole, 0] } else { [0, whole] };
+        for (has, n) in [greater, [whole / 2; 2], by_share, whose_hand].into_iter().zip(&mut heap) {
+            n[0] += u32::from(has[0] > put[0] || has[1] > put[1]);
+            n[1] += u32::from((by == 0 && has[1] < put[1] && has[0] > 0) || (by == 1 && has[0] < put[0] && has[1] > 0));
+            n[2] += u32::from(by == 2 && lost > 0 && (has[0] == put[0] || has[1] == put[1]));
+        }
+    }
+    #[derive(Clone, Copy, PartialEq)]
+    enum Use { Mine, Yours, Turns, Apart }
+    let mut joined = [[0u32; 3]; 4];
+    for (by, parts, mine_is_greater) in (0..12u32).map(|i| (i % 3, i / 3 % 2 == 1, i / 6 == 1)) {
+        cases += 1;
+        let rules = [
+            if mine_is_greater { Use::Mine } else { Use::Yours },
+            Use::Turns,
+            if parts { Use::Apart } else { Use::Turns },
+            match (parts, by) { (true, _) => Use::Apart, (_, 0) => Use::Yours, (_, 1) => Use::Mine, _ => Use::Turns },
+        ];
+        for (says, n) in rules.into_iter().zip(&mut joined) {
+            n[0] += u32::from(!parts && ((by == 0 && says != Use::Yours) || (by == 1 && says != Use::Mine)));
+            n[1] += u32::from(!parts && by == 2 && matches!(says, Use::Mine | Use::Yours));
+            n[2] += u32::from(parts && says != Use::Apart);
+        }
+    }
+    counts(format!("{heap:?} {joined:?}"), "[[87, 47, 12], [60, 56, 10], [0, 62, 0], [0, 0, 0]] [[2, 2, 6], [4, 0, 6], [4, 0, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}

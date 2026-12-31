@@ -15,11 +15,11 @@
 | 5 | Did the other bring it on itself: agree, know, or choose the last step? | 85 | 1 | then the other bears it | #498, #431, #440 |
 | 6 | Does something milder do, or is it shown to be over? | 82 | 2 | then no more than that, or nothing | R28, #160, #339 |
 | 7 | Is there somebody who answers for it first? | 42 | 3 | then that one is asked | #370, #500; *and can that one?* #502 |
-| 8 | Did it have every part in it that is asked about? | 114 | 4 | then it goes against it | #155, R31 |
+| 8 | Did it have every part in it that is asked about? | 115 | 4 | then it goes against it | #155, R31 |
 | 9 | Did it have none? | 65 | 0 | then it doesn't | R31 |
 | 10 | Is that on which it turns in doubt, by nobody's wrong? | 34 | 1 | then it is left alone | #156, R25 |
 
-They speak in 583 of 1210 scenarios. In the others the case turns on something finer, and the decisions are 389 for it and 238 against it.
+They speak in 584 of 1214 scenarios. In the others the case turns on something finer, and the decisions are 392 for it and 238 against it.
 
 ## Does the order matter?
 
@@ -69,6 +69,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 *They were made for this:* so here are the cases, none of which any result had, and what the questions said before anything was decided.
 
 - **A device that only its maker can stop** (#507). Is it hurt until it tells? The first question says no in every scenario. Is the code taken from it? They answer in seven scenarios of sixteen, all of them no, and are silent on the one that matters, where it did the wrong and the other would die. There the premises say yes.
+- **Goods poured together** (#508). They answer in one scenario of four: whoever joined what can't be parted gives way (question eight). That neither gives way if neither did it, and that what can be parted is parted, they leave open.
 
 *What it shows so far.* They say no to something at once, and seldom say yes. Where they are silent one still has to go through the premises.
 
