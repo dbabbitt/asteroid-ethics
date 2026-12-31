@@ -382,7 +382,7 @@ object from another (`from_elsewhere`).
 
 **For what one can spare, from two things that name no duty (#493, #495, #497).** Suppose that whether my loss counts turns on me alone, and not on how much you want the thing. That no refusal counts is among the rules that say so, and by it everybody may take from everybody. Suppose also that two don't take a thing from each other for ever. Then every use is a claim, and only then (`claim_iff_rests`). *The best reply is that a refusal needs a good reason.* Among those that can spare the thing nobody has one, and it goes round (`good_reason`). To stop that one has to weigh my reason against yours.
 
-**What remains.** Whoever weighs, and lets things follow need as fortunes change, refuses the step for what can be spared, and doesn't contradict itself. On the route by the test, for goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
+**What remains.** Whoever weighs, and lets things follow need as fortunes change, refuses the step for what can be spared, and doesn't contradict itself. *It has to say what a sale is (#503):* a loan until somebody needs the thing more, or else a word that counts from the one in want, and not from the one that has the thing. On the route by the test, for goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
 refutation of rules that forbid their own proposal, and loses every claim against others, self-ownership included. And the step to title
 isn't helped by it. On the route by the test it rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
 dialogues).

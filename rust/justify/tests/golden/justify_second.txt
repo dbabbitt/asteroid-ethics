@@ -364,6 +364,7 @@ results proved in Lean, written a second time and tested over small cases
   one after the other                              #500        holds in all 570 cases
   what can be handed on                            #501        holds in all 81152 cases
   whoever answers has nothing to give              #502        holds in all 20 cases
+  sold, and wanted back                            #503        holds in all 27648 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

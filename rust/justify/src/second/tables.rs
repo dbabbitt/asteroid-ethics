@@ -12351,3 +12351,29 @@ pub(super) fn nothing_to_give() -> Check {
     counts(format!("{found:?}"), "[[4, 0, 1], [0, 0, 1], [0, 2, 0], [0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// A loaf that was sold (#503). I have one to spare, sell it to you for a price, and say that I won't take it back. Then either of us may come into want, or a third. Who may take it now? Every rule that says, by three wants of the taker and three of the user, whether the one may take what the other can use: 512 of them; with a word that binds whoever gave it, and without.
+/// Counted, without and with such a word: rules under which nothing that may happen lets me have the loaf back; and under which nobody ever may take it from you.
+pub(super) fn sold_loaf() -> Check {
+    let (mut cases, mut found) = (0u64, [[0u32; 2]; 2]);
+    let mut by_word = 0;
+    for rule in 0..512u32 {
+        let takes = |taker: u32, user: u32| rule >> (3 * taker + user) & 1 == 1;
+        for (binds, n) in [false, true].into_iter().zip(&mut found) {
+            let mut safe = [true; 2];
+            for wants in 0..27u32 {
+                cases += 1;
+                let (mine, yours, thirds) = (wants % 3, wants / 3 % 3, wants / 9);
+                safe[0] &= binds || !takes(mine, yours);
+                // I go by the same rule as a third: what shuts it out shuts me out as well
+                safe[1] &= !takes(thirds, yours);
+            }
+            n[0] += u32::from(safe[0]);
+            n[1] += u32::from(safe[1]);
+        }
+        // the word says what the want would have let me do: there it is my saying so, and not how much I lose, that settles whether my loss counts
+        by_word += u32::from((0..9).any(|w| takes(w / 3, w % 3)));
+    }
+    counts(format!("{found:?} {by_word}"), "[[1, 1], [512, 1]] 511")?;
+    Ok(cases)
+}
