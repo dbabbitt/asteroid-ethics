@@ -13043,3 +13043,31 @@ pub(super) fn one_by_one_in_a_fight() -> Check {
     counts(format!("{held} {killed} {apart} {both:?} {wrong_one:?} {was_seen:?}"), "1362 1106 44 [678, 0] [2474, 0] [5802, 0, 0]")?;
     Ok(cases)
 }
+
+/// How little of "let me finish" is needed (#528). A thing that its user can surely spare. It has it in hand, has laid it down, or was driven off by a flood; or another is there, that came by or put it out, and gives way or refuses. And that other wishes for the thing, or is in want of it, or dies without it. Every rule on whether the user's claim stands in each of the 21.
+/// Asked: like losses, like verdicts (R37); more of a loss to its user never weakens the claim, and more of a loss to the other never strengthens it. How many rules are left? Then *one* verdict is granted, that the claim stands in one single case: how many rules are left after each?
+pub(super) fn one_case_granted() -> Check {
+    let mut cases = 0u64;
+    // where: 0 in hand, 1 laid down, 2 a flood, 3 came by and gives way, 4 came by and refuses, 5 put it out and gives way, 6 put it out and refuses
+    let loss = |place: u32| [0u32, 1, 1, 2, 2, 2, 2][place as usize];
+    let (mut kept, mut left): (u32, Vec<[bool; 9]>) = (0, vec![]);
+    for rule in 0..1u32 << 21 {
+        cases += 1;
+        let stands = |place: u32, want: u32| rule >> (3 * place + want) & 1 == 1;
+        let alike = (0..7).all(|p| (0..7).all(|q| loss(p) != loss(q) || (0..3).all(|w| stands(p, w) == stands(q, w))));
+        if !alike {
+            continue;
+        }
+        kept += 1;
+        let steady = (0..7).all(|p| (0..7).all(|q| (0..3).all(|w| (w..3).all(|v| loss(p) > loss(q) || !stands(q, v) || stands(p, w)))));
+        if steady {
+            left.push(std::array::from_fn(|i| stands([0, 1, 3][i / 3], i as u32 % 3)));
+        }
+    }
+    let after: [usize; 9] = std::array::from_fn(|i| left.iter().filter(|r| r[i]).count());
+    // the claim stands wherever the other doesn't die: the strongest rule short of title
+    let short = left.iter().filter(|r| (0..9).all(|i| r[i] || i % 3 == 2)).count();
+    let next = left.iter().filter(|r| r.iter().filter(|s| !**s).count() == 1).count();
+    counts(format!("{kept} {} {after:?} {short} {next}", left.len()), "512 20 [19, 16, 10, 16, 10, 4, 10, 4, 1] 4 1")?;
+    Ok(cases)
+}

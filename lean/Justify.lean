@@ -27172,3 +27172,16 @@ theorem only_to_greater_want {W : Type} (le : W → W → Prop) (takes : W → W
   fun k => alike u (more u o u t k)
 
 end AE.OthersOfAUse
+
+namespace AE.OneCase
+
+/-- **One verdict is enough, if it is the hardest.** `le a b`: in case `b` its user has no more to lose than in `a`, and the other no less. If a claim that stands in a harder case stands in every easier one, then whoever grants it in a hardest case has granted it in all. -/
+theorem one_case_is_enough {S : Type} (le : S → S → Prop) (stands : S → Prop) (easier : ∀ a b, le a b → stands b → stands a) (hard : S) (hardest : ∀ a, le a hard) (granted : stands hard) (a : S) : stands a :=
+  easier a hard (hardest a) granted
+
+/-- **And no easier one will do.** Whatever case is granted that isn't as hard, there is a rule that agrees on it, and on every easier one, and denies the hardest. -/
+theorem no_easier_case_is {S : Type} (le : S → S → Prop) (refl : ∀ a, le a a) (trans : ∀ a b c, le a b → le b c → le a c) (hard s : S) (less : ¬ le hard s) :
+    ∃ stands : S → Prop, (∀ a b, le a b → stands b → stands a) ∧ stands s ∧ ¬ stands hard :=
+  ⟨fun a => le a s, fun a b h k => trans a b s h k, refl s, less⟩
+
+end AE.OneCase

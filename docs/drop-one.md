@@ -24,7 +24,7 @@ The small model stands on eleven sentences ([core.md](core.md)). *Refuse one, an
 |---|---|---|
 | **1** being heard | that a rule is right though it silences some | you can guess that it is right, and never find out (#485) |
 | **2** only what tells against it | that need, or merit, tells *for* an act | whoever takes has a reason, and so has whoever takes from it (#488, #492) |
-| **3** let me finish | that whoever lacks may take what is surely to spare | very little, where it surely is to spare. *It is the strongest reply that we know.* It has to know how much one may ever need (#395). |
+| **3** let me finish | that whoever lacks may take what is surely to spare | very little, where it surely is to spare. *It is the strongest reply that we know.* It has to know how much one may ever need (#395). How small the quarrel is: #528 |
 | **4** arguing finds, it doesn't make | that a thing is mine only while I argue | who is silent, or asleep, has nothing (#487) |
 | **5** no right from a wrong | that whoever holds a thing has it | wrongdoers owe nothing |
 | **6** letting go | that whoever walks off has let go, or that nobody ever can | a lost hat is anybody's; or what was left behind is shut for ever |

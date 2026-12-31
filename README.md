@@ -114,8 +114,8 @@ Not finished. Here is the honest dashboard.
 
 What stands behind it:
 
-- **2417 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **527 results, each listing its assumptions.**
+- **2419 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
+- **528 results, each listing its assumptions.**
 - **805 published claims** checked, from 75 sources (fans, critics and neighbours).
 - One tiny asteroid (two miners, one rogue, three shifts) has 14.7 trillion possible histories. The checker counted every one. Bigger worlds, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).

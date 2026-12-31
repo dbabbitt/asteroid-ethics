@@ -159,6 +159,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #393 | #394, #395 | kept up |
 | #393 | #425 | kept up |
 | #393 | #448 | *corrected:* the papers say that P1 closes it |
+| #393 | #528 | the papers say the sentence whole, as core.md does (#406) |
 | #394 | #448 | *corrected:* the condition is gone from the papers |
 | #395 | #438 | *corrected:* the paper had "far more than it could ever use", and it is need that is known there; what surely nobody uses is open |
 | #395 | #492 | one thing more has to be known; the papers say "surely spare" and give no list |
