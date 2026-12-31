@@ -60,7 +60,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | neglect | `neglect_answered` | #361 |
 | who pays | `has_to_pay` | #370 |
 
-*Not tables of their own:* `fits`, `one_place_left` and `one_rule_with_step` (#523: the table on conduct, told besides who chose the last step), `thing_fits` (which cases there are), `one_answer_on_things` (the table of things, asked in another way), `against_rival_since` (that on two at once, as mended in #416), `first_answers` (whoever had the source of a harm before, #430, beside the tables on harms and on who pays).
+*Not tables of their own:* `fits`, `one_place_left`, `one_rule_with_step` and `one_rule_told_all` (#523, #525: the table on conduct, told besides who chose the last step, and whether an act helps by itself), `thing_fits` (which cases there are), `one_answer_on_things` (the table of things, asked in another way), `against_rival_since` (that on two at once, as mended in #416), `first_answers` (whoever had the source of a harm before, #430, beside the tables on harms and on who pays).
 
 *Compared:* one check asks both. *Through:* both were compared with a third, and agree with it where they meet. *Apart:* no case in common, for the reason given. That is said by hand, so **doubt it first**. *Open:* not done yet.
 

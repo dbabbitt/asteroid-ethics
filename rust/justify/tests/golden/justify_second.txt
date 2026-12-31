@@ -389,6 +389,7 @@ results proved in Lean, written a second time and tested over small cases
   taken while it was silent                        #521        holds in all 262160 cases
   careless                                         #522        holds in all 76 cases
   the last step in the six questions               #523        holds in all 3022 cases
+  what only it can stop, in the six questions      #525        holds in all 38432 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

@@ -7684,7 +7684,7 @@ pub(super) fn great_stores() -> Check {
 /// The six questions of docs/rules.md, word for word: a test in rust/tests/ledger.rs asks that the page has them so, and `six_questions` that they come to the one rule.
 /// Whoever changes a question changes it here, and in `six` below, or the build fails.
 pub const SIX: [&str; 6] = [
-    "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186).",
+    "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186). And what is done has to stop it by itself: no robot is made to act by force, not even whoever did the wrong (#355, #507).",
     "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437).",
     "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
@@ -12922,5 +12922,62 @@ pub(super) fn the_last_step() -> Check {
     }
     cases += histories;
     counts(format!("{turned:?} {histories} {apart:?}"), "[2, 32] 910 [28, 0]")?;
+    Ok(cases)
+}
+
+/// How an act on somebody is to stop a danger: by itself, or by bringing it to do something (#507).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Helps { ByItself, ByMakingItAct }
+
+/// The one rule, told also who chose the last step and how the act is to help: no robot is made to act by force, whatever it did (#355, #507).
+pub(super) fn one_rule_told_all(f: &Facts, step: Step, how: Helps) -> bool {
+    !(f.on == On::Robot && how == Helps::ByMakingItAct) && one_rule_with_step(f, step)
+}
+
+/// The six questions with the first one as it is worded since #525.
+fn six_told_all(f: &Facts, step: Step, how: Helps) -> [bool; 6] {
+    let mut asked = six_with_step(f, step);
+    asked[0] &= f.on != On::Robot || how == Helps::ByItself;
+    asked
+}
+
+/// What only it can stop, in the six questions (#525). *First,* every case of the table on a robot, with who chose the last step and with how the act is to help: do the six say what the rule says, and how many verdicts turn to no?
+/// *Then* the 32 cases of #507. The device still runs, so its maker still attacks. That it knows the code is sure, or in doubt by its own wrong, or surely not so; whoever had no part is no danger. May the code be taken, and may it be hurt until it tells? Counted: how often the six say otherwise than #507 on the taking, and on the hurting, as they were and as they are.
+pub(super) fn only_it_can_stop_in_six() -> Check {
+    let (mut cases, mut turned) = (0u64, 0u32);
+    for f in every_conduct().into_iter().filter(|f| f.on == On::Robot) {
+        for step in [Step::Nobody, Step::ItsOwn, Step::TheActors] {
+            for how in [Helps::ByItself, Helps::ByMakingItAct] {
+                cases += 1;
+                let (rule, asked) = (one_rule_told_all(&f, step, how), six_told_all(&f, step, how));
+                if rule != asked.iter().all(|yes| *yes) {
+                    return fail("the six questions and the rule", (f, step, how, asked, rule));
+                }
+                turned += u32::from(one_rule_with_step(&f, step) && !rule);
+            }
+        }
+    }
+    let mut apart = [0u32; 3];
+    let mut taken = 0u32;
+    for (set_it, knows, told, says_only, costs) in (0..32u32).map(|i| (i & 1 == 1, i & 2 > 0, i & 4 > 0, i & 8 > 0, i & 16 > 0)) {
+        cases += 1;
+        let surely = told && knows;
+        let may_know = !told || knows;
+        let is = match (set_it, surely, may_know) {
+            (true, true, _) => Is::Surely,
+            (true, _, true) => Is::DoubtByWrong,
+            _ => Is::SurelyNot,
+        };
+        let doing = if set_it { Doing::OwnWrong } else { Doing::NoWrong };
+        let on_it = |force, milder| Facts { on: On::Robot, guards: false, why: Why::Danger, is, doing, stake: 3, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder, clear: true, force };
+        // to lose its voice for good is as much as to be killed
+        let take = !says_only && six_told_all(&on_it(if costs { Force::Kill } else { Force::Hold }, false), Step::Nobody, Helps::ByItself).iter().all(|yes| *yes);
+        let hurt = on_it(Force::Harm, take);
+        taken += u32::from(take);
+        apart[0] += u32::from(take != (set_it && !says_only && (surely || (may_know && !costs))));
+        apart[1] += u32::from(six_with_step(&hurt, Step::Nobody).iter().all(|yes| *yes));
+        apart[2] += u32::from(six_told_all(&hurt, Step::Nobody, Helps::ByMakingItAct).iter().all(|yes| *yes));
+    }
+    counts(format!("{turned} {taken} {apart:?}"), "437 4 [0, 2, 0]")?;
     Ok(cases)
 }

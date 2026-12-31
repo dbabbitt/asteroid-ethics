@@ -161,6 +161,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #395 | #438 | *corrected:* the paper had "far more than it could ever use", and it is need that is known there; what surely nobody uses is open |
 | #395 | #492 | one thing more has to be known; the papers say "surely spare" and give no list |
 | #396 | #523 | both papers name the last step in the sixth question |
+| #396 | #525 | the short form in the papers is asked of a stop, and a stop is what the clause asks for |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |
@@ -258,6 +259,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #500 | #502 | not named there |
 | #504 | #524 | the papers name no such questions |
 | #505 | #506 | the papers say nothing of where the code has a premise |
+| #507 | #525 | the papers have no such device |
 | #508 | #511 | the papers say nothing of goods that were joined |
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |
 | #510 | #514 | the papers say nothing of who pays for keeping a thief off |
