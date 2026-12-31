@@ -7689,7 +7689,7 @@ pub const SIX: [&str; 6] = [
     "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
     "**Is nobody uninvolved left worse off?** (#174)",
-    "**Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157).",
+    "**Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157). Where two would die and there is room for only one, one that knowingly chose the last step that left it so is put out however it came in, and isn't struck for that; and whoever acts puts nobody out for such a step of its own (#498).",
 ];
 
 /// What the six questions answer (`mended`), and what they did as they were worded till #396. Not asked of a guardian that holds its ward, nor of whoever only wants to use another's thing.
@@ -12826,5 +12826,101 @@ pub(super) fn careless() -> Check {
         (0..2).for_each(|i| n[1 + i] += times[i]);
     }
     counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 15, 0], Say: [0, 0, 0]}")?;
+    Ok(cases)
+}
+
+/// Of two that would both die, and one place that is left: who chose the step, with both there, after which there was room for only one (#498)? Not asked of a drone, which answers for nothing.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(super) enum Step { Nobody, ItsOwn, TheActors }
+
+/// Is this somebody being put out of a place to die, for a life that is lost otherwise? Only there does the last step count.
+fn one_place_left(f: &Facts) -> bool {
+    f.on < On::Thing && f.why == Why::AtOnesThing && f.told_to_go && f.dies && f.stake == 3
+}
+
+/// The one rule, told also who chose the last step: whoever acts puts nobody out for what it chose itself, and one that chose it is put out as if it were there by its own wrong, but not struck for that.
+pub(super) fn one_rule_with_step(f: &Facts, step: Step) -> bool {
+    match step {
+        Step::TheActors if one_place_left(f) => false,
+        Step::ItsOwn if one_place_left(f) && f.on == On::Robot && f.force == Force::Hold => one_rule(&Facts { doing: Doing::OwnWrong, ..*f }),
+        _ => one_rule(f),
+    }
+}
+
+/// The six questions with the last one as it is worded since #523.
+fn six_with_step(f: &Facts, step: Step) -> [bool; 6] {
+    let mut asked = six(f, true);
+    if one_place_left(f) {
+        asked[5] = match step {
+            Step::TheActors => false,
+            Step::ItsOwn if f.on == On::Robot && f.force == Force::Hold => true,
+            _ => asked[5],
+        };
+    }
+    asked
+}
+
+/// The last step in the six questions (#523). *First,* every case of the table in which one is put out to die for a life, with each answer to who chose the last step: do the six questions say what the rule says, and how many verdicts does that answer turn, to yes and to no?
+/// *Then* the histories of #498, two robots whose homes go one by one till one is left. Told what the table asks, how the other came to be in the owner's last home, does the rule say who goes as #498 does? And without the last step, in how many doesn't it?
+pub(super) fn the_last_step() -> Check {
+    let (mut cases, mut turned) = (0u64, [0u32; 2]);
+    for f in every_conduct().into_iter().filter(|f| one_place_left(f) && !f.guards) {
+        for step in [Step::Nobody, Step::ItsOwn, Step::TheActors] {
+            cases += 1;
+            let (rule, asked) = (one_rule_with_step(&f, step), six_with_step(&f, step));
+            if rule != asked.iter().all(|yes| *yes) {
+                return fail("the six questions and the rule", (f, step, asked, rule));
+            }
+            match (one_rule(&f), rule) {
+                (false, true) => turned[0] += 1,
+                (true, false) => turned[1] += 1,
+                _ => {}
+            }
+        }
+    }
+    // whose home was lost, by whom (2: nobody), and whether it was chosen
+    let losses: Vec<(usize, usize, bool)> = (0..2).flat_map(|whose| [(0, true), (0, false), (1, true), (1, false), (2, false)].map(|(by, chosen)| (whose, by, chosen))).collect();
+    let mut apart = [0u32; 2];
+    let mut histories = 0;
+    for start in [[1u32, 1], [1, 2], [2, 1], [2, 2]] {
+        let mut open = vec![(start, vec![])];
+        while let Some((homes, past)) = open.pop() {
+            if homes[0] + homes[1] > 1 {
+                for &l in losses.iter().filter(|l| homes[l.0] > 0) {
+                    let mut h = homes;
+                    h[l.0] -= 1;
+                    open.push((h, past.iter().copied().chain([l]).collect::<Vec<_>>()));
+                }
+                continue;
+            }
+            histories += 1;
+            let (_, by, chosen) = past[past.len() - 1];
+            let owner = usize::from(homes[1] == 1);
+            let wronged = |r: usize| past.iter().any(|l| l.1 == r && l.0 == 1 - r);
+            let wrong = [0, 1].into_iter().find(|&r| wronged(r) && !wronged(1 - r));
+            // #498: whoever chose the last step; then the wrong; then whose act it was; then title
+            let goes = if chosen { by } else { wrong.unwrap_or(if by < 2 { by } else { 1 - owner }) };
+            // the other is in the owner's home: by its own wrong, by the owner's act, or by neither
+            let doing = match wrong {
+                Some(r) if r != owner => Doing::OwnWrong,
+                Some(_) => Doing::NoWrong,
+                None if by == owner => Doing::NoWrong,
+                None => Doing::WithoutLeave,
+            };
+            let step = match chosen {
+                true if by == owner => Step::TheActors,
+                true => Step::ItsOwn,
+                false => Step::Nobody,
+            };
+            // what the table can say of one that is there by the owner's act: it is put out by nobody, so nothing is told of its being left worse
+            let worse = if doing == Doing::NoWrong { Worse::No } else { Worse::Surely };
+            let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing, stake: 3, may_die: false, dies: true, worse, told_to_go: true, barred: false, milder: false, clear: true, force: Force::Hold };
+            for (n, s) in apart.iter_mut().zip([Step::Nobody, step]) {
+                *n += u32::from(one_rule_with_step(&f, s) != (goes != owner));
+            }
+        }
+    }
+    cases += histories;
+    counts(format!("{turned:?} {histories} {apart:?}"), "[2, 32] 910 [28, 0]")?;
     Ok(cases)
 }

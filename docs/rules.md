@@ -15,15 +15,14 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 3. **Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).
 4. **Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).
 5. **Is nobody uninvolved left worse off?** (#174)
-6. **Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157).
+6. **Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157). Where two would die and there is room for only one, one that knowingly chose the last step that left it so is put out however it came in, and isn't struck for that; and whoever acts puts nobody out for such a step of its own (#498).
 
 *Two acts are asked something else.* A guardian may hold its own ward if nobody uninvolved is left worse off, and may never put it out where it may die (#187, #247). Whoever only wants to use another's thing goes by the table of things.
 
 *Two cases that the second question has to be read with.* Whoever struck somebody may be held unless it is shown that it had to, or that by all it could tell it had to: that it struck is sure, and what is in doubt is its excuse (#372). Of two that fight one surely attacks, and a helper that can't tell which may hold both, alike, until it can ask (#346).
 
-*What the six don't ask.* Three things are decided beside them, by checks of their own. So that the six come to the table's answer in every case says nothing about these.
+*What the six don't ask.* Who chose the last step is asked since #523. Two things are still decided beside them, by checks of their own. So that the six come to the table's answer in every case says nothing about these.
 
-- **Who chose the step that left room for only one** (#473, #498). The six have no such fact. By them alone somebody that came in by its own wrong may be put out where a life is lost otherwise, though the owner ended its own other home.
 - **What only a wrongdoer can stop** (#507): whether a code may be taken from its hand or its head.
 - **Two at once** (#346): an act of the table touches one.
 

@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-261 decisions: 252 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 76 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+262 decisions: 253 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 77 a check, and 0 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-222 shape the model, 2 are conventions, and 28 say how something is told.
+222 shape the model, 2 are conventions, and 29 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -375,3 +375,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #520 | Being let finish stays a premise, for the one case that the other priorities leave open | told: Own |
 | #521 | That a thing is one's own only while one speaks for it is told as costing what criticism 3 costs, and no more | told: Own |
 | #522 | Whoever didn't see a harm coming answers for it only if something showed it that there was something to ask | Acts, Told |
+| #523 | Who chose the last step is asked in the sixth of the six questions, and the rule on conduct takes it in | told: Acts |

@@ -158,6 +158,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #394 | #448 | *corrected:* the condition is gone from the papers |
 | #395 | #438 | *corrected:* the paper had "far more than it could ever use", and it is need that is known there; what surely nobody uses is open |
 | #395 | #492 | one thing more has to be known; the papers say "surely spare" and give no list |
+| #396 | #523 | both papers name the last step in the sixth question |
 | #397 | #399 | kept up |
 | #399 | #405 | *corrected:* why the care is owed |
 | #402 | #406 | *corrected:* who goes without, in P1 |
@@ -251,6 +252,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #493 | #495 | the short paper gives it as mended |
 | #495 | #496 | both papers say it of each use since |
 | #497 | #520 | the papers say that P3 is a premise for what can be spared |
+| #498 | #523 | the papers have the rule already |
 | #500 | #502 | not named there |
 | #505 | #506 | the papers say nothing of where the code has a premise |
 | #508 | #511 | the papers say nothing of goods that were joined |
