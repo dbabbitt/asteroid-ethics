@@ -274,3 +274,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #515 | #519 | the papers name no priorities |
 | #528 | #533 | the papers have no such comparison |
 | #528 | #534 | the papers say the sentence whole, as core.md does (#406) |
+| #531 | #535 | the papers have no copies |

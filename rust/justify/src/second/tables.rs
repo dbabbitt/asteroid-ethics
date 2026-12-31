@@ -13219,3 +13219,27 @@ pub(super) fn not_by_the_weather() -> Check {
     counts(format!("{} {:?} {} {:?}", left.len(), after(&left), still.len(), after(&still)), "20 [19, 16, 10, 16, 10, 4, 10, 4, 1] 4 [3, 3, 3, 2, 2, 2, 1, 1, 1]")?;
     Ok(cases)
 }
+
+/// Moved, or dead (#535). One robot stands there, and remembers being the one that built the house. It was reset and remembers nothing; or its parts were changed one by one while it went on; or what it thinks with was carried into another frame; or it is a copy, and the old one is still there; or a copy, and the old one was destroyed. It wanted that, a stranger did it without asking, or a fault.
+/// Four rules on whether it is the one that built the house. Counted: whether it is turns on what was done to somebody else; two are the one; one that was there all along isn't any more, though it did nothing; and whoever destroyed a robot against its word has ended nobody.
+pub(super) fn moved_or_dead() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 4]; 4]);
+    let is_it = |rule: usize, way: u32| match rule {
+        0 => way != 0,           // whoever remembers it
+        1 => way == 0,           // whoever is made of the same parts
+        2 => way != 0 && way != 3, // whoever remembers it, if nobody else is there that does
+        _ => way < 3,            // whoever went on; a second one never is
+    };
+    for (way, by) in (0..5u32).flat_map(|w| (0..3u32).map(move |b| (w, b))) {
+        cases += 1;
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let it = is_it(rule, way);
+            f[0] += u32::from(way >= 3 && it != is_it(rule, 7 - way));
+            f[1] += u32::from(way == 3 && it);
+            f[2] += u32::from(way < 3 && !it && by != 0);
+            f[3] += u32::from(way == 4 && by == 1 && it);
+        }
+    }
+    counts(format!("{faults:?}"), "[[0, 3, 2, 1], [0, 0, 4, 0], [6, 0, 2, 1], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
