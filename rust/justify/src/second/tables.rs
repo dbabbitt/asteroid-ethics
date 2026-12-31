@@ -13169,3 +13169,29 @@ pub(super) fn left_to_a_machine() -> Check {
     counts(format!("{faults:?} {may:?}"), "[[182, 0], [14, 0], [0, 66], [0, 0]] [[31, 31], [1, 1], [0, 1], [0, 1]]")?;
     Ok(cases)
 }
+
+/// To take a thing back from one that would die without it (#533). It is a room, a coat on its back in the cold, a loaf in its hand, or a loaf on the shelf. It has it by a wrong, in good faith, or since a leave that is over. Its owner would die without it as well, or not.
+/// Four rules on whether the owner's hand may take it now. Counted: somebody would go on living if nobody did anything, and dies by a hand, though the owner would have lived; an owner is kept from its own though nothing goes on that its hand would end; a coat is told otherwise than a room, all else being the same; and an owner dies for want of its own, which the other has by a wrong or bought from a thief.
+pub(super) fn taken_off_its_back() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 4]; 4]);
+    // kind: 0 a room, 1 a coat, 2 in the hand, 3 on the shelf. How: 0 by a wrong, 1 in good faith, 2 a leave that is over
+    let works = |kind: u32| kind < 2;
+    let may = |rule: usize, kind: u32, how: u32, owner_too: bool| match rule {
+        0 => kind != 0 || owner_too && how != 2, // goods always, a room only if its owner would die as well
+        1 => true,
+        2 => false,
+        _ => !works(kind) || owner_too && how != 2, // what works by itself as a room, whatever it is called
+    };
+    for (kind, how, owner_too) in (0..4u32).flat_map(|k| (0..3u32).flat_map(move |h| [(k, h, false), (k, h, true)])) {
+        cases += 1;
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let it = may(rule, kind, how, owner_too);
+            f[0] += u32::from(it && works(kind) && !owner_too);
+            f[1] += u32::from(!it && !works(kind));
+            f[2] += u32::from(kind == 1 && it != may(rule, 0, how, owner_too));
+            f[3] += u32::from(owner_too && how != 2 && !it);
+        }
+    }
+    counts(format!("{faults:?}"), "[[3, 0, 4, 0], [6, 0, 0, 0], [0, 12, 0, 8], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}

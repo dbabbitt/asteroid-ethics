@@ -134,7 +134,7 @@ pub(super) enum Whose { Nobodys, Holders, Askers, Thirds, Untold }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(super) enum How { NotInHand, InOwnRight, ByWrong, GoodFaith, LeaveOver, Gift }
 
-/// What sort of thing: what is used up; a place; a part that its holder argues with.
+/// What sort of thing: what is used up; a place, or whatever keeps one alive as a place does while it does nothing, such as a coat in the cold (#533); a part that its holder argues with.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(super) enum Sort { Loaf, Place, Part }
 

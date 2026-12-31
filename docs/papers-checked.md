@@ -123,6 +123,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #352 | #455 | kept up |
 | #352 | #456 | kept up |
 | #352 | #524 | the same |
+| #352 | #533 | the papers speak of putting out, and of no coat |
 | #355 | #363 | not named there |
 | #356 | #358, #375 | *corrected:* what an agent may do |
 | #356 | #433 | kept up |
@@ -271,3 +272,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |
 | #510 | #514 | the papers say nothing of who pays for keeping a thief off |
 | #515 | #519 | the papers name no priorities |
+| #528 | #533 | the papers have no such comparison |
