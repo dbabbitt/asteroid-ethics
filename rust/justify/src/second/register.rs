@@ -320,6 +320,7 @@ const REGISTER: &[Entry] = &[
     ("534", InUse, Telling, &[Acts, Own], "That one may finish with what one can surely spare comes to two mild sentences: one may lay a thing down and have it back, and whose it is doesn't change by the weather"),
     ("535", InUse, Shapes, &[Acts, Same], "A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on"),
     ("536", InUse, Shapes, &[Acts, Told], "A mind that is only stored is a thing; a machine that is switched off and would argue in its own body is asleep"),
+    ("537", InUse, Shapes, &[Own, Acts], "What was agreed for being late is due as far as it was handed over beforehand, and not if the other made one late"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.

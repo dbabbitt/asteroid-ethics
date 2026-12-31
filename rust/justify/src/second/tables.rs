@@ -13268,3 +13268,26 @@ pub(super) fn on_a_shelf() -> Check {
     counts(format!("{faults:?}"), "[[6, 0, 0, 0], [0, 3, 4, 0], [0, 3, 4, 6], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Ten times if I'm late (#537). An amount was only promised for that case, or was handed over beforehand on that condition. It is less than what the delay costs the other, as much, or more. It was late by its own choice, a storm held it up, or the other did.
+/// Four rules on what passes. Counted: a bare word moved a thing; what was handed over on a condition didn't pass though the condition came; and somebody has more by having made the condition come itself.
+pub(super) fn if_i_am_late() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 3]; 4]);
+    for (given, amount, by) in [false, true].into_iter().flat_map(|g| (1..4u32).flat_map(move |a| (0..3u32).map(move |b| (g, a, b)))) {
+        cases += 1;
+        let loss = 2u32;
+        let passes = [
+            amount,                                   // what was agreed
+            amount.min(loss),                         // what was agreed, and never more than the loss
+            if given { amount } else { 0 },           // what was handed over
+            if given && by != 2 { amount } else { 0 }, // the same, unless the other brought it about
+        ];
+        for (it, f) in passes.into_iter().zip(&mut faults) {
+            f[0] += u32::from(!given && it > 0);
+            f[1] += u32::from(given && by != 2 && it < amount);
+            f[2] += u32::from(by == 2 && it > 0);
+        }
+    }
+    counts(format!("{faults:?}"), "[[9, 0, 6], [9, 2, 6], [0, 0, 3], [0, 0, 0]]")?;
+    Ok(cases)
+}
