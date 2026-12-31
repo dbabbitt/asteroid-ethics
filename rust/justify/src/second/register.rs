@@ -307,6 +307,7 @@ const REGISTER: &[Entry] = &[
     ("521", InUse, Telling, &[Own], "That a thing is one's own only while one speaks for it is told as costing what criticism 3 costs, and no more"),
     ("522", InUse, Shapes, &[Acts, Told], "Whoever didn't see a harm coming answers for it only if something showed it that there was something to ask"),
     ("523", InUse, Telling, &[Acts], "Who chose the last step is asked in the sixth of the six questions, and the rule on conduct takes it in"),
+    ("524", InUse, Shapes, &[Acts], "A debtor's gift isn't reached while the debtor itself can still pay, and the seventh question asks whether whoever answers first can"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
@@ -332,6 +333,7 @@ const OF_FACTS: &[(F, Option<(Priority, bool)>)] = &[
     (F::avert, Some((Acts, true))),
     (F::keeps, Some((Acts, true))),
     (F::third, Some((Acts, false))),
+    (F::can_pay, Some((Acts, false))),
     (F::o_part, Some((Acts, false))),
     (F::o_knew, Some((Acts, false))),
     (F::o_paid, Some((Acts, true))),
@@ -660,6 +662,6 @@ pub(super) fn mirror_images() -> Check {
         }
     }
     let by: Vec<String> = by.iter().map(|(p, l)| format!("{p:?} {}", l.len())).collect();
-    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "395 [160, 80, 16, 32, 16, 16] 16 19 [\"Heard 16\", \"Own 3\", \"Acts 8\", \"Told 1\", \"Least 1\"]")?;
+    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "400 [160, 80, 16, 32, 16, 16] 16 19 [\"Heard 16\", \"Own 3\", \"Acts 9\", \"Told 1\", \"Least 1\"]")?;
     Ok(cases)
 }

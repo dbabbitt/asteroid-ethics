@@ -50,6 +50,7 @@ facts! {
     sure: "that on which it turns is sure",
     shown: "others can tell what tells for it",
     third: "somebody else answers for it, or caused it",
+    can_pay: "whoever answers for it first still can",
     o_first: "the other had the thing first",
     o_grave: "the other loses its life or its voice otherwise",
     o_wants: "the other is in want, short of that",
@@ -191,10 +192,10 @@ pub(super) fn decided() -> Vec<Decided> {
         // docs/decisions.md
         d!("#346 (3)" Force "May a helper hold one of two that fight, when it can't tell who began?" [did shown] |w| w.did && !w.shown; "it stands by" false),
         d!("#346 (6)" Goes "May its food be eaten that it surely can't have any more?" [sure o_wants] |w| w.sure; "it is left to rot" false; "whoever is in want" w.o_wants),
-        d!("#348" Goes "Does a claim follow what a debtor gave away?" [spare third o_grave] |w| w.spare || (w.o_grave && w.third); "it follows any gift" true; "none" false),
+        d!("#348" Goes "Does a claim follow what a debtor gave away?" [spare third can_pay o_grave] |w| !w.can_pay && (w.spare || (w.o_grave && w.third)); "whether or not the debtor can pay" w.spare || (w.o_grave && w.third); "it follows any gift" true; "none" false),
         d!("#349" Goes "May what keeps it alive be stopped?" [keeps] |w| !w.keeps; "not by hand nor by machine" false; "all may be taken" true),
         d!("#351" Say "Does its no give way to whoever has the drone in hand?" [undo o_part] |w| w.undo && !w.o_part; "whoever has it decides all" true; "nobody decides" false),
-        d!("#352 (1)" Goes "Is a debtor's gift taken from it, though it lives in it?" [grave o_grave third] |w| !w.grave || (w.o_grave && w.third); "at once" true),
+        d!("#352 (1)" Goes "Is a debtor's gift taken from it, though it lives in it?" [grave o_grave third can_pay] |w| !w.can_pay && (!w.grave || (w.o_grave && w.third)); "whether or not the debtor can pay" !w.grave || (w.o_grave && w.third); "at once" true),
         d!("#353 (2)" Goes "Does a gift that came back to it still answer for the debt?" [gave_up] |w| true; "it is its own again" false; "unless it bought it back" !w.gave_up),
         d!("#355" Made "Is a surgeon made to finish?" [did o_grave agreed] |w| false; "whoever began" w.did && w.o_grave; "whoever agreed to" w.agreed),
         d!("#356" Say "Is its machine's slip binding?" [o_knew meant] |w| !w.o_knew; "only what it meant" w.meant),
@@ -302,7 +303,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {

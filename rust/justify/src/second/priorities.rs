@@ -43,7 +43,7 @@ const QUESTIONS: [Question; 10] = [
         let milder = c.any(&[F::less]) && ((k == Kind::Force && !c.not(&[F::sure])) || (k == Kind::Goes && c.any(&[F::grave])));
         (milder || (matches!(k, Kind::Force | Kind::Owes) && c.any(&[F::shown]))).then_some(false)
     }),
-    ("Is there somebody who answers for it first?", |_, c| (c.any(&[F::third]) && !c.any(&[F::did, F::wrong, F::saw, F::o_grave, F::sure])).then_some(false)),
+    ("Is there somebody who answers for it first, and can?", |_, c| (c.any(&[F::can_pay]) || (c.any(&[F::third]) && !c.any(&[F::did, F::wrong, F::saw, F::o_grave, F::sure]) && !c.not(&[F::can_pay]))).then_some(false)),
     ("Did it have every part in it that is asked about?", |k, c| {
         let open = c.asked(F::sure) || c.not(&[F::o_grave, F::o_paid, F::o_first, F::spare, F::shown, F::idle]) || c.any(&[F::o_paid, F::first, F::third, F::o_part, F::less]);
         let act = k != Kind::Goes || c.any(&[F::did, F::wrong, F::over, F::avert, F::going]);

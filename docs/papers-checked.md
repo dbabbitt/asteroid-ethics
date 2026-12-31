@@ -111,6 +111,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #345 | #408 | *corrected:* who goes without, in P1 |
 | #345 | #455 | kept up |
 | #347 | #405 | not named there |
+| #348 | #524 | the papers say nothing of when a gift is reached |
 | #350 | #437 | not named there |
 | #351 | #460 | kept up |
 | #352 | #360, #371, #373 | not named there |
@@ -118,6 +119,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #352 | #436 | kept up |
 | #352 | #455 | kept up |
 | #352 | #456 | kept up |
+| #352 | #524 | the same |
 | #355 | #363 | not named there |
 | #356 | #358, #375 | *corrected:* what an agent may do |
 | #356 | #433 | kept up |
@@ -254,6 +256,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #497 | #520 | the papers say that P3 is a premise for what can be spared |
 | #498 | #523 | the papers have the rule already |
 | #500 | #502 | not named there |
+| #504 | #524 | the papers name no such questions |
 | #505 | #506 | the papers say nothing of where the code has a premise |
 | #508 | #511 | the papers say nothing of goods that were joined |
 | #509 | #510 | the papers say nothing of who pays for keeping a thief off |

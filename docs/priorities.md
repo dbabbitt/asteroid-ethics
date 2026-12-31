@@ -10,16 +10,16 @@
 |---|---|---|---|---|---|
 | 1 | Would it be made to act? | 16 | 0 | nobody is made to serve | #355, #361 |
 | 2 | Does it surely cost it nothing, or can it have the thing back when it wants it? | 13 | 0 | then it is open to the other | #113, #436 |
-| 3 | Would it lose its life or its voice, and the other wouldn't? | 73 | 1 | then it stays | #341 |
+| 3 | Would it lose its life or its voice, and the other wouldn't? | 75 | 1 | then it stays | #341 |
 | 4 | Did it let go of it, or agree? | 69 | 2 | then it is bound by that | R5, #195 |
 | 5 | Did the other bring it on itself: agree, know, or choose the last step? | 94 | 1 | then the other bears it | #498, #431, #440 |
 | 6 | Does something milder do, or is it shown to be over? | 83 | 2 | then no more than that, or nothing | R28, #160, #339 |
-| 7 | Is there somebody who answers for it first? | 43 | 3 | then that one is asked | #370, #500; *and can that one?* #502 |
+| 7 | Is there somebody who answers for it first, and can? | 54 | 1 | then that one is asked | #370, #500; #502, #524 |
 | 8 | Did it have every part in it that is asked about? | 123 | 5 | then it goes against it | #155, R31 |
 | 9 | Did it have none? | 74 | 0 | then it doesn't | R31 |
 | 10 | Is that on which it turns in doubt, by nobody's wrong? | 35 | 1 | then it is left alone | #156, R25 |
 
-They speak in 623 of 1310 scenarios. In the others the case turns on something finer, and the decisions are 426 for it and 261 against it.
+They speak in 636 of 1326 scenarios. In the others the case turns on something finer, and the decisions are 427 for it and 263 against it.
 
 ## Does the order matter?
 
@@ -60,12 +60,10 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #284 | 8 | 1 | it had a part in the other's being there, and a body answers for nothing (#145) |
 | #285 | 3 | 1 | it would die of it, and it is in the body of one that says no (#284) |
 | #311 | 4 | 2 | it says yes since its maker locked that in, so the yes isn't its own |
-| #348 | 7 | 1 | the debtor answers first, and has nothing left |
-| #352 (1) | 7 | 1 | the same |
 | #467 | 7 | 1 | the wrongdoer favoured one of two victims, and answers for nothing by that |
 | #481 | 8 | 1 | the wrong is over, so what it did is no part in what is asked |
 
-*None of the eleven decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in two the word stands for something else (#311, #467). In two somebody's body is at stake, which goes before the questions (#284, #285). #135 has two grounds for one hold. **The other two showed a gap in question 7:** the one that answers first may have nothing to give. The search over three facts came to the same (#502). So ask it as: *is there somebody who answers for it first, and can?* The program still asks the first half only, and the two are counted above as disagreeing.
+*None of the nine decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in two the word stands for something else (#311, #467). In two somebody's body is at stake, which goes before the questions (#284, #285). #135 has two grounds for one hold. **Two more showed a gap in question 7** (#348, #352): the one that answers first may have nothing to give. The search over three facts came to the same (#502). Since #524 the program asks that too, and the two are gone from the list.
 
 ## Cases put to them since
 

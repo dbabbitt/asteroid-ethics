@@ -1,6 +1,6 @@
 # The decisions as code
 
-Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 183 questions, 276 rivals, 33 facts, 1310 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 183 questions, 278 rivals, 34 facts, 1326 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
 
 **How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
 
@@ -27,9 +27,9 @@ A row asks whether something goes against somebody. Some decisions ask something
 4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
 5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
 6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it. *But for one (#379):* whoever buys a thing that somebody needs so as to undo a harm, and could have been told so, gives it up. It loses nothing for good by that, as it has its price back from the seller (#522).
-7. **Rivals mostly leave something out.** They drop a fact that we ask 337 times, and bring one in that we don't 119 times. What they drop most is that it had a part in it, and what becomes of the other. *So 168 of the 276 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 68 only bring something in, and 35 do both.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 342 times, and bring one in that we don't 119 times. What they drop most is that it had a part in it, and what becomes of the other. *So 170 of the 278 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 68 only bring something in, and 35 do both.
 
-*In the program's words:* rivals that drop facts only: 168; that bring facts in only: 68; that do both: 37; that ask the same: 3.
+*In the program's words:* rivals that drop facts only: 170; that bring facts in only: 68; that do both: 37; that ask the same: 3.
 
 ## What had not been decided
 
@@ -138,6 +138,7 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | it can surely spare it | 10 | 4 | 4 | 0 | 6 | 8 |
 | the other paid, or gave up its own, in good faith | 4 | 4 | 3 | 1 | 4 | 0 |
 | the other can give it back and go again | 4 | 4 | 4 | 0 | 5 | 0 |
+| whoever answers for it first still can | 2 | 2 | 0 | 2 | 5 | 0 |
 | it meant it | 8 | 1 | 1 | 0 | 1 | 7 |
 | it gave up its own for it, in good faith | 3 | 1 | 0 | 1 | 1 | 2 |
 | it can wait, or have it by turns | 3 | 1 | 1 | 0 | 2 | 2 |
@@ -175,12 +176,14 @@ Both hold, one tells against it and the other for it. Which one wins?
 | it agreed | the other's own chosen act left it so | #511 | #311 | – |
 | that on which it turns is sure | it refuses | – | – | #181, #186 |
 | that on which it turns is sure | others can tell what tells for it | – | #444 | #186 |
+| somebody else answers for it, or caused it | whoever answers for it first still can | – | #348, #352 (1) | – |
 | the other had the thing first | something milder does as well | – | #512, #513 | – |
 | the other loses its life or its voice otherwise | it had the thing first | – | #463 | #502 (4) |
 | the other loses its life or its voice otherwise | it is there, or has it, by the other's leave | – | – | #341, #406 (4), #461 |
 | the other loses its life or its voice otherwise | it would lose its life or its voice | – | – | #157, #167, #326, #341, #507 (1), #499 (3), #352 (1), #371 (2), #406 (4), #407, #410, #411, #455 |
 | the other loses its life or its voice otherwise | something milder does as well | – | #150, #162, #163, #480 | #410 |
 | the other loses its life or its voice otherwise | somebody else answers for it, or caused it | – | #500 | #502 (3) |
+| the other loses its life or its voice otherwise | whoever answers for it first still can | – | #348, #352 (1) | – |
 | the other loses its life or its voice otherwise | the other knew of it | – | #31, #463 | – |
 
 *Only one pair is decided both ways:* a wrong, and that the other agreed. In #128 the victim of an attack pardons its attacker, and knows what it does. In #368 a seller said "it is yours at once" to a liar. *So what somebody agreed to counts as far as it could tell what it was agreeing to* (#365).
@@ -391,13 +394,15 @@ The first fact turns the decision only where the second holds. In how many decis
 | #346 (3) | May a helper hold one of two that fight, when it can't tell who began? | it stands by | 1 of 4 |
 | #346 (6) | May its food be eaten that it surely can't have any more? | it is left to rot | 2 of 4 |
 | #346 (6) | May its food be eaten that it surely can't have any more? | whoever is in want | 2 of 4 |
-| #348 | Does a claim follow what a debtor gave away? | it follows any gift | 3 of 8 |
-| #348 | Does a claim follow what a debtor gave away? | none | 5 of 8 |
+| #348 | Does a claim follow what a debtor gave away? | whether or not the debtor can pay | 5 of 16 |
+| #348 | Does a claim follow what a debtor gave away? | it follows any gift | 11 of 16 |
+| #348 | Does a claim follow what a debtor gave away? | none | 5 of 16 |
 | #349 | May what keeps it alive be stopped? | not by hand nor by machine | 1 of 2 |
 | #349 | May what keeps it alive be stopped? | all may be taken | 1 of 2 |
 | #351 | Does its no give way to whoever has the drone in hand? | whoever has it decides all | 3 of 4 |
 | #351 | Does its no give way to whoever has the drone in hand? | nobody decides | 1 of 4 |
-| #352 (1) | Is a debtor's gift taken from it, though it lives in it? | at once | 3 of 8 |
+| #352 (1) | Is a debtor's gift taken from it, though it lives in it? | whether or not the debtor can pay | 5 of 16 |
+| #352 (1) | Is a debtor's gift taken from it, though it lives in it? | at once | 11 of 16 |
 | #353 (2) | Does a gift that came back to it still answer for the debt? | it is its own again | 2 of 2 |
 | #353 (2) | Does a gift that came back to it still answer for the debt? | unless it bought it back | 1 of 2 |
 | #355 | Is a surgeon made to finish? | whoever began | 2 of 8 |
