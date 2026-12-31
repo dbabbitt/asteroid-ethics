@@ -123,7 +123,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 | 10 | a wrongdoer may be harmed for what is over | yes, with an exception to being heard, for wrongdoers |
 | 11 | the victim bears the doubt | only with 5 or 8 refused as well (#482) |
 
-*So this isn't proved from nothing.* The first is granted by whoever claims to have found that a rule is right, and not by one that guesses (#485). The others can each be refused without contradiction. What the model shows is what one gives up with each.
+*So this isn't proved from nothing.* The first is granted by whoever claims to have found that a rule is right (#485), or wants to find out whether it is (#539), and not by one that guesses and leaves it at that. The others can each be refused without contradiction. What the model shows is what one gives up with each.
 
 **What was left out, and what it would add.**
 - *Drones* (R8, R9): that whoever may argue one day may not be kept from it, and what a guardian may do.

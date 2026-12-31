@@ -254,6 +254,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #473 | #498 | *corrected:* that a wrong goes before whose step was the last |
 | #477 | #481 | not named there |
 | #485 | #493 | the papers say it of rules claimed to be right for all, which is that |
+| #485 | #539 | the papers say that a critic may still guess, which holds of one that has no wish to find out |
 | #487 | #516 | the papers count P4 as a premise; a line says that its first half is a clause of P2 |
 | #487 | #521 | the papers keep the first half of P4 as a sentence |
 | #488 | #492 | the papers speak of the owner only, and what they say of it stands |

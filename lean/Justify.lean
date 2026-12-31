@@ -27194,3 +27194,18 @@ theorem mild_case_is_enough {P W : Type} (le : P → P → Prop) (stands : P →
   easier p hard w (hardest p) (weather hard mild w granted)
 
 end AE.NotByTheWeather
+
+/-! ## Only a guess (#539) -/
+
+namespace AE.OnlyAGuess
+
+/-- **Whoever wants to find out has to hear everyone.** `keeps has`: it still holds on to its rule when the others have the objections `has`. Suppose that it goes by those it hears, that it holds the rule where nobody has anything against it, and that it gives the rule up where something stands. Nothing is supposed of what it claims. Then it hears everyone, as long as there could be one objection it has no answer to. -/
+theorem wants_to_find_out {R O : Type} (answered : O → Prop) (o : O) (hard : ¬ answered o) (heard : R → Prop) (keeps : (R → O → Prop) → Prop)
+    (by_heard : ∀ a b : R → O → Prop, (∀ r, heard r → ∀ o, a r o ↔ b r o) → (keeps a ↔ keeps b))
+    (guesses : keeps fun _ _ => False) (gives_up : ∀ has : R → O → Prop, keeps has → ∀ r o, has r o → answered o) : ∀ r, heard r := by
+  intro p
+  refine Classical.byContradiction fun n => hard ?_
+  have same := by_heard (fun _ _ => False) (fun r _ => r = p) fun r k _ => ⟨fun f => f.elim, fun e => n (e ▸ k)⟩
+  exact gives_up _ (same.1 guesses) p o rfl
+
+end AE.OnlyAGuess

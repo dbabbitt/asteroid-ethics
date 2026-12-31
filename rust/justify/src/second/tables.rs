@@ -13319,3 +13319,32 @@ pub(super) fn you_watched_me_build() -> Check {
     counts(format!("{faults:?}"), "[[3, 0, 0, 1], [0, 2, 0, 0], [0, 0, 3, 2], [0, 0, 0, 1], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
+
+/// Only a guess (#539). Somebody says that a rule is right for all. It doesn't care whether it is so; or it wants to find out; or it would like to be right, but not at any price; or it says that it has found it. There are two others, and each of them may have an objection. It hears neither, one or both, and hears them for nothing or at a price. It gives its rule up if it hears an objection.
+/// Counted first: in how many of the eight cases it does as it said. Then Illies's step, for two that judge and that each value their own judging, and perhaps the other's: in how many of the four cases each has valued rightly, if something is good only where all value it, and if it is good for whoever values it. Last: in how many of three ways one thing can go to two so that both finish with it.
+pub(super) fn only_a_guess() -> Check {
+    let (mut cases, mut fits) = (0u64, [0u32; 4]);
+    for (heard, dear) in (0..4u32).flat_map(|h| [(h, false), (h, true)]) {
+        cases += 1;
+        // it can be left with a wrong rule, and never learn of it
+        let blind = (0..4u32).any(|has| has != 0 && has & heard == 0);
+        for (who, n) in fits.iter_mut().enumerate() {
+            *n += u32::from(match who {
+                0 => true,          // it doesn't care
+                1 | 3 => !blind,    // it wants to find out, or has found it
+                _ => !blind || dear, // it would like to be right, if that costs nothing
+            });
+        }
+    }
+    let (mut for_all, mut for_one) = (0u32, 0u32);
+    for (a, b) in [(false, false), (false, true), (true, false), (true, true)] {
+        cases += 1;
+        let values = |who: usize, whose: usize| who == whose || [a, b][who];
+        for_all += u32::from((0..2).all(|i| (0..2).all(|x| !values(i, x) || (0..2).all(|j| values(j, x)))));
+        for_one += u32::from((0..2).all(|i| values(i, i)));
+    }
+    // who has the one thing: nobody, the first, the second
+    let both = (0..3usize).filter(|&who| (1..3).all(|r| who == r)).count();
+    counts(format!("{fits:?} {for_all} {for_one} {both}"), "[8, 2, 5, 2] 1 4 0")?;
+    Ok(cases + 3)
+}

@@ -303,7 +303,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {

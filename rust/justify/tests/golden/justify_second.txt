@@ -403,6 +403,7 @@ results proved in Lean, written a second time and tested over small cases
   on a shelf                                       #536        holds in all 18 cases
   if I am late                                     #537        holds in all 18 cases
   you watched me build                             #538        holds in all 12 cases
+  only a guess                                     #539        holds in all 15 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
