@@ -59,7 +59,7 @@ A computer can check that. So we let it.
 
 ## The big question
 
-In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines. The computer says yes. [No human understands it yet](https://www.sciencedaily.com/releases/2026/12/261220235615.htm).
+In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines. The computer says yes. Humans are still catching up: by mid-December, volunteers had [signed off 3 of its 803 parts](https://arxiv.org/abs/2612.08225).
 
 So here is a cheeky thought. **If a computer can check that, can it check ethics?**
 
@@ -69,7 +69,7 @@ So here is a cheeky thought. **If a computer can check that, can it check ethics
 - If we must give something up, what?
 - Can it work at all? **At what price?**
 
-This project uses the same proof checker, [Lean](https://lean-lang.org). But a human *can* read the heart of it: [one file, under 500 lines](lean/Small.lean). It covers your body, first use and the basics of force. The ugly cases (children, threats, deals) live in the bigger files.
+This project uses the same proof checker, [Lean](https://lean-lang.org). One big difference: ethics needs assumptions that people fight about, and no computer can check those for you. But a human *can* read the heart of it: [one file, under 500 lines](lean/Small.lean). It covers your body, first use and the basics of force. The ugly cases (children, threats, deals) live in the bigger files.
 
 ### How it started
 
@@ -93,7 +93,7 @@ Slowly the criticisms shrank, and the assumptions got fewer and sharper. The puz
 | May I own you? | **No.** Not even if you signed. |
 | Who owns the ice? | Whoever used it first, till they let it go. |
 | May 2 robots outvote 1 and take its drill? | **No.** |
-| May I fight back? | **Yes.** Use what it takes to stop the attack. Then stop. |
+| May I fight back? | **Yes.** Use no more than it takes to stop the attack. Then stop. |
 | May I punish the thief afterwards? | **No.** But the thief owes you. |
 | May I copy your idea? | **Yes.** You still have it. |
 | May Bob get better rules than Susan? | **No.** Same case, same answer. |
@@ -114,10 +114,10 @@ Not finished. Here is the honest dashboard.
 
 What stands behind it:
 
-- **2417 theorems in the Lean files.** No gaps in them.
+- **2417 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
 - **524 results, each listing its assumptions.**
 - **805 published claims** checked, from 75 sources (fans, critics and neighbours).
-- One tiny asteroid has 14.7 trillion possible histories. The checker counted every one.
+- One tiny asteroid (two miners, one rogue, three shifts) has 14.7 trillion possible histories. The checker counted every one. Bigger worlds, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).
 
 **The goal:** an ethic that nobody can argue against without already granting it. For your *body*, it gets close. For your *stuff*, it still needs assumptions that you may refuse.
@@ -152,7 +152,7 @@ Sure, if everybody involved agreed to it first. Ten friends may vote on pizza. T
 
 <details><summary><b>What about taxes?</b></summary><br>
 
-If you agreed, it's a fee. If you didn't, then in the model collecting it doesn't make the money theirs, whoever votes for it and whatever you get back. That doesn't settle any real tax law. Real history is messier than an asteroid.
+If you freely agreed, it's a fee. If you didn't, then in the model collecting it doesn't make the money theirs, whoever votes for it and whatever you get back. That doesn't settle any real tax law. Real history is messier than an asteroid.
 </details>
 
 <details><summary><b>Can Bob be treated differently than Susan?</b></summary><br>
@@ -263,7 +263,7 @@ All twelve of our best shots against ourselves: [`docs/criticisms.md`](docs/crit
 You don't need to buy the philosophy. Take the method:
 
 - **Turn a policy into code.** Then let a computer hunt for cases where it clashes with itself.
-- **Set default rules for AI agents** that meet without sharing an owner, a contract or a court. [Here's a draft](docs/without-agreement.md).
+- **Set default rules for AI agents** that meet without sharing an owner, a contract or a court. [Here's a draft](docs/without-agreement.md). Nobody has tried it on real agents yet.
 
 **The pitch:** *"We test rules the way you test software, before they hurt somebody."*
 
@@ -277,15 +277,16 @@ cd asteroid-ethics/rust && cargo build --release
 ./target/release/ae sim --showcase   # watch robots mine, quarrel and settle it
 ./target/release/ae justify          # check the core claim
 cd ../lean && lean Small.lean        # check the small proof (about a second)
+cd .. && ./reproduce.sh              # check everything (much longer)
 ```
 
-You need [Rust](https://rustup.rs), and [Lean 4](https://lean-lang.org) for the proofs. `./reproduce.sh` checks everything.
+You need [Rust](https://rustup.rs), and [Lean 4](https://lean-lang.org) for the proofs.
 
 ![Two miners reading one rule differently: own readings feud, common ground doesn't](docs/img/mixed-conventions.gif)
 
 *Two miners read one rule differently. Each follows its own reading, and they feud to the end. Then both keep to what they share, and nobody fights.*
 
-**No coding?** Open this repository in an AI assistant that reads files, and ask it: *"I think [your objection]. Which assumption does that attack, and what does it cost me?"*
+**No coding?** Open this repository in an AI assistant that reads files, and ask it: *"I think [your objection]. Which assumption does that attack, and what does it cost me?"* AIs misread things, so make it show you the file.
 
 ## Read the real thing
 

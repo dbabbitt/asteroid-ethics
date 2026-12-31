@@ -28,6 +28,14 @@ A robot holds a claim. Somebody objects. Whether the objection tells against the
 
 ## What wasn't tested
 
+**How far the table goes.** *Yes* and *no* are about one small exchange: a claim, an objection and a fact, each of them true or false. The helpers may do whatever they like there, and may all lie together. Left out are
+
+- an old message that is passed off as a new one, a seal that is broken, and what holds after a secret was stolen;
+- words that mean two things, and helpers that explain a word well enough for one to catch them when they err;
+- a faculty that is there by halves, or on some days only. In doubt it counts as there (#188), and that is our choice of who bears the doubt.
+
+*A seal shows that whoever has the secret sent it.* It doesn't show who that is, nor that it was free to refuse.
+
 These belong to it by reading, and not by a test:
 
 - to tell what one did oneself from what others did or what merely happened, for nobody can answer for an act that it doesn't know to be its own;

@@ -8,7 +8,7 @@ stand together, and not that they are right: what they rest on is in [premises.m
 
 ## Six questions
 
-An act that touches somebody, or somebody's thing, is permitted if the answer to each is yes. `ae justify second` asks them of every situation, and they come to the table below in each (#396).
+An act that touches somebody, or somebody's thing, is permitted if the answer to each is yes. One *no* is enough to forbid it, so the order is only for reading. `ae justify second` asks them of every situation that the program can state and that they are meant for, 14,240 of them, and they come to the table below in each (#396). *We wrote both,* so that shows that they say the same, and not that either is right.
 
 1. **Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186).
 2. **Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437).
@@ -16,6 +16,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 4. **Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).
 5. **Is nobody uninvolved left worse off?** (#174)
 6. **Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157). Where two would die and there is room for only one, one that knowingly chose the last step that left it so is put out however it came in, and isn't struck for that; and whoever acts puts nobody out for such a step of its own (#498).
+
+*An example.* Somebody comes at you with a hammer. May you break its arm? **1** yes, an attack. **2** yes, you see it. **3** yes, an arm for a life. **4** only if you couldn't as well shut the door. **5** yes, nobody else is near. **6** isn't in question, since you don't kill. *So if there is a door, no, and if there is none, yes.*
 
 *Two acts are asked something else.* A guardian may hold its own ward if nobody uninvolved is left worse off, and may never put it out where it may die (#187, #247). Whoever only wants to use another's thing goes by the table of things.
 
