@@ -13071,3 +13071,38 @@ pub(super) fn one_case_granted() -> Check {
     counts(format!("{kept} {} {after:?} {short} {next}", left.len()), "512 20 [19, 16, 10, 16, 10, 4, 10, 4, 1] 4 1")?;
     Ok(cases)
 }
+
+/// One of several (#530). Two to four robots; one of them is about to kill, and nobody can tell which. Some can be seen to be harmless. Whoever is about to do it would kill the others there as well, or only somebody else. Each lets itself be held meanwhile, or refuses, or can't be asked in time. Who may be held, by the six questions asked of each by itself?
+/// Four rules: all that may be it; nobody; whoever refuses; and what the six say. Counted: one that had no part is held against its word; one is left that let itself be held, or that would be saved by it and can't be asked; and it is sure who it is, and it is left.
+pub(super) fn one_of_several() -> Check {
+    let (mut cases, mut faults, mut stopped) = (0u64, [[0u32; 3]; 4], [0u32; 4]);
+    for n in 2..=4u32 {
+        for code in 0..n * (1 << n) * 3u32.pow(n) * 2 {
+            let (it, harmless, answers, all_die) = (code % n, code / n % (1 << n), code / n / (1 << n) % 3u32.pow(n), code / n / (1 << n) / 3u32.pow(n) == 1);
+            if harmless >> it & 1 == 1 {
+                continue; // it can't be seen to be harmless
+            }
+            cases += 1;
+            let seen = |m: u32| harmless >> m & 1 == 1;
+            let (yes, no) = (|m: u32| answers / 3u32.pow(m) % 3 == 0, |m: u32| answers / 3u32.pow(m) % 3 == 1);
+            let alone = (0..n).filter(|m| !seen(*m)).count() == 1;
+            let six_say = |m: u32| {
+                let base = Facts { on: On::Robot, guards: false, why: Why::Danger, is: Is::Doubt, doing: Doing::NoWrong, stake: 3, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold };
+                let as_danger = Facts { is: if seen(m) { Is::SurelyNot } else if alone { Is::Surely } else { Is::Doubt }, doing: if alone { Doing::OwnWrong } else { Doing::NoWrong }, ..base };
+                // for its own sake: it dies otherwise, unless it is the one, so that it only may; and to be held costs it nothing for good
+                let for_it = Facts { why: Why::ForItsSake, is: Is::Doubt, barred: no(m), ..base };
+                yes(m) && !seen(m) || [as_danger, for_it].iter().enumerate().any(|(k, f)| (k == 0 || (all_die && !seen(m))) && six_told_all(f, Step::Nobody, Helps::ByItself).iter().all(|yes| *yes))
+            };
+            let rules: [Vec<bool>; 4] = [(0..n).map(|m| !seen(m)).collect(), vec![false; n as usize], (0..n).map(|m| !seen(m) && no(m)).collect(), (0..n).map(six_say).collect()];
+            for ((held, f), s) in rules.iter().zip(&mut faults).zip(&mut stopped) {
+                let has = |m: u32| held[m as usize];
+                f[0] += u32::from((0..n).any(|m| m != it && has(m) && no(m)));
+                f[1] += u32::from((0..n).any(|m| !seen(m) && (yes(m) || (all_die && !no(m))) && !has(m)));
+                f[2] += u32::from(alone && !has(it));
+                *s += u32::from(has(it));
+            }
+        }
+    }
+    counts(format!("{faults:?} stopped {stopped:?}"), "[[2394, 0, 0], [0, 4422, 846], [2394, 4422, 564], [0, 0, 0]] stopped [5904, 0, 1968, 3375]")?;
+    Ok(cases)
+}

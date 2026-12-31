@@ -42,6 +42,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #180 | #370 | kept up |
 | #180 | #478 | kept up |
 | #184 | #481 | kept up |
+| #185 | #530 | the papers have the rule that nobody is held on a doubt it did not make |
 | #188 | #418 | kept up |
 | #188 | #422 | *corrected:* not while its guardian is robbed of it |
 | #190 | #250 | kept up |
