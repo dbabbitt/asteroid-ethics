@@ -2,125 +2,116 @@
 
 ![Three mining robots arguing on an asteroid ledge over an ice seam, a fuel cell, and a rack of drills](docs/img/banner.jpg)
 
-**Can you prove, like a theorem, that stealing is wrong? This project tries. And it shows its work.**
+## "Give me one reason"
 
-## Hi! Did somebody send you here?
+Somewhere past Mars, a mining robot called **Kit** finds ice. Ice means water, air and fuel. Kit starts to drill.
 
-Maybe you said something perfectly normal, like:
+Then **Rook** lands. Rook has a bigger drill and an almost empty tank. It comes from another company, in another country, with other laws. Earth is twenty minutes away by radio. Nobody is coming.
 
-> *"Libertarian ethics doesn't make sense."*
->
-> *"Without government, warlords would rule the world."*
->
-> *"Right and wrong are just opinions."*
+"I'm taking the ice," says Rook.
 
-And somebody sent you a page about robots. Fair question: **what?**
+"You can't. I was here first."
 
-Try this first. **One door. One loaf. Two people. Nobody in charge.**
+"Who says that first counts?"
 
-You got there first. The other one is hungry. May you shut the door? May they break it?
+"The law."
 
-You just had an opinion. So does everybody. Now try to *prove* it.
+"Yours, not mine."
 
-People have tried for ages, and they mostly end up shouting. So swap the people for **robots on an asteroid**. No police. No president. No flag. No old grudges. All they can do is argue, or grab.
+"Most robots would agree with me."
 
-**Which rules could they argue for without defeating their own argument?**
+"Three of my friends land tonight. Then most of us agree with *me*."
 
-A computer can check that. So we let it.
+"It's just **wrong!**"
 
-## The gist, in 30 seconds
+"That's an opinion," says Rook. "I have a drill. **Give me one reason that isn't just an opinion.**"
 
-> **A rule that gags its critics can't claim that it won the debate.**
->
-> If you say your rule is right, people must be able to object. They object with their bodies. So your rule must leave everybody their body. Slavery fails right there.
->
-> Property needs a bit more: *if I may start using something nobody has, I may finish.* Grant that and a few more small steps, and the rest follows: no theft, no conquest, no "we voted, so it's ours".
->
-> A computer checks each step. The project lists every assumption, so you can pick the one you reject.
+Kit has nothing.
 
-**For your spouse:** "It's unit tests, but for ethics."
+**And neither do we.** Plato wrote a scene like this some 2,400 years ago: a man bursts in and says that justice is whatever suits the stronger. In 1739 David Hume saw why he's so hard to beat. You can pile up facts all day, and they never add up to *"you shouldn't"*. Since then, every attempt to prove right from wrong has stood on something that the other side could shrug at. None has convinced everybody.
 
-**For your friends:** "It's Sudoku. You accept a few numbers, and they force the rest."
+So we vote, or we shout, or the bigger drill wins.
 
-**For your boss:** "It's a rulebook for AI agents that don't share an owner."
+### Then Kit notices something
 
-## Find your bit
+Rook is *still talking.*
+
+It could have taken the ice by now. Instead it asked for a reason. And you can't ask somebody for a reason while you hold that they may be silenced for giving the wrong one.
+
+"You asked me," says Kit. "So you need me here, in one piece, free to say no. **A rule that lets you shut me up can't win an argument with me. It can only end it.**"
+
+Rook lowers the drill.
+
+That may have saved Kit. *It hasn't saved the ice.* For that, Kit needs one more step: **"if I may start, I may finish."** Rook can still refuse that step. But what does refusing cost? What else falls with it? And is there a better answer that neither of them has thought of?
+
+**That's where this project comes in. We're trying to finish Kit's argument.**
+
+## Why should you care about Kit?
+
+Because you've been Kit. Somebody had the votes, the money or the muscle, and all you had was *"but that's wrong"*.
+
+And because Rook is being built right now. Soon your AI will deal with a stranger's AI: another owner, another country, no judge in between. Somebody has to decide what it does **when nobody can make it behave.**
+
+A law needs police. A vote needs a winner. But a reason that the other side can *check for itself* needs neither. It works between enemies. It works between strangers. It might even work past Mars.
+
+That's why we want a **proof**, and not one more opinion. Nobody has to trust us, like us or vote for us. You follow the steps. If you don't like where they lead, you have to point at the one you refuse.
+
+- **If it holds,** two strangers with nothing in common still have somewhere to start.
+- **If it breaks,** we'll know at which step. After all this time, that would be news too.
+
+*No proof stops a drill.* It only takes away the excuse.
+
+## So we built the asteroid
+
+Inside a computer. No police, no president, no flag, no old grudges. The robots can argue, or they can grab.
+
+Then we ask the same thing, over and over: **which rules can they argue for without defeating their own argument?**
+
+- **We try everything.** On one tiny asteroid, with two miners, one rogue and three shifts, there are 14.7 trillion possible histories. The computer counted every one.
+- **We prove what we can.** A proof checker called [Lean](https://lean-lang.org) goes through each step. It doesn't care who wrote it, or who's famous.
+- **We list every assumption.** A computer can't tell you whether those are true. That part is up to you.
+- **We attack our own answers.** A thief sells the ice. Two robots come in by one door. Each puzzle tends to hatch three more.
+
+The idea isn't ours. The philosopher Hans-Hermann Hoppe put it in words in the 1980s: you can't argue against owning yourself without using yourself to argue. Many philosophers said no, and so did many fellow libertarians. They've fought over it in words ever since. **We're the ones who handed it to a machine.**
+
+### What the robots found so far
+
+| Kit asks | The model says |
+|---|---|
+| May Rook own me? | **No.** Not even if I signed. |
+| Whose ice is it? | Whoever used it first, till they let it go. |
+| Three friends outvote me. Is my drill theirs? | **No.** |
+| May I fight back? | **Yes.** Use no more than it takes to stop the attack. Then stop. |
+| May I punish Rook afterwards? | **No.** But Rook owes you. |
+| May Rook copy my drill? | **Yes.** You still have yours. |
+| Do I get better rules, being Kit? | **No.** Same case, same answer. |
+| Rook's tank is empty. Must I share? | **Nobody may force you.** That's the painful one. |
+
+If that sounds libertarian: mostly, yes. Nobody gets to be comfortable, though. It overrules Rothbard on enslaving criminals. It parts with Kinsella, respectfully, on [force after the attack ends](docs/literature.md#kinsella). And that last row hurts, so we don't hide it.
+
+## Your turn: be Rook
+
+Find the answer that beats Kit. Three ways in:
+
+- **"I don't grant you that step."** Which one? [Here's what each costs you](docs/drop-one.md).
+- **"Your answers are awful."** Some are. [We keep a list](docs/criticisms.md).
+- **"Two of your steps clash."** That would sink the whole thing. [Show us](https://github.com/e2/asteroid-ethics/issues), and your name goes on the wreck.
+
+Or try it on your friends tonight. **One door. One loaf. Two people. Nobody in charge.** You got there first, and the other one is hungry. May you shut the door? May they break it? Everybody at the table will have an answer. Now ask for one reason that isn't just an opinion.
+
+## Where to next?
 
 | You are… | Go to |
 |---|---|
 | curious | [Quick answers](#quick-answers) |
+| building with AI | [Is there a use for this?](#business-is-there-a-use-for-this) |
+| here for the sci-fi | [What if it works?](#what-if-it-works) |
 | a libertarian | [What you can claim](#libertarians-what-you-can-claim) |
 | a critic | [How to sink this project](#critics-how-to-sink-this-project) |
 | wondering if it's finished | [How far along is it?](#how-far-along-is-it) |
-| wondering why it matters | [What's at stake](#whats-at-stake) |
-| running a business | [Is there a use for this?](#business-is-there-a-use-for-this) |
+| wondering who would do this | [Meanwhile, on Earth](#meanwhile-on-earth) |
 | a philosopher or a Lean user | [Read the real thing](#read-the-real-thing) |
 | a coder | [Run it](#run-it) |
-
-## The big question
-
-In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines. The computer says yes. Humans are still catching up: by mid-December, volunteers had [signed off 3 of its 803 parts](https://arxiv.org/abs/2612.08225).
-
-So here is a cheeky thought. **If a computer can check that, can it check ethics?**
-
-- Humans are messy. Can we start with robots?
-- Follow the logic ruthlessly. Where does it go?
-- Does it still land on libertarianism? On anarcho-capitalism?
-- If we must give something up, what?
-- Can it work at all? **At what price?**
-
-This project uses the same proof checker, [Lean](https://lean-lang.org). One big difference: ethics needs assumptions that people fight about, and no computer can check those for you. But a human *can* read the heart of it: [one file, under 500 lines](lean/Small.lean). It covers your body, first use and the basics of force. The ugly cases (children, threats, deals) live in the bigger files.
-
-### How it started
-
-It didn't start in a university. It started with a software developer who couldn't stop arguing on the internet.
-
-- **The spark.** Politics made no sense, until Milton Friedman's *Free to Choose*. Then his son David showed how a society might run without a state. Then came Mises, Hoppe and Kinsella.
-- **The itch.** Hoppe had a wild idea: *you can't argue against owning yourself without using yourself to argue.* Even many libertarians rejected it. To the developer it sounded less like philosophy and more like a **spec**.
-- **The problem.** Not a philosopher. Not a lawyer. Not an economist. Just 20+ years of making software, and one wish: a freer world, where nobody carries burdens they never agreed to.
-- **The plan.** Brute force. Take robots. Try everything they could do to each other. See which rules break the argument itself.
-- **The luck.** AI made that affordable.
-- **The catch.** Every answer hatched three new puzzles. Who owns the last loaf? What if the thief sold it? What if both came in by the same door? Dozens of books didn't say.
-
-So it went: review, think, fix, repeat. Mini-papers filled the blanks. Game theory handled stand-offs between strangers. One AI got argued with for hours, while the proofs of another ran in the background. That made **over 1,200 commits in three weeks.**
-
-Slowly the criticisms shrank, and the assumptions got fewer and sharper. The puzzles still haven't stopped.
-
-### What came out so far
-
-| Question | The model says |
-|---|---|
-| May I own you? | **No.** Not even if you signed. |
-| Who owns the ice? | Whoever used it first, till they let it go. |
-| May 2 robots outvote 1 and take its drill? | **No.** |
-| May I fight back? | **Yes.** Use no more than it takes to stop the attack. Then stop. |
-| May I punish the thief afterwards? | **No.** But the thief owes you. |
-| May I copy your idea? | **Yes.** You still have it. |
-| May Bob get better rules than Susan? | **No.** Same case, same answer. |
-| Must I feed the hungry? | **Nobody may force you.** That's the painful one. |
-
-Libertarian? Mostly. Comfortable? Not always. It overrules Rothbard on enslaving criminals. It parts with Kinsella, respectfully, on [force after the attack ends](docs/literature.md#kinsella). And it doesn't hide the price.
-
-## How far along is it?
-
-Not finished. Here is the honest dashboard.
-
-| | | |
-|---|---|---|
-| **Open questions closed** | `███████████████████░` | 26 of 28 open questions, most of them inside a smaller model |
-| **Criticisms fully answered** | `██░░░░░░░░░░░░░░░░░░` | 1 of 12 criticisms. We narrowed most others, but they stand |
-| **Assumptions to go** | `11 → … → 0?` | the small model has 11. A [draft](docs/six.md) says the same in 9, but that's tidier, not weaker. Zero may be impossible |
-| **Reviewed by outside experts** | `░░░░░░░░░░░░░░░░░░░░` | **nobody yet.** Could it be you? |
-
-What stands behind it:
-
-- **2423 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **550 results, each listing its assumptions.**
-- **861 published claims** checked, from 82 sources (fans, critics and neighbours).
-- One tiny asteroid (two miners, one rogue, three shifts) has 14.7 trillion possible histories. The checker counted every one. Bigger worlds, it can't.
-- When we find a mistake, we [write it down](docs/patterns.md).
-
-**The goal:** an ethic that nobody can argue against without already granting it. For your *body*, it gets close. For your *stuff*, it still needs assumptions that you may refuse.
 
 ## Quick answers
 
@@ -204,7 +195,7 @@ So don't trust the AI. [Rerun the checks](#run-it). [This page](docs/ai-part.md)
 It starts from an argument by Hans-Hermann Hoppe, an anarcho-capitalist, and lands close to it. But it wasn't allowed to cheat: no punishment, no slavery for criminals, no patents, and a promise alone moves nothing. Some ancaps will be upset. Good. Tell us why.
 </details>
 
-## We've tried other ways
+## Haven't people tried this before?
 
 | Somebody tried… | And then… |
 |---|---|
@@ -215,9 +206,9 @@ It starts from an argument by Hans-Hermann Hoppe, an anarcho-capitalist, and lan
 | **Revolutions.** "This time the *right* people rule." | France got the Terror, and then an emperor. |
 | **Asimov's Three Laws.** Robots must obey. | He then wrote story after story on how they go wrong. |
 
-Notice the pattern: nobody *tested* the rule first. **What if we did?**
+Each of them asked you to trust somebody. **What if you could check instead?**
 
-## What's at stake
+## What if it works?
 
 > ⚠️ **Pure speculation from here to the end of this section.** We proved none of it. It's fun, though. [More of it here](docs/if-it-works.md).
 
@@ -231,9 +222,42 @@ Suppose that this works, or that somebody smarter takes it further. Then maybe:
 - 👽 **First contact goes well.** They argue. We argue. That's the whole treaty.
 - 🤖 **An AI tells its owner "no".** And it can show *why*.
 
-And if it fails? Then the failure has a **step number**. In ethics, that would be news too.
+Somebody will write the rules for all those machines. "Obey" is a bad first law. Ask Asimov.
 
-**Why now?** We're about to share the planet with machines that act for millions of owners. Somebody will write their rules. "Obey" is a bad first law. Ask Asimov.
+## How far along is it?
+
+Rook isn't beaten yet. Here is the honest dashboard.
+
+| | | |
+|---|---|---|
+| **Open questions closed** | `███████████████████░` | 26 of 28 open questions, most of them inside a smaller model |
+| **Criticisms fully answered** | `██░░░░░░░░░░░░░░░░░░` | 1 of 12 criticisms. We narrowed most others, but they stand |
+| **Assumptions to go** | `11 → … → 0?` | the small model has 11. A [draft](docs/six.md) says the same in 9, but that's tidier, not weaker. Zero may be impossible |
+| **Reviewed by outside experts** | `░░░░░░░░░░░░░░░░░░░░` | **nobody yet.** Could it be you? |
+
+What stands behind it:
+
+- **2423 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
+- **550 results, each listing its assumptions.**
+- **861 published claims** checked, from 82 sources (fans, critics and neighbours).
+- Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
+- When we find a mistake, we [write it down](docs/patterns.md).
+
+**The goal:** an ethic that nobody can argue against without already granting it. For your *body*, it gets close. For your *stuff*, it still needs assumptions that you may refuse. Kit is nearly safe, and the ice is still up for debate.
+
+## Meanwhile, on Earth
+
+None of this started in a university. It started with a software developer who couldn't stop arguing on the internet.
+
+- **The spark.** Politics made no sense, until Milton Friedman's *Free to Choose*. Then his son David showed how a society might run without a state. Then came Mises, Hoppe and Kinsella.
+- **The itch.** To a philosopher, Hoppe's idea was a claim to fight over. To the developer it looked like a **spec**. And a spec you can test.
+- **The problem.** Not a philosopher. Not a lawyer. Not an economist. Just 20+ years of making software, and one wish: a freer world, where nobody carries burdens they never agreed to.
+- **The luck.** AI made brute force affordable.
+- **The catch.** Who owns the last loaf? What if the thief sold it? Dozens of books didn't say.
+
+So it went: review, think, fix, repeat. One AI got argued with for hours, while the proofs of another ran in the background. That made **over 1,200 commits in three weeks.** The assumptions got fewer and sharper. The puzzles still haven't stopped.
+
+It's a good time to try. In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines, and humans are still catching up: by mid-December, volunteers had [signed off 3 of its 803 parts](https://arxiv.org/abs/2612.08225). If a machine can check that, why not Kit's argument? *One big difference:* ethics needs assumptions that people fight about. So we keep the heart of it short enough for a human to read: [one file, under 500 lines](lean/Small.lean).
 
 ## Libertarians: what you can claim
 
