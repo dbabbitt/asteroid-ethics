@@ -253,6 +253,49 @@ The first fact turns the decision only where the second holds. In how many decis
 | the other knew of it | owes, or bears the loss | 0 | 5 |
 | the other can give it back and go again | gives up a thing or a place | 4 | 0 |
 
+## <a id="one-rule"></a>One rule, several decisions
+
+57 of the decisions are cases of 20 rules. *Each case was decided by itself, often a hundred results apart,* against another rival or for another setting, and its rule came out the same. So whoever wants to reverse one has to reverse the rule, or to say what sets its case apart (#551).
+
+| The rule | argued in | decided again in | premises that all of them name |
+|---|---|---|---|
+| What one rightly began is one's own until one lets it go, by one's own word or hand. (What one owes, or brought on, is asked elsewhere.) The others each try an exception: a use that seems over, silence, want, another place, a way that seems unused, want of one's own making, a small loss, others that need it more. | #392 | #195, #222, #237, #263, #340, #453, #470, #492 | – |
+| For another's life one gives up what is one's own if one's own act left the other without, and not otherwise: nobody has to provide. | #154 | #402, #378, #456 | R21 |
+| For good a guardian loses its drone only if it saw what came of its neglect and goes on. Whoever was told that it never looks has seen it. | #432 | #443 | R25, R31 |
+| What stands idle and may be wanted again is open to one that surely can give it back and go again, and to nobody else. | #436 | #442, #474 | R25, R31 |
+| What one grows or builds on one's own gives way where it stops a use of another's that was first, unless something milder does. | #512 | #513 | R17, R19, R25, R27 |
+| What somebody absent has stays its own, unless it surely can't have it any more. | #475 | #346 (6) | R25 |
+| One owes for what one's own act had a part in: all of it, once, however many had one, and nothing of what one had none in. | #447 | #514, #414, #422 | R31 |
+| For what another does with it one answers if one saw it coming and helped it on. | #370 (3) | #180, #423 | R21, R25 |
+| One owes for what one's act brings that one could have told of, also if one didn't look, and also if one was robbed in between of what would have done it anyway. | #290 | #420, #430 | R25, R31 |
+| What is owed for a loss goes on till the loss would surely have come anyway. | #399 | #405 (2) | R7″, R21, R25, R31 |
+| What one's act does to another counts only if it stops a use that the other had. | #300 | #426 | R19, R24 |
+| A warning frees of what the other could tell from it, and of no more. | #429 | #424 | R25, R31 |
+| A wrong falls on its doer, with all that it surely cost, announced or not, and on nobody else. | #295 | #439, #499 (2) | – |
+| Whoever could tell of something and hands it on in silence answers for it until somebody takes it on rightly and knows. | #421 | #428 | R21, R25, R31 |
+| Nobody owes for what it couldn't avert. | #308 | #434 | R31 |
+| Whoever has surely struck may be held until it is shown that it needn't be. | #149 | #346 (3) | R25 |
+| Only one that is itself about to end a life or a voice may be killed, whether or not it means it, and only if nothing less stops it. (A bystander that would surely die anyway is #174.) | #162 | #163, #480 | R21, R28 |
+| Whoever attacked stays held as long as nothing milder does and others can't tell that it is over. | #203 | #198 | R15, R25, R28 |
+| What somebody said, allowed or knew counts as far as others could tell it. | #365 | #358 (5), #412 | R21, R25, R31 |
+| A guardian may choose for its drone whatever nothing else surely beats. | #187 | #437 | R8, R9, R25 |
+
+*Where the last column is empty,* no premise tells against all the exceptions, but each is met by one or another. So whoever refuses a premise brings back some of them, and not all.
+
+Some decisions turn on the same facts and are no case of the same rule:
+
+| Only alike | since |
+|---|---|
+| #467 | that one has the home in hand counts there as having begun; in #349 what is in hand is what was given already |
+| #371 (3) | it says in whose place a creditor may ask; #408 says when what was lent goes back |
+| #493 | of a thing it rests on having begun; of a body (#284) it follows from being heard |
+| #476 | what was shown there is an offer, which binds as long as it stands; in #433 it is whether a thing passed |
+| #223 | what has to be sure there is whose it is; in #346 (6) and #475, whether its owner can still have it |
+| #372 | it is about who has to show something; #173 is about whom one left helpless |
+| #133 | the loss is its own there, and so it bears what it could have averted |
+| #252 | it says what rivals over a norm are to be told; #217 says that one isn't bound by refusing |
+| #441 | what has to be sure there is that somebody can't argue; in #187, that a choice does harm |
+
 ## Every decision and its rivals
 
 | Decision | What it asks | The rival | says otherwise in |

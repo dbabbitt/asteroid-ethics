@@ -87,6 +87,9 @@ fn show(what: &str) -> Option<String> {
     let _ = writeln!(out, "shown by: {} {}", r.lean.join(", "), r.shown);
     for d in decisions::ALL.iter().filter(|d| d.n() == n) {
         let _ = writeln!(out, "decision #{} ({:?}, {:?}, {:?}): {}", d.of, d.is, d.weight, d.serves, d.short);
+        if let Some(o) = crate::one::rule_of(&format!("#{}", d.of)) {
+            let _ = writeln!(out, "  a case of one rule with {}: {}", o.of.iter().filter(|x| x[1..] != *d.of).copied().collect::<Vec<_>>().join(", "), o.says);
+        }
     }
     for (head, ns) in [
         ("takes as given", r.on.to_vec()),

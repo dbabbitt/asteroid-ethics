@@ -6,6 +6,7 @@
 //! To add one: a line in `decided`, then `ae records write` prints docs/decisions-as-code.md again. A decision that no row fits goes into `ELSEWHERE`, with the reason.
 
 use super::*;
+use ae_records::one::{rule_of, ALIKE, ONE};
 use std::collections::{BTreeMap, BTreeSet};
 
 macro_rules! facts {
@@ -366,12 +367,30 @@ pub fn rules_side_by_side() -> Result<String, String> {
         asked.entry((d.kind, d.facts.iter().copied().collect())).or_default().push(i);
     }
     let mut out = String::from("decisions whose rules say the same in every scenario:\n");
+    let (mut new, mut seen) = (vec![], 0);
+    let used = |of: &str| ae_records::decisions::ALL.iter().any(|d| d.is == ae_records::decision::Use::InUse && (d.of == &of[1..] || d.n().to_string() == of[1..].split(' ').next().unwrap_or("")));
+    // each rule of `ONE` has to be one rule in code; and whatever has the same rule is a case of it, or has a reason why not
+    for o in ONE {
+        if same.values().filter(|which| which.iter().any(|&i| o.of.contains(&all[i].of))).map(|which| which.iter().filter(|&&i| o.of.contains(&all[i].of)).count()).ne([o.of.len()]) {
+            new.push(format!("{} are no longer one rule, or not all have a row", o.of.join(", ")));
+        }
+    }
+    for which in same.values() {
+        let here: Vec<&str> = which.iter().map(|&i| all[i].of).filter(|of| used(of)).collect();
+        let rules: BTreeSet<&str> = here.iter().filter_map(|of| rule_of(of)).map(|o| o.says).collect();
+        let loose: Vec<&str> = here.iter().copied().filter(|of| rule_of(of).is_none() && !ALIKE.iter().any(|a| a.0 == *of)).collect();
+        if rules.len() > 1 || rules.len() + loose.len() > 1 {
+            new.push(format!("{} have the same rule: put them together in `ONE`, or say in `ALIKE` why not", here.join(", ")));
+        }
+    }
+    if let Some(a) = ALIKE.iter().find(|a| rule_of(a.0).is_some() || !same.values().any(|w| w.len() > 1 && w.iter().any(|&i| all[i].of == a.0))) {
+        new.push(format!("{} in `ALIKE` is like nothing else, or is in `ONE` too", a.0));
+    }
     for ((kind, turns, says), which) in same.iter().filter(|s| s.1.len() > 1) {
         let on = if turns.is_empty() { if says[0] { "always".into() } else { "never".into() } } else { format!("turns on: {}", turns.iter().map(|f| say(*f)).collect::<Vec<_>>().join("; ")) };
         out += &format!("  {}, {on}\n{}", of_kind(*kind), which.iter().map(|&i| format!("    {:<9} {}\n", all[i].of, all[i].asks)).collect::<String>());
     }
     out += "\ndecisions that ask the same facts and part, and what tells their cases apart:\n";
-    let (mut new, mut seen) = (vec![], 0);
     for ((_, facts), which) in &asked {
         let facts: Vec<F> = facts.iter().copied().collect();
         for (k, &i) in which.iter().enumerate() {

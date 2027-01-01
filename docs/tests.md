@@ -144,6 +144,7 @@ What the project holds is data in `rust/records`, and the pages are printed from
 | every result since #61 has a line in the map for reviewers | nobody has to remember it |
 | what the program finds and we have to explain has its note (`notes.rs`), and no note is about something that is no longer so | a new pattern is looked at when it comes up |
 | a sentence that quotes a count is filled in by the program | three in decisions-as-code.md had drifted (35 for 39, twelve for 11, ten for 16) |
+| two decisions with the same rule in code are cases of one rule (`rust/records/src/one.rs`), or have a reason why not | to change one is to change them all (#551) |
 | two decisions that ask the same facts and part have a reason that tells their cases apart (`TOLD_APART` in `decided.rs`) | else they contradict each other |
 
 *To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through), `overlap` (decisions whose rules are the same), `idle`, `review`.

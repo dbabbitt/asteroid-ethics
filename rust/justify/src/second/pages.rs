@@ -1,7 +1,7 @@
 //! docs/decisions-as-code.md, docs/priorities.md and docs/register.md, with what the program finds put in: the tables, and the sentences that quote a count. `ae records write` writes them. What is said *about* the counts is written by hand around them.
 
 use super::*;
-use ae_records::pages::{fill, with_table};
+use ae_records::{one::{in_common, One, ALIKE, ONE}, pages::{fill, with_table}};
 
 type Page = Result<String, String>;
 
@@ -35,6 +35,11 @@ fn decisions_as_code(old: &str) -> Page {
     ] {
         page = with_table(&page, "# ", header, &section(&all, name))?;
     }
+    let common = |o: &One| match &in_common(o)[..] { [] => "–".to_string(), some => some.iter().map(|p| p.printed()).collect::<Vec<_>>().join(", ") };
+    page = with_table(&page, "# ", "| The rule | argued in |", &ONE.iter().map(|o| format!("| {} | {} | {} | {} |", o.says, o.of[0], o.of[1..].join(", "), common(o))).collect::<Vec<_>>())?;
+    page = with_table(&page, "# ", "| Only alike |", &ALIKE.iter().map(|(of, why)| format!("| {of} | {why} |")).collect::<Vec<_>>())?;
+    let cases: usize = ONE.iter().map(|o| o.of.len()).sum();
+    page = fill(&page, "{} of the decisions are cases of {} rules.", &[&cases.to_string(), &ONE.len().to_string()])?;
     let (count, facts, pairs, sentences) = (section(&all, "count"), section(&all, "facts"), section(&all, "pairs"), section(&all, "sentences"));
     let (n, shapes) = (numbers(&count[0]), numbers(&count[1]));
     page = fill(&page, "There are {} questions, {} rivals, {} facts, {} scenarios.", &strs(&n))?;

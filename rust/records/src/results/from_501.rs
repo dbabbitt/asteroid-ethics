@@ -634,4 +634,15 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 551,
+        title: "One rule, several times",
+        says: r#"How many of the decisions are choices of their own? *57 are cases of 20 rules:* decided apart, for another setting or against another exception, and with the same rule in every scenario. Nine say that what one holds goes only by one's own word or hand, against silence, want, a small loss and others. Nine more only look alike, each with its reason. **So to reverse one of the 57 is to reverse its rule, or to show what sets its case apart.** No verdict changes."#,
+        standing: ToReview,
+        rests: &[],
+        shown: "E `ae records overlap` (every scenario of every coded decision); that the cases mean the same is judged by reading",
+        see: &[154, 174, 392, 499, 515, 516],
+        full: "301-350",
+        ..NONE
+    },
 ];
