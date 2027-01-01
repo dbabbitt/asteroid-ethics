@@ -2,7 +2,7 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, twelve with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #440, #455, #456, #469, #480, #484, #522). `ae records reread` says how much is left.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, sixteen with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #440, #455, #456, #469, #480, #484, #522, #524, #533, #536, #542). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
@@ -11,6 +11,8 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #155 | #372 | what somebody could tell is shown by whoever claims it: where one struck another, it's for the one that struck to show that it couldn't tell |
 | #156 | #405 | how much is owed stays at the certain loss: of what others would have chosen. Whether something that happened would have ended the use is the wrongdoer's doubt |
 | #178 | #405 | as far as it is certain that the victim would have lived: until it would surely be gone |
+| #188 | #536 | a machine nobody could make argue is a good: so is an empty one that would argue only by a mind that is put into it |
+| #188 | #542 | whoever may argue some day is a drone: if what has to be added for that couldn't argue without it |
 | #217 | #550 | a tenant with nowhere else to live isn't put out for saying no: unless its landlord would die otherwise and didn't bring it to this |
 | #218 | #405 | for the death itself nothing is owed: since #399 the care is owed that would have stood in for what the blow took |
 | #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
@@ -30,6 +32,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
 | #367 | #550 | the hand waits where the holder lives in the thing or speaks by it: no longer, if the seller would be lost otherwise |
 | #370 | #522 | (4), "told" takes in whoever would have been told had it asked: only if it was shown that there was something to ask |
+| #371 | #533 | a loaf goes back though it be the last, and only a place or the part it speaks with waits: so does what keeps it alive while it does nothing, as the coat it has on |
 | #396 | #455 | (3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
 | #398 | #480 | (1), a guardian may kill whoever would save itself by killing a blameless danger: that is for a drone, or a robot whose body isn't doing its will, and not for one that is making a mistake |
@@ -56,5 +59,6 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #461 | #550 | let in or lent to: with a leave that still runs |
 | #462 | #550 | let in: with a leave that still runs |
 | #515 | #550 | a guest is put out for its host's life if it saw that coming, and stays if it didn't: this is so while its leave runs; after that it goes |
+| #518 | #533 | a last loaf goes back to whom the giver owed: not what keeps it alive while it does nothing, as the coat it has on |
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |

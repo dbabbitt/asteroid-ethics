@@ -304,6 +304,7 @@ pub(super) const ROWS: &[Result] = &[
         also: "gifts by debtors",
         amends: &[348, 352, 504],
         full: "301-350",
+        stand: &[353, 354, 356, 358, 359, 360, 368, 371, 373, 378, 379, 385, 402, 403, 407, 408, 409, 416, 417, 421, 423, 436, 456, 469, 506, 507, 508, 515, 518],
         ..NONE
     },
     Result {
@@ -412,6 +413,11 @@ pub(super) const ROWS: &[Result] = &[
         see: &[157, 237, 339, 341, 349, 352, 407, 528],
         amends: &[352, 528],
         full: "301-350",
+        stand: &[353, 354, 356, 358, 359, 360, 368, 373, 378, 385, 402, 403, 407, 408, 409, 416, 417, 421, 423, 436, 456, 469, 504, 506, 524, 526],
+        gloss: &[
+            (371, "a loaf goes back though it be the last, and only a place or the part it speaks with waits: so does what keeps it alive while it does nothing, as the coat it has on"),
+            (518, "a last loaf goes back to whom the giver owed: not what keeps it alive while it does nothing, as the coat it has on"),
+        ],
         ..NONE
     },
     Result {
@@ -449,6 +455,10 @@ pub(super) const ROWS: &[Result] = &[
         see: &[137, 138, 145, 148, 155, 188, 531, 535],
         amends: &[145],
         full: "301-350",
+        stand: &[139, 141, 144, 147, 148, 156, 165, 168, 241, 244, 272, 277, 285, 292, 298, 304, 309, 311, 334, 339, 352, 406, 435, 441, 456, 515, 529],
+        gloss: &[
+            (188, "a machine nobody could make argue is a good: so is an empty one that would argue only by a mind that is put into it"),
+        ],
         ..NONE
     },
     Result {
@@ -526,6 +536,10 @@ pub(super) const ROWS: &[Result] = &[
         also: "criticism 9",
         amends: &[145, 536],
         full: "301-350",
+        stand: &[139, 141, 144, 147, 148, 156, 165, 168, 241, 244, 272, 277, 285, 292, 298, 304, 309, 311, 334, 339, 352, 406, 435, 441, 456, 515, 529, 541],
+        gloss: &[
+            (188, "whoever may argue some day is a drone: if what has to be added for that couldn't argue without it"),
+        ],
         ..NONE
     },
     Result {
