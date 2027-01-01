@@ -305,7 +305,8 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
   - Re-checked round-2 corrections against `src/renderer.ts`, all seven SceneRenderer tests, mixed-morphology init, representative and vs JSONL, full `showcase.jsonl`, plan §3 `SceneRenderer`, spec FR-2/FR-7/FR-9 and acceptance (land, morphology, brandished/used objects), and `npm test`. Take-event `drill-D` and `ore-F3` render as `used` at `{74,22}` and `{30,38}`; brandished `drill-D` stays `brandished` at D `{74,22}`; mixed init keeps F3 `hasLegs: false` at `{18,46}` and D `hasArms: false` at `{82,14}`; land and four deposits still render; F1 still moves from `{12,12}` to `{22,18}`; empty object lists still omit objects; full showcase, representative, and preempt-first streams still place every object at the matching robot position and end at F1 18.5 / F2 17 / F3 15 / F4 20 / D 9 or F2/F3 19.5; tests pass 43/43.
   - Found: no remaining SceneRenderer world, robot, object, fixture, or test mismatches. The manual-review chain for this section terminates here.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for SceneRenderer
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for SceneRenderer
+  - Commit `36759a07`: `src/renderer.ts`, `tests/scene-renderer.test.ts`, tasks through SceneRenderer review round 3; Vitest 43/43
 
 ### Integration tests (plan 6)
 
