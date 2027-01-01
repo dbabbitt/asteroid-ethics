@@ -36,6 +36,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #156 | #372 | *corrected:* one that is only pausing |
 | #157 | #237, #246, #286 | kept up |
 | #157 | #410 | *corrected:* a guest whose leave is over |
+| #157 | #550 | *corrected:* a guest whose leave is over |
 | #163 | #480 | kept up |
 | #168 | #435 | *corrected:* the paper said that whoever looks like someone found to argue is protected; whoever resembles nobody is too |
 | #168 | #441 | kept up |
@@ -145,6 +146,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #370 | #418 | kept up |
 | #370 | #431 | not named there |
 | #370 | #440 | not named there |
+| #371 | #550 | the papers have no such case |
 | #372 | #527 | the papers say it of whoever struck |
 | #373 | #377 | kept up |
 | #374 | #376 | kept up |
@@ -179,16 +181,21 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #406 | #409 | kept up |
 | #406 | #454 | mended in the short paper |
 | #406 | #455 | mended in both papers |
+| #406 | #550 | *corrected:* who goes without, in P1 |
 | #407 | #408 | *corrected:* who goes without, in P1 |
 | #407 | #411 | *corrected:* what counts as its doing |
 | #407 | #455 | kept up |
 | #407 | #545 | the papers say only that what was lent goes back |
 | #407 | #546 | the papers say that it isn’t one that the other let in or lent to; so it stands, as a decision |
+| #407 | #550 | *corrected:* who goes without, in P1 |
+| #408 | #550 | the papers say it of one that can wait, which stands |
 | #409 | #455 | mended in both papers |
 | #410 | #411 | *corrected:* what counts as its doing |
+| #410 | #550 | *corrected:* a guest whose leave is over |
 | #411 | #412 | kept up |
 | #411 | #413 | kept up |
 | #411 | #461 | kept up |
+| #411 | #550 | *corrected:* only while its leave runs |
 | #414 | #419 | kept up |
 | #417 | #423 | not named there |
 | #418 | #461 | kept up |
@@ -290,3 +297,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #541 | #549 | the papers say the sentence whole, as core.md does (#406) |
 | #542 | #544 | the papers have no links and no stored minds |
 | #545 | #546 | the papers have no such case |
+| #545 | #550 | the papers have no such case |
+| #546 | #550 | *corrected:* who goes without, in P1 |

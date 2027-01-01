@@ -167,7 +167,7 @@ const REGISTER: &[Entry] = &[
     ("368", InUse, Shapes, &[Own, Told], "\"It is yours at once\" covers a late price and not a lie"),
     ("370 (2)", InUse, Shapes, &[Acts], "Nobody has to guard against another's wrong beforehand"),
     ("370 (3)", InUse, Shapes, &[Acts, Told], "For another's wrong one answers if one saw it coming and helped it on"),
-    ("371 (2)", InUse, Shapes, &[Heard, Acts], "A buyer that can't pay is as a borrower whose time is up, and one that won't is as a thief"),
+    ("371 (2)", InUse, Shapes, &[Heard, Acts], "A buyer that didn't pay has the thing as a borrower whose time is up"),
     ("371 (3)", InUse, Shapes, &[Heard, Own, Acts], "A creditor may have what its debtor could have back"),
     ("372", InUse, Shapes, &[Told], "Whoever strikes owes unless it is shown that it had to"),
     ("373", InUse, Telling, &[Told], "Eight questions are asked before the tables, and aren't in them"),
@@ -189,12 +189,12 @@ const REGISTER: &[Entry] = &[
     ("402", InUse, Shapes, &[Heard], "Being heard says what others may not do, and not what they have to provide"),
     ("405 (2)", InUse, Shapes, &[Told], "Where something only may have ended the use, the care goes on"),
     ("405 (4)", InUse, Shapes, &[Own], "Whoever takes up a claim left to nobody has the rounds that it collected"),
-    ("406 (4)", InUse, Shapes, &[Heard, Acts], "Where one of two goes without for good, it isn't the one that the other let in"),
-    ("407", InUse, Shapes, &[Heard, Acts], "A borrower with no other voice keeps the part, unless it could have given it back in time"),
+    ("406 (4)", InUse, Shapes, &[Heard, Acts], "Where one of two goes without for good, it isn't one whose leave runs, nor one that the other's act brought to this"),
+    ("407", InUse, Shapes, &[Heard, Acts], "A borrower with no other voice keeps the part only while it has leave, or if its lender's act brought it to this"),
     ("408", InUse, Shapes, &[Heard, Own], "A loan goes back when its time is up, unless its holder would lose something for good"),
     ("409", InUse, Shapes, &[Heard], "Whoever gave up its home in good faith for another isn't put out of that to die"),
-    ("410", InUse, Shapes, &[Heard, Acts], "A guest that could have gone in time may be put out, if its host would die otherwise"),
-    ("411", InUse, Shapes, &[Acts, Told], "Whoever was careless pays, and only one that saw it coming goes without"),
+    ("410", InUse, Shapes, &[Heard, Acts], "A guest whose leave is over may be put out, if its host would die otherwise and didn't bring it to this"),
+    ("411", InUse, Shapes, &[Acts, Told], "Whoever was careless pays, and while its leave runs only one that saw it coming goes without"),
     ("412", InUse, Shapes, &[Told], "One is taken to know what it was told, and what it is shown to have seen"),
     ("413", InUse, Shapes, &[Acts], "A guest that couldn't go owes for its stay, and not for its host's death"),
     ("414", InUse, Shapes, &[Acts], "For what a drone does owes whoever was its guardian then, or sent it"),
@@ -333,6 +333,7 @@ const REGISTER: &[Entry] = &[
     ("547", InUse, Shapes, &[Acts, Same], "What both did tells them apart no more than what neither did, and the next question is asked"),
     ("548", InUse, Shapes, &[Acts], "Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one"),
     ("549", InUse, Telling, &[Told, Own], "Want that its owner couldn't tell of ends no claim, whoever speaks for need; what is left in question is want that is plain"),
+    ("550", InUse, Shapes, &[Own, Acts, Told], "One that was let in stays while its leave runs, and after that only if its host's own act brought it to this; else the thing is its owner's"),
 ];
 
 /// The priority that a fact belongs to, and whether it tells against *it* there (true) or for it. If a decision turns on a fact the other way round, or on one that is here with none, it is at odds with the rest.
@@ -687,6 +688,6 @@ pub(super) fn mirror_images() -> Check {
         }
     }
     let by: Vec<String> = by.iter().map(|(p, l)| format!("{p:?} {}", l.len())).collect();
-    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "400 [160, 80, 16, 32, 16, 16] 16 19 [\"Heard 16\", \"Own 3\", \"Acts 9\", \"Told 1\", \"Least 1\"]")?;
+    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "423 [160, 80, 16, 32, 16, 16] 16 18 [\"Heard 15\", \"Own 4\", \"Acts 9\", \"Told 1\", \"Least 1\"]")?;
     Ok(cases)
 }

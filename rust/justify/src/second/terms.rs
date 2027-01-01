@@ -82,7 +82,7 @@ words! {
     First { Itself, TheOther, NotSure }
     GivenTo { Nobody, Itself, TheOther }
     Whose { Nobodys, Holders, Askers, Thirds, Untold }
-    How { NotInHand, InOwnRight, ByWrong, GoodFaith, LeaveOver, Gift }
+    How { NotInHand, InOwnRight, ByWrong, GoodFaith, ByTheOwner, Gift }
     Sort { Loaf, Place, Part }
     Act { Use, Have, KeepForOwner }
     Debt { Nothing, ForAWrong, InWantByIt }
@@ -102,7 +102,7 @@ pub(super) enum Why { Danger, AtOnesThing, ForItsSake }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(super) enum Is { Surely, DoubtByWrong, Doubt, SurelyNot }
 
-/// Whose doing it is. At a thing `NoWrong` is the owner's act or its leave, and `WithoutLeave` neither that nor a wrong of its own, a wave say (#288). A danger that is `WithoutLeave` is one where that is open.
+/// Whose doing it is. At a thing `NoWrong` is the owner's act, or a leave of its that still runs; `WithoutLeave` is neither that nor a wrong of its own: a wave brought it (#288), or its leave is over (#550). A danger that is `WithoutLeave` is one where that is open.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(super) enum Doing { OwnWrong, NoWrong, WithoutLeave }
 
@@ -130,9 +130,9 @@ pub(super) enum GivenTo { Nobody, Itself, TheOther }
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub(super) enum Whose { Nobodys, Holders, Askers, Thirds, Untold }
 
-/// How its holder has it. `InOwnRight` takes in good faith on old land, which is title as far as anybody can tell (#223).
+/// How its holder has it. `InOwnRight` takes in good faith on old land, which is title as far as anybody can tell (#223). `ByTheOwner` is by its owner's act, or by a leave that still runs; whoever has no more than a leave that is over has it in `GoodFaith` (#550).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
-pub(super) enum How { NotInHand, InOwnRight, ByWrong, GoodFaith, LeaveOver, Gift }
+pub(super) enum How { NotInHand, InOwnRight, ByWrong, GoodFaith, ByTheOwner, Gift }
 
 /// What sort of thing: what is used up; a place, or whatever keeps one alive as a place does while it does nothing, such as a coat in the cold (#533); a part that its holder argues with.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]

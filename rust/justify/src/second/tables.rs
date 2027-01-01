@@ -4863,7 +4863,7 @@ pub(super) fn thing_fits(t: &Thing) -> bool {
     let how_it_may_be = match t.whose {
         Whose::Nobodys => matches!(t.how, NotInHand),
         Whose::Holders => matches!(t.how, InOwnRight | Gift),
-        Whose::Askers => matches!(t.how, NotInHand | ByWrong | GoodFaith | LeaveOver),
+        Whose::Askers => matches!(t.how, NotInHand | ByWrong | GoodFaith | ByTheOwner),
         Whose::Thirds => matches!(t.how, NotInHand | ByWrong | GoodFaith),
         Whose::Untold => matches!(t.how, NotInHand | InOwnRight),
     };
@@ -4888,7 +4888,7 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
     // what stands before any title or debt: nobody is put out to die for less than somebody's life (#341), nobody loses its voice for a spare (#345 (1))
     // for whoever would die without the thing, and has it or is owed it for that very loss (#456)
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds || (mended && debt == Debt::InWantByIt)) && want;
-    let dies = place && takes && last && !(for_owner && how != How::LeaveOver);
+    let dies = place && takes && last && !(for_owner && how != How::ByTheOwner);
     let mute = part && takes && !(for_owner && (how == How::ByWrong || (how == How::GoodFaith && (mended || !last)))); // whoever got it in good faith too (#455)
     let first = dies || mute;
     let mut says = vec![];
@@ -4948,7 +4948,7 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
         }
     }
     if dies {
-        say(if how == How::LeaveOver { 157 } else { 341 }, false);
+        say(if how == How::ByTheOwner { 157 } else { 341 }, false);
     }
     if mute {
         say(345, false);
@@ -4964,7 +4964,7 @@ pub(super) fn may_have(t: &Thing) -> bool {
     let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
     let own = whose == Whose::Askers;
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds || debt == Debt::InWantByIt) && want;
-    if act > Act::Use && ((kind == Sort::Place && last && !(for_owner && how != How::LeaveOver)) || (kind == Sort::Part && !(for_owner && (how == How::ByWrong || how == How::GoodFaith)))) {
+    if act > Act::Use && ((kind == Sort::Place && last && !(for_owner && how != How::ByTheOwner)) || (kind == Sort::Part && !(for_owner && (how == How::ByWrong || how == How::GoodFaith)))) {
         return false;
     }
     match act {
@@ -8069,7 +8069,7 @@ fn first_draft_on_things(t: &Thing) -> Vec<(u32, bool)> {
     say(own.then_some(true), 3);
     say(((act == Act::KeepForOwner && whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith)) || (whose == Whose::Holders && how == How::InOwnRight && debt > Debt::Nothing && act == Act::Have && !(last && debt == Debt::ForAWrong))).then_some(true), 5);
     say((how == How::Gift && act == Act::Have).then_some(!givers_last || debt == Debt::InWantByIt), 6);
-    say((act == Act::KeepForOwner && (whose == Whose::Untold || how == How::NotInHand || how == How::LeaveOver)).then_some(false), 7);
+    say((act == Act::KeepForOwner && (whose == Whose::Untold || how == How::NotInHand || how == How::ByTheOwner)).then_some(false), 7);
     says
 }
 
@@ -8156,7 +8156,7 @@ pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32
     // P1: no hand ends a hearing. Printed without the clause that it yields where somebody goes without whatever is done, which the text adds later
     let hand = takes && (kind == Sort::Part || (last && (kind == Sort::Place || (whose == Whose::Holders && how == How::InOwnRight))));
     let yields = want && (own || (act == Act::KeepForOwner && whose == Whose::Thirds) || (debt == Debt::InWantByIt && kind != Sort::Part));
-    let spared = parts && how == How::LeaveOver; // lent to it
+    let spared = parts && how == How::ByTheOwner; // lent to it
     let first = hand && !(mended && yields && !spared);
     if first {
         says.push((1, false));
@@ -8455,15 +8455,15 @@ pub(super) fn hard_loans() -> Check {
                 }
                 if !(mended && turns) {
                     if how == 0 && !(mended && (doing || never)) {
-                        says.push((292, 0)); // what was agreed stands
+                        says.push(if mended { if only { (361, 0) } else { (550, 1) } } else { (292, 0) }); // what was agreed stood; now it goes as far as the word
                     }
-                    if how > 0 && !(mended && doing && worse) {
+                    if how > 0 {
                         says.push((345, u8::from(mended || !worse))); // to its owner, whether or not its holder gave up its own (#455)
                     }
                     if could == 2 {
                         says.push((371, 1)); // it could and wouldn't: like a thief
                     }
-                    if could == 1 && !(mended && (hid || never || how > 0)) {
+                    if could == 1 && !mended { // idle since #550: what stays on a doubt stays without it
                         says.push((210, 0)); // on a doubt that no wrong made, what is for good waits
                     }
                     if hid {
@@ -8476,7 +8476,7 @@ pub(super) fn hard_loans() -> Check {
                         says.push((361, if mended && doing { 1 } else { 0 })); // it bears no danger that it couldn't tell
                     }
                 }
-                let one = if turns { 2 } else { u8::from(doing || never || how > 0) };
+                let one = if turns { 2 } else { u8::from(doing || !(how == 0 && only && relied)) }; // its time is up, so it goes back (#550), unless its lender let it count on the part and kept back that it had no other
                 let mut apart = false;
                 for (i, x) in says.iter().enumerate() {
                     for y in &says[i + 1..] {
@@ -8500,7 +8500,7 @@ pub(super) fn hard_loans() -> Check {
         }
         found.push((clashes, verdicts, gloss));
     }
-    counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [6, 42, 48], [12, 12, 6, 48])]")?;
+    counts(format!("{found:?}"), "[({(208, 210): 16, (208, 267): 24, (208, 292): 36, (208, 345): 12, (208, 358): 18, (208, 361): 6, (208, 371): 16, (210, 267): 16, (210, 358): 12, (267, 361): 12, (292, 267): 48, (292, 358): 36, (292, 371): 24, (345, 210): 4, (345, 371): 4, (358, 361): 6, (371, 361): 4}, [0, 0, 0], [0, 0, 0, 0]), ({}, [2, 46, 48], [12, 12, 10, 48])]")?;
     Ok(cases)
 }
 
@@ -8512,7 +8512,7 @@ pub(super) fn same_states() -> Check {
     let mut cases = 0u64;
     // What a state is: who has the part, whether anybody did wrong or let the other in, and by when each has to be heard so as to lose nothing for good. The part is A's, no leave is left, and there is no other.
     // What a description adds: that B never had it (0), that it had it and gave it back (1), that its time is up (2).
-    let clash_goes_back = |own: bool| own; // nobody can wait: by whose doing (#345, #371, #407)
+    let clash_goes_back = |own: bool| own; // nobody can wait: by whose doing (#345, #371, #407), or by title (#550); `own` is that nothing of A's keeps it there
     let mut found = vec![];
     for by_state in [false, true] {
         let mut verdicts: BTreeMap<(bool, bool, u8, u8), Vec<bool>> = BTreeMap::new();
@@ -8657,7 +8657,7 @@ pub(super) fn one_act_two_tables() -> Check {
                 continue;
             }
             for (want, last) in [(false, false), (false, true), (true, false), (true, true)] {
-                let then = Thing { whose: if act == 2 { Whose::Thirds } else { Whose::Holders }, how: if act == 2 { How::LeaveOver } else { How::InOwnRight }, kind: pick(kind), act: Act::Have, debt: Debt::Nothing, last, givers_last: false, want, spoils: false, busy: kind == 2 };
+                let then = Thing { whose: if act == 2 { Whose::Thirds } else { Whose::Holders }, how: if act == 2 { How::ByTheOwner } else { How::InOwnRight }, kind: pick(kind), act: Act::Have, debt: Debt::Nothing, last, givers_last: false, want, spoils: false, busy: kind == 2 };
                 if thing_fits(&then) {
                     cases += 1;
                     back[0] += 1;
@@ -8686,8 +8686,7 @@ pub(super) fn guest_and_air() -> Check {
                 if elsewhere {
                     says.push((157, true)); // its leave is over, and it can live elsewhere
                 } else {
-                    if !(mended && own && host_dies) {
-                        says.push((157, false)); // nobody is put out where it can't live
+                    if !(mended && host_dies) { says.push((157, false)); // nobody is put out where it can't live
                     }
                     if could == 2 && (!mended || host_dies) {
                         says.push((371, true)); // it could and wouldn't: like a thief
@@ -8695,14 +8694,17 @@ pub(super) fn guest_and_air() -> Check {
                     if hid && (!mended || host_dies) {
                         says.push((358, true)); // leave reaches as far as was shown
                     }
-                    if could == 1 && !hid {
+                    if could == 1 && !hid && !(mended && host_dies) {
                         says.push((210, false)); // on a doubt that no wrong of its own made
+                    }
+                    if mended && host_dies && !own {
+                        says.push((550, true)); // its leave is over, and its host didn't bring it to this
                     }
                     if only && !mended {
                         says.push((292, true)); // "the last isn't let go by a word": of a voice, and not of a place (#375)
                     }
                 }
-                let one = elsewhere || (host_dies && own);
+                let one = elsewhere || host_dies;
                 let apart = says.iter().any(|s| s.1 != says[0].1);
                 clashing += u32::from(apart);
                 for (i, x) in says.iter().enumerate() {
@@ -8717,7 +8719,7 @@ pub(super) fn guest_and_air() -> Check {
                     out += u32::from(one && !elsewhere);
                 }
                 // the table of conduct, told that whoever could go and didn't is there by its own wrong
-                let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: pick(u8::from(!own)), stake: if host_dies { 3 } else { 0 }, may_die: false, dies: !elsewhere, worse: Worse::No, told_to_go: !elsewhere, barred: false, milder: false, clear: true, force: Force::Hold };
+                let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing: if own { Doing::OwnWrong } else if mended { Doing::WithoutLeave } else { Doing::NoWrong }, stake: if host_dies { 3 } else { 0 }, may_die: false, dies: !elsewhere, worse: Worse::No, told_to_go: !elsewhere, barred: false, milder: false, clear: true, force: Force::Hold };
                 let as_written = says.iter().all(|s| s.1);
                 unlike += u32::from(!fits(&f) || one_rule(&f) != if mended { one } else { as_written });
             }
@@ -8751,7 +8753,7 @@ pub(super) fn guest_and_air() -> Check {
             enough[usize::from(!host[1])] += 1;
         }
     }
-    counts(format!("{found:?}, {lives:?}, {enough:?}"), "[({(157, 292): 12, (157, 358): 12, (157, 371): 8, (210, 292): 2}, 20, 0, 8), ({}, 0, 8, 0)], [[55, 55], [65, 45], [74, 0]], [10, 9]")?;
+    counts(format!("{found:?}, {lives:?}, {enough:?}"), "[({(157, 292): 12, (157, 358): 12, (157, 371): 8, (210, 292): 2}, 20, 0, 8), ({}, 0, 12, 0)], [[55, 55], [65, 45], [74, 0]], [10, 9]")?;
     Ok(cases)
 }
 
@@ -10843,9 +10845,9 @@ pub(super) fn the_first_has_it() -> Check {
         }
     }
     let mut goes = [0u32; 2]; // where both lose something for good: asked, and goes back
-    for (how, bits) in [How::ByWrong, How::GoodFaith, How::LeaveOver].into_iter().flat_map(|h| (0..16u8).map(move |b| (h, b))) {
+    for (how, bits) in [How::ByWrong, How::GoodFaith, How::ByTheOwner].into_iter().flat_map(|h| (0..16u8).map(move |b| (h, b))) {
         let [owner_loses, loses, gave_up, voice] = [0, 1, 2, 3].map(|k| bits >> k & 1 == 1);
-        let let_in = how == How::LeaveOver;
+        let let_in = how == How::ByTheOwner;
         if (gave_up && (!loses || let_in)) || (voice && !loses) {
             continue;
         }
@@ -13477,7 +13479,7 @@ pub(super) fn half_of_the_thinking() -> Check {
 }
 
 /// Until Friday (#545). A home is lent until a day that is set. Its borrower's own place goes, by a storm or by choice; the owner's other home goes, by a storm or sold; one of them first; and if the borrower's went first, it told the owner, kept silent, or couldn't tell it in time. On the day one place is left, and whoever goes dies.
-/// Four rules on who goes. Counted: somebody goes though the other chose the last step and could tell; somebody goes though the other kept back the word that would have kept both, or gave up its own while it counted on another's; and the owner puts out one that it let in and that had no part.
+/// Four rules on who goes. Counted: somebody goes though the other chose the last step and could tell; somebody goes though the other kept back the word that would have kept both, or gave up its own while it counted on another's; and one stays for a word that had run out, though neither had a part (#550).
 pub(super) fn until_friday() -> Check {
     let mut faults = [[0u32; 3]; 4];
     let mut cases = 0;
@@ -13495,7 +13497,7 @@ pub(super) fn until_friday() -> Check {
                     } else if gave_up || (owner_last && sold && hid) {
                         (true, 1) // it gave up its own (#442), or let the owner count on the day (#407)
                     } else {
-                        (false, 2) // it was let in, and had no part (#406)
+                        (true, 2) // its time is over, and the owner's act didn't bring it to this (#550)
                     };
                     for (rule, f) in faults.iter_mut().enumerate() {
                         let goes = match rule {
@@ -13510,7 +13512,7 @@ pub(super) fn until_friday() -> Check {
             }
         }
     }
-    counts(format!("{faults:?}"), "[[2, 0, 10], [6, 6, 0], [0, 6, 0], [0, 0, 0]]")?;
+    counts(format!("{faults:?}"), "[[2, 0, 0], [6, 6, 10], [0, 6, 10], [0, 0, 0]]")?;
     Ok(cases)
 }
 
@@ -13525,7 +13527,7 @@ pub(super) fn as_far_as_the_word() -> Check {
             let (runs, over, never) = (leave == 0, leave == 1, leave == 2);
             for (rule, f) in faults.iter_mut().enumerate() {
                 let goes = match rule {
-                    0 => never,                 // whoever was let in stays (#406)
+                    0 => never, // whoever was let in stays (#406, until #550)
                     1 => true,                  // the thing is its owner's in every case
                     2 => !runs,                 // it stays as long as its leave runs, and no longer
                     3 => false,                 // whoever is in stays
@@ -13621,5 +13623,43 @@ pub(super) fn nobody_told_me() -> Check {
         }
     }
     counts(format!("{faults:?}"), "[[1, 0, 6], [0, 2, 2], [0, 0, 2], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
+/// When the word ends (#550). One has another's place or voice, and its leave runs or is over. It is there by its own doing since (it knew and could have gone, or hid that it couldn't), or its owner's act brought it to this, or neither. Without the thing it loses something for good or doesn't, and so does its owner. Whoever did it where both did is #547.
+/// Six rules on whether it goes. Counted: one goes whose leave runs, or that its owner's act brought to this; one stays by a word that had ended; one goes for good for less than that; one keeps the thing that can do without. Then the tables are asked, told that one whose leave is over and that neither brought there is as one in good faith.
+pub(super) fn when_the_word_ends() -> Check {
+    let mut faults = [[0u32; 4]; 6];
+    let mut cases = 0;
+    for bits in 0..64u8 {
+        let [runs, own, brought, owner_loses, loses, voice] = [0, 1, 2, 3, 4, 5].map(|k| bits >> k & 1 == 1);
+        // while the leave runs nobody has to give back what it can do without (#479); and the tables ask of a voice only where something is lost for good
+        if (own && brought) || (runs && !(loses && owner_loses)) || (voice && !loses) {
+            continue;
+        }
+        cases += 1;
+        let goes = !loses || (owner_loses && (own || (!runs && !brought)));
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let says = match rule {
+                0 => !loses,                        // whoever was let in stays (#157)
+                1 => !loses || (owner_loses && own), // or goes by its own doing only (#406, #407, #410)
+                2 => !runs,                         // it goes when its time is up, whatever comes of it
+                3 => !loses || owner_loses,         // it goes wherever its owner would lose as much
+                4 => loses && goes,                 // as we have it, but nobody that is let in goes for what it can do without
+                _ => goes,
+            };
+            f[0] += u32::from(says && !goes && owner_loses);
+            f[1] += u32::from(!says && goes && loses);
+            f[2] += u32::from(says && !goes && !owner_loses);
+            f[3] += u32::from(!says && !loses);
+        }
+        let (doing, how) = if own { (Doing::OwnWrong, How::ByWrong) } else if runs || brought { (Doing::NoWrong, How::ByTheOwner) } else { (Doing::WithoutLeave, How::GoodFaith) };
+        let f = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is: Is::Surely, doing, stake: if owner_loses { 3 } else { 0 }, may_die: false, dies: loses, worse: Worse::No, told_to_go: loses, barred: false, milder: false, clear: true, force: Force::Hold };
+        let t = Thing { whose: Whose::Askers, how, kind: if voice { Sort::Part } else { Sort::Place }, act: Act::Have, debt: Debt::Nothing, last: loses && !voice, givers_last: false, want: owner_loses, spoils: false, busy: true };
+        if !fits(&f) || !thing_fits(&t) || one_rule(&f) != goes || may_have(&t) != goes {
+            return fail("when the word ends", (f, t, goes));
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "24 [[0, 6, 0, 0], [0, 2, 0, 0], [2, 2, 6, 0], [6, 0, 0, 0], [0, 0, 0, 6], [0, 0, 0, 0]]")?;
     Ok(cases)
 }

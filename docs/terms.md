@@ -26,7 +26,7 @@ A test (`every_fact_is_asked_or_excused`) checks that every value below is one t
 | `First` | `Itself`, `TheOther`, `NotSure` | *prior tempore, potior iure* | who came first |
 | `GivenTo` | `Nobody`, `Itself`, `TheOther` | licence | whom the owner let have it |
 | `Whose` | `Nobodys`, `Holders`, `Askers`, `Thirds`, `Untold` | title; *res nullius* | who owns it, whoever has it |
-| `How` | `NotInHand`, `InOwnRight`, `ByWrong`, `GoodFaith`, `LeaveOver`, `Gift` | possession: of right, wrongful, in good faith, holding over, by gift | who has it, whoever owns it |
+| `How` | `NotInHand`, `InOwnRight`, `ByWrong`, `GoodFaith`, `ByTheOwner`, `Gift` | possession: of right, wrongful, in good faith, by its owner's act or leave, by gift | who has it, whoever owns it |
 | `Sort` | `Loaf`, `Place`, `Part` | consumables; land; (ours, #292) | what is gone by its use, and what one can't do without |
 | `Act` | `Use`, `Have`, `KeepForOwner` | use; recovery; keeping for the owner | what is asked for |
 | `Debt` | `Nothing`, `ForAWrong`, `InWantByIt` | debt for a wrong | whether its victim is in want by that very wrong (#337) |
@@ -42,7 +42,7 @@ Where the comment on a value has an "or", one name may hide two states, as "a gu
 | `Is::DoubtByWrong` | its own wrong made the doubt; it pauses in an attack | no: it had attacked, so its own wrong made that doubt too (#169) |
 | `How::InOwnRight` | it is its own; it is on old land in good faith | no: that is title, as far as anybody can tell (#223) |
 | `First::NotSure` | nobody knows who was first; they began together | no: neither can say that it was first (#231). But *one that itself made it unknown* is a third state, and is `First::TheOther`: a doubt is borne by whoever made it by a wrong (#156) |
-| `Doing::NoWrong` | the owner's leave; the owner's act | no, while it is there. After its leave is over a guest that could have gone and knew it is `OwnWrong` (#411); whoever was brought or made there had no such time (#308) |
+| `Doing::NoWrong` | a leave of the owner's that still runs; the owner's act | no. Once its leave is over a guest that could have gone and knew it is `OwnWrong` (#411), and any other `WithoutLeave` (#550); whoever was brought or made there had no such time (#308) |
 | `Force::Hold` | to hold, to put out, to put aside | yes, and that is told by `told_to_go`: to be put out may kill (#341) |
 | `Victim::KnewAndCame` | it came to a danger that it knew of; it went on as before, and knew of it | **yes,** and the second is `WentOnKnowing` since #431 |
 

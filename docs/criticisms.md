@@ -81,7 +81,7 @@ Verdicts that the entries speak of, asked of the two joint tables (things, #352;
 | 2 | keep an idle room that is a third's | **no** |
 | 2 | put somebody out to die whom the sea washed in, so as to use the room | **no** |
 | 2 | do so where the owner would die otherwise | yes |
-| 2 | do so to a guest that was let in | **no** |
+| 2 | do so to a guest whose leave still runs | **no** |
 | 6 | hold somebody that surely attacks a life | yes |
 | 6 | kill it, where nothing milder does | yes |
 | 6 | kill a thief over goods | **no** |

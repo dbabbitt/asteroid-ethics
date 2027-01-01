@@ -199,7 +199,7 @@ fn heard_things(t: &Thing, c: Clauses) -> Option<bool> {
     let its_body = kind == Sort::Part && whose == Whose::Holders; // its own voice is its body, and answers for nothing
     // where somebody goes without whatever is done: whoever it is for has it, or is in want by the holder's wrong
     let mine = whose == Whose::Askers || (act == Act::KeepForOwner && whose == Whose::Thirds) || (whose == Whose::Holders && debt == Debt::InWantByIt);
-    let spared = c.parts && how == How::LeaveOver; // its owner had a part in that, by its leave; where neither had one, title decides (#455)
+    let spared = c.parts && how == How::ByTheOwner; // its owner had a part in that, by its act or by a leave that still runs (#550); where neither had one, title decides (#455)
     (act > Act::Use && hand && (its_body || !(want && mine) || spared)).then_some(false)
 }
 
@@ -213,7 +213,7 @@ fn heard_conduct(f: &Facts, c: Clauses) -> Option<bool> {
     (why == Why::Danger && !shielded(f) && clear && !milder).then_some(true)
 }
 
-/// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act and dies of it, for less than a life; or it dies of it though it was let in.
+/// A robot is killed, or put out to die, for less than a life; or it is left worse than without its act and dies of it, for less than a life; or it dies of it though its leave runs, or its owner's act brought it there.
 fn ends_hearing(f: &Facts, c: Clauses) -> bool {
     f.on == On::Robot && ((f.force == Force::Kill || (at(f) && f.dies && f.told_to_go)) && f.stake < 3 || c.parts && lost_by_it(f) && (f.stake < 3 || f.doing == Doing::NoWrong))
 }
@@ -301,7 +301,7 @@ fn letting_go_things(t: &Thing, _: Clauses) -> Option<bool> {
 // 7. What others can tell
 
 fn tell_things(t: &Thing, _: Clauses) -> Option<bool> {
-    (t.act == Act::KeepForOwner && (t.whose == Whose::Untold || t.how == How::NotInHand || t.how == How::LeaveOver)).then_some(false)
+    (t.act == Act::KeepForOwner && (t.whose == Whose::Untold || t.how == How::NotInHand || t.how == How::ByTheOwner)).then_some(false)
 }
 
 fn tell_conduct(f: &Facts, _: Clauses) -> Option<bool> {
@@ -359,7 +359,7 @@ fn exempt_conduct(f: &Facts, _: Clauses) -> Option<bool> {
 /// Whoever uses what is its own goes on, and whoever lent a thing may end that.
 fn going_on_things(t: &Thing, _: Clauses) -> Option<bool> {
     let its_own = t.whose == Whose::Holders && ((t.act == Act::Have && t.debt == Debt::Nothing) || (t.act == Act::Use && t.busy));
-    if t.whose == Whose::Askers && t.how == How::LeaveOver { Some(true) } else { its_own.then_some(false) }
+    if t.whose == Whose::Askers && t.how == How::ByTheOwner { Some(true) } else { its_own.then_some(false) }
 }
 
 // R35. The answer that counts
@@ -880,7 +880,7 @@ pub(super) fn one_measure_of_things() -> Check {
 pub(super) fn tried_blind() -> Check {
     let things = [
         (true, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Place, act: Act::Have, debt: Debt::InWantByIt, last: false, givers_last: false, want: true, spoils: false, busy: true }),
-        (true, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Askers, how: How::ByTheOwner, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
         (false, Thing { whose: Whose::Thirds, how: How::GoodFaith, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: false, spoils: false, busy: true }),
         (false, Thing { whose: Whose::Askers, how: How::ByWrong, kind: Sort::Part, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: false, spoils: false, busy: true }),
         (false, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Loaf, act: Act::Have, debt: Debt::ForAWrong, last: false, givers_last: true, want: true, spoils: true, busy: true }),
@@ -892,9 +892,9 @@ pub(super) fn tried_blind() -> Check {
         (false, Thing { whose: Whose::Untold, how: How::InOwnRight, kind: Sort::Part, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
         (false, Thing { whose: Whose::Untold, how: How::InOwnRight, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: true }),
         (true, Thing { whose: Whose::Holders, how: How::Gift, kind: Sort::Place, act: Act::Use, debt: Debt::ForAWrong, last: false, givers_last: true, want: false, spoils: false, busy: false }),
-        (false, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: false }),
+        (false, Thing { whose: Whose::Askers, how: How::ByTheOwner, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: false }),
         (true, Thing { whose: Whose::Askers, how: How::NotInHand, kind: Sort::Place, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: false }),
-        (true, Thing { whose: Whose::Askers, how: How::LeaveOver, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
+        (true, Thing { whose: Whose::Askers, how: How::ByTheOwner, kind: Sort::Loaf, act: Act::Have, debt: Debt::Nothing, last: false, givers_last: false, want: true, spoils: false, busy: true }),
         (true, Thing { whose: Whose::Askers, how: How::GoodFaith, kind: Sort::Place, act: Act::Have, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: false }),
         (true, Thing { whose: Whose::Thirds, how: How::ByWrong, kind: Sort::Part, act: Act::KeepForOwner, debt: Debt::Nothing, last: true, givers_last: false, want: true, spoils: false, busy: true }),
         (true, Thing { whose: Whose::Holders, how: How::InOwnRight, kind: Sort::Place, act: Act::Have, debt: Debt::InWantByIt, last: false, givers_last: false, want: true, spoils: false, busy: false }),

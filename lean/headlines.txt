@@ -1078,6 +1078,7 @@ theorem AE.WithoutConsent.own_test : ∀ {N R : Type} (binds refuses : N → R �
 theorem AE.WithoutConsent.title_by_consent : ∀ {W : Type} (use : W → Prop) (takes : W → W → Prop), (∀ (mine yours : W), takes mine yours ↔ ¬use yours) → (∀ (a b : W), takes a b → ¬takes b a) → ∀ (a b : W), ¬takes a b
 theorem AE.Word.both_cover : ∀ (m n l : Nat), (∃ (p : Nat), ∃ (q : Nat), p ≤ m ∧ q ≤ n ∧ p + q = l) ↔ l ≤ m + n
 theorem AE.Word.each_whole : ∀ {R : Type} (owe : (R → Prop) → R → Nat) (l : Nat), AE.Word.Alone owe l → ∀ (S : R → Prop) (x : R), (S x → owe S x = l) ∧ (¬S x → owe S x = 0)
+theorem AE.WordEnds.out_when_word_ends : ∀ (out own runs brought : Prop), (own → out) → (runs → ¬own → ¬out) → (brought → ¬own → ¬out) → (¬runs → ¬brought → out) → (out ↔ own ∨ ¬runs ∧ ¬brought)
 theorem AE.WorstPermitted.idle_is_lawful : ∀ {R Act : Type} (permitted : R → Act → Prop) (idle : Act), (∀ (r : R), permitted r idle) → ∀ (lives : (R → Act) → R → Prop), (∀ (r : R), ¬lives (fun (x : R) => idle) r) → ∃ (course : R → Act), (∀ (r : R), permitted r (course r)) ∧ ∀ (r : R), ¬lives course r
 theorem AE.WorstPermitted.one_gives : ∀ {R : Type} (could gives : R → Prop) (lives : Prop), ((∃ (r : R), could r ∧ gives r) → lives) → ¬lives → ∀ (r : R), could r → ¬gives r
 theorem AE.Yields.one_may : ∀ {R : Type} (want : R → Prop) (before : R → R → Prop), (∀ (p q : R), before p q → ¬before q p) → ∀ (p q : R), (want p ∧ ∀ (x : R), want x → x ≠ p → before p x) → (want q ∧ ∀ (x : R), want x → x ≠ q → before q x) → p = q

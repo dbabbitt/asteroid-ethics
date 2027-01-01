@@ -27218,3 +27218,12 @@ theorem both_is_neither (gives_way : Bool → Bool → Bool) (one_does : ∀ min
   cases e : gives_way did did <;> simp [e] at h
 
 end AE.BothDid
+
+namespace AE.WordEnds
+
+/-- **When the word ends.** Whoever is there by its own doing goes. Else it stays while its leave runs, and after that if its owner's own act brought it to this. If neither is so, nothing but title is left to speak. These leave one rule. -/
+theorem out_when_word_ends (out own runs brought : Prop) (doing : own → out) (word : runs → ¬ own → ¬ out) (act : brought → ¬ own → ¬ out) (title : ¬ runs → ¬ brought → out) :
+    out ↔ own ∨ (¬ runs ∧ ¬ brought) := by
+  by_cases a : own <;> by_cases b : runs <;> by_cases c : brought <;> simp_all
+
+end AE.WordEnds

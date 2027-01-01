@@ -7,9 +7,9 @@
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 59 | 45 |
-| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 59 | 61 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 124 | 116 |
-| **Told** | Only what others can tell counts. | R25 | 81 | 43 |
+| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 60 | 62 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 125 | 115 |
+| **Told** | Only what others can tell counts. | R25 | 82 | 43 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R28, R27, R30, R26 | 40 | 29 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
 
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-288 decisions: 279 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 102 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+289 decisions: 280 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 103 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -41,7 +41,7 @@
 
 ## Which of them matter
 
-241 shape the model, 2 are conventions, and 36 say how something is told.
+242 shape the model, 2 are conventions, and 36 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -69,7 +69,7 @@ Each fact that a decision can turn on belongs to one priority, and tells one way
 | #467 | it has the thing in hand | to have the home in hand is to have begun |
 | #478 | the other paid, or gave up its own, in good faith | whoever threatened has paid the victim already, so nothing is left to pay |
 
-*The rivals:* 28 rivals turn a fact round, or bring in one that belongs to no priority; 154 leave out all that some priority says there; 96 do neither.
+*The rivals:* 28 rivals turn a fact round, or bring in one that belongs to no priority; 153 leave out all that some priority says there; 100 do neither.
 
 *What this can't show.* The priorities were drawn from the decisions, so that they fit is no evidence that they are right. What it shows is that no decision needs a priority of its own, and that none turns one round.
 
@@ -79,19 +79,19 @@ In one decision a fact of the first tells against it, and one of the second for 
 
 | Against it | for it | always against it | never | it turns on more |
 |---|---|---|---|---|
-| Heard | Heard | – | – | #157, #167, #326, #341, #507 (1), #499 (3), #352 (1), #371 (2), #406 (4), #407, #410, #411, #455 |
+| Heard | Heard | #371 (2) | – | #157, #167, #326, #341, #507 (1), #499 (3), #352 (1), #406 (4), #407, #410, #411, #455 |
 | Heard | Own | – | #182, #499 (1), #463 | #341, #502 (4), #406 (4), #461 |
-| Heard | Acts | – | #31, #500, #348, #351, #352 (1), #463 | #502 (3) |
+| Heard | Acts | – | #31, #500, #348, #351, #352 (1), #463 | #157, #502 (3), #406 (4), #407, #410 |
 | Heard | Least | – | #150, #162, #163, #182, #480 | #410 |
-| Own | Heard | – | #371 (3), #408 | #157, #499 (3), #407, #410, #455 |
+| Own | Heard | – | #371 (3), #408 | #157, #499 (3), #407, #410, #411, #455 |
 | Own | Own | #181, #431, #479 | – | #282 |
-| Own | Acts | #511 | #311 | – |
+| Own | Acts | #511 | #311 | #157, #407, #410 |
 | Own | Least | – | #146, #512, #513 | #410 |
-| Acts | Heard | – | #367 | #157, #167, #326, #507 (1), #352 (1), #371 (2), #406 (4), #407, #410, #411 |
+| Acts | Heard | – | #367 | #157, #167, #326, #507 (1), #352 (1), #406 (4), #411 |
 | Acts | Own | #368, #379, #462, #495 | #297, #499 (1), #363 (4), #415 | #502 (4), #367, #406 (4), #431, #461, #473 |
-| Acts | Acts | #460 | #31, #498, #500, #348, #352 (1), #360, #418, #419, #421, #424, #428, #429, #440, #445, #473, #478 | #502 (3), #415, #464 |
+| Acts | Acts | #460 | #31, #498, #500, #348, #352 (1), #360, #418, #419, #421, #424, #428, #429, #440, #445, #473, #478 | #157, #502 (3), #406 (4), #415, #464 |
 | Acts | Told | – | #149, #166, #169, #173, #346 (3), #372, #399, #405 (2) | – |
-| Acts | Least | – | #146, #150, #160, #162, #163, #169, #508, #510, #446, #480 | #410 |
+| Acts | Least | – | #146, #150, #160, #162, #163, #169, #508, #510, #446, #480 | – |
 | Told | Heard | – | – | #507 (1) |
 | Told | Own | – | – | #181, #186 |
 | Told | Told | – | #387, #444 | #186 |
@@ -239,7 +239,7 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #368 | "It is yours at once" covers a late price and not a lie | Own, Told |
 | #370 (2) | Nobody has to guard against another's wrong beforehand | Acts |
 | #370 (3) | For another's wrong one answers if one saw it coming and helped it on | Acts, Told |
-| #371 (2) | A buyer that can't pay is as a borrower whose time is up, and one that won't is as a thief | Heard, Acts |
+| #371 (2) | A buyer that didn't pay has the thing as a borrower whose time is up | Heard, Acts |
 | #371 (3) | A creditor may have what its debtor could have back | Heard, Own, Acts |
 | #372 | Whoever strikes owes unless it is shown that it had to | Told |
 | #373 | Eight questions are asked before the tables, and aren't in them | told: Told |
@@ -261,12 +261,12 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #402 | Being heard says what others may not do, and not what they have to provide | Heard |
 | #405 (2) | Where something only may have ended the use, the care goes on | Told |
 | #405 (4) | Whoever takes up a claim left to nobody has the rounds that it collected | Own |
-| #406 (4) | Where one of two goes without for good, it isn't the one that the other let in | Heard, Acts |
-| #407 | A borrower with no other voice keeps the part, unless it could have given it back in time | Heard, Acts |
+| #406 (4) | Where one of two goes without for good, it isn't one whose leave runs, nor one that the other's act brought to this | Heard, Acts |
+| #407 | A borrower with no other voice keeps the part only while it has leave, or if its lender's act brought it to this | Heard, Acts |
 | #408 | A loan goes back when its time is up, unless its holder would lose something for good | Heard, Own |
 | #409 | Whoever gave up its home in good faith for another isn't put out of that to die | Heard |
-| #410 | A guest that could have gone in time may be put out, if its host would die otherwise | Heard, Acts |
-| #411 | Whoever was careless pays, and only one that saw it coming goes without | Acts, Told |
+| #410 | A guest whose leave is over may be put out, if its host would die otherwise and didn't bring it to this | Heard, Acts |
+| #411 | Whoever was careless pays, and while its leave runs only one that saw it coming goes without | Acts, Told |
 | #412 | One is taken to know what it was told, and what it is shown to have seen | Told |
 | #413 | A guest that couldn't go owes for its stay, and not for its host's death | Acts |
 | #414 | For what a drone does owes whoever was its guardian then, or sent it | Acts |
@@ -403,3 +403,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #547 | What both did tells them apart no more than what neither did, and the next question is asked | Acts, Same |
 | #548 | Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | Acts |
 | #549 | Want that its owner couldn't tell of ends no claim, whoever speaks for need; what is left in question is want that is plain | told: Told, Own |
+| #550 | One that was let in stays while its leave runs, and after that only if its host's own act brought it to this; else the thing is its owner's | Own, Acts, Told |

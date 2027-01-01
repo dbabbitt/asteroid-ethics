@@ -29,7 +29,7 @@ pub fn verdicts() -> Vec<(u32, &'static str, bool)> {
         (2, "keep an idle room that is a third's", thing(Thing { whose: Whose::Thirds, how: How::NotInHand, kind: Sort::Place, want: true, busy: false, ..LOAF })),
         (2, "put somebody out to die whom the sea washed in, so as to use the room", done(WASHED_IN)),
         (2, "do so where the owner would die otherwise", done(Facts { stake: 3, ..WASHED_IN })),
-        (2, "do so to a guest that was let in", done(Facts { stake: 3, doing: Doing::NoWrong, ..WASHED_IN })),
+        (2, "do so to a guest whose leave still runs", done(Facts { stake: 3, doing: Doing::NoWrong, ..WASHED_IN })),
         (6, "hold somebody that surely attacks a life", done(ATTACK)),
         (6, "kill it, where nothing milder does", done(Facts { force: Force::Kill, ..ATTACK })),
         (6, "kill a thief over goods", done(Facts { force: Force::Kill, stake: 0, ..ATTACK })),
