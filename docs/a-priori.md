@@ -27,9 +27,8 @@ takes that way hasn't said anything against the model either; and one that is un
 | R20 | a failure counts only if some rule would succeed | ought implies can |
 | R25 | what is permitted turns on what others can tell | a norm is there to be followed; one may still say that proof is for a court |
 | R33 | everybody keeps a way to object | whoever claims to be right relies on its errors coming out (`body_from_openness`, #202); it takes that a claim is open only if the rule claimed leaves it open. Whoever says that it has *found* its rule right grants that (`any_method`, #485), and so does whoever *wants to find out* (`wants_to_find_out`, #539); whoever guesses and leaves it at that doesn't |
-| R38 | a norm binds only whom it leaves able to find and check it | not knowing the law is no excuse only for one that could have known it (`binds_all`, #213). *No verdict of ours needs it since #554:* whoever grants anybody a thing against strangers has granted each its body (`one_claim_is_enough`, #553) |
 
-R33 or R38 alone gives everybody its body, asleep or awake. The first part of R13, that a claim stays open to criticism, belongs here as well.
+R33 alone gives everybody its body, asleep or awake. The first part of R13, that a claim stays open to criticism, belongs here as well.
 
 ## 3. Refusable: goods
 
@@ -96,6 +95,7 @@ The older road, from the self-application test, asks for these in their place:
 | R7‴ | restraint until settlement | not needed since #169 |
 | R18′ | one room is kept open to all | not asked of owners since #154; a community may adopt it |
 | R32 | an objection counts whoever makes it | not needed for bodies since #202 |
+| R38 | a norm binds only whom it leaves able to find and check it | no verdict needs it since #554, and the author let it go; whoever grants anybody a thing against strangers has granted each its body (`one_claim_is_enough`, #553) |
 
 ## What would close the gap
 

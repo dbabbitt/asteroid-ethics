@@ -13752,20 +13752,21 @@ pub(super) fn for_its_own_sake() -> Check {
     Ok(511)
 }
 
-/// Without R38 (#554). Every result that rests on it, by what it takes from it; and the records have to name the same ones, so that whoever uses it again has to say here for what.
+/// Without R38 (#554). The results that rested on it, by what they took from it: they have to rest on what gives that now, and nothing may rest on R38 again.
 /// Then the body: five sorts of norm, and a taker that says its rule is right or says nothing. Counted: where being heard (R33) gives the body, where R38 does, and where R33 does together with #553.
 pub(super) fn without_r38() -> Check {
     // that nobody is bound by what it can't find out or check: R20 with R25 gives that
     const BOUND: [u32; 6] = [278, 281, 309, 311, 372, 549];
     // that each has its body: R33 gives it against whoever says that its rule is right, and #553 wherever somebody has something against strangers
     const BODY: [u32; 9] = [213, 219, 252, 254, 256, 277, 284, 285, 323];
-    // what speaks of R38 itself, or names it and takes nothing from it
+    // what speaks of R38 itself, or named it and took nothing from it
     const ABOUT: [u32; 11] = [214, 215, 238, 242, 243, 244, 246, 258, 262, 265, 465];
-    let mut listed: Vec<u32> = BOUND.iter().chain(&BODY).chain(&ABOUT).copied().collect();
-    listed.sort();
-    let named: Vec<u32> = ae_records::results().filter(|r| r.n != 554 && r.rests.contains(&ae_records::Id::R38)).map(|r| r.n).collect();
-    if listed != named {
-        return fail("what rests on R38", (listed, named));
+    use ae_records::Id::{R20, R25, R33, R38};
+    let rests = |n: u32, on: &[ae_records::Id]| ae_records::results().find(|r| r.n == n).is_some_and(|r| on.iter().all(|i| r.rests.contains(i)));
+    let again: Vec<u32> = ae_records::results().filter(|r| r.rests.contains(&R38)).map(|r| r.n).collect();
+    let short: Vec<u32> = BOUND.iter().filter(|&&n| !rests(n, &[R20, R25])).chain(BODY.iter().filter(|&&n| !rests(n, &[R33]))).copied().collect();
+    if !again.is_empty() || !short.is_empty() {
+        return fail("what rests on R38, or on nothing in its place", (again, short));
     }
     let mut gives = [0u32; 2];
     let (mut left, mut spoke) = (vec![], vec![]);
@@ -13785,7 +13786,7 @@ pub(super) fn without_r38() -> Check {
         }
     }
     counts(format!("{spoke:?} {gives:?} {left:?}"), "[true, true, true, true, true] [10, 6] [1, 2, 3, 4]")?;
-    Ok(26 + 10)
+    Ok((BOUND.len() + BODY.len() + ABOUT.len()) as u64 + 10)
 }
 
 /// When the word ends (#550). One has another's place or voice, and its leave runs or is over. It is there by its own doing since (it knew and could have gone, or hid that it couldn't), or its owner's act brought it to this, or neither. Without the thing it loses something for good or doesn't, and so does its owner. Whoever did it where both did is #547.

@@ -388,9 +388,11 @@ pub const ALL: &[Decision] = &[
     },
     Decision {
         of: "213",
+        is: Replaced("554"),
         weight: Shapes,
         serves: &[Heard],
         short: "A norm binds only whom it leaves able to find it out",
+        since: &[(554, "no verdict needs it, and R38 is no premise any more")],
         ..NONE
     },
     Decision {
@@ -1790,7 +1792,7 @@ pub const ALL: &[Decision] = &[
         says: "Nothing hangs on which reading of R38 is taken but whether to break into an idle room is a wrong, and whether its owner may bar the way. *Ours stays*",
         rival: "the plain reading, with a bound at rooms in use",
         tells: "how far a shut room may be from being needed and still count as in use *(answered since: #475)*",
-        since: &[(466, "an owner may not bar the way to an idle room unless something is spoiled"), (469, "the two readings part at an open door as well, if the owner may come back")],
+        since: &[(466, "an owner may not bar the way to an idle room unless something is spoiled"), (469, "the two readings part at an open door as well, if the owner may come back"), (554, "R38 is no premise any more, so nothing of ours hangs on its reading")],
         ..NONE
     },
     Decision {
@@ -2675,6 +2677,15 @@ pub const ALL: &[Decision] = &[
         says: "*Confirmed by the author, 1 January 2027.* Where one of two has to go without for good, one that was let in or lent to stays while its leave runs. After that it stays only if the other's own act brought it to this. *Claude's reading, to be reviewed:* leave given without a day, to one that has nowhere else, runs until there is somewhere",
         rival: "whoever was let in stays, also when its time is up (#406 (4), until now); or it goes when its time is up, whatever comes of it",
         tells: r#"a castaway that was told "for tonight" by a host that knew that there was nowhere else"#,
+        ..NONE
+    },
+    Decision {
+        of: "554",
+        weight: Telling,
+        short: "That a norm can be found (R38) is no premise of the model",
+        says: "That a norm binds only whom it leaves able to find and check it (R38) is no premise of the model any more. *Decided by the author, 1 January 2027*",
+        rival: "to keep it, as a ground for the body against whoever claims nothing",
+        tells: "a verdict of ours on somebody under a norm by which nobody has anything against strangers",
         ..NONE
     },
 ];

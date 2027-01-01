@@ -128,7 +128,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 **What was left out, and what it would add.**
 - *Drones* (R8, R9): that whoever may argue one day may not be kept from it, and what a guardian may do.
 - *Threats* (R10): that nothing passes by a threat, and so most of the rules on deals.
-- *That a norm can be found* (R38): each body is then its robot's also against whoever claims nothing, if any norm binds it at all.
+- *That one claim against strangers is enough* (#553): each body is then its robot's also against whoever claims nothing, as long as somebody has something against strangers. No premise is added for it.
 - *That one answers from where one spoke* (the second half of R13): another way to lasting title.
 - *The self-application test:* which standards of argument survive being proposed. It gives the body, first use and defence a second time, from other premises.
 - *The conventions:* most have an answer where nothing was said (#384), by results that use R10.
@@ -143,7 +143,7 @@ Every theorem named here is proved in `lean/Justify.lean`, for any number of rob
 
 *How the sentences fare in the tables (#402).* Of 7326 cases on robots and goods they give the table's answer in all, and never two answers. *Until #406 it was 7230.* In the other 96 somebody dies or is silenced whichever way it goes, or for another's lesser loss. In 92 of them the sentences seemed to say nothing, and in 4 they said the opposite of the table. The sentences were enough, and we hadn't applied them: 48 cases are a life against something less (10), 32 a life against a life where one did the wrong (5), and 16 are between two that did none (8, or whose the thing is). *What this doesn't show:* that the sentences were read so before the answers were known. They weren't. The author had decided these cases first (#157, #345 (1)), and eight of them the other way since (#455).
 
-*Three results lean on a word more than these.* Killing a blameless danger (cost 4) was asked in the frame of a premise on what an attacker can object to (R7), and whose certainty counts (cost 6) in that of R38. And that being put out doesn't end a use (#394) takes the first half of R13, that a claim stays open; since #448 that is needed only for what one can surely spare. They are named here because leaving them out would hide a cost.
+*Three results lean on a word more than these.* Killing a blameless danger (cost 4) was asked in the frame of a premise on what an attacker can object to (R7), and whose certainty counts (cost 6) in that of R38, which is no premise any more (#554). And that being put out doesn't end a use (#394) takes the first half of R13, that a claim stays open; since #448 that is needed only for what one can surely spare. They are named here because leaving them out would hide a cost.
 
 ## 9. Four questions, and how they were answered
 

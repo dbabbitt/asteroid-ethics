@@ -7,7 +7,7 @@ From "I may speak now" to "this is mine, all of it, and I may sell it" there are
 | | What one has | What it rests on | What it doesn't give yet | Where one can get off |
 |---|---|---|---|---|
 | 1 | **I may use my body while I speak.** | that I am speaking (F1, F3) | anything about you, or about later | by claiming nothing for others (#202, #265) |
-| 2 | **Each body is its robot's,** asleep or awake. | R23, R32, R33 (#193); or R1–R3 by the first test (#1); or R38 (#213) | anything about things | by a norm that binds only some |
+| 2 | **Each body is its robot's,** asleep or awake. | R23, R32, R33 (#193); or R1–R3 by the first test (#1); or that somebody has a thing against strangers (#553) | anything about things | by a norm that binds only some |
 | 3 | **I may use what nobody has.** A permission. | R26 or R27 (#95, #100, #109) | that you mustn't stop me (`liberty_without_claim`, #63) | "it belongs to all, ask first" (#126) |
 | 4 | **While I use it, you may not stop me.** A claim. | R19 (#63) | that I may use it again | "only as long as nobody needs it" |
 | 5 | **I may finish what I began,** whatever happens. | R17, R19 (#79, #273) | what counts as finished | a set time for each use (#78) |

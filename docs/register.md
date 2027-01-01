@@ -6,7 +6,7 @@
 
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
-| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R38, R20 | 59 | 45 |
+| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 45 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 60 | 62 |
 | **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 125 | 115 |
 | **Told** | Only what others can tell counts. | R25 | 82 | 43 |
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-289 decisions: 280 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 103 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+290 decisions: 280 in use, 10 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 103 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -31,6 +31,7 @@
 |---|---|---|
 | #128 | A killer, and nobody else, is held until it is pardoned | #131 |
 | #141 | The bans on idle prohibitions speak of goods only | #145 |
+| #213 | A norm binds only whom it leaves able to find it out | #554 |
 | #215 | The starving may take bread where the owner wouldn't die of it | withdrawn |
 | #224 | An owner keeps from the starving what the longest winter asks for | withdrawn |
 | #233 | A taker isn't stopped if it would lose more than the owner | withdrawn |
@@ -41,7 +42,7 @@
 
 ## Which of them matter
 
-242 shape the model, 2 are conventions, and 36 say how something is told.
+241 shape the model, 2 are conventions, and 37 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -176,7 +177,6 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #203 | A held attacker is cleared once no fault that fits what it did is left untried or unwarded | Told |
 | #204 | What a rule says of an act turns only on what tells against it | Same, Least |
 | #208 | Whoever silenced somebody owes it a way to speak | Heard, Acts |
-| #213 | A norm binds only whom it leaves able to find it out | Heard |
 | #217 | Nobody is bound to join by what it would be bound by if it refused | Own |
 | #222 | Silence lets nothing go | Own |
 | #223 | A thing is taken back only by a group in which its owner surely is | Own, Told |
@@ -404,3 +404,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #548 | Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | Acts |
 | #549 | Want that its owner couldn't tell of ends no claim, whoever speaks for need; what is left in question is want that is plain | told: Told, Own |
 | #550 | One that was let in stays while its leave runs, and after that only if its host's own act brought it to this; else the thing is its owner's | Own, Acts, Told |
+| #554 | That a norm can be found (R38) is no premise of the model | told:  |

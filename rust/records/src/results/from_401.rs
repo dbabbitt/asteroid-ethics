@@ -888,7 +888,7 @@ pub(super) const ROWS: &[Result] = &[
         n: 465,
         title: "At the door",
         says: "Criticism 2 has its best opening at R38: a norm binds only whom it leaves able to find it, and title doesn't leave a castaway able, read plainly (#242). *What would the plain reading give it that title doesn't?* To put somebody out of a room in use makes that one a castaway, who may do the same: that never rests (P3). **What is left is the shut door of a room that nobody is using.** And whoever breaks it stays under title as well, and owes for it (#341). *So the reading decides whether that is a wrong, and not who lives in the end. Adopted by Claude, reviewed December 2026.*",
-        rests: &[R17, R19, R33, R37, R38],
+        rests: &[R17, R19, R33, R37],
         lean: &["one_outside"],
         shown: "(`AE.AtTheDoor`, any numbers); E `ae justify second` (up to three robots and three rooms, idle ones shut or open, three norms; 144 cases of being told to go)",
         see: &[113, 237, 242, 243, 246, 341, 342, 449, 450],

@@ -10,10 +10,10 @@ Each line adds to those above it. A result counts if its premise column in the l
 
 | Adds | Premises | Results, in full | In part too |
 |---|---|---|---|
-| title, and one's body | R5, R17, R19, R21, R23, R33, R37 | 38 | 49 |
-| what others can tell, who answers for what, and that no rule is blamed for what none can do | R20, R25, R31 | 146 | 303 |
-| force | R15, R18, R28 | 247 | 376 |
-| that a claim stays open, and a norm can be found | R13, R38 | 269 | 399 |
+| title, and one's body | R5, R17, R19, R21, R23, R33, R37 | 39 | 51 |
+| what others can tell, who answers for what, and that no rule is blamed for what none can do | R20, R25, R31 | 150 | 303 |
+| force | R15, R18, R28 | 256 | 376 |
+| that a claim stays open | R13 | 269 | 399 |
 | drones, and threats | R8, R9, R10 | 290 | 420 |
 
 *What else is used:* mostly the older road by the self-application test (R1, R3, R7 and its rivals, R11, R12), the wider R18′, and the conventions. They are kept as a second way to some of the same conclusions, and as a record of rivals.
@@ -42,7 +42,6 @@ Each line adds to those above it. A result counts if its premise column in the l
 | R34 | R33, R37 | in part: for whatever one could argue by (`answers_follow`) |
 | R35 | R5, R17, R19, R21, R23, R37 | in part: it isn't proved from these, but first possession is, which is what it was for (`title_from_grounds`) |
 | R36 | R13, R23 | in part: for the pauses that replies make (`from_replies`) |
-| R38 | R5, R20, R21, R25, R33, R37 | in part: for every norm by which somebody has something against strangers (`one_claim_is_enough`, #553, #554) |
 
 *R39 isn't needed for title.* It shows where need has to part from it, and only #325, #327, #328 and #330 use it.
 

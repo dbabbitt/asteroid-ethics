@@ -88,7 +88,7 @@ pub(super) const PREMISES: [Premise; 11] = [
     },
 ];
 
-/// Six that the small model leaves out, since they follow from the eleven (R24) or are another way to the same (R7, R27, R30, R35, R38). They are said in their own words and asked beside the eleven, which they may not contradict.
+/// Six that the small model leaves out, since they follow from the eleven (R24) or are another way to the same (R7, R27, R30, R35). R38 is no premise of the model any more (#554); it stays here since its rule still agrees with the eleven. They are said in their own words and asked beside the eleven, which they may not contradict.
 pub(super) const MORE: [Premise; 6] = [
     Premise {
         n: 12, name: "The exemption", ledger: "R7",
@@ -763,7 +763,7 @@ mod tests {
         let mut untried: Vec<String> = ids.filter(|id| !results_on(id).iter().any(|r| r.2)).collect();
         untried.sort();
         untried.dedup();
-        assert_eq!(untried, ["R22"], "R22 is derived, and has a proof");
+        assert_eq!(untried, ["R22", "R38"], "R22 is derived, and has a proof; the others are no premises any more (#554, #558)");
     }
 }
 

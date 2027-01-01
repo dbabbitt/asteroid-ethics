@@ -178,7 +178,7 @@ They came up while this was made, and are here so that nobody has to try them ag
 
 ## What the search asks of people
 
-Nobody knows the ethic yet, and yet something can be said of it. Suppose that it can be followed: it isn't contradictory, it holds for all alike, *and a norm binds only whom it leaves able to look for it and check it*, whatever others may do. The last is a premise (R38 of Asteroid Ethics). Then
+Nobody knows the ethic yet, and yet something can be said of it. Suppose that it can be followed: it isn't contradictory, it holds for all alike, *and a norm binds only whom it leaves able to look for it and check it*, whatever others may do. The last is a premise here (it was R38 of Asteroid Ethics, which has found since that it can do without). Then
 go through what the ethics that may be right permit. What all of them say can be said now.
 
 **A minimal norm, in three parts.**

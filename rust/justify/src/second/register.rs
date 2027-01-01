@@ -13,7 +13,7 @@ pub(super) use ae_records::decision::{Priority, Use, Weight};
 
 /// Each priority in a sentence, and the premises of the ledger that say it.
 const PRIORITIES: [(Priority, &str, &str); 6] = [
-    (Heard, "Nobody's way to object is ended by another's act: not its body, its voice or its life.", "R33, R18, R13, R38, R20"),
+    (Heard, "Nobody's way to object is ended by another's act: not its body, its voice or its life.", "R33, R18, R13, R20"),
     (Own, "What one rightly began is one's own until one lets it go, by one's own word or hand.", "R17, R19, R5, R24, R35"),
     (Acts, "Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else.", "R31, R21, R15, R7, R7″"),
     (Told, "Only what others can tell counts.", "R25"),
