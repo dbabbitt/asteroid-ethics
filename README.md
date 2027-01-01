@@ -268,6 +268,8 @@ It's research, not a product. [The roadmap](docs/roadmap.md) says what could com
 
 ## Run it
 
+### Unix-like systems
+
 ```sh
 git clone https://github.com/e2/asteroid-ethics
 cd asteroid-ethics/rust && cargo build --release
@@ -278,6 +280,37 @@ cd .. && ./reproduce.sh              # check everything (much longer)
 ```
 
 You need [Rust](https://rustup.rs), and [Lean 4](https://lean-lang.org) for the proofs.
+
+### Windows laptop + Microsoft Edge
+
+1. Install Rust via [rustup](https://rustup.rs): download and run `rustup-init.exe`, then open a new PowerShell or Command Prompt and confirm `rustc --version` and `cargo --version` work.
+
+2. Clone and build the `ae` binary:
+   ```powershell
+   git clone https://github.com/e2/asteroid-ethics
+   cd asteroid-ethics\rust
+   cargo build --release
+   ```
+
+3. Run the current terminal showcase:
+   ```powershell
+   .\target\release\ae.exe sim --showcase
+   ```
+   Other useful flags that already work: `--seed 42`, `--vs "--preempt first"`, `--cast out.cast`, and `ae colony --log a.log`.
+
+4. **Intended future visualizer workflow** (once the browser visualizer and JSON stream are implemented on this branch):
+   - Start `ae` with a local WebSocket or SSE listener, for example:
+     ```powershell
+     .\target\release\ae.exe sim --showcase --ws 8765
+     ```
+     (or the equivalent `--sse` flag). The process will print the local URL.
+   - Open Microsoft Edge and navigate to the visualizer (either a locally served `index.html` or the page that ships with the branch).
+   - Point the visualizer at `ws://localhost:8765` (or the SSE endpoint). Edge connects to the local listener started by `ae` and receives the init message plus the event stream in near real time.
+   - Playback controls (play, pause, step, speed, side-by-side comparison) run in the browser. You can also load a previously recorded `.jsonl` file for offline replay.
+
+   Localhost WebSocket/SSE connections from Edge to a process you started yourself are allowed by default. If Windows Firewall prompts on first listen, allow the connection for private networks.
+
+The binary is a normal Windows console executable; no elevated privileges are required.
 
 ![Two miners reading one rule differently: own readings feud, common ground doesn't](docs/img/mixed-conventions.gif)
 
