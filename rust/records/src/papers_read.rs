@@ -310,4 +310,5 @@ pub const ALL: &[(u32, &[u32], Found)] = &[
     (552, &[555], NotNamed),
     (553, &[556], Corrected("the paper now names making and earning, and what one has eaten")),
     (550, &[559], NotNamed),
+    (556, &[561], Said("the paper says of bread only that whoever has what it makes has its meals")),
 ];

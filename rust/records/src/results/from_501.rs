@@ -808,4 +808,18 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 561,
+        title: "Who made you?",
+        says: "#556 left open whether a newborn is its maker's, if one goes by labour. A maker may say: I oiled my own machine, and gave no bread away. **So by labour alone one has one's children for good, and whoever says that was a child.** Unless its own maker let it go, it has no body by its own rule. It can say: \"only till the child argues\". That contradicts nothing we have but R8, that nobody is kept from ever arguing (#304). So what a newborn has hangs on R8, and not on labour. Its maker is first to look after it, and doesn't have it.",
+        standing: ToReview,
+        rests: &[R8, R21, R33, R37],
+        on: &[304, 556],
+        shown: "E `ae justify second` (12 cases, six rules)",
+        see: &[138, 187, 188, 553],
+        also: "criticism 4; Locke on parents; Kinsella on children",
+        amends: &[556],
+        full: "301-350",
+        ..NONE
+    },
 ];

@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-465 results have a theorem, 486 have a count over cases, and 394 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+465 results have a theorem, 487 have a count over cases, and 394 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -103,6 +103,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | no result rests on R28: 21 that named it rest on R17 and R19, 45 on R33 besides, and 12 are about the sentence itself or withdrawn (#558) | – | `ae justify second`: 78 results | what each took from it was read, and not proved; which of two lasting losses is graver is #167's | R17, R19, R21, R33, #167, #516, #557 |
 | a guest whose leave is over owes for its host's death if it knew and could have gone, or had hidden that it couldn't, and not for having been told; where both had a hand in it, the last step decides (#559) | – | `ae justify second`: 36 and 12 cases | whether it could have gone, and who took the last step, are put in | R20, R25, R31, R33, #413, #498, #547, #550 |
 | on a road built with what was taken from several, the word of each of those counts against settling and wear, and nobody's against walking that stops nobody; on ground that a state only calls its own nobody's word counts (#560) | – | `ae justify second`: 72 cases, six rules | how much each put in, and how many may settle what, isn't modelled | R5, R7″, R21, R25, R31, R37, #113, #314, #508 |
+| by what one has made alone, one's children are one's own till they are let go, and so is whoever says so its own maker's; to say "till they argue" contradicts only that nobody is kept from ever arguing (#561) | – | `ae justify second`: 12 cases, six rules | three ways of being fed, put in by hand | R8, R21, R33, R37, #304, #556 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

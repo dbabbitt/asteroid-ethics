@@ -13904,6 +13904,31 @@ pub(super) fn nobody_asked() -> Check {
     Ok(cases)
 }
 
+/// Who made you? (#561) Somebody made a child out of what was its own, and feeds it. By "I made it" it says that the child is its thing. The child is fed as one oils one's own machine, or is given its bread, or finds its own; it can argue by now or not; and its maker has told it that it is free, or not. Whoever says all this was made in the same way, and can argue.
+/// Counted for each rule: somebody that argues has no body of its own; somebody is used up before it ever argues, though it would; whoever says so has no body itself by its own rule, unless it was let go; and a child that can't argue yet is nobody's to look after.
+pub(super) fn who_made_you() -> Check {
+    let mut faults = [[0u32; 4]; 6];
+    let has = |rule: usize, fed: u32, argues: bool, freed: bool| match rule {
+        0 => true,                        // what one made is one's own for good
+        1 => !freed,                      // till one lets it go
+        2 => fed == 0 && !freed,          // till it has eaten what was its own
+        3 => !argues && !freed,           // till it argues
+        _ => false,                       // never
+    };
+    for code in 0..12u32 {
+        let (fed, argues, freed) = (code % 3, code / 3 % 2 == 1, code / 6 == 1);
+        for (rule, f) in faults.iter_mut().enumerate() {
+            let mine = has(rule, fed, argues, freed);
+            f[0] += u32::from(mine && argues);
+            f[1] += u32::from(mine && !argues);
+            f[2] += u32::from(argues && !freed && mine); // the same facts, told of the one that says so
+            f[3] += u32::from(rule == 4 && !argues); // it is nobody's, and nobody's to look after; by the last rule whoever made it does that first
+        }
+    }
+    counts(format!("{faults:?}"), "[[6, 6, 3, 0], [3, 3, 3, 0], [1, 1, 1, 0], [0, 3, 0, 0], [0, 0, 0, 6], [0, 0, 0, 0]]")?;
+    Ok(12)
+}
+
 /// Without R28 (#558). The results that rested on it, by what they took from it: that less goes before more, which is R17 with R19 (#516, #557); besides that, that what leaves a voice goes before what ends it, which is R33; or the sentence itself, how it is read, and what was withdrawn. They have to rest on that now, and nothing may rest on R28 again.
 pub(super) fn without_r28() -> Check {
     const LESS: [u32; 21] = [119, 122, 128, 131, 160, 169, 171, 173, 174, 176, 181, 186, 203, 257, 259, 281, 336, 378, 401, 494, 512];
