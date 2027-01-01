@@ -13660,6 +13660,71 @@ pub(super) fn led_by_a_lie() -> Check {
     Ok(cases)
 }
 
+/// Said without knowing (#555). Three questions on what one answers for that comes of its words.
+/// (1) One says a thing as known, or says that it isn't sure. It knows that it isn't so; saw that it doesn't know; or nothing showed it that it may be wrong. To ask would have helped or not, and was open to it or not; the other acts on it and loses by that, or doesn't.
+/// Counted for each rule: it answers though nothing showed it that it may be wrong, or though nothing came of it; it answers though it let the other see all that it knew; and it goes free though it let the other take for known what it saw it didn't know, and a loss came.
+/// (2) What is said is true, and somebody uses it for a wrong: the speaker saw that coming or not, and all can tell that it was said for the wrong, or not. Counted: one answers for words that, for all that others can tell, anybody might have said; and one goes free that plainly sent the other.
+/// (3) Two told the same: each lied, was careless, or believed it with no sign against; each can pay or not. Counted: the one misled is short though one that had a part can pay; one pays that had no part; and one that was only careless is left to bear it though the liar can pay.
+pub(super) fn said_without_knowing() -> Check {
+    let mut cases = 0;
+    let mut alone = [[0u32; 3]; 5];
+    for knew in 0..3u8 {
+        // 0: it knows that it isn't so; 1: it saw that it doesn't know; 2: nothing showed it
+        for bits in 0..16u8 {
+            let [as_known, helps, open, lost] = [0, 1, 2, 3].map(|k| bits >> k & 1 == 1);
+            cases += 1;
+            // what it let the other see of what it knows: to say "I'm not sure" of what one knows to be false is no better
+            let led = knew == 0 || knew == 1 && as_known;
+            let rules = [
+                knew == 0 && lost,                                            // whoever chose the loss, and "chose" is "saw it coming" (#552 by its letter)
+                as_known && lost,                                             // whoever said as known what isn't so
+                (knew == 0 || knew == 1 && helps && open) && lost,            // the rule on carelessness as it stands (#522)
+                (knew == 0 || helps) && lost,                                 // whoever would have been told had it asked (#290 by its letter)
+                led && lost,                                                  // whoever let the other take for known what it saw it didn't know
+            ];
+            for (answers, f) in rules.into_iter().zip(&mut alone) {
+                f[0] += u32::from(answers && (knew == 2 || !lost));
+                f[1] += u32::from(answers && knew == 1 && !as_known);
+                f[2] += u32::from(!answers && led && lost);
+            }
+        }
+    }
+    let mut truth = [[0u32; 2]; 3];
+    for (saw, plainly) in [(false, false), (true, false), (true, true)] {
+        cases += 1;
+        for (answers, f) in [false, saw, plainly].into_iter().zip(&mut truth) {
+            f[0] += u32::from(answers && !plainly);
+            f[1] += u32::from(!answers && plainly);
+        }
+    }
+    let mut two = [[0u32; 3]; 4];
+    for code in 0..36u32 {
+        let did = [code % 3, code / 3 % 3]; // 0: lied; 1: careless; 2: believed it
+        let can = [code / 9 % 2 == 1, code / 18 == 1];
+        cases += 1;
+        let part = did.map(|d| d < 2);
+        for (rule, f) in two.iter_mut().enumerate() {
+            // who is asked, and for how many of two halves, in the end
+            let pays: [u32; 2] = match rule {
+                0 => [0, 1].map(|i| u32::from(part[i] && can[i]) * if part == [true; 2] { 1 } else { 2 }), // shares
+                1 => if can[0] { [2, 0] } else { [0, 0] },                                                // whoever said it first
+                2 => if can[1] { [0, 2] } else { [0, 0] },                                                // whoever said it last
+                _ => {
+                    // each owes the whole, and it is paid once: whoever lied, then whoever was careless, and two alike share as far as both can
+                    let asked = |d: u32| [0, 1].map(|i| did[i] == d && can[i]);
+                    let [a, b] = if asked(0) == [false; 2] { asked(1) } else { asked(0) };
+                    [u32::from(a) * if b { 1 } else { 2 }, u32::from(b) * if a { 1 } else { 2 }]
+                }
+            };
+            f[0] += u32::from(pays[0] + pays[1] < 2 && (0..2).any(|i| part[i] && can[i]));
+            f[1] += u32::from((0..2).any(|i| pays[i] > 0 && !part[i]));
+            f[2] += u32::from((0..2).any(|i| pays[i] > 0 && did[i] == 1 && did[1 - i] == 0 && can[1 - i]));
+        }
+    }
+    counts(format!("{alone:?} {truth:?} {two:?}"), "[[0, 0, 4], [4, 0, 4], [0, 1, 3], [4, 2, 2], [0, 0, 0]] [[0, 1], [1, 0], [0, 0]] [[8, 0, 2], [6, 6, 1], [6, 6, 1], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
 /// For its own sake (#553). On what ground may somebody have a thing against strangers? Nine facts may tell for it, and every set of them is tried as a ground: one has the thing exactly if all in the set are so.
 /// Asked of each: does it give anybody anything against a stranger; does what it gives last when somebody else seizes the thing; and does each have its own body by it?
 pub(super) fn for_its_own_sake() -> Check {

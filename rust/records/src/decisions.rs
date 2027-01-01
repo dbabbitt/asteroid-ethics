@@ -2385,6 +2385,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever didn't see a harm coming answers for it only if something showed it that there was something to ask, and asking was open to it and would have helped",
         rival: "whoever would have been told had it asked; or nobody but one that saw it",
         tells: "a sign that only an expert would have read",
+        since: &[(555, "whoever says a thing as known, and saw that it didn't know, answers also if it couldn't afford to ask")],
         ..NONE
     },
     Decision {

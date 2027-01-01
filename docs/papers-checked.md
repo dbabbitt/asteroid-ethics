@@ -302,3 +302,5 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #545 | #546 | the papers have no such case |
 | #545 | #550 | the papers have no such case |
 | #546 | #550 | *corrected:* who goes without, in P1 |
+| #522 | #555 | the short paper says who is careless, and nothing of what is said |
+| #552 | #555 | not named there |

@@ -704,4 +704,19 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 555,
+        title: "Said without knowing",
+        says: "You say that the bridge holds. You haven't looked, and you know it. By #552 you go free; by #522 you answer only if looking was open to you. *Both miss something.* Whoever says a thing as known lets the other see that it knows. **So whoever lets another take for known what it saw it didn't know answers for the loss that comes of it, as if it had lied.** It needn't have looked: *\"I don't know\" costs nothing.* One that nothing warned answers for nothing. The truth binds nobody, unless it was plainly said for a wrong. Where several misled, each owes the whole, and it is paid once: by the liar first, then by the careless.",
+        standing: ToReview,
+        rests: &[R7_2, R21, R25, R31],
+        on: &[180],
+        shown: "E `ae justify second` (48 cases of one speaker, three of a truth, 36 of two speakers; five, three and four rules)",
+        see: &[156, 290, 358, 367, 370, 522, 552],
+        also: "open question 001; negligent misstatement",
+        amends: &[522, 552],
+        stand: &[553],
+        full: "301-350",
+        ..NONE
+    },
 ];
