@@ -3,6 +3,7 @@
 //!
 //! - `premise.rs`, `premises.rs`: the premises. A record names one by a value of `Id`, so none can rest on a premise that doesn't exist.
 //! - `result.rs`, `results/`: the results, a file for each hundred.
+//! - `texts.rs`: which results the full texts in docs/results/ name.
 //! - `decision.rs`, `decisions.rs`: the decisions, with their rivals in words. Their rules as code are in ../justify/src/second/decided.rs.
 //! - `claims.rs`: what supports each claim of the papers and the README, for docs/assurance.md.
 //! - `one.rs`: decisions that are cases of one rule.
@@ -21,6 +22,7 @@ pub mod premise;
 pub mod premises;
 pub mod result;
 pub mod results;
+pub mod texts;
 
 pub use {decision::Decision, premise::{Id, Kind, Premise}, result::{Result, Standing}};
 

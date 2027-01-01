@@ -59,9 +59,9 @@ impl Result {
         crate::results().filter(|r| r.amends.contains(&self.n)).map(|r| r.n)
     }
 
-    /// Whether it takes that one as given, or speaks of it.
+    /// Whether it takes that one as given, or speaks of it: in its lists, in its row, or in its full text.
     pub fn names(&self, n: u32) -> bool {
-        self.on.contains(&n) || self.see.contains(&n)
+        self.on.contains(&n) || self.see.contains(&n) || crate::check::numbers(self.says).contains(&n) || crate::texts::named_by(self.n).contains(&n)
     }
 
     /// Whether something in it waits for the author.

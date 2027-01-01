@@ -147,7 +147,7 @@ What the project holds is data in `rust/records`, and the pages are printed from
 | two decisions with the same rule in code are cases of one rule (`rust/records/src/one.rs`), or have a reason why not | to change one is to change them all (#551) |
 | two decisions that ask the same facts and part have a reason that tells their cases apart (`TOLD_APART` in `decided.rs`) | else they contradict each other |
 
-*To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through), `overlap` (decisions whose rules are the same), `idle`, `review`.
+*To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through; it looks at the full texts too), `overlap` (decisions whose rules are the same), `idle`, `review`.
 
 *What isn't there yet:* literature.md, open.md, criticisms.md and papers-checked.md are still written by hand, and so is whatever stands around the tables. *After a change to a decision,* build again once `ae records write` has written: some checks have the pages built in.
 
