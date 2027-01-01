@@ -237,6 +237,7 @@ pub(super) const ROWS: &[Result] = &[
         see: &[115, 119, 174, 177, 181, 182, 185, 188, 237, 248, 286, 370, 414, 415],
         also: "criticism 6; self-defence in tort law",
         amends: &[188, 370],
+        stand: &[187, 189, 190, 191, 192, 196, 208, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 332, 339, 349, 351, 355, 356, 361, 363, 375, 378, 379, 384, 396, 400, 404, 408, 411, 412, 413, 414, 415, 417],
         full: "301-350",
         ..NONE
     },
@@ -292,6 +293,10 @@ pub(super) const ROWS: &[Result] = &[
         see: &[124, 155, 180, 188, 190, 370, 414, 419, 420],
         also: "criticism 9; kidnapping, parents' liability",
         amends: &[188, 419],
+        stand: &[187, 189, 190, 191, 192, 196, 208, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 332, 339, 349, 351, 355, 356, 363, 370, 375, 396, 408, 412, 414, 415, 418, 420, 421],
+        gloss: &[
+            (361, "(1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's"),
+        ],
         full: "301-350",
         ..NONE
     },

@@ -9,8 +9,9 @@ pub const READ_AGAIN_SINCE: u32 = 550;
 
 /// The results that name one of those that `r` amends, and that it says nothing about.
 pub fn unread(r: &Result) -> Vec<u32> {
-    let spoken = |k: u32| r.amends.contains(&k) || r.stand.contains(&k) || r.gloss.iter().any(|g| g.0 == k);
-    results().filter(|k| k.n < r.n && !spoken(k.n) && r.amends.iter().any(|a| k.names(*a))).map(|k| k.n).collect()
+    // a later result that changed the same one, and was gone through, was read with this change in it
+    let spoken = |k: u32, a: u32| results().any(|l| l.n >= r.n && l.amends.contains(&a) && (l.amends.contains(&k) || l.stand.contains(&k) || l.gloss.iter().any(|g| g.0 == k)));
+    results().filter(|k| k.n < r.n && r.amends.iter().any(|a| k.n != *a && k.names(*a) && !spoken(k.n, *a))).map(|k| k.n).collect()
 }
 
 /// The numbers after a `#` in a text, with "#3–#5" as all three.
@@ -127,9 +128,9 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
             if !left.is_empty() {
                 bad.push(format!("#{n} changed {:?}, and doesn't say whether these still stand, which name them: {left:?}. Read each, then put it in `stand`, `gloss` or `amends`", r.amends));
             }
-            let named: BTreeSet<u32> = results().filter(|k| k.n < n && r.amends.iter().any(|a| k.names(*a))).map(|k| k.n).collect();
-            bad.extend(r.stand.iter().chain(r.gloss.iter().map(|g| &g.0)).filter(|k| !named.contains(k)).map(|k| format!("#{n} says that #{k} stands, and it names nothing that was changed")));
         }
+        let named: BTreeSet<u32> = results().filter(|k| k.n < n && r.amends.iter().any(|a| k.names(*a))).map(|k| k.n).collect();
+        bad.extend(r.stand.iter().chain(r.gloss.iter().map(|g| &g.0)).filter(|k| !named.contains(k)).map(|k| format!("#{n} says that #{k} stands, and it names nothing that was changed")));
     }
     let listed: BTreeSet<Id> = premises::ALL.iter().map(|p| p.id).collect();
     if listed.len() != premises::ALL.len() || listed.len() != Id::EACH.len() {

@@ -2,16 +2,19 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. What was changed before that hasn't been gone through: `ae records reread` says how much that is.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, the four changes with the most behind them have been gone through as well (#370, #372, #418, #422). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
 | Result | Since | How to read it |
 |---|---|---|
+| #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
+| #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
 | #345 | #550 | a borrower keeps the voice that was lent to it though its owner is silent: only till its time is up, unless its lender brought it to this |
 | #352 | #550 | (4), a guest whose leave is over isn't put out even for its host's life: it is, unless its host brought it to this |
 | #354 | #550 | a guest isn't put out though a life be lost by it: while its leave runs |
+| #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
 | #400 | #550 | no guest is put out to die: while its leave runs, so the buyer that can't pay gives the home back if its seller would die otherwise |
 | #402 | #550 | whoever was let in isn't put out, not even for its host's life: while its leave runs |
