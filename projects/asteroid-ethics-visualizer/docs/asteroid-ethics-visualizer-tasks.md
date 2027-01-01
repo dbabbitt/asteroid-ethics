@@ -132,7 +132,8 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
   - Re-checked round-4 corrections against the fixture files, generator output, plan §2 schema, vs manifest, seed-7 default and `--preempt first --plain` frames, and `npm test`. F3's victim pardon and the following F4 haul keep D holds loot; representative stop-D and final restitution keep F2 mining; status tests expect D holds loot on the victim pardon and pair stop-D and final restitution with the full run; every matched default-showcase event status snapshot matches the seed-7 `--plain` frame after that event; representative statuses, holdings, and objects match the overlapping full-run events; vs destroyed and aggressor statuses still match, including quiet-shift mining holdings through F2/F3 19.5; generator output matches the fixture files on disk; tests pass 11/11; ore totals still end at F1 18.5, F2 17, F3 15, F4 20, D 9 and at F2/F3 19.5 on the preempt-first side.
   - Found: no remaining fixture, test, or plan mismatches. The manual-review chain for this section terminates here.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for test fixtures
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for test fixtures
+  - Commit `cc0cb077`: seed-7 JSONL fixtures, `gen_fixtures.py`, Vitest (`11/11`), vs manifest, plan §2 schema, tasks checklist through review round 5
 
 ### Unit tests — StreamConsumer (plan 7)
 
