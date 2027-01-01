@@ -533,7 +533,7 @@ priority: Medium
   - Re-checked round-4 catalog corrections against `src/catalog.ts`, `src/types.ts`, `src/stream.ts`, `src/renderer.ts`, `src/visualizer.ts`, showcase JSONL, `tests/catalog.test.ts`, `tests/integration.test.ts`, plan §6/§7/§8, spec FR-7/FR-9/FR-10, acceptance, and testing strategy, affordance research §§5–7 and §10, sim slip texts in `rust/src/sim.rs`, and `npm test`. Claim accepts speech, work tools, or both, and rejects locomotion or speech-plus-force. Demands accepts cargo plus force or visible-arming, and rejects cargo-only or force-only. Breach text `breaks a promise` accepts speech-only and rejects visible-arming; sim breach text is `fault: {} breaks a promise it made`. Showcase fixtures load with 68 catalog entries; D brandish highlights `kind-sim-d`; final settle highlights cargo and speech; Adopts and Hires remain manipulator; tests pass 68/68.
   - Found: no remaining catalog representation, highlight, fixture, parser, plan, or test mismatches for this section. Init carries all 68 research assignments; each event highlights the acting kind, action kind, colony act when present, and the affordances that act requires. The manual-review chain for this section terminates here.
 - ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for affordance catalog representations
-  - Staged catalog module, fixtures, validation, catalog tests, regenerated showcase JSONL, plan/tasks through review round 5
+  - Commit `ce813796`: `src/catalog.ts`, catalog fixtures, `gen-catalog-fixtures.ts`, showcase JSONL regen, catalog validation/highlight tests, plan §6/§7 and tasks through review round 5; Vitest 68/68
 
 ---
 
