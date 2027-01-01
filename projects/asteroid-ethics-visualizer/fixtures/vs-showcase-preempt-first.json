@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "seed": 7,
+  "command": "ae sim --showcase --seed 7 --vs \"--preempt first\"",
+  "left": {
+    "label": "these rules",
+    "options": "--showcase",
+    "path": "showcase.jsonl"
+  },
+  "right": {
+    "label": "with --preempt first",
+    "options": "--showcase --preempt first",
+    "path": "showcase-vs-preempt-first.jsonl"
+  },
+  "representative": {
+    "left": "showcase-representative.jsonl",
+    "right": "showcase-vs-preempt-first-representative.jsonl"
+  }
+}

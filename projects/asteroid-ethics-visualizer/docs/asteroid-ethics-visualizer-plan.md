@@ -74,6 +74,55 @@ interface ObjectUse {
   readonly kind: "brandished" | "used";
 }
 
+interface Point {
+  readonly x: number;
+  readonly y: number;
+}
+
+interface LandPolygon {
+  readonly id: string;
+  readonly kind: string;
+  readonly points: readonly Point[];
+}
+
+interface World {
+  readonly width: number;
+  readonly height: number;
+  readonly land: readonly LandPolygon[];
+}
+
+interface Deposit {
+  readonly id: string;
+  readonly kind: string;
+  readonly position: Point;
+  readonly amount: number;
+}
+
+interface Robot {
+  readonly id: string;
+  readonly owner: string;
+  readonly role: string;
+  readonly position: Point;
+  readonly morphology: RobotMorphology;
+  readonly status: string;
+  readonly holdings: Readonly<Record<string, number>>;
+}
+
+interface ArgumentStep {
+  readonly proposal: string;
+  readonly objections: readonly string[];
+  readonly selfApplication: string;
+  readonly ruleNames: readonly string[];
+  readonly prevailed: string;
+}
+
+interface Verdict {
+  readonly kind: "intermediate" | "final";
+  readonly summary: string;
+  readonly ruleNames: readonly string[];
+  readonly prevailed?: string;
+}
+
 interface InitMessage {
   readonly type: "init";
   readonly schemaVersion: string;
@@ -91,6 +140,10 @@ interface EventMessage {
   readonly robotIds: readonly string[];
   readonly objects: readonly ObjectUse[];
   readonly forceLevel: number;
+  readonly text: string;
+  readonly holdings: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  readonly positions: Readonly<Record<string, Point>>;
+  readonly statuses: Readonly<Record<string, string>>;
   readonly argument?: ArgumentStep;
   readonly outcome?: Verdict;
 }
@@ -190,7 +243,7 @@ test("should reject unknown action kind at compile time", () => {
 test("should parse init message and expose morphology flags", () => {
   // Arrange: valid InitMessage JSON
   // Act: parse
-  // Assert: robot.hasArms and hasLegs are booleans
+  // Assert: robot.morphology.hasArms and robot.morphology.hasLegs are booleans
 });
 ```
 

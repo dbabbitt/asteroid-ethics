@@ -16,10 +16,8 @@ priority: Medium
 - ✅ Create `projects/asteroid-ethics-visualizer/docs/asteroid-ethics-visualizer-spec.md`
 - ✅ Create `projects/asteroid-ethics-visualizer/docs/asteroid-ethics-visualizer-plan.md`
 - ✅ Create `projects/asteroid-ethics-visualizer/docs/asteroid-ethics-visualizer-tasks.md`
-- ✅ Add Windows laptop + Edge browser run instructions to the new branch's README.md
-  - Include rustup install, clone, `cargo build --release` in the rust directory, running `.\target\release\ae.exe sim --showcase`, and the intended future workflow of starting `ae` with a local WebSocket or SSE listener then opening the visualizer in Edge against `localhost`
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for docs and branch setup
-- [ ] Publish the branch to remote
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for docs and branch setup
+- ✅ Publish the branch to remote
 
 ---
 
@@ -27,12 +25,113 @@ priority: Medium
 
 ### Fixtures and setup (plan 7)
 
-- [ ] Create fixture JSONL files for a showcase run (init message + representative events including land, morphology, brandished and used objects)
-- [ ] Create fixture for a side-by-side `--vs` comparison pair
-- [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+- ✅ Create fixture JSONL files for a showcase run (init message + representative events including land, morphology, brandished and used objects)
+  - Store fixtures in `projects/asteroid-ethics-visualizer/fixtures/`: `showcase.jsonl` for the full run and `showcase-representative.jsonl` for a short unit-test slice
+  - Record `ae sim --showcase --seed 7` (4 miners F1–F4 plus rogue D, 8 shifts) so later tests can replay a real showcase
+  - Use the plan's camelCase schema (`schemaVersion`, `robotIds`, `forceLevel`) and start every file with an `init` message
+  - Put land polygons on `world.land`, ore deposits with positions, and nest morphology as `hasArms` / `hasLegs` booleans on each robot
+  - Map showcase log lines onto the closed `ActionKind` union; show charged or twitched drills as `brandished` and taking or mining as `used`
+  - Carry `holdings`, `positions`, and `text` on events so FR-1 holdings and 2D movement can be asserted before the renderer exists
+  - Keep ore totals aligned with the seed 7 run, ending at F1 18.5, F2 17, F3 15, F4 20, D 9
+- ✅ Create fixture for a side-by-side `--vs` comparison pair
+  - Pair default showcase (`showcase.jsonl`) with `showcase-vs-preempt-first.jsonl` for `ae sim --showcase --seed 7 --vs "--preempt first"` (spec acceptance: default rules beside `--preempt first`)
+  - Add `vs-showcase-preempt-first.json` manifest with left/right labels, options strings, paths, and representative slice paths for PlaybackController tests
+  - Add `showcase-vs-preempt-first-representative.jsonl`: shift-1 strike-first chaos plus final failed verdict for integration tests without loading both full runs
+  - Keep shift 0 identical on both sides (landing + first-possession claims) so step sync matches the engine before the rules diverge in shift 1
+  - End the preempt-first run at F2 19.5 and F3 19.5 with F1, F4, and D still at 4 ore holdings, matching the seed-7 `--preempt first` showcase ledger
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked all five fixture files against the plan schema, spec FR-1/FR-7/FR-9, seed-7 default and `--preempt first` ledgers, vs-manifest paths, and shift-0 sync. Full runs parse, start with `init`, keep closed action kinds, and match the recorded ore totals.
+  - Found: `showcase-representative.jsonl` mining lists only `drill-F1` as used while four miners mine; representative slices teleport robots without `move` events; events never update robot `status` after armed/stopped/destroyed/aggressor; the vs representative slice omits `D` cutting ties with F3, F3 striking F4, and F4 striking F1; the plan unit test reads `robot.hasArms` while fixtures nest `morphology`; no malformed, mixed-morphology, or invalid-action fixtures exist for later rejection tests.
+- ✅ Fix `showcase-representative.jsonl` so the mining event marks every mining robot's drill as `used`
+  - List `drill-F1` through `drill-F4` as `kind: "used"` on the step-3 mining event whenever all four miners are in `robotIds`
+- ✅ Fix representative JSONL slices so robot positions change only on `move` events
+  - Emit five step-0 `move` events (F1–F4, D) in `showcase-representative.jsonl` and `showcase-vs-preempt-first-representative.jsonl` before any event that reuses surface `positions`
+- ✅ Add per-event robot `status` snapshots so armed, stopped, destroyed, and aggressor states are representable
+  - Add a `statuses` map on every event in generated JSONL via `scripts/gen_fixtures.py` `stamp_statuses()`, keyed like `holdings` and `positions`
+- ✅ Complete `showcase-vs-preempt-first-representative.jsonl` with the missing shift-1 cut-ties and strike events from the seed-7 `--preempt first` run
+  - Insert D cuts ties with F3, F3 strikes F4, and F4 strikes F1 between the existing F1→D and F2→F4 strikes so the slice matches the seed-7 shift-1 order from `ae sim --showcase --seed 7 --preempt first --plain`
+- ✅ Align the plan unit-test morphology assertion with nested `robot.morphology.hasArms` and `hasLegs`
+  - Update the plan §7 parse example to assert on `robot.morphology`, matching fixture `init` robots rather than flat flags on `Robot`
+- ✅ Add a malformed JSONL fixture for graceful-failure tests
+  - Store `fixtures/malformed.jsonl` with a valid `init`, one valid event, then a truncated third line so parsers fail on line 3
+- ✅ Add a mixed-morphology init fixture with at least one `hasArms` or `hasLegs` flag false
+  - Store `fixtures/mixed-morphology-init.jsonl` with F3 `hasLegs: false` and D `hasArms: false` so SceneRenderer tests can assert limb flags before implementation
+- ✅ Add an invalid-action JSONL fixture for StreamConsumer rejection tests
+  - Store `fixtures/invalid-action.jsonl` with `action: "explode"` outside the closed `ActionKind` union
+- ✅ Write test_should_resolve_both_streams_when_vs_manifest_loaded
+  - Vitest in `tests/fixtures-vs.test.ts` loads `vs-showcase-preempt-first.json` and asserts both full runs and representative paths parse and expose expected `options`
+- ✅ Write test_should_match_shift_0_events_when_vs_pair_compared
+  - Same file compares step-0 event signatures (action, `robotIds`, `text`, `positions`) on left and right full runs from the manifest
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 corrections against the fixture files, plan morphology assertion, vs manifest, seed-7 default and `--preempt first --plain` logs, and `npm test`. Representative mining lists `drill-F1` through `drill-F4`; positions change only on `move`; every event carries `statuses`; the vs representative slice includes D cutting ties with F3, F3 striking F4, and F4 striking F1; destroyed and aggressor statuses match the preempt-first run; malformed, mixed-morphology, and invalid-action fixtures exist; vs tests pass 4/4; ore totals still end at F1 18.5, F2 17, F3 15, F4 20, D 9 and at F2/F3 19.5 on the preempt-first side.
+  - Found: default-showcase status snapshots still diverge from `ae sim --showcase --seed 7 --plain`. After F2 twitches, the sim shows F2 armed, but fixtures keep F2 mining. After D refuses to stand down, the sim shows D idle, but fixtures keep D armed. After F1's mistaken take, the sim shows F1 owes ore. After D takes ore, the sim shows D holds loot, while fixtures keep D armed or aggressor. After the shift-6 pardon, the sim shows D idle and then holds loot; fixtures keep D aggressor through the final restitution, even though the sim never displays D as aggressor in this run. `showcase-representative.jsonl` ends with D stopped, while that slice's final holdings match the default run, which ends with D holds loot. Shift-2 mining text says `D idle` while the same event's statuses say D armed. The plan `EventMessage` still omits `holdings`, `positions`, `statuses`, and `text`, and `Robot`, `World`, and `Deposit` are referenced but not defined. Current tests do not assert status transitions, full-run position stability, or the rejection and mixed-morphology fixtures.
+- ✅ Align showcase JSONL status snapshots with the seed-7 `--plain` run, including F2 armed after a drill twitch, D idle after refusing to stand down, F1 owes ore after the mistaken take, D holds loot after taking ore, D idle after pardon, and D holds loot after the final restitution
+  - Rework `stamp_statuses()` to mirror `ae sim` status glyphs (`armed`, `owes ore`, `holds loot`, `stopped`, etc.) from `rust/src/sim.rs`, including drill-twitch → F2 armed, stand-down fault round clears armed display, refuse → D idle, mistaken take → F1 owes ore, D take → holds loot, crew stop → D stopped, and no aggressor label for D on the default seed-7 run
+- ✅ Align `showcase-representative.jsonl` statuses with the same seed-7 run, including F2 armed after the twitch, D holds loot after the take, and D holds loot on the final restitution
+  - Clear `stopped` on final restitution so the slice ends with D `holds loot` at 9 ore, matching the full run verdict rather than the interim stop-D strike state
+- ✅ Align the plan data model with the fixture schema by defining Robot, World, and Deposit and adding holdings, positions, statuses, and text to EventMessage
+  - Add `Point`, `LandPolygon`, `World`, `Deposit`, and `Robot` interfaces in plan §2 and extend `EventMessage` with the per-event fields already present in JSONL fixtures
+- ✅ Write test_should_match_seed7_status_transitions_when_showcase_jsonl_loaded
+  - Vitest in `tests/fixtures-showcase.test.ts` asserts golden `statuses` at named events in `showcase.jsonl` (twitch, stand-down, refuse, fault take, mine with D idle, loot, stop, final restitution)
+- ✅ Write test_should_keep_full_run_positions_stable_except_on_move
+  - Shared `positionsChangeOnlyOnMove()` in `tests/jsonl.ts` applied to both full JSONL runs, not only representative slices
+- ✅ Write test_should_fail_parse_when_malformed_jsonl_loaded
+  - `parseJsonl()` throws on `malformed.jsonl` line 3; tests expect a stable error message for future StreamConsumer wrapping
+- ✅ Write test_should_expose_unknown_action_when_invalid_action_fixture_loaded
+  - Assert `explode` is outside `CLOSED_ACTION_KINDS` so StreamConsumer rejection tests have a concrete fixture path
+- ✅ Write test_should_expose_false_morphology_flags_when_mixed_init_loaded
+  - Assert F3 `hasLegs` and D `hasArms` are false while the other limb flag stays true on `mixed-morphology-init.jsonl`
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 corrections against the fixture files, plan data model, vs manifest, seed-7 default and `--preempt first --plain` frames, and `npm test`. Twitch events mark F2 armed; the mistaken take marks F1 owes ore; D takes mark D holds loot; stop-D marks D stopped; the default run never labels D aggressor; representative restitution ends with D holds loot at 9 ore; plan §2 defines `Robot`, `World`, and `Deposit` and `EventMessage` carries `text`, `holdings`, `positions`, and `statuses`; malformed, mixed-morphology, and invalid-action fixtures still parse as intended; vs destroyed/aggressor statuses match the preempt-first run; tests pass 9/9; ore totals still end at F1 18.5, F2 17, F3 15, F4 20, D 9 and at F2/F3 19.5 on the preempt-first side.
+  - Found: remaining default-showcase status snapshots still diverge from the seed-7 `--plain` frame that follows each event. After shift-1 and shift-3 mining, the sim still shows F2 armed, while fixtures set F2 mining. After F2 stands down in shift 2, the sim still shows D armed, while the fixture and the current status test set D idle. After F1 repays, the sim keeps F1 owes ore through the haul agreement, D's take, D cutting ties, and F2's second twitch, while fixtures set F1 mining at repay. After the shift-5 refuse, the sim shows D idle, while the fixture sets D holds loot. After the shift-6 pardon and F2 cutting ties with F1, the sim shows D idle, while fixtures keep D stopped. `showcase-representative.jsonl` copies the step-3 take with F2 armed and F1 mining, while that full-run event has F2 mining and F1 owes ore, and its step-3 mining event sets F2 mining while the sim still shows F2 armed. The plan `EventMessage` still references undefined `ArgumentStep` and `Verdict`. The status test matches the first refuse line only, so the shift-5 refuse stays unchecked, and no test asserts representative-slice statuses.
+- ✅ Keep F2 `armed` on the shift-1 and shift-3 mining events in `showcase.jsonl`, matching the seed-7 `--plain` frame after each of those mining events
+  - Stop clearing `armed` on `mine` for working miners; arming from drill twitches persists through busy mining lines with `F2 +1.5 busy`
+- ✅ Keep D `armed` on the shift-2 F2 stand-down event in `showcase.jsonl`, matching the seed-7 `--plain` frame after F2 stands down
+  - On fault stand-down `settle`, disarm only robots in `robotIds` (F2), not every armed robot, so D stays `armed` until its own refuse beat
+- ✅ Keep F1 `owes ore` in `showcase.jsonl` from the repay event through F2's second twitch, matching the seed-7 `--plain` frames until shift-3 mining
+  - Do not clear `owes` on the repay `settle`; clear F1's debt only on the shift-3 `mine` line with `F1 +3` and `F2 +1.5 busy`
+- ✅ Set D `idle` on the shift-5 refuse event in `showcase.jsonl`, matching the seed-7 `--plain` frame after D refuses to stand down
+  - Add `d_force_idle` so a refuse hides `holds loot` on the ledger until D brands or takes ore again (display priority matches `ae sim`)
+- ✅ Set D `idle` on the shift-6 pardon event and on F2 cutting ties with F1 in `showcase.jsonl`, matching the seed-7 `--plain` frames until D takes ore again
+  - On victim pardon `settle` and F2 cuts ties `propose`, clear `stopped` and set `d_force_idle` so D shows `idle` rather than `stopped` or `holds loot`
+- ✅ Align `showcase-representative.jsonl` statuses with the matching full-run events: step-3 take F1 `owes ore` and F2 `mining`, step-3 mining F2 `armed`
+  - On `D takes 5 of F3's 10 ore`, set F1 `owes ore` and F2 `mining` via stamp rules that match the full run despite skipped shift-2 events
+  - Insert the shift-3 `fault: F2 twitches its drill` event before step-3 mining so F2 stays `armed` on the same mining line as `showcase.jsonl`
+- ✅ Define `ArgumentStep` and `Verdict` in plan §2 for the `argument` and `outcome` fields already referenced on `EventMessage`
+  - Mirror fixture shapes: argument proposal/objections/selfApplication/ruleNames/prevailed; outcome kind `intermediate` | `final` plus optional prevailed
+- ✅ Write test_should_match_remaining_seed7_status_holds_when_showcase_jsonl_loaded
+  - Vitest asserts step-scoped mining, stand-down, repay-through-twitch, shift-5 refuse, and shift-4/6 pardon idle holds in `tests/fixtures-showcase.test.ts`
+- ✅ Write test_should_match_full_run_statuses_when_showcase_representative_loaded
+  - Same file pairs the step-3 take and mine events and requires `statuses` on F1, F2, and D to match `showcase.jsonl`
+- ✅ Review round 4: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-3 corrections against the fixture files, plan §2 `ArgumentStep` and `Verdict`, vs manifest, seed-7 default and `--preempt first --plain` frames, and `npm test`. Shift-1 and shift-3 mining keep F2 armed; shift-2 F2 stand-down keeps D armed; F1 stays owes ore from repay through F2's second twitch; shift-5 refuse and shift-6 pardon set D idle; representative step-3 take and mining match the full-run statuses; fixture `argument` and `outcome` objects carry the plan fields; vs destroyed and aggressor statuses still match; tests pass 11/11; ore totals still end at F1 18.5, F2 17, F3 15, F4 20, D 9 and at F2/F3 19.5 on the preempt-first side.
+  - Found: applying `d_force_idle` to every pardon also changed F3's victim pardon. After `F3 pardons D: nothing is owed` and the following F4 haul agreement, the sim still shows D holds loot, while `showcase.jsonl` and the current status tests set D idle. Inserting the shift-3 twitch into `showcase-representative.jsonl` left F2 armed through the later stop-D strike and the final restitution, while those full-run events show F2 mining. The representative status test pairs only the step-3 take and mining events, so the later F2 armed snapshots stay unchecked.
+- ✅ Keep D `holds loot` on the F3 pardon event and the following F4 haul event in `showcase.jsonl`, matching the seed-7 `--plain` frames after those events
+  - Apply `d_force_idle` only on attack pardon (`D is pardoned`), not victim pardon (`F3 pardons D`), so loot stays visible on the ledger until D rearms
+- ✅ Set F2 `mining` on the representative stop-D strike and final restitution events, matching the same events in `showcase.jsonl`
+  - Clear F2 from `armed` on crew stop-D `strike` and on final restitution `settle` so the short slice matches full-run frames without adding a stand-down event
+- ✅ Fix showcase status tests so F3's victim pardon expects D `holds loot` rather than `idle`
+  - Update transition and remaining-holds tests; add step-4 F4 haul `propose` expecting D `holds loot`
+- ✅ Extend the representative status test to assert stop-D and final restitution statuses match `showcase.jsonl`, including F2 `mining`
+  - Pair `the others stop D` and `F4 gets its 9.5 ore back from D (restitution)` across full and representative JSONL for F2 and D `statuses`
+- ✅ Review round 5: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-4 corrections against the fixture files, generator output, plan §2 schema, vs manifest, seed-7 default and `--preempt first --plain` frames, and `npm test`. F3's victim pardon and the following F4 haul keep D holds loot; representative stop-D and final restitution keep F2 mining; status tests expect D holds loot on the victim pardon and pair stop-D and final restitution with the full run; every matched default-showcase event status snapshot matches the seed-7 `--plain` frame after that event; representative statuses, holdings, and objects match the overlapping full-run events; vs destroyed and aggressor statuses still match, including quiet-shift mining holdings through F2/F3 19.5; generator output matches the fixture files on disk; tests pass 11/11; ore totals still end at F1 18.5, F2 17, F3 15, F4 20, D 9 and at F2/F3 19.5 on the preempt-first side.
+  - Found: no remaining fixture, test, or plan mismatches. The manual-review chain for this section terminates here.
 - [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for test fixtures
 
 ### Unit tests — StreamConsumer (plan 7)
@@ -166,6 +265,17 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
 - [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for exporter and integration
 
+---
+
+## Deliverables
+
+### How to use
+
+- ✅ Windows laptop + Edge browser run instructions are in the branch `README.md`
+  - Include rustup install, clone, `cargo build --release` in the rust directory, running `.\target\release\ae.exe sim --showcase`, and the intended future workflow of starting `ae` with a local WebSocket or SSE listener then opening the visualizer in Edge against `localhost`
+
+---
+
 ## Bug Fixing
 
 - [ ] Create pull request
@@ -182,3 +292,4 @@ priority: Medium
 - [ ] All representable elements implied by the event stream are shown (spec 5)
 - [ ] Same seed and options produce identical sequences live or from JSONL (spec 5)
 - [ ] Windows + Edge run instructions in README.md are accurate and complete
+
