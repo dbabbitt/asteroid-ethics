@@ -2,13 +2,15 @@
 
 *The [README](../README.md) is the short way in. This page has more detail, in plain words, and a [map](#map) of every document.*
 
+**Can we prove what's right and wrong, before somebody decides it for us?**
+
+Machines will soon act for companies, governments and you, and each will follow somebody's idea of right and wrong. Nobody has a proof of one that everybody accepts. So an answer gets picked, mostly by whoever has the power to pick.
+
+This project tries another way: build an ethic from logic, step by step, and let a computer check every step. This page says what it starts from, what came out, and what it doesn't show. You need no philosophy and no programming to follow it.
+
 ![Three mining robots arguing on an asteroid ledge over an ice seam, a fuel cell, and a rack of drills](img/banner.jpg)
 
-**Can you prove, like a theorem, that stealing is wrong? This project tries, and shows its work.**
-
-Robots on an asteroid have to settle who owns what, and all they have is argument. Which rules could they argue for
-without tripping over their own argument? This project builds that question into a small model, and a computer checks
-the answers. You need no philosophy and no programming to follow the idea and the results.
+*The robots are our test track. They have no government, no history and no side to root for, so what is left to look at is the rule itself.*
 
 ## Contents
 
@@ -30,11 +32,9 @@ the answers. You need no philosophy and no programming to follow the idea and th
 
 ## The big idea, in one minute
 
-Picture a mining asteroid run by robots. Some belong to companies, some to people back on Earth, and
-some are broken or hostile. There is no government, no police and no off switch. There are plenty of
-opinions. The robots argue about the ice mine, about who took the fuel cell, and about whether a 2-to-1
-vote can hand the drills to the majority. (It can't. Robots have more hands than people, and it still
-can't.)
+Suppose that two parties meet who share no owner, no law and no judge: two people, two companies, or two AI agents. Both want the same thing. One can take it, or they can argue about it.
+
+*If they argue, does arguing already commit them to something?*
 
 In 1988 the philosopher Hans-Hermann Hoppe made a bold claim. **Some rules can't be argued against
 without contradicting yourself, because arguing already assumes them.** If you argue that you may take my
@@ -51,7 +51,7 @@ People have debated it in essays for almost forty years, and the essays mostly t
 What about the punch, the thief, the debt, next week?
 
 **This project stops debating in prose.** It rebuilds the argument as a precise model, small enough for
-a computer to check completely, and asks it every one of those questions.
+a computer to check completely, and asks it every one of those questions. The setting is a mining asteroid run by robots, some of them broken or hostile, with no police and no off switch. They argue about the ice, about who took the fuel cell, and about whether a 2-to-1 vote can hand the drills to the majority. (It can't.)
 
 ## The claim in 30 seconds
 
@@ -226,23 +226,28 @@ justified to the master either: a rule that lets somebody be silenced is justifi
 
 ## The story
 
-A quarrel in political philosophy that is almost forty years old, put on an asteroid, argued out by robots, and settled,
-where it can be settled, by a proof assistant and a brute-force search through trillions of histories,
-written by a developer and an AI. Some of the threads:
+For almost forty years a few philosophers have argued over whether one short argument settles what people may do to each other. Most of philosophy paid little attention. Now machines are about to need an answer, and machines can also help to check one. So a developer and an AI took the argument apart, step by step. Some of the threads:
 
 - an old, heated debate turned into numbered premises and machine-checked theorems;
 - a result that goes against its own side's most famous names;
-- science fiction as a method: robots make the questions exact (copies, resets, conjoined bodies, drones
+- robots on an asteroid as a laboratory: they make the questions exact (copies, resets, conjoined bodies, drones
   that will one day argue) in a way human cases can't;
-- a bet that ethics for AI agents may be checked like software rather than decreed.
+- a bet that ethics for AI agents may be checked like software rather than decreed;
+- and what it's worth if it fails: then it shows at which step, and what one has to suppose to go on.
 
 ## Why it matters, if it holds up
 
-> **Asimov's Three Laws** were written by the robots' makers. His stories then spend most of their pages
-> showing how those laws go wrong. In this formal model, under its stated premises, these rules are
-> the only ones that pass the self-application test: a robot that grants the premises can't argue against
-> them without its own proposal refuting itself. One that denies a premise may hold a rival, and the strongest
-> are listed with what they cost. They come with proofs, and with a list of exactly where they stop.
+**Whoever can't show that a rule is right can only impose it.** That holds for a law, a company policy and the orders of an AI. A rule that the other side can check for itself is a different thing: it needs no trust, and no power behind it to be right. (To be *kept*, it may still need some. A proof doesn't stop anybody.)
+
+**It bears on who decides about AI.** One set of rules with one switch is also one point of failure. This model doesn't show that many owners are safer than one; that is a question about what happens, and it belongs to economics and history. What it does say is narrower: that nobody gets a say over others merely by being many, strong or worried.
+
+**It makes a bet about reasoning machines.** If these rules follow from what arguing presupposes, then any mind that argues could find them, ours or not. That wouldn't make it keep them. It would mean that there is something to appeal to.
+
+**How narrow is it?** In this formal model, under its stated premises, these rules are
+the only ones that pass the self-application test: a robot that grants the premises can't argue against
+them without its own proposal refuting itself. One that denies a premise may hold a rival, and the strongest
+are listed with what they cost. Asimov's Three Laws came from the robots' makers, and his stories then spend most of their pages
+showing how those laws go wrong. These come with proofs, and with a list of exactly where they stop.
 
 ## What it does *not* show
 
@@ -348,8 +353,8 @@ tool is `ae`.
 
 | Where | What |
 |---|---|
-| [`core.md`](core.md) | a draft of a small model: thirteen premises, what follows from them, and what they cost |
-| [`paper-short.md`](paper-short.md) | the short version for submission (about 7,900 words with its references): what a rule must answer, the body, goods, when force may be used |
+| [`core.md`](core.md) | a draft of a small model: thirteen premises in eleven sentences, what follows from them, and what they cost |
+| [`paper-short.md`](paper-short.md) | the short version for submission (about 9,400 words with its references): what a rule must answer, the body, goods, when force may be used |
 | [`paper.md`](paper.md) | the paper draft: start here for the argument |
 | [`explainer/index.html`](explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
 
