@@ -262,7 +262,8 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
   - Re-checked round-2 corrections against `src/playback.ts`, all nine PlaybackController tests, representative and vs JSONL, `showcase.jsonl`, the vs manifest representative paths, plan §3 `PlaybackController`, spec FR-4 and acceptance (pause, single-step forward and backward, side-by-side compare), and `npm test`. Default representative ends on `settle` restitution with F2 17 ore; preempt-first representative ends on `mine` with F2/F3 19.5; `compare` stores that preempt event array and the stored last event matches; fast `play()` reaches the last representative `settle` and `isPlaying()` is false; invalid `step` deltas including `Infinity` still throw and leave `position` unchanged; backward `step` still clamps at init; full `showcase.jsonl` steps through 54 messages to F1 18.5, F2 17, F3 15, F4 20, D 9 and steps back to init; tests pass 36/36.
   - Found: no remaining PlaybackController playback, compare, fixture, or test mismatches. The manual-review chain for this section terminates here.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for PlaybackController
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for PlaybackController
+  - Commit `e93bbd54`: `src/playback.ts`, `tests/playback-controller.test.ts`, tasks through PlaybackController review round 3; Vitest 36/36
 
 ### Unit tests — SceneRenderer (plan 7)
 
