@@ -549,6 +549,11 @@ pub(super) const ROWS: &[Result] = &[
         also: "[patterns.md](patterns.md)",
         amends: &[361, 370],
         full: "301-350",
+        stand: &[133, 155, 180, 360, 363, 366, 378, 379, 383, 384, 399, 400, 404, 407, 409, 411, 412, 413, 414, 417, 418, 419, 420, 421, 422, 424, 428, 432, 434, 439],
+        gloss: &[
+            (415, "whoever comes to a danger that it knew bears it: also if it could have asked, and the keeper hadn't seen the danger either"),
+            (431, "one that came later, and knew, bears it: also if it could have asked, and the keeper hadn't seen the danger either"),
+        ],
         ..NONE
     },
     Result {
@@ -1094,6 +1099,11 @@ pub(super) const ROWS: &[Result] = &[
         also: "criticism 9",
         amends: &[163, 461],
         full: "301-350",
+        stand: &[146, 156, 162, 165, 169, 174, 177, 182, 185, 188, 189, 190, 197, 203, 219, 241, 248, 284, 285, 286, 287, 289, 311, 336, 341, 342, 350, 354, 404, 462, 464, 471, 473, 478],
+        gloss: &[
+            (290, "(1), who is killed turns on whether it chose the harm: no, on whether it does it by an act of its own, also by mistake. Who is held afterwards turns on what it chose"),
+            (398, "(1), a guardian may kill whoever would save itself by killing a blameless danger: that is for a drone, or a robot whose body isn't doing its will, and not for one that is making a mistake"),
+        ],
         ..NONE
     },
     Result {

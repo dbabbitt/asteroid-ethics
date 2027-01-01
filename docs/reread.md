@@ -2,7 +2,7 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, ten with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #455, #456, #469, #484, #522). `ae records reread` says how much is left.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, twelve with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #440, #455, #456, #469, #480, #484, #522). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
@@ -16,6 +16,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
 | #280 | #552 | (4), to lie to the neighbour that asks uses none of its means: but if it takes no water because of that, whoever lied owes it the loss |
 | #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
+| #290 | #480 | (1), who is killed turns on whether it chose the harm: no, on whether it does it by an act of its own, also by mistake. Who is held afterwards turns on what it chose |
 | #291 | #522 | (4), whoever would have been told had it asked owes: only if it was shown that there was something to ask |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
 | #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again |
@@ -31,6 +32,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #370 | #522 | (4), "told" takes in whoever would have been told had it asked: only if it was shown that there was something to ask |
 | #396 | #455 | (3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
+| #398 | #480 | (1), a guardian may kill whoever would save itself by killing a blameless danger: that is for a drone, or a robot whose body isn't doing its will, and not for one that is making a mistake |
 | #400 | #550 | no guest is put out to die: while its leave runs, so the buyer that can't pay gives the home back if its seller would die otherwise |
 | #402 | #455 | whoever has a voice in good faith keeps it: unless its owner would fall silent for good |
 | #402 | #550 | whoever was let in isn't put out, not even for its host's life: while its leave runs |
@@ -40,11 +42,13 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
 | #413 | #455 | the same question of a buyer in good faith whose owner freezes isn't asked: it is now, and the owner has its home back if neither can wait |
 | #413 | #550 | a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that |
+| #415 | #440 | whoever comes to a danger that it knew bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
 | #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |
 | #423 | #456 | nobody is put out to die for a debt: but for the one whose wrong made the other's want, and whoever was given the home after that wrong |
 | #423 | #484 | the creditor may have the house: its use until the debt is made up, if it is worth more than the debt |
 | #429 | #522 | "could tell" takes in what one would have been told had one asked: only if it was shown that there was something to ask |
+| #431 | #440 | one that came later, and knew, bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #440 | #522 | a keeper answers for what it would have been told of had it asked, and so does whoever comes: only if it was shown that there was something to ask |
 | #442 | #522 | "could tell" takes in what one would have been told had one asked: only if it was shown that there was something to ask |
 | #455 | #550 | a guest stays, as its host let it in: while its leave runs |
