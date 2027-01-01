@@ -310,3 +310,17 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #555 | #562 | not named there |
 | #556 | #561 | the paper says of bread only that whoever has what it makes has its meals |
 | #88 | #560 | kept up |
+| #113 | #563 | *corrected:* what others may do meanwhile: nothing but by leave, in four places |
+| #246 | #563 | *corrected:* the empty room, which isn't open any more |
+| #346 | #563 | not named there |
+| #352 | #563 | not named there |
+| #387 | #563 | *corrected:* how others could tell that they spoil nothing |
+| #436 | #563 | not named there |
+| #438 | #563 | *corrected:* what an owner surely won't use |
+| #442 | #563 | not named there |
+| #466 | #563 | not named there |
+| #469 | #563 | *corrected:* who may use an empty room, in three places |
+| #472 | #563 | *corrected:* a seat doesn't open a room any more |
+| #474 | #563 | *corrected:* the same |
+| #521 | #563 | not named there |
+| #560 | #563 | not named there |

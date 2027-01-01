@@ -43,20 +43,20 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 |---|---|
 | **It is surely about to do harm** | stopped (#160) |
 | **It may do harm** | stopped where what is at stake can't be made good, and nobody at risk agreed to it or does the like (#182, #184) |
-| **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). *It spoils nothing* if uses of that kind were seen to go on with the thing left so, unless the owner lets it be seen that its own needs more; what comes of it is owed for all the same (#387). Not by one that may then be left worse for having come (#246) |
+| **It is another's, who is away** | left alone, unless the owner has given leave, or let it be seen that it does: an open shop, a path with a bench (#563, #365). It needs no reason for its "no", and its silence is no leave (#222) |
 | **It is another's, who needs it or would find it used up** | left alone (#194) |
 | **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
 | **It was lent, and somebody argues with it as with a part of itself** | given back when the time is up, if it only speaks with it and can wait. If it would lose something for good by that, or reasons with the part and can't be sure to have one again: as soon as it has been heard, or something else at hand will do, and paid for till then (#292, #408) |
 | **It was taken without leave, and somebody argues with it as with a part of itself** | the same. Where neither it nor the owner can wait: given back, by whoever stole it and by one that got it in good faith, whatever that one gave up for it (#298, #345 (1), #455) |
 | **Somebody at the door says that it is its own, or that it is owed by whoever has it** | let in, if it says what no stranger could have known, would die before that can be checked, there is air for all, and whoever has the room doesn't surely know it to be false. It gets a room by that and no bread, and puts nobody out (#344, #345 (3)). With too few berths: what is sure first, none left empty, and among equals whoever has the ship chooses (#347) |
-| **Food that was found** | eaten, if it surely would be gone before its owner could have it (#346); else as the row on what is another's |
+| **Food that was found** | as what is another's, also if it would rot (#563) |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
-*When the owner needs the thing* means that a use of its own would be stopped, and not that it would gain by having it back (#287, #288).
+*When the owner needs the thing* means that it would use it, and not that it would gain by having it back (#287, #288). It may say so at any time, and nobody asks it for what (#563).
 
 *To leave off, or to go (#341).* Whoever is told to leave off (another's bread, a door it hasn't come in by) has what it would have by doing nothing. Whoever is told to go may die of that. So the first may be asked for any use of the owner's, and the second only for somebody's life. Its leave has ended all the same: it owes for its stay, and goes as soon as it can live elsewhere.
 
-*The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may not come into an empty room that its owner may need, since it couldn't go again, though one with a ship to go back to may (#469). If it got in, its owner may be shut out for as long as there is nowhere to take the other, and perhaps never be paid (#341). Whoever is still at the door may be kept out, and die there; whoever sails off without asking who it was answers as if it had asked (#344). Where one of two can't live if the other stays, whoever has no leave to be there may be put out to die, though it did nothing wrong: one that a wave threw in, or a child that nobody guards and nobody there will take (#247, #288). *That is so where neither chose it.* If one of the two took the step after which only one can live there, and could tell, it is that one that goes, the owner too (#473, #498).
+*The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may not come into an empty room without its owner's leave (#469, #563). If it got in, its owner may be shut out for as long as there is nowhere to take the other, and perhaps never be paid (#341). Whoever is still at the door may be kept out, and die there; whoever sails off without asking who it was answers as if it had asked (#344). Where one of two can't live if the other stays, whoever has no leave to be there may be put out to die, though it did nothing wrong: one that a wave threw in, or a child that nobody guards and nobody there will take (#247, #288). *That is so where neither chose it.* If one of the two took the step after which only one can live there, and could tell, it is that one that goes, the owner too (#473, #498).
 
 *Who began (#346).* What is said of one that attacks holds for one that surely began. Whoever comes late sees who strikes, and not that. It may kill neither, unless one strikes somebody that has stopped; it may hold both, if both were seen to strike (#527), until it can ask. Where the quarrel is about a thing, hold the thing first.
 
@@ -80,9 +80,9 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 |---|---|
 | is its own, or was given to it | the table above |
 | is a well that both used | whoever surely came first may keep the other off (#231) |
-| is a third's empty room | whoever is in first may keep out a second whose coming would cost it its life; hold it off, and no more, if it only may, or if what it brought with it would be spoiled (#416). For the room, or for comfort: nothing |
+| is a third's empty room | whoever is in first may keep out a second whose coming would cost it its life; hold it off, and no more, if it only may, or if what it brought with it would be spoiled (#416). Either may be held off the room for its owner, if it has no leave (#563) |
 | is a third's bread | hold the other off it, as anybody may for its owner, and take none itself (#237, #416) |
-| is a well or a third's empty room, when nobody surely came first | nothing |
+| is a well, when nobody surely came first | nothing |
 
 **One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead, by what may be done to that one. A drone may be held all the same (#250). Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved. The rival that adds them up is consistent, and set beside this in #251.
 
@@ -107,10 +107,10 @@ May one take a thing that another has, or that lies there? **A change to these g
 
 *Asked before all that (#373, #377).* No, for nobody's thing, if whoever asks ended the one that left it by a wrong (#148, #152), but for a share or a claim that it had before; if it would stop a use that others have there: a well, a lake, a path, a partner at work (#231, #302, #87, #88); if somebody has begun to look at it for what only this thing, as it is, can show (#111); or if it is the last open room, where a community keeps one (#140). Of a debt: whoever has begun goes on; then whoever can go first at nobody's cost, as one in danger that uses the thing and gives it back; then the older claim (#136, #382). *Yes,* as far as its owner might go itself, if its owner gave leave (#24, #254).
 
-1. **Whose is it?** Nobody's: open to whoever comes. One's own: yes, from a thief, and from whoever has it in good faith. A third's: only to keep it for its owner, from one that surely has it without right. If nobody can tell: no (#223); but food that was found, and would be gone before its owner could have it, may be eaten (#346).
+1. **Whose is it?** Nobody's: open to whoever comes. One's own: yes, from a thief, and from whoever has it in good faith. A third's: only to keep it for its owner, from one that surely has it without right. If nobody can tell: no (#223).
 2. **Is it owed?** Then from what the debtor has, and not its last (#326), unless one is in want by that very wrong, and then its last too, a loaf or a home, and never its body (#337, #339, #456). What a debtor gave away answers as far as one could have reached it before (#345 (2)), and goes on answering, also when it comes back to the debtor (#353). A creditor stands where its debtor stands: it may have what its debtor could have back from a thief, a liar or a borrower, and what it has lent (#132, #371).
 3. **Does somebody live in it, or speak with it, and have nothing else?** Then the claim stands and the hand waits: a place, unless whoever it is asked for couldn't be heard otherwise, and a guest's never while its leave runs, or if its host's own act brought it to this (#157, #341, #550). One that got it in good faith has no more than the owner, though it gave up its own for it (#455); a voice only if something is lost for good without it, see the table above (#345 (1), #408). It is owed for from when its holder is told.
-4. **Only to use it, so that nothing is spoiled and one gives way:** yes, when nobody is using it (#113), and if one surely can go again, or its owner surely won't need it (#469). How one lost one's own isn't asked.
+4. **Only to use it, so that nothing is spoiled and one gives way:** by its owner's leave, and not otherwise (#563).
 
 Want by itself opens nothing (#237).
 

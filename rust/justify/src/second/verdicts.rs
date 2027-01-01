@@ -25,7 +25,7 @@ pub fn verdicts() -> Vec<(u32, &'static str, bool)> {
         (1, "take what nobody has", thing(Thing { whose: Whose::Nobodys, how: How::NotInHand, busy: false, ..LOAF })),
         (1, "take what another uses in its own right", thing(LOAF)),
         (1, "take one's own back from a thief", thing(Thing { whose: Whose::Askers, how: How::ByWrong, ..LOAF })),
-        (2, "live in an idle room, and give way to its owner", thing(Thing { whose: Whose::Thirds, how: How::NotInHand, kind: Sort::Place, act: Act::Use, want: true, busy: false, ..LOAF })),
+        (2, "live in an idle room without leave, and give way to its owner", thing(Thing { whose: Whose::Thirds, how: How::NotInHand, kind: Sort::Place, act: Act::Use, want: true, busy: false, ..LOAF })),
         (2, "keep an idle room that is a third's", thing(Thing { whose: Whose::Thirds, how: How::NotInHand, kind: Sort::Place, want: true, busy: false, ..LOAF })),
         (2, "put somebody out to die whom the sea washed in, so as to use the room", done(WASHED_IN)),
         (2, "do so where the owner would die otherwise", done(Facts { stake: 3, ..WASHED_IN })),

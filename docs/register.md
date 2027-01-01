@@ -7,10 +7,10 @@
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 45 |
-| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 60 | 62 |
+| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 61 | 70 |
 | **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 125 | 115 |
-| **Told** | Only what others can tell counts. | R25 | 82 | 43 |
-| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 40 | 29 |
+| **Told** | Only what others can tell counts. | R25 | 83 | 39 |
+| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 40 | 23 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
 
 **They are no ranking.** Two of them set limits to all the others, and three have to be read together:
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-291 decisions: 281 in use, 10 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 104 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+292 decisions: 282 in use, 10 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 105 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -42,7 +42,7 @@
 
 ## Which of them matter
 
-241 shape the model, 2 are conventions, and 38 say how something is told.
+242 shape the model, 2 are conventions, and 38 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -52,7 +52,7 @@
 
 ## Do they all pull one way?
 
-Each fact that a decision can turn on belongs to one priority, and tells one way there: that it had a part tells against it, that something milder does tells for it. **In all coded decisions a fact tells the other way only 13 times,** and each time it is the word that means something else there, and not the decision that is at odds with the rest. The program stops at any other.
+Each fact that a decision can turn on belongs to one priority, and tells one way there: that it had a part tells against it, that something milder does tells for it. **In all coded decisions a fact tells the other way only 11 times,** and each time it is the word that means something else there, and not the decision that is at odds with the rest. The program stops at any other.
 
 | Decision | The fact | What it means there |
 |---|---|---|
@@ -62,15 +62,13 @@ Each fact that a decision can turn on belongs to one priority, and tells one way
 | #348 | somebody else answers for it, or caused it | the somebody else is the debtor, and the thing came from it |
 | #349 | it has the thing in hand | in hand is what it was given already, which is its own |
 | #352 (1) | somebody else answers for it, or caused it | as in #348 |
-| #387 | others can tell what tells for it | what others can tell there is that the change does no harm, which tells for the other |
-| #387 | it let others see or told them so | what it let others see there is that its own use needs more, which is a word of its own |
 | #399 | that on which it turns is sure | what is sure there is that the use would have ended anyway |
 | #405 (2) | that on which it turns is sure | the same |
 | #460 | it has the thing in hand | to have the drone in hand is to have begun, and no wrong |
 | #467 | it has the thing in hand | to have the home in hand is to have begun |
 | #478 | the other paid, or gave up its own, in good faith | whoever threatened has paid the victim already, so nothing is left to pay |
 
-*The rivals:* 28 rivals turn a fact round, or bring in one that belongs to no priority; 153 leave out all that some priority says there; 100 do neither.
+*The rivals:* 29 rivals turn a fact round, or bring in one that belongs to no priority; 148 leave out all that some priority says there; 104 do neither.
 
 *What this can't show.* The priorities were drawn from the decisions, so that they fit is no evidence that they are right. What it shows is that no decision needs a priority of its own, and that none turns one round.
 
@@ -95,7 +93,7 @@ In one decision a fact of the first tells against it, and one of the second for 
 | Acts | Least | – | #146, #150, #160, #162, #163, #169, #508, #510, #446, #480 | – |
 | Told | Heard | – | – | #507 (1) |
 | Told | Own | – | – | #181, #186 |
-| Told | Told | – | #387, #444 | #186 |
+| Told | Told | – | #444 | #186 |
 | Least | Acts | – | #348 | – |
 
 ## The premises under the priorities
@@ -406,3 +404,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #550 | One that was let in stays while its leave runs, and after that only if its host's own act brought it to this; else the thing is its owner's | Own, Acts, Told |
 | #554 | That a norm can be found (R38) is no premise of the model | told:  |
 | #558 | That no more force is used than is enough (R28) is no premise of the model: it follows, but for which losses count | told:  |
+| #563 | What has an owner others use by its leave, and its no needs no reason; there is no third kind beside what is owned and what nobody has | Own, Told |

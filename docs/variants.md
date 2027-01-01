@@ -20,18 +20,20 @@ The rules are in [rules.md](rules.md), and the choices made by Claude and not ye
 | whoever does wrong may be killed, whatever is at stake | #164 | 105 | 0 | 0 | 66 | 0 | 0 | #157, #164, #167, #246, #341 |
 | nobody is held on a doubt | #169 | 0 | 30 | 0 | 0 | 0 | 12 | #169, #187, #188 |
 | a debtor's gift is collected at once, whoever lives in it | #352 | 12 | 0 | 12 | 0 | 8 | 0 | #145, #341, #345 |
-| found food is left to rot | #346 | 0 | 4 | 0 | 0 | 0 | 2 | #346 |
+| found food that would rot may be eaten | #563 | 4 | 0 | 0 | 0 | 2 | 0 | #223, #237 |
+| what its owner isn't using is open to whoever gives way | #563 | 38 | 0 | 0 | 0 | 22 | 0 | #563 |
+| the same, asked of what its owner may need | #563 | 2 | 0 | 0 | 0 | 0 | 0 | #563 |
 | a claim leaves the debtor nothing | #326 | 16 | 0 | 4 | 4 | 8 | 0 | #326, #341 |
 | a doer keeps the only place it lives in, also from one whose place it destroyed | #339 | 0 | 6 | 0 | 0 | 0 | 6 | #337, #345 |
 | a debtor keeps its last even from whom its wrong brought to want | #337 | 0 | 24 | 0 | 0 | 0 | 24 | #337, #345 |
-| whoever is in want may take what isn't its holder's last | #237 | 34 | 0 | 0 | 0 | 34 | 0 | #194, #223, #237, #345 |
+| whoever is in want may take what isn't its holder's last | #237 | 36 | 0 | 0 | 0 | 36 | 0 | #194, #223, #237, #345 |
 | title ends when the use does, but where somebody lives | #195 | 14 | 0 | 0 | 0 | 7 | 0 | #194, #223, #345 |
 | whoever got it in good faith keeps it | #74 | 0 | 48 | 0 | 0 | 0 | 28 | #20, #74 |
 
 **What it shows.**
-- *Three stand alone:* putting out one without leave (#341), putting out a guest (#157), and found food (#346). Either answer fits with all the rest, so these are choices more than results.
+- *Two stand alone:* putting out one without leave (#341), and putting out a guest (#157). Either answer fits with all the rest, so these are choices more than results.
 - *Counting what one only may lose* (#248) and *killing over goods* (#164) pull five results along each, and permit most deaths of those in the wrong.
-- *Want as a title* (#237) ends nobody and serves somebody in each of its 34 cases. What it costs is in the last column: that a use rightly begun is safe (#194), that nobody takes what isn't surely its own (#223), and what a debtor's gift is (#345 (2)).
+- *Want as a title* (#237) ends nobody and serves somebody in each of its 36 cases. What it costs is in the last column: that a use rightly begun is safe (#194), that nobody takes what isn't surely its own (#223), and what a debtor's gift is (#345 (2)).
 - *A debtor's last kept from everybody* (#337) loses somebody in every case it changes. There one of two goes without whatever is done.
 
 **To add a rival,** add a line to `rivals` in `rust/justify/src/second/variants.rs`, run `AE_SHOW=1 ae justify second`, and put its row here. The check fails when this page and the program differ.

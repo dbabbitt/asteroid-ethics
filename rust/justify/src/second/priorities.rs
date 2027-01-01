@@ -1,4 +1,4 @@
-//! Ten questions for a new case, in the order in which to ask them (#504), and what the decisions we have say to them. docs/priorities.md is the page.
+//! Nine questions for a new case, in the order in which to ask them (#504), and what the decisions we have say to them. docs/priorities.md is the page.
 //!
 //! Each question speaks only if the case has what it asks about, and otherwise leaves it to the next. They were found by reading the decisions, so that they agree with most of them is no evidence for either. What counts is where they part.
 
@@ -30,9 +30,8 @@ impl Case<'_> {
 type Question = (&'static str, fn(Kind, &Case) -> Option<bool>);
 
 /// The questions. The answer is whether it goes against *it*, as in `decided.rs`.
-const QUESTIONS: [Question; 10] = [
+const QUESTIONS: [Question; 9] = [
     ("Would it be made to act?", |k, _| (k == Kind::Made).then_some(false)),
-    ("Does it surely cost it nothing, or can it have the thing back when it wants it?", |_, c| (c.any(&[F::idle]) && c.any(&[F::o_back, F::sure])).then_some(true)),
     ("Would it lose its life or its voice, and the other wouldn't?", |k, c| (matches!(k, Kind::Goes | Kind::Force) && c.any(&[F::grave]) && !c.any(&[F::o_grave])).then_some(false)),
     ("Did it let go of it, or agree?", |_, c| c.any(&[F::let_go, F::agreed]).then_some(true)),
     ("Did the other bring it on itself: agree, know, or choose the last step?", |k, c| {

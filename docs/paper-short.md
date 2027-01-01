@@ -85,7 +85,7 @@ What when something has been done with it, or has happened? Here a second thing 
 
 > (P3) whoever may begin to argue from a thing may finish, whatever happens and whatever others do meanwhile, and till then nobody else may use it so as to stop that.
 
-An argument that may be cut off can be begun and not made. P3 says nothing of property, of first users or of need. It holds within P1: a use that would end somebody's hearing isn't let finish.
+An argument that may be cut off can be begun and not made. *Whatever* others do with the thing stops some use that one may begin there next, and nobody can rule that out. So till one lets go it is one's own, and one's "no" needs no reason (`nothing_meanwhile`). P3 says nothing of property, of first users or of need. It holds within P1: a use that would end somebody's hearing isn't let finish.
 
 **"You may finish, unless"** is how P3 is refused: unless somebody takes the thing, a term runs out, the others vote, or somebody is in want. By P2 each has to name a loss that wasn't there before, and only want does (`who_ends_names_a_loss`). *"Finish it elsewhere"* comes to the same. Nobody can say it of a body (`no_elsewhere`), so Hoppe's step from bodies to all scarce goods (1989: 160; we say *rivalrous*, since what counts is that one use stops another, and not that there is little) isn't immediate. Said of things, it has to say what sets the two apart, or the second may be sent away in turn, and nobody finishes (`alike_never_yield`). What is left to say is that one is in want.
 

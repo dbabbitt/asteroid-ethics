@@ -225,17 +225,15 @@ fn lost_by_it(f: &Facts) -> bool {
 // 2. Only what tells against it
 
 fn against_things(t: &Thing, _: Clauses) -> Option<bool> {
-    let Thing { whose, act, busy, .. } = *t;
-    let nobodys = whose == Whose::Nobodys && act < Act::KeepForOwner;
-    let idle = whose != Whose::Nobodys && whose != Whose::Askers && act == Act::Use && !busy;
-    (nobodys || idle || (whose >= Whose::Thirds && act == Act::Have && gone_anyway(t))).then_some(true)
+    // that its owner makes no use of it now isn't among that: it may begin one whenever it likes, and nobody can rule that out (#563)
+    (t.whose == Whose::Nobodys && t.act < Act::KeepForOwner).then_some(true)
 }
 
 fn against_conduct(f: &Facts, c: Clauses) -> Option<bool> {
-    let Facts { on, why, is, dies, clear, force, .. } = *f;
+    let Facts { on, why, is, clear, .. } = *f;
     let nothing_against = match (on, why) {
         (On::Robot, Why::ForItsSake) => least(f) && heard_conduct(f, c).is_none(),
-        (On::Thing, Why::AtOnesThing) => clear && (is == Is::SurelyNot || (is == Is::Doubt && force == Force::Hold && !dies)),
+        (On::Thing, Why::AtOnesThing) => clear && is == Is::SurelyNot,
         _ => false,
     };
     nothing_against.then_some(true)
@@ -244,21 +242,21 @@ fn against_conduct(f: &Facts, c: Clauses) -> Option<bool> {
 // 3. Let me finish
 
 fn finish_things(t: &Thing, _: Clauses) -> Option<bool> {
-    let Thing { whose, act, debt, busy, .. } = *t;
+    let Thing { whose, act, debt, .. } = *t;
     if whose == Whose::Askers {
         return Some(true);
     }
-    let stops = (act == Act::Have && !gone_anyway(t) && debt == Debt::Nothing) || (act == Act::Use && busy);
+    let stops = (act == Act::Have && debt == Debt::Nothing) || act == Act::Use; // whatever others do with it stops some use that its owner may begin (#563)
     (whose != Whose::Nobodys && stops).then_some(false)
 }
 
 fn finish_conduct(f: &Facts, c: Clauses) -> Option<bool> {
-    let Facts { on, why, is, dies, force, .. } = *f;
+    let Facts { on, why, is, force, .. } = *f;
     match (on, why) {
         // its owner may finish: whoever is in the way is put out
         (On::Robot, Why::AtOnesThing) => (is < Is::Doubt && least(f) && (own_wrong(f) || force == Force::Hold) && (!lost_by_it(f) || c.parts) && !too_much(f, c) && !ends_hearing(f, c)).then_some(true),
         (On::Thing, Why::Danger) => shielded(f).then_some(false),
-        (On::Thing, Why::AtOnesThing) => (is == Is::Surely || (is == Is::Doubt && (force == Force::ForGood || dies))).then_some(false),
+        (On::Thing, Why::AtOnesThing) => (is < Is::SurelyNot).then_some(false),
         _ => None,
     }
 }
@@ -391,26 +389,23 @@ fn found_conduct(f: &Facts, _: Clauses) -> Option<bool> {
 /// Whoever could use a thing may, unless that stops a use that somebody has in it. Of taking it from one that has it, it says nothing.
 fn yields_things(t: &Thing, _: Clauses) -> Option<bool> {
     let stops = match t.act {
-        Act::Use => t.busy && t.whose != Whose::Askers,
+        Act::Use => t.whose != Whose::Nobodys && t.whose != Whose::Askers,
         Act::Have => t.whose != Whose::Nobodys,
         Act::KeepForOwner => true,
     };
     (!stops).then_some(true)
 }
 
-/// Its owner surely won't need it, or may, and it isn't used up and surely can be given back (#469).
+/// Its owner surely won't use it again.
 fn yields_conduct(f: &Facts, _: Clauses) -> Option<bool> {
-    let gives_way = f.force == Force::Hold && !f.dies;
-    (f.on == On::Thing && at(f) && f.clear && (f.is == Is::SurelyNot || (f.is == Is::Doubt && gives_way))).then_some(true)
+    (f.on == On::Thing && at(f) && f.clear && f.is == Is::SurelyNot).then_some(true)
 }
 
 // R30. No idle prohibition
 
-/// What nobody loses anything by isn't forbidden: to take what is nobody's, or what surely would be gone before its owner had it.
+/// What nobody loses anything by isn't forbidden: to take what is nobody's.
 fn idle_things(t: &Thing, _: Clauses) -> Option<bool> {
-    let nobodys = t.whose == Whose::Nobodys && t.act < Act::KeepForOwner;
-    let lost_anyway = gone_anyway(t) && t.act == Act::Have;
-    (nobodys || lost_anyway).then_some(true)
+    (t.whose == Whose::Nobodys && t.act < Act::KeepForOwner).then_some(true)
 }
 
 /// Or to use, or use up, what its owner surely won't use again.
@@ -475,7 +470,7 @@ pub(super) fn from_nine() -> Check {
         hear(nine_on_conduct(&f, true), one_rule(&f), &f)?;
         no_doubt += u32::from(nine_on_conduct(&f, false).is_empty());
     }
-    counts(format!("{alone:?} {no_doubt}"), "{Heard: 349, Finish: 486, LetGo: 64, Part: 209, Gains: 161, Told: 118, Milder: 197, Losses: 37, Same: 75} 8")?;
+    counts(format!("{alone:?} {no_doubt}"), "{Heard: 349, Finish: 530, LetGo: 64, Part: 207, Gains: 161, Told: 118, Milder: 197, Losses: 37, Same: 31} 8")?;
     Ok(cases)
 }
 
@@ -497,11 +492,6 @@ fn takes(f: &Facts) -> u8 {
 /// Nobody uninvolved is left worse off, and nothing milder would do.
 fn least(f: &Facts) -> bool {
     f.clear && !f.milder
-}
-
-/// Found, and gone before its owner could have it: to take it stops nothing.
-fn gone_anyway(t: &Thing) -> bool {
-    t.how == How::NotInHand && t.kind == Sort::Loaf && t.spoils
 }
 
 fn put_out(t: &Thing) -> bool {
@@ -948,7 +938,7 @@ pub(super) fn tried_blind() -> Check {
         gifts[t.kind as usize][1] += u32::from(may_have(&t) != may_have(&clean));
     }
     let cases = (things.len() + conduct.len()) as u64 + gifts.iter().map(|g| u64::from(g[0])).sum::<u64>();
-    counts(format!("{wrong:?} {gifts:?}"), "[9, 22] [[48, 32], [48, 12], [12, 0]]")?;
+    counts(format!("{wrong:?} {gifts:?}"), "[9, 13, 22, 24] [[48, 32], [48, 12], [12, 0]]")?;
     Ok(cases)
 }
 

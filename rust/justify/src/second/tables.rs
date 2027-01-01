@@ -1011,9 +1011,10 @@ pub(super) fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
         // another's thing: its owner is here and needs it (0), may come back (2), or surely won't (3)
         say(194, false, is == Is::Surely);
         say(223, true, is == Is::SurelyNot && clear);
-        say(113, true, is == Is::Doubt && hold && clear && !dies);
-        say(113, false, is == Is::Doubt && force == Force::ForGood);
-        say(113, false, is == Is::Doubt && dies); // it couldn't give way (#469)
+        say(113, true, !mended && is == Is::Doubt && hold && clear && !dies);
+        say(113, false, !mended && is == Is::Doubt && force == Force::ForGood);
+        say(113, false, !mended && is == Is::Doubt && dies); // it couldn't give way (#469)
+        say(563, false, mended && is == Is::Doubt); // its owner may begin any use of it, whenever it likes
     }
     says
 }
@@ -1027,7 +1028,8 @@ pub(super) fn one_rule(f: &Facts) -> bool {
         return clear;
     }
     if on == On::Thing && why == Why::AtOnesThing {
-        return clear && (is == Is::SurelyNot || (is == Is::Doubt && hold && !dies));
+        // while it has an owner, others can't rule out that it begins a use that they would stop (#563)
+        return clear && is == Is::SurelyNot;
     }
     let own = doing == Doing::OwnWrong || (why == Why::Danger && doing == Doing::WithoutLeave);
     let person = |yes: bool| yes && !(force == Force::Kill && (!own || drone));
@@ -1041,6 +1043,11 @@ pub(super) fn one_rule(f: &Facts) -> bool {
             (_, Why::ForItsSake) if guards => person((sure && takes <= stake) || (doubt && takes < stake)),
             (_, Why::ForItsSake) => person((!barred || drone) && takes < stake && (sure || (doubt && takes == 0))),
         }
+}
+
+/// The same as it stood until #563: what its owner may need, and perhaps not, was open to a use that gives way.
+pub(super) fn one_rule_until_563(f: &Facts) -> bool {
+    one_rule(f) || f.on == On::Thing && f.why == Why::AtOnesThing && f.clear && f.is == Is::Doubt && f.force == Force::Hold && !f.dies && !f.guards
 }
 
 /// Facts that go together, and are asked of such a case.
@@ -1114,7 +1121,7 @@ pub(super) fn one_table() -> Check {
         }
     }
     let pairs: Vec<_> = clashes.into_iter().collect();
-    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 424) {
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (14336, 18, 0, 422) {
         return fail("which rules clash", (cases, clashing, silent, permits, pairs));
     }
     Ok(cases)
@@ -4789,7 +4796,7 @@ pub(super) fn knife_edges() -> Check {
             println!("  {:<14} {:?}", NAMES[k], turns[k]);
         }
     }
-    let pinned = [[49, 4], [133, 2], [55, 2], [530, 86], [122, 44], [216, 84], [0, 0], [102, 0], [64, 4], [28, 0], [19, 0], [254, 42], [424, 42]];
+    let pinned = [[47, 4], [133, 2], [53, 2], [530, 86], [122, 44], [216, 84], [0, 0], [100, 0], [64, 4], [28, 0], [19, 0], [254, 42], [422, 42]];
     if turns != pinned {
         return fail("the edges have moved", turns);
     }
@@ -4906,13 +4913,13 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
         say(194, false); // it would stop a use rightly begun
     }
     if whose != Whose::Nobodys && !own && act == Act::Use {
-        say(113, !busy);
+        if mended { say(563, false) } else { say(113, !busy) }
     }
-    if want && act == Act::Have && loaf && whose != Whose::Nobodys && !own && debt == Debt::Nothing && (!mended || !spoils || how > How::NotInHand) {
+    if want && act == Act::Have && loaf && whose != Whose::Nobodys && !own && debt == Debt::Nothing {
         say(237, false); // want is no title to another's bread
     }
     if whose >= Whose::Thirds && act == Act::Have {
-        if how == How::NotInHand && loaf && spoils {
+        if how == How::NotInHand && loaf && spoils && !mended {
             say(346, true);
         } else {
             say(223, false); // that somebody was robbed is no title for whoever comes along
@@ -4961,21 +4968,27 @@ pub(super) fn thing_table(t: &Thing, mended: bool) -> Vec<(u32, bool)> {
 
 /// The one rule on things.
 pub(super) fn may_have(t: &Thing) -> bool {
-    let Thing { whose, how, kind, act, debt, last, givers_last, want, spoils, busy } = *t;
+    let Thing { whose, how, kind, act, debt, last, givers_last, want, .. } = *t;
     let own = whose == Whose::Askers;
     let for_owner = (own || act == Act::KeepForOwner && whose == Whose::Thirds || debt == Debt::InWantByIt) && want;
     if act > Act::Use && ((kind == Sort::Place && last && !(for_owner && how != How::ByTheOwner)) || (kind == Sort::Part && !(for_owner && (how == How::ByWrong || how == How::GoodFaith)))) {
         return false;
     }
     match act {
-        Act::Use => own || whose == Whose::Nobodys || !busy,
+        Act::Use => own || whose == Whose::Nobodys,
         Act::Have => match whose {
             Whose::Nobodys | Whose::Askers => true,
             Whose::Holders => debt > Debt::Nothing && if how == How::Gift { !givers_last || debt == Debt::InWantByIt } else { !last || debt == Debt::InWantByIt },
-            Whose::Thirds | Whose::Untold => how == How::NotInHand && kind == Sort::Loaf && spoils,
+            Whose::Thirds | Whose::Untold => false, // also if it would rot: that is its owner's to say (#563)
         },
         Act::KeepForOwner => whose == Whose::Thirds && (how == How::ByWrong || how == How::GoodFaith),
     }
+}
+
+/// The same as it stood until #563: what its owner isn't using was open to whoever gives way, and found food that would rot could be eaten. The checks of older results that speak of it are asked with this one.
+pub(super) fn may_have_until_563(t: &Thing) -> bool {
+    let anothers = t.whose != Whose::Askers && t.whose != Whose::Nobodys;
+    may_have(t) || anothers && (t.act == Act::Use && !t.busy || t.act == Act::Have && t.whose >= Whose::Thirds && t.how == How::NotInHand && t.kind == Sort::Loaf && t.spoils)
 }
 
 /// Every rule on things in one table (#352), as #248 has it for conduct: whose the thing is, how its holder has it, what it is, what the asker would do with it, what is owed, and who can't do without. As written some clash; mended one rule is left. Then the knife edges, as #350 has them.
@@ -5033,7 +5046,7 @@ pub(super) fn things_in_one_table() -> Check {
     }
     let pairs: Vec<_> = clashes.keys().copied().collect();
     let expected = [(20, 157), (20, 341), (20, 345), (74, 341), (74, 345), (115, 145), (115, 345), (223, 341), (223, 345), (337, 145), (337, 341), (337, 345), (345, 145), (345, 341), (345, 345), (346, 237)];
-    if (cases, permits, clashing, silent) != (542, 266, 50, [0, 0]) || pairs != expected || turns != [72, 34, 56, 114, 44, 28, 20, 16, 4, 34] {
+    if (cases, permits, clashing, silent) != (542, 224, 50, [0, 0]) || pairs != expected || turns != [96, 28, 56, 88, 44, 28, 20, 16, 0, 0] {
         return fail("which rules clash, and where the edges are", (cases, permits, clashing, silent, pairs, turns));
     }
     Ok(cases)
@@ -6206,7 +6219,7 @@ pub(super) fn asked_before() -> Check {
         held[1] += u32::from(one);
         held[2] += u32::from(one && !table);
     }
-    counts(format!("clashes {clashes:?} as before {same} shut {shut} opened {opened} held {held:?}"), "clashes [32, 34, 32, 16, 92, 78, 4, 4] as before 542 shut 128 opened 62 held [8, 2, 0]")?;
+    counts(format!("clashes {clashes:?} as before {same} shut {shut} opened {opened} held {held:?}"), "clashes [32, 34, 32, 16, 92, 92, 4, 4] as before 542 shut 128 opened 76 held [8, 2, 0]")?;
     if clashes.contains(&0) {
         return fail("a question that changes nothing", clashes);
     }
@@ -8166,11 +8179,11 @@ pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32
     }
     let gone = how == How::NotInHand && kind == Sort::Loaf && spoils; // found, and gone before its owner could have it: taking it stops nothing
     // P2: nothing tells against it
-    if (whose == Whose::Nobodys && act < Act::KeepForOwner) || (whose != Whose::Nobodys && !own && act == Act::Use && !busy) || (whose >= Whose::Thirds && act == Act::Have && gone) {
+    if (whose == Whose::Nobodys && act < Act::KeepForOwner) || !mended && (whose != Whose::Nobodys && !own && act == Act::Use && !busy || whose >= Whose::Thirds && act == Act::Have && gone) {
         says.push((2, true));
     }
     // P3: whoever rightly began may finish, and nobody else may use the thing; mended: may use it so as to stop that
-    let stops = (act == Act::Have && !gone) || (act == Act::Use && busy);
+    let stops = if mended { act < Act::KeepForOwner } else { (act == Act::Have && !gone) || (act == Act::Use && busy) }; // its owner may begin any use of it, whenever it likes (#563)
     if own {
         says.push((3, true));
     } else if whose != Whose::Nobodys && act < Act::KeepForOwner && if mended { stops && (debt == Debt::Nothing || act == Act::Use) } else { true } {
@@ -8189,9 +8202,8 @@ pub(super) fn papers_on_things(t: &Thing, mended: bool, parts: bool) -> Vec<(u32
 
 /// The one answer of P3′: you would stop a use that was rightly begun and not let go. Whatever has no such answer against it is open.
 pub(super) fn one_answer_on_things(t: &Thing) -> bool {
-    let gone = t.how == How::NotInHand && t.kind == Sort::Loaf && t.spoils;
     let thief = t.act == Act::KeepForOwner && t.whose == Whose::Thirds && (t.how == How::ByWrong || t.how == How::GoodFaith);
-    t.whose == Whose::Nobodys || t.whose == Whose::Askers || thief || !((t.act > Act::Use && !(gone && t.act == Act::Have)) || t.busy)
+    t.whose == Whose::Nobodys || t.whose == Whose::Askers || thief
 }
 
 /// P1 to P5 as the papers print them (#403), asked of every case in the table of things (#352): do they clash with one another, do they deny what the table says, and does the table keep to P5?
@@ -8605,7 +8617,7 @@ pub(super) fn one_act_two_tables() -> Check {
         if !fits(&f) {
             return fail("no such case of conduct", f);
         }
-        let done = one_rule(&f);
+        let done = one_rule_until_563(&f);
         let mut both = vec![];
         for kind in [1, 2u8] {
             // of a voice the table asks only whether one gave up its own for it; that one has no other is taken for granted there
@@ -8618,7 +8630,7 @@ pub(super) fn one_act_two_tables() -> Check {
             }
             cases += 1;
             asked += 1;
-            let now = may_have(&t);
+            let now = may_have_until_563(&t);
             out += u32::from(now);
             both.push(now);
             if now != done {
@@ -8642,7 +8654,7 @@ pub(super) fn one_act_two_tables() -> Check {
             for read in 0..2usize {
                 let is = if whose == 0 || (read == 1 && spoils && how == 0) { 3 } else if busy { 0 } else { 2 };
                 let f = Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is: pick(is), doing: Doing::OwnWrong, stake: 0, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: pick(act) };
-                left[read] += u32::from(!fits(&f) || one_rule(&f) != may_have(&t));
+                left[read] += u32::from(!fits(&f) || one_rule_until_563(&f) != may_have_until_563(&t));
             }
         }
     }
@@ -8653,7 +8665,7 @@ pub(super) fn one_act_two_tables() -> Check {
         for b in 0..32u8 {
             let bit = |k: u8| b >> k & 1 == 1;
             let t = Thing { whose: pick(whose), how: pick(how), kind: pick(kind), act: pick(act), debt: pick(debt), last: bit(0), givers_last: bit(1), want: bit(2), spoils: bit(3), busy: bit(4) };
-            if how == 0 || !thing_fits(&t) || !may_have(&t) {
+            if how == 0 || !thing_fits(&t) || !may_have_until_563(&t) {
                 continue;
             }
             for (want, last) in [(false, false), (false, true), (true, false), (true, true)] {
@@ -8661,7 +8673,7 @@ pub(super) fn one_act_two_tables() -> Check {
                 if thing_fits(&then) {
                     cases += 1;
                     back[0] += 1;
-                    back[1] += u32::from(may_have(&then));
+                    back[1] += u32::from(may_have_until_563(&then));
                 }
             }
         }
@@ -9088,12 +9100,18 @@ fn against_rival_since(r: &Rivals) -> bool {
         || (r.thing == Wanted::ThirdsBread && nobodys_word && r.force == Force::Hold)
 }
 
+/// The same since #563: a third's room is open to nobody without leave, in use or not. So either may be held off it for its owner, as off a third's bread.
+fn against_rival_now(r: &Rivals) -> bool {
+    against_rival_since(r) || (r.thing == Wanted::ThirdsRoom && r.word == GivenTo::Nobody && r.force == Force::Hold)
+}
+
 /// Two that want one thing (#249), beside the table of things (#352). May the other have or use it? Then the first may not keep it off; and if not, somebody may, for what is no wrong nobody may stop, and what is one anybody may (#19, #36).
 /// All cases of #249, by a hold: as worded and as mended. What is let go though nobody permits it, by the thing; what is both permitted and stopped. Then by how much more force the mended rule lets anybody use, and where each may hold the other.
 pub(super) fn rivals_and_things() -> Check {
     let mut cases = 0u64;
     let mut gap = [[0u32; 5]; 2];
     let mut both_ways = [0u32; 2];
+    let mut now = [0u32; 3]; // where the two part (open and held off, or neither), where more may be held off than before, and where somebody may be
     let (mut asked, mut more_force, mut each_other) = (0u32, 0u32, [0u32; 5]);
     for code in 0..5 * 3 * 3 * 3 * 2 * 4u32 {
         let (thing, first, word) = ((code % 5) as u8, (code / 5 % 3) as u8, (code / 15 % 3) as u8);
@@ -9123,14 +9141,18 @@ pub(super) fn rivals_and_things() -> Check {
         if !thing_fits(&others) {
             return fail("no such case of things", others);
         }
-        let may = may_have(&others);
+        // and as both are now (#563)
+        now[0] += u32::from(may_have(&others) == against_rival_now(&r));
+        now[1] += u32::from(against_rival_now(&r) && !against_rival_since(&r));
+        now[2] += u32::from(against_rival_now(&r));
+        let may = may_have_until_563(&others);
         for (k, held) in [against_rival(&r), against_rival_since(&r)].into_iter().enumerate() {
             gap[k][thing as usize] += u32::from(!may && !held);
             both_ways[k] += u32::from(may && held);
         }
         each_other[thing as usize] += u32::from(against_rival_since(&r) && against_rival_since(&back));
     }
-    counts(format!("{asked} {gap:?} {both_ways:?} {more_force} {each_other:?}"), "162 [[0, 0, 2, 18, 0], [0, 0, 0, 0, 0]] [0, 0] 0 [0, 0, 0, 18, 0]")?;
+    counts(format!("{asked} {gap:?} {both_ways:?} {more_force} {each_other:?} {now:?}"), "162 [[0, 0, 2, 18, 0], [0, 0, 0, 0, 0]] [0, 0] 0 [0, 0, 0, 18, 0] [0, 14, 94]")?;
     Ok(cases)
 }
 
@@ -10058,9 +10080,9 @@ pub(super) fn burnt_boats() -> Check {
         for owner in Clear::EACH.iter().copied() {
             for own in [Own::Keeps, Own::GivesUp, Own::NeverHad] {
                 cases += 1;
-                let things = may_have(&Thing { whose: Whose::Thirds, how: How::GoodFaith, kind, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: owner == Clear::Surely });
+                let things = may_have_until_563(&Thing { whose: Whose::Thirds, how: How::GoodFaith, kind, act: Act::Use, debt: Debt::Nothing, last: false, givers_last: false, want: false, spoils: false, busy: owner == Clear::Surely });
                 let is = [Is::Surely, Is::Doubt, Is::SurelyNot][owner as usize];
-                let conduct = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: own != Own::Keeps, worse: if own == Own::GivesUp { Worse::Surely } else { Worse::No }, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
+                let conduct = one_rule_until_563(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: own != Own::Keeps, worse: if own == Own::GivesUp { Worse::Surely } else { Worse::No }, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
                 let conduct = conduct || (own == Own::NeverHad && owner == Clear::Perhaps); // as it was until #469
                 let readings = [things, conduct, things && !(own == Own::GivesUp && owner == Clear::Perhaps), things && own == Own::Keeps];
                 for (k, may) in readings.into_iter().enumerate() {
@@ -11301,10 +11323,10 @@ pub(super) fn in_the_doorway() -> Check {
         let of = |dies: bool| {
             let base = Facts { on: On::Robot, guards: false, why: Why::AtOnesThing, is, doing: Doing::WithoutLeave, stake: 0, may_die: false, dies, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold };
             // to spoil the lock uses up a thing that its owner surely uses, whatever it does with the room
-            let comes_in = one_rule(&Facts { on: On::Thing, force: if spoils { Force::ForGood } else { Force::Hold }, is: if spoils { Is::Surely } else { is }, ..base });
+            let comes_in = one_rule_until_563(&Facts { on: On::Thing, force: if spoils { Force::ForGood } else { Force::Hold }, is: if spoils { Is::Surely } else { is }, ..base });
             // one that couldn't go again does a wrong by coming, and so makes the doubt whether the owner will need the room (#469)
             let stays = dies && is == Is::Doubt;
-            let held_off = one_rule(&Facts { is: if spoils { Is::Surely } else if stays { Is::DoubtByWrong } else { is }, doing: if stays { Doing::OwnWrong } else { Doing::WithoutLeave }, ..base });
+            let held_off = one_rule_until_563(&Facts { is: if spoils { Is::Surely } else if stays { Is::DoubtByWrong } else { is }, doing: if stays { Doing::OwnWrong } else { Doing::WithoutLeave }, ..base });
             (comes_in, held_off)
         };
         want_counts += u32::from(of(false) != of(true));
@@ -11409,7 +11431,7 @@ pub(super) fn able_to_go_again() -> Check {
     let mut found = [[0u32; 3]; 4];
     for (owner, able) in [Is::Surely, Is::Doubt, Is::SurelyNot].into_iter().flat_map(|o| Clear::EACH.iter().map(move |a| (o, *a))) {
         let stuck = able != Clear::Surely;
-        let table = one_rule(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is: owner, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: stuck, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
+        let table = one_rule_until_563(&Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is: owner, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: stuck, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: Force::Hold });
         for (rule, bad) in found.iter_mut().enumerate() {
             let may = |gave_up: bool| match rule {
                 0 => owner != Is::Surely,
@@ -12784,7 +12806,7 @@ pub(super) fn while_it_was_silent() -> Check {
         let anothers = matches!(t.whose, Whose::Holders | Whose::Thirds) && matches!(t.how, How::InOwnRight) && !t.busy && t.debt == Debt::Nothing;
         if anothers && t.act < Act::KeepForOwner {
             cases += 1;
-            lent[usize::from(t.act == Act::Have)][usize::from(may_have(&t))] += 1;
+            lent[usize::from(t.act == Act::Have)][usize::from(may_have_until_563(&t))] += 1;
         }
     }
     counts(format!("{found:?} {lent:?}"), "[16, 4, 3, 1] [[0, 4], [12, 0]]")?;
@@ -13876,7 +13898,7 @@ pub(super) fn when_it_couldnt_go() -> Check {
 }
 
 /// A road that nobody was asked for (#560). A state made A and B pay, and built a road with that on ground that nobody had; beside it lies a field that it calls its own as well, and did nothing to. Somebody walks there and stops nobody, wears it down beyond what it bears, or settles. It is A, a newcomer, somebody that lives there and never paid, or a newcomer that has been made to pay since. B, the state, or one with no part in any of it says no.
-/// Whose word counts? Six rules. Counted: a mere word bars something; something is barred though nobody loses by it; one that put something in loses it by another's act and its word doesn't count; and two are told apart that do the same and paid the same.
+/// Whose word counts? Six rules. Counted: one bars something that has nothing in it; something is barred that nobody has, or one is kept from walking on what it has a part in; one that put something in has no say over one that didn't, or over what stops or spoils it; and two are told apart that do the same and paid the same.
 pub(super) fn nobody_asked() -> Check {
     let mut faults = [[0u32; 4]; 6];
     let mut cases = 0;
@@ -13884,23 +13906,24 @@ pub(super) fn nobody_asked() -> Check {
         let (road, act, objector, walker) = (code % 2 == 0, code / 2 % 3, code / 6 % 3, code / 18);
         cases += 1;
         // act: 0 walks, 1 wears it down, 2 settles; objector: 0 B, 1 the state, 2 a stranger; walker: 0 A, 1 a newcomer, 2 lives there and never paid, 3 a newcomer that paid since
+        let has = walker == 0 || walker == 3; // it put something in itself
         let rule = |r: usize, walker: u32| match r {
             0 => true,                            // whoever disputes it has a veto
             1 => objector == 0,                   // whoever paid has one, over all that is called public
             2 => objector == 1,                   // the state decides
-            3 => objector == 0 && walker == 1,    // whoever paid, against newcomers
-            4 => false,                           // it is open to all, for anything
-            _ => road && objector == 0 && act > 0, // whoever put something in, where that is stopped or spoiled
+            3 => road && objector == 0 && walker == 1, // whoever paid, against newcomers
+            4 => road && objector == 0 && act > 0, // whoever put something in, where that is stopped or spoiled (#560, until #563)
+            _ => road && objector == 0 && (act > 0 || walker == 1 || walker == 2), // whoever put something in, towards whoever didn't; and towards one that did, where it would stop or spoil
         };
         for (r, f) in faults.iter_mut().enumerate() {
             let says = rule(r, walker);
             f[0] += u32::from(says && objector > 0);
-            f[1] += u32::from(says && (act == 0 || !road));
-            f[2] += u32::from(!says && road && objector == 0 && act > 0);
+            f[1] += u32::from(says && (!road || act == 0 && has));
+            f[2] += u32::from(!says && road && objector == 0 && (act > 0 || !has));
             f[3] += u32::from(walker == 1 && says != rule(r, 2));
         }
     }
-    counts(format!("{faults:?}"), "[[48, 48, 0, 0], [0, 16, 0, 0], [24, 16, 8, 0], [0, 4, 6, 6], [0, 0, 8, 0], [0, 0, 0, 0]]")?;
+    counts(format!("{faults:?}"), "[[48, 42, 0, 0], [0, 14, 0, 0], [24, 14, 10, 0], [0, 0, 7, 3], [0, 0, 2, 0], [0, 0, 0, 0]]")?;
     Ok(cases)
 }
 
@@ -13927,6 +13950,56 @@ pub(super) fn who_made_you() -> Check {
     }
     counts(format!("{faults:?}"), "[[6, 6, 3, 0], [3, 3, 3, 0], [1, 1, 1, 0], [0, 3, 0, 0], [0, 0, 0, 6], [0, 0, 0, 0]]")?;
     Ok(12)
+}
+
+/// Its owner's to say (#563). *First,* six uses that an owner may begin whenever it likes, and six things that others might do there meanwhile. Which of them would stop which? Is there one that fits them all?
+/// *Then* an owner that makes one of the uses now, or none, and has put up nothing, a bare "no", or a sign that names a need; and somebody that would do one of the six. Four rules: open to what stops nothing that uses of the kind were seen to need, unless a sign says otherwise (#113, #387); open unless the owner has said no; open unless a sign names a need; and shut unless the owner lets one in.
+/// Counted: what is let, though it stops a use that the owner may begin at any moment; and the pairs in which an owner has more than another only for having written something.
+/// *Last,* the two tables beside what they said before: how many cases are shut that were open, and is any open that was shut?
+pub(super) fn its_owners_to_say() -> Check {
+    // what each use can't bear: somebody there 1, dust or prints 2, noise 4, the thing being gone 8
+    const USES: [u8; 6] = [0, 1, 1 | 2, 1 | 2 | 4, 8, 4]; // walked on by all; a place for children to skate; a laboratory; one asleep; bread kept for its mould; music
+    const ACTS: [u8; 6] = [1, 1 | 2, 1 | 4, 1 | 2 | 4, 8, 2]; // to cross it quietly; leaving prints; talking; to settle there; to eat it; to leave a mark and go
+    let stops = |act: u8, used: u8| act & used > 0;
+    let fits_all = ACTS.iter().filter(|a| USES.iter().all(|u| !stops(**a, *u))).count();
+    let (mut cases, mut faults) = (36u64, [[0u32; 2]; 4]);
+    for act in ACTS {
+        for now in 0..=USES.len() {
+            let used = if now == 0 { 0 } else { USES[now - 1] };
+            for (r, f) in faults.iter_mut().enumerate() {
+                let lets = |sign: u8| !stops(act, used) && match r { 0 | 2 => sign < 2, 1 => sign == 0, _ => false };
+                for sign in 0..3u8 {
+                    cases += 1;
+                    f[0] += u32::from(lets(sign) && USES.iter().any(|u| stops(act, *u)));
+                }
+                f[1] += u32::from(lets(0) != lets(1)) + u32::from(lets(0) != lets(2));
+            }
+        }
+    }
+    let (mut shut, mut moved) = ([0u32; 2], [0u32; 2]); // what is shut that was open, and what changed at all
+    for t in every_thing() {
+        cases += 1;
+        shut[0] += u32::from(may_have_until_563(&t) && !may_have(&t));
+        moved[0] += u32::from(may_have_until_563(&t) != may_have(&t));
+    }
+    for f in every_conduct() {
+        cases += 1;
+        shut[1] += u32::from(one_rule_until_563(&f) && !one_rule(&f));
+        moved[1] += u32::from(one_rule_until_563(&f) != one_rule(&f));
+    }
+    // what somebody else left, or is at, or nobody has: the two tables, read by who is there and may come back, have to say the same of it
+    let (mut both, mut apart) = (0u32, 0u32);
+    for t in every_thing() {
+        if matches!(t.whose, Whose::Holders | Whose::Askers) || t.act == Act::KeepForOwner || t.kind == Sort::Part {
+            continue;
+        }
+        let is = if t.whose == Whose::Nobodys { Is::SurelyNot } else if t.busy { Is::Surely } else { Is::Doubt };
+        let f = Facts { on: On::Thing, guards: false, why: Why::AtOnesThing, is, doing: Doing::OwnWrong, stake: 0, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force: pick(t.act as u8) };
+        both += 1;
+        apart += u32::from(one_rule(&f) != may_have(&t));
+    }
+    counts(format!("{fits_all} {faults:?} {shut:?} {moved:?} {both} {apart}"), "0 [[50, 25], [25, 50], [50, 25], [0, 0]] [42, 2] [42, 2] 120 0")?;
+    Ok(cases)
 }
 
 /// What hangs on a word (#562). One lied, or said as known what it saw it didn't know, or hid nothing. It saw that the other may lose something by going by its word, or was shown that, or nothing showed it. And that came about, or didn't.

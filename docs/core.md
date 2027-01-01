@@ -62,7 +62,7 @@ These are twelve premises in the ledger: the first and the third are two there, 
 | f | No wrong takes from a stranger what is its own, and only its doer can lose by it | `nobody_gets`, `only_the_doer` | #295 |
 | g | Old wrongs: a thing may be taken back only by those among whom its owner surely is, and as less can be told fewer may | `who_may_reclaim`, `time_narrows` | #223 |
 
-*How far (b) goes.* Title is to uses. One owns the whole of a thing where any use by another would stop one of one's own. Others may use it in between, if they spoil nothing and give way (#113, #387).
+*How far (b) goes.* Title is to uses. One owns the whole of a thing where any use by another would stop one of one's own. Others use it only by one's leave, also in between: one may begin any use of it at any moment, and nobody can rule that out (#563). So a thing has an owner, or several, or none. "Public" names no third kind.
 
 ## 4. Force
 

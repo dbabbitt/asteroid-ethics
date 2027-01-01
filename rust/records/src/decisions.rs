@@ -481,6 +481,7 @@ pub const ALL: &[Decision] = &[
         weight: Shapes,
         serves: &[Heard, Least],
         short: "Whoever is let into an empty room by the rules isn't put out of it to die",
+        since: &[(563, "an idle room isn’t open but by leave; whoever is inside still isn’t put out to die")],
         ..NONE
     },
     Decision {
@@ -752,7 +753,7 @@ pub const ALL: &[Decision] = &[
         says: "A helper that can't tell who began may hold both. Each has surely struck, and may be held until it is shown that it had to (#372, #400). #359 had asked for a ground, and #364 found one in #182",
         rival: "it stands by, as #185 has it for whoever made no doubt",
         tells: "that a robot may be held against its word though it surely made no doubt",
-        since: &[(527, "each of the two is asked by itself, so one that nobody saw strike is not held")],
+        since: &[(527, "each of the two is asked by itself, so one that nobody saw strike is not held"), (563, "found food that would rot stays its owner’s; this stands")],
         ..NONE
     },
     Decision {
@@ -763,7 +764,7 @@ pub const ALL: &[Decision] = &[
         says: "Found food may be eaten if it surely would be gone before its owner could have it (#359 changed what the test of #346 counts, and not this)",
         rival: "it is left to rot (#195, #113)",
         tells: "an owner that would rather have it rot, and whose word then counts",
-        since: &[(527, "each of the two is asked by itself, so one that nobody saw strike is not held")],
+        since: &[(527, "each of the two is asked by itself, so one that nobody saw strike is not held"), (563, "its owner may let it rot; that it would is no leave")],
         ..NONE
     },
     Decision {
@@ -817,7 +818,7 @@ pub const ALL: &[Decision] = &[
         says: "A debtor's gift that somebody lives in, or speaks with, isn't taken from it so that it dies or is silenced; the claim stands and waits. The debtor owes for the wait first (#360); a creditor also reaches what its debtor could have back (#371); and some older questions come before this table (#373) *Amended by #409: also of a home that somebody got in good faith and gave up its own for*",
         rival: "the claim is collected at once (#129)",
         tells: "that debtors come to house the homeless so as to escape their creditors",
-        since: &[(436, "what may be wanted again is open only to one that can give it back"), (455, "also a voice"), (456, "a home answers as a loaf does, towards one in want by that wrong"), (524, "nor while the debtor itself can still pay"), (533, "whatever keeps somebody alive while it does nothing is told as a place is")],
+        since: &[(436, "what may be wanted again is open only to one that can give it back"), (455, "also a voice"), (456, "a home answers as a loaf does, towards one in want by that wrong"), (524, "nor while the debtor itself can still pay"), (533, "whatever keeps somebody alive while it does nothing is told as a place is"), (563, "the table says now that what isn’t in use is its owner’s too; this stands")],
         ..NONE
     },
     Decision {
@@ -1088,6 +1089,7 @@ pub const ALL: &[Decision] = &[
         says: "A change to another's thing is idle if uses of that kind were seen to go on across it, unless the owner let it be seen that its own needs more",
         rival: "only what this very thing was seen to bear; or the owner's word",
         tells: "a delicate use that looks like any other, begun a moment ago, with no time to put up a notice",
+        since: &[(563, "what has an owner is changed by its leave, whatever uses of the kind bear")],
         ..NONE
     },
     Decision {
@@ -1481,7 +1483,7 @@ pub const ALL: &[Decision] = &[
         says: "What stands idle and may be wanted again is open only to one that can give it back",
         rival: "wherever nobody is using it (#352 as worded)",
         tells: "it gave up its own long before it found the house *(answered since: #442, #469)*",
-        since: &[(442, "given up earlier counts the same, if it could tell what would be left to it"), (453, "asked of need itself as well"), (458, "also if it let its own fall down, and saw it"), (469, "also one that never had another home")],
+        since: &[(442, "given up earlier counts the same, if it could tell what would be left to it"), (453, "asked of need itself as well"), (458, "also if it let its own fall down, and saw it"), (469, "also one that never had another home"), (563, "an idle thing isn’t open at all but by its owner’s leave")],
         ..NONE
     },
     Decision {
@@ -1502,7 +1504,7 @@ pub const ALL: &[Decision] = &[
         says: "What its owner surely will make no use of is open, to whoever comes; to keep it from others is no use",
         rival: "title to the letter; or open to whoever is in want, if it surely isn't needed (#395)",
         tells: "one that says each year that it may sell it, and never does *(answered since: #438 (3), #475)*",
-        since: &[(476, "some uses can’t count and others not but by who would be in want, which is need itself")],
+        since: &[(476, "some uses can’t count and others not but by who would be in want, which is need itself"), (563, "nobody can tell that of an owner that is there to begin one")],
         ..NONE
     },
     Decision {
@@ -1546,7 +1548,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever gave up its home, and could tell that only others' would be left to it, is kept out as if it had done so for this house",
         rival: "only if it gave it up for this very house (#436 as worded); or whoever stands there may come in",
         tells: "it could tell, and was a day short of paying for another *(answered since: #469)*",
-        since: &[(458, "also if it saw its home fall down and could have stopped it; and careless isn’t enough to keep it out"), (469, "at the door of an idle room it isn’t asked any more how the home was lost")],
+        since: &[(458, "also if it saw its home fall down and could have stopped it; and careless isn’t enough to keep it out"), (469, "at the door of an idle room it isn’t asked any more how the home was lost"), (563, "an idle room isn’t open to the other either")],
         ..NONE
     },
     Decision {
@@ -1803,7 +1805,7 @@ pub const ALL: &[Decision] = &[
         says: "An owner may keep somebody out of a room only if its use would surely be stopped or something spoiled, whatever it says and however much the other wants it. Read off the table on conduct",
         rival: "its word is enough (title to the letter)",
         tells: "how small a thing that is spoiled may be and still count *(answered since: #470)*",
-        since: &[(469, "that one couldn’t go again counts as a loss, where the owner may need the room"), (470, "how small a thing may be and still count has no answer of its own: any loss counts")],
+        since: &[(469, "that one couldn’t go again counts as a loss, where the owner may need the room"), (470, "how small a thing may be and still count has no answer of its own: any loss counts"), (563, "an owner’s no needs no reason")],
         ..NONE
     },
     Decision {
@@ -1834,7 +1836,7 @@ pub const ALL: &[Decision] = &[
         says: "One that couldn't go again, since it would die outside, may not come into an idle room whose owner may need it, though it had no part in its want. Inside it isn't put out to die, and owes from the first day. **Reverses #342 (3)**",
         rival: "it may come in unless it gave up its own home (#342, #436); or it may come in, and be put out to die (#246, before #341)",
         tells: "a ship that is likely to come, and not surely *(answered since: #475)*",
-        since: &[(471, "one that a wave threw in, or that is owed a place, does no wrong by being there"), (472, "also if somebody has promised it a seat, one for each that is inside"), (475, "“surely” is told by days: it has to be gone by the first on which the owner may come")],
+        since: &[(471, "one that a wave threw in, or that is owed a place, does no wrong by being there"), (472, "also if somebody has promised it a seat, one for each that is inside"), (475, "“surely” is told by days: it has to be gone by the first on which the owner may come"), (563, "nor may one that could go again")],
         ..NONE
     },
     Decision {
@@ -1866,7 +1868,7 @@ pub const ALL: &[Decision] = &[
         says: "Somebody's promise of a seat makes one adrift able to go again, so it may use an idle room; one seat for each, and the promise holds while somebody is inside on it",
         rival: "one that would die outside is kept out whatever others promise; or one seat is enough for all",
         tells: "a promise by somebody that may die or fail before the owner comes *(answered since: #474)*",
-        since: &[(474, "a word isn’t enough, the seat has to be given now")],
+        since: &[(474, "a word isn’t enough, the seat has to be given now"), (563, "no seat opens an idle room any more; what a seat is stays so")],
         ..NONE
     },
     Decision {
@@ -1888,6 +1890,7 @@ pub const ALL: &[Decision] = &[
         says: "Only a seat that was given now opens an idle room to one adrift, and not a promise; that it may burn doesn't count",
         rival: "a promise is enough (#472 as worded); or nothing is, as everything may burn",
         tells: "a promise with a pledge laid down for it",
+        since: &[(563, "nor does a seat that was given open it")],
         ..NONE
     },
     Decision {
@@ -2377,6 +2380,7 @@ pub const ALL: &[Decision] = &[
         says: "That a thing is its user's only while it speaks for it is told as costing what refusing criticism 3's step costs, and not as a rival of its own",
         rival: "it stands beside criticism 3 as a second gap",
         tells: "a thing that wears a little each time it is lent",
+        since: &[(563, "asked of the table as it was; what it says stands")],
         ..NONE
     },
     Decision {
@@ -2696,6 +2700,16 @@ pub const ALL: &[Decision] = &[
         says: "That no more force is used than is enough (R28) is no premise any more. It follows, but for which of two lasting losses is the graver (#167). *Decided by the author, 1 January 2027, if no result needed more; none did*",
         rival: "to keep it, and be told by it what the others say already",
         tells: "two ways to stop somebody that take different things for good, and no answer in #167 to which is the less",
+        ..NONE
+    },
+    Decision {
+        of: "563",
+        weight: Shapes,
+        serves: &[Own, Told],
+        short: "What has an owner others use by its leave, and its no needs no reason; there is no third kind beside what is owned and what nobody has",
+        says: "*Decided by the author, 1 January 2027.* What has an owner, one or several, others use only by leave, whether or not it is in use. Its \"no\" needs no reason. To call a thing public gives nobody title",
+        rival: "what isn't in use is open to whoever spoils nothing and gives way, unless a sign names a need (#113, #387)",
+        tells: "an act that no use of anything could mind",
         ..NONE
     },
 ];

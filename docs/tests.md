@@ -60,7 +60,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | neglect | `neglect_answered` | #361 |
 | who pays | `has_to_pay` | #370 |
 
-*Not tables of their own:* `fits`, `one_place_left`, `one_rule_with_step` and `one_rule_told_all` (#523, #525: the table on conduct, told besides who chose the last step, and whether an act helps by itself), `thing_fits` (which cases there are), `one_answer_on_things` (the table of things, asked in another way), `against_rival_since` (that on two at once, as mended in #416), `first_answers` (whoever had the source of a harm before, #430, beside the tables on harms and on who pays).
+*Not tables of their own:* `fits`, `one_place_left`, `one_rule_with_step` and `one_rule_told_all` (#523, #525: the table on conduct, told besides who chose the last step, and whether an act helps by itself), `thing_fits` (which cases there are), `one_answer_on_things` (the table of things, asked in another way), `against_rival_since` and `against_rival_now` (that on two at once, as mended in #416 and #563), `one_rule_until_563` and `may_have_until_563` (the tables as they stood until #563), `first_answers` (whoever had the source of a harm before, #430, beside the tables on harms and on who pays).
 
 *Compared:* one check asks both. *Through:* both were compared with a third, and agree with it where they meet. *Apart:* no case in common, for the reason given. That is said by hand, so **doubt it first**. *Open:* not done yet.
 
@@ -69,7 +69,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 | conduct | two at once | compared | `several_at_once` (#249) |
 | conduct | guardians | compared | `wards_and_rooms` (#411) |
 | conduct | rooms | compared | `wards_and_rooms` (#411) |
-| conduct | things | compared | `one_act_two_tables` (#409), `burnt_boats` (#436) |
+| conduct | things | compared | `its_owners_to_say` (#563); and as they were before it, `one_act_two_tables` (#409), `burnt_boats` (#436) |
 | conduct | deals | apart | a deal moves a title, and no force is asked about |
 | conduct | harms | compared | `where_harm_comes_from` (#289) |
 | conduct | neglect | compared | `neglect_and_conduct` (#378) |

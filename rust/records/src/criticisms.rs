@@ -28,7 +28,7 @@ pub const HOLD: &[Criticism] = &[
         n: 2,
         says: "Whoever holds nothing has nowhere to argue",
         threatens: "universality, or lasting title to all the room",
-        stands: "answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use a room that nobody will need, and one whose owner may come back only if it could go again, say as somebody has given it a seat (#469, #472, #474); once inside it isn't put out to die unless somebody else would be lost (#341); and it has no place that is its own. It may die beside open land that it can't get to (#338). The owners together have no more part in that than each alone, and may not fence out whoever has gone about there (#426). That title doesn't bind it, read plainly, comes to idle rooms that are shut, or whose owner may come back (#465, #469)",
+        stands: "answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use an empty room only by its owner's leave (#469, #563); once inside it isn't put out to die unless somebody else would be lost (#341); and it has no place that is its own. It may die beside open land that it can't get to (#338). The owners together have no more part in that than each alone, and may not fence out whoever has gone about there (#426). That title doesn't bind it, read plainly, comes to every room that has an owner (#465, #469, #563)",
     },
     Criticism {
         n: 3,

@@ -192,7 +192,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#499 (3)" Goes "It sold the only home it has. Does it go?" [let_go grave o_grave] |w| w.let_go && (!w.grave || w.o_grave); "a deal is a deal" w.let_go; "never, where it would die" w.let_go && !w.grave),
         // docs/decisions.md
         d!("#346 (3)" Force "May a helper hold one of two that fight, when it can't tell who began?" [did shown] |w| w.did && !w.shown; "it stands by" false),
-        d!("#346 (6)" Goes "May its food be eaten that it surely can't have any more?" [sure o_wants] |w| w.sure; "it is left to rot" false; "whoever is in want" w.o_wants),
+        d!("#346 (6)" Goes "May its food be eaten that it surely can't have any more?" [sure o_wants let_go] |w| w.let_go; "if it surely can't" w.let_go || w.sure; "whoever is in want" w.let_go || w.o_wants),
         d!("#348" Goes "Does a claim follow what a debtor gave away?" [spare third can_pay o_grave] |w| !w.can_pay && (w.spare || (w.o_grave && w.third)); "whether or not the debtor can pay" w.spare || (w.o_grave && w.third); "it follows any gift" true; "none" false),
         d!("#349" Goes "May what keeps it alive be stopped?" [keeps] |w| !w.keeps; "not by hand nor by machine" false; "all may be taken" true),
         d!("#351" Say "Does its no give way to whoever has the drone in hand?" [undo o_part] |w| w.undo && !w.o_part; "whoever has it decides all" true; "nobody decides" false),
@@ -220,7 +220,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#381" Goes "Is its thing the buyer's, while a thief has it?" [o_paid keeps] |w| w.o_paid; "not till it is handed over" w.o_paid && !w.keeps),
         d!("#382" Goes "Does an older claim wait for one in danger?" [o_grave spare] |w| w.o_grave && w.spare; "never" false; "always" w.o_grave),
         d!("#383" Goes "Does it lose what a later buyer paid for?" [showed o_paid] |w| w.showed && w.o_paid; "never" false; "whoever paid keeps it" w.o_paid),
-        d!("#387" Goes "Must it bear a change to its thing?" [shown showed says_no] |w| w.shown && !w.showed; "its word is enough" w.shown && !w.says_no; "never" false),
+        d!("#387" Goes "Must it bear a change to its thing?" [shown showed agreed] |w| w.agreed; "if uses of the kind went on across it, unless it told others so" w.agreed || (w.shown && !w.showed)),
         d!("#392" Goes "Does being put out end its use?" [let_go third] |w| w.let_go; "whoever is out has no use there" w.let_go || w.third),
         d!("#399" Owes "Does a killer owe the care of its victim?" [did sure] |w| w.did && !w.sure; "nothing, as nobody is left" false),
         d!("#402" Goes "Must it provide a way to be heard?" [did o_grave] |w| w.did && w.o_grave; "whoever can" w.o_grave),
@@ -254,13 +254,13 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#433" Goes "Did its thing pass, when that is unclear?" [showed meant says_no] |w| w.showed; "what it meant decides" w.meant; "unless it made clear that it didn't" !w.says_no),
         d!("#434" Owes "Does a robbed guardian owe a word?" [avert] |w| w.avert; "until somebody has the drone rightly" true; "nothing more" false),
         d!("#435" Say "Does one that looks like nobody before count as a thing?" [sure shown] |w| w.sure; "unless its like has argued" !w.shown),
-        d!("#436" Goes "Is its idle house open to one without a home?" [idle o_back] |w| w.idle && w.o_back; "to whoever comes" w.idle; "to nobody" false),
+        d!("#436" Goes "Is its idle house open to one without a home?" [idle o_back agreed] |w| w.agreed; "to one that can give it back" w.agreed || (w.idle && w.o_back); "to whoever comes" w.agreed || w.idle),
         d!("#437" Say "Is a guardian overruled in the table on conduct?" [sure undo] |w| w.sure; "on a doubt, for all that lasts" w.sure || !w.undo),
-        d!("#438" Goes "Is open what it surely won't use?" [sure idle o_wants] |w| w.sure && w.idle; "title to the letter" false; "to whoever is in want" w.sure && w.idle && w.o_wants),
+        d!("#438" Goes "Is open what it surely won't use?" [sure idle o_wants let_go] |w| w.let_go; "if it surely makes no use of it" w.let_go || (w.sure && w.idle); "to whoever is in want" w.let_go || (w.sure && w.idle && w.o_wants)),
         d!("#439" Owes "Does a thief owe what finding the thing cost?" [wrong says_no] |w| w.wrong; "only once it refused" w.wrong && w.says_no),
         d!("#440" Owes "Does whoever comes to a danger bear what it could have asked?" [could saw o_knew] |w| w.could && !w.o_knew; "only what it saw" w.saw; "whatever it could tell" w.could),
         d!("#441" Say "Is it shown that one can't argue?" [sure shown third] |w| w.sure; "if it has no feature of its own" w.sure || w.third; "unless its like has argued" !w.shown),
-        d!("#442" Goes "Is its idle house open to one that gave up its own home?" [idle o_back o_part] |w| w.idle && w.o_back; "to whoever stands there without one" w.idle; "not to one that did it for this" w.idle && !w.o_part),
+        d!("#442" Goes "Is its idle house open to one that gave up its own home?" [idle o_back o_part agreed] |w| w.agreed; "to one that can give it back" w.agreed || (w.idle && w.o_back); "not to one that did it for this" w.agreed || (w.idle && !w.o_part)),
         d!("#443" Goes "Does a guardian keep its drone that was told that it never looks?" [saw going] |w| w.saw && w.going; "if it heeds each single word" false),
         d!("#444" Say "Does a trial on another count for it?" [shown sure] |w| w.sure && !w.shown; "unless a difference was shown to matter" !w.shown),
         d!("#445" Owes "Does a keeper owe that thought they knew?" [saw o_knew meant] |w| w.saw && !w.o_knew; "only if it meant to keep it back" w.meant && !w.o_knew),
@@ -276,12 +276,12 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#462" Goes "One place is left for two that would both die. Is it the one to go?" [wrong did let_in] |w| w.wrong || w.did || !w.let_in; "leave comes first" !w.let_in),
         d!("#463" Goes "Does a buyer go that would die without what the wrongdoer sold it?" [o_grave first o_knew grave] |w| w.o_grave && !w.first && !w.o_knew; "whoever has begun stays" w.o_grave && !w.first && !w.o_knew && !w.grave),
         d!("#464" Goes "Is it asked for its last home, for what several did together?" [did meant o_part third] |w| w.did && (!w.o_part || w.meant); "only its share" w.did && !w.third; "only one that meant it" w.did && w.meant),
-        d!("#466" Goes "Must it let one into a room that it doesn't use?" [idle says_no o_wants] |w| w.idle; "its word is enough" w.idle && !w.says_no; "if the other is in want" w.idle && w.o_wants),
+        d!("#466" Goes "Must it let one into a room that it doesn't use?" [idle agreed o_wants] |w| w.agreed; "whatever it says" w.agreed || w.idle; "if the other is in want" w.agreed || (w.idle && w.o_wants)),
         d!("#467" Goes "Two victims, one home: does it go?" [keeps third] |w| !w.keeps; "whoever was favoured gives way" !w.keeps || w.third),
-        d!("#469" Goes "Must it let one in that couldn't go again, though it may need the room?" [idle sure o_back o_part] |w| w.idle && (w.sure || w.o_back); "if it had no part in its want" w.idle && (w.sure || w.o_back || !w.o_part)),
+        d!("#469" Goes "Must it let one in that couldn't go again, though it may need the room?" [idle sure o_back o_part agreed] |w| w.agreed; "if that one can go again, or it surely needs it no more" w.agreed || (w.idle && (w.sure || w.o_back)); "if it had no part in its want" w.agreed || (w.idle && (w.sure || w.o_back || !w.o_part))),
         d!("#470" Goes "Must it bear a small loss, so that another lives?" [undo o_grave let_go] |w| w.let_go; "whatever can be made good" w.let_go || (w.undo && w.o_grave); "any that is less" w.let_go || w.o_grave),
         d!("#473" Goes "It came in by a wrong, and the owner ended its own other home. Does it go?" [wrong o_part let_in] |w| !w.o_part && (w.wrong || !w.let_in); "the wrong is asked first" w.wrong || (!w.o_part && !w.let_in)),
-        d!("#474" Goes "Must it let one in that was only promised a seat?" [idle o_back third] |w| w.idle && w.o_back; "a promise is enough" w.idle && (w.o_back || w.third); "nothing is" false),
+        d!("#474" Goes "Must it let one in that was only promised a seat?" [idle o_back third agreed] |w| w.agreed; "if it was given one" w.agreed || (w.idle && w.o_back); "a promise is enough" w.agreed || (w.idle && (w.o_back || w.third))),
         d!("#475" Goes "Is its room open, since it has long been gone?" [sure over says_no] |w| w.sure; "so many years are enough" w.sure || w.over; "or its silence" w.sure || !w.says_no),
         d!("#476" Goes "Must it sell to whoever comes?" [showed o_wants] |w| w.showed; "to one in want" w.showed || w.o_wants; "never" false),
         d!("#477" Force "May it be met as a threat, that says it will pay for the next wrong?" [going showed] |w| w.going || w.showed; "only while it is at it" w.going),
@@ -304,7 +304,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534 546 549 554 558"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
@@ -563,6 +563,7 @@ pub(super) fn read() -> Result<(Vec<String>, u64), String> {
         page.push(format!("| {} | {n} | {} |", s.0, if list.is_empty() { "–".into() } else { list.join(", ") }));
     }
     page.push("== unasked".into());
+    let mut used = vec![];
     let mut noted = 0;
     // two facts that each turn several decisions of one kind, one against it and one for it, and that no decision of that kind has asked together
     for ((f, k), n) in &kinds {
@@ -572,12 +573,14 @@ pub(super) fn read() -> Result<(Vec<String>, u64), String> {
                     return Err(format!("no decision asks these two together: add a note to `UNASKED` in notes.rs on {k:?}, {f:?}, {g:?}"));
                 };
                 noted += 1;
+                used.push((*k, *f, *g));
                 page.push(format!("| {} | {} | {} | {} |", of_kind(*k), say(*f), say(*g), note.3));
             }
         }
     }
     if noted != notes::UNASKED.len() {
-        return Err("a note in `UNASKED` is about two facts that a decision asks together by now".into());
+        let out: Vec<_> = notes::UNASKED.iter().filter(|n| !used.contains(&(n.0, n.1, n.2)) && !used.contains(&(n.0, n.2, n.1))).map(|n| (n.0, n.1, n.2)).collect();
+        return Err(format!("notes in `UNASKED` on two facts that a decision asks together by now, or that turn nothing any more: {out:?}"));
     }
     page.push("== kinds".into());
     for ((f, k), n) in kinds.iter().filter(|e| e.1[0] + e.1[1] > 2) {

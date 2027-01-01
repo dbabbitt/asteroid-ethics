@@ -406,7 +406,7 @@ tool is `ae`.
 | [`drop-one.md`](drop-one.md) | what you lose with each sentence of the small model: the plainest case, what may stand in its place, and what that costs |
 | [`six.md`](six.md) | a draft of the small model from nine suppositions under those six priorities, for comparison with `docs/core.md` |
 | [`six-tried.md`](six-tried.md) | sixty cases answered by the six priorities before the program was asked, and what came out |
-| [`priorities.md`](priorities.md) | ten questions for a new case, in the order in which to ask them |
+| [`priorities.md`](priorities.md) | nine questions for a new case, in the order in which to ask them |
 | [`faculties.md`](faculties.md) | what it takes to argue, and what of it can be handed on |
 | [`decisions.md`](decisions.md) | choices made by Claude and reviewed by the author, with their rivals, and how to reverse one |
 | [`decisions-as-code.md`](decisions-as-code.md) | every decision and its rivals run on the same facts, and the patterns across them |

@@ -9,12 +9,11 @@ pub struct One {
 
 #[rustfmt::skip]
 pub const ONE: &[One] = &[
-    One { says: "What one rightly began is one's own until one lets it go, by one's own word or hand. (What one owes, or brought on, is asked elsewhere.) The others each try an exception: a use that seems over, silence, want, another place, a way that seems unused, want of one's own making, a small loss, others that need it more.", of: &["#392", "#195", "#222", "#237", "#263", "#340", "#453", "#470", "#492"] },
+    One { says: "What one rightly began is one's own until one lets it go, by one's own word or hand. (What one owes, or brought on, is asked elsewhere.) The others each try an exception: a use that seems over, silence, want, another place, a way that seems unused, want of one's own making, a small loss, others that need it more.", of: &["#392", "#195", "#222", "#237", "#263", "#340", "#453", "#470", "#492", "#438", "#346 (6)"] },
     One { says: "For another's life one gives up what is one's own if one's own act left the other without, and not otherwise: nobody has to provide.", of: &["#154", "#402", "#378", "#456"] },
     One { says: "For good a guardian loses its drone only if it saw what came of its neglect and goes on. Whoever was told that it never looks has seen it.", of: &["#432", "#443"] },
-    One { says: "What stands idle and may be wanted again is open to one that surely can give it back and go again, and to nobody else.", of: &["#436", "#442", "#474"] },
+    One { says: "What has an owner others use by its leave, and not otherwise, whether or not it is in use.", of: &["#387", "#436", "#442", "#466", "#469", "#474"] },
     One { says: "What one grows or builds on one's own gives way where it stops a use of another's that was first, unless something milder does.", of: &["#512", "#513"] },
-    One { says: "What somebody absent has stays its own, unless it surely can't have it any more.", of: &["#475", "#346 (6)"] },
     One { says: "One owes for what one's own act had a part in: all of it, once, however many had one, and nothing of what one had none in.", of: &["#447", "#514", "#414", "#422"] },
     One { says: "For what another does with it one answers if one saw it coming and helped it on.", of: &["#370 (3)", "#180", "#423"] },
     One { says: "One owes for what one's act brings that one could have told of, also if one didn't look, and also if one was robbed in between of what would have done it anyway.", of: &["#290", "#420", "#430"] },
@@ -37,7 +36,7 @@ pub const ALIKE: &[(&str, &str)] = &[
     ("#371 (3)", "it says in whose place a creditor may ask; #408 says when what was lent goes back"),
     ("#493", "of a thing it rests on having begun; of a body (#284) it follows from being heard"),
     ("#476", "what was shown there is an offer, which binds as long as it stands; in #433 it is whether a thing passed"),
-    ("#223", "what has to be sure there is whose it is; in #346 (6) and #475, whether its owner can still have it"),
+    ("#223", "what has to be sure there is whose it is; in #475, whether its owner can still have it"),
     ("#372", "it is about who has to show something; #173 is about whom one left helpless"),
     ("#133", "the loss is its own there, and so it bears what it could have averted"),
     ("#252", "it says what rivals over a norm are to be told; #217 says that one isn't bound by refusing"),

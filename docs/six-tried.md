@@ -91,7 +91,7 @@ Twelve that no result has, looked for in the ledger first. Here there is no tabl
 
 *Added after the answers were committed. Nothing above was changed.*
 
-- **Of the 48, 46 agree with the program.** Wrong are 9 and 22: a debtor's gift isn't free of the claim, though it be the last that its holder has (#345, #456). To say "no" to all would have got 31.
+- **Of the 48, 46 agreed with the program.** (*Since #563 two more don't, 13 and 24:* they let somebody use what its owner wasn't using.) Wrong are 9 and 22: a debtor's gift isn't free of the claim, though it be the last that its holder has (#345, #456). To say "no" to all would have got 31.
 - **Of the twelve,** 8 to 12 go with older results. 1, 3 and 7 are new, and nothing speaks against them. *4 and 5 are wrong:* a robot is its body (F6), so the house and the debts are those of the one whose body built and owed, and the copy starts with neither. *2 is too wide:* what was handed over for a lie comes back (#367), and for the rest a lie takes nothing of the hearer's (#50). 6 is open where neither body goes on.
 
 What follows from that is in [#518](results/301-350.md#518).

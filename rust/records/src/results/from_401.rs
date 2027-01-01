@@ -939,7 +939,7 @@ pub(super) const ROWS: &[Result] = &[
     Result {
         n: 469,
         title: "Able to go again",
-        says: "One adrift finds an idle room whose owner may come back. #342 lets it in, though since #341 nobody can put it out again if it would die outside. #113 opens an idle thing only to a use that gives way, and #436 had shut the door on just that ground to one that gave up its own home. By P2 the owner's loss is the same, however the other came to stand there. **So whoever couldn't surely go again may come into an idle room only if its owner surely won't need it.** If it comes in it isn't put out to die, and owes from the first day. *Reverses #342 (3). Adopted by Claude, reviewed December 2026.*",
+        says: "One adrift finds an idle room. #342 lets it in, though since #341 nobody can put it out again if it would die outside. #113 opens an idle thing only to a use that gives way, and #436 had shut the door on just that ground to one that gave up its own home. By P2 the owner's loss is the same, however the other came to stand there. **So whoever couldn't surely go again may come into an idle room only if its owner surely won't need it.** Inside, it isn't put out to die, and owes throughout. *Reverses #342 (3). Adopted by Claude, reviewed December 2026.*",
         rests: &[R17, R19, R31, R33],
         lean: &["may_not_enter", "past_is_silent"],
         shown: "(`AE.AbleToGo`, any robots); E `ae justify second` (the owner needs it, may, won't; the other surely, perhaps or never able to go; its home lost or given up: 18 cases, four rules)",

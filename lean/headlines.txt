@@ -864,6 +864,7 @@ theorem AE.Over.only_on_return : ∀ (back : Nat → Prop) (s t : Nat), (AE.Over
 theorem AE.Over.only_word : ∀ {H V : Type} (look : H → V) (over said : H → Prop), (∀ (h : H), ¬said h → ∃ (h' : H), look h' = look h ∧ ¬over h') → ∀ (sign : V → Prop), AE.Over.Safe look over sign → ∀ (h : H), sign (look h) → said h
 theorem AE.Over.some_cut : ∀ {H V : Type} (look : H → V) (over said : H → Prop), (∀ (h : H), ¬said h → ∃ (h' : H), look h' = look h ∧ ¬over h') → ∀ (sign : V → Prop) (h : H), sign (look h) → ¬said h → ∃ (h' : H), sign (look h') ∧ ¬over h'
 theorem AE.OwnSake.one_claim_is_enough : ∀ {R T F : Type} (holds : R → T → F → Prop) (has : R → T → Prop), (∀ (r : R) (x : T) (p : R) (y : T), (∀ (f : F), holds r x f → holds p y f) → has r x → has p y) → ∀ (body : R → T) (r : R) (x : T), has r x → ∀ (p : R), (∀ (f : F), holds r x f → holds p (body p) f) → has p (body p)
+theorem AE.OwnersSay.nothing_meanwhile : ∀ {V W : Type} (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop), AE.Gap.Safe fit possible permit → (∀ (v : V), ∃ (w : W), possible w ∧ ¬fit v w) → ∀ (v : V), ¬permit v
 theorem AE.Pain.no_ceiling : ∀ {W : Type} (worth : W → Nat) (poss : W → Prop), (∀ (n : Nat), ∃ (w : W), poss w ∧ n ≤ worth w) → ∀ (f : Nat → Nat), (∀ (w : W), poss w → worth w ≤ f (worth w)) → ∀ (n : Nat), ∃ (w : W), poss w ∧ n ≤ f (worth w)
 theorem AE.Pain.word_bounded : ∀ (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat), AE.Pain.rounds hurts cost t ≤ AE.Pain.rounds (fun (x : Nat) => true) cost t
 theorem AE.PapersWording.no_gain_is_enough : ∀ {R E : Type} (L : List E → R → Prop) (use : R → E), (∀ (h : List E) (x : R), ¬L h x → ∀ (y : R), y ≠ x → (L (use x :: h) y ↔ L h y)) → (∀ (h : List E) (x : R), ¬L h x → L (use x :: h) x → L h x) → ∀ (h : List E) (x : R), ¬L h x → ∀ (y : R), L (use x :: h) y ↔ L h y
@@ -958,7 +959,6 @@ theorem AE.SomeDay.before_use : ∀ (lost used : Nat → Prop), (∀ (t : Nat), 
 theorem AE.SomeDay.same_either_way : ∀ (s e h t : Nat), t < h → ∀ (good : Prop), AE.SomeDay.Goes s e h good t ↔ s ≤ t ∧ t < e
 theorem AE.Sources.known_iff : ∀ {I P : Type} (ws : List I) (rests : I → P → Prop) (k : Nat), AE.Sources.Known ws rests k ↔ ∀ (bad : List P), bad.length ≤ k → ∃ (i : I), i ∈ ws ∧ ∀ (p : P), p ∈ bad → ¬rests i p
 theorem AE.Spare.drained : ∀ (n s : Nat), 1 ≤ s → AE.Spare.after n s = max 1 (s - n)
-theorem AE.Spare.surely_unused_is_open : ∀ {W : Type} (barred : Prop) (owner_uses : W → Prop), (barred → ∃ (w : W), owner_uses w) → (∀ (w : W), ¬owner_uses w) → ¬barred
 theorem AE.Spill.lasting_spills : ¬AE.Spill.Clean AE.Force.estoppel
 theorem AE.Spill.restraint_spills : ∃ (l : List (Nat × Bool)), AE.Spill.spill (AE.Force.nowS l) (AE.Force.incap l) ≠ 0
 theorem AE.Stakes.lethal_ceiling : ∀ {A : Type} (may ends less kill : A → Prop), (∀ (a : A), may a → ¬kill a) → (∀ (a : A), less a → ¬kill a) → (∀ (a : A), ¬may a → ends a → ¬less a → kill a) → (∀ (a : A), kill a → ¬AE.Stakes.Faulted (AE.Stakes.lost True (ends a)) true) → ∀ (a : A), kill a ↔ ¬may a ∧ ends a ∧ ¬less a
@@ -978,11 +978,9 @@ theorem AE.StolenOrDestroyed.no_shelter : ∀ {W S : Type} (state : W → S) (do
 theorem AE.StolenOrDestroyed.reaches_iff : ∀ {G : Type} (reaches body spare : G → Prop) (lost_by_it : Prop), (∀ (g : G), body g → ¬reaches g) → (∀ (g : G), ¬body g → spare g → reaches g) → (lost_by_it → ∀ (g : G), ¬body g → reaches g) → (¬lost_by_it → ∀ (g : G), ¬spare g → ¬reaches g) → ∀ (g : G), reaches g ↔ ¬body g ∧ (spare g ∨ lost_by_it)
 theorem AE.Summary.needed : ∀ {A Q : Type} (passes : Q → A → Prop) (q : Q) (a : A), ¬passes q a → (∀ (p : Q), p ≠ q → passes p a) → (∀ (p : Q), p ≠ q → passes p a) ∧ ¬∀ (p : Q), passes p a
 theorem AE.Superseded.as_a_stranger : ∀ {C : Type} (may : Bool → C → Prop), (∀ (w : Bool) (c : C), may w c ↔ may false c) → ∀ (c : C), may true c ↔ may false c
-theorem AE.SureSeat.word_is_no_seat : ∀ {E : Type} {ends of_giver : E → Prop} {sure : Prop}, (sure ↔ ∀ (e : E), of_giver e → ¬ends e) → ((∃ (e : E), of_giver e ∧ ends e) → ¬sure) ∧ ((∀ (e : E), ends e → ¬of_giver e) → sure)
 theorem AE.Surplus.binds_all : ∀ {R : Type} (spare bound : R → Prop), (∀ (x y : R), spare x → spare y → (bound x ↔ bound y)) → ∀ (x : R), spare x → bound x → ∀ (y : R), spare y → bound y
 theorem AE.Table.goods_alone : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat), (∀ (w : W), possible w → saves w = 0) → (AE.Table.However possible takes saves ↔ ∀ (w : W), possible w → takes w = 0)
 theorem AE.Table.may_bars : ∀ {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W), possible w → saves w < takes w → ¬AE.Table.However possible takes saves
-theorem AE.TakenIn.seat_for_each : ∀ (inside seats : Nat), (∀ (back : Nat), back ≤ inside → back ≤ seats) ↔ inside ≤ seats
 theorem AE.ThirdRobot.exactly_every_word : ∀ {R : Type} (has may : R → Prop) (word : R → R → Prop), (∀ (p : R), has p → ∀ (q : R), q ≠ p → may q → has q ∨ word p q) → (∀ (q : R), ¬has q → (∀ (p : R), has p → word p q) → may q) → ∀ (q : R), ¬has q → (may q ↔ ∀ (p : R), has p → word p q)
 theorem AE.ThreatenedInto.then_the_hand : ∀ (loss author hand : Nat), min loss author + min (loss - min loss author) hand = min loss (author + hand) ∧ (loss ≤ author → min (loss - min loss author) hand = 0)
 theorem AE.Threats.held_while_open : ∀ {W S : Type} (seen : W → S) (does : W → Prop) (said less hold : S → Prop), AE.Holding.Fair seen does said less hold → ∀ (s : S), hold s ↔ said s ∧ AE.Seized.Open seen does s ∧ ¬less s

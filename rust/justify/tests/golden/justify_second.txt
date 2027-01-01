@@ -219,7 +219,7 @@ results proved in Lean, written a second time and tested over small cases
   whose ward                                       #351        holds in all 72 cases
   things in one table                              #352        holds in all 542 cases
   the layers in pairs                              #353        holds in all 123446 cases
-  rivals switched on                               #354        holds in all 104688 cases
+  rivals switched on                               #354        holds in all 119566 cases
   half done                                        #355        holds in all 96 cases
   deals in one table                               #356        holds in all 384 cases
   chains of deals                                  #357        holds in all 96 cases
@@ -364,12 +364,12 @@ results proved in Lean, written a second time and tested over small cases
   when an act has begun                            #496        holds in all 4096 cases
   from may to must keep off                        #497        holds in all 512 cases
   the last that could have kept both               #498        holds in all 910 cases
-  the decisions as code                            #499        holds in all 2634 cases
+  the decisions as code                            #499        holds in all 2738 cases
   one after the other                              #500        holds in all 570 cases
   what can be handed on                            #501        holds in all 81152 cases
   whoever answers has nothing to give              #502        holds in all 20 cases
   sold, and wanted back                            #503        holds in all 27648 cases
-  questions for a new case, in order               #504        holds in all 1466 cases
+  questions for a new case, in order               #504        holds in all 1514 cases
   where each premise is in the code                #505        holds in all 54 cases
   P5 asked of the table of things                  #506        holds in all 16 cases
   what only it can stop                            #507        holds in all 32 cases
@@ -380,7 +380,7 @@ results proved in Lean, written a second time and tested over small cases
   over the fence                                   #512        holds in all 12 cases
   light from the side                              #513        holds in all 18 cases
   one lock against several                         #514        holds in all 250 cases
-  the decisions in one register                    #515        holds in all 4100 cases
+  the decisions in one register                    #515        holds in all 4252 cases
   the premises under six priorities                #516        holds in all 9982 cases
   the small model from nine suppositions           #517        holds in all 7326 cases
   the six priorities, tried blind                  #518        holds in all 156 cases
@@ -426,6 +426,7 @@ results proved in Lean, written a second time and tested over small cases
   nobody asked                                     #560        holds in all 72 cases
   who made you                                     #561        holds in all 12 cases
   what hangs on a word                             #562        holds in all 18 cases
+  its owner's to say                               #563        holds in all 15418 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

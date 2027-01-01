@@ -7,13 +7,13 @@ The small model stands on eleven sentences ([core.md](core.md)). *Refuse one, an
 | | things: open | things: otherwise | force: open | force: otherwise | The plainest case that is lost |
 |---|---|---|---|---|---|
 | 1 | 0 | 46 | 239 | 0 | A debtor's own last loaf is taken for its debt: now that is permitted. And nothing says any more that a machine that is about to kill may be stopped. |
-| 2 | 50 | 0 | 25 | 0 | You walk through a place of mine that I'm not using, and hinder nobody. May you? |
-| 3 | 214 | 0 | 192 | 0 | Somebody takes my loaf. May it? |
+| 2 | 8 | 0 | 23 | 0 | Nobody has this stone. May I take it? |
+| 3 | 256 | 0 | 194 | 0 | Somebody takes my loaf. May it? |
 | 4 | 0 | 0 | 0 | 0 | No single case. It speaks of a whole rule. |
 | 5 | 72 | 0 | 81 | 0 | Somebody attacks a life. May it be held? And may I take from a thief what it owes me? |
 | 6 | 64 | 0 | 0 | 0 | One that owes me gives its loaf to a friend. Has my claim gone? |
 | 7 | 32 | 0 | 86 | 0 | Somebody may be a danger, and may as well not be. May it be held? |
-| 8 | 0 | 0 | 209 | 0 | To hold an attacker leaves a bystander worse off. May I? |
+| 8 | 0 | 0 | 207 | 0 | To hold an attacker leaves a bystander worse off. May I? |
 | 9 | 0 | 0 | 0 | 0 | No single case. It says when a rule is at fault. |
 | 10 | 0 | 0 | 477 | 0 | The attack is over. May the attacker still be held? |
 | 11 | 0 | 0 | 8 | 0 | It struck, and may have stopped or not. May it be held till that is clear? |

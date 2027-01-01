@@ -36,8 +36,6 @@ infixr:60 " ?? " => orElse
 
 /-! ## Of things -/
 
-/-- It surely would be gone before its owner could have it. -/
-def Thing.gone (t : Thing) : Bool := t.how = .notInHand ∧ t.sort = .loaf ∧ t.spoils
 /-- The asker comes to have it, or keeps it from its holder for the owner: a use without spoiling it and giving way isn't that. -/
 def Thing.takes (t : Thing) : Bool := t.act ≠ .use
 /-- Its holder would be put out of its last place, for one that isn't without a place by its wrong. -/
@@ -54,19 +52,17 @@ def heard (t : Thing) : Says :=
   let letIn : Bool := t.how = .leaveOver
   no (t.takes && speaksBy && (itsOwnVoice || letIn || !(claim && t.want)))
 
-/-- 2. Nothing tells against taking what is nobody's, using what lies idle, or eating found food that nobody else would have. -/
+/-- 2. Nothing tells against taking what is nobody's. That an owner makes no use of its thing now isn't among that: it may begin one whenever it likes (#563). -/
 def nothingAgainst (t : Thing) : Says := match t.whose with
   | .nobodys => yes (t.act ≠ .keep)
-  | .holders => yes (t.act = .use ∧ !t.busy)
-  | .askers => none
-  | .thirds | .untold => yes ((t.act = .use ∧ !t.busy) ∨ (t.act = .have_ ∧ t.gone))
+  | _ => none
 
 /-- 3. Whoever has title may finish, and nobody may stop another's use, but where it is owed. -/
 def finish (t : Thing) : Says := match t.whose, t.act with
   | .askers, _ => some true
   | .nobodys, _ | _, .keep => none
-  | _, .use => no t.busy
-  | _, .have_ => no (t.debt = .nothing ∧ !t.gone)
+  | _, .use => some false
+  | _, .have_ => no (t.debt = .nothing)
 
 /-- 5. What was taken is kept for its owner, and what one owes for a wrong is had from what is its own, as long as it isn't put out for that. -/
 def noRight (t : Thing) : Says := match t.whose with
@@ -95,22 +91,22 @@ def goingOn (t : Thing) : Says := match t.whose, t.act with
 def oneAnswer (t : Thing) : Says := match t.whose, t.act with
   | .nobodys, _ | .askers, _ => some true
   | .holders, .have_ => no (t.debt = .nothing)
-  | _, .have_ => some t.gone
+  | _, .have_ => some false
   | .thirds, .keep => some (t.how = .byWrong ∨ t.how = .goodFaith)
   | _, .keep => some false
-  | _, .use => some (!t.busy)
+  | _, .use => some false
 
 /-- R38. No norm that binds one may be taken to let its own voice be taken. -/
 def findable (t : Thing) : Says := no (t.sort = .part ∧ t.whose = .holders ∧ t.takes)
 
 /-- R27. Whoever could use a thing may, unless that stops a use that somebody has in it. -/
 def yieldsOnly (t : Thing) : Says := match t.act with
-  | .use => yes (!t.busy || t.whose = .askers)
+  | .use => yes (t.whose = .nobodys || t.whose = .askers)
   | .have_ => yes (t.whose = .nobodys)
   | .keep => none
 
 /-- R30. What nobody loses anything by isn't forbidden. -/
-def idleThing (t : Thing) : Says := yes ((t.whose = .nobodys ∧ t.act ≠ .keep) ∨ (t.gone ∧ t.act = .have_))
+def idleThing (t : Thing) : Says := yes (t.whose = .nobodys ∧ t.act ≠ .keep)
 
 /-! ## Of conduct -/
 
@@ -152,13 +148,13 @@ def heardC (f : Facts) : Says := match f.on, f.why with
 
 def nothingAgainstC (f : Facts) : Says := match f.on, f.why with
   | .robot, .itsSake => yes (f.helps && f.enough)
-  | .thing, .atOnes => yes (f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !f.dies)))
+  | .thing, .atOnes => yes (f.clear ∧ f.is = .surelyNot)
   | _, _ => none
 
 def finishC (f : Facts) : Says := match f.on, f.why with
   | .robot, .atOnes => yes ((f.is = .surely ∨ f.is = .byWrong) ∧ f.enough ∧ (f.own ∨ f.force = .hold) ∧ !f.excess ∧ !f.silenced)
   | .thing, .danger => no !f.stoppable
-  | .thing, .atOnes => no (f.is = .surely ∨ (f.is = .doubt ∧ (f.force = .forGood ∨ f.dies)))
+  | .thing, .atOnes => no (f.is ≠ .surelyNot)
   | _, _ => none
 
 def noRightC (f : Facts) : Says := match f.on, f.why with
@@ -197,9 +193,9 @@ def oneAnswerC (f : Facts) : Says := no (f.on = .thing ∧ f.why = .atOnes ∧ f
 def findableC (f : Facts) : Says :=
   no (f.on = .robot ∧ !f.own ∧ f.stake < 3 ∧ (f.force = .kill ∨ f.force = .forGood ∨ (f.why = .atOnes ∧ f.dies ∧ f.told)))
 
-/-- R27. Its owner surely won't need the thing, or may, and it isn't used up and surely can be given back (#469). -/
+/-- R27. Its owner surely won't use the thing again. -/
 def yieldsOnlyC (f : Facts) : Says :=
-  yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ (f.is = .surelyNot ∨ (f.is = .doubt ∧ f.force = .hold ∧ !f.dies)))
+  yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ f.is = .surelyNot)
 
 /-- R30. What its owner surely won't use again is open to be used, and used up. -/
 def idleC (f : Facts) : Says := yes (f.on = .thing ∧ f.why = .atOnes ∧ f.clear ∧ f.is = .surelyNot)

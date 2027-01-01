@@ -72,8 +72,6 @@ const OTHER_WAY: &[(&str, F, &str)] = &[
     ("#348", F::third, "the somebody else is the debtor, and the thing came from it"),
     ("#349", F::keeps, "in hand is what it was given already, which is its own"),
     ("#352 (1)", F::third, "as in #348"),
-    ("#387", F::shown, "what others can tell there is that the change does no harm, which tells for the other"),
-    ("#387", F::showed, "what it let others see there is that its own use needs more, which is a word of its own"),
     ("#399", F::sure, "what is sure there is that the use would have ended anyway"),
     ("#405 (2)", F::sure, "the same"),
     ("#460", F::keeps, "to have the drone in hand is to have begun, and no wrong"),
@@ -309,7 +307,7 @@ pub(super) fn under_priorities() -> Check {
             excess[2] += u32::from(by_order.contains(&a));
         }
     }
-    counts(format!("{alone:?}; {kinds} {same} {more}; {excess:?}"), "{Heard: [110, 239], Own: [278, 192], Acts: [72, 359], Told: [32, 86], Least: [0, 477], Same: [50, 25]}; 166 94 72; [875, 0, 0]")?;
+    counts(format!("{alone:?}; {kinds} {same} {more}; {excess:?}"), "{Heard: [110, 239], Own: [320, 194], Acts: [72, 357], Told: [32, 86], Least: [0, 477], Same: [8, 23]}; 166 94 72; [875, 0, 0]")?;
     Ok(cases)
 }
 
