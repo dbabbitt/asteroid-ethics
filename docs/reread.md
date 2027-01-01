@@ -2,7 +2,7 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, seven with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #455, #456). `ae records reread` says how much is left.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, ten with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #455, #456, #469, #484, #522). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
@@ -15,13 +15,19 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
 | #280 | #552 | (4), to lie to the neighbour that asks uses none of its means: but if it takes no water because of that, whoever lied owes it the loss |
 | #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
+| #291 | #522 | (4), whoever would have been told had it asked owes: only if it was shown that there was something to ask |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
+| #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
+| #344 | #522 | whoever would have been told had it asked answers for what it did by way of others or of nature: only if it was shown that there was something to ask |
 | #345 | #550 | a borrower keeps the voice that was lent to it though its owner is silent: only till its time is up, unless its lender brought it to this |
+| #352 | #484 | (2), the creditor has the house once the friend can live elsewhere: its use until the debt is made up, if it is worth more than the debt |
 | #352 | #550 | (4), a guest whose leave is over isn't put out even for its host's life: it is, unless its host brought it to this |
 | #354 | #550 | a guest isn't put out though a life be lost by it: while its leave runs |
+| #357 | #522 | what the owner of the other machine could have told by asking counts: only if it was shown that there was something to ask |
 | #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
 | #367 | #550 | the hand waits where the holder lives in the thing or speaks by it: no longer, if the seller would be lost otherwise |
+| #370 | #522 | (4), "told" takes in whoever would have been told had it asked: only if it was shown that there was something to ask |
 | #396 | #455 | (3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
 | #400 | #550 | no guest is put out to die: while its leave runs, so the buyer that can't pay gives the home back if its seller would die otherwise |
@@ -29,9 +35,16 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #402 | #550 | whoever was let in isn't put out, not even for its host's life: while its leave runs |
 | #404 | #456 | (6), a debtor's last goes to a victim in want by its wrong, but not the place it lives in: that too, if the victim has none by that wrong and would be lost |
 | #409 | #550 | a loan that is over, of a home: here one whose owner had a part in it. Otherwise it goes as if it had come in good faith |
+| #411 | #522 | the careless are those that would have been told had they asked: only if it was shown that there was something to ask. The others couldn't tell |
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
 | #413 | #550 | a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that |
+| #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
+| #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |
 | #423 | #456 | nobody is put out to die for a debt: but for the one whose wrong made the other's want, and whoever was given the home after that wrong |
+| #423 | #484 | the creditor may have the house: its use until the debt is made up, if it is worth more than the debt |
+| #429 | #522 | "could tell" takes in what one would have been told had one asked: only if it was shown that there was something to ask |
+| #440 | #522 | a keeper answers for what it would have been told of had it asked, and so does whoever comes: only if it was shown that there was something to ask |
+| #442 | #522 | "could tell" takes in what one would have been told had one asked: only if it was shown that there was something to ask |
 | #455 | #550 | a guest stays, as its host let it in: while its leave runs |
 | #456 | #550 | a buyer that can't pay keeps the home since its seller let it in: no longer, if its seller would die otherwise |
 | #461 | #550 | let in or lent to: with a leave that still runs |

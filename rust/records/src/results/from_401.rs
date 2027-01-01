@@ -941,6 +941,10 @@ pub(super) const ROWS: &[Result] = &[
         also: "criticisms 2, 7",
         amends: &[246, 342, 436, 442, 458, 465, 466],
         full: "301-350",
+        stand: &[113, 157, 237, 243, 247, 248, 249, 257, 263, 264, 267, 268, 282, 286, 288, 298, 301, 305, 326, 339, 343, 344, 345, 349, 350, 352, 360, 387, 409, 411, 413, 423, 437, 443, 452, 453, 454, 455, 461, 462, 468],
+        gloss: &[
+            (341, "(6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again"),
+        ],
         ..NONE
     },
     Result {
@@ -1142,6 +1146,12 @@ pub(super) const ROWS: &[Result] = &[
         also: "question 022",
         amends: &[129],
         full: "301-350",
+        stand: &[122, 132, 136, 167, 223, 234, 292, 337, 339, 343, 345, 348, 353, 360, 362, 367, 368, 371, 375, 379, 383, 384, 386, 393, 401, 456, 459],
+        gloss: &[
+            (352, "(2), the creditor has the house once the friend can live elsewhere: its use until the debt is made up, if it is worth more than the debt"),
+            (417, "2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt"),
+            (423, "the creditor may have the house: its use until the debt is made up, if it is worth more than the debt"),
+        ],
         ..NONE
     },
     Result {

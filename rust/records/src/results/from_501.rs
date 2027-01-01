@@ -267,6 +267,18 @@ pub(super) const ROWS: &[Result] = &[
         also: "negligence",
         amends: &[290, 379],
         full: "301-350",
+        stand: &[155, 292, 297, 300, 346, 351, 355, 358, 361, 364, 366, 372, 378, 382, 383, 387, 400, 412, 413, 415, 419, 421, 423, 424, 430, 439, 445, 449, 458, 459, 512],
+        gloss: &[
+            (291, "(4), whoever would have been told had it asked owes: only if it was shown that there was something to ask"),
+            (344, "whoever would have been told had it asked answers for what it did by way of others or of nature: only if it was shown that there was something to ask"),
+            (357, "what the owner of the other machine could have told by asking counts: only if it was shown that there was something to ask"),
+            (370, "(4), \"told\" takes in whoever would have been told had it asked: only if it was shown that there was something to ask"),
+            (411, "the careless are those that would have been told had they asked: only if it was shown that there was something to ask. The others couldn't tell"),
+            (420, "the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask"),
+            (429, "\"could tell\" takes in what one would have been told had one asked: only if it was shown that there was something to ask"),
+            (440, "a keeper answers for what it would have been told of had it asked, and so does whoever comes: only if it was shown that there was something to ask"),
+            (442, "\"could tell\" takes in what one would have been told had one asked: only if it was shown that there was something to ask"),
+        ],
         ..NONE
     },
     Result {
