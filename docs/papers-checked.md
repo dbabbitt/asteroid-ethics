@@ -305,3 +305,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #522 | #555 | the short paper says who is careless, and nothing of what is said |
 | #552 | #555 | not named there |
 | #553 | #556 | *corrected:* the paper now names making and earning, and what one has eaten |
+| #550 | #559 | not named there |

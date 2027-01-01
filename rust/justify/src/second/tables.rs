@@ -13832,6 +13832,49 @@ pub(super) fn two_ways_apart() -> Check {
     Ok(15 + 63)
 }
 
+/// When it couldn't go (#559). (1) A guest's leave is over, it stays, and its host dies of that. It could never go, or a ship came later, or it could have gone at once; it was told that its leave is over, or would have been had it asked, or nothing told it; its host died before or after the later ship; and it had hidden that it would be stuck, or not.
+/// Counted for each rule: it owes for the death though it could do nothing about it; it owes though nothing told it; and it goes free though it knew and could have gone, or had hidden it.
+/// (2) Who goes, where the guest's own act, its host's, or both brought it to this? Counted: one goes though its host took the last step; one stays though it took that itself; and what both did in one step decides between them.
+pub(super) fn when_it_couldnt_go() -> Check {
+    let mut owes = [[0u32; 3]; 4];
+    for code in 0..36u32 {
+        let (could, told, late, hid) = (code % 3, code / 3 % 3, code / 9 % 2 == 1, code / 18 == 1);
+        let in_time = could == 2 || could == 1 && late;
+        for (rule, f) in owes.iter_mut().enumerate() {
+            let says = match rule {
+                0 => told == 0,                       // from when it is told its staying is its own act (#550 (7) by its letter)
+                1 => in_time,                         // whoever could have gone
+                2 => hid,                             // only whoever hid it
+                _ => hid || in_time && told < 2,
+            };
+            f[0] += u32::from(says && !in_time && !hid);
+            f[1] += u32::from(says && told == 2 && !hid);
+            f[2] += u32::from(!says && (hid || in_time && told < 2));
+        }
+    }
+    let mut goes = [[0u32; 3]; 3];
+    let mut cases = 36;
+    for (guest, host, last) in [(false, false, 2), (true, false, 0), (false, true, 1), (true, true, 0), (true, true, 1), (true, true, 2)] {
+        for leave in [true, false] {
+            cases += 1;
+            // 0: the guest took the last step; 1: its host did; 2: both in one, or nobody
+            let as_neither = !leave;
+            for (rule, f) in goes.iter_mut().enumerate() {
+                let says = match rule {
+                    0 => guest,                           // the four questions in the order of #550 (1)
+                    1 => !host,                           // its host's act is asked first
+                    _ => last == 0 || last == 2 && as_neither,
+                };
+                f[0] += u32::from(says && last == 1);
+                f[1] += u32::from(!says && last == 0);
+                f[2] += u32::from(last == 2 && guest && says != as_neither);
+            }
+        }
+    }
+    counts(format!("{owes:?} {goes:?}"), "[[3, 0, 15], [0, 3, 9], [0, 0, 6], [0, 0, 0]] [[2, 0, 1], [0, 2, 1], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
 /// Without R28 (#558). The results that rested on it, by what they took from it: that less goes before more, which is R17 with R19 (#516, #557); besides that, that what leaves a voice goes before what ends it, which is R33; or the sentence itself, how it is read, and what was withdrawn. They have to rest on that now, and nothing may rest on R28 again.
 pub(super) fn without_r28() -> Check {
     const LESS: [u32; 21] = [119, 122, 128, 131, 160, 169, 171, 173, 174, 176, 181, 186, 203, 257, 259, 281, 336, 378, 401, 494, 512];

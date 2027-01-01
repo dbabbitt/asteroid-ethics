@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-465 results have a theorem, 484 have a count over cases, and 394 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+465 results have a theorem, 485 have a count over cases, and 394 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -101,6 +101,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | of 16383 sets of fourteen grounds for somebody's loaf only those give no body that name what she made or earned, a list, or that it is no body; and whoever has what it makes has made its body from the third meal on (#556) | – | `ae justify second`: 16383 sets, 120 menus | the fourteen facts, and that a meal takes the place of a piece of the body, are put in by hand | R5, R21, R37, #553 |
 | of 15 pairs of ways to stop an attacker eleven are told by other premises than one of their own, one is alike, and three turn on which losses count (#557) | – | `ae justify second`: 15 pairs, 63 sets | what each way takes is put in by hand; each way surely works | R17, R19, R21, R33, #167, #516 |
 | no result rests on R28: 21 that named it rest on R17 and R19, 45 on R33 besides, and 12 are about the sentence itself or withdrawn (#558) | – | `ae justify second`: 78 results | what each took from it was read, and not proved; which of two lasting losses is graver is #167's | R17, R19, R21, R33, #167, #516, #557 |
+| a guest whose leave is over owes for its host's death if it knew and could have gone, or had hidden that it couldn't, and not for having been told; where both had a hand in it, the last step decides (#559) | – | `ae justify second`: 36 and 12 cases | whether it could have gone, and who took the last step, are put in | R20, R25, R31, R33, #413, #498, #547, #550 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

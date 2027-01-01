@@ -2677,6 +2677,7 @@ pub const ALL: &[Decision] = &[
         says: "*Confirmed by the author, 1 January 2027.* Where one of two has to go without for good, one that was let in or lent to stays while its leave runs. After that it stays only if the other's own act brought it to this. *Claude's reading, to be reviewed:* leave given without a day, to one that has nowhere else, runs until there is somewhere",
         rival: "whoever was let in stays, also when its time is up (#406 (4), until now); or it goes when its time is up, whatever comes of it",
         tells: r#"a castaway that was told "for tonight" by a host that knew that there was nowhere else"#,
+        since: &[(559, "it owes for what comes of its staying only if it could have gone; and where both had a hand in it, the last step decides")],
         ..NONE
     },
     Decision {

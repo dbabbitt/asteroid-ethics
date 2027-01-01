@@ -55,7 +55,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #411 | #522 | the careless are those that would have been told had they asked: only if it was shown that there was something to ask. The others couldn't tell |
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
 | #413 | #455 | the same question of a buyer in good faith whose owner freezes isn't asked: it is now, and the owner has its home back if neither can wait |
-| #413 | #550 | a guest that couldn't go may stay: only till its leave is over, if its host would die otherwise. What it owes stands as it is there |
+| #413 | #550 | a guest that couldn't go may stay: only till its leave is over, if its host would die otherwise. What it owes stands as it is there (#559) |
 | #415 | #440 | whoever comes to a danger that it knew bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
 | #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |
