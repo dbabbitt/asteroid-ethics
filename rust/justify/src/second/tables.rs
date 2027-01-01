@@ -13929,6 +13929,29 @@ pub(super) fn who_made_you() -> Check {
     Ok(12)
 }
 
+/// What hangs on a word (#562). One lied, or said as known what it saw it didn't know, or hid nothing. It saw that the other may lose something by going by its word, or was shown that, or nothing showed it. And that came about, or didn't.
+/// Counted: one answers for a loss that nothing had shown it; one answers that hid nothing, or for nothing; and one goes free that misled and was shown what hangs on it.
+pub(super) fn what_hangs_on_a_word() -> Check {
+    let mut faults = [[0u32; 3]; 5];
+    for code in 0..18u32 {
+        let (said, sign, lost) = (code % 3, code / 3 % 3, code / 9 == 1);
+        let rules = [
+            said == 0 && sign == 0 && lost, // whoever lied and chose the loss (#552 by its letter)
+            said < 2 && lost,               // whoever misled (#555 by its letter)
+            said < 2 && sign == 0 && lost,  // whoever misled and saw the loss coming
+            sign < 2 && lost,               // whoever was shown that something may be lost
+            said < 2 && sign < 2 && lost,
+        ];
+        for (answers, f) in rules.into_iter().zip(&mut faults) {
+            f[0] += u32::from(answers && sign == 2);
+            f[1] += u32::from(answers && (said == 2 || !lost));
+            f[2] += u32::from(!answers && said < 2 && sign < 2 && lost);
+        }
+    }
+    counts(format!("{faults:?}"), "[[0, 0, 3], [2, 0, 0], [0, 0, 2], [0, 2, 0], [0, 0, 0]]")?;
+    Ok(18)
+}
+
 /// Without R28 (#558). The results that rested on it, by what they took from it: that less goes before more, which is R17 with R19 (#516, #557); besides that, that what leaves a voice goes before what ends it, which is R33; or the sentence itself, how it is read, and what was withdrawn. They have to rest on that now, and nothing may rest on R28 again.
 pub(super) fn without_r28() -> Check {
     const LESS: [u32; 21] = [119, 122, 128, 131, 160, 169, 171, 173, 174, 176, 181, 186, 203, 257, 259, 281, 336, 378, 401, 494, 512];

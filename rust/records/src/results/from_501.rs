@@ -822,4 +822,19 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 562,
+        title: "What hangs on a word",
+        says: "By #555 whoever said as known what it didn't know answers for the loss that comes of it, *whatever that is.* You say that the shop is open till six, and aren't sure. I go there, find it shut, and freeze on the way back. Nothing had shown you that anything hangs on it. By #522 you weren't careless of that. **So two things are needed: that one misled, and that one saw, or was shown, that the other may lose something by it.** And #552 is a little too narrow: a liar needn't have chosen the loss. It is enough that it was shown it.",
+        standing: ToReview,
+        rests: &[R25, R31],
+        on: &[522, 552, 555],
+        shown: "E `ae justify second` (18 cases, five rules)",
+        see: &[290, 372],
+        also: "open question 001",
+        amends: &[552, 555],
+        stand: &[553],
+        full: "301-350",
+        ..NONE
+    },
 ];
