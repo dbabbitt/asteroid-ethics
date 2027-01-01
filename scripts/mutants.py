@@ -23,6 +23,7 @@ name = "ae-justify"
 version = "0.1.0"
 edition = "2021"
 [dependencies]
+ae-records = { path = "RECORDS" }
 rayon = "1"
 rustc-hash = "2"
 [profile.release]
@@ -30,7 +31,7 @@ opt-level = 2
 debug = false
 codegen-units = 16
 overflow-checks = false
-''')
+'''.replace('RECORDS', ROOT + '/rust/records'))
 
 # 1. the copy, with every break switchable
 base='src/second/'
