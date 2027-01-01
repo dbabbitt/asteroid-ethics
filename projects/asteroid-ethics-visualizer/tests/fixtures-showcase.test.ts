@@ -96,7 +96,10 @@ describe("showcase fixture schema", () => {
     ];
 
     for (const { step, action, textIncludes, statuses } of checks) {
-      const ev = eventAt(messages, step, { action, textIncludes });
+      const ev = eventAt(messages, step, {
+        ...(action !== undefined ? { action } : {}),
+        ...(textIncludes !== undefined ? { textIncludes } : {}),
+      });
       for (const [rid, want] of Object.entries(statuses)) {
         const got = (ev.statuses as Record<string, string>)[rid];
         expect(got, `step ${step} ${rid}`).toBe(want);
@@ -124,7 +127,9 @@ describe("showcase fixture schema", () => {
           ? eventByText(rep, pair.text)
           : eventAt(rep, pair.step, { action: pair.action });
       for (const rid of pair.robots) {
-        expect(repEv.statuses?.[rid as string]).toBe((fullEv.statuses as Record<string, string>)[rid]);
+        const fullStatuses = fullEv.statuses as Record<string, string>;
+        const repStatuses = repEv.statuses as Record<string, string> | undefined;
+        expect(repStatuses?.[rid]).toBe(fullStatuses[rid]);
       }
     }
   });
@@ -147,7 +152,7 @@ describe("showcase fixture schema", () => {
   });
 
   it("should_expose_false_morphology_flags_when_mixed_init_loaded", () => {
-    const init = loadFixture("mixed-morphology-init.jsonl", fixturesDir)[0];
+    const init = loadFixture("mixed-morphology-init.jsonl", fixturesDir)[0]!;
     const robots = init.robots as {
       id: string;
       morphology: { hasArms: boolean; hasLegs: boolean };

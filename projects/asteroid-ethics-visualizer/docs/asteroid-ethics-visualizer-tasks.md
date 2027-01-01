@@ -541,15 +541,50 @@ priority: Medium
 
 ### Data models (plan 2)
 
-- [ ] Implement ActionKind closed union
-- [ ] Implement InitMessage and EventMessage types
-- [ ] Implement RobotMorphology and ObjectUse
-- [ ] Implement RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject closed types
-- [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
+- ✅ Implement ActionKind closed union
+  - `ACTION_KINDS` and `isActionKind()` in `src/catalog.ts`, re-exported from `src/types.ts`; `tests/types.test.ts` asserts ten plan §2 action names
+- ✅ Implement InitMessage and EventMessage types
+  - Plan §2 interfaces and parsers in `src/types.ts`; types test parses mixed init and representative claim event
+- ✅ Implement RobotMorphology and ObjectUse
+  - `RobotMorphology`, `OBJECT_USE_KINDS`, `ObjectUseKind`, and `isObjectUseKind()`; morphology and wielded rejection covered in types test
+- ✅ Implement RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject closed types
+  - Closed unions in `src/catalog.ts` re-exported from `src/types.ts`; types test asserts catalog counts and guards
+- ✅ Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for data models
+  - Re-checked `src/types.ts`, `src/catalog.ts`, `tests/types.test.ts`, plan §2/§5/§7, spec 3.2 and NFR-6, and `npm test`. `ACTION_KINDS` matches the ten plan §2 names; `ROBOT_KINDS`, `AFFORDANCE_KINDS`, and `COLONY_ACTS` match plan §2; `OBJECT_USE_KINDS` is `brandished` | `used`; parsed init and claim event expose the plan §2 fields; F3 morphology is `{ hasArms: true, hasLegs: false }`; wielded object kind is rejected; catalog counts are 6/12/10/40 and 68; tests pass 72/72.
+  - Found: NFR-6 and plan §7 require compile-time closure of `ActionKind`, but the package has no `tsconfig.json`, no `typescript` dependency, and no `typecheck` or `lint` scripts. `tests/types.test.ts` never asserts `CATALOG_CATEGORIES` or `isCatalogCategory`, and no test rejects an unknown catalog category even though the parser already throws `unknown catalog category widget`.
+- ✅ Add strict tsconfig.json, typescript, and npm run typecheck matching plan §1
+  - `tsconfig.json` strict flags per plan §1; `typescript` devDependency; `npm run typecheck` passes on `src` and `tests`
+- ✅ Add eslint config and npm run lint matching plan §1
+  - `eslint.config.js` with `@typescript-eslint/no-explicit-any` and `no-unsafe-assignment` on `src`; `npm run lint` passes
+- ✅ Assert CATALOG_CATEGORIES and isCatalogCategory in the catalog closed-types test
+  - `should_define_catalog_closed_types` asserts four `CATALOG_CATEGORIES` values and `isCatalogCategory`
+- ✅ Write test_should_reject_unknown_catalog_category_when_init_invalid
+  - Rejects `widget` category via `parseInitMessage` and `StreamConsumer`
+- ✅ Align plan §6 and §7 with the data-model closed-type and category rejection tests
+  - Plan §6/§7 sketches for compile-time ActionKind, catalog categories, and category rejection
+- ✅ Review round 2: suggest corrections to prevent triggering the Cursor Bugbot
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 data-model corrections against `tsconfig.json`, `eslint.config.js`, `package.json`, `src/types.ts`, `src/catalog.ts`, `tests/types.test.ts`, plan §1/§2/§6/§7, spec 3.2 and NFR-6, `npm test`, `npm run typecheck`, and `npm run lint`. Strict compiler flags match plan §1; `@ts-expect-error` blocks `explode` on `ActionKind`; lint enforces `no-explicit-any` and `no-unsafe-assignment` on `src`; catalog closed-types test asserts `CATALOG_CATEGORIES` and `isCatalogCategory`; unknown `widget` category is rejected; tests pass 73/73; typecheck and lint pass.
+  - Found: `ACTION_REPRESENTATION` and `ACTION_REQUIRED_AFFORDANCES` are `Record<string, …>`, unlike the closed `AffordanceKind` and `ColonyAct` maps, and `FULL_CATALOG` builds action entries from a second literal list with `ACTION_REPRESENTATION[key] as CatalogRepresentation`. Plan §6 sketches compile-time `ActionKind` and unknown-category rejection, but omits the catalog closed-types including categories test that plan §7 documents.
+- ✅ Key action representation and required-affordance maps by ActionKind and remove the CatalogRepresentation assertion
+  - `ACTION_KINDS` and `ActionKind` live in `catalog.ts`; `ACTION_REPRESENTATION` and `ACTION_REQUIRED_AFFORDANCES` are `Record<ActionKind, …>`
+- ✅ Build FULL_CATALOG action-kind entries from the closed ActionKind union
+  - `FULL_CATALOG` maps `ACTION_KINDS` without a second literal list or representation cast
+- ✅ Add the catalog closed-types including categories sketch to plan §6
+  - Plan §6 adds `should define catalog closed types including categories` integration sketch
+- ✅ Review round 3: suggest corrections to prevent triggering the Cursor Bugbot
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 data-model corrections against `src/catalog.ts`, `src/types.ts`, `tests/types.test.ts`, `tsconfig.json`, `eslint.config.js`, plan §1/§2/§5/§6/§7, spec 3.2 and NFR-6, affordance research §§5 and §10, `npm test`, `npm run typecheck`, and `npm run lint`. `ACTION_KINDS` and `ActionKind` live in `catalog.ts` and are re-exported from `types.ts`; `ACTION_REPRESENTATION` and `ACTION_REQUIRED_AFFORDANCES` are `Record<ActionKind, …>`; `FULL_CATALOG` maps `ACTION_KINDS` with no second literal list or representation cast; action keys and representations match the ten research names; catalog keys stay inside the closed unions; `@ts-expect-error` still blocks `explode`; parsers still reject `widget`, `explode`, and `wielded`; plan §6 sketches catalog closed types including categories; tests pass 73/73; typecheck and lint pass.
+  - Found: no remaining data-model closed-union, typecheck, lint, plan, or test mismatches for this section. The manual-review chain for this section terminates here.
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for data models
+  - Commit `7af340d9`: `tsconfig.json`, `eslint.config.js`, `tests/types.test.ts`, `ACTION_KINDS` in `catalog.ts`, `OBJECT_USE_KINDS`, plan/tasks through data-model review round 3; Vitest 73/73; typecheck and lint pass
 
 ### StreamConsumer (plan 3)
 

@@ -144,17 +144,21 @@ describe("catalog representations", () => {
 
   it("should_reject_affordances_that_the_act_does_not_require", () => {
     const consumer = new StreamConsumer();
-    const initLine = readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[0];
+    const initLine = readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[0]!;
     const baseEvent = JSON.parse(
-      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1],
+      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!,
     ) as Record<string, unknown>;
 
-    const mineEvent = { ...baseEvent, action: "mine", affordances: ["locomotion"] };
-    mineEvent.catalogIds = [
+    const mineEvent: Record<string, unknown> = {
+      ...baseEvent,
+      action: "mine",
+      affordances: ["locomotion"],
+      catalogIds: [
       "action-mine",
       "affordance-locomotion",
-      "kind-sim-f",
-    ];
+        "kind-sim-f",
+      ],
+    };
     expect(() => consumer.loadJsonlText(`${initLine}\n${JSON.stringify(mineEvent)}\n`)).toThrow(
       /affordances do not match affordance research/,
     );
@@ -210,7 +214,7 @@ describe("catalog representations", () => {
     const consumer = new StreamConsumer();
     const initLine = readFileSync(join(fixturesDir, "catalog-highlight-event.jsonl"), "utf8").split(
       /\r?\n/,
-    )[0];
+    )[0]!;
     const base = {
       type: "event",
       step: 1,
@@ -292,8 +296,8 @@ describe("catalog representations", () => {
     const consumer = new StreamConsumer();
     const initLine = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").split(
       /\r?\n/,
-    )[0];
-    const initMissingKind = JSON.parse(initLine!) as Record<string, unknown>;
+    )[0]!;
+    const initMissingKind = JSON.parse(initLine) as Record<string, unknown>;
     const robots = initMissingKind.robots as Record<string, unknown>[];
     delete robots[0]!.kind;
     expect(() => consumer.loadJsonlText(`${JSON.stringify(initMissingKind)}\n`)).toThrow(
@@ -301,7 +305,7 @@ describe("catalog representations", () => {
     );
 
     const event = JSON.parse(
-      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1],
+      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!,
     ) as Record<string, unknown>;
     event.robotKind = "sim-d";
     expect(() => consumer.loadJsonlText(`${initLine}\n${JSON.stringify(event)}\n`)).toThrow(
@@ -320,9 +324,9 @@ describe("catalog representations", () => {
 
   it("should_reject_unknown_robot_kind_affordance_or_colony_act", () => {
     const consumer = new StreamConsumer();
-    const initLine = readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0];
+    const initLine = readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0]!;
     const event = JSON.parse(
-      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1],
+      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!,
     ) as Record<string, unknown>;
 
     event.robotKind = "alien";
@@ -346,7 +350,7 @@ describe("catalog representations", () => {
   it("should_reject_init_when_scene_objects_missing_or_short", () => {
     const consumer = new StreamConsumer();
     const init = JSON.parse(
-      readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0],
+      readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0]!,
     ) as Record<string, unknown>;
     delete init.sceneObjects;
     expect(() => consumer.loadJsonlText(`${JSON.stringify(init)}\n`)).toThrow(
@@ -380,9 +384,9 @@ describe("catalog representations", () => {
       /unknown catalog representation hologram/,
     );
 
-    const initLine = readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0];
+    const initLine = readFileSync(join(fixturesDir, "catalog-full-init.jsonl"), "utf8").split(/\r?\n/)[0]!;
     const event = JSON.parse(
-      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1],
+      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!,
     ) as Record<string, unknown>;
     event.catalogIds = ["not-a-catalog-id"];
     expect(() => consumer.loadJsonlText(`${initLine}\n${JSON.stringify(event)}\n`)).toThrow(

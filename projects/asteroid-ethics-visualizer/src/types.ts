@@ -1,4 +1,5 @@
 export {
+  ACTION_KINDS,
   AFFORDANCE_KINDS,
   CATALOG_CATEGORIES,
   CATALOG_REPRESENTATIONS,
@@ -7,6 +8,7 @@ export {
   KNOWN_CATALOG_IDS,
   ROBOT_KINDS,
   assertKnownCatalogId,
+  isActionKind,
   isAffordanceKind,
   isCatalogCategory,
   isCatalogRepresentation,
@@ -15,6 +17,7 @@ export {
 } from "./catalog.ts";
 
 export type {
+  ActionKind,
   AffordanceKind,
   CatalogCategory,
   CatalogObject,
@@ -24,6 +27,7 @@ export type {
 } from "./catalog.ts";
 
 import type {
+  ActionKind,
   AffordanceKind,
   CatalogObject,
   ColonyAct,
@@ -34,7 +38,7 @@ import {
   assertKnownCatalogId,
   expectedCatalogIds,
   affordancesSatisfyResearch,
-  requiredEventAffordances,
+  isActionKind,
   isAffordanceKind,
   isCatalogCategory,
   isCatalogRepresentation,
@@ -50,20 +54,9 @@ export {
 
 const CANONICAL_CATALOG_BY_ID = new Map(FULL_CATALOG.map((entry) => [entry.id, entry]));
 
-export const ACTION_KINDS = [
-  "mine",
-  "claim",
-  "threaten",
-  "propose",
-  "strike",
-  "settle",
-  "fault",
-  "brandish",
-  "use",
-  "move",
-] as const;
+export const OBJECT_USE_KINDS = ["brandished", "used"] as const;
 
-export type ActionKind = (typeof ACTION_KINDS)[number];
+export type ObjectUseKind = (typeof OBJECT_USE_KINDS)[number];
 
 export interface RobotMorphology {
   readonly hasArms: boolean;
@@ -72,7 +65,7 @@ export interface RobotMorphology {
 
 export interface ObjectUse {
   readonly id: string;
-  readonly kind: "brandished" | "used";
+  readonly kind: ObjectUseKind;
 }
 
 export interface Point {
@@ -157,8 +150,8 @@ export interface EventMessage {
 
 export type StreamMessage = InitMessage | EventMessage;
 
-export function isActionKind(value: string): value is ActionKind {
-  return (ACTION_KINDS as readonly string[]).includes(value);
+export function isObjectUseKind(value: string): value is ObjectUseKind {
+  return (OBJECT_USE_KINDS as readonly string[]).includes(value);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -235,7 +228,7 @@ function parseObjectUse(raw: unknown, index: number, line: number): ObjectUse {
   if (!isRecord(raw) || typeof raw.id !== "string") {
     throw new Error(`${label}: id must be a string`);
   }
-  if (raw.kind !== "brandished" && raw.kind !== "used") {
+  if (typeof raw.kind !== "string" || !isObjectUseKind(raw.kind)) {
     throw new Error(`unknown object kind: ${String(raw.kind)} at line ${line}`);
   }
   return { id: raw.id, kind: raw.kind };
@@ -481,18 +474,15 @@ function parseVerdict(raw: unknown, label: string): Verdict {
   if (typeof raw.summary !== "string" || !Array.isArray(raw.ruleNames)) {
     throw new Error(`${label}: outcome summary and ruleNames are required`);
   }
-  const verdict: Verdict = {
+  if (raw.prevailed !== undefined && typeof raw.prevailed !== "string") {
+    throw new Error(`${label}: outcome.prevailed must be a string when present`);
+  }
+  return {
     kind: raw.kind,
     summary: raw.summary,
     ruleNames: parseStringArray(raw.ruleNames, `${label}.ruleNames`),
+    ...(typeof raw.prevailed === "string" ? { prevailed: raw.prevailed } : {}),
   };
-  if (raw.prevailed !== undefined) {
-    if (typeof raw.prevailed !== "string") {
-      throw new Error(`${label}: outcome.prevailed must be a string when present`);
-    }
-    verdict.prevailed = raw.prevailed;
-  }
-  return verdict;
 }
 
 export function parseInitMessage(raw: unknown, line: number): InitMessage {

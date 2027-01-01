@@ -44,7 +44,11 @@ export function positionsChangeOnlyOnMove(messages: JsonRecord[]): void {
       const changedIds = (Object.keys(positions) as string[]).filter((rid) => {
         const a = previous![rid];
         const b = positions[rid];
-        return a.x !== b.x || a.y !== b.y;
+        return (
+          a !== undefined &&
+          b !== undefined &&
+          (a.x !== b.x || a.y !== b.y)
+        );
       });
       if (changedIds.length > 0 && msg.action !== "move") {
         throw new Error(

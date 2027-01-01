@@ -16,7 +16,8 @@ export class StreamConsumer {
     this.handlers.push(handler);
   }
 
-  async connect(_url: string): Promise<void> {
+  async connect(url: string): Promise<void> {
+    void url;
     throw new Error("WebSocket connect is not implemented yet");
   }
 
@@ -32,7 +33,7 @@ export class StreamConsumer {
 
     for (let index = 0; index < lines.length; index++) {
       const line = lines[index];
-      if (line.trim().length === 0) {
+      if (line === undefined || line.trim().length === 0) {
         continue;
       }
       const lineNumber = index + 1;

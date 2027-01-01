@@ -26,6 +26,21 @@ export const AFFORDANCE_KINDS = [
 
 export type AffordanceKind = (typeof AFFORDANCE_KINDS)[number];
 
+export const ACTION_KINDS = [
+  "mine",
+  "claim",
+  "threaten",
+  "propose",
+  "strike",
+  "settle",
+  "fault",
+  "brandish",
+  "use",
+  "move",
+] as const;
+
+export type ActionKind = (typeof ACTION_KINDS)[number];
+
 export const COLONY_ACTS = [
   "Goes",
   "Uses",
@@ -97,7 +112,7 @@ function colonyCatalogId(act: ColonyAct): string {
   return `colony-${kebab}`;
 }
 
-function actionCatalogId(action: string): string {
+function actionCatalogId(action: ActionKind): string {
   return `action-${action}`;
 }
 
@@ -124,7 +139,7 @@ const AFFORDANCE_REPRESENTATION: Record<AffordanceKind, CatalogRepresentation> =
   "operator-guardian-link": "icon",
 };
 
-const ACTION_REPRESENTATION: Record<string, CatalogRepresentation> = {
+const ACTION_REPRESENTATION: Record<ActionKind, CatalogRepresentation> = {
   mine: "movement",
   claim: "icon",
   threaten: "manipulator",
@@ -193,20 +208,7 @@ export const FULL_CATALOG: readonly CatalogObject[] = [
     key,
     representation: AFFORDANCE_REPRESENTATION[key],
   })),
-  ...(
-    [
-      "mine",
-      "claim",
-      "threaten",
-      "propose",
-      "strike",
-      "settle",
-      "fault",
-      "brandish",
-      "use",
-      "move",
-    ] as const
-  ).map((key) => ({
+  ...ACTION_KINDS.map((key) => ({
     id: actionCatalogId(key),
     category: "action-kind" as const,
     key,
@@ -224,6 +226,10 @@ export const KNOWN_CATALOG_IDS = new Set(FULL_CATALOG.map((entry) => entry.id));
 
 export function isRobotKind(value: string): value is RobotKind {
   return (ROBOT_KINDS as readonly string[]).includes(value);
+}
+
+export function isActionKind(value: string): value is ActionKind {
+  return (ACTION_KINDS as readonly string[]).includes(value);
 }
 
 export function isAffordanceKind(value: string): value is AffordanceKind {
@@ -264,7 +270,7 @@ const DEMANDS_AFFORDANCE_OPTIONS: readonly AffordanceKind[] = [
 ];
 
 /** Visualizer action kinds (affordance research §5). */
-const ACTION_REQUIRED_AFFORDANCES: Record<string, readonly AffordanceKind[]> = {
+const ACTION_REQUIRED_AFFORDANCES: Record<ActionKind, readonly AffordanceKind[]> = {
   mine: ["mining-work-tools"],
   claim: ["mining-work-tools", "speech-argument"],
   threaten: ["visible-arming"],
@@ -337,7 +343,7 @@ function faultAffordancesForText(text: string): readonly AffordanceKind[] {
   if (isBreachFaultText(text)) {
     return ["speech-argument"];
   }
-  return ACTION_REQUIRED_AFFORDANCES.fault!;
+  return ACTION_REQUIRED_AFFORDANCES.fault;
 }
 
 function sortedAffordanceKinds(kinds: readonly AffordanceKind[]): AffordanceKind[] {
@@ -374,7 +380,7 @@ function demandsAffordancesMatch(affordances: readonly AffordanceKind[]): boolea
 }
 
 export function affordancesSatisfyResearch(
-  action: string,
+  action: ActionKind,
   text: string,
   colonyAct: ColonyAct | undefined,
   affordances: readonly AffordanceKind[],
@@ -393,15 +399,14 @@ export function affordancesSatisfyResearch(
     const required = sortedAffordanceKinds(faultAffordancesForText(text));
     return affordanceListsEqual(sortedAffordanceKinds(affordances), required);
   }
-  const required = ACTION_REQUIRED_AFFORDANCES[action];
-  if (required === undefined) {
-    return false;
-  }
-  return affordanceListsEqual(sortedAffordanceKinds(affordances), sortedAffordanceKinds(required));
+  return affordanceListsEqual(
+    sortedAffordanceKinds(affordances),
+    sortedAffordanceKinds(ACTION_REQUIRED_AFFORDANCES[action]),
+  );
 }
 
 export function requiredEventAffordances(
-  action: string,
+  action: ActionKind,
   text: string,
   colonyAct?: ColonyAct,
 ): readonly AffordanceKind[] {
@@ -417,16 +422,12 @@ export function requiredEventAffordances(
   if (action === "fault") {
     return sortedAffordanceKinds(faultAffordancesForText(text));
   }
-  const required = ACTION_REQUIRED_AFFORDANCES[action];
-  if (required === undefined) {
-    throw new Error(`missing action affordance mapping for ${action}`);
-  }
-  return sortedAffordanceKinds(required);
+  return sortedAffordanceKinds(ACTION_REQUIRED_AFFORDANCES[action]);
 }
 
 export function expectedCatalogIds(
   robotKind: RobotKind,
-  action: string,
+  action: ActionKind,
   affordances: readonly AffordanceKind[],
   colonyAct?: ColonyAct,
 ): readonly string[] {

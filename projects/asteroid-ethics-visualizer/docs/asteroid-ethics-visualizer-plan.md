@@ -401,6 +401,21 @@ test("should highlight colony act when event names colonyAct", async () => {
   // Assert: highlighted ids equal kind-sim-f, action-settle, Collects affordances, and colony-collects
 });
 
+test("should define closed action kind union at compile time and runtime", async () => {
+  // Assert: ACTION_KINDS length 10; @ts-expect-error blocks explode; isActionKind guards
+});
+
+test("should reject unknown catalog category when init invalid", async () => {
+  // Arrange: init with widget category on a sceneObject
+  // Act: StreamConsumer.loadJsonlText
+  // Assert: rejects unknown catalog category
+});
+
+test("should define catalog closed types including categories", async () => {
+  // Act: types.test data models suite
+  // Assert: CATALOG_CATEGORIES, isCatalogCategory, and FULL_CATALOG counts 6/12/10/40
+});
+
 test("should highlight manipulation when showcase fault is mistaken take", async () => {
   // Arrange: full showcase mistaken-take fault
   // Act: stop on fault event
@@ -452,7 +467,17 @@ test("should reject init when scene objects missing or short", async () => {
 
 ```typescript
 test("should reject unknown action kind at compile time", () => {
-  // Type-level: ActionKind is closed; assigning "invalid" fails tsc
+  // Type-level: ActionKind is closed; assigning explode fails tsc via @ts-expect-error in types test
+});
+
+test("should reject unknown catalog category when init invalid", () => {
+  // Arrange: init sceneObjects entry with category widget
+  // Act: parse through StreamConsumer or parseInitMessage
+  // Assert: rejects unknown catalog category
+});
+
+test("should define catalog closed types including categories", () => {
+  // Assert: CATALOG_CATEGORIES, isCatalogCategory, and FULL_CATALOG category counts
 });
 
 test("should parse init message and expose morphology flags", () => {

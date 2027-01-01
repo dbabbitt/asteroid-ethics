@@ -148,7 +148,7 @@ describe("StreamConsumer", () => {
       dispatchCount += 1;
     });
     const text = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8");
-    const lineCount = text.split(/\r?\n/).filter((line) => line.trim().length > 0).length;
+    const lineCount = text.split(/\r?\n/).filter((line: string) => line.trim().length > 0).length;
     await consumer.loadJsonl(fixtureFile("showcase-representative.jsonl"));
     expect(dispatchCount).toBe(lineCount);
     expect(dispatchCount).toBeGreaterThan(1);
@@ -177,8 +177,8 @@ describe("StreamConsumer", () => {
 
   it("should_reject_nan_holdings_when_event_parsed", () => {
     const consumer = new StreamConsumer();
-    const initLine = readFileSync(join(fixturesDir, "invalid-action.jsonl"), "utf8").split(/\r?\n/)[0];
-    const event = JSON.parse(readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]);
+    const initLine = readFileSync(join(fixturesDir, "invalid-action.jsonl"), "utf8").split(/\r?\n/)[0]!;
+    const event = JSON.parse(readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!);
     event.holdings.F1.ore = Number.NaN;
     expect(() => consumer.loadJsonlText(`${initLine}\n${JSON.stringify(event)}\n`)).toThrow(
       /event at line 2: holdings\.F1\.ore must be a finite number/,
@@ -192,7 +192,7 @@ describe("StreamConsumer", () => {
     ) as Record<string, unknown>;
     const initLine = JSON.stringify(baseInit);
     const baseEvent = JSON.parse(
-      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1],
+      readFileSync(join(fixturesDir, "malformed.jsonl"), "utf8").split(/\r?\n/)[1]!,
     ) as Record<string, unknown>;
 
     const badSeed = { ...baseInit, seed: Number.NaN };

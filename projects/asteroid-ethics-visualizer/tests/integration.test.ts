@@ -278,7 +278,7 @@ describe("integration", () => {
         message.type === "event" &&
         message.step === 4 &&
         message.action === "brandish" &&
-        message.argument?.proposal.includes("charge its drill again"),
+        (message.argument?.proposal.includes("charge its drill again") ?? false),
     );
 
     const overlay = state.overlayRenderer.getArgumentOverlay();

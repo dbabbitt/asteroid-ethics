@@ -134,7 +134,7 @@ function toVerdictOverlay(outcome: Verdict): RenderedVerdictOverlay {
     kind: outcome.kind,
     summary: outcome.summary,
     ruleNames: outcome.ruleNames,
-    prevailed: outcome.prevailed,
+    ...(outcome.prevailed !== undefined ? { prevailed: outcome.prevailed } : {}),
   };
 }
 
@@ -171,7 +171,7 @@ export class OverlayRenderer {
     }
     return {
       ...this.argument,
-      outcome: this.verdict,
+      ...(this.verdict !== undefined ? { outcome: this.verdict } : {}),
     };
   }
 
