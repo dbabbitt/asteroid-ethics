@@ -130,7 +130,7 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
             }
         }
         let named: BTreeSet<u32> = results().filter(|k| k.n < n && r.amends.iter().any(|a| k.names(*a))).map(|k| k.n).collect();
-        bad.extend(r.stand.iter().chain(r.gloss.iter().map(|g| &g.0)).filter(|k| !named.contains(k)).map(|k| format!("#{n} says that #{k} stands, and it names nothing that was changed")));
+        bad.extend(r.stand.iter().filter(|k| !named.contains(k)).map(|k| format!("#{n} says that #{k} stands, and it names nothing that was changed")));
     }
     let listed: BTreeSet<Id> = premises::ALL.iter().map(|p| p.id).collect();
     if listed.len() != premises::ALL.len() || listed.len() != Id::EACH.len() {

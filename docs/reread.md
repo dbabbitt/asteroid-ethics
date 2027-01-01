@@ -2,25 +2,33 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, the four changes with the most behind them have been gone through as well (#370, #372, #418, #422). `ae records reread` says how much is left.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, seven with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #455, #456). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
 | Result | Since | How to read it |
 |---|---|---|
+| #156 | #405 | how much is owed stays at the certain loss: of what others would have chosen. Whether something that happened would have ended the use is the wrongdoer's doubt |
+| #178 | #405 | as far as it is certain that the victim would have lived: until it would surely be gone |
+| #218 | #405 | for the death itself nothing is owed: since #399 the care is owed that would have stood in for what the blow took |
 | #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
 | #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
+| #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
 | #345 | #550 | a borrower keeps the voice that was lent to it though its owner is silent: only till its time is up, unless its lender brought it to this |
 | #352 | #550 | (4), a guest whose leave is over isn't put out even for its host's life: it is, unless its host brought it to this |
 | #354 | #550 | a guest isn't put out though a life be lost by it: while its leave runs |
 | #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
+| #396 | #455 | (3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
 | #400 | #550 | no guest is put out to die: while its leave runs, so the buyer that can't pay gives the home back if its seller would die otherwise |
+| #402 | #455 | whoever has a voice in good faith keeps it: unless its owner would fall silent for good |
 | #402 | #550 | whoever was let in isn't put out, not even for its host's life: while its leave runs |
+| #404 | #456 | (6), a debtor's last goes to a victim in want by its wrong, but not the place it lives in: that too, if the victim has none by that wrong and would be lost |
 | #409 | #550 | a loan that is over, of a home: here one whose owner had a part in it. Otherwise it goes as if it had come in good faith |
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
 | #413 | #550 | a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that |
+| #423 | #456 | nobody is put out to die for a debt: but for the one whose wrong made the other's want, and whoever was given the home after that wrong |
 | #455 | #550 | a guest stays, as its host let it in: while its leave runs |
 | #456 | #550 | a buyer that can't pay keeps the home since its seller let it in: no longer, if its seller would die otherwise |
 | #461 | #550 | let in or lent to: with a leave that still runs |
