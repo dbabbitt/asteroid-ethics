@@ -242,6 +242,8 @@ interface StreamConsumer {
   connect(url: string): Promise<void>;
   loadJsonl(file: File): Promise<void>;
   onEvent(handler: (msg: InitMessage | EventMessage) => void): void;
+  onStreamError(handler: (error: Error) => void): void;
+  getIngestError(): Error | undefined;
 }
 
 interface SceneRenderer {
@@ -287,7 +289,7 @@ flowchart TD
 <!-- Lists what each module exposes for import by other components -->
 
 - `src/types.ts` exports `ActionKind`, `RobotKind`, `AffordanceKind`, `ColonyAct`, `CatalogRepresentation`, `CatalogObject`, `InitMessage`, `EventMessage`, `Robot`, `ObjectUse`
-- `src/stream.ts` exports `StreamConsumer`
+- `src/stream.ts` exports `StreamConsumer` and `decodeWebSocketPayload`
 - `src/renderer.ts` exports `SceneRenderer`, `OverlayRenderer`
 - `src/playback.ts` exports `PlaybackController`
 - `src/exporter.ts` exports `Exporter`
@@ -327,6 +329,12 @@ test("should fail gracefully when malformed JSONL", async () => {
   // Arrange: malformed.jsonl (valid init and event, bad third line)
   // Act: StreamConsumer.loadJsonl into VisualizerState
   // Assert: throws at line 3; init scene still rendered
+});
+
+test("should match recorded representative JSONL when live WebSocket replays the same lines", async () => {
+  // Arrange: showcase-representative.jsonl parsed via loadJsonlText
+  // Act: same non-empty lines over WebSocket one frame per line with onEvent
+  // Assert: live message sequence equals recorded parse (live vs recorded acceptance)
 });
 
 test("should show final verdict when outcome has no argument", async () => {
@@ -509,6 +517,57 @@ test("should accept research or affordances for claim Demands and breach fault",
   // Act: parse through StreamConsumer
   // Assert: accepts each kit; rejects breach fault with visible-arming
 });
+
+test("should dispatch init and event when WebSocket or SSE sends JSON lines", async () => {
+  // Arrange: local WebSocket server or SSE endpoint with mixed init plus representative event
+  // Act: StreamConsumer.connect
+  // Assert: onEvent receives init then event
+});
+
+test("should reject connect when stream URL invalid or endpoint unreachable", async () => {
+  // Act: connect with invalid URL, unsupported protocol, or refused WebSocket/SSE port
+  // Assert: connect promise rejects with invalid URL, protocol, or connection failure
+});
+
+test("should surface ingest errors on WebSocket and SSE instead of throwing from listeners", async () => {
+  // Arrange: event-before-init, malformed JSON after init, explode action, or second init over live transport
+  // Act: connect with onStreamError registered
+  // Assert: same error messages as loadJsonlText; no uncaught listener exceptions
+});
+
+test("should decode WebSocket Blob payloads as UTF-8 JSON text", async () => {
+  // Act: decodeWebSocketPayload on Blob holding JSON text
+  // Assert: text equals UTF-8 JSON string
+});
+
+test("should_match_recorded_representative_jsonl_when_same_messages_arrive_live", async () => {
+  // Arrange: showcase-representative.jsonl via loadJsonlText
+  // Act: replay non-empty lines over WebSocket
+  // Assert: onEvent sequence deep-equals recorded messages
+});
+
+test("should surface live ingest error via getIngestError when onStreamError omitted", async () => {
+  // Act: connect and ingest invalid live payload without onStreamError
+  // Assert: getIngestError returns the same error as loadJsonlText would throw
+});
+
+test("should dispatch init then event when WebSocket sends blob init and text event", async () => {
+  // Arrange: binary init frame then text event frame on one WebSocket
+  // Act: StreamConsumer.connect with ordered ingest queue
+  // Assert: onEvent receives init then event (mixed-frame ordering)
+});
+
+test("should dispatch init and event when WebSocket sends blob payloads", async () => {
+  // Arrange: both frames binary UTF-8 on WebSocket with binaryType blob
+  // Act: connect
+  // Assert: onEvent receives init then event
+});
+
+test("should ignore later WebSocket frames after ingest error or disconnect", async () => {
+  // Arrange: init then malformed JSON then a valid event on one socket
+  // Act: connect with onStreamError
+  // Assert: one ingest error; only init dispatched
+});
 ```
 
 ---
@@ -525,4 +584,6 @@ test("should accept research or affordances for claim Demands and breach fault",
 | Exported clip reproducible from seed | Exporter integration + JSONL round-trip |
 | All representable elements shown (land, morphology, objects) | SceneRenderer integration + type invariants |
 | Each robot kind, affordance type, action kind, and colony unit act has its own manipulator, icon, or movement representation | Catalog fixture + SceneRenderer integration + closed-union types |
-| Identical sequences live vs recorded | StreamConsumer unit + integration |
+| Identical sequences live vs recorded | `tests/stream-consumer.test.ts` `should_match_recorded_representative_jsonl_when_same_messages_arrive_live` plus integration WebSocket replay sketch in §6 |
+| Live WebSocket/SSE connect and parse errors | `tests/stream-consumer.test.ts` live transport suite (`connect` dispatch, `onStreamError` for event-first/malformed/explode/second-init, `getIngestError` when no handler, invalid URL and refused WebSocket/SSE ports) |
+| Ordered WebSocket ingest (mixed blob/text frames) | `should_dispatch_init_then_event_when_websocket_sends_blob_init_and_text_event`, `should_dispatch_init_and_event_when_websocket_sends_blob_payloads`, `should_ignore_later_websocket_frames_after_ingest_error` |

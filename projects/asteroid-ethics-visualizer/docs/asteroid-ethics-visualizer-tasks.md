@@ -584,19 +584,72 @@ priority: Medium
   - Re-checked round-2 data-model corrections against `src/catalog.ts`, `src/types.ts`, `tests/types.test.ts`, `tsconfig.json`, `eslint.config.js`, plan §1/§2/§5/§6/§7, spec 3.2 and NFR-6, affordance research §§5 and §10, `npm test`, `npm run typecheck`, and `npm run lint`. `ACTION_KINDS` and `ActionKind` live in `catalog.ts` and are re-exported from `types.ts`; `ACTION_REPRESENTATION` and `ACTION_REQUIRED_AFFORDANCES` are `Record<ActionKind, …>`; `FULL_CATALOG` maps `ACTION_KINDS` with no second literal list or representation cast; action keys and representations match the ten research names; catalog keys stay inside the closed unions; `@ts-expect-error` still blocks `explode`; parsers still reject `widget`, `explode`, and `wielded`; plan §6 sketches catalog closed types including categories; tests pass 73/73; typecheck and lint pass.
   - Found: no remaining data-model closed-union, typecheck, lint, plan, or test mismatches for this section. The manual-review chain for this section terminates here.
 - ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for data models
-  - Commit `7af340d9`: `tsconfig.json`, `eslint.config.js`, `tests/types.test.ts`, `ACTION_KINDS` in `catalog.ts`, `OBJECT_USE_KINDS`, plan/tasks through data-model review round 3; Vitest 73/73; typecheck and lint pass
+  - Commit `9805c14d`: `tsconfig.json`, `eslint.config.js`, `tests/types.test.ts`, `ACTION_KINDS` in `catalog.ts`, `OBJECT_USE_KINDS`, plan/tasks through data-model review round 3; Vitest 73/73; typecheck and lint pass
 
 ### StreamConsumer (plan 3)
 
-- [ ] Implement WebSocket connect and event dispatch
-- [ ] Implement SSE fallback
-- [ ] Implement JSONL file load
-- [ ] Run unit tests: relevant StreamConsumer test files
-- [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
+- ✅ Implement WebSocket connect and event dispatch
+  - `StreamConsumer.connect` opens `ws:` / `wss:` URLs via `WebSocket`, routes each message through shared `ingestLine` dispatch and `onEvent` handlers; `disconnect` closes the transport
+- ✅ Implement SSE fallback
+  - `http:` / `https:` URLs use `EventSource`; each `data` payload is one JSONL message with sequential line numbers for errors
+- ✅ Implement JSONL file load
+  - `loadJsonl` / `loadJsonlText` unchanged in behavior; disconnect any live transport before batch load
+- ✅ Run unit tests: relevant StreamConsumer test files
+  - `npm test` passes 76/76 including WebSocket, SSE, and protocol-rejection tests in `tests/stream-consumer.test.ts` (19 tests); typecheck and lint pass
+- ✅ Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for StreamConsumer
+  - Re-checked StreamConsumer implementation against `src/stream.ts`, `tests/stream-consumer.test.ts`, plan §3/§6/§7/§8, spec FR-8/FR-9 and acceptance live-vs-recorded, `npm test`, `npm run typecheck`, and `npm run lint`. `connect` opens `ws:`/`wss:` with `WebSocket` and `http:`/`https:` with `EventSource`; JSONL load still parses showcase as 54 messages ending at F1 18.5, F2 17, F3 15, F4 20, D 9; live WebSocket and SSE dispatch init then event; `ftp:` is rejected; invalid URL and refused endpoints reject `connect`; `loadJsonlText` disconnects a live socket before batch load; representative JSONL sent as one WebSocket frame per line matches the 14 recorded messages; tests pass 76/76; typecheck and lint pass.
+  - Found: WebSocket and SSE ingest failures throw from transport event listeners, so event-first, malformed JSON, `explode`, and second-init payloads become uncaught exceptions instead of caller-visible errors. Binary WebSocket frames are not decoded as UTF-8 JSON (`Blob` falls through to `String(data)`), and a binary init dispatches nothing. Current tests cover happy-path live dispatch and `ftp:` rejection, but not live protocol rejection, connect failure, or live-vs-recorded identity. Plan §6/§7 omit the WebSocket and SSE tests, and plan §8 maps identical live vs recorded sequences to StreamConsumer unit plus integration.
+- ✅ Surface WebSocket and SSE ingest errors to the caller instead of throwing from transport event listeners
+  - `StreamConsumer.onStreamError` receives parse/validation failures from WebSocket and SSE listeners; transport closes on error
+- ✅ Decode WebSocket Blob payloads as UTF-8 JSON text
+  - Exported `decodeWebSocketPayload` awaits `Blob.text()`, plus string and `ArrayBuffer` paths
+- ✅ Write test_should_reject_event_first_malformed_explode_and_second_init_on_websocket_and_sse
+  - `should_reject_event_first_malformed_explode_and_second_init_on_websocket_and_sse` asserts event-first, malformed JSON, `explode`, and second init over WebSocket and SSE via `onStreamError`
+- ✅ Write test_should_reject_connect_when_stream_url_invalid_or_endpoint_unreachable
+  - `should_reject_connect_when_stream_url_invalid_or_endpoint_unreachable` covers invalid URL and refused `ws://127.0.0.1:1` (unsupported `ftp:` already tested)
+- ✅ Write test_should_match_recorded_representative_jsonl_when_same_messages_arrive_live
+  - Replays `showcase-representative.jsonl` one WebSocket frame per line; `onEvent` sequence `toEqual` `loadJsonlText` output
+- ✅ Align plan §6, §7, and §8 with the WebSocket and SSE StreamConsumer tests
+  - Plan §3 adds `onStreamError`; §6 integration sketch for live WebSocket replay; §7 unit sketches for connect, ingest errors, Blob decode, and live-vs-recorded; §8 maps acceptance rows to `tests/stream-consumer.test.ts` live transport suite
+- ✅ Review round 2: suggest corrections to prevent triggering the Cursor Bugbot
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 StreamConsumer corrections against `src/stream.ts`, `tests/stream-consumer.test.ts`, plan §3/§5/§6/§7/§8, spec FR-8/FR-9 and acceptance live-vs-recorded, `npm test`, `npm run typecheck`, and `npm run lint`. `onStreamError` receives event-first, malformed, `explode`, and second-init failures on WebSocket and SSE with no uncaught listener exceptions; `decodeWebSocketPayload` returns UTF-8 text for string, `ArrayBuffer`, and `Blob`; live `binaryType: "blob"` frames dispatch init then event; representative WebSocket replay `toEqual`s the 14 recorded messages; invalid URL and refused `ws://127.0.0.1:1` reject `connect`; plan §3 adds `onStreamError` and §6/§7/§8 sketch the live tests; tests pass 80/80; typecheck and lint pass.
+  - Found: live ingest errors are dropped when no `onStreamError` handler is registered, unlike `loadJsonlText` which throws. Plan §7 sketches refused WebSocket and SSE ports, but the connect test only refuses `ws://127.0.0.1:1`. Blob decode is asserted on `decodeWebSocketPayload` alone, not on `StreamConsumer.connect` dispatch. Plan §5 still lists only `StreamConsumer` from `src/stream.ts` even though `decodeWebSocketPayload` is exported.
+- ✅ Surface live ingest errors when no onStreamError handler is registered
+  - `getIngestError()` stores the latest live ingest failure when no `onStreamError` handler is registered; `should_surface_live_ingest_error_when_no_on_stream_error_registered` reads that stored error
+- ✅ Cover refused SSE endpoint in the connect rejection test
+  - `should_reject_connect_when_stream_url_invalid_or_endpoint_unreachable` adds `http://127.0.0.1:1/stream` → `EventSource failed to connect`
+- ✅ Write test_should_dispatch_init_and_event_when_websocket_sends_blob_payloads
+  - `should_dispatch_init_and_event_when_websocket_sends_blob_payloads` dispatches init and event over binary WebSocket frames with `binaryType: "blob"` and asserts `decodeWebSocketPayload` on the same init `Blob`
+- ✅ List decodeWebSocketPayload in plan §5 stream.ts exports
+  - Plan §5 module exports lists `decodeWebSocketPayload` alongside `StreamConsumer`
+- ✅ Review round 3: suggest corrections to prevent triggering the Cursor Bugbot
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 StreamConsumer corrections against `src/stream.ts`, `tests/stream-consumer.test.ts`, plan §3/§5/§6/§7/§8, spec FR-8/FR-9 and acceptance live-vs-recorded, `npm test`, `npm run typecheck`, and `npm run lint`. Connect rejects refused SSE; plan §5 lists `decodeWebSocketPayload`; all-text and all-binary representative replays still match 14 recorded messages; live Blob init and event dispatch when both frames are binary; tests pass 82/82; typecheck and lint pass.
+  - Found: each WebSocket message is decoded in an independent async task, so a binary `Blob` init followed by a text event is ingested out of order. Five mixed-frame trials dispatched nothing and reported `stream must start with init at line 1` then `stream must not contain a second init at line 2`. After the first ingest error the transport disconnects, but a later in-flight frame still runs and surfaces a second error. No-handler ingest errors use `void Promise.reject(err)`, which is an unhandled rejection rather than a `StreamConsumer` API. Plan §7/§8 omit the no-handler and live Blob dispatch tests and do not require ordered mixed-frame ingest.
+- ✅ Serialize WebSocket payload decode and ingest in arrival order and ignore later frames after disconnect or ingest error
+  - `enqueueWebSocketPayload` chains async decode/ingest; `liveIngestSuspended` drops frames after disconnect or ingest error; SSE `onmessage` respects the same flag
+- ✅ Write test_should_dispatch_init_then_event_when_websocket_sends_blob_init_and_text_event
+  - `should_dispatch_init_then_event_when_websocket_sends_blob_init_and_text_event` sends binary init then text event and asserts init then event order
+- ✅ Replace void Promise.reject no-handler surfacing with a StreamConsumer-visible error path
+  - `getIngestError()` stores the latest live ingest failure; `should_surface_live_ingest_error_when_no_on_stream_error_registered` reads it instead of unhandled rejection
+- ✅ Align plan §7 and §8 with no-handler, live Blob dispatch, and ordered mixed-frame ingest tests
+  - Plan §3 adds `getIngestError`; §7 sketches no-handler, mixed blob/text, blob-only, and post-error frame ignore tests; §8 maps live errors and ordered WebSocket ingest to `tests/stream-consumer.test.ts`
+- ✅ Review round 4: suggest corrections to prevent triggering the Cursor Bugbot
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-3 StreamConsumer corrections against `src/stream.ts`, `tests/stream-consumer.test.ts`, plan §3/§5/§6/§7/§8, spec FR-8/FR-9 and acceptance live-vs-recorded, `npm test`, `npm run typecheck`, and `npm run lint`. `enqueueWebSocketPayload` serializes decode and ingest; five mixed Blob-init/text-event trials and five text-init/Blob-event trials dispatched init then event; mixed Blob init then text malformed JSON dispatched only init and reported `malformed JSONL at line 2` once; later frames after ingest error are ignored; `getIngestError()` stores WebSocket and SSE failures when no `onStreamError` handler is registered; reconnect clears the stored error and dispatches a fresh init/event pair; plan §3/§7/§8 cover `getIngestError`, mixed-frame order, and post-error ignore; tests pass 84/84; typecheck and lint pass.
+  - Found: no remaining StreamConsumer live-transport, ingest-order, error-surface, plan, or test mismatches for this section. The manual-review chain for this section terminates here.
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for StreamConsumer
+  - Commit `455b5579`: `src/stream.ts`, `tests/stream-consumer.test.ts`, `package.json`/`package-lock.json` (`ws`, `eventsource`), plan §3/§5/§6/§7/§8, tasks through StreamConsumer review round 4: WebSocket/SSE `connect`, `onStreamError`, `getIngestError`, ordered WebSocket ingest, `decodeWebSocketPayload`; Vitest 84/84; typecheck and lint pass
 
 ### SceneRenderer and OverlayRenderer (plan 3)
 

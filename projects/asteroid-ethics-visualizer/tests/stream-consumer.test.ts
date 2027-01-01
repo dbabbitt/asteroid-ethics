@@ -1,15 +1,88 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
-import { StreamConsumer } from "../src/stream.ts";
+import { EventSource as EventSourcePolyfill } from "eventsource";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { WebSocketServer } from "ws";
+import { decodeWebSocketPayload, StreamConsumer } from "../src/stream.ts";
 import type { EventMessage, InitMessage } from "../src/types.ts";
+
+if (globalThis.EventSource === undefined) {
+  globalThis.EventSource = EventSourcePolyfill as unknown as typeof globalThis.EventSource;
+}
 
 const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures");
 
 function fixtureFile(name: string): File {
   const text = readFileSync(join(fixturesDir, name), "utf8");
   return new File([text], name, { type: "application/jsonl" });
+}
+
+function nonEmptyJsonlLines(name: string): string[] {
+  const text = readFileSync(join(fixturesDir, name), "utf8");
+  return text.split(/\r?\n/).filter((line) => line.trim().length > 0);
+}
+
+async function startWebSocketSender(
+  send: (socket: import("ws").WebSocket) => void,
+): Promise<{ port: number; url: string }> {
+  const wss = new WebSocketServer({ port: 0, host: "127.0.0.1" });
+  openWebSocketServers.push(wss);
+  await new Promise<void>((resolve, reject) => {
+    wss.once("listening", () => resolve());
+    wss.once("error", reject);
+  });
+  const port = (wss.address() as AddressInfo).port;
+  wss.on("connection", (socket) => {
+    send(socket);
+  });
+  return { port, url: `ws://127.0.0.1:${port}` };
+}
+
+async function startSseSender(sendLines: string[]): Promise<{ port: number; url: string }> {
+  const server = createServer((_req, res) => {
+    res.writeHead(200, {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      Connection: "keep-alive",
+    });
+    for (const line of sendLines) {
+      res.write(`data: ${line}\n\n`);
+    }
+    res.end();
+  });
+  openServers.push(server);
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+  const port = (server.address() as AddressInfo).port;
+  return { port, url: `http://127.0.0.1:${port}/stream` };
+}
+
+async function expectLiveIngestError(
+  transport: "ws" | "sse",
+  linesToSend: string[],
+  pattern: RegExp,
+): Promise<void> {
+  const consumer = new StreamConsumer();
+  const errors: Error[] = [];
+  consumer.onStreamError((error) => errors.push(error));
+
+  if (transport === "ws") {
+    const { url } = await startWebSocketSender((socket) => {
+      for (const line of linesToSend) {
+        socket.send(line);
+      }
+    });
+    await consumer.connect(url);
+  } else {
+    const { url } = await startSseSender(linesToSend);
+    await consumer.connect(url);
+  }
+
+  await vi.waitFor(() => expect(errors.length).toBeGreaterThan(0));
+  expect(errors[0]?.message).toMatch(pattern);
+  consumer.disconnect();
 }
 
 async function loadFixtureMessages(name: string): Promise<(InitMessage | EventMessage)[]> {
@@ -19,6 +92,20 @@ async function loadFixtureMessages(name: string): Promise<(InitMessage | EventMe
   await consumer.loadJsonl(fixtureFile(name));
   return messages;
 }
+
+const openServers: ReturnType<typeof createServer>[] = [];
+const openWebSocketServers: WebSocketServer[] = [];
+
+afterEach(() => {
+  for (const server of openServers) {
+    server.close();
+  }
+  openServers.length = 0;
+  for (const wss of openWebSocketServers) {
+    wss.close();
+  }
+  openWebSocketServers.length = 0;
+});
 
 describe("StreamConsumer", () => {
   it("should_parse_init_message_when_valid_json", async () => {
@@ -225,5 +312,255 @@ describe("StreamConsumer", () => {
     expect(() => consumer.loadJsonlText(`${initLine}\n${JSON.stringify(badForce)}\n`)).toThrow(
       /event at line 2: forceLevel must be a finite number/,
     );
+  });
+
+});
+
+describe("StreamConsumer live transport", () => {
+  it("should_dispatch_messages_when_websocket_sends_json_lines", async () => {
+    const initText = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").trim();
+    const eventText = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .find((line) => line.includes('"type":"event"') || line.includes('"type": "event"'));
+    if (eventText === undefined) {
+      throw new Error("showcase-representative.jsonl must include an event line");
+    }
+
+    const wss = new WebSocketServer({ port: 0, host: "127.0.0.1" });
+    openWebSocketServers.push(wss);
+    await new Promise<void>((resolve, reject) => {
+      wss.once("listening", () => resolve());
+      wss.once("error", reject);
+    });
+    const port = (wss.address() as AddressInfo).port;
+    const delivered = new Promise<void>((resolve) => {
+      wss.on("connection", (socket) => {
+        socket.send(initText);
+        socket.send(eventText);
+        resolve();
+      });
+    });
+
+    const consumer = new StreamConsumer();
+    const messages: (InitMessage | EventMessage)[] = [];
+    consumer.onEvent((msg) => messages.push(msg));
+
+    await consumer.connect(`ws://127.0.0.1:${port}`);
+    await delivered;
+    await vi.waitFor(() => expect(messages).toHaveLength(2));
+    expect(messages[0]?.type).toBe("init");
+    expect(messages[1]?.type).toBe("event");
+    consumer.disconnect();
+  });
+
+  it("should_dispatch_messages_when_sse_sends_json_lines", async () => {
+    const initText = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").trim();
+    const eventText = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .find((line) => line.trim().length > 0 && line.includes("event"));
+    if (eventText === undefined) {
+      throw new Error("showcase-representative.jsonl must include an event line");
+    }
+
+    const server = createServer((_req, res) => {
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache",
+        Connection: "keep-alive",
+      });
+      res.write(`data: ${initText}\n\n`);
+      res.write(`data: ${eventText.trim()}\n\n`);
+      res.end();
+    });
+    openServers.push(server);
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+    const port = (server.address() as AddressInfo).port;
+
+    const consumer = new StreamConsumer();
+    const messages: (InitMessage | EventMessage)[] = [];
+    consumer.onEvent((msg) => messages.push(msg));
+
+    await consumer.connect(`http://127.0.0.1:${port}/stream`);
+    await vi.waitFor(() => expect(messages).toHaveLength(2));
+    expect(messages[0]?.type).toBe("init");
+    expect(messages[1]?.type).toBe("event");
+    consumer.disconnect();
+  });
+
+  it("should_reject_unsupported_stream_url_protocol_when_connect_called", async () => {
+    const consumer = new StreamConsumer();
+    await expect(consumer.connect("ftp://127.0.0.1/stream")).rejects.toThrow(
+      /unsupported stream URL protocol: ftp:/,
+    );
+  });
+
+  it("should_reject_connect_when_stream_url_invalid_or_endpoint_unreachable", async () => {
+    const consumer = new StreamConsumer();
+    await expect(consumer.connect("not-a-valid-stream-url")).rejects.toThrow(/invalid stream URL/);
+    await expect(consumer.connect("ws://127.0.0.1:1")).rejects.toThrow(/WebSocket failed to connect/);
+    await expect(consumer.connect("http://127.0.0.1:1/stream")).rejects.toThrow(
+      /EventSource failed to connect/,
+    );
+  });
+
+  it("should_surface_live_ingest_error_when_no_on_stream_error_registered", async () => {
+    const eventFirst = nonEmptyJsonlLines("event-before-init.jsonl")[0]!;
+    const { url } = await startWebSocketSender((socket) => {
+      socket.send(eventFirst);
+    });
+
+    const consumer = new StreamConsumer();
+    await consumer.connect(url);
+    await vi.waitFor(() =>
+      expect(consumer.getIngestError()?.message).toMatch(/stream must start with init at line 1/),
+    );
+    consumer.disconnect();
+  });
+
+  it("should_dispatch_init_then_event_when_websocket_sends_blob_init_and_text_event", async () => {
+    const initText = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").trim();
+    const eventText = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .find((line) => line.includes('"type":"event"') || line.includes('"type": "event"'));
+    if (eventText === undefined) {
+      throw new Error("showcase-representative.jsonl must include an event line");
+    }
+
+    const { url } = await startWebSocketSender((socket) => {
+      socket.send(Buffer.from(initText, "utf8"));
+      socket.send(eventText.trim());
+    });
+
+    const consumer = new StreamConsumer();
+    const messages: (InitMessage | EventMessage)[] = [];
+    consumer.onEvent((msg) => messages.push(msg));
+
+    await consumer.connect(url);
+    await vi.waitFor(() => expect(messages).toHaveLength(2));
+    expect(messages[0]?.type).toBe("init");
+    expect(messages[1]?.type).toBe("event");
+    consumer.disconnect();
+  });
+
+  it("should_ignore_later_websocket_frames_after_ingest_error", async () => {
+    const initLine = nonEmptyJsonlLines("invalid-action.jsonl")[0]!;
+    const eventText = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .find((line) => line.includes('"type":"event"') || line.includes('"type": "event"'));
+    if (eventText === undefined) {
+      throw new Error("showcase-representative.jsonl must include an event line");
+    }
+
+    const { url } = await startWebSocketSender((socket) => {
+      socket.send(initLine);
+      socket.send("{not-json");
+      socket.send(eventText.trim());
+    });
+
+    const consumer = new StreamConsumer();
+    const messages: (InitMessage | EventMessage)[] = [];
+    const errors: Error[] = [];
+    consumer.onEvent((msg) => messages.push(msg));
+    consumer.onStreamError((error) => errors.push(error));
+
+    await consumer.connect(url);
+    await vi.waitFor(() => expect(errors).toHaveLength(1));
+    expect(errors[0]?.message).toMatch(/malformed JSONL at line 2/);
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.type).toBe("init");
+    consumer.disconnect();
+  });
+
+  it("should_dispatch_init_and_event_when_websocket_sends_blob_payloads", async () => {
+    const initText = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").trim();
+    const eventText = readFileSync(join(fixturesDir, "showcase-representative.jsonl"), "utf8")
+      .split(/\r?\n/)
+      .find((line) => line.includes('"type":"event"') || line.includes('"type": "event"'));
+    if (eventText === undefined) {
+      throw new Error("showcase-representative.jsonl must include an event line");
+    }
+
+    const { url } = await startWebSocketSender((socket) => {
+      socket.send(Buffer.from(initText, "utf8"));
+      socket.send(Buffer.from(eventText.trim(), "utf8"));
+    });
+
+    const consumer = new StreamConsumer();
+    const messages: (InitMessage | EventMessage)[] = [];
+    consumer.onEvent((msg) => messages.push(msg));
+
+    await consumer.connect(url);
+    await vi.waitFor(() => expect(messages).toHaveLength(2));
+    expect(messages[0]?.type).toBe("init");
+    expect(messages[1]?.type).toBe("event");
+
+    const blobPayload = new Blob([initText], { type: "application/json" });
+    expect(await decodeWebSocketPayload(blobPayload)).toBe(initText);
+    consumer.disconnect();
+  });
+
+  it("should_reject_event_first_malformed_explode_and_second_init_on_websocket_and_sse", async () => {
+    const eventFirst = nonEmptyJsonlLines("event-before-init.jsonl")[0]!;
+    await expectLiveIngestError("ws", [eventFirst], /stream must start with init at line 1/);
+    await expectLiveIngestError("sse", [eventFirst], /stream must start with init at line 1/);
+
+    const initLine = nonEmptyJsonlLines("invalid-action.jsonl")[0]!;
+    await expectLiveIngestError("ws", [initLine, "{not-json"], /malformed JSONL at line 2/);
+    await expectLiveIngestError("sse", [initLine, "{not-json"], /malformed JSONL at line 2/);
+
+    const explodeLines = nonEmptyJsonlLines("invalid-action.jsonl");
+    await expectLiveIngestError(
+      "ws",
+      explodeLines,
+      /unknown action kind: explode at line 2/,
+    );
+    await expectLiveIngestError(
+      "sse",
+      explodeLines,
+      /unknown action kind: explode at line 2/,
+    );
+
+    const secondInitLines = nonEmptyJsonlLines("second-init.jsonl").slice(0, 3);
+    await expectLiveIngestError(
+      "ws",
+      secondInitLines,
+      /stream must not contain a second init at line 3/,
+    );
+    await expectLiveIngestError(
+      "sse",
+      secondInitLines,
+      /stream must not contain a second init at line 3/,
+    );
+  });
+
+  it("should_match_recorded_representative_jsonl_when_same_messages_arrive_live", async () => {
+    const representativeText = readFileSync(
+      join(fixturesDir, "showcase-representative.jsonl"),
+      "utf8",
+    );
+    const lines = representativeText.split(/\r?\n/).filter((line) => line.trim().length > 0);
+
+    const recorded = new StreamConsumer().loadJsonlText(representativeText);
+
+    const { url } = await startWebSocketSender((socket) => {
+      for (const line of lines) {
+        socket.send(line);
+      }
+    });
+
+    const consumer = new StreamConsumer();
+    const live: (InitMessage | EventMessage)[] = [];
+    consumer.onEvent((msg) => live.push(msg));
+
+    await consumer.connect(url);
+    await vi.waitFor(() => expect(live).toHaveLength(recorded.length));
+    expect(live).toEqual(recorded);
+    consumer.disconnect();
+  });
+
+  it("should_decode_websocket_blob_as_utf8_json_text", async () => {
+    const json = readFileSync(join(fixturesDir, "mixed-morphology-init.jsonl"), "utf8").trim();
+    const blob = new Blob([json], { type: "application/json" });
+    expect(await decodeWebSocketPayload(blob)).toBe(json);
   });
 });
