@@ -24,6 +24,7 @@ cargo run --release -- list                  # what a criticism may have shown
 cargo run --release -- check rival says-only # what has to change once that is shown
 cargo run --release -- exchange              # a criticism over time: naming a weak spot, looking, answering, mending
 cargo run --release -- common                # which criticisms hit every alternative alike
+cargo run --release -- keeping               # what it takes to keep to a norm, and what every norm then forbids
 lean Inquiry.lean                            # the proofs; prints nothing if they hold
 ```
 
@@ -188,6 +189,8 @@ go through what the ethics that may be right permit. What all of them say can be
    This part is disputed. Some hold that one answers for one's ignorance only if one *knew* that not looking was wrong ([literature](literature.md)). For them it is a proposal and not a result.
 
 *An earlier version of this page said that a wager on an unknown duty would forbid the search as well as ask for it. That was wrong:* by the second part it goes one way only.
+
+**What keeping to it takes.** The premise above speaks of *finding* a norm. Ask the same of *keeping* to it, and more follows, whatever the norm is: see [keeping.md](keeping.md).
 
 **What this doesn't give.** That everybody *has to* search (`not_yet_a_duty`): some of the ethics that may be right ask for it and some don't. So whoever neglects it takes a risk and loses an excuse, and may not be forced. To stop looking, to refuse help or to argue badly hinders nobody. To give up one's own life uses nothing of others either;
 what one owes to a child or by one's word is another matter.

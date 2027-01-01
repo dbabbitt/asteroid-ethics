@@ -163,4 +163,38 @@ theorem one_goes_without (gets : Bool → Prop) (one : ¬ (gets true ∧ gets fa
 /-- **One or the other.** The first has the thing and doesn't need it; the second needs it to live. However it ends, the one dies beside what another could spare, or the other loses what it had though nobody did anything. -/
 theorem one_or_the_other (firstKeeps dies loses : Prop) (keeps : firstKeeps → dies) (yields : ¬ firstKeeps → loses) : dies ∨ loses := (Classical.em firstKeeps).imp keeps yields
 
+/-! ## Keeping to a norm (keeping.md) -/
+
+/-- **One has to know what is asked.** Whoever does alike whatever is asked doesn't keep to both of two norms that are contrary in some case. So it keeps to what it is asked by luck, if at all. -/
+theorem must_know {K A : Type} (one other : K → A → Prop) (does : K → A) (k : K) (contrary : ∀ a, ¬ (one k a ∧ other k a)) : ¬ ∀ c, one c (does c) ∧ other c (does c) := fun h => contrary _ (h k)
+
+/-- **One has to tell what it turns on.** If two cases look the same to somebody, and nothing is right in both, no way of choosing by what it sees is right in every case. -/
+theorem must_tell {K V A : Type} (right : K → A → Prop) (sees : K → V) (k l : K) (same : sees k = sees l) (apart : ∀ a, ¬ (right k a ∧ right l a)) : ¬ ∃ way : V → A, ∀ c, right c (way (sees c)) :=
+  fun ⟨way, h⟩ => apart (way (sees k)) ⟨h k, same ▸ h l⟩
+
+/-- **To ask is to grant.** Let a norm that asks something of somebody let nobody do what makes it unable to keep to it (the premise `able`). Then, of anybody: either nothing is asked of it, or nobody may do that to it. What is asked makes no difference. -/
+theorem to_ask_is_to_grant {N A : Type} (asks : N → P → Prop) (may : N → A → Prop) (unable : A → P → Prop) (able : ∀ n p, asks n p → ∀ a, may n a → ¬ unable a p) (n : N) (p : P) :
+    ¬ asks n p ∨ ∀ a, unable a p → ¬ may n a := (Classical.em (asks n p)).symm.imp id fun h a u m => able n p h a m u
+
+/-- **Never a right that the other has to respect.** However things are, and if there are no norms at all: no norm both asks something of `p` and lets others make it unable. -/
+theorem never_a_right {N A : Type} (isSo : W → N → Prop) (asks : N → P → Prop) (may : N → A → Prop) (unable : A → P → Prop) (able : ∀ n p, asks n p → ∀ a, may n a → ¬ unable a p) (p : P) (a : A) (u : unable a p) :
+    ∀ w, ¬ ∃ n, isSo w n ∧ asks n p ∧ may n a := fun _ ⟨n, _, s, m⟩ => able n p s a m u
+
+/-- **The rival: excused instead of protected.** Let a norm bind somebody only while it is able to keep to it, whatever others may do to it. Then nobody is ever bound to what it can't do, and "ought implies can" is met. So that principle alone doesn't give `able`. -/
+theorem excused (asked canKeep : P → Prop) : (∀ p, asked p ∧ canKeep p → canKeep p) ∧ ∀ p, ¬ canKeep p → ¬ (asked p ∧ canKeep p) := ⟨fun _ h => h.2, fun _ n h => n h.2⟩
+
+/-- **What the rival costs.** Whoever can make everybody unable then frees everybody of every norm. -/
+theorem frees_everybody (asked canKeep : P → Prop) (all : ∀ p, ¬ canKeep p) : ∀ p, ¬ (asked p ∧ canKeep p) := fun p h => all p h.2
+
+/-- **It is still asked.** Let a norm leave whoever keeps to it at a moment free of force at that moment. If somebody broke it before and keeps to it now, "whoever broke it may be forced" isn't what it says. -/
+theorem still_asked {T : Type} (keeps mayForce brokeBefore : T → P → Prop) (free : ∀ t p, keeps t p → ¬ mayForce t p) (t : T) (p : P) (b : brokeBefore t p) (k : keeps t p) : ¬ ∀ t p, brokeBefore t p → mayForce t p :=
+  fun h => free t p k (h t p b)
+
+/-- **Same faculties, same answer.** If whether a norm binds somebody turns only on what keeping to it takes, it binds all that have that, or none. -/
+theorem same_answer {F : Type} (has : P → F) (binds : P → Prop) (only : F → Prop) (turns : ∀ p, binds p ↔ only (has p)) (p q : P) (same : has p = has q) : binds p ↔ binds q := by rw [turns, turns, same]
+
+/-- **Who is left out is left out for something else.** If it binds one and not another that has the same faculties, it turns on something besides them. -/
+theorem something_else {F : Type} (has : P → F) (binds : P → Prop) (p q : P) (same : has p = has q) (b : binds p) (n : ¬ binds q) : ¬ ∃ only : F → Prop, ∀ r, binds r ↔ only (has r) :=
+  fun ⟨only, turns⟩ => n ((same_answer has binds only turns p q same).1 b)
+
 end Inquiry

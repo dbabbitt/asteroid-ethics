@@ -3,6 +3,7 @@
 
 mod common;
 mod exchange;
+mod keeping;
 
 use std::env;
 
@@ -249,6 +250,7 @@ fn main() {
         None => print!("{}", report()),
         Some((&"common", [])) => print!("{}", common::report()),
         Some((&"exchange", [])) => print!("{}", exchange::report()),
+        Some((&"keeping", [])) => print!("{}", keeping::report()),
         Some((&"list", [])) => SHOWN.iter().for_each(|(n, d, _)| println!("{n:<12} {d}")),
         Some((&"check", shown)) => match mask(shown) {
             Err(e) => {
@@ -261,7 +263,7 @@ fn main() {
             },
         },
         _ => {
-            eprintln!("inquiry                      the whole table\ninquiry list                 what a criticism may have shown\ninquiry check NAME...        what has to change once that is shown\ninquiry exchange             a criticism over time: naming, looking, answering, mending\ninquiry common               which criticisms hit every alternative alike");
+            eprintln!("inquiry                      the whole table\ninquiry list                 what a criticism may have shown\ninquiry check NAME...        what has to change once that is shown\ninquiry exchange             a criticism over time: naming, looking, answering, mending\ninquiry common               which criticisms hit every alternative alike\ninquiry keeping              what it takes to keep to a norm, and what every norm then forbids");
             std::process::exit(2);
         }
     }
