@@ -24,6 +24,12 @@ fn texts() -> impl Iterator<Item = (u32, &'static str)> {
     })
 }
 
+/// Whether the full text of this one says what its check can't see.
+pub fn names_limits(n: u32) -> bool {
+    static SAID: OnceLock<BTreeSet<u32>> = OnceLock::new();
+    SAID.get_or_init(|| texts().filter(|(_, t)| ["imits:", "imit:", "doesn't show:"].iter().any(|w| t.contains(w))).map(|(n, _)| n).collect()).contains(&n)
+}
+
 /// The results that the full text of this one names.
 pub fn named_by(n: u32) -> &'static BTreeSet<u32> {
     static NAMED: OnceLock<BTreeMap<u32, BTreeSet<u32>>> = OnceLock::new();

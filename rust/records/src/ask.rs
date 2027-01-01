@@ -10,6 +10,7 @@ pub const HELP: &str = "ae records <question>: what the project holds, as data (
   named 407       who else names a premise or a result: criticisms, open questions, literature, decisions
   reread          amendments after which older results that name what was changed haven't been gone through
   reread 479      which these are, for one amendment
+  limits          results with a check whose full text doesn't say what the check can't see
   review          what was chosen by Claude and waits for the author
   idle            premises that no result uses, and results that nothing later names
   overlap         results that may say the same twice: one title, one theorem, or one ground
@@ -152,6 +153,7 @@ pub fn answer(args: &[String]) -> Option<String> {
             let r = result(n.trim_start_matches('#').parse().ok()?)?;
             let _ = write!(out, "#{} changed {:?}. These name one of them, and nobody has said whether they stand:\n{}", r.n, r.amends, lines(check::unread(r)));
         }
+        ["limits"] => out = lines(results().filter(|r| !r.full.is_empty() && r.shown.contains("`ae ") && !crate::texts::names_limits(r.n)).map(|r| r.n)),
         ["review"] => out = lines(results().filter(|r| r.waits()).map(|r| r.n)),
         ["idle"] => {
             let _ = writeln!(out, "premises that no result uses:");

@@ -124,6 +124,9 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
                 _ => {}
             }
         }
+        if n >= READ_AGAIN_SINCE && r.shown.contains("`ae ") && !crate::texts::names_limits(n) {
+            bad.push(format!("#{n} has a check, and its full text doesn't say what that can't see (*Limits:*)"));
+        }
         if n >= READ_AGAIN_SINCE {
             let left = unread(r);
             if !left.is_empty() {

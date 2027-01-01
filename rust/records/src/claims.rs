@@ -29,10 +29,30 @@ pub struct Reproduced {
 
 pub const REPRODUCED: Reproduced = Reproduced { commit: "e8ee6f5", day: "2026-12-31", theorems: 2421, up_to: 542 };
 
+/// The sorts of support, for docs/assurance.md: what each establishes, over what, held against what, and what it can't see however often it passes.
+pub struct Sort {
+    pub name: &'static str,
+    pub establishes: &'static str,
+    pub over: &'static str,
+    pub against: &'static str,
+    pub blind: &'static str,
+}
+
+#[rustfmt::skip]
+pub const SORTS: &[Sort] = &[
+    Sort { name: "a theorem in Lean", establishes: "that the conclusion follows from the conditions as written", over: "all that the theorem names: mostly any number of robots and any length", against: "Lean's kernel", blind: "whether the conditions are true, whether they say what the prose says, and whether the Rust program does the same" },
+    Sort { name: "a count over cases (`ae justify …`)", establishes: "the verdict of each rule in each case listed", over: "the cases and facts that somebody put in, and nothing else", against: "questions put to every rule alike, with their counts", blind: "a fact that nobody put in, a rule that nobody thought of, and whether the questions are the right ones. If a question only says the chosen rule again, its zero shows nothing" },
+    Sort { name: "a golden file", establishes: "that the output is what it was", over: "the reports that are kept", against: "the output of an earlier day", blind: "whether it was right on that day" },
+    Sort { name: "a change that has to be noticed (`scripts/mutants.py`)", establishes: "that a check depends on a line of code", over: "small changes, one at a time, in the checks of `ae justify second`", against: "the golden file", blind: "two faults that hide each other, and a check that depends on the wrong thing" },
+    Sort { name: "two models held against each other", establishes: "that they give one verdict", over: "the cases that both can express, within the bounds of the row", against: "the other model", blind: "what both have wrong: one hand wrote them" },
+    Sort { name: "a check of the records (`ae records check`)", establishes: "that the pages, the premises named and the numbers agree", over: "everything in `rust/records`", against: "the records", blind: "whether a label is right: \"reviewed\", \"convention\" and \"answered\" are judgments" },
+    Sort { name: "an engine study", establishes: "what became of some robots under some rules", over: "small worlds, and samples of larger ones", against: "nothing; it is counted", blind: "what is right. No claim on what is justified rests on one (#22)" },
+];
+
 /// The justification model.
 #[rustfmt::skip]
 pub const MODEL: &[Claim] = &[
-    Claim { of: &[1], says: "each robot owns its body", shown: "`ae justify`, 2 robots 1–4 rounds", matched: "Lean's model is the reference; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds)", beyond: "none", ..CLAIM },
+    Claim { of: &[1], says: "each robot owns its body", shown: "`ae justify`, 2 robots 1–4 rounds", matched: "Lean's definitions are what the theorem is about, and Rust's are what the program runs; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds)", beyond: "none", ..CLAIM },
     Claim { of: &[2], says: "the six rival standards fail their own test", lean: "`rivals_every_length`, `*_fails_every` (in `AE.Exec`)", shown: "2 robots 1–4 rounds, 3 robots 1–3", matched: "`AE.Exec` transcribes the standards of `rust/justify/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust", beyond: "none; the claim is about the six rivals named, not every standard", ..CLAIM },
     Claim { of: &[32], says: "for goods, every standard that passes the test and starts afresh gives answerability's verdict, for any number of goods", lean: "`characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique`", shown: "not needed", beyond: "the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`)", ..CLAIM },
     Claim { of: &[33], says: "a dialogue stays in force until its robot lets go", lean: "`openness`, `r4_unique`", shown: "`ae justify openness`: 256 lapse rules with pauses", matched: "`ae justify openness` encodes the lapse rules independently", beyond: "openness (R13), R5, R12", ..CLAIM },

@@ -102,7 +102,12 @@ pub fn claim_row(c: &Claim) -> String {
 
 fn assurance_page(old: &str) -> std::result::Result<String, String> {
     let r = claims::REPRODUCED;
-    let page = with_table(old, "## The justification model", "| claim |", &claims::MODEL.iter().map(claim_row).collect::<Vec<_>>())?;
+    let sort = |s: &claims::Sort| format!("| {} | {} | {} | {} | {} |", s.name, s.establishes, s.over, s.against, s.blind);
+    let page = with_table(old, "## What each sort of support", "| Support |", &claims::SORTS.iter().map(sort).collect::<Vec<_>>())?;
+    let checked = || results::ALL.iter().flat_map(|p| p.iter()).filter(|r| r.shown.contains("`ae "));
+    let (proved, both) = (results::ALL.iter().flat_map(|p| p.iter()).filter(|r| !r.lean.is_empty()).count(), checked().filter(|r| !r.lean.is_empty()).count());
+    let page = fill(&page, "{} results have a theorem, {} have a count over cases, and {} have both.", &[&proved.to_string(), &checked().count().to_string(), &both.to_string()])?;
+    let page = with_table(&page, "## The justification model", "| claim |", &claims::MODEL.iter().map(claim_row).collect::<Vec<_>>())?;
     let page = with_table(&page, "## The kernel engine", "| claim |", &claims::ENGINE.iter().map(claim_row).collect::<Vec<_>>())?;
     let page = fill(&page, "`./reproduce.sh --all` at commit {} ({}, Lean", &[r.commit, r.day])?;
     let page = fill(&page, "all the Lean theorems ({} then;", &[&r.theorems.to_string()])?;

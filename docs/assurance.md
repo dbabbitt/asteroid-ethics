@@ -24,11 +24,38 @@ names only what it adds. Every justification result also assumes the bridge (a j
 passes the test), which premises.md states as a normative premise and divides into what each
 result needs of it.
 
+## <a id="who-says-what"></a>Who says what
+
+Four things are kept in this project, and each is the source for one thing only.
+
+| What | It is the source for | It isn't the source for |
+|---|---|---|
+| the records (`rust/records`) | what the premises, results, decisions and claims are, and what rests on what. The tables in the pages are printed from them | whether any of it is right |
+| the program (`rust/justify`) | what the model decides in a case, where it has a table for it. If a page says otherwise, the page is wrong | what holds beyond the cases that it goes through |
+| the proofs (`lean/`) | what follows from conditions, for any number of robots where a theorem says so | what the Rust program does. *No theorem here is about that program.* Lean's definitions were written beside it by hand, and the two are compared on small cases |
+| the full texts (`docs/results/`) and the papers | the reasons | the verdict, where the program has one |
+
+So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Where a row below has both, its fourth column says how far the two were held against each other. The engine (`rust/engine`) is a third model, of how robots get on under such rules. It is no source for what is justified.
+
+## What each sort of support can't see
+
+465 results have a theorem, 480 have a count over cases, and 394 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+
+| Support | What it establishes | Over what | Held against | What it can't see |
+|---|---|---|---|---|
+| a theorem in Lean | that the conclusion follows from the conditions as written | all that the theorem names: mostly any number of robots and any length | Lean's kernel | whether the conditions are true, whether they say what the prose says, and whether the Rust program does the same |
+| a count over cases (`ae justify …`) | the verdict of each rule in each case listed | the cases and facts that somebody put in, and nothing else | questions put to every rule alike, with their counts | a fact that nobody put in, a rule that nobody thought of, and whether the questions are the right ones. If a question only says the chosen rule again, its zero shows nothing |
+| a golden file | that the output is what it was | the reports that are kept | the output of an earlier day | whether it was right on that day |
+| a change that has to be noticed (`scripts/mutants.py`) | that a check depends on a line of code | small changes, one at a time, in the checks of `ae justify second` | the golden file | two faults that hide each other, and a check that depends on the wrong thing |
+| two models held against each other | that they give one verdict | the cases that both can express, within the bounds of the row | the other model | what both have wrong: one hand wrote them |
+| a check of the records (`ae records check`) | that the pages, the premises named and the numbers agree | everything in `rust/records` | the records | whether a label is right: "reviewed", "convention" and "answered" are judgments |
+| an engine study | what became of some robots under some rules | small worlds, and samples of larger ones | nothing; it is counted | what is right. No claim on what is justified rests on one (#22) |
+
 ## The justification model
 
 | claim | Lean | exhaustive (Rust) | how Lean and Rust are matched | premises beyond the base |
 |---|---|---|---|---|
-| each robot owns its body (#1) | `self_ownership`, `passes` | `ae justify`, 2 robots 1–4 rounds | Lean's model is the reference; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds) | none |
+| each robot owns its body (#1) | `self_ownership`, `passes` | `ae justify`, 2 robots 1–4 rounds | Lean's definitions are what the theorem is about, and Rust's are what the program runs; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds) | none |
 | the six rival standards fail their own test (#2) | `rivals_every_length`, `*_fails_every` (in `AE.Exec`) | 2 robots 1–4 rounds, 3 robots 1–3 | `AE.Exec` transcribes the standards of `rust/justify/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust | none; the claim is about the six rivals named, not every standard |
 | for goods, every standard that passes the test and starts afresh gives answerability's verdict, for any number of goods (#32) | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`) |
 | a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |

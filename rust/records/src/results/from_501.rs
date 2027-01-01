@@ -259,7 +259,7 @@ pub(super) const ROWS: &[Result] = &[
     Result {
         n: 522,
         title: "Careless",
-        says: r#"*Open question 008.* By #290 one answers for a harm that one "would have been told of, had one asked". *Asked what?* Nobody can ask after everything. **What one saw coming and could have stopped is one's own doing (#458), and that holds of not knowing, too: whoever is shown that there is something to ask, could ask, and doesn't, answers as if it had known. One that nothing showed it had no part.** Nobody has to ask at the price of its living. *And what does carelessness cost?* In the coded decisions one pays for it in 11, and in one gives up a thing whose price comes back (#379). It never costs what can't be made good."#,
+        says: r#"*Open question 008.* By #290 one answers for a harm that one "would have been told of, had one asked". Nobody can ask after everything. **What one saw coming and could have stopped is one's own doing (#458), and that holds of not knowing, too: whoever is shown that there is something to ask, could ask, and doesn't, answers as if it had known. One that nothing showed it had no part.** Nobody has to ask at the price of its living. *And what does carelessness cost?* In the coded decisions one pays for it in 11, and in one gives up a thing whose price comes back (#379). It never costs what can't be made good."#,
         standing: Reviewed,
         rests: &[R25, R31],
         shown: "E `ae justify second` (16 cases, five rules, and the twelve coded decisions that carelessness turns)",

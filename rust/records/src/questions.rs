@@ -40,7 +40,7 @@ pub const ALL: &[Question] = &[
         asks: "Who answers for an act done under deception? Duress moves responsibility to the threatener (#25); deception has no counterpart",
         kind: "gap",
         status: InASubmodel,
-        stands: "**done** (#50, `ae justify parties`, deceptions): the deceived hand answers under every reading, since it used another's means and the lie used none of its own; the deceiver answers too only under the authorship reading (C5), as in the engine's `--disguise author` (kernel.md §9.12). Fraud passing title is a convention (C8) as far as the test goes. *Since then:* whoever chose the loss through the deceived one owes it (#180), and what a lie got goes back (#367, #368)",
+        stands: "**done** (#50, `ae justify parties`, deceptions): the deceived hand answers under every reading, since it used another's means and the lie used none of its own; the deceiver answers too only under the authorship reading (C5), as in the engine's `--disguise author` (kernel.md §9.12). Fraud passing title is a convention (C8) as far as the test goes. *Since then:* whoever chose the loss through the deceived one owes it (#180), and what a lie got goes back (#367, #368). Whoever lies so that a loss comes of it has done it itself (#552)",
     },
     Question {
         n: 2,
