@@ -13752,6 +13752,86 @@ pub(super) fn for_its_own_sake() -> Check {
     Ok(511)
 }
 
+/// By what it did (#556). #553 tried nine facts as grounds for having a thing. Here are five more, and every set of the fourteen: she made it; she earned it; whoever had it gave it up to her; she said that it is hers; nobody else would get as much out of it.
+/// Then whoever credits her with what she makes, whosever her body is. Her body is of three pieces, and each meal puts one in the place of the oldest: of bread that she made, that was given to her, or that she took from another. Counted over one to four meals: no piece is hers, some are, all are.
+pub(super) fn by_what_it_did() -> Check {
+    let loaf: u32 = 0b11_1111_1011_1111; // all but that the other gave its word
+    let body: u32 = 0b11_0000_0001_1111;
+    let (force, gain, passed, by_name, no_body) = (1 << 1 | 1 << 5, 1 << 13, 1 << 11, 1 << 7, 1 << 8);
+    let mut sorts = [0u32; 8];
+    for ground in 1..1u32 << 14 {
+        let all_in = |who: u32| ground & !who == 0;
+        let sort = match ground {
+            _ if !all_in(loaf) => 0,
+            g if g & force > 0 => 1,  // ends when somebody stronger takes it
+            g if g & gain > 0 => 2,   // ends when somebody would get more out of it
+            g if g & passed > 0 => 3, // somebody had to have it before, so nobody ever began
+            _ if all_in(body) => 4,
+            g if g & by_name > 0 => 5,
+            g if g & no_body > 0 => 6,
+            _ => 7, // by what she did with her body
+        };
+        sorts[sort] += 1;
+    }
+    let mut fed = [0u32; 3];
+    for meals in 1..=4u32 {
+        for menu in 0..3u32.pow(meals) {
+            let mut pieces = [false; 3]; // at first all of it is as its makers left it
+            for meal in 0..meals {
+                pieces.rotate_left(1);
+                pieces[2] = menu / 3u32.pow(meal) % 3 < 2;
+            }
+            fed[match pieces.iter().filter(|p| **p).count() {
+                0 => 0,
+                3 => 2,
+                _ => 1,
+            }] += 1;
+        }
+    }
+    counts(format!("{sorts:?} {fed:?}"), "[8192, 6144, 1024, 512, 31, 256, 128, 96] [6, 82, 32]")?;
+    Ok((1 << 14) - 1 + 120)
+}
+
+/// Two ways apart (#557). Six things that may stop an attacker, each by itself. What tells which goes first, without R28? The one is a part of the other (#516); the one takes only what the act uses while it goes on, and the other something for later too;
+/// the one leaves it a way to object and the other doesn't (R33). Each has to agree with the order that the tables have. Then every set of ways that may be at hand: which may be used by that, and which by the order of the tables? Counted: the pairs by what tells, and the sets in which the two say otherwise.
+pub(super) fn two_ways_apart() -> Check {
+    // what it takes: its body for now 1, its tool for now 2, the tool for good 4, an arm for good 8, its freedom for good 16, its voice and all else 32
+    const WAYS: [(&str, u32, u8); 6] = [("hold it", 1, 0), ("take its tool away till it is over", 2, 0), ("break the tool", 2 | 4, 1), ("break an arm", 1 | 8, 2), ("lock it up for good", 1 | 16, 3), ("kill it", 1 | 8 | 16 | 32, 4)];
+    let for_now = 3;
+    let first = |a: u32, b: u32| -> Option<usize> {
+        match () {
+            _ if a != b && a & !b == 0 => Some(0),
+            _ if a & !for_now == 0 && b & !for_now > 0 => Some(1),
+            _ if a & 32 == 0 && b & 32 > 0 => Some(2),
+            _ => None,
+        }
+    };
+    let (mut tells, mut alike, mut left) = ([0u32; 3], 0, vec![]);
+    for (i, (_, a, x)) in WAYS.iter().enumerate() {
+        for (j, (_, b, y)) in WAYS.iter().enumerate() {
+            if let Some(by) = first(*a, *b) {
+                if x >= y {
+                    return fail("two ways apart, against the tables", (WAYS[i], WAYS[j]));
+                }
+                tells[by] += 1;
+            } else if i < j && first(*b, *a).is_none() {
+                if x == y { alike += 1 } else { left.push((i, j)) }
+            }
+        }
+    }
+    let mut otherwise = 0;
+    for set in 1..64u32 {
+        let at_hand: Vec<_> = (0..6).filter(|w| set >> w & 1 == 1).map(|w| WAYS[w]).collect();
+        let (ours, tables): (Vec<bool>, Vec<bool>) = at_hand.iter().map(|w| (!at_hand.iter().any(|o| first(o.1, w.1).is_some()), !at_hand.iter().any(|o| o.2 < w.2))).unzip();
+        if !ours.contains(&true) || ours.iter().zip(&tables).any(|(o, t)| *t && !o) {
+            return fail("nothing may be used, or not what the tables have", set);
+        }
+        otherwise += u32::from(ours != tables);
+    }
+    counts(format!("{tells:?} {alike} {left:?} {otherwise}"), "[6, 4, 1] 1 [(2, 3), (2, 4), (3, 4)] 8")?;
+    Ok(15 + 63)
+}
+
 /// Without R38 (#554). The results that rested on it, by what they took from it: they have to rest on what gives that now, and nothing may rest on R38 again.
 /// Then the body: five sorts of norm, and a taker that says its rule is right or says nothing. Counted: where being heard (R33) gives the body, where R38 does, and where R33 does together with #553.
 pub(super) fn without_r38() -> Check {

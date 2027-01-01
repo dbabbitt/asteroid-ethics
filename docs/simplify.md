@@ -2,7 +2,7 @@
 
 A review of the assumptions and the decisions (28 December 2026) that asks one thing: *how much of this does one have to hold?* It changes no verdict. [premises.md](premises.md) has the reasons for each premise, [roots.md](roots.md) what seven conclusions rest on, and [decisions.md](decisions.md) the choices.
 
-**The answer in short.** Seven premises give title and the body (for who may use a thing, R21 follows from the others, #490), *if nothing tells against an act but a loss to somebody who can object (#406)*. Thirteen carry 376 of the 555 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December none is left to decide by itself, and two readings are left to look at (#405, #408).
+**The answer in short.** Seven premises give title and the body (for who may use a thing, R21 follows from the others, #490), *if nothing tells against an act but a loss to somebody who can object (#406)*. Thirteen carry 377 of the 557 results, if what the ledger says follows from them is counted in. Of the choices made since 27 December none is left to decide by itself, and two readings are left to look at (#405, #408).
 
 ## 1. The premises, by what they add
 
@@ -10,11 +10,11 @@ Each line adds to those above it. A result counts if its premise column in the l
 
 | Adds | Premises | Results, in full | In part too |
 |---|---|---|---|
-| title, and one's body | R5, R17, R19, R21, R23, R33, R37 | 39 | 51 |
-| what others can tell, who answers for what, and that no rule is blamed for what none can do | R20, R25, R31 | 150 | 303 |
-| force | R15, R18, R28 | 256 | 376 |
-| that a claim stays open | R13 | 269 | 399 |
-| drones, and threats | R8, R9, R10 | 290 | 420 |
+| title, and one's body | R5, R17, R19, R21, R23, R33, R37 | 40 | 52 |
+| what others can tell, who answers for what, and that no rule is blamed for what none can do | R20, R25, R31 | 151 | 304 |
+| force | R15, R18, R28 | 257 | 377 |
+| that a claim stays open | R13 | 270 | 400 |
+| drones, and threats | R8, R9, R10 | 291 | 421 |
 
 *What else is used:* mostly the older road by the self-application test (R1, R3, R7 and its rivals, R11, R12), the wider R18′, and the conventions. They are kept as a second way to some of the same conclusions, and as a record of rivals.
 
@@ -36,7 +36,7 @@ Each line adds to those above it. A result counts if its premise column in the l
 | R23 | R37 | in part: if who is arguing isn't among what tells against an act (`blind_from_grounds`, #516) |
 | R26 | R31, R33, R37 | in part: for goods, through R27 (#100) |
 | R27 | R31, R33, R37 | in part: for words by R34 (#314), for want by R31 |
-| R28 | R17, R19 | in part: where the milder force is a part of the stronger (`excess_is_late`, #516) |
+| R28 | R17, R19, R33 | in part: where the milder force is a part of the stronger (`excess_is_late`, #516), takes nothing for later, or alone leaves a voice (#557). Left is which losses count (#167) |
 | R30 | R33, R37 | in part: where a rule's conditions are the answers that count (`answered_iff_tight`) |
 | R32 | R33 | in part: for whoever claims its rule to be right (#202) |
 | R34 | R33, R37 | in part: for whatever one could argue by (`answers_follow`) |

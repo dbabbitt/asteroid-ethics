@@ -719,4 +719,32 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 556,
+        title: "By what it did",
+        says: "#553 says that every ground for somebody's loaf is one for its body. Of five more two aren't: \"she made it\", \"she earned it\". A critic may say: what you make is yours, and your body isn't. **It has to say whose the hands are.** If what a body makes goes to whoever has the body, you have no loaf either. If it goes to whoever does the work, then so does what you eat. *And what you ate is what you are made of.* Only who never ate but stolen bread gets nothing by this. What is left open is *when you begin to have it.*",
+        standing: ToReview,
+        rests: &[R5, R21, R37],
+        on: &[553],
+        shown: "E `ae justify second` (16383 sets of fourteen facts; 120 menus of one to four meals)",
+        see: &[8, 138, 284, 554],
+        also: "criticisms 1, 4; Locke on labour and on parents; Rawls on desert",
+        amends: &[553],
+        stand: &[554],
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 557,
+        title: "Two ways apart",
+        says: "*Could R28, no more force than is enough, go the way of R38?* #516 showed that it follows where the milder force is a part of the stronger. Of 15 pairs of ways four more are told by this: what the act uses while it goes on may be taken, and what would be its own again afterwards only if nothing else does. One more by being heard: what leaves it a voice goes first. **Three pairs are left:** break its tool or its arm, its tool or its freedom for good, its arm or its freedom. There only #167 tells, which losses count for more. *So R28 comes down to that one decision, and isn't dropped here.*",
+        standing: ToReview,
+        rests: &[R7, R17, R19, R28, R33],
+        on: &[167, 516],
+        shown: "E `ae justify second` (15 pairs of six ways; 63 sets of what may be at hand)",
+        see: &[102, 105, 107, 171, 517],
+        also: "[simplify.md](../simplify.md)",
+        full: "301-350",
+        ..NONE
+    },
 ];
