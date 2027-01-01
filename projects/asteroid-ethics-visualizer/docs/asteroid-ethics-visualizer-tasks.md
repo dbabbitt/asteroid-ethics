@@ -429,7 +429,8 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
   - Re-checked round-7 corrections against `src/visualizer.ts`, `src/renderer.ts`, all fourteen integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Shift-4 argument-only brandish asserts selfApplication `D would treat a second arming by a miner as a threat`; shift-5 refuse shows proposal `D may refuse to stand down`, objection `refusal after visible arming is aggression the crew can prove`, selfApplication, W7/K7, and no verdict; overlay-clear mine renders four miner drills as `used` at robot positions; plan §6 sketches the refuse test and used-drill overlay-clear assertion; tests pass 57/57.
   - Found: no remaining integration overlay, object, fixture, plan §6, or test mismatches for this section. Argument-plus-outcome, argument-only, outcome-only, and neither overlay modes are asserted; brandished `drill-D`, used `ore-F3`/`ore-F4`/`drill-D`, and four used miner drills are asserted; side-by-side panes still diverge on objects and `rules held` vs `rules failed`. The catalog representation sketch stays with the FR-10 follow-on section. The manual-review chain for this section terminates here.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for integration tests
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for integration tests
+  - Commit `456bc421`: `src/visualizer.ts`, `tests/integration.test.ts`, `OverlayRenderer` in `src/renderer.ts`, plan §6 and tasks through review round 8; Vitest 57/57
 
 ### Affordance catalog representations (spec FR-10)
 
