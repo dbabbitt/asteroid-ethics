@@ -1,8 +1,10 @@
 import type {
+  ArgumentStep,
   Deposit,
   ObjectUse,
   Point,
   Robot,
+  Verdict,
   World,
 } from "./types.ts";
 
@@ -78,5 +80,72 @@ export class SceneRenderer {
 
   getObjects(): readonly RenderedObject[] {
     return this.objects;
+  }
+}
+
+export interface RenderedVerdictOverlay {
+  readonly kind: "intermediate" | "final";
+  readonly summary: string;
+  readonly ruleNames: readonly string[];
+  readonly prevailed?: string;
+}
+
+export interface RenderedArgumentOverlay {
+  readonly proposal: string;
+  readonly objections: readonly string[];
+  readonly selfApplication: string;
+  readonly ruleNames: readonly string[];
+  readonly prevailed: string;
+  readonly outcome?: RenderedVerdictOverlay;
+}
+
+function toVerdictOverlay(outcome: Verdict): RenderedVerdictOverlay {
+  return {
+    kind: outcome.kind,
+    summary: outcome.summary,
+    ruleNames: outcome.ruleNames,
+    prevailed: outcome.prevailed,
+  };
+}
+
+export class OverlayRenderer {
+  private argument:
+    | Omit<RenderedArgumentOverlay, "outcome">
+    | undefined;
+  private verdict: RenderedVerdictOverlay | undefined;
+
+  renderArgument(argument: ArgumentStep, outcome?: Verdict): void {
+    this.argument = {
+      proposal: argument.proposal,
+      objections: argument.objections,
+      selfApplication: argument.selfApplication,
+      ruleNames: argument.ruleNames,
+      prevailed: argument.prevailed,
+    };
+    this.verdict = outcome === undefined ? undefined : toVerdictOverlay(outcome);
+  }
+
+  renderVerdict(outcome: Verdict): void {
+    this.argument = undefined;
+    this.verdict = toVerdictOverlay(outcome);
+  }
+
+  clearArgument(): void {
+    this.argument = undefined;
+    this.verdict = undefined;
+  }
+
+  getArgumentOverlay(): RenderedArgumentOverlay | undefined {
+    if (this.argument === undefined) {
+      return undefined;
+    }
+    return {
+      ...this.argument,
+      outcome: this.verdict,
+    };
+  }
+
+  getVerdictOverlay(): RenderedVerdictOverlay | undefined {
+    return this.verdict;
   }
 }

@@ -19,6 +19,19 @@ priority: Medium
 - ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for docs and branch setup
 - ✅ Publish the branch to remote
 
+### Affordance research
+
+- ✅ Write `projects/asteroid-ethics-visualizer/docs/asteroid-ethics-visualizer-affordances.md` with the robot-kind, affordance, action-kind, and colony unit-act research
+  - Catalog 6 robot kinds, 12 affordance types, 10 visualizer action kinds, and 40 colony unit acts; world acts `Wears`, `Revives`, and `Lands` stay outside the unit-act list
+  - Give each catalog entry a stable id (`kind-*`, `affordance-*`, `action-*`, `colony-*`) so the visualizer can show 68 distinct representations
+- ✅ Update the spec so FR-7, FR-9, and FR-10 require each robot kind, affordance type, action kind, and colony unit act as its own representation
+  - Init carries `sceneObjects`; events carry `robotKind`, optional `colonyAct`, `affordances`, and highlighted `catalogIds`
+- ✅ Update the plan data model, SceneRenderer, execution flow, and tests for the 68 catalog representations
+  - Add closed unions `RobotKind`, `AffordanceKind`, and `ColonyAct`, plus `CatalogObject` on init and `renderCatalog` on SceneRenderer
+- ✅ Allow each catalog entry to be shown as a manipulator pose, other iconography, or a movement sequence
+  - Research §10 assigns `manipulator`, `icon`, or `movement`; movement sequences cover `Goes`, `move`, `Lands`, and other acts that play out as motion
+  - Spec FR-10 and plan `CatalogRepresentation` use that closed union; `position` is optional when the representation plays on the acting robot
+
 ---
 
 ## Testing (plan 6, 7)
@@ -310,15 +323,128 @@ priority: Medium
 
 ### Integration tests (plan 6)
 
-- [ ] Write test_should_render_all_robots_and_deposits_when_showcase_jsonl_loaded
-- [ ] Write test_should_show_argument_overlay_when_argument_present
-- [ ] Write test_should_support_side_by_side_when_two_streams_compared
-- [ ] Write test_should_fail_gracefully_when_malformed_jsonl
+- ✅ Write test_should_render_all_robots_and_deposits_when_showcase_jsonl_loaded
+  - `tests/integration.test.ts`: full `showcase.jsonl` through `StreamConsumer` + `VisualizerState`; five robots, four deposits, land, and at least one object event
+- ✅ Write test_should_show_argument_overlay_when_argument_present
+  - Stops on representative `claim`; `OverlayRenderer` exposes proposal, rule names, and prevailed F1
+- ✅ Write test_should_support_side_by_side_when_two_streams_compared
+  - Default vs preempt-first representative streams; `PlaybackController.compare`, parallel step sync, divergent F2 holdings (17 vs 19.5)
+- ✅ Write test_should_fail_gracefully_when_malformed_jsonl
+  - `malformed.jsonl` rejects at line 3 while init-rendered scene (five robots, four deposits) stays intact
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked the four integration tests against `src/visualizer.ts`, `src/renderer.ts`, `src/stream.ts`, `src/playback.ts`, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6 integration tests, spec FR-2/FR-3/FR-4/FR-7 and acceptance, and `npm test`. Showcase load yields 54 messages, five robots, four deposits, and land; claim overlay exposes proposal, `first possession`, and prevailed F1; representative default vs preempt-first last holdings are F2 17 vs 19.5; `malformed.jsonl` throws `malformed JSONL at line 3` and leaves five robots and four deposits; tests pass 47/47.
+  - Found: the showcase integration test sets `sawObject` from the event stream and asserts `getObjects().length >= 0`, so a renderer that dropped objects would still pass, even though the loaded scene actually ends with used `ore-F4` and F1 at `{x:22,y:18}` with morphology flags. Plan §6 also requires a brandished-object integration test, and showcase brandish renders `drill-D` as `brandished`. The claim overlay test omits `selfApplication`, and `OverlayRenderer` stores only `ArgumentStep`, so FR-3 verdict `F1 holds deposit-ore-1` never appears. The side-by-side test asserts holdings on raw JSONL messages, not rendered scenes, while the default pane ends with used `ore-F4` and the preempt-first pane ends with used `drill-F2` and `drill-F3`.
+- ✅ Include event `outcome` on the argument overlay so FR-3 can show the verdict with the prevailing argument
+  - `OverlayRenderer.renderArgument` attaches optional `RenderedVerdictOverlay`; `VisualizerState` passes `message.outcome`
+- ✅ Assert showcase JSONL renders morphology, moved robot positions, and the final used `ore-F4` object
+  - Full `showcase.jsonl` asserts F1 limbs and `{22,18}` plus final `ore-F4` used at F4 `{62,36}`
+- ✅ Assert the claim overlay exposes `selfApplication` and the claim verdict
+  - Representative `claim` asserts first-use `selfApplication` and intermediate outcome `F1 holds deposit-ore-1`
+- ✅ Assert side-by-side rendered objects diverge: default `ore-F4` used vs preempt-first `drill-F2` and `drill-F3` used
+  - Panes assert rendered `getObjects()` at last message, not only raw JSONL holdings
+- ✅ Write test_should_show_brandished_object_when_event_kind_brandished
+  - Representative `brandish` renders `drill-D` as `brandished` at D `{74,22}`
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 corrections against `src/visualizer.ts`, `src/renderer.ts`, all five integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Showcase load renders F1 with both limbs at `{22,18}` and final used `ore-F4` at `{62,36}`; claim overlay exposes `selfApplication` and verdict `F1 holds deposit-ore-1`; brandish renders `drill-D` as `brandished` at `{74,22}`; side-by-side panes end with used `ore-F4` versus used `drill-F2`/`drill-F3`; full showcase final overlay includes the restitution argument and `rules held` verdict; malformed JSONL still fails at line 3; tests pass 48/48.
+  - Found: `VisualizerState` clears the overlay whenever an event has no `argument`, even when that event carries an `outcome`. Representative final `settle` has no argument and final verdict `the rules held`, but the overlay is undefined. Preempt-first representative final `mine` likewise has final verdict `the rules failed` and a cleared overlay. Fault events such as F2 twitch also carry W8 verdict `honest mistake, not aggression` with no argument, so FR-3 verdicts disappear on those steps. Side-by-side end states therefore show divergent objects but no divergent final verdicts.
+- ✅ Keep event `outcome` on the overlay when a verdict arrives without an `argument`
+  - `OverlayRenderer.renderVerdict` keeps `getVerdictOverlay()` when events carry only `outcome` (final `settle`, fault W8, etc.)
+- ✅ Write test_should_show_final_verdict_when_outcome_has_no_argument
+  - Representative final `settle` exposes final `rules held` verdict with no argument overlay
+- ✅ Assert side-by-side final overlays diverge: default `rules held` vs preempt-first `rules failed`
+  - Side-by-side integration test asserts `getVerdictOverlay()` summaries on both panes at last step
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 corrections against `src/visualizer.ts`, `src/renderer.ts`, all six integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Outcome-only events keep `getVerdictOverlay()`: representative final `settle` shows `rules held`, preempt-first final `mine` shows `rules failed`, and side-by-side panes diverge on those verdicts; claim overlay still exposes argument plus intermediate verdict; showcase load still renders F1 at `{22,18}` and final used `ore-F4`; tests pass 49/49.
+  - Found: round 2 named F2 twitch W8 verdicts, and those overlays now render, but no integration test stops on a `fault` event and asserts `honest mistake, not aggression`. Full `showcase.jsonl` ends with restitution argument `stolen ore goes back to F4` and final `rules held`, while the showcase load test never reads the overlay. Full showcase also has eight outcome-only events, including `fault: F1 takes 3 ore from F3 by mistake` and contract `agreed` / `released` proposes, none of which are asserted. Plan §6 still lists only the original robots/deposits and brandish sketches plus the later catalog sketch, and omits the argument, side-by-side, malformed, and final-verdict integration tests.
+- ✅ Write test_should_show_w8_verdict_when_fault_event_has_no_argument
+  - Representative F2 `fault` stops with W8 `honest mistake, not aggression` on `getVerdictOverlay()` only
+- ✅ Assert full showcase.jsonl final overlay exposes the restitution argument and `rules held` verdict
+  - Showcase integration test asserts final `stolen ore goes back to F4` argument plus final `rules held` verdict
+- ✅ Align plan §6 integration tests with argument overlay, side-by-side, malformed, and final-verdict coverage
+  - Plan §6 sketches updated to match `tests/integration.test.ts` (catalog test kept as FR-10 follow-on)
+- ✅ Review round 4: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-3 corrections against `src/visualizer.ts`, `src/renderer.ts`, all seven integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Representative F2 `fault` exposes W8 `honest mistake, not aggression` with no argument overlay; full showcase ends with proposal `stolen ore goes back to F4`, prevailed F4, and final `rules held`; plan §6 now sketches argument, brandish, side-by-side, malformed, final-verdict, and W8 integration tests; tests pass 50/50.
+  - Found: the showcase final overlay assertion checks proposal and prevailed F4, but not objections `D claims the ore it holds`, selfApplication `the last seizure uses the same restitution rule as the earlier ones`, or argument ruleNames `restitution`/`R7`, even though FR-3 requires objections and self-application. The W8 test stops on the first representative twitch only; full `showcase.jsonl` `fault: F1 takes 3 ore from F3 by mistake` renders `honest mistake: F1 owes F3 3 ore` and is unasserted. Shift-4 `F2 is asked to stand down and does: it was a fault` is also outcome-only (`F2 stood down; it was a fault`) and unasserted.
+- ✅ Assert full showcase.jsonl final overlay exposes restitution objections, selfApplication, and ruleNames
+  - Showcase integration test asserts D objection, restitution `selfApplication`, and `restitution`/`R7` rule names on final overlay
+- ✅ Write test_should_show_w8_verdict_when_mistaken_take_fault_has_no_argument
+  - Full showcase stops on `F1 takes 3 ore from F3 by mistake`; verdict `honest mistake: F1 owes F3 3 ore` and used `ore-F3`
+- ✅ Write test_should_show_stand_down_verdict_when_shift4_settle_has_no_argument
+  - Full showcase shift-4 outcome-only F2 stand-down settle shows `F2 stood down; it was a fault` with prevailed `crew`
+- ✅ Review round 5: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-4 corrections against `src/visualizer.ts`, `src/renderer.ts`, all nine integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Showcase final overlay exposes D's objection, restitution `selfApplication`, and `restitution`/`R7`; mistaken-take fault shows W8 `honest mistake: F1 owes F3 3 ore` with used `ore-F3`; shift-4 F2 stand-down shows `F2 stood down; it was a fault` with prevailed `crew`; tests pass 52/52.
+  - Found: plan §6 still omits the mistaken-take and shift-4 stand-down integration tests added in round 4. The showcase final overlay assertion checks `getVerdictOverlay()` but not `getArgumentOverlay().outcome`, while the claim overlay test does assert nested outcome and the full-run argument overlay carries that same final verdict. Full `showcase.jsonl` still has four outcome-only contract events (`agreed` hauling proposes and `D releases F1 from its hauling promise`) whose overlays render and stay unasserted.
+- ✅ Align plan §6 with the mistaken-take and shift-4 stand-down integration tests
+  - Plan §6 adds mistaken-take fault, shift-4 stand-down, and outcome-only contract propose sketches
+- ✅ Assert full showcase.jsonl final argument overlay includes nested `rules held` outcome
+  - Showcase test asserts `getArgumentOverlay().outcome` matches `getVerdictOverlay()` final rules held
+- ✅ Write test_should_show_contract_verdict_when_outcome_only_propose_has_no_argument
+  - Full showcase stops on `D releases F1 from its hauling promise`; contract verdict `F1 released from hauling`
+- ✅ Review round 6: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-5 corrections against `src/visualizer.ts`, `src/renderer.ts`, all ten integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Plan §6 now sketches mistaken-take, shift-4 stand-down, and outcome-only contract propose; showcase final argument overlay nests the same `rules held` verdict as `getVerdictOverlay()`; contract test stops on `D releases F1 from its hauling promise` with `F1 released from hauling`; tests pass 53/53.
+  - Found: full `showcase.jsonl` still has two argument-only events whose overlays render and stay unasserted: shift-4 `D charges its drill at the others` shows proposal `D may charge its drill again` with no verdict, and shift-5 `D is asked to stand down and refuses` shows `D may refuse to stand down` with no verdict. Eighteen showcase events have neither argument nor outcome; after the F1 claim overlay, the later mine clears argument and verdict and shows four used drills, and no test asserts that clear. Representative `strike` renders used `drill-D` at D `{74,22}` with argument `the crew may stop D`, rules `K7`/`proportional force`, and verdict `D is stopped this shift`, and no integration test stops on that strike.
+- ✅ Write test_should_show_argument_overlay_when_argument_has_no_outcome
+  - Full showcase shift-4 `D may charge its drill again` shows argument with W7/K7 and no verdict
+- ✅ Write test_should_clear_overlay_when_event_has_neither_argument_nor_outcome
+  - After representative claim, step-3 `mine` clears overlay and renders four used miner drills
+- ✅ Write test_should_show_used_drill_and_proportional_force_overlay_when_strike
+  - Representative `strike` renders used `drill-D`, proportional-force argument, and `D is stopped this shift`
+- ✅ Align plan §6 with argument-only, overlay-clear, and strike integration tests
+  - Plan §6 sketches added for argument-only, overlay-clear, and strike integration tests
+- ✅ Review round 7: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-6 corrections against `src/visualizer.ts`, `src/renderer.ts`, all thirteen integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Shift-4 argument-only brandish shows `D may charge its drill again` with W7/K7 and no verdict; representative mine after claim clears overlay and lists four miner drill ids; representative strike renders used `drill-D` with proportional-force argument and `D is stopped this shift`; plan §6 sketches those three tests; tests pass 56/56.
+  - Found: the argument-only overlay test checks proposal, objections, rule names, and prevailed crew, but not selfApplication `D would treat a second arming by a miner as a threat`, even though FR-3 requires self-application. Shift-5 `D is asked to stand down and refuses` is the remaining argument-only event and still unasserted: proposal `D may refuse to stand down`, objection `refusal after visible arming is aggression the crew can prove`, and no verdict. The overlay-clear test asserts miner drill ids only, so a renderer that left those drills `brandished` would still pass, while the mining event actually renders all four as `used`.
+- ✅ Assert argument-only overlay exposes selfApplication `D would treat a second arming by a miner as a threat`
+  - Shift-4 brandish argument-only test asserts second-arming `selfApplication` on overlay
+- ✅ Write test_should_show_argument_overlay_when_shift5_refuse_has_no_outcome
+  - Full showcase shift-5 refuse threaten shows refusal proposal, aggression objection, W7/K7, no verdict
+- ✅ Assert overlay-clear mining event renders four miner drills as used
+  - Overlay-clear test uses full `toEqual` on `kind: used` and miner positions for all four drills
+- ✅ Align plan §6 with the shift-5 refuse argument-only integration test
+  - Plan §6 adds shift-5 refuse sketch; overlay-clear sketch notes used drills at positions
+- ✅ Review round 8: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-7 corrections against `src/visualizer.ts`, `src/renderer.ts`, all fourteen integration tests, full `showcase.jsonl`, representative and preempt-first JSONL, `malformed.jsonl`, plan §6, spec FR-3/FR-4/FR-7 and acceptance, and `npm test`. Shift-4 argument-only brandish asserts selfApplication `D would treat a second arming by a miner as a threat`; shift-5 refuse shows proposal `D may refuse to stand down`, objection `refusal after visible arming is aggression the crew can prove`, selfApplication, W7/K7, and no verdict; overlay-clear mine renders four miner drills as `used` at robot positions; plan §6 sketches the refuse test and used-drill overlay-clear assertion; tests pass 57/57.
+  - Found: no remaining integration overlay, object, fixture, plan §6, or test mismatches for this section. Argument-plus-outcome, argument-only, outcome-only, and neither overlay modes are asserted; brandished `drill-D`, used `ore-F3`/`ore-F4`/`drill-D`, and four used miner drills are asserted; side-by-side panes still diverge on objects and `rules held` vs `rules failed`. The catalog representation sketch stays with the FR-10 follow-on section. The manual-review chain for this section terminates here.
+- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for integration tests
+
+### Affordance catalog representations (spec FR-10)
+
+- [ ] Add closed RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject types matching the affordance research
+- [ ] Parse init sceneObjects and event robotKind, colonyAct, affordances, and catalogIds, rejecting unknown catalog ids or representation kinds
+- [ ] Render all 68 catalog entries as manipulator poses, icons, or movement sequences and highlight the ids named by the current event
+- [ ] Add fixtures whose init lists every kind, affordance, action kind, and colony unit act with its representation
+- [ ] Write test_should_render_all_68_catalog_representations_when_init_loaded
+- [ ] Write test_should_highlight_catalog_entries_when_event_names_kind_action_and_affordances
+- [ ] Write test_should_reject_unknown_catalog_id_or_representation_when_invalid
 - [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for integration tests
+- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for affordance catalog representations
 
 ---
 
@@ -329,6 +455,7 @@ priority: Medium
 - [ ] Implement ActionKind closed union
 - [ ] Implement InitMessage and EventMessage types
 - [ ] Implement RobotMorphology and ObjectUse
+- [ ] Implement RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject closed types
 - [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
@@ -352,6 +479,7 @@ priority: Medium
 - [ ] Implement free-2D world and deposit rendering
 - [ ] Implement robot rendering with morphology (arms/legs)
 - [ ] Implement object brandish and use rendering
+- [ ] Implement catalog rendering for robot kinds, affordances, action kinds, and colony unit acts as manipulator poses, icons, or movement sequences
 - [ ] Implement argument overlay and auto-generated rule-name annotations
 - [ ] Run unit tests: relevant SceneRenderer test files
 - [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
@@ -385,7 +513,7 @@ priority: Medium
 
 - [ ] Add local WebSocket or SSE listener to the ae binary
 - [ ] Emit InitMessage then EventMessage sequence matching the schema
-- [ ] Ensure all representable elements (land, morphology, objects) are present in the stream
+- [ ] Ensure all representable elements (land, morphology, objects, and the 68 catalog representations) are present in the stream
 - [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
@@ -428,6 +556,7 @@ priority: Medium
 - [ ] User can pause, step, and compare two variants (spec 5)
 - [ ] Exported clip is reproducible from the original seed (spec 5)
 - [ ] All representable elements implied by the event stream are shown (spec 5)
+- [ ] Each robot kind, affordance type, action kind, and colony unit act appears with its own manipulator, icon, or movement representation (spec 5, FR-10)
 - [ ] Same seed and options produce identical sequences live or from JSONL (spec 5)
 - [ ] Windows + Edge run instructions in README.md are accurate and complete
 
