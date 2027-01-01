@@ -27243,12 +27243,13 @@ theorem for_its_own_sake {S R T A : Type} (has : S → R → T → Prop) (body :
 end AE.OwnSake
 
 /-!
-## Its owner's to say (#563)
+## Its owner's to say (#563, #564)
 
 What may others do with a thing while its owner isn't using it? By `gap_fixed` (#113) exactly what fits every situation that they can't rule out. That its owner begins a use is never ruled out, and for each thing that others might do there is a use that it would stop.
+And a rule that each can get out of by an act of its own, whatever the case, binds nobody.
 -/
 namespace AE.OwnersSay
-variable {V W : Type}
+variable {V W S A : Type}
 
 /-- **Nothing is open in the meantime**, if for whatever others may do there is some use which its owner may begin and which that would stop. No premise is added to #113's two. -/
 theorem nothing_meanwhile (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop) (safe : AE.Gap.Safe fit possible permit)
@@ -27259,5 +27260,9 @@ theorem nothing_meanwhile (fit : V → W → Prop) (possible : W → Prop) (perm
 /-- **Nor does it forbid for nothing**: to shut all that is what #113's other condition lets stand there. -/
 theorem shut_is_sparing (fit : V → W → Prop) (possible : W → Prop) (any : ∀ v, ∃ w, possible w ∧ ¬ fit v w) : AE.Gap.Sparing fit possible fun _ => False :=
   fun v _ => any v
+
+/-- **A rule that can be stepped round binds nobody** that steps round it: if in every case some act of one's own, free to one, takes one out of it, then there is a way to act by which one is never bound. -/
+theorem binds_nobody (bound : S → A → Prop) (free : S → A → Prop) (round : ∀ s, ∃ a, free s a ∧ ¬ bound s a) : ∃ act : S → A, ∀ s, free s (act s) ∧ ¬ bound s (act s) :=
+  ⟨fun s => (round s).choose, fun s => (round s).choose_spec⟩
 
 end AE.OwnersSay

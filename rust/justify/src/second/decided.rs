@@ -304,7 +304,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534 546 549 554 558"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
@@ -411,6 +411,64 @@ pub fn rules_side_by_side() -> Result<String, String> {
         new.push("a pair in `TOLD_APART` parts no longer".into());
     }
     if new.is_empty() { Ok(out) } else { Err(new.join("\n")) }
+}
+
+/// What one can bring about by itself, at once and at no cost: a word, a sign, or to begin some use. With each, what it is turned to. Not to let go, to agree or to give something up: by that one gives away what one has.
+const FREE: [(F, bool, &str); 2] = [(F::showed, true, "it says so, or puts up a sign"), (F::idle, false, "it begins some use, whatever use")];
+
+/// Where a free act of its own gets somebody out of what a rule lays on it (#564). Such a rule binds only whoever doesn't know that, or is honest. The reasons for which it may be all the same:
+const MAY_BE: &[(&str, F, &str)] = &[
+    ("#489", F::idle, "to use a thing is to not have walked off: here the use is what is asked for, and no way round it"),
+];
+
+/// The rules by which the decisions of #563 stood until then, as they were coded.
+fn until_563() -> Vec<Decided> {
+    vec![
+        d!("#387" Goes "Must it bear a change to its thing?" [shown showed says_no] |w| w.shown && !w.showed; "its word is enough" w.shown && !w.says_no; "never" false),
+        d!("#436" Goes "Is its idle house open to one without a home?" [idle o_back] |w| w.idle && w.o_back; "to whoever comes" w.idle; "to nobody" false),
+        d!("#438" Goes "Is open what it surely won't use?" [sure idle o_wants] |w| w.sure && w.idle; "title to the letter" false; "to whoever is in want" w.sure && w.idle && w.o_wants),
+        d!("#442" Goes "Is its idle house open to one that gave up its own home?" [idle o_back o_part] |w| w.idle && w.o_back; "to whoever stands there without one" w.idle; "not to one that did it for this" w.idle && !w.o_part),
+        d!("#466" Goes "Must it let one into a room that it doesn't use?" [idle says_no o_wants] |w| w.idle; "its word is enough" w.idle && !w.says_no; "if the other is in want" w.idle && w.o_wants),
+        d!("#469" Goes "Must it let one in that couldn't go again, though it may need the room?" [idle sure o_back o_part] |w| w.idle && (w.sure || w.o_back); "if it had no part in its want" w.idle && (w.sure || w.o_back || !w.o_part)),
+        d!("#474" Goes "Must it let one in that was only promised a seat?" [idle o_back third] |w| w.idle && w.o_back; "a promise is enough" w.idle && (w.o_back || w.third); "nothing is" false),
+    ]
+}
+
+/// The decisions that one can step round: with the fact that does it, and in how many scenarios.
+fn ways_round(all: &[Decided]) -> Vec<(&'static str, F, usize)> {
+    let mut found = vec![];
+    for d in all {
+        let ws = worlds(d.facts);
+        for (f, to, _) in FREE {
+            let Some(i) = d.facts.iter().position(|g| *g == f) else { continue };
+            let other = |k: u32| ws.iter().find(|(j, _)| *j == k ^ 1 << i).map(|(_, w)| (d.ours)(w));
+            let out = ws.iter().filter(|(k, w)| (d.ours)(w) && (k >> i & 1 == 1) != to && other(*k) == Some(false)).count();
+            if out > 0 {
+                found.push((d.of, f, out));
+            }
+        }
+    }
+    found
+}
+
+/// Stepped round (#564). Does a free act of its own, a word, a sign or some use begun, get somebody out of what a coded decision lays on it? None may be so, unless `MAY_BE` says why. Asked of the rules as they stood until #563 it finds them.
+pub(super) fn stepped_round() -> Check {
+    let all = decided();
+    let now = ways_round(&all);
+    let new: Vec<_> = now.iter().filter(|(of, f, _)| !MAY_BE.iter().any(|m| (m.0, m.1) == (*of, *f))).collect();
+    if !new.is_empty() {
+        return Err(format!("one can step round these by oneself, at no cost; change them, or say in `MAY_BE` why it may be so: {new:?}"));
+    }
+    if let Some(m) = MAY_BE.iter().find(|m| !now.iter().any(|n| (n.0, n.1) == (m.0, m.1))) {
+        return Err(format!("named in `MAY_BE`, and can't be stepped round: {} {}", m.0, m.2));
+    }
+    let before = until_563();
+    let then = ways_round(&before);
+    if then.len() != before.len() {
+        return Err(format!("the old rules, and those it finds: {} {then:?}", before.len()));
+    }
+    counts(then.iter().map(|(of, _, n)| format!("{of} {n}")).collect::<Vec<_>>().join(", "), "#387 2, #436 1, #438 2, #442 2, #466 4, #469 6, #474 2")?;
+    Ok(all.iter().chain(&before).map(|d| worlds(d.facts).len() as u64).sum())
 }
 
 /// A sentence that might hold of all decisions: what it says, whom it speaks of, and when a scenario goes against it. `on` says of a fact whether it holds, and nothing if the decision doesn't ask it.

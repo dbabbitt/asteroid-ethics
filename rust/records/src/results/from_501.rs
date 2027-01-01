@@ -890,4 +890,18 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 564,
+        title: "Stepped round",
+        says: "How did the mistake of #563 stand so long? #113 put in as a fact *what others can't rule out*, and nobody asked who makes that so. **A rule that one can get out of by a word or an act of one's own, at no cost, binds nobody who knows it.** So it can't be what is right for all: it binds only the honest and the uninformed. Every coded decision is asked now whether the one that it goes against can step round it so. That finds the seven that #563 changed, and no other. *A default is something else:* that one may say otherwise is what it is for.",
+        standing: ToReview,
+        rests: &[R25, R37],
+        on: &[499, 563],
+        lean: &["binds_nobody"],
+        shown: "(`AE.OwnersSay`, any cases and acts); E `ae justify second` (every coded decision, and the seven as they stood)",
+        see: &[372, 433, 480, 522, 542, 547],
+        also: "criticism 8",
+        full: "301-350",
+        ..NONE
+    },
 ];
