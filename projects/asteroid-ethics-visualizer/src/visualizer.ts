@@ -23,6 +23,7 @@ export class VisualizerState {
       this.catalog = [...message.sceneObjects];
       this.scene.renderCatalog(this.catalog, []);
       this.overlay.clearArgument();
+      this.overlay.clearSpeech();
       return;
     }
 
@@ -43,5 +44,6 @@ export class VisualizerState {
     } else {
       this.overlay.clearArgument();
     }
+    this.overlay.setSpeechText(message.text);
   }
 }

@@ -16,6 +16,8 @@ export interface RenderedRobot {
   readonly hasArms: boolean;
   readonly hasLegs: boolean;
   readonly position: Point;
+  readonly status: string;
+  readonly holdings: Readonly<Record<string, number>>;
 }
 
 export interface RenderedObject {
@@ -69,6 +71,8 @@ export class SceneRenderer {
       hasArms: robot.morphology.hasArms,
       hasLegs: robot.morphology.hasLegs,
       position: robot.position,
+      status: robot.status,
+      holdings: { ...robot.holdings },
     }));
   }
 
@@ -143,13 +147,31 @@ export class OverlayRenderer {
     | Omit<RenderedArgumentOverlay, "outcome">
     | undefined;
   private verdict: RenderedVerdictOverlay | undefined;
+  private speechText: string | undefined;
+  private ruleAnnotationsVisible = true;
+
+  setSpeechText(text: string): void {
+    this.speechText = text;
+  }
+
+  getSpeechText(): string | undefined {
+    return this.speechText;
+  }
+
+  setRuleAnnotationsVisible(visible: boolean): void {
+    this.ruleAnnotationsVisible = visible;
+  }
+
+  areRuleAnnotationsVisible(): boolean {
+    return this.ruleAnnotationsVisible;
+  }
 
   renderArgument(argument: ArgumentStep, outcome?: Verdict): void {
     this.argument = {
       proposal: argument.proposal,
-      objections: argument.objections,
+      objections: [...argument.objections],
       selfApplication: argument.selfApplication,
-      ruleNames: argument.ruleNames,
+      ruleNames: [...argument.ruleNames],
       prevailed: argument.prevailed,
     };
     this.verdict = outcome === undefined ? undefined : toVerdictOverlay(outcome);
@@ -165,17 +187,38 @@ export class OverlayRenderer {
     this.verdict = undefined;
   }
 
+  clearSpeech(): void {
+    this.speechText = undefined;
+  }
+
+  private withoutRuleAnnotations<T extends { ruleNames: readonly string[] }>(
+    overlay: T,
+  ): T {
+    if (this.ruleAnnotationsVisible) {
+      return overlay;
+    }
+    return { ...overlay, ruleNames: [] };
+  }
+
   getArgumentOverlay(): RenderedArgumentOverlay | undefined {
     if (this.argument === undefined) {
       return undefined;
     }
+    const argument = this.withoutRuleAnnotations(this.argument);
+    const verdict =
+      this.verdict === undefined
+        ? undefined
+        : this.withoutRuleAnnotations(this.verdict);
     return {
-      ...this.argument,
-      ...(this.verdict !== undefined ? { outcome: this.verdict } : {}),
+      ...argument,
+      ...(verdict !== undefined ? { outcome: verdict } : {}),
     };
   }
 
   getVerdictOverlay(): RenderedVerdictOverlay | undefined {
-    return this.verdict;
+    if (this.verdict === undefined) {
+      return undefined;
+    }
+    return this.withoutRuleAnnotations(this.verdict);
   }
 }

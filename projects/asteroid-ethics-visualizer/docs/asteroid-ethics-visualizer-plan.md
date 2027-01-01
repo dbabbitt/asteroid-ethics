@@ -253,6 +253,19 @@ interface SceneRenderer {
   renderCatalog(objects: readonly CatalogObject[], highlightedIds: readonly string[]): void;
 }
 
+interface OverlayRenderer {
+  renderArgument(argument: ArgumentStep, outcome?: Verdict): void;
+  renderVerdict(outcome: Verdict): void;
+  clearArgument(): void;
+  setSpeechText(text: string): void;
+  getSpeechText(): string | undefined;
+  clearSpeech(): void;
+  setRuleAnnotationsVisible(visible: boolean): void;
+  areRuleAnnotationsVisible(): boolean;
+  getArgumentOverlay(): RenderedArgumentOverlay | undefined;
+  getVerdictOverlay(): RenderedVerdictOverlay | undefined;
+}
+
 interface PlaybackController {
   play(): void;
   pause(): void;
@@ -304,13 +317,31 @@ flowchart TD
 test("should render all robots and deposits when showcase JSONL is loaded", async () => {
   // Arrange: load recorded showcase JSONL
   // Act: feed to StreamConsumer + VisualizerState
-  // Assert: five robots, four deposits, 68 catalog entries, final used ore-F4, full restitution argument, nested rules held outcome, final settle catalogIds highlighted
+  // Assert: five robots, four deposits, 68 catalog entries, F1 mining at {22,18} with ore 18.5, final used ore-F4, full restitution argument, nested rules held outcome, final settle catalogIds highlighted
 });
 
 test("should show argument overlay when argument present", async () => {
   // Arrange: representative claim event
   // Act: render through VisualizerState
   // Assert: proposal, selfApplication, rule names, prevailed party, and intermediate verdict on overlay
+});
+
+test("should set speech from event text and clear speech on init", async () => {
+  // Arrange: representative init then claim event
+  // Act: VisualizerState.apply init, claim, then re-apply init
+  // Assert: getSpeechText undefined after init, equals claim event text after claim, undefined again after second init (clearSpeech)
+});
+
+test("should keep armed owes ore and holds loot statuses on rendered robots", async () => {
+  // Arrange: representative brandish and take events
+  // Act: VisualizerState.apply through each stop
+  // Assert: D armed after brandish; F1 owes ore and D holds loot after take
+});
+
+test("should hide verdict rule names when FR-5 annotation toggle off", async () => {
+  // Arrange: outcome-only fault or verdict overlay
+  // Act: setRuleAnnotationsVisible(false)
+  // Assert: getVerdictOverlay ruleNames empty while summary remains
 });
 
 test("should show brandished object when event kind is brandished", async () => {
@@ -579,10 +610,12 @@ test("should ignore later WebSocket frames after ingest error or disconnect", as
 | Spec criterion | Covered by |
 |----------------|-----------|
 | Showcase latency < 200 ms, all robots and events visible | Integration test + manual timing |
-| Argument reason understandable from visual + overlay | Manual demo + OverlayRenderer unit |
+| Argument reason understandable from visual + overlay | Manual demo + OverlayRenderer unit + integration argument and speech tests |
+| Educational rule-name annotations toggleable (FR-5) | `should_hide_rule_names_when_rule_annotations_toggled_off` and `should_hide_verdict_rule_names_when_annotation_toggle_off` in `tests/scene-renderer.test.ts` |
+| Speech bubbles from event text | `VisualizerState` integration `should_set_speech_from_event_text_and_clear_on_init` |
 | Pause, step, side-by-side comparison | PlaybackController unit + integration |
 | Exported clip reproducible from seed | Exporter integration + JSONL round-trip |
-| All representable elements shown (land, morphology, objects) | SceneRenderer integration + type invariants |
+| All representable elements shown (land, morphology, objects, robot status and holdings) | SceneRenderer integration (`should_render_all_robots_and_deposits_when_showcase_jsonl_loaded`, `should_keep_showcase_statuses_armed_owes_ore_and_holds_loot`) + unit status tests |
 | Each robot kind, affordance type, action kind, and colony unit act has its own manipulator, icon, or movement representation | Catalog fixture + SceneRenderer integration + closed-union types |
 | Identical sequences live vs recorded | `tests/stream-consumer.test.ts` `should_match_recorded_representative_jsonl_when_same_messages_arrive_live` plus integration WebSocket replay sketch in §6 |
 | Live WebSocket/SSE connect and parse errors | `tests/stream-consumer.test.ts` live transport suite (`connect` dispatch, `onStreamError` for event-first/malformed/explode/second-init, `getIngestError` when no handler, invalid URL and refused WebSocket/SSE ports) |

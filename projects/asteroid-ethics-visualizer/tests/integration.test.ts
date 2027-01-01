@@ -67,6 +67,8 @@ describe("integration", () => {
       hasArms: true,
       hasLegs: true,
       position: { x: 22, y: 18 },
+      status: "mining",
+      holdings: { ore: 18.5 },
     });
 
     expect(state.sceneRenderer.getObjects()).toEqual([
@@ -103,6 +105,26 @@ describe("integration", () => {
         .sort();
       expect(highlighted).toEqual([...last.catalogIds].sort());
     }
+  });
+
+  it("should_set_speech_from_event_text_and_clear_on_init", () => {
+    const messages = loadMessages("showcase-representative.jsonl");
+    const state = new VisualizerState();
+    const init = messages[0];
+    expect(init?.type).toBe("init");
+    state.apply(init!);
+    expect(state.overlayRenderer.getSpeechText()).toBeUndefined();
+
+    const claim = messages.find(
+      (message): message is EventMessage =>
+        message.type === "event" && message.text.includes("F1 claims deposit-ore-1"),
+    );
+    expect(claim).toBeDefined();
+    state.apply(claim!);
+    expect(state.overlayRenderer.getSpeechText()).toBe("F1 claims deposit-ore-1 by first use");
+
+    state.apply(init!);
+    expect(state.overlayRenderer.getSpeechText()).toBeUndefined();
   });
 
   it("should_show_argument_overlay_when_argument_present", () => {
