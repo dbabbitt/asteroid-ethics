@@ -13875,6 +13875,35 @@ pub(super) fn when_it_couldnt_go() -> Check {
     Ok(cases)
 }
 
+/// A road that nobody was asked for (#560). A state made A and B pay, and built a road with that on ground that nobody had; beside it lies a field that it calls its own as well, and did nothing to. Somebody walks there and stops nobody, wears it down beyond what it bears, or settles. It is A, a newcomer, somebody that lives there and never paid, or a newcomer that has been made to pay since. B, the state, or one with no part in any of it says no.
+/// Whose word counts? Six rules. Counted: a mere word bars something; something is barred though nobody loses by it; one that put something in loses it by another's act and its word doesn't count; and two are told apart that do the same and paid the same.
+pub(super) fn nobody_asked() -> Check {
+    let mut faults = [[0u32; 4]; 6];
+    let mut cases = 0;
+    for code in 0..72u32 {
+        let (road, act, objector, walker) = (code % 2 == 0, code / 2 % 3, code / 6 % 3, code / 18);
+        cases += 1;
+        // act: 0 walks, 1 wears it down, 2 settles; objector: 0 B, 1 the state, 2 a stranger; walker: 0 A, 1 a newcomer, 2 lives there and never paid, 3 a newcomer that paid since
+        let rule = |r: usize, walker: u32| match r {
+            0 => true,                            // whoever disputes it has a veto
+            1 => objector == 0,                   // whoever paid has one, over all that is called public
+            2 => objector == 1,                   // the state decides
+            3 => objector == 0 && walker == 1,    // whoever paid, against newcomers
+            4 => false,                           // it is open to all, for anything
+            _ => road && objector == 0 && act > 0, // whoever put something in, where that is stopped or spoiled
+        };
+        for (r, f) in faults.iter_mut().enumerate() {
+            let says = rule(r, walker);
+            f[0] += u32::from(says && objector > 0);
+            f[1] += u32::from(says && (act == 0 || !road));
+            f[2] += u32::from(!says && road && objector == 0 && act > 0);
+            f[3] += u32::from(walker == 1 && says != rule(r, 2));
+        }
+    }
+    counts(format!("{faults:?}"), "[[48, 48, 0, 0], [0, 16, 0, 0], [24, 16, 8, 0], [0, 4, 6, 6], [0, 0, 8, 0], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
+
 /// Without R28 (#558). The results that rested on it, by what they took from it: that less goes before more, which is R17 with R19 (#516, #557); besides that, that what leaves a voice goes before what ends it, which is R33; or the sentence itself, how it is read, and what was withdrawn. They have to rest on that now, and nothing may rest on R28 again.
 pub(super) fn without_r28() -> Check {
     const LESS: [u32; 21] = [119, 122, 128, 131, 160, 169, 171, 173, 174, 176, 181, 186, 203, 257, 259, 281, 336, 378, 401, 494, 512];

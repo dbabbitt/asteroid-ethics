@@ -795,4 +795,17 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 560,
+        title: "A road that nobody was asked for",
+        says: "A state makes people pay, and builds a road with it. *May each of them forbid a newcomer to walk there?* The state itself has no word in it. But a dispute gives nobody a veto, or any stranger could shut everything. **Whoever put something in has a say where its own is stopped or spoiled: over settling on the road, and over wearing it down.** To walk there and stop nobody is open to all, under title too (#113). And the field beside it, that the state only *calls* its own, is nobody's, and so is open to whoever comes, also to stay. Newcomers and neighbours are alike in this.",
+        standing: ToReview,
+        rests: &[R5, R7_2, R21, R25, R31, R37],
+        on: &[113, 314, 508],
+        shown: "E `ae justify second` (72 cases, six rules)",
+        see: &[15, 80, 88, 112, 170, 377, 387, 470, 484],
+        also: "immigration and public property; Hoppe and Block on public roads",
+        full: "301-350",
+        ..NONE
+    },
 ];
