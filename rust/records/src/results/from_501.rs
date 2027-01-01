@@ -805,6 +805,11 @@ pub(super) const ROWS: &[Result] = &[
         shown: "E `ae justify second` (72 cases, six rules)",
         see: &[15, 80, 88, 112, 170, 377, 387, 470, 484],
         also: "immigration and public property; Hoppe and Block on public roads",
+        amends: &[88],
+        stand: &[28, 122, 256, 333, 373, 376, 377, 380, 451, 508, 511],
+        gloss: &[
+            (91, "strangers are barred while the thing has an owner: from using it in their own right, and not from a use that gives way"),
+        ],
         full: "301-350",
         ..NONE
     },

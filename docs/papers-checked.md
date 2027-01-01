@@ -309,3 +309,4 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #552 | #562 | not named there |
 | #555 | #562 | not named there |
 | #556 | #561 | the paper says of bread only that whoever has what it makes has its meals |
+| #88 | #560 | kept up |

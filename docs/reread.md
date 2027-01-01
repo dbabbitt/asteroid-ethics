@@ -9,6 +9,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | Result | Since | How to read it |
 |---|---|---|
 | #90 | #377 | evidence for a claim still open is kept: once somebody has begun to look |
+| #91 | #560 | strangers are barred while the thing has an owner: from using it in their own right, and not from a use that gives way |
 | #137 | #377 | a killer is barred from what is left: if it killed by a wrong or a mistake, and not in defence |
 | #152 | #377 | whoever ended somebody may not have what it left: if by a wrong or a mistake, and not in defence |
 | #155 | #372 | what somebody could tell is shown by whoever claims it: where one struck another, it's for the one that struck to show that it couldn't tell |
