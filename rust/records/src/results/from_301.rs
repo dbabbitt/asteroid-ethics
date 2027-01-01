@@ -995,6 +995,14 @@ pub(super) const ROWS: &[Result] = &[
         see: &[88, 111, 136, 137, 148, 149, 152, 170, 231, 314, 339, 372, 373],
         amends: &[88, 111, 148, 373],
         full: "301-350",
+        stand: &[28, 91, 117, 122, 164, 166, 168, 177, 182, 188, 189, 209, 247, 248, 292, 333, 343, 344, 345, 352, 374, 376],
+        gloss: &[
+            (90, "evidence for a claim still open is kept: once somebody has begun to look"),
+            (137, "a killer is barred from what is left: if it killed by a wrong or a mistake, and not in defence"),
+            (152, "whoever ended somebody may not have what it left: if by a wrong or a mistake, and not in defence"),
+            (170, "#111 holds of what nobody owns: once somebody has begun to look"),
+            (256, "what is held together stays with those that hold it: but not with one that ended its partner"),
+        ],
         ..NONE
     },
     Result {

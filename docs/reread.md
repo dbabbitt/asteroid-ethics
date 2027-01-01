@@ -2,25 +2,32 @@
 
 When a result is changed, those that name it are read again. Most stand. Some have a sentence that no longer holds as it was written, though what they are about isn't touched. *Their texts stay as they were,* and here is how to read them now.
 
-This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, sixteen with the most behind them have been gone through as well (#370, #372, #405, #418, #422, #440, #455, #456, #469, #480, #484, #522, #524, #533, #536, #542). `ae records reread` says how much is left.
+This began with #550, since #546 had found a result that rested on one that was changed and that nobody had gone back to. Of what was changed before that, twenty with the most behind them have been gone through as well (#370, #372, #377, #405, #418, #422, #440, #455, #456, #469, #478, #479, #480, #484, #522, #524, #527, #533, #536, #542). `ae records reread` says how much is left.
 
 *Printed from `rust/records` by `ae records write`: change it there.*
 
 | Result | Since | How to read it |
 |---|---|---|
+| #90 | #377 | evidence for a claim still open is kept: once somebody has begun to look |
+| #137 | #377 | a killer is barred from what is left: if it killed by a wrong or a mistake, and not in defence |
+| #152 | #377 | whoever ended somebody may not have what it left: if by a wrong or a mistake, and not in defence |
 | #155 | #372 | what somebody could tell is shown by whoever claims it: where one struck another, it's for the one that struck to show that it couldn't tell |
 | #156 | #405 | how much is owed stays at the certain loss: of what others would have chosen. Whether something that happened would have ended the use is the wrongdoer's doubt |
+| #170 | #377 | #111 holds of what nobody owns: once somebody has begun to look |
 | #178 | #405 | as far as it is certain that the victim would have lived: until it would surely be gone |
 | #188 | #536 | a machine nobody could make argue is a good: so is an empty one that would argue only by a mind that is put into it |
 | #188 | #542 | whoever may argue some day is a drone: if what has to be added for that couldn't argue without it |
 | #217 | #550 | a tenant with nowhere else to live isn't put out for saying no: unless its landlord would die otherwise and didn't bring it to this |
 | #218 | #405 | for the death itself nothing is owed: since #399 the care is owed that would have stood in for what the blow took |
 | #222 | #370 | (4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell |
+| #256 | #377 | what is held together stays with those that hold it: but not with one that ended its partner |
 | #280 | #552 | (4), to lie to the neighbour that asks uses none of its means: but if it takes no water because of that, whoever lied owes it the loss |
 | #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
 | #290 | #480 | (1), who is killed turns on whether it chose the harm: no, on whether it does it by an act of its own, also by mistake. Who is held afterwards turns on what it chose |
 | #291 | #522 | (4), whoever would have been told had it asked owes: only if it was shown that there was something to ask |
+| #292 | #479 | a lent thing goes back when its owner says so: if it gave no day |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
+| #339 | #478 | how several that owe the whole settle it between them was left open: #478 (5) has it |
 | #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
 | #344 | #522 | whoever would have been told had it asked answers for what it did by way of others or of nature: only if it was shown that there was something to ask |
@@ -29,13 +36,17 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #352 | #550 | (4), a guest whose leave is over isn't put out even for its host's life: it is, unless its host brought it to this |
 | #354 | #550 | a guest isn't put out though a life be lost by it: while its leave runs |
 | #357 | #522 | what the owner of the other machine could have told by asking counts: only if it was shown that there was something to ask |
+| #359 | #527 | a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun |
+| #360 | #527 | a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun |
 | #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
 | #367 | #550 | the hand waits where the holder lives in the thing or speaks by it: no longer, if the seller would be lost otherwise |
 | #370 | #522 | (4), "told" takes in whoever would have been told had it asked: only if it was shown that there was something to ask |
 | #371 | #533 | a loaf goes back though it be the last, and only a place or the part it speaks with waits: so does what keeps it alive while it does nothing, as the coat it has on |
+| #374 | #479 | its owner's last word on lending counts: but for the days that it had given |
 | #396 | #455 | (3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave |
 | #396 | #550 | the 29 cases are of a guest whose leave still runs |
 | #398 | #480 | (1), a guardian may kill whoever would save itself by killing a blameless danger: that is for a drone, or a robot whose body isn't doing its will, and not for one that is making a mistake |
+| #400 | #527 | a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun |
 | #400 | #550 | no guest is put out to die: while its leave runs, so the buyer that can't pay gives the home back if its seller would die otherwise |
 | #402 | #455 | whoever has a voice in good faith keeps it: unless its owner would fall silent for good |
 | #402 | #550 | whoever was let in isn't put out, not even for its host's life: while its leave runs |
@@ -44,7 +55,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #411 | #522 | the careless are those that would have been told had they asked: only if it was shown that there was something to ask. The others couldn't tell |
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
 | #413 | #455 | the same question of a buyer in good faith whose owner freezes isn't asked: it is now, and the owner has its home back if neither can wait |
-| #413 | #550 | a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that |
+| #413 | #550 | a guest that couldn't go may stay: only till its leave is over, if its host would die otherwise. What it owes stands as it is there |
 | #415 | #440 | whoever comes to a danger that it knew bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
 | #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |

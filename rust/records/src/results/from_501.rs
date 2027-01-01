@@ -340,6 +340,12 @@ pub(super) const ROWS: &[Result] = &[
         see: &[149, 156, 185, 346, 372, 396, 523, 525],
         amends: &[346, 372, 396],
         full: "301-350",
+        stand: &[149, 156, 350, 351, 352, 354, 364, 377, 378, 385, 387, 390, 401, 402, 404, 409, 411, 412, 436, 437, 448, 480, 522, 523, 525],
+        gloss: &[
+            (359, "a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun"),
+            (360, "a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun"),
+            (400, "a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun"),
+        ],
         ..NONE
     },
     Result {
@@ -652,7 +658,7 @@ pub(super) const ROWS: &[Result] = &[
             (402, "whoever was let in isn't put out, not even for its host's life: while its leave runs"),
             (409, "a loan that is over, of a home: here one whose owner had a part in it. Otherwise it goes as if it had come in good faith"),
             (412, "whether it knew decides whether it goes only while its leave runs; after that it decides what it owes"),
-            (413, "a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that"),
+            (413, "a guest that couldn't go may stay: only till its leave is over, if its host would die otherwise. What it owes stands as it is there"),
             (455, "a guest stays, as its host let it in: while its leave runs"),
             (456, "a buyer that can't pay keeps the home since its seller let it in: no longer, if its seller would die otherwise"),
             (461, "let in or lent to: with a leave that still runs"),
@@ -721,7 +727,7 @@ pub(super) const ROWS: &[Result] = &[
     Result {
         n: 555,
         title: "Said without knowing",
-        says: "You say that the bridge holds. You haven't looked, and you know it. By #552 you go free; by #522 you answer only if looking was open to you. *Both miss something.* Whoever says a thing as known lets the other see that it knows. **So whoever lets another take for known what it saw it didn't know answers for the loss that comes of it, as if it had lied.** It needn't have looked: *\"I don't know\" costs nothing.* One that nothing warned answers for nothing. The truth binds nobody, unless it was plainly said for a wrong. Where several misled, each owes the whole, and it is paid once: by the liar first, then by the careless.",
+        says: "You say that the bridge holds. You haven't looked, and you know it. By #552 you go free; by #522 you answer if looking was open to you.  Whoever says a thing as known lets the other see that it knows. **So whoever lets another take for known what it saw it didn't know answers for the loss that comes of it, as if it had lied.** It needn't have looked: *\"I don't know\" costs nothing.* One that nothing warned answers for nothing. The truth binds nobody, unless it was plainly said for a wrong. Where several misled, each owes the whole, and it is paid once: by the liar first, then by the careless.",
         standing: ToReview,
         rests: &[R7_2, R21, R25, R31],
         on: &[180],

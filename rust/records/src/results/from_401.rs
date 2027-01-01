@@ -1072,6 +1072,10 @@ pub(super) const ROWS: &[Result] = &[
         also: "question 024",
         amends: &[180],
         full: "301-350",
+        stand: &[182, 184, 188, 190, 250, 264, 290, 291, 292, 297, 300, 311, 337, 349, 356, 358, 360, 361, 370, 384, 400, 414, 419, 422, 424, 447],
+        gloss: &[
+            (339, "how several that owe the whole settle it between them was left open: #478 (5) has it"),
+        ],
         ..NONE
     },
     Result {
@@ -1086,6 +1090,11 @@ pub(super) const ROWS: &[Result] = &[
         also: "question 020",
         amends: &[82],
         full: "301-350",
+        stand: &[81, 88, 91, 113, 122, 142, 157, 181, 220, 221, 241, 267, 288, 298, 356, 357, 365, 366, 368, 371, 383, 407, 408],
+        gloss: &[
+            (292, "a lent thing goes back when its owner says so: if it gave no day"),
+            (374, "its owner's last word on lending counts: but for the days that it had given"),
+        ],
         ..NONE
     },
     Result {
