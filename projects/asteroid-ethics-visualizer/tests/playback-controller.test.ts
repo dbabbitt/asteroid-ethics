@@ -90,11 +90,25 @@ describe("PlaybackController", () => {
     expect(fastPosition).toBeGreaterThan(slowPosition);
   });
 
-  it("should_reject_negative_speed_when_invalid", () => {
+  it("should_reject_non_positive_speed_when_invalid", () => {
     const playback = new PlaybackController(messages);
-    expect(() => playback.setSpeed(-0.1)).toThrow(/playback speed must be a non-negative finite number/);
-    expect(() => playback.setSpeed(Number.NaN)).toThrow(/playback speed must be a non-negative finite number/);
+    expect(() => playback.setSpeed(0)).toThrow(/playback speed must be a positive finite number/);
+    expect(() => playback.setSpeed(-0.1)).toThrow(/playback speed must be a positive finite number/);
+    expect(() => playback.setSpeed(Number.NaN)).toThrow(/playback speed must be a positive finite number/);
     expect(playback.speedFactor).toBe(1);
+  });
+
+  it("should_not_start_playing_when_already_at_last_message", () => {
+    vi.useFakeTimers();
+    const playback = new PlaybackController(messages);
+    playback.step(messages.length - 1);
+    expect(playback.position).toBe(messages.length - 1);
+
+    playback.play();
+    expect(playback.isPlaying()).toBe(false);
+    vi.advanceTimersByTime(500);
+    expect(playback.position).toBe(messages.length - 1);
+    expect(playback.isPlaying()).toBe(false);
   });
 
   it("should_step_backward_when_delta_negative", () => {
@@ -150,12 +164,35 @@ describe("PlaybackController", () => {
     expect(defaultLast.holdings.F2?.ore).not.toBe(preemptLast.holdings.F2?.ore);
   });
 
+  it("should_pause_as_soon_as_play_first_reaches_last_message", () => {
+    vi.useFakeTimers();
+    const playback = new PlaybackController(messages);
+    const lastIndex = messages.length - 1;
+    playback.step(lastIndex - 1);
+    playback.play();
+    vi.advanceTimersByTime(100);
+    expect(playback.position).toBe(lastIndex);
+    expect(playback.isPlaying()).toBe(false);
+  });
+
+  it("should_pause_when_step_while_playing_lands_on_last_message", () => {
+    vi.useFakeTimers();
+    const playback = new PlaybackController(messages);
+    const lastIndex = messages.length - 1;
+    playback.play();
+    vi.advanceTimersByTime(50);
+    playback.step(lastIndex - playback.position);
+    expect(playback.position).toBe(lastIndex);
+    expect(playback.isPlaying()).toBe(false);
+  });
+
   it("should_pause_when_play_reaches_last_message", () => {
     vi.useFakeTimers();
     const playback = new PlaybackController(messages);
     const lastIndex = messages.length - 1;
     playback.setSpeed(20);
     playback.play();
+    expect(playback.position).toBeLessThan(lastIndex);
     expect(playback.isPlaying()).toBe(true);
 
     vi.advanceTimersByTime(500);

@@ -33,6 +33,9 @@ export class PlaybackController {
     if (this.playing) {
       return;
     }
+    if (this.index >= this.messages.length - 1) {
+      return;
+    }
     this.playing = true;
     this.scheduleTick();
   }
@@ -51,11 +54,14 @@ export class PlaybackController {
     }
     const max = this.messages.length - 1;
     this.index = Math.max(0, Math.min(max, this.index + delta));
+    if (this.playing && this.index >= max) {
+      this.pause();
+    }
   }
 
   setSpeed(factor: number): void {
-    if (!Number.isFinite(factor) || factor < 0) {
-      throw new Error("playback speed must be a non-negative finite number");
+    if (!Number.isFinite(factor) || factor <= 0) {
+      throw new Error("playback speed must be a positive finite number");
     }
     const wasPlaying = this.playing;
     if (wasPlaying) {
@@ -91,6 +97,9 @@ export class PlaybackController {
         return;
       }
       this.index += 1;
+      if (this.index >= this.messages.length - 1) {
+        this.pause();
+      }
     }, delay);
   }
 
