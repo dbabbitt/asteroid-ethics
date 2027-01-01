@@ -267,14 +267,44 @@ priority: Medium
 
 ### Unit tests — SceneRenderer (plan 7)
 
-- [ ] Write test_should_render_robots_with_morphology_when_flags_set
-- [ ] Write test_should_render_brandished_object_when_kind_brandished
-- [ ] Write test_should_render_used_object_when_kind_used
-- [ ] Write test_should_omit_object_when_not_present_in_event
-- [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+- ✅ Write test_should_render_robots_with_morphology_when_flags_set
+  - `tests/scene-renderer.test.ts` renders `mixed-morphology-init.jsonl` robots with F3 `hasLegs: false` and D `hasArms: false` exposed via `getRobots()`
+- ✅ Write test_should_render_brandished_object_when_kind_brandished
+  - Representative brandish event renders `drill-D` as `brandished` in `getObjects()`
+- ✅ Write test_should_render_used_object_when_kind_used
+  - Representative `D takes 5 of F3` renders `drill-D` and `ore-F3` as `used`
+- ✅ Write test_should_omit_object_when_not_present_in_event
+  - Empty `objects` on a move event yields no rendered objects; later `renderObjects([])` clears prior objects
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked the four SceneRenderer tests against `src/renderer.ts`, `mixed-morphology-init.jsonl`, representative JSONL, plan §3 `SceneRenderer`, spec FR-2/FR-7/FR-9 and acceptance (land, morphology, brandished/used objects), and `npm test`. Mixed init renders five robots with F3 `hasLegs: false` and D `hasArms: false`; the brandish event renders `drill-D` as `brandished`; the take event renders `drill-D` and `ore-F3` as `used`; a move event and a later empty `renderObjects([])` omit objects; `renderWorld` stores width 100, height 60, land `asteroid-surface`/`ridge-north`/`crater-south`, and four ore deposits; tests pass 40/40.
+  - Found: the morphology test calls `renderWorld` but never asserts land polygons or deposits, even though spec FR-2/FR-7/FR-9 and plan `renderWorld(world, deposits)` require them. `renderRobots` keeps only `id`, `hasArms`, and `hasLegs`, so mixed-init F3 at `{x:18,y:46}` and a later F1 move from `{x:12,y:12}` to `{x:22,y:18}` leave no rendered position, contrary to FR-2 robot positions and movement. `renderObjects` ignores the plan `positions` argument, so brandished `drill-D` is stored without D's event position `{x:74,y:22}`.
+- ✅ Keep robot `position` on rendered robots so `renderRobots` records init coordinates and later movement
+  - `RenderedRobot` includes `position` copied from each `Robot` on `renderRobots`
+- ✅ Use the `renderObjects` `positions` argument so brandished and used objects keep free-2D coordinates
+  - Map `drill-*` / `ore-*` object ids to robot ids and copy the matching event `positions` entry onto `RenderedObject.position`
+- ✅ Write test_should_render_land_and_deposits_when_world_rendered
+  - Assert `asteroid-surface` / `ridge-north` / `crater-south` land and four ore deposits after `renderWorld` on mixed init
+- ✅ Write test_should_keep_robot_positions_when_move_updates_coordinates
+  - F1 moves from `{12,12}` on init to `{22,18}` when robots are re-rendered with representative move `positions`
+- ✅ Write test_should_place_brandished_object_at_robot_position_when_rendered
+  - `drill-D` at `{74,22}` matches `event.positions.D` on the brandish line
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 corrections against `src/renderer.ts`, all seven SceneRenderer tests, mixed-morphology init, representative and vs JSONL, full `showcase.jsonl`, plan §3 `SceneRenderer`, spec FR-2/FR-7/FR-9 and acceptance (land, morphology, brandished/used objects), and `npm test`. Mixed init keeps F3 at `{x:18,y:46}` with `hasLegs: false` and D at `{x:82,y:14}` with `hasArms: false`; `renderWorld` exposes land `asteroid-surface`/`ridge-north`/`crater-south` and four ore deposits; F1 moves from `{12,12}` to `{22,18}`; brandished `drill-D` sits at D `{74,22}`; used `ore-F3` sits at F3 `{30,38}`; fixture object ids are only `drill-*` and `ore-*`; full showcase, representative, and preempt-first streams render every object at the matching robot position and end at F1 18.5 / F2 17 / F3 15 / F4 20 / D 9 or F2/F3 19.5; tests pass 43/43.
+  - Found: `should_render_used_object_when_kind_used` no longer asserts that rendered `drill-D` and `ore-F3` stay `kind: "used"`. It only checks that some rendered object is used and that those two ids have positions, so a renderer that left `drill-D` brandished and marked only `ore-F3` used would still pass. Spec FR-7 requires threatened or used objects to be shown brandished or used accordingly.
+- ✅ Assert rendered `drill-D` and `ore-F3` stay `used` in test_should_render_used_object_when_kind_used
+  - Full `toEqual` on id, `kind: "used"`, and position for both objects on the representative take event
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 corrections against `src/renderer.ts`, all seven SceneRenderer tests, mixed-morphology init, representative and vs JSONL, full `showcase.jsonl`, plan §3 `SceneRenderer`, spec FR-2/FR-7/FR-9 and acceptance (land, morphology, brandished/used objects), and `npm test`. Take-event `drill-D` and `ore-F3` render as `used` at `{74,22}` and `{30,38}`; brandished `drill-D` stays `brandished` at D `{74,22}`; mixed init keeps F3 `hasLegs: false` at `{18,46}` and D `hasArms: false` at `{82,14}`; land and four deposits still render; F1 still moves from `{12,12}` to `{22,18}`; empty object lists still omit objects; full showcase, representative, and preempt-first streams still place every object at the matching robot position and end at F1 18.5 / F2 17 / F3 15 / F4 20 / D 9 or F2/F3 19.5; tests pass 43/43.
+  - Found: no remaining SceneRenderer world, robot, object, fixture, or test mismatches. The manual-review chain for this section terminates here.
 - [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for SceneRenderer
 
 ### Integration tests (plan 6)
