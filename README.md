@@ -218,7 +218,7 @@ What stands behind it:
 
 - **2425 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
 - **554 results, each listing its assumptions.**
-- **861 published claims** checked, from 82 sources (fans, critics and neighbours).
+- **869 published claims** checked, from 83 sources (fans, critics and neighbours).
 - Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).
 

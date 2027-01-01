@@ -1884,6 +1884,21 @@ On open borders and trade. Searched on 31 December 2026 for what bears on whose 
 | VB5 | If oil belongs to "the people", whoever comes to be counted as the people has it, by force or not. Only owners by what they did will do | 134–138 | C | **agrees** (R31) |
 | VB6 | That force must be agreed to by whoever it is used on can't be so: whoever attacks children may be stopped | 139–141 | A | **agrees** (R7, #196), and it is as #495 has it: consent is asked for where one acts against somebody that did nothing |
 
+## Fuller, *The Morality of Law* (revised edition, 1969)
+
+New Haven: Yale University Press. In hand since 1 January 2027, as a scan; the text was recognised by machine and the pages quoted were read. Read: pp. 37–40, 162–163, 167, 182–186, and of the reply to critics the pages on efficacy and on management (201–202, 206–210). The rest was only searched.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| FU1 | There are eight ways to fail to make law: no rules, secret ones, rules for the past, rules nobody can understand, rules that contradict, rules that ask for what can't be done, rules that change all the time, and rules that aren't applied as announced | 38–39 | A | **agrees**: six of them are what it takes to keep to a norm, seen from the side of whoever makes it ([keeping](../inquiry/keeping.md), R20, R25) |
+| FU2 | If a government breaks this bond altogether, "nothing is left on which to ground the citizen's duty to observe the rules" | 39–40 | A | **agrees**, and it is the nearest to ours that we found. It says that the duty *ends*, and not that the breach was forbidden. That is the rival of #553: excused, and not protected |
+| FU3 | To set out to subject people to rules "involves of necessity a commitment to the view that man is, or can become, a responsible agent, capable of understanding and following rules, and answerable for his defaults" | 162 | A | **agrees**: to understand and to follow are two of the faculties. *"Or can become"* is our drone (#188) |
+| FU4 | To judge by secret rules or rules for the past, or to order what can't be done, is "an affront to man's dignity as a responsible agent". Whoever isn't held able is no longer judged: "we act upon him" | 162–163 | B | **a step is missing for us**: an affront isn't yet something that may be stopped. He draws no limit on force from it on these pages |
+| FU5 | Orders to a subordinate serve the one who orders; rules are followed "in the conduct of his own affairs" | 207–210 | A | **agrees**: whoever only does as it is told keeps to no norm. That is the trained dog of [keeping](../inquiry/keeping.md) |
+| FU6 | His critics, as he quotes one: these are principles of a craft, and poisoning has such principles too. His reply: what "efficacy" means for a whole system of law isn't clear, and the office of whoever makes law has a morality of its own | 201–202, 206 | E | **doesn't touch our step**, which speaks of no aim. It asks what a norm says to the one it asks something of, and not what makes it work |
+| FU7 | Who belongs to the community? The morality of duty can't say. But it can't refuse "the human quality to human beings without repudiating itself" | 182–183 | C | **reading**: here whoever is left out is asked nothing and does no wrong by resisting (`outlaw`, #213) |
+| FU8 | If there is one principle of natural law it is to "open up, maintain, and preserve the integrity of the channels of communication" | 186 | A | **near** to being heard (R33). For him it is an aspiration, which asks to open channels; R33 only forbids to close them |
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
