@@ -1,3 +1,55 @@
+export {
+  AFFORDANCE_KINDS,
+  CATALOG_CATEGORIES,
+  CATALOG_REPRESENTATIONS,
+  COLONY_ACTS,
+  FULL_CATALOG,
+  KNOWN_CATALOG_IDS,
+  ROBOT_KINDS,
+  assertKnownCatalogId,
+  isAffordanceKind,
+  isCatalogCategory,
+  isCatalogRepresentation,
+  isColonyAct,
+  isRobotKind,
+} from "./catalog.ts";
+
+export type {
+  AffordanceKind,
+  CatalogCategory,
+  CatalogObject,
+  CatalogRepresentation,
+  ColonyAct,
+  RobotKind,
+} from "./catalog.ts";
+
+import type {
+  AffordanceKind,
+  CatalogObject,
+  ColonyAct,
+  RobotKind,
+} from "./catalog.ts";
+import {
+  FULL_CATALOG,
+  assertKnownCatalogId,
+  expectedCatalogIds,
+  affordancesSatisfyResearch,
+  requiredEventAffordances,
+  isAffordanceKind,
+  isCatalogCategory,
+  isCatalogRepresentation,
+  isColonyAct,
+  isRobotKind,
+} from "./catalog.ts";
+
+export {
+  affordancesSatisfyResearch,
+  expectedCatalogIds,
+  requiredEventAffordances,
+} from "./catalog.ts";
+
+const CANONICAL_CATALOG_BY_ID = new Map(FULL_CATALOG.map((entry) => [entry.id, entry]));
+
 export const ACTION_KINDS = [
   "mine",
   "claim",
@@ -49,6 +101,7 @@ export interface Deposit {
 
 export interface Robot {
   readonly id: string;
+  readonly kind: RobotKind;
   readonly owner: string;
   readonly role: string;
   readonly position: Point;
@@ -80,12 +133,17 @@ export interface InitMessage {
   readonly world: World;
   readonly deposits: readonly Deposit[];
   readonly robots: readonly Robot[];
+  readonly sceneObjects: readonly CatalogObject[];
 }
 
 export interface EventMessage {
   readonly type: "event";
   readonly step: number;
   readonly action: ActionKind;
+  readonly robotKind: RobotKind;
+  readonly colonyAct?: ColonyAct;
+  readonly affordances: readonly AffordanceKind[];
+  readonly catalogIds: readonly string[];
   readonly robotIds: readonly string[];
   readonly objects: readonly ObjectUse[];
   readonly forceLevel: number;
@@ -244,6 +302,125 @@ function parseEventStatuses(raw: unknown, line: number): EventMessage["statuses"
   return statuses;
 }
 
+function parseRobotKindValue(raw: unknown, label: string): RobotKind {
+  if (raw === undefined) {
+    throw new Error(`${label} is required`);
+  }
+  if (typeof raw !== "string" || !isRobotKind(raw)) {
+    throw new Error(`${label}: unknown robot kind ${String(raw)}`);
+  }
+  return raw;
+}
+
+function parseAffordanceKinds(raw: unknown, label: string): AffordanceKind[] {
+  if (raw === undefined) {
+    throw new Error(`${label}: affordances is required`);
+  }
+  if (!Array.isArray(raw)) {
+    throw new Error(`${label}: affordances must be an array`);
+  }
+  const kinds: AffordanceKind[] = [];
+  for (const [index, item] of raw.entries()) {
+    if (typeof item !== "string" || !isAffordanceKind(item)) {
+      throw new Error(`${label}: unknown affordance kind ${String(item)} at index ${index}`);
+    }
+    kinds.push(item);
+  }
+  if (kinds.length === 0) {
+    throw new Error(`${label}: affordances must name at least one affordance kind`);
+  }
+  if (new Set(kinds).size !== kinds.length) {
+    throw new Error(`${label}: affordances must be unique`);
+  }
+  return kinds;
+}
+
+function parseCatalogIds(raw: unknown, label: string): string[] {
+  if (raw === undefined) {
+    throw new Error(`${label}: catalogIds is required`);
+  }
+  if (!Array.isArray(raw)) {
+    throw new Error(`${label}: catalogIds must be an array`);
+  }
+  for (const [index, item] of raw.entries()) {
+    if (typeof item !== "string") {
+      throw new Error(`${label}: catalogIds[${index}] must be a string`);
+    }
+    assertKnownCatalogId(item, `${label}: catalogIds[${index}]`);
+  }
+  if (raw.length === 0) {
+    throw new Error(`${label}: catalogIds must highlight at least one catalog entry`);
+  }
+  return raw;
+}
+
+function parseCatalogObject(raw: unknown, index: number, label: string): CatalogObject {
+  const objectLabel = `${label}: sceneObjects[${index}]`;
+  if (!isRecord(raw) || typeof raw.id !== "string") {
+    throw new Error(`${objectLabel}: id must be a string`);
+  }
+  assertKnownCatalogId(raw.id, objectLabel);
+  if (typeof raw.category !== "string" || !isCatalogCategory(raw.category)) {
+    throw new Error(`${objectLabel}: unknown catalog category ${String(raw.category)}`);
+  }
+  if (typeof raw.key !== "string") {
+    throw new Error(`${objectLabel}: key must be a string`);
+  }
+  if (typeof raw.representation !== "string" || !isCatalogRepresentation(raw.representation)) {
+    throw new Error(`${objectLabel}: unknown catalog representation ${String(raw.representation)}`);
+  }
+  const catalog: CatalogObject = {
+    id: raw.id,
+    category: raw.category,
+    key: raw.key,
+    representation: raw.representation,
+  };
+  if (raw.position !== undefined) {
+    return { ...catalog, position: parsePoint(raw.position, `${objectLabel}.position`) };
+  }
+  return catalog;
+}
+
+function parseSceneObjects(raw: unknown, label: string): CatalogObject[] {
+  if (raw === undefined) {
+    throw new Error(`${label}: sceneObjects is required`);
+  }
+  if (!Array.isArray(raw)) {
+    throw new Error(`${label}: sceneObjects must be an array`);
+  }
+  const objects = raw.map((item, index) => parseCatalogObject(item, index, label));
+  if (objects.length !== FULL_CATALOG.length) {
+    throw new Error(
+      `${label}: sceneObjects must include all ${FULL_CATALOG.length} catalog entries (got ${objects.length})`,
+    );
+  }
+  const ids = new Set(objects.map((object) => object.id));
+  if (ids.size !== FULL_CATALOG.length) {
+    throw new Error(`${label}: sceneObjects catalog ids must be unique`);
+  }
+  for (const entry of FULL_CATALOG) {
+    if (!ids.has(entry.id)) {
+      throw new Error(`${label}: sceneObjects missing catalog id ${entry.id}`);
+    }
+  }
+  for (const object of objects) {
+    const canonical = CANONICAL_CATALOG_BY_ID.get(object.id);
+    if (canonical === undefined) {
+      continue;
+    }
+    if (
+      object.category !== canonical.category ||
+      object.key !== canonical.key ||
+      object.representation !== canonical.representation
+    ) {
+      throw new Error(
+        `${label}: sceneObjects[${object.id}] does not match affordance research assignment`,
+      );
+    }
+  }
+  return objects;
+}
+
 function parseMorphology(raw: unknown, label: string): RobotMorphology {
   if (!isRecord(raw)) {
     throw new Error(`${label}: morphology must be an object`);
@@ -271,6 +448,7 @@ function parseRobot(raw: unknown, index: number, initLabel: string): Robot {
   }
   return {
     id: raw.id,
+    kind: parseRobotKindValue(raw.kind, `${label}: kind`),
     owner: raw.owner,
     role: raw.role,
     position: parsePoint(raw.position, `${label}.position`),
@@ -346,6 +524,7 @@ export function parseInitMessage(raw: unknown, line: number): InitMessage {
     },
     deposits: raw.deposits.map((deposit, index) => parseDeposit(deposit, index, label)),
     robots: raw.robots.map((robot, index) => parseRobot(robot, index, label)),
+    sceneObjects: parseSceneObjects(raw.sceneObjects, label),
   };
 }
 
@@ -365,10 +544,23 @@ export function parseEventMessage(raw: unknown, line: number): EventMessage {
     throw new Error(`event at line ${line}: objects must be an array`);
   }
 
+  const eventLabel = `event at line ${line}`;
+  let colonyAct: ColonyAct | undefined;
+  if (raw.colonyAct !== undefined) {
+    if (typeof raw.colonyAct !== "string" || !isColonyAct(raw.colonyAct)) {
+      throw new Error(`${eventLabel}: unknown colony act ${String(raw.colonyAct)}`);
+    }
+    colonyAct = raw.colonyAct;
+  }
+
   return {
     type: "event",
     step,
     action: raw.action,
+    robotKind: parseRobotKindValue(raw.robotKind, eventLabel),
+    ...(colonyAct !== undefined ? { colonyAct } : {}),
+    affordances: parseAffordanceKinds(raw.affordances, eventLabel),
+    catalogIds: parseCatalogIds(raw.catalogIds, eventLabel),
     robotIds: parseRobotIds(raw.robotIds, line),
     objects: raw.objects.map((object, index) => parseObjectUse(object, index, line)),
     forceLevel,
@@ -381,6 +573,51 @@ export function parseEventMessage(raw: unknown, line: number): EventMessage {
       : {}),
     ...(raw.outcome !== undefined ? { outcome: parseVerdict(raw.outcome, `event at line ${line}`) } : {}),
   };
+}
+
+export function validateEventCatalog(
+  event: EventMessage,
+  robotKindById: Readonly<Record<string, RobotKind>>,
+  line: number,
+): void {
+  const label = `event at line ${line}`;
+  const actor = event.robotIds[0];
+  if (actor === undefined) {
+    throw new Error(`${label}: robotIds must name the acting robot`);
+  }
+  const initKind = robotKindById[actor];
+  if (initKind === undefined) {
+    throw new Error(`${label}: acting robot ${actor} was not on init`);
+  }
+  if (event.robotKind !== initKind) {
+    throw new Error(
+      `${label}: robotKind ${event.robotKind} does not match init kind ${initKind} for ${actor}`,
+    );
+  }
+  if (
+    !affordancesSatisfyResearch(
+      event.action,
+      event.text,
+      event.colonyAct,
+      event.affordances,
+    )
+  ) {
+    throw new Error(
+      `${label}: affordances do not match affordance research for the action kind and colony act`,
+    );
+  }
+  const expected = expectedCatalogIds(
+    event.robotKind,
+    event.action,
+    event.affordances,
+    event.colonyAct,
+  );
+  const actual = event.catalogIds.slice().sort();
+  if (actual.length !== expected.length || actual.some((id, index) => id !== expected[index])) {
+    throw new Error(
+      `${label}: catalogIds do not match acting kind, action, affordances, and colony act`,
+    );
+  }
 }
 
 export function parseStreamMessage(raw: unknown, line: number): StreamMessage {

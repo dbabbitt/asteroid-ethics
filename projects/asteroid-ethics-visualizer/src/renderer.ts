@@ -1,15 +1,18 @@
 import type {
   ArgumentStep,
+  CatalogObject,
   Deposit,
   ObjectUse,
   Point,
   Robot,
+  RobotKind,
   Verdict,
   World,
 } from "./types.ts";
 
 export interface RenderedRobot {
   readonly id: string;
+  readonly kind: RobotKind;
   readonly hasArms: boolean;
   readonly hasLegs: boolean;
   readonly position: Point;
@@ -19,6 +22,15 @@ export interface RenderedObject {
   readonly id: string;
   readonly kind: "brandished" | "used";
   readonly position: Point;
+}
+
+export interface RenderedCatalogEntry {
+  readonly id: string;
+  readonly category: CatalogObject["category"];
+  readonly key: string;
+  readonly representation: CatalogObject["representation"];
+  readonly highlighted: boolean;
+  readonly position?: Point;
 }
 
 function robotIdForObject(objectId: string): string {
@@ -43,6 +55,7 @@ export class SceneRenderer {
   private deposits: readonly Deposit[] = [];
   private robots: RenderedRobot[] = [];
   private objects: RenderedObject[] = [];
+  private catalog: RenderedCatalogEntry[] = [];
 
   renderWorld(world: World, deposits: readonly Deposit[]): void {
     this.world = world;
@@ -52,6 +65,7 @@ export class SceneRenderer {
   renderRobots(robots: readonly Robot[]): void {
     this.robots = robots.map((robot) => ({
       id: robot.id,
+      kind: robot.kind,
       hasArms: robot.morphology.hasArms,
       hasLegs: robot.morphology.hasLegs,
       position: robot.position,
@@ -80,6 +94,22 @@ export class SceneRenderer {
 
   getObjects(): readonly RenderedObject[] {
     return this.objects;
+  }
+
+  renderCatalog(objects: readonly CatalogObject[], highlightedIds: readonly string[]): void {
+    const highlights = new Set(highlightedIds);
+    this.catalog = objects.map((object) => ({
+      id: object.id,
+      category: object.category,
+      key: object.key,
+      representation: object.representation,
+      highlighted: highlights.has(object.id),
+      ...(object.position !== undefined ? { position: object.position } : {}),
+    }));
+  }
+
+  getCatalog(): readonly RenderedCatalogEntry[] {
+    return this.catalog;
   }
 }
 

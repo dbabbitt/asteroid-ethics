@@ -1,10 +1,11 @@
 import { OverlayRenderer, SceneRenderer } from "./renderer.ts";
-import type { EventMessage, InitMessage, Robot } from "./types.ts";
+import type { CatalogObject, EventMessage, InitMessage, Robot } from "./types.ts";
 
 export class VisualizerState {
   private readonly scene = new SceneRenderer();
   private readonly overlay = new OverlayRenderer();
   private robots: Robot[] = [];
+  private catalog: CatalogObject[] = [];
 
   get sceneRenderer(): SceneRenderer {
     return this.scene;
@@ -19,6 +20,8 @@ export class VisualizerState {
       this.robots = message.robots.map((robot) => ({ ...robot }));
       this.scene.renderWorld(message.world, message.deposits);
       this.scene.renderRobots(this.robots);
+      this.catalog = [...message.sceneObjects];
+      this.scene.renderCatalog(this.catalog, []);
       this.overlay.clearArgument();
       return;
     }
@@ -31,6 +34,7 @@ export class VisualizerState {
     }));
     this.scene.renderRobots(this.robots);
     this.scene.renderObjects(message.objects, new Map(Object.entries(message.positions)));
+    this.scene.renderCatalog(this.catalog, message.catalogIds);
 
     if (message.argument !== undefined) {
       this.overlay.renderArgument(message.argument, message.outcome);

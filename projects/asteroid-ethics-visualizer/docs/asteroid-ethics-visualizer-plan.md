@@ -302,7 +302,7 @@ flowchart TD
 test("should render all robots and deposits when showcase JSONL is loaded", async () => {
   // Arrange: load recorded showcase JSONL
   // Act: feed to StreamConsumer + VisualizerState
-  // Assert: five robots, four deposits, F1 morphology and position, final used ore-F4, full restitution argument, nested rules held outcome on argument overlay
+  // Assert: five robots, four deposits, 68 catalog entries, final used ore-F4, full restitution argument, nested rules held outcome, final settle catalogIds highlighted
 });
 
 test("should show argument overlay when argument present", async () => {
@@ -385,8 +385,62 @@ test("should show used drill and proportional force overlay when strike", async 
 
 test("should render all 68 catalog representations when init is loaded", async () => {
   // Arrange: init with sceneObjects for 6 robot kinds, 12 affordances, 10 action kinds, 40 colony unit acts
+  // Act: render through VisualizerState
+  // Assert: every rendered catalog entry matches FULL_CATALOG research assignments, including colony-adopts/hires manipulator
+});
+
+test("should highlight catalog entries when event names kind action and affordances", async () => {
+  // Arrange: catalog init plus claim event with catalogIds
   // Act: render
-  // Assert: every catalog id from the affordance research is present with representation manipulator, icon, or movement
+  // Assert: highlighted kind, action, and affordance ids
+});
+
+test("should highlight colony act when event names colonyAct", async () => {
+  // Arrange: catalog init plus settle event with colonyAct Collects
+  // Act: render
+  // Assert: highlighted ids equal kind-sim-f, action-settle, Collects affordances, and colony-collects
+});
+
+test("should highlight manipulation when showcase fault is mistaken take", async () => {
+  // Arrange: full showcase mistaken-take fault
+  // Act: stop on fault event
+  // Assert: highlighted ids equal kind-sim-f, action-fault, manipulation, and speech-argument
+});
+
+test("should reject affordances that the act does not require", async () => {
+  // Arrange: mine, strike, fault, or Collects events whose affordances match catalogIds but not research §5/§7
+  // Act: parse through StreamConsumer
+  // Assert: rejects wrong affordance kit and duplicate affordance names
+});
+
+test("should accept research or affordances for claim Demands and breach fault", async () => {
+  // Arrange: claim with speech or work tools only; Demands with cargo and force or visible-arming; breach fault with speech only
+  // Act: parse through StreamConsumer
+  // Assert: accepts research-consistent kits; rejects breach fault that adds visible-arming
+});
+
+test("should reject mismatched catalog ids or missing init robot kind", async () => {
+  // Arrange: init robot without kind, event robotKind mismatch, or extra catalogIds
+  // Act: parse
+  // Assert: rejects missing kind, kind mismatch, and catalogIds inconsistency
+});
+
+test("should reject unknown catalog id or representation when invalid", async () => {
+  // Arrange: init with bogus catalog id or hologram representation; event with unknown catalogIds
+  // Act: parse
+  // Assert: rejects unknown catalog id or representation
+});
+
+test("should reject unknown robot kind affordance or colony act", async () => {
+  // Arrange: event with alien robotKind, telepathy affordance, or Wears colony act
+  // Act: parse
+  // Assert: rejects each unknown closed-union value
+});
+
+test("should reject init when scene objects missing or short", async () => {
+  // Arrange: init without sceneObjects or with fewer than 68 entries
+  // Act: parse
+  // Assert: requires full 68-entry catalog on every init
 });
 ```
 
@@ -411,6 +465,24 @@ test("should reject unknown robot kind, affordance, colony act, or catalog id", 
   // Arrange: init or event with a catalog key outside the closed unions
   // Act: parse
   // Assert: StreamConsumer rejects the message
+});
+
+test("should reject mismatched catalog ids or missing init robot kind", () => {
+  // Arrange: init robot without kind; event robotKind mismatch or extra catalogIds
+  // Act: parse through StreamConsumer
+  // Assert: rejects missing kind and catalogIds consistency
+});
+
+test("should reject affordances that the act does not require", () => {
+  // Arrange: event with affordances and catalogIds that disagree with affordance research §5/§7
+  // Act: parse through StreamConsumer
+  // Assert: rejects mine with locomotion, strike with speech, fault with locomotion only, Collects with locomotion only, duplicate affordances
+});
+
+test("should accept research or affordances for claim Demands and breach fault", () => {
+  // Arrange: claim speech-only or tools-only; Demands cargo plus force or visible-arming; breach fault speech-only
+  // Act: parse through StreamConsumer
+  // Assert: accepts each kit; rejects breach fault with visible-arming
 });
 ```
 

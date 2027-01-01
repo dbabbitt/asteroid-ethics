@@ -434,18 +434,106 @@ priority: Medium
 
 ### Affordance catalog representations (spec FR-10)
 
-- [ ] Add closed RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject types matching the affordance research
-- [ ] Parse init sceneObjects and event robotKind, colonyAct, affordances, and catalogIds, rejecting unknown catalog ids or representation kinds
-- [ ] Render all 68 catalog entries as manipulator poses, icons, or movement sequences and highlight the ids named by the current event
-- [ ] Add fixtures whose init lists every kind, affordance, action kind, and colony unit act with its representation
-- [ ] Write test_should_render_all_68_catalog_representations_when_init_loaded
-- [ ] Write test_should_highlight_catalog_entries_when_event_names_kind_action_and_affordances
-- [ ] Write test_should_reject_unknown_catalog_id_or_representation_when_invalid
-- [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+- ✅ Add closed RobotKind, AffordanceKind, ColonyAct, CatalogRepresentation, and CatalogObject types matching the affordance research
+  - `src/catalog.ts`: 6 kinds, 12 affordances, 40 colony acts, 3 representation kinds; `FULL_CATALOG` with 68 stable ids
+- ✅ Parse init sceneObjects and event robotKind, colonyAct, affordances, and catalogIds, rejecting unknown catalog ids or representation kinds
+  - `src/types.ts` requires `sceneObjects`, init robot `kind`, and event catalog fields
+- ✅ Render all 68 catalog entries as manipulator poses, icons, or movement sequences and highlight the ids named by the current event
+  - `SceneRenderer.renderCatalog` + `VisualizerState` keeps init catalog and highlights `catalogIds` each event
+- ✅ Add fixtures whose init lists every kind, affordance, action kind, and colony unit act with its representation
+  - `scripts/gen-catalog-fixtures.ts` writes `catalog-full-init.jsonl`, `catalog-highlight-event.jsonl`, and invalid catalog JSONL
+- ✅ Write test_should_render_all_68_catalog_representations_when_init_loaded
+  - `tests/catalog.test.ts` loads full init and asserts 68 rendered entries matching `FULL_CATALOG`
+- ✅ Write test_should_highlight_catalog_entries_when_event_names_kind_action_and_affordances
+  - Claim event highlights kind-sim-f, action-claim, and speech/mining affordances; unit check on strike set
+- ✅ Write test_should_reject_unknown_catalog_id_or_representation_when_invalid
+  - Rejects bogus catalog id on init, hologram representation, and unknown `catalogIds` on events
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for affordance catalog representations
+  - Re-checked the catalog types, parser, renderer, `VisualizerState`, catalog fixtures, `tests/catalog.test.ts`, showcase JSONL, plan §2/§6/§7, spec FR-7/FR-9/FR-10 and acceptance, affordance research §§2–7 and §10, and `npm test`. `FULL_CATALOG` has 6 kinds, 12 affordances, 10 action kinds, and 40 colony acts; catalog fixtures render 68 entries; the claim highlight fixture lights `kind-sim-f`, `action-claim`, and the two named affordances; unknown catalog id, `hologram` representation, and unknown event `catalogIds` are rejected; tests pass 60/60.
+  - Found: `showcase.jsonl` init has no `sceneObjects`, and missing `sceneObjects` parses as `[]`, so a full showcase run renders 0 catalog entries even though FR-10 requires init to carry all 68 on every run. Showcase events omit `robotKind`, `affordances`, and `catalogIds`; missing `catalogIds` become `[]`, so playback highlights nothing, and missing `robotKind` defaults to `sim-f`, so D's brandish is parsed as `sim-f`. An init with one valid catalog object is accepted. Research §10.1 assigns `Adopts` and `Hires` to `manipulator`, while `FULL_CATALOG` stores both as `icon`. The 68-entry render test samples three representations only. Highlight coverage never sends a `colonyAct` through parse and `VisualizerState`. `SceneRenderer` robots omit `kind`. Plan §7's unknown robot-kind/affordance/colony-act rejection has no test, though the parser already rejects `alien`, `telepathy`, and world act `Wears`.
+- ✅ Require every init to carry all 68 catalog sceneObjects and reject a missing or short catalog
+  - `parseSceneObjects` requires exactly 68 unique known ids matching `FULL_CATALOG` assignments
+- ✅ Add the 68 catalog sceneObjects to showcase and other existing init fixtures
+  - `gen_fixtures.py` loads `catalog-objects.json`; all generated inits include `sceneObjects` and robot `kind`
+- ✅ Require events to carry robotKind, affordances, and catalogIds, and stamp those fields on showcase events
+  - Parser requires the three event fields; `attach_event_catalog()` stamps every generated showcase event
+- ✅ Set colony-adopts and colony-hires representation to manipulator to match affordance research §10.1
+  - `COLONY_ACT_REPRESENTATION` updates in `src/catalog.ts`
+- ✅ Assert all 68 rendered catalog representations match FULL_CATALOG and the research assignments
+  - Catalog render test compares each rendered entry to `FULL_CATALOG` including adopts/hires manipulator
+- ✅ Write test_should_highlight_colony_act_when_event_names_colonyAct
+  - `catalog-colony-highlight-event.jsonl` settle with `colonyAct: Collects` highlights `colony-collects`
+- ✅ Render robot kind on SceneRenderer robots
+  - `RenderedRobot.kind` copied from `Robot.kind` on `renderRobots`
+- ✅ Write test_should_reject_unknown_robot_kind_affordance_or_colony_act
+  - Rejects `alien`, `telepathy`, and world act `Wears` on events
+- ✅ Align plan §6 and §7 with the catalog fixture, highlight, and rejection tests
+  - Plan §6 adds catalog highlight, colony-act, rejection, and full-init sketches; §7 catalog rejection test documented
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 catalog corrections against `src/catalog.ts`, `src/types.ts`, `src/renderer.ts`, `src/visualizer.ts`, catalog fixtures, showcase JSONL, `tests/catalog.test.ts`, `tests/integration.test.ts`, plan §2/§6/§7, spec FR-7/FR-9/FR-10, acceptance, and testing strategy, affordance research §§5, 7, and 10, and `npm test`. Init now requires all 68 `sceneObjects` matching `FULL_CATALOG`; showcase and other generated inits carry those 68 entries and robot `kind`; events require `robotKind`, `affordances`, and `catalogIds`; `Adopts` and `Hires` are `manipulator`; the 68-entry render test compares every `FULL_CATALOG` assignment; colony `Collects` highlight fixture exists; `RenderedRobot` includes `kind`; unknown `alien`, `telepathy`, and `Wears` are rejected; D brandish highlights `kind-sim-d`; tests pass 64/64.
+  - Found: showcase fault `F1 takes 3 ore from F3 by mistake` stamps `visible-arming` and `speech-argument`, so playback highlights `affordance-visible-arming` even though research §5 assigns mistaken take to manipulation. Spec §6 requires the showcase integration test to assert all 68 catalog representations, and `should_render_all_robots_and_deposits_when_showcase_jsonl_loaded` never reads `getCatalog()`. The colony highlight test only `toContain`s `colony-collects` and `action-settle`. The parser still accepts empty `catalogIds` or `affordances`, `catalogIds` that omit `colony-collects` when `colonyAct` is `Collects`, an extra unrelated `colony-strikes` on a move, and `robotKind: sim-d` while F1 is the actor. Init robot `kind` remains optional and still defaults from role.
+- ✅ Stamp mistaken-take fault events with manipulation and speech-argument and keep twitch faults on visible-arming and speech-argument
+  - `affordances_for_event()` in `gen_fixtures.py` branches mistaken take vs twitch faults
+- ✅ Require event catalogIds to equal the acting kind, action kind, named affordances, and colony act ids, and reject empty affordances or catalogIds
+  - `validateEventCatalog()` via `StreamConsumer` compares sorted `catalogIds` to `expectedCatalogIds()`
+- ✅ Require every init robot to carry kind and reject a missing kind
+  - `parseRobot` requires `kind`; no role fallback
+- ✅ Reject an event whose robotKind does not match the acting robot's init kind
+  - `validateEventCatalog` compares `robotKind` to init `robotIds[0]` kind
+- ✅ Assert showcase integration renders all 68 catalog representations and highlights the final settle catalog set
+  - Showcase integration test asserts `getCatalog()` length 68 and final highlighted ids match last event `catalogIds`
+- ✅ Assert the colony Collects highlight equals kind-sim-f, action-settle, Collects affordances, and colony-collects
+  - Colony highlight test uses full sorted equality on six catalog ids
+- ✅ Write test_should_highlight_manipulation_when_showcase_fault_is_mistaken_take
+  - Full showcase stops on mistaken take; highlights manipulation, not visible-arming
+- ✅ Write test_should_reject_mismatched_catalog_ids_or_missing_init_robot_kind
+  - Rejects missing init `kind`, robotKind mismatch, and extra `colony-strikes` in `catalogIds`
+- ✅ Align plan §6 and §7 with the catalog consistency, init-kind, showcase catalog, and mistaken-take tests
+  - Plan sketches updated for showcase catalog, mistaken-take highlight, and catalog consistency rejection
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 catalog corrections against `src/catalog.ts`, `src/types.ts`, `src/stream.ts`, `src/visualizer.ts`, `gen_fixtures.py`, showcase JSONL, `tests/catalog.test.ts`, `tests/integration.test.ts`, plan §6/§7, spec FR-9/FR-10 and testing strategy, affordance research §§5, 7, and 10, and `npm test`. Mistaken-take faults stamp `manipulation` and `speech-argument`; twitch faults stamp `visible-arming` and `speech-argument`; init robots require `kind`; `validateEventCatalog` rejects kind mismatch and `catalogIds` that do not equal the acting kind, action, affordances, and colony act; empty `affordances` or `catalogIds` are rejected; showcase integration asserts 68 catalog entries and the final settle highlight; colony Collects highlight uses full equality; tests pass 66/66.
+  - Found: FR-10 requires each event to highlight the affordances that act requires, but `StreamConsumer` still accepts a `mine` with `locomotion`, a `strike` with `speech-argument`, a `fault` with only `locomotion`, and `Collects` with only `locomotion` when `catalogIds` match those named affordances. Showcase fixtures currently stamp the research kit, yet the parser does not enforce research §5 or §7. The mistaken-take highlight test uses `toContain` and never asserts `action-fault` or `affordance-speech-argument`.
+- ✅ Require event affordances to be unique and to match the affordance research for the action kind and any colony unit act
+  - `requiredEventAffordances()` and `COLONY_ACT_REQUIRED_AFFORDANCES` in `catalog.ts`; uniqueness in `parseAffordanceKinds`; `validateEventCatalog` enforces research §5/§7 including fault text branches
+- ✅ Write test_should_reject_affordances_that_the_act_does_not_require
+  - Rejects mine/strike/fault/Collects affordance kits and duplicate affordance names
+- ✅ Assert the mistaken-take highlight equals kind-sim-f, action-fault, manipulation, and speech-argument
+  - Mistaken-take catalog test uses full sorted equality on four highlighted ids
+- ✅ Align plan §6 and §7 with the required-affordance rejection test
+  - Plan sketches updated for mistaken-take equality and required-affordance rejection
+- ✅ Review round 4: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-3 catalog corrections against `src/catalog.ts`, `src/types.ts`, `src/stream.ts`, showcase JSONL, `tests/catalog.test.ts`, plan §6/§7, spec FR-10, affordance research §§5–7, and `npm test`. `requiredEventAffordances()` covers all 10 action kinds and 40 colony acts; duplicate affordances are rejected; mine with `locomotion`, strike with `speech-argument`, fault with only `locomotion`, and Collects with only `locomotion` are rejected; mistaken-take highlight equals `kind-sim-f`, `action-fault`, `affordance-manipulation`, and `affordance-speech-argument`; showcase fixtures still load; tests pass 67/67.
+  - Found: research §5 assigns `claim` to speech or work tools, but the parser requires both and rejects a claim with only `speech-argument` or only `mining-work-tools`. Research §7 assigns `Demands` to force or threat plus cargo, but the parser requires `force`, `visible-arming`, and `cargo-hold` together. A breach fault such as `fault: F1 breaks a promise` falls through to `visible-arming` and `speech-argument`, so a speech-only confess kit is rejected even though research §5 lists slip breach beside take and arm and §6 assigns confess to speech.
+- ✅ Accept claim events whose affordances are speech-argument, mining-work-tools, or both
+  - `affordancesSatisfyResearch()` accepts any non-empty subset of the claim options
+- ✅ Accept Demands events whose affordances include cargo-hold and either force or visible-arming
+  - Demands branch requires `cargo-hold` plus `force` or `visible-arming`, with no other affordance kinds
+- ✅ Require breach fault events to highlight speech-argument without forcing visible-arming
+  - Breach text (`break` / `breach`) maps to speech-only fault kit in `faultAffordancesForText()`
+- ✅ Write test_should_accept_research_or_affordances_for_claim_demands_and_breach_fault
+  - Accepts claim, Demands, and breach kits; rejects breach with `visible-arming`
+- ✅ Align plan §6 and §7 with the claim, Demands, and breach-fault affordance tests
+  - Plan sketches updated for flexible claim, Demands, and breach-fault acceptance
+- ✅ Review round 5: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-4 catalog corrections against `src/catalog.ts`, `src/types.ts`, `src/stream.ts`, `src/renderer.ts`, `src/visualizer.ts`, showcase JSONL, `tests/catalog.test.ts`, `tests/integration.test.ts`, plan §6/§7/§8, spec FR-7/FR-9/FR-10, acceptance, and testing strategy, affordance research §§5–7 and §10, sim slip texts in `rust/src/sim.rs`, and `npm test`. Claim accepts speech, work tools, or both, and rejects locomotion or speech-plus-force. Demands accepts cargo plus force or visible-arming, and rejects cargo-only or force-only. Breach text `breaks a promise` accepts speech-only and rejects visible-arming; sim breach text is `fault: {} breaks a promise it made`. Showcase fixtures load with 68 catalog entries; D brandish highlights `kind-sim-d`; final settle highlights cargo and speech; Adopts and Hires remain manipulator; tests pass 68/68.
+  - Found: no remaining catalog representation, highlight, fixture, parser, plan, or test mismatches for this section. Init carries all 68 research assignments; each event highlights the acting kind, action kind, colony act when present, and the affordances that act requires. The manual-review chain for this section terminates here.
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for affordance catalog representations
+  - Staged catalog module, fixtures, validation, catalog tests, regenerated showcase JSONL, plan/tasks through review round 5
 
 ---
 

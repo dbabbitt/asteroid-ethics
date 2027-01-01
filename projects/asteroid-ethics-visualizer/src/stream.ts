@@ -1,7 +1,9 @@
 import {
   parseStreamMessage,
+  validateEventCatalog,
   type EventMessage,
   type InitMessage,
+  type RobotKind,
   type StreamMessage,
 } from "./types.ts";
 
@@ -26,6 +28,7 @@ export class StreamConsumer {
   loadJsonlText(text: string): StreamMessage[] {
     const lines = text.split(/\r?\n/);
     const messages: StreamMessage[] = [];
+    let robotKindById: Record<string, RobotKind> = {};
 
     for (let index = 0; index < lines.length; index++) {
       const line = lines[index];
@@ -51,6 +54,11 @@ export class StreamConsumer {
       const message = parseStreamMessage(parsed, lineNumber);
       if (messages.length === 0 && message.type !== "init") {
         throw new Error(`stream must start with init at line ${lineNumber}`);
+      }
+      if (message.type === "init") {
+        robotKindById = Object.fromEntries(message.robots.map((robot) => [robot.id, robot.kind]));
+      } else {
+        validateEventCatalog(message, robotKindById, lineNumber);
       }
       messages.push(message);
       for (const handler of this.handlers) {

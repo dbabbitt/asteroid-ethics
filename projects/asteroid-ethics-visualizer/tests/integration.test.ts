@@ -55,6 +55,7 @@ describe("integration", () => {
     applyAll(messages, state);
 
     expect(messages).toHaveLength(54);
+    expect(state.sceneRenderer.getCatalog()).toHaveLength(68);
     expect(state.sceneRenderer.getRobots()).toHaveLength(5);
     expect(state.sceneRenderer.getDeposits()).toHaveLength(4);
     expect(state.sceneRenderer.getWorld()?.land.length).toBeGreaterThan(0);
@@ -62,6 +63,7 @@ describe("integration", () => {
     const f1 = state.sceneRenderer.getRobots().find((robot) => robot.id === "F1");
     expect(f1).toEqual({
       id: "F1",
+      kind: "sim-f",
       hasArms: true,
       hasLegs: true,
       position: { x: 22, y: 18 },
@@ -90,6 +92,17 @@ describe("integration", () => {
     };
     expect(overlay?.outcome).toEqual(finalVerdict);
     expect(state.overlayRenderer.getVerdictOverlay()).toEqual(finalVerdict);
+
+    const last = messages[messages.length - 1];
+    expect(last?.type).toBe("event");
+    if (last?.type === "event") {
+      const highlighted = state.sceneRenderer
+        .getCatalog()
+        .filter((entry) => entry.highlighted)
+        .map((entry) => entry.id)
+        .sort();
+      expect(highlighted).toEqual([...last.catalogIds].sort());
+    }
   });
 
   it("should_show_argument_overlay_when_argument_present", () => {

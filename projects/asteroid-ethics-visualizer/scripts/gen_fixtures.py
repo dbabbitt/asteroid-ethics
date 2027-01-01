@@ -7,6 +7,62 @@ from copy import deepcopy
 from pathlib import Path
 
 OUT_DIR = Path(r"C:\GitHub\asteroid-ethics\projects\asteroid-ethics-visualizer\fixtures")
+CATALOG_PATH = OUT_DIR / "catalog-objects.json"
+
+
+def load_scene_objects() -> list[dict]:
+    if not CATALOG_PATH.is_file():
+        raise SystemExit(
+            f"missing {CATALOG_PATH}; run: npx vite-node scripts/gen-catalog-fixtures.ts",
+        )
+    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+
+SCENE_OBJECTS = load_scene_objects()
+
+ACTION_AFFORDANCES: dict[str, list[str]] = {
+    "mine": ["mining-work-tools"],
+    "claim": ["speech-argument", "mining-work-tools"],
+    "threaten": ["visible-arming"],
+    "propose": ["speech-argument"],
+    "strike": ["force"],
+    "settle": ["cargo-hold", "speech-argument"],
+    "fault": ["visible-arming", "speech-argument"],
+    "brandish": ["manipulation", "visible-arming"],
+    "use": ["manipulation", "mining-work-tools"],
+    "move": ["locomotion"],
+}
+
+
+def sim_robot_kind(rid: str) -> str:
+    return "sim-d" if rid == "D" else "sim-f"
+
+
+def affordances_for_event(action: str, text: str) -> list[str]:
+    if action == "fault":
+        lower = text.lower()
+        if "takes" in lower and "mistake" in lower:
+            return ["manipulation", "speech-argument"]
+        if "twitches its drill" in text:
+            return ["visible-arming", "speech-argument"]
+    return list(ACTION_AFFORDANCES.get(action, []))
+
+
+def attach_event_catalog(msg: dict, colony_act: str | None = None) -> None:
+    action = msg["action"]
+    actor = msg["robotIds"][0]
+    affordances = affordances_for_event(action, msg["text"])
+    msg["robotKind"] = sim_robot_kind(actor)
+    msg["affordances"] = affordances
+    catalog_ids = [f"kind-{msg['robotKind']}", f"action-{action}", *[f"affordance-{a}" for a in affordances]]
+    if colony_act is not None:
+        msg["colonyAct"] = colony_act
+        for obj in SCENE_OBJECTS:
+            if obj.get("category") == "colony-act" and obj.get("key") == colony_act:
+                catalog_ids.append(obj["id"])
+                break
+    catalog_ids.sort()
+    msg["catalogIds"] = catalog_ids
 
 POSITIONS = {
     "F1": {"x": 22.0, "y": 18.0},
@@ -91,6 +147,7 @@ WORLD = {
 def robot(rid: str, pos: dict, ore: float, status: str) -> dict:
     return {
         "id": rid,
+        "kind": sim_robot_kind(rid),
         "owner": OWNERS[rid],
         "role": ROLES[rid],
         "position": deepcopy(pos),
@@ -119,6 +176,7 @@ def event(
     pos: dict,
     argument: dict | None = None,
     outcome: dict | None = None,
+    colony_act: str | None = None,
 ) -> dict:
     msg = {
         "type": "event",
@@ -135,6 +193,7 @@ def event(
         msg["argument"] = argument
     if outcome is not None:
         msg["outcome"] = outcome
+    attach_event_catalog(msg, colony_act)
     return msg
 
 
@@ -171,6 +230,7 @@ def init_message(options: str = "--showcase") -> dict:
         "world": deepcopy(WORLD),
         "deposits": deepcopy(DEPOSITS),
         "robots": robots,
+        "sceneObjects": deepcopy(SCENE_OBJECTS),
     }
 
 
@@ -1725,24 +1785,56 @@ def invalid_action_fixture() -> list[dict]:
 
 
 def write_malformed_jsonl(path: Path) -> None:
+    ore = {"F1": 4.0, "F2": 4.0, "F3": 4.0, "F4": 4.0, "D": 4.0}
+    pos = deepcopy(LANDING)
     init = json.dumps(init_message(), ensure_ascii=False, separators=(",", ":"))
-    valid_event = json.dumps(
-        {
-            "type": "event",
-            "step": 0,
-            "action": "move",
-            "robotIds": ["F1"],
-            "objects": [],
-            "forceLevel": 0,
-            "text": "F1 moves",
-            "holdings": holdings_of({"F1": 4.0, "F2": 4.0, "F3": 4.0, "F4": 4.0, "D": 4.0}),
-            "positions": positions_now(LANDING),
-            "statuses": {"F1": "mining", "F2": "mining", "F3": "mining", "F4": "mining", "D": "idle"},
-        },
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
+    move = event(0, "move", ["F1"], [], 0, "F1 moves", ore, pos)
+    stamp_statuses([init_message(), move])
+    valid_event = json.dumps(move, ensure_ascii=False, separators=(",", ":"))
     path.write_text(f"{init}\n{valid_event}\n{{not valid json\n", encoding="utf-8")
+
+
+def write_invalid_object_kind_jsonl(path: Path) -> None:
+    ore = {"F1": 4.0, "F2": 4.0, "F3": 4.0, "F4": 4.0, "D": 4.0}
+    pos = deepcopy(LANDING)
+    msgs = [init_message()]
+    msgs.append(
+        event(
+            0,
+            "brandish",
+            ["D"],
+            [{"id": "drill-D", "kind": "wielded"}],
+            1,
+            "invalid object kind for StreamConsumer rejection tests",
+            ore,
+            pos,
+        ),
+    )
+    write_jsonl(path, msgs)
+
+
+def write_second_init_jsonl(path: Path) -> None:
+    ore = {"F1": 4.0, "F2": 4.0, "F3": 4.0, "F4": 4.0, "D": 4.0}
+    pos = deepcopy(LANDING)
+    msgs = [init_message(), event(0, "move", ["F1"], [], 0, "F1 moves", ore, pos)]
+    stamp_statuses(msgs)
+    msgs.append(init_message())
+    write_jsonl(path, msgs, stamp=False)
+
+
+def write_event_before_init_jsonl(path: Path) -> None:
+    ore = {"F1": 4.0, "F2": 4.0, "F3": 4.0, "F4": 4.0, "D": 4.0}
+    pos = deepcopy(LANDING)
+    ev = event(0, "move", ["F1"], [], 0, "event before init", ore, pos)
+    ev["statuses"] = {
+        "F1": "mining",
+        "F2": "mining",
+        "F3": "mining",
+        "F4": "mining",
+        "D": "idle",
+    }
+    msgs = [ev, init_message()]
+    write_jsonl(path, msgs, stamp=False)
 
 
 def comparison_manifest() -> dict:
@@ -1778,6 +1870,9 @@ def main() -> None:
     write_jsonl(OUT_DIR / "mixed-morphology-init.jsonl", [mixed_morphology_init()], stamp=False)
     write_jsonl(OUT_DIR / "invalid-action.jsonl", invalid_action_fixture(), stamp=True)
     write_malformed_jsonl(OUT_DIR / "malformed.jsonl")
+    write_invalid_object_kind_jsonl(OUT_DIR / "invalid-object-kind.jsonl")
+    write_second_init_jsonl(OUT_DIR / "second-init.jsonl")
+    write_event_before_init_jsonl(OUT_DIR / "event-before-init.jsonl")
     manifest_path = OUT_DIR / "vs-showcase-preempt-first.json"
     manifest_path.write_text(
         json.dumps(comparison_manifest(), ensure_ascii=False, indent=2) + "\n",

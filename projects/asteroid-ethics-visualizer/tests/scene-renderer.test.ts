@@ -67,6 +67,8 @@ describe("SceneRenderer", () => {
     expect(d?.hasArms).toBe(false);
     expect(d?.hasLegs).toBe(true);
     expect(d?.position).toEqual({ x: 82, y: 14 });
+    expect(f3?.kind).toBe("sim-f");
+    expect(d?.kind).toBe("sim-d");
   });
 
   it("should_render_brandished_object_when_kind_brandished", () => {
