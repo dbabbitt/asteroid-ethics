@@ -27,7 +27,7 @@ pub struct Reproduced {
     pub up_to: u32,
 }
 
-pub const REPRODUCED: Reproduced = Reproduced { commit: "e8ee6f5", day: "2026-12-31", theorems: 2421, up_to: 542 };
+pub const REPRODUCED: Reproduced = Reproduced { commit: "1ea4934", day: "2027-01-01", theorems: 2425, up_to: 562 };
 
 /// The sorts of support, for docs/assurance.md: what each establishes, over what, held against what, and what it can't see however often it passes.
 pub struct Sort {
