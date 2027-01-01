@@ -13626,6 +13626,40 @@ pub(super) fn nobody_told_me() -> Check {
     Ok(cases)
 }
 
+/// Led by a lie (#552). One says what isn't so; it chose the loss that comes of it, or it couldn't tell that one would. Whoever hears it could tell better, or couldn't. It acts on it, or doesn't; and what is lost by that is another's, its own, or nothing.
+/// Five rules on who answers. Counted: one chose a loss and doesn't answer for it; the same loss, chosen in the same way, is answered for or not by whose it is; one answers for a loss that it didn't choose, or where there is none; and one that could tell nothing bears in the end what another chose.
+pub(super) fn led_by_a_lie() -> Check {
+    let mut faults = [[0u32; 4]; 5];
+    let mut cases = 0;
+    for bits in 0..8u8 {
+        let [chose, could_tell, acts] = [0, 1, 2].map(|k| bits >> k & 1 == 1);
+        for whose in 0..3u8 {
+            // 0: another's; 1: the hearer's own; 2: nothing is lost. Whoever doesn't act on it loses nothing by it
+            if !acts && whose != 2 {
+                continue;
+            }
+            cases += 1;
+            let lost = whose != 2;
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let liar = |whose: u8| match rule {
+                    0 => false,                                 // a lie uses none of the hearer's means (#50 to the letter)
+                    1 => chose && whose == 0,                   // where the hand did a wrong to another (#180 by its examples)
+                    2 => chose && whose != 2 && !could_tell,    // only if the hearer couldn't have told
+                    3 => true,                                  // every lie is a wrong
+                    _ => chose && whose != 2,                   // whoever chose the loss, whosever it is
+                };
+                let answers = liar(whose);
+                f[0] += u32::from(chose && lost && !answers);
+                f[1] += u32::from(lost && liar(0) != liar(1));
+                f[2] += u32::from(answers && !(chose && lost));
+                f[3] += u32::from(chose && lost && !could_tell && !answers);
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "16 [[4, 0, 0, 2], [2, 4, 0, 1], [2, 0, 0, 0], [0, 0, 12, 0], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
+
 /// When the word ends (#550). One has another's place or voice, and its leave runs or is over. It is there by its own doing since (it knew and could have gone, or hid that it couldn't), or its owner's act brought it to this, or neither. Without the thing it loses something for good or doesn't, and so does its owner. Whoever did it where both did is #547.
 /// Six rules on whether it goes. Counted: one goes whose leave runs, or that its owner's act brought to this; one stays by a word that had ended; one goes for good for less than that; one keeps the thing that can do without. Then the tables are asked, told that one whose leave is over and that neither brought there is as one in good faith.
 pub(super) fn when_the_word_ends() -> Check {

@@ -645,4 +645,21 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 552,
+        title: "Led by a lie",
+        says: "#50 says that a lie uses none of the hearer's means, so that the one deceived answers for what it does, and its deceiver only by one reading. *Does a lie then wrong nobody?* By itself, yes. **But whoever lies so that a loss comes of it has done it itself, with the other's hand for a tool.** That is #180, and it holds too where the loss is the hearer's own: you tell me that the bridge holds, so that I fall. What matters is that the liar chose the loss, and not whose it is. A lie that nothing comes of, or whose teller couldn't tell, is no wrong.",
+        standing: ToReview,
+        rests: &[R7_2, R21, R25, R31],
+        shown: "E `ae justify second` (16 cases, five rules)",
+        see: &[149, 176, 180, 290, 358, 367, 370, 411],
+        also: "[keeping to a norm](../inquiry/keeping.md); Rothbard (fraud as implicit theft)",
+        amends: &[50],
+        stand: &[180, 367, 478],
+        gloss: &[
+            (518, "a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it"),
+        ],
+        full: "301-350",
+        ..NONE
+    },
 ];

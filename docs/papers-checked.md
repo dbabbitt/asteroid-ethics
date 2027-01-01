@@ -13,6 +13,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #9 | #381 | *corrected:* lies and prices |
 | #17 | #386 | not named there |
 | #30 | #381, #383 | *corrected:* lies and prices |
+| #50 | #552 | kept up: what they say of deceit is about whose a thing is |
 | #40 | #386 | kept up |
 | #43 | #439 | *corrected:* the paper had the cost of the search as a premise, and holding one that cannot pay as if it were adopted |
 | #60 | #483 | not named there |

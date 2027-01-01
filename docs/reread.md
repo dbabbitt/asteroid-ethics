@@ -25,4 +25,5 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #456 | #550 | a buyer that can't pay keeps the home since its seller let it in: no longer, if its seller would die otherwise |
 | #461 | #550 | let in or lent to: with a leave that still runs |
 | #462 | #550 | let in: with a leave that still runs |
+| #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |
