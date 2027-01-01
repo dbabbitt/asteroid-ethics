@@ -81,6 +81,7 @@ pub fn proved(lean: &str) -> BTreeSet<String> {
 pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<String> {
     let proved = proved(lean);
     let mut bad = vec![];
+    bad.extend(unclaimed());
     let last = results().count() as u32;
     for (i, r) in results().enumerate() {
         let n = r.n;
@@ -147,5 +148,13 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
         }
         bad.extend(d.since.iter().filter(|s| s.0 <= d.n() || s.0 > last).map(|s| format!("the decision #{} can't have been changed by #{}", d.of, s.0)));
     }
+    bad
+}
+
+/// Claims on results that aren't there, and results without a claim. The first sixty are older than the map: what it says of them goes by what the papers claim.
+fn unclaimed() -> Vec<String> {
+    let all = || crate::claims::MODEL.iter().chain(crate::claims::ENGINE).flat_map(|c| c.of.iter().map(move |n| (*n, c.says)));
+    let mut bad: Vec<String> = all().filter(|(n, _)| crate::result(*n).is_none()).map(|(n, says)| format!("claims.rs: no result #{n}, in {says:?}")).collect();
+    bad.extend(crate::results().filter(|r| r.n > 60 && !all().any(|(n, _)| n == r.n)).map(|r| format!("#{}: no claim on it in claims.rs", r.n)));
     bad
 }

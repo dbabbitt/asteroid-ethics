@@ -131,7 +131,7 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 
 What the project holds is data in `rust/records`, and the pages are printed from it. *The code is the source and the pages follow.* In words alone nobody can ask what rests on what.
 
-1. Change the record: a premise, a result (`src/results/`) or a decision (`src/decisions.rs`). A premise is named by a value of the program, so a slip doesn't compile.
+1. Change the record: a premise, a result (`src/results/`) or a decision (`src/decisions.rs`). A new result also gets a line in `src/claims.rs`: what it claims, what was tried, and what is an input or a reading. A premise is named by a value of the program, so a slip doesn't compile.
 2. `ae records write` prints the tables again and puts the counts right.
 3. `ae records check` says what is wrong, and two tests run it (`rust/tests/records.rs`).
 
@@ -141,11 +141,14 @@ What the project holds is data in `rust/records`, and the pages are printed from
 | what a row says in words names the same premises and results as its data | the two can't drift apart |
 | each theorem is in the Lean file, in the namespace that is named, or there is only one of that name | many theorems have the same last name |
 | nothing takes as given what takes it as given | no circle |
+| every result since #61 has a line in the map for reviewers | nobody has to remember it |
+| what the program finds and we have to explain has its note (`notes.rs`), and no note is about something that is no longer so | a new pattern is looked at when it comes up |
+| a sentence that quotes a count is filled in by the program | three in decisions-as-code.md had drifted (35 for 39, twelve for 11, ten for 16) |
 | two decisions that ask the same facts and part have a reason that tells their cases apart (`TOLD_APART` in `decided.rs`) | else they contradict each other |
 
 *To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through), `overlap` (decisions whose rules are the same), `idle`, `review`.
 
-*What isn't there yet:* the notes in register.md, decisions-as-code.md and priorities.md, and the rows of assurance.md, literature.md, open.md and criticisms.md are still written by hand.
+*What isn't there yet:* literature.md, open.md, criticisms.md and papers-checked.md are still written by hand, and so is whatever stands around the tables. *After a change to a decision,* build again once `ae records write` has written: some checks have the pages built in.
 
 ## <a id="the-premises"></a>The premises in the program, and how to change one
 

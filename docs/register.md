@@ -1,6 +1,6 @@
 # The decisions, and the six priorities they serve
 
-*This page is printed by the program* (`AE_SHOW=1 ae justify decisions`), from the list in `rust/justify/src/second/register.rs`. **That list is what counts:** if a page says otherwise, the page is wrong, and a test fails (#515). The reasons and the rivals are in [decisions.md](decisions.md), and the decisions as small functions in [decisions-as-code.md](decisions-as-code.md).
+*This page is printed by the program* (`ae records write`; `ae justify decisions` shows what it puts in), from the list in `rust/records/src/decisions.rs`. **That list is what counts:** if a page says otherwise, the page is wrong, and a test fails (#515). The reasons and the rivals are in [decisions.md](decisions.md), and the decisions as small functions in [decisions-as-code.md](decisions-as-code.md).
 
 ## The six priorities
 
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-289 decisions: 280 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 103 a check, and 1 neither. The last four that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+289 decisions: 280 in use, 9 not. Of those in use 171 have a row of their own beside their rivals and a check, 5 a row, 103 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 

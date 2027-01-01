@@ -4,12 +4,14 @@
 //! - `premise.rs`, `premises.rs`: the premises. A record names one by a value of `Id`, so none can rest on a premise that doesn't exist.
 //! - `result.rs`, `results/`: the results, a file for each hundred.
 //! - `decision.rs`, `decisions.rs`: the decisions, with their rivals in words. Their rules as code are in ../justify/src/second/decided.rs.
+//! - `claims.rs`: what supports each claim of the papers and the README, for docs/assurance.md.
 //! - `check.rs`: what has to hold of all this together: nothing named that isn't there, and nothing left standing unread on something that was changed.
 //! - `ask.rs`: questions to it (`ae records`): what rests on a premise, what a result changed, what two records have in common.
 //! - `pages.rs`: how the pages are printed.
 
 pub mod ask;
 pub mod check;
+pub mod claims;
 pub mod decision;
 pub mod decisions;
 pub mod pages;

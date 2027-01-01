@@ -45,7 +45,7 @@ fn counts() -> Vec<(String, String, String)> {
 
 /// Every page that is printed from the records, as it is and as it should be.
 pub fn printed() -> Vec<(&'static str, String, Result<String, String>)> {
-    (pages::PAGES.iter().map(|(path, print)| {
+    (pages::PAGES.iter().chain(&ae_justify::second::pages::PAGES).map(|(path, print)| {
         let old = std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
         let new = print(&old);
         (*path, old, new)

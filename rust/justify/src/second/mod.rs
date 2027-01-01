@@ -29,6 +29,8 @@ mod variants;
 mod verdicts;
 mod decided;
 mod faculties;
+mod notes;
+pub mod pages;
 mod priorities;
 mod register;
 

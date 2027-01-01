@@ -1,6 +1,6 @@
 //! How the pages are printed. Each table stands in a page under a header that is found by its words; what is around it is written by hand and stays as it is.
 
-use crate::{decisions, premises, results, Decision, Kind, Premise, Result, Standing};
+use crate::{claims::{self, Claim}, decisions, premises, results, Decision, Id, Kind, Premise, Result, Standing};
 
 fn list(ns: &[u32]) -> String {
     ns.iter().map(|n| format!("#{n}")).collect::<Vec<_>>().join(", ")
@@ -56,9 +56,62 @@ pub fn with_table(page: &str, from: &str, header: &str, rows: &[String]) -> std:
     Ok(format!("{}{}\n{}", &page[..body], rows.join("\n"), &page[body + rest..]))
 }
 
+/// The page with other values in a sentence of it: `said` is the sentence, with `{}` where each goes. It has to be there, and only once.
+pub fn fill(page: &str, said: &str, values: &[&str]) -> std::result::Result<String, String> {
+    let parts: Vec<&str> = said.split("{}").collect();
+    if parts.len() != values.len() + 1 {
+        return Err(format!("{} values for {said:?}", values.len()));
+    }
+    let Some(first) = parts.iter().position(|p| !p.is_empty()) else { return Err("a sentence without words".into()) };
+    // where the sentence ends, if what stands there is it
+    let ends = |from: usize| {
+        let mut at = from;
+        for p in &parts[first + 1..] {
+            let line = page[at..].split('\n').next()?;
+            at += line.find(p).filter(|&i| i < 120)? + p.len();
+        }
+        Some(at)
+    };
+    let found: Vec<(usize, usize)> = page.match_indices(parts[first]).filter_map(|(i, p)| Some((i, ends(i + p.len())?))).collect();
+    let &[(mut start, end)] = found.as_slice() else { return Err(format!("{} times in the page: {said:?}", found.len())) };
+    if first == 1 {
+        start = page[..start].trim_end_matches(|c: char| c.is_ascii_digit()).len();
+    }
+    let new: String = parts.iter().zip(values.iter().chain([&""])).map(|(p, v)| format!("{p}{v}")).collect();
+    Ok(format!("{}{new}{}", &page[..start], &page[end..]))
+}
+
+/// A row of docs/assurance.md. What it leaves out is what its results say.
+pub fn claim_row(c: &Claim) -> String {
+    let of: Vec<&Result> = c.of.iter().filter_map(|n| crate::result(*n)).collect();
+    let or = |s: &str, none: &str| if s.is_empty() { none.to_string() } else { s.to_string() };
+    let lean = if c.lean.is_empty() { or(&of.iter().flat_map(|r| r.lean).map(|n| format!("`{n}`")).collect::<Vec<_>>().join(", "), "–") } else { c.lean.into() };
+    let beyond = if c.beyond.is_empty() {
+        let mut all: Vec<String> = vec![];
+        for r in &of {
+            let its = if r.rests_in.is_empty() { joined(&[&r.rests.iter().map(|p| p.printed()).collect::<Vec<_>>().join(", "), &list(r.on)], ", ") } else { r.rests_in.into() };
+            for p in its.split(", ").filter(|p| !p.is_empty() && ![Id::R1, Id::R2, Id::R3].iter().any(|b| b.printed() == *p)) {
+                if !all.iter().any(|a| a == p) { all.push(p.into()) }
+            }
+        }
+        or(&all.join(", "), "none")
+    } else { c.beyond.into() };
+    let on = if c.of.is_empty() { String::new() } else { format!(" ({})", list(c.of)) };
+    format!("| {}{on} | {lean} | {} | {} | {beyond} |", c.says, c.shown, or(c.matched, "none"))
+}
+
+fn assurance_page(old: &str) -> std::result::Result<String, String> {
+    let r = claims::REPRODUCED;
+    let page = with_table(old, "## The justification model", "| claim |", &claims::MODEL.iter().map(claim_row).collect::<Vec<_>>())?;
+    let page = with_table(&page, "## The kernel engine", "| claim |", &claims::ENGINE.iter().map(claim_row).collect::<Vec<_>>())?;
+    let page = fill(&page, "`./reproduce.sh --all` at commit {} ({}, Lean", &[r.commit, r.day])?;
+    let page = fill(&page, "all the Lean theorems ({} then;", &[&r.theorems.to_string()])?;
+    fill(&page, "It covers the results up to #{}.", &[&r.up_to.to_string()])
+}
+
 /// The pages that are printed from here, each with what makes the new one from the old.
 type Print = fn(&str) -> std::result::Result<String, String>;
-pub const PAGES: [(&str, Print); 3] = [("docs/premises.md", premises_page), ("docs/decisions.md", decisions_page), ("docs/reread.md", reread_page)];
+pub const PAGES: [(&str, Print); 4] = [("docs/premises.md", premises_page), ("docs/assurance.md", assurance_page), ("docs/decisions.md", decisions_page), ("docs/reread.md", reread_page)];
 
 fn premises_page(old: &str) -> std::result::Result<String, String> {
     let of = |kind: Kind| premises::ALL.iter().filter(|p| p.of == kind).map(premise_row).collect::<Vec<_>>();

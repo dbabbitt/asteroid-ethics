@@ -1,6 +1,6 @@
 //! Every decision, in one place (#515): what we hold, whether it is in use, whether the model would be another without it, and which of the six priorities its rival gives up. The list itself is in `rust/records/src/decisions.rs`, **and that is what counts.** docs/decisions.md and docs/register.md are printed, and a test fails if either says otherwise.
 //!
-//! To add a decision: an entry there, and a row in `decided.rs` (or in `ELSEWHERE` there). Then `ae records write`, and `AE_SHOW=1 ae justify decisions` prints docs/register.md.
+//! To add a decision: an entry there, and a row in `decided.rs` (or in `ELSEWHERE` there). Then `ae records write` prints the pages again.
 
 use super::*;
 use super::decided::{decided, turning, worlds, F};
@@ -91,9 +91,9 @@ fn first_column(page: &str) -> impl Iterator<Item = &str> {
     page.lines().filter_map(|l| l.strip_prefix("| #")?.split(" |").next())
 }
 
-struct Read { page: Vec<String>, cases: u64 }
+pub(super) struct Read { pub(super) page: Vec<String>, cases: u64 }
 
-fn read() -> Result<Read, String> {
+pub(super) fn read() -> Result<Read, String> {
     const LIST: &str = include_str!("../../../../docs/decisions.md");
     const LEDGER: &str = include_str!("../../../../docs/premises.md");
     const CHECKS: &str = include_str!("mod.rs");
@@ -261,20 +261,7 @@ pub fn decisions() -> String {
 
 /// The register beside the pages and the rows in `decided.rs` (#515).
 pub(super) fn register() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/register.md");
-    let r = read()?;
-    if std::env::var("AE_SHOW").is_err() {
-        if let Some(row) = r.page.iter().find(|r| !r.starts_with("==") && !PAGE.contains(r.as_str())) {
-            return fail("docs/register.md is out of date", row);
-        }
-        let lines: Vec<&str> = PAGE.lines().collect();
-        for (i, l) in lines.iter().enumerate().filter(|(_, l)| l.starts_with("| ")) {
-            if !lines.get(i + 1).is_some_and(|n| n.starts_with("|--")) && !r.page.iter().any(|r| r == l) {
-                return fail("docs/register.md has a line that the program doesn't", l);
-            }
-        }
-    }
-    Ok(r.cases)
+    read().map(|r| r.cases)
 }
 
 /// Under which priority each sentence of the small model stands (docs/core.md, in its order). Five says two things: that a wrong takes no claim from others is Own as much.

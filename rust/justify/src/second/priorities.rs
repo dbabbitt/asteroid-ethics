@@ -58,7 +58,11 @@ const QUESTIONS: [Question; 10] = [
 
 /// The ten questions put to every scenario of every decision (#504). Counted: in how many somebody speaks; how often each does, first or at all, and says otherwise than the decision; where two that disagree both speak, which of them the decision goes with; and what the decisions say where none speaks.
 pub(super) fn priorities() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/priorities.md");
+    read().map(|r| r.1)
+}
+
+/// What docs/priorities.md says, in parts, and in how many cases it was tried.
+pub(super) fn read() -> Result<(Vec<String>, u64), String> {
     let mut cases = 0u64;
     // for each question: speaks first, and then says otherwise
     let mut each = [[0u32; 2]; 10];
@@ -90,16 +94,17 @@ pub(super) fn priorities() -> Check {
         }
     }
     let spoken: u32 = each.iter().map(|e| e[0]).sum();
-    let mut page = vec![format!("{spoken} of {cases}"), format!("{} for it and {} against it", silent[0], silent[1])];
-    page.extend(QUESTIONS.iter().zip(each).enumerate().map(|(i, (q, e))| format!("| {} | {} | {} | {} |", i + 1, q.0, e[0], e[1])));
+    let mut page = vec!["== count".to_string(), format!("{spoken} of {cases}"), format!("{} for it and {} against it", silent[0], silent[1]), "== questions".into()];
+    page.extend(QUESTIONS.iter().zip(each).zip(notes::SO).enumerate().map(|(i, ((q, e), so))| format!("| {} | {} | {} | {} | {} | {} |", i + 1, q.0, e[0], e[1], so.0, so.1)));
+    page.push("== order".into());
     page.extend(pairs.iter().map(|((a, b), n)| format!("| {} before {} | {} | {} |", a + 1, b + 1, n[0], n[1])));
-    page.extend(against.iter().map(|a| format!("| {} | {} | {} |", a.0, a.1 + 1, a.2)));
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("== priorities\n{}\n== end", page.join("\n"));
-    } else if let Some(row) = page.iter().find(|r| !PAGE.contains(r.as_str())) {
-        return fail("docs/priorities.md is out of date", row);
-    } else if let Some(row) = PAGE.lines().filter(|l| l.starts_with("| ") && l.as_bytes()[2..].iter().any(u8::is_ascii_digit) && !l.contains("Question")).find(|l| !page.iter().any(|r| l.starts_with(r.as_str()))) {
-        return fail("docs/priorities.md has a line that the program doesn't", row);
+    page.push("== otherwise".into());
+    for a in &against {
+        let why = notes::OTHERWISE.iter().find(|n| (n.0, n.1) == (a.0, a.1 + 1)).ok_or(format!("{} says otherwise than question {}: add the reason to `OTHERWISE` in notes.rs", a.0, a.1 + 1))?;
+        page.push(format!("| {} | {} | {} | {} |", a.0, a.1 + 1, a.2, why.2));
     }
-    Ok(cases)
+    if let Some(n) = notes::OTHERWISE.iter().find(|n| !against.iter().any(|a| (n.0, n.1) == (a.0, a.1 + 1))) {
+        return Err(format!("{} goes with question {} by now: take it out of `OTHERWISE`", n.0, n.1));
+    }
+    Ok((page, cases))
 }

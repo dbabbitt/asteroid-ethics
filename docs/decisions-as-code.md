@@ -1,6 +1,6 @@
 # The decisions as code
 
-Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 183 questions, 281 rivals, 34 facts, 1466 scenarios. The tables below are printed by the program (`AE_SHOW=1 ae justify second`), and a test fails if they differ from it.
+Every decision that says whom something goes against stands in `rust/justify/src/second/decided.rs` as a small function, beside its rivals, and is run on every scenario that its facts allow (#499). There are 183 questions, 281 rivals, 34 facts, 1466 scenarios. The tables below and the counts are printed by the program (`ae records write`), and a test fails if they differ from it. The notes in the first table are in `notes.rs` there.
 
 **How to read them.** Each decision judges one robot, called *it*, and whoever is on the other side is *the other*. All use the same list of facts, and a fact always means the same. The answer is yes if it goes against *it*: it gives something up, owes, may be held or struck, is bound, or is made to act.
 
@@ -21,13 +21,13 @@ A row asks whether something goes against somebody. Some decisions ask something
 
 ## What it shows
 
-1. **Want never decides.** Nine decisions ask whether the other is in want, short of losing its life or its voice, and it turns none of them. Ten rivals bring it in. It is the most common thing that rivals add.
+1. **Want never decides.** The other's want, short of losing its life or its voice, is asked about in 9 decisions, and it turns none of them. In 10 a rival brings it in. It is the most common thing that rivals add.
 2. **What one did decides most.** That it had a part turns more decisions than any other fact, and always against it. What becomes of the other comes second, and hardly ever by itself (5).
 3. **No fact cuts both ways within a decision** (the program stops at one that does). Whatever tells against it in one circumstance never tells for it in another. So there are no traps, where one would do better by having done worse.
 4. **Nobody goes without for good unless the other would too.** That holds of all that ask it, without exception. Two rows broke it as first written, #371 (2) and #407. Their full texts say that the other's life is at stake as well, and their short wording had left it out.
-5. **The other's life counts against one that did nothing in ten decisions,** and they are of three kinds. The thing isn't its own (#341, #348, #352, #406, #455), or comes from a wrongdoer (#459, #463). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
+5. **The other's life counts against one that did nothing in 16 decisions,** and they are of three kinds. The thing isn't its own, or its time there is over (#157, #341, #348, #352, #371, #406, #407, #410, #411, #455). Or it comes from a wrongdoer (#459, #463, #502). It loses nothing by it, or nothing that it wouldn't lose anyway (#174, #382). In #131 the words take in that it attacked. *None takes from it what is surely its own and costs it something.*
 6. **Whoever was careless pays, and whoever saw it coming goes.** That it could have told decides what is *owed*, and never by itself that it gives up a place or is held. For that it has to have seen it. *But for one (#379):* whoever buys a thing that somebody needs so as to undo a harm, and could have been told so, gives it up. It loses nothing for good by that, as it has its price back from the seller (#522).
-7. **Rivals mostly leave something out.** They drop a fact that we ask 343 times, and bring one in that we don't 124 times. What they drop most is that it had a part in it, and what becomes of the other. *So 170 of the 281 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 69 only bring something in, and 35 do both.
+7. **Rivals mostly leave something out.** They drop a fact that we ask 343 times, and bring one in that we don't 124 times. What they drop most is that it had a part in it, and what becomes of the other. *So 170 of the 281 are our rule with a question or two less,* and what tells against them is a case in which that question matters. Another 69 only bring something in, and 39 do both.
 
 *In the program's words:* rivals that drop facts only: 170; that bring facts in only: 69; that do both: 39; that ask the same: 3.
 
@@ -205,7 +205,7 @@ The first fact turns the decision only where the second holds. In how many decis
 | the other's own chosen act left it so | the other loses its life or its voice otherwise | 4 |
 | the other can give it back and go again | it makes no use of it now | 4 |
 
-**The combination that comes up most** is that it had a part in it, and that the other would lose its life or its voice. In thirteen decisions its part counts only if that would happen to the other, and in twelve that counts only if it had a part.
+**The combination that comes up most** is that it had a part in it, and that the other would lose its life or its voice. In 13 decisions its part counts only if that would happen to the other, and in 11 that counts only if it had a part.
 
 ## By what is at stake
 

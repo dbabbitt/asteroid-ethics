@@ -3,7 +3,7 @@
 //! **How to read a row.** Every decision judges one robot, called *it*; whoever is on the other side is *the other*. `ours` and each rival answer one question: does it go against *it*? (It has to go, or owes, or may be stopped, or loses its say.) A fact always means the same.
 //! A row is written from the words of the decision, by hand. It shows what follows from those words, and not that they were understood rightly: the check named after the same number in this folder looks at the thing itself.
 //!
-//! To add one: a line in `decided`, then `AE_SHOW=1 ae justify second` prints the tables for docs/decisions-as-code.md. A decision that no row fits goes into `ELSEWHERE`, with the reason.
+//! To add one: a line in `decided`, then `ae records write` prints docs/decisions-as-code.md again. A decision that no row fits goes into `ELSEWHERE`, with the reason.
 
 use super::*;
 use std::collections::{BTreeMap, BTreeSet};
@@ -413,7 +413,11 @@ const SENTENCES: &[Sentence] = &[
 
 /// The decisions as code (#499): every one that says whom something goes against, asked of every scenario that its facts allow, beside its rivals. Every row of docs/decisions.md and every decision of the author's is here or named with a reason, and the tables in docs/decisions-as-code.md are these.
 pub(super) fn decisions_as_code() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/decisions-as-code.md");
+    read().map(|r| r.1)
+}
+
+/// What docs/decisions-as-code.md says, in parts, and in how many cases it was tried.
+pub(super) fn read() -> Result<(Vec<String>, u64), String> {
     const LIST: &str = include_str!("../../../../docs/decisions.md");
     const LEDGER: &str = include_str!("../../../../docs/premises.md");
     let all = decided();
@@ -442,7 +446,7 @@ pub(super) fn decisions_as_code() -> Check {
             cases += ws.len() as u64;
             let apart = ws.iter().filter(|(_, w)| (d.ours)(w) != rival(w)).count();
             if apart == 0 {
-                return fail("a rival that says the same", (d.of, name));
+                return Err(format!("a rival that says the same: {:?}", (d.of, name)));
             }
             rows.push((d.of, d.asks, *name, apart, ws.len()));
             let its: Vec<bool> = (0..d.facts.len()).map(|i| turning(*rival, &ws, i) != (0, 0)).collect();
@@ -473,7 +477,7 @@ pub(super) fn decisions_as_code() -> Check {
             let (a, b) = turn[i];
             // a fact that tells against it here and for it there would be a trap: whoever codes one should look at it
             if a.min(b) > 0 {
-                return fail("a fact that cuts both ways", (d.of, f));
+                return Err(format!("a fact that cuts both ways: {:?}", (d.of, f)));
             }
             n[1] += u32::from(a + b > 0);
             n[2] += u32::from(a > 0);
@@ -502,7 +506,7 @@ pub(super) fn decisions_as_code() -> Check {
         }
     }
     if !idle.is_empty() {
-        return fail("facts that turn nothing", idle);
+        return Err(format!("facts that turn nothing: {:?}", idle));
     }
     // every decision is here, or named with a reason
     let number = |s: &str| s.trim_start_matches(['#', '|', ' ']).chars().take_while(char::is_ascii_digit).collect::<String>();
@@ -512,7 +516,7 @@ pub(super) fn decisions_as_code() -> Check {
     let asked = list.lines().filter(|l| l.starts_with("| #")).chain(LEDGER.lines().filter(|l| l.starts_with("| ") && number(l) != "" && ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author"].iter().any(|p| l.contains(p))));
     let missing: Vec<String> = asked.map(number).filter(|n| !here.contains(n) && n != "499").collect();
     if !missing.is_empty() {
-        return fail("decisions that are neither coded nor excused", missing);
+        return Err(format!("decisions that are neither coded nor excused: {:?}", missing));
     }
     let mut page = vec![String::from("== count"), format!("{} questions, {} rivals, {} facts, {} scenarios", all.len(), rivals, facts.len(), scenarios), format!("rivals that drop facts only: {}; that bring facts in only: {}; that do both: {}; that ask the same: {}", shapes[1], shapes[2], shapes[3], shapes[0])];
     page.push("== facts".into());
@@ -540,13 +544,21 @@ pub(super) fn decisions_as_code() -> Check {
         page.push(format!("| {} | {n} | {} |", s.0, if list.is_empty() { "–".into() } else { list.join(", ") }));
     }
     page.push("== unasked".into());
+    let mut noted = 0;
     // two facts that each turn several decisions of one kind, one against it and one for it, and that no decision of that kind has asked together
     for ((f, k), n) in &kinds {
         for ((g, _), m) in kinds.iter().filter(|e| e.0.1 == *k) {
             if n[0] > 2 && n[1] == 0 && m[1] > 2 && m[0] == 0 && !together.contains(&(*k, *f, *g)) {
-                page.push(format!("| {} | {} | {} |", of_kind(*k), say(*f), say(*g)));
+                let Some(note) = notes::UNASKED.iter().find(|n| (n.0, n.1, n.2) == (*k, *f, *g)) else {
+                    return Err(format!("no decision asks these two together: add a note to `UNASKED` in notes.rs on {k:?}, {f:?}, {g:?}"));
+                };
+                noted += 1;
+                page.push(format!("| {} | {} | {} | {} |", of_kind(*k), say(*f), say(*g), note.3));
             }
         }
+    }
+    if noted != notes::UNASKED.len() {
+        return Err("a note in `UNASKED` is about two facts that a decision asks together by now".into());
     }
     page.push("== kinds".into());
     for ((f, k), n) in kinds.iter().filter(|e| e.1[0] + e.1[1] > 2) {
@@ -556,18 +568,5 @@ pub(super) fn decisions_as_code() -> Check {
     for (of, asks, name, apart, of_all) in &rows {
         page.push(format!("| {of} | {asks} | {name} | {apart} of {of_all} |"));
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}\n{}", page.join("\n"));
-    } else if let Some(row) = page.iter().find(|r| !r.starts_with("==") && !PAGE.contains(r.as_str())) {
-        return fail("docs/decisions-as-code.md is out of date", row);
-    } else {
-        // and the other way round: every line of a table there is one of these, but for its head
-        let lines: Vec<&str> = PAGE.lines().collect();
-        for (i, l) in lines.iter().enumerate().filter(|(_, l)| l.starts_with("| ")) {
-            if !lines.get(i + 1).is_some_and(|n| n.starts_with("|--")) && !page.iter().any(|r| l.starts_with(r.as_str())) {
-                return fail("docs/decisions-as-code.md has a line that the program doesn't", l);
-            }
-        }
-    }
-    Ok(cases)
+    Ok((page, cases))
 }
