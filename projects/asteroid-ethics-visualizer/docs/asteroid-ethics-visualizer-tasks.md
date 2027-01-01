@@ -219,7 +219,8 @@ priority: Medium
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
   - Re-checked round-4 corrections against `src/types.ts`, `src/stream.ts`, all sixteen StreamConsumer tests, rejection fixtures, full and vs showcase JSONL, spec FR-9, and `npm test`. `seed`, `world.width`, `world.height`, event `step`, and `forceLevel` reject `NaN` and `Infinity` with line-scoped finite-number errors; holdings, coordinates, and deposit amounts still reject non-finite values; nested init errors still include `init at line N:`; empty, event-first, and second-init streams still fail; `onEvent` still fires 14 times on representative JSONL; showcase still loads 54 messages ending at F1 18.5, F2 17, F3 15, F4 20, D 9; vs full and representative streams parse; tests pass 27/27.
   - Found: no remaining StreamConsumer parser, fixture, or test mismatches. The manual-review chain for this section terminates here.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for StreamConsumer
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for StreamConsumer
+  - Commit `531bc53c`: `src/types.ts`, `src/stream.ts`, `tests/stream-consumer.test.ts`, rejection fixtures, tasks through review round 5; Vitest 27/27
 
 ### Unit tests — PlaybackController (plan 7)
 
