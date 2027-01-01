@@ -11,4 +11,5 @@ pub mod colony;
 pub mod colony_law;
 pub mod colony_mind;
 pub mod colony_play;
+pub mod records;
 pub mod sim;

@@ -8,11 +8,15 @@ justified doesn't rest on what survives.
   dysfunctional, coordinating under the derived rules. Every strategy of the dysfunctional units and every
   option of the functional ones are counted exactly.
 
+**`records/`** (`ae records`) is what the project holds, as data: each premise, each result and each decision, with what it rests on and
+what it changed. The tables in `../docs/premises.md`, `../docs/decisions.md` and `../docs/reread.md` are printed from it. Change them there.
+
 `src/` holds the command, the two simulators that are only for showing, and nothing a claim rests on. `tests/` checks the documents
 against both models and Lean.
 
 ```
 cargo build --release
+./target/release/ae records                         # questions to the records: show, without, reread, review, idle, overlap, check, write
 ./target/release/ae report --ablations 3            # every outcome at h=3, and each rule switched off
 ./target/release/ae report --nf 3 --classes 1 2     # other worlds: see the options below
 ./target/release/ae justify                         # the claim in two parts: bodies, and the good if reliance holds (../docs/justification.md)

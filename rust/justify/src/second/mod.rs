@@ -35,7 +35,7 @@ mod register;
 use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*, decided::decisions_as_code, faculties::{handed_on, old_words}, priorities::priorities, register::{mirror_images, register, under_priorities}};
 use rustc_hash::FxHashSet;
 
-pub use {premises::{core, core_table}, register::decisions, tables::SIX, verdicts::verdicts};
+pub use {decided::rules_side_by_side, premises::{core, core_table}, register::decisions, tables::SIX, verdicts::verdicts};
 
 type Check = Result<u64, String>;
 

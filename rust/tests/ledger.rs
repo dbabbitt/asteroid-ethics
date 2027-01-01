@@ -362,11 +362,11 @@ fn sources(dir: &str) -> Vec<std::path::PathBuf> {
 
 /// The simulators (`ae sim`, `ae colony`) are for showing, not proving: they live with the command, which neither model depends on,
 /// and the evidence of docs/premises.md and docs/assurance.md never cites them (rust/README.md, "What carries a claim"). Nor do the
-/// models depend on each other: what is justified doesn't rest on what survives.
+/// models depend on each other: what is justified doesn't rest on what survives. The records (rust/records) are data that both may read, and depend on nothing.
 #[test]
 fn no_claim_rests_on_the_simulator() {
-    for package in ["engine", "justify"] {
-        let manifest = read(&format!("rust/{package}/Cargo.toml"));
+    for package in ["engine", "justify", "records"] {
+        let manifest = read(&format!("rust/{package}/Cargo.toml")).replace("ae-records = { path = \"../records\" }", "");
         assert!(!manifest.contains("path ="), "{package} depends on another package of this project");
     }
     for doc in ["docs/premises.md", "docs/assurance.md"] {

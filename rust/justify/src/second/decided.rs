@@ -333,6 +333,67 @@ pub(super) fn turning(rule: Rule, worlds: &[(u32, W)], i: usize) -> (u32, u32) {
     (against, for_it)
 }
 
+/// Decisions that ask just the same facts and answer differently, and what tells their cases apart, which isn't among the facts. Each was read. A pair that isn't here is a contradiction, or wants its reason here.
+const TOLD_APART: &[(&str, &str, &str)] = &[
+    ("#147", "#477", "one only says what it thinks, the other that it will do a wrong"),
+    ("#149", "#494", "the blow is struck and may have been a mistake; the attack may still be going on"),
+    ("#155", "#208", "one did a harm, the other only doesn't give"),
+    ("#169", "#198", "whether it may be caught; whether it may still be kept"),
+    ("#185", "#244", "a danger to somebody; a norm that isn't settled"),
+    ("#188 (harm)", "#414", "it guarded the drone when it did that; it came to guard it later"),
+    ("#290", "#370 (3)", "what came of its own act; what another made of it by a wrong"),
+    ("#326", "#456", "any debt; the very loss by which the other dies"),
+    ("#514", "#418", "each did a wrong; its force was no wrong"),
+    ("#346 (3)", "#494", "nobody knows who attacks; this one was seen to"),
+    ("#370 (3)", "#420", "another's wrong with what was harmless; a danger that it had to guard"),
+    ("#418", "#447", "its force was no wrong; each did a wrong"),
+    ("#422", "#430", "without its neglect it wouldn't have come to that; it would have come anyway"),
+    ("#423", "#427", "a word would have done; there is nothing that it could do"),
+    ("#435", "#444", "it was asked itself; somebody else like it was"),
+];
+
+/// What the rules of the decisions have in common, without the words. First, those of one kind whose rules say the same in every scenario once the facts that turn nothing are left out: perhaps one decision written several times.
+/// Then, those that ask just the same facts and part: they contradict each other, or a fact is missing that tells their cases apart (`TOLD_APART`).
+pub fn rules_side_by_side() -> Result<String, String> {
+    let all = decided();
+    let mut same: BTreeMap<(Kind, Vec<F>, Vec<bool>), Vec<usize>> = Default::default();
+    let mut asked: BTreeMap<(Kind, BTreeSet<F>), Vec<usize>> = Default::default();
+    for (i, d) in all.iter().enumerate() {
+        let ws = worlds(d.facts);
+        let turns: Vec<F> = (0..d.facts.len()).filter(|&i| turning(d.ours, &ws, i) != (0, 0)).map(|i| d.facts[i]).collect::<BTreeSet<_>>().into_iter().collect();
+        let says = worlds(&turns).iter().map(|(_, w)| (d.ours)(w)).collect();
+        same.entry((d.kind, turns, says)).or_default().push(i);
+        asked.entry((d.kind, d.facts.iter().copied().collect())).or_default().push(i);
+    }
+    let mut out = String::from("decisions whose rules say the same in every scenario:\n");
+    for ((kind, turns, says), which) in same.iter().filter(|s| s.1.len() > 1) {
+        let on = if turns.is_empty() { if says[0] { "always".into() } else { "never".into() } } else { format!("turns on: {}", turns.iter().map(|f| say(*f)).collect::<Vec<_>>().join("; ")) };
+        out += &format!("  {}, {on}\n{}", of_kind(*kind), which.iter().map(|&i| format!("    {:<9} {}\n", all[i].of, all[i].asks)).collect::<String>());
+    }
+    out += "\ndecisions that ask the same facts and part, and what tells their cases apart:\n";
+    let (mut new, mut seen) = (vec![], 0);
+    for ((_, facts), which) in &asked {
+        let facts: Vec<F> = facts.iter().copied().collect();
+        for (k, &i) in which.iter().enumerate() {
+            for &j in &which[k + 1..] {
+                let (a, b) = (&all[i], &all[j]);
+                let Some((_, w)) = worlds(&facts).into_iter().find(|(_, w)| (a.ours)(w) != (b.ours)(w)) else { continue };
+                match TOLD_APART.iter().find(|t| (t.0, t.1) == (a.of, b.of) || (t.1, t.0) == (a.of, b.of)) {
+                    Some(t) => {
+                        seen += 1;
+                        out += &format!("  {} and {}: {}\n", t.0, t.1, t.2);
+                    }
+                    None => new.push(format!("{} and {} ask the same facts and part: {} {} / {} {}", a.of, b.of, a.asks, (a.ours)(&w), b.asks, (b.ours)(&w))),
+                }
+            }
+        }
+    }
+    if seen != TOLD_APART.len() {
+        new.push("a pair in `TOLD_APART` parts no longer".into());
+    }
+    if new.is_empty() { Ok(out) } else { Err(new.join("\n")) }
+}
+
 /// A sentence that might hold of all decisions: what it says, whom it speaks of, and when a scenario goes against it. `on` says of a fact whether it holds, and nothing if the decision doesn't ask it.
 type Asked<'a> = &'a dyn Fn(F) -> Option<bool>;
 type Sentence = (&'static str, fn(Kind, Asked) -> bool, fn(Asked) -> bool, Option<F>);

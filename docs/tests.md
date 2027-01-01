@@ -127,6 +127,26 @@ Nine tables each give a verdict on every case of their kind. Two of them may spe
 
 **Whoever adds a table** gives it one function, lists it above, and adds its pairs. A verdict that is written out twice can change in one place only: until #415 the table on neglect was, and that on rooms.
 
+## <a id="the-records"></a>The records, and how to add or change a result
+
+What the project holds is data in `rust/records`, and the pages are printed from it. *The code is the source and the pages follow.* In words alone nobody can ask what rests on what.
+
+1. Change the record: a premise, a result (`src/results/`) or a decision (`src/decisions.rs`). A premise is named by a value of the program, so a slip doesn't compile.
+2. `ae records write` prints the tables again and puts the counts right.
+3. `ae records check` says what is wrong, and two tests run it (`rust/tests/records.rs`).
+
+| What is checked | What it is good for |
+|---|---|
+| whoever amends a result says of each older one that names it whether it still stands (since #550) | #406 went on resting on what #479 had changed, and nobody noticed for 67 results (#546) |
+| what a row says in words names the same premises and results as its data | the two can't drift apart |
+| each theorem is in the Lean file, in the namespace that is named, or there is only one of that name | many theorems have the same last name |
+| nothing takes as given what takes it as given | no circle |
+| two decisions that ask the same facts and part have a reason that tells their cases apart (`TOLD_APART` in `decided.rs`) | else they contradict each other |
+
+*To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through), `overlap` (decisions whose rules are the same), `idle`, `review`.
+
+*What isn't there yet:* the notes in register.md, decisions-as-code.md and priorities.md, and the rows of assurance.md, literature.md, open.md and criticisms.md are still written by hand.
+
 ## <a id="the-premises"></a>The premises in the program, and how to change one
 
 The eleven sentences of the small model ([core.md](core.md), thirteen premises of the ledger) are in one file, `rust/justify/src/second/premises.rs`. *Each is one function a table:* what it says of a thing, and what it says of an act, which is yes, no or nothing. The checks that ask the sentences themselves (#402, #406) use these functions. (Until 29 December 2026 they were clauses in two long functions, and nothing said which premise a clause belonged to.)

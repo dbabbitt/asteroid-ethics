@@ -1,6 +1,6 @@
 [workspace]
-members = ["engine", "justify"]
-default-members = [".", "engine", "justify"]
+members = ["engine", "justify", "records"]
+default-members = [".", "engine", "justify", "records"]
 
 [package]
 name = "ae"
@@ -12,6 +12,7 @@ description = "Argumentation ethics, mechanized: which norms robots can propose 
 [dependencies]
 ae-engine = { path = "engine" }
 ae-justify = { path = "justify" }
+ae-records = { path = "records" }
 rayon = "1"
 rustc-hash = "2"
 

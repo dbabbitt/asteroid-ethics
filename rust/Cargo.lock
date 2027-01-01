@@ -8,6 +8,7 @@ version = "0.1.0"
 dependencies = [
  "ae-engine",
  "ae-justify",
+ "ae-records",
  "rayon",
  "rustc-hash",
 ]
@@ -24,9 +25,14 @@ dependencies = [
 name = "ae-justify"
 version = "0.1.0"
 dependencies = [
+ "ae-records",
  "rayon",
  "rustc-hash",
 ]
+
+[[package]]
+name = "ae-records"
+version = "0.1.0"
 
 [[package]]
 name = "crossbeam-deque"

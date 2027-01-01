@@ -35,6 +35,16 @@ fn main() {
         eprintln!("[{:.2}s]", t.elapsed().as_secs_f64());
         return;
     }
+    if cmd == "records" {
+        match ae::records::cli(tail) {
+            Ok(said) => print!("{said}"),
+            Err(wrong) => {
+                eprintln!("{wrong}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     if cmd == "colony" {
         // its own options: the engine's don't apply to it
         print!("{}", ae::colony_play::cli(tail));

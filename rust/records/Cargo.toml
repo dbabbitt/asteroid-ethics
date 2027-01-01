@@ -1,0 +1,6 @@
+[package]
+name = "ae-records"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "What Asteroid Ethics holds, as data: its premises, its results and its decisions. The pages in docs/ that list them are printed from here."
