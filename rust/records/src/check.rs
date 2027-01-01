@@ -83,6 +83,7 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
     let proved = proved(lean);
     let mut bad = vec![];
     bad.extend(unclaimed());
+    bad.extend(elsewhere());
     let last = results().count() as u32;
     for (i, r) in results().enumerate() {
         let n = r.n;
@@ -157,5 +158,38 @@ fn unclaimed() -> Vec<String> {
     let all = || crate::claims::MODEL.iter().chain(crate::claims::ENGINE).flat_map(|c| c.of.iter().map(move |n| (*n, c.says)));
     let mut bad: Vec<String> = all().filter(|(n, _)| crate::result(*n).is_none()).map(|(n, says)| format!("claims.rs: no result #{n}, in {says:?}")).collect();
     bad.extend(crate::results().filter(|r| r.n > 60 && !all().any(|(n, _)| n == r.n)).map(|r| format!("#{}: no claim on it in claims.rs", r.n)));
+    bad
+}
+
+/// Every text beside the results that may name one, with where it is: the criticisms, the open questions, the literature, the decisions and the claims.
+pub fn texts() -> Vec<(String, String)> {
+    let mut all = vec![];
+    all.extend(crate::criticisms::HOLD.iter().map(|c| (format!("criticism {}", c.n), format!("{}: {} {}", c.says, c.threatens, c.stands))));
+    for answered in [crate::criticisms::ANSWERED, crate::criticisms::POINTS] {
+        all.extend(answered.iter().map(|a| (format!("criticism {}, answered", a.n), format!("{}: {} {}", a.says, a.how, a.shown))));
+    }
+    all.extend(crate::questions::ALL.iter().map(|q| (format!("open question {:03}", q.n), format!("{}: {}", q.asks, q.stands))));
+    for source in crate::literature::ALL {
+        all.extend(source.said.iter().map(|s| (format!("{}, {}", s.id, source.heading), format!("{}: {}", s.says, s.stands))));
+    }
+    all.extend(decisions::ALL.iter().map(|d| (format!("the decision #{}", d.of), format!("{}: {} {}{}", d.short, d.says, d.rival, d.since.iter().map(|s| format!(" (#{}: {})", s.0, s.1)).collect::<String>()))));
+    all
+}
+
+/// What is wrong with the criticisms, the questions, the literature and the papers that were read: something named that there isn't, twice the same, or an amendment for which nobody read the papers.
+fn elsewhere() -> Vec<String> {
+    use crate::{criticisms, literature, papers_read, questions};
+    let mut bad = vec![];
+    for (place, text) in texts() {
+        bad.extend(numbers(&text).into_iter().filter(|n| result(*n).is_none()).map(|n| format!("{place}: no result #{n}")));
+    }
+    bad.extend(criticisms::ANSWERED.iter().chain(criticisms::POINTS).filter(|a| numbers(a.shown).is_empty()).map(|a| format!("criticism {}: {:?} is called answered, and no result is named", a.n, a.says)));
+    bad.extend(questions::ALL.iter().enumerate().filter(|(i, q)| q.n as usize != i + 1).map(|(i, q)| format!("open question {} stands where {} should", q.n, i + 1)));
+    let mut seen = BTreeSet::new();
+    bad.extend(literature::ALL.iter().flat_map(|s| s.said).filter(|s| !seen.insert(s.id)).map(|s| format!("{} is there twice", s.id)));
+    let read: BTreeSet<(u32, u32)> = papers_read::ALL.iter().flat_map(|(n, by, _)| by.iter().map(move |k| (*n, *k))).collect();
+    let amended: BTreeSet<(u32, u32)> = results().flat_map(|r| r.amends.iter().map(move |n| (*n, r.n))).collect();
+    bad.extend(amended.difference(&read).map(|(n, by)| format!("#{by} changed #{n}: read both papers for it, then add it to papers_read.rs")));
+    bad.extend(read.difference(&amended).map(|(n, by)| format!("papers_read.rs has #{n} changed by #{by}, and the record of #{by} doesn't say so")));
     bad
 }

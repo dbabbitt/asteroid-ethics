@@ -1,6 +1,6 @@
 //! How the pages are printed. Each table stands in a page under a header that is found by its words; what is around it is written by hand and stays as it is.
 
-use crate::{claims::{self, Claim}, decisions, premises, results, Decision, Id, Kind, Premise, Result, Standing};
+use crate::{claims::{self, Claim}, criticisms, decisions, literature, papers_read, premises, questions, results, Decision, Id, Kind, Premise, Result, Standing};
 
 fn list(ns: &[u32]) -> String {
     ns.iter().map(|n| format!("#{n}")).collect::<Vec<_>>().join(", ")
@@ -111,7 +111,66 @@ fn assurance_page(old: &str) -> std::result::Result<String, String> {
 
 /// The pages that are printed from here, each with what makes the new one from the old.
 type Print = fn(&str) -> std::result::Result<String, String>;
-pub const PAGES: [(&str, Print); 4] = [("docs/premises.md", premises_page), ("docs/assurance.md", assurance_page), ("docs/decisions.md", decisions_page), ("docs/reread.md", reread_page)];
+pub const PAGES: [(&str, Print); 8] = [
+    ("docs/premises.md", premises_page),
+    ("docs/assurance.md", assurance_page),
+    ("docs/decisions.md", decisions_page),
+    ("docs/reread.md", reread_page),
+    ("docs/criticisms.md", criticisms_page),
+    ("docs/open.md", questions_page),
+    ("docs/papers-checked.md", papers_page),
+    ("docs/literature.md", literature_page),
+];
+
+fn criticisms_page(old: &str) -> std::result::Result<String, String> {
+    let answered = |all: &[criticisms::Answered]| all.iter().map(|a| format!("| {} | {} | {} | {} |", a.n, a.says, a.how, a.shown)).collect::<Vec<_>>();
+    let page = with_table(old, "# The strongest", "| # | Criticism |", &criticisms::HOLD.iter().map(|c| format!("| {} | {} | {} | {} |", c.n, c.says, c.threatens, c.stands)).collect::<Vec<_>>())?;
+    let page = with_table(&page, "### Resolved", "| # | Resolved criticism |", &answered(criticisms::ANSWERED))?;
+    with_table(&page, "### Resolved", "| Of | Resolved point |", &answered(criticisms::POINTS))
+}
+
+fn questions_page(old: &str) -> std::result::Result<String, String> {
+    with_table(old, "# Open questions", "| # | Question |", &questions::ALL.iter().map(|q| format!("| {:03} | {} | {} | {} | {} |", q.n, q.asks, q.kind, q.status.printed(), q.stands)).collect::<Vec<_>>())
+}
+
+fn papers_page(old: &str) -> std::result::Result<String, String> {
+    use papers_read::Found::*;
+    let found = |f: &papers_read::Found| match f {
+        KeptUp => "kept up".to_string(),
+        NotNamed => "not named there".into(),
+        Corrected(what) => format!("*corrected:* {what}"),
+        Said(what) => what.to_string(),
+    };
+    with_table(old, "# The papers", "| Result |", &papers_read::ALL.iter().map(|(n, by, f)| format!("| #{n} | {} | {} |", list(by), found(f))).collect::<Vec<_>>())
+}
+
+/// A row of docs/literature.md: a source without pages has no column for them.
+pub fn said_row(s: &literature::Said) -> String {
+    use literature::Kind::*;
+    let kind = s.kind.iter().map(|k| match k { Beside(what) => format!("({what})"), k => format!("{k:?}") }).collect::<Vec<_>>().join("/");
+    let at = if s.at.is_empty() { String::new() } else { format!(" {} |", s.at) };
+    format!("| {} | {} |{at} {kind} | {} |", s.id, s.says, s.stands)
+}
+
+/// The tables of the page in their order, each under the heading that its source has here.
+fn literature_page(old: &str) -> std::result::Result<String, String> {
+    let mut new = String::new();
+    let (mut sources, mut heading, mut lines) = (literature::ALL.iter(), "", old.split_inclusive('\n').peekable());
+    while let Some(line) = lines.next() {
+        new += line;
+        heading = line.strip_prefix("## ").map_or(heading, str::trim_end);
+        if line.starts_with("| | Claim |") {
+            let source = sources.next().filter(|s| s.heading == heading).ok_or(format!("the table under {heading:?} isn't the next one in literature.rs"))?;
+            new += lines.next().ok_or("a table without rows")?;
+            while lines.next_if(|l| l.starts_with('|')).is_some() {}
+            source.said.iter().for_each(|s| new = std::mem::take(&mut new) + &said_row(s) + "\n");
+        }
+    }
+    match sources.next() {
+        Some(s) => Err(format!("no table under {:?}", s.heading)),
+        None => Ok(new),
+    }
+}
 
 fn premises_page(old: &str) -> std::result::Result<String, String> {
     let of = |kind: Kind| premises::ALL.iter().filter(|p| p.of == kind).map(premise_row).collect::<Vec<_>>();

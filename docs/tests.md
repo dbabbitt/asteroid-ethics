@@ -141,15 +141,17 @@ What the project holds is data in `rust/records`, and the pages are printed from
 | what a row says in words names the same premises and results as its data | the two can't drift apart |
 | each theorem is in the Lean file, in the namespace that is named, or there is only one of that name | many theorems have the same last name |
 | nothing takes as given what takes it as given | no circle |
+| every amendment in the records is in the list of those for which both papers were read, and the other way round | the list and the records can't drift apart |
+| a criticism that is called answered names the result that answers it; an open question has one of four states; a claim from the literature has one of five kinds | a slip of the pen doesn't build |
 | every result since #61 has a line in the map for reviewers | nobody has to remember it |
 | what the program finds and we have to explain has its note (`notes.rs`), and no note is about something that is no longer so | a new pattern is looked at when it comes up |
 | a sentence that quotes a count is filled in by the program | three in decisions-as-code.md had drifted (35 for 39, twelve for 11, ten for 16) |
 | two decisions with the same rule in code are cases of one rule (`rust/records/src/one.rs`), or have a reason why not | to change one is to change them all (#551) |
 | two decisions that ask the same facts and part have a reason that tells their cases apart (`TOLD_APART` in `decided.rs`) | else they contradict each other |
 
-*To ask it:* `ae records show 407`, `without R33` (what falls with it), `reread` (amendments from before #550 that nobody has gone through; it looks at the full texts too), `overlap` (decisions whose rules are the same), `idle`, `review`.
+*To ask it:* `ae records show 407`, `without R33` (what falls with it), `named 407` (which criticisms, questions, decisions and claims from the literature name it), `reread` (amendments from before #550 that nobody has gone through; it looks at the full texts too), `overlap` (decisions whose rules are the same), `idle`, `review`.
 
-*What isn't there yet:* literature.md, open.md, criticisms.md and papers-checked.md are still written by hand, and so is whatever stands around the tables. *After a change to a decision,* build again once `ae records write` has written: some checks have the pages built in.
+*What is still written by hand:* whatever stands around the tables, the full texts in docs/results/, and the sections of criticisms.md that make the case for each. *After a change to a decision,* build again once `ae records write` has written: some checks have the pages built in.
 
 ## <a id="the-premises"></a>The premises in the program, and how to change one
 

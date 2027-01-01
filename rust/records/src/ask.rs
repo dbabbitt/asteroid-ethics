@@ -7,6 +7,7 @@ use std::fmt::Write;
 pub const HELP: &str = "ae records <question>: what the project holds, as data (rust/records)
   show 407        a premise, or a result with what it rests on, what rests on it and what changed it
   without R33     what goes if a premise or a result is given up, and by which step
+  named 407       who else names a premise or a result: criticisms, open questions, literature, decisions
   reread          amendments after which older results that name what was changed haven't been gone through
   reread 479      which these are, for one amendment
   review          what was chosen by Claude and waits for the author
@@ -121,6 +122,18 @@ pub fn answer(args: &[String]) -> Option<String> {
             let _ = writeln!(out, "{} of {} results use {what}, or take one as given that does:", gone.len(), results().count());
             for (n, by) in gone {
                 let _ = writeln!(out, "{}  by {by}", line(result(n)?).trim_end());
+            }
+        }
+        ["named", what] => {
+            let n = what.trim_start_matches('#').parse::<u32>().ok().filter(|n| result(*n).is_some());
+            let id = premise(what);
+            if n.is_none() && id.is_none() {
+                return None;
+            }
+            for (place, text) in check::texts() {
+                if n.is_some_and(|n| check::numbers(&text).contains(&n)) || id.is_some_and(|id| check::ids(&text).contains(&id)) {
+                    let _ = writeln!(out, "  {place}: {}", text.chars().take(110).collect::<String>());
+                }
             }
         }
         ["reread"] => {

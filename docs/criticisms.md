@@ -33,6 +33,8 @@ The criticisms below are of the first three kinds.
 
 How many of the premises and choices one has to hold at all is in [simplify.md](simplify.md). Nothing here reaches it by a clash or by a premise shown to be false, as far as we know. One that did would come before all others.
 
+*The tables up to "What the program says" are printed from `rust/records/src/criticisms.rs` by `ae records write`: change it there.*
+
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test, whose own demand settles 24 of 26 kinds of case, and not of the road by being let finish, where no premise settles more than 8 (#388), and 4 of these need only that somebody can finish, the other 4 being the dispute with need (#389); that whoever begins may finish is a premise only for what it can surely spare (#393, #448); a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |

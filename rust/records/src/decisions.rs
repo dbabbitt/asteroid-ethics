@@ -710,6 +710,7 @@ pub const ALL: &[Decision] = &[
         weight: Shapes,
         serves: &[Heard, Acts],
         short: "A claim in goods leaves the debtor what it lives and speaks by",
+        since: &[(337, "but to a victim in want by this very wrong it goes")],
         ..NONE
     },
     Decision {
@@ -738,6 +739,7 @@ pub const ALL: &[Decision] = &[
         weight: Shapes,
         serves: &[Heard],
         short: "Nobody that came without leave is put out to die, or left worse off for having come",
+        since: &[(342, "one that broke in doesn't bear the doubt about how long it could live outside")],
         ..NONE
     },
     Decision {

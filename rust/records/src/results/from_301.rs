@@ -465,6 +465,7 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.LastLoaf`, any amounts and numbers of creditors); E `ae justify second` (two creditors, up to five things, every claim and want; two that begin at once: 300 cases)",
         see: &[36, 124, 129, 136, 198, 237, 293, 322, 326, 335],
         also: "criticism 2; bankruptcy, exempt goods",
+        amends: &[326],
         full: "301-350",
         ..NONE
     },
@@ -528,7 +529,7 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.PutOutBeside`, any cases, ways and parts); E `ae justify second` (who, how it came, room, body or door, what the owner would lose: 840 cases, 186 clash as written; and the table of #248 with the mend in it: 14,336 cases)",
         see: &[113, 154, 157, 163, 187, 226, 237, 246, 247, 248, 249, 250, 273, 282, 284, 285, 287, 288, 308, 341],
         also: "criticism 2; eviction, squatting",
-        amends: &[249, 250, 282],
+        amends: &[249, 250, 282, 341],
         full: "301-350",
         ..NONE
     },
@@ -740,7 +741,7 @@ pub(super) const ROWS: &[Result] = &[
     Result {
         n: 359,
         title: "What an exception rests on",
-        says: "Why did #355 have to be corrected? Its test counted as a fault in the rule every harm that could have been prevented, so it had decided for forced labour before it ran: survival, let in by the counting. *The author's rule:* an exception has to follow from grounds that don't need an exception themselves, down to premises or conventions. Seventeen exceptions are listed and checked; three rest on bare decisions. *Corrected by #364.*",
+        says: "Why did #355 have to be corrected? Its test counted as a fault in the rule every harm that could have been prevented, so it had decided for forced labour before it ran: survival, let in by the counting. *The author's rule:* an exception has to follow from grounds that don't need an exception themselves, down to premises or conventions. Seventeen exceptions are listed and checked; three rest on bare decisions.",
         rests: &[R6, R15, R20, R25, R30, R31, R33],
         lean: &["fits_anything", "ends", "counted_beforehand"],
         shown: "(`AE.Exceptions`, any reasons and cases); E `ae justify second` (reads [exceptions.md](exceptions.md): 17 exceptions, no circle, none resting on the rule it breaks)",
@@ -811,6 +812,7 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.WhatCounts`, any rules and harms); E `ae justify second` (reads the table in [exceptions.md](exceptions.md): 13 results)",
         see: &[64, 72, 164, 167, 182, 183, 198, 215, 233, 234, 237, 290, 317, 331, 341, 346, 355, 359],
         also: "criticisms 6, 7; acts and omissions",
+        amends: &[359],
         full: "301-350",
         ..NONE
     },
