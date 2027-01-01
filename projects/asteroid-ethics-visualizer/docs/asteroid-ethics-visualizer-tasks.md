@@ -137,14 +137,88 @@ priority: Medium
 
 ### Unit tests — StreamConsumer (plan 7)
 
-- [ ] Write test_should_parse_init_message_when_valid_json
-- [ ] Write test_should_reject_unknown_action_kind_when_invalid
-- [ ] Write test_should_expose_morphology_flags_when_present
-- [ ] Write test_should_handle_missing_optional_argument_when_absent
-- [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+- ✅ Write test_should_parse_init_message_when_valid_json
+  - Vitest `tests/stream-consumer.test.ts` loads `mixed-morphology-init.jsonl` through `StreamConsumer.loadJsonl` and asserts init fields and robot count
+- ✅ Write test_should_reject_unknown_action_kind_when_invalid
+  - Reject `invalid-action.jsonl` line 2 with `unknown action kind: explode at line 2` after the init parses
+- ✅ Write test_should_expose_morphology_flags_when_present
+  - Parsed init robots expose boolean `morphology.hasArms` / `hasLegs`; F3 `hasLegs: false` and D `hasArms: false` from the mixed fixture
+- ✅ Write test_should_handle_missing_optional_argument_when_absent
+  - Representative `move` events omit `argument` and `outcome`; a later `claim` event still parses optional `argument` when present
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked the four StreamConsumer tests against `src/stream.ts`, `src/types.ts`, mixed-morphology, invalid-action, representative, full showcase, vs, and malformed fixtures, plan §2–3, spec FR-1/FR-7/FR-9, and `npm test`. Mixed init parses with nested morphology; `explode` is rejected at line 2; representative `move` events omit `argument` and `outcome`; StreamConsumer loads `showcase.jsonl` as 54 messages ending at F1 18.5, F2 17, F3 15, F4 20, D 9; vs fixtures parse; tests pass 15/15.
+  - Found: `parseEventMessage` casts `objects`, `holdings`, `positions`, and `statuses`, so `kind: "wielded"`, string ore amounts, missing point `y`, and numeric statuses are accepted. `parseInitMessage` casts `world.land` and `deposits`, so land `[1, 2]` and a deposit without `position` are accepted. `robotIds.map(String)` turns numeric ids into strings, and `parseArgumentStep` coerces non-string objections. A JSONL file that starts with an event is accepted, contrary to FR-9. Blank lines are dropped before numbering, so a malformed line after a blank line reports the filtered index. Current tests never load `showcase.jsonl` or `malformed.jsonl` through StreamConsumer and never reject an invalid object kind or an event-first stream.
+- ✅ Validate event `objects` so each entry has a string `id` and `kind` of `brandished` or `used`, rejecting other object kinds at parse time
+  - `parseObjectUse` throws `unknown object kind: … at line N`; fixture `invalid-object-kind.jsonl` uses `wielded` on line 2
+- ✅ Validate event `holdings`, `positions`, `statuses`, and `robotIds` so ore amounts are numbers, points have numeric `x` and `y`, statuses are strings, and robot ids are strings
+  - Dedicated parsers replace casts on `parseEventMessage`; numeric `robotIds` no longer coerce via `String`
+- ✅ Validate init `world.land` polygons and `deposits` so land points and deposit positions are numeric, instead of casting those arrays through
+  - `parseLandPolygon` and `parseDeposit` walk points and positions with the same `parsePoint` helper as robots
+- ✅ Require argument `objections` and `ruleNames` to be string arrays, rejecting non-string entries instead of coercing them with `String`
+  - `parseStringArray` used on argument and outcome `ruleNames`
+- ✅ Reject a JSONL stream whose first message is not `init`, matching spec FR-9
+  - `loadJsonlText` throws `stream must start with init at line N`; fixture `event-before-init.jsonl`
+- ✅ Report malformed JSONL and parse errors with the original file line number when blank lines are present
+  - Iterate every physical line (skip blanks only for parsing) so errors use file line numbers; blank-line test expects line 4
+- ✅ Write test_should_parse_showcase_jsonl_when_full_run_loaded
+  - Assert 54 messages and final ledger F1 18.5, F2 17, F3 15, F4 20, D 9
+- ✅ Write test_should_fail_parse_when_malformed_jsonl_loaded_through_stream_consumer
+  - `malformed.jsonl` line 3 plus synthetic blank line before the bad line
+- ✅ Write test_should_reject_unknown_object_kind_when_invalid
+  - Loads `invalid-object-kind.jsonl` through `StreamConsumer`
+- ✅ Write test_should_reject_event_before_init_when_stream_starts_with_event
+  - Loads `event-before-init.jsonl` through `StreamConsumer`
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 corrections against `src/types.ts`, `src/stream.ts`, StreamConsumer tests, showcase, vs, malformed, invalid-object-kind, and event-before-init fixtures, spec FR-9, and `npm test`. Object kind `wielded` is rejected; holdings, positions, statuses, and robotIds are type-checked; land polygons and deposits require numeric points; argument and outcome string arrays reject non-strings; event-first streams fail with `stream must start with init`; blank lines keep original file line numbers; `showcase.jsonl` still loads as 54 messages ending at F1 18.5, F2 17, F3 15, F4 20, D 9; vs fixtures parse; tests pass 19/19.
+  - Found: `parseInitMessage` still throws without a line number, so an invalid init reports `init message missing schemaVersion, seed, or options` rather than the file line. An empty or whitespace-only JSONL stream is accepted as `[]`, contrary to FR-9. After a valid init, a later `init` message is accepted, while FR-9 requires the init to be followed by event messages. Current tests do not cover init error line numbers, empty streams, or a second init.
+- ✅ Include the original file line number on init parse errors from `parseInitMessage` and `parseStreamMessage`
+  - `parseInitMessage(raw, line)` prefixes failures as `init at line N: …`; `parseStreamMessage` passes the file line for init messages
+- ✅ Reject an empty or whitespace-only JSONL stream that never delivers an `init` message, matching spec FR-9
+  - After the line loop, `loadJsonlText` throws `stream must start with init` when no messages were parsed
+- ✅ Reject a later `init` message after the stream has already started, so remaining messages are events
+  - `stream must not contain a second init at line N`; fixture `second-init.jsonl` (init, move, init on line 3)
+- ✅ Write test_should_include_line_number_when_init_message_invalid
+  - Minimal `{"type":"init"}` on line 1 expects `init at line 1: missing schemaVersion, seed, or options`
+- ✅ Write test_should_reject_empty_stream_when_init_missing
+  - Empty string and whitespace-only text reject without returning `[]`
+- ✅ Write test_should_reject_second_init_when_stream_already_started
+  - Loads `second-init.jsonl` through `StreamConsumer`
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 corrections against `src/types.ts`, `src/stream.ts`, all eleven StreamConsumer tests, rejection fixtures (`second-init`, `event-before-init`, `invalid-object-kind`, `malformed`, `invalid-action`), full and vs showcase JSONL through `loadJsonlText`, spec FR-9, and `npm test`. Top-level init failures include `init at line N:`; empty and whitespace-only streams throw `stream must start with init`; a second `init` line throws `stream must not contain a second init at line N`; event-first streams still fail; blank-line malformed reporting still uses file line numbers; showcase still loads 54 messages with the seed-7 final ledger; `onEvent` fires once per successful line on representative JSONL; tests pass 22/22.
+  - Found: nested init validation inside `parseLandPolygon`, `parseDeposit`, and `parseRobot` still throws `world.land[0]: …` or `robot[0]: …` without the `init at line N` prefix, so invalid land or robots on line 1 do not cite the JSONL line. `parseEventHoldings` accepts `NaN` ore because `typeof NaN` is `number`. No test asserts `onEvent` dispatch count or that a failed later line leaves handlers with only the successfully parsed prefix (as on `invalid-action.jsonl`).
+- ✅ Prefix nested init validation errors from land, deposit, and robot parsing with the same `init at line N` label used for top-level init failures
+  - Pass `init at line N` into `parseLandPolygon`, `parseDeposit`, and `parseRobot` so nested failures read `init at line 1: world.land[0].…`
+- ✅ Reject non-finite numeric holdings, deposit amounts, and point coordinates at parse time so `NaN` and `Infinity` cannot enter typed messages
+  - `assertFiniteNumber` on point `x`/`y`, deposit `amount`, init robot holdings, and event `holdings` ore values
+- ✅ Write test_should_dispatch_on_event_once_per_successful_line_when_jsonl_loaded
+  - Same `StreamConsumer` registers `onEvent` then loads `showcase-representative.jsonl`; dispatch count matches non-empty line count
+- ✅ Write test_should_keep_prefix_handlers_when_later_jsonl_line_fails
+  - `invalid-action.jsonl` leaves one dispatched `init` when line 2 rejects `explode`
+- ✅ Review round 4: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-3 corrections against `src/types.ts`, `src/stream.ts`, all fifteen StreamConsumer tests, rejection fixtures, full and vs showcase JSONL, spec FR-9, and `npm test`. Nested land, deposit, and robot failures include `init at line N:`; holdings, deposit amounts, robot holdings, and point coordinates reject `NaN` and `Infinity`; `onEvent` fires 14 times on representative JSONL; `invalid-action.jsonl` leaves one dispatched init; showcase still loads 54 messages with the seed-7 final ledger; tests pass 26/26.
+  - Found: `parseInitMessage` still accepts non-finite `seed`, `world.width`, and `world.height` because those fields only check `typeof === "number"`. `parseEventMessage` likewise accepts non-finite `step` and `forceLevel`. Direct parser calls with `NaN` seed or `Infinity` width therefore produce typed messages whose JSON form is `null`. Current tests cover finite holdings and land points, but not these remaining numeric fields.
+- ✅ Reject non-finite `seed`, `world.width`, `world.height`, event `step`, and `forceLevel` with the same finite-number check used for holdings and coordinates
+  - `assertFiniteNumber` on init `seed`, `world.width`, `world.height` and on event `step` and `forceLevel` in `parseInitMessage` / `parseEventMessage`
+- ✅ Write test_should_reject_non_finite_seed_width_height_step_and_force_level
+  - One Vitest case rejects `NaN`/`Infinity` for each of the five fields with line-scoped error messages
+- ✅ Review round 5: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-4 corrections against `src/types.ts`, `src/stream.ts`, all sixteen StreamConsumer tests, rejection fixtures, full and vs showcase JSONL, spec FR-9, and `npm test`. `seed`, `world.width`, `world.height`, event `step`, and `forceLevel` reject `NaN` and `Infinity` with line-scoped finite-number errors; holdings, coordinates, and deposit amounts still reject non-finite values; nested init errors still include `init at line N:`; empty, event-first, and second-init streams still fail; `onEvent` still fires 14 times on representative JSONL; showcase still loads 54 messages ending at F1 18.5, F2 17, F3 15, F4 20, D 9; vs full and representative streams parse; tests pass 27/27.
+  - Found: no remaining StreamConsumer parser, fixture, or test mismatches. The manual-review chain for this section terminates here.
 - [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for StreamConsumer
 
 ### Unit tests — PlaybackController (plan 7)
