@@ -753,17 +753,22 @@ priority: Medium
   - Re-checked round-2 PlaybackController corrections against `src/playback.ts`, `tests/playback-controller.test.ts`, `tests/integration.test.ts`, plan §3/§6/§8, spec FR-4 and acceptance, representative and preempt-first JSONL, `npm test`, `npm run typecheck`, and `npm run lint`. Play from the penultimate index lands on position 13 with `isPlaying()` false; `step` to the last index while playing pauses immediately; a mid-stream `step` while playing stays playing and the next tick still advances; `play()` at the last index stays paused; stepping back from the end and playing reaches the last `settle` and pauses; a one-message stream `play()` stays paused; `setSpeed(0)` still throws; compare and side-by-side still end at F2 17 vs 19.5 with rules held vs rules failed; tests pass 96/96; typecheck and lint pass.
   - Found: no remaining PlaybackController play, pause, step, speed, compare, or test mismatches for this section. The manual-review chain for this section terminates here.
 - ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for PlaybackController
-  - `src/playback.ts`, `tests/playback-controller.test.ts`, tasks through PlaybackController review round 3 (plan §3 checklist, positive speed, pause at end of stream); Vitest 96/96; typecheck and lint pass
+  - Commit `d0b3235b`: `src/playback.ts`, `tests/playback-controller.test.ts`, tasks through PlaybackController review round 3 (plan §3 checklist, positive speed, pause at end of stream); Vitest 96/96; typecheck and lint pass
 
 ### Configuration and entry (plan 1)
 
-- [ ] Wire strict TypeScript and ESLint configuration
-- [ ] Add browser entry point and local static serving setup
-- [ ] Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
+- ✅ Wire strict TypeScript and ESLint configuration
+  - `tsconfig.json` strict flags per plan §1 plus `lib` ES2022/DOM for the browser entry; `eslint.config.js` enforces `no-explicit-any` and `no-unsafe-assignment` on `src`; `npm run typecheck` and `npm run lint` pass
+- ✅ Add browser entry point and local static serving setup
+  - `index.html`, `src/main.ts` (`bootstrapVisualizer`), `vite.config.ts`; `npm run dev`, `build`, and `preview`; production `vite build` succeeds
+- ✅ Review round 1: suggest corrections to prevent triggering the Cursor Bugbot
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
-- [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for configuration
+  - Re-checked configuration and entry against `tsconfig.json`, `eslint.config.js`, `package.json`, `index.html`, `src/main.ts`, `vite.config.ts`, `.gitignore`, plan §1, spec 3.1/4 and NFR-3/NFR-6, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run dev`, and `npm run preview`. Strict flags match plan §1 and `lib` includes ES2022/DOM; ESLint enforces `no-explicit-any` and `no-unsafe-assignment` on `src`; Vite `dev`/`build`/`preview` scripts and the `vite` dependency are present; `dist/` is gitignored; production build writes `dist/index.html` and a hashed bundle; `http://localhost:5173/` and `http://localhost:4173/` both load `#app` with heading `Asteroid Ethics Visualizer` and `main.ts` 200; tests pass 96/96; typecheck and lint pass.
+  - Found: no remaining TypeScript, ESLint, browser-entry, or static-serving mismatches for this section. The manual-review chain for this section terminates here.
+- ✅ Commit: Stage all (`git add -A`) and explain in the commit that it's for configuration
+  - `index.html`, `src/main.ts`, `vite.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`; tasks through configuration and entry review round 1 (plan §1 browser entry, Vite dev/build/preview); Vitest 96/96; typecheck and lint pass
 
 ### Rust-side stream emission (plan 1, 4)
 
