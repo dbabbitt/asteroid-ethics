@@ -224,14 +224,44 @@ priority: Medium
 
 ### Unit tests — PlaybackController (plan 7)
 
-- [ ] Write test_should_advance_step_when_step_forward
-- [ ] Write test_should_hold_position_when_paused
-- [ ] Write test_should_change_speed_when_set_speed_called
-- [ ] Write test_should_reject_negative_speed_when_invalid
-- [ ] Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+- ✅ Write test_should_advance_step_when_step_forward
+  - `tests/playback-controller.test.ts`: `step(1)` moves from init to first event; stepping clamps at stream ends on representative JSONL
+- ✅ Write test_should_hold_position_when_paused
+  - Fake timers: after `play()` then `pause()`, advancing time does not change `position`
+- ✅ Write test_should_change_speed_when_set_speed_called
+  - `setSpeed(2)` advances farther than speed `1` over the same elapsed fake time
+- ✅ Write test_should_reject_negative_speed_when_invalid
+  - `setSpeed` throws for negative and `NaN`; default factor stays `1`
+- ✅ Review round 1: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
   - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
   - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
   - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked the four PlaybackController tests against `src/playback.ts`, representative JSONL, plan §3 `PlaybackController`, spec FR-4 and acceptance (pause, single-step forward and backward, side-by-side compare), and `npm test`. `step(1)` moves from init to the first event and clamps at the last message; pause holds position under fake timers; `setSpeed(2)` advances farther than speed 1; negative and `NaN` speeds throw and leave the default factor at 1; play at speed 20 reaches the last representative message and pauses; tests pass 31/31.
+  - Found: `step(NaN)` sets `position` to `NaN` and `messageAt()` becomes undefined. `step(1.5)` leaves a fractional index, so `messageAt()` is also undefined. Spec acceptance requires single-step backward, but the current tests only step forward. Plan §3 requires `compare(other)`, and no test stores or reads the `--preempt first` representative events through `compare`.
+- ✅ Reject non-finite and non-integer `step` deltas so `position` stays an in-range message index
+  - `step` throws `playback step delta must be a finite integer` for `NaN` and fractional deltas before mutating `position`
+- ✅ Write test_should_step_backward_when_delta_negative
+  - Negative `step` walks back through representative JSONL and clamps at index 0 on init
+- ✅ Write test_should_reject_invalid_step_delta_when_nan_or_fractional
+  - Failed `step` leaves `position` and `messageAt()` unchanged
+- ✅ Write test_should_store_compare_events_when_compare_called
+  - `compare` stores event-only messages from `showcase-vs-preempt-first-representative.jsonl`; `getCompareTarget` returns the same array reference
+- ✅ Review round 2: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-1 corrections against `src/playback.ts`, all seven PlaybackController tests, representative and vs JSONL, `showcase.jsonl`, plan §3 `PlaybackController`, spec FR-4 and acceptance (pause, single-step forward and backward, side-by-side compare), and `npm test`. `step(NaN)`, `step(1.5)`, `step(Infinity)`, and `step(-Infinity)` throw `playback step delta must be a finite integer` and leave `position` unchanged; negative `step` walks back and clamps at init; `compare` stores the `--preempt first` representative events; empty construction still throws; `setSpeed(Infinity)` throws and leaves factor 1; play at speed 20 reaches the last representative message and then pauses; full `showcase.jsonl` steps through 53 messages to F1 18.5, F2 17, F3 15, F4 20, D 9 and steps back one event; tests pass 34/34.
+  - Found: `test_should_store_compare_events_when_compare_called` does not prove side-by-side comparison of two rule sets. Its `event.text.includes("preempt") || event.step >= 1` check is true for default representative events, no preempt-first event `text` contains `preempt`, and the same assertions pass if `compare` stores the default stream. Spec acceptance requires comparing a default run against `--preempt first`, whose representative slice ends at F2 19.5 / F3 19.5 on a `mine` event while the default slice ends at F2 17 on `settle`. No test plays to the last message and asserts that playback pauses.
+- ✅ Write test_should_compare_preempt_first_against_default_when_compare_called
+  - Default representative ends on `settle` restitution with F2 17 ore; preempt-first representative ends on `mine` with F2/F3 19.5; `compare` stores the preempt event array for side-by-side use
+- ✅ Write test_should_pause_when_play_reaches_last_message
+  - Fast `play()` advances to the last representative message then `isPlaying()` is false with position on final `settle`
+- ✅ Review round 3: suggest additional tests (and corrections to prevent triggering the Cursor Bugbot)
+  - Review-chain rule: finish all pending corrections and re-evaluation before this review. If the review yields any new tasks, add each as a pending checklist item and append another pending Review round after them, before the commit. Repeat this rule for every review round.
+  - Termination gate: only a review that itself yields zero new tasks ends the chain. Each round's sub-bullet records what was re-checked and what was found. Completion of correction tasks alone does not end the chain — only the round that finds nothing new does, and its sub-bullet must say so explicitly, e.g. "The manual-review chain for this section terminates here." Do not proceed to the commit task while the chain remains open.
+  - Tasks-list fixes: do not add pending tasks to fix the tasks list itself (wrong order, unclear wording, missing sub-bullets). Fix the tasks list yourself during the review. Add pending tasks only for work on the code, tests, or docs.
+  - Re-checked round-2 corrections against `src/playback.ts`, all nine PlaybackController tests, representative and vs JSONL, `showcase.jsonl`, the vs manifest representative paths, plan §3 `PlaybackController`, spec FR-4 and acceptance (pause, single-step forward and backward, side-by-side compare), and `npm test`. Default representative ends on `settle` restitution with F2 17 ore; preempt-first representative ends on `mine` with F2/F3 19.5; `compare` stores that preempt event array and the stored last event matches; fast `play()` reaches the last representative `settle` and `isPlaying()` is false; invalid `step` deltas including `Infinity` still throw and leave `position` unchanged; backward `step` still clamps at init; full `showcase.jsonl` steps through 54 messages to F1 18.5, F2 17, F3 15, F4 20, D 9 and steps back to init; tests pass 36/36.
+  - Found: no remaining PlaybackController playback, compare, fixture, or test mismatches. The manual-review chain for this section terminates here.
 - [ ] Commit: Stage all (`git add -A`) and explain in the commit that it's for unit tests for PlaybackController
 
 ### Unit tests — SceneRenderer (plan 7)
