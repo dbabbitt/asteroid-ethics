@@ -145,6 +145,44 @@ fn free_whenever(rule: &(&str, Force, bool)) -> bool {
     CONDUCT.iter().all(|b| (0..2).filter(|&t| !b[t]).all(|t| !rule.1(*b, t) && !(rule.2 && (0..t).any(|s| rule.1(*b, s)))))
 }
 
+/// How one comes to know what is asked. Somebody says what it is, and may be wrong; and there is a ground, which shows whether what was said is so. Four ways things may be.
+/// Whoever does as it is told goes by the word alone; one may also see the ground alone, or both and only one at a time, or both together.
+const KNOWS: [(&str, [bool; 2], bool); 4] = [
+    ("does as it is told, and can see no ground", [true, false], false),
+    ("sees the ground, and not what was said", [false, true], false),
+    ("sees both, and can't hold them together", [true, true], false),
+    ("holds what was said against the ground", [true, true], true),
+];
+
+/// In how many of the four ways somebody does what is in fact asked, by the best way of choosing that it has.
+fn knows(sees: [bool; 2], together: bool) -> usize {
+    let ways = [[false, false], [false, true], [true, false], [true, true]]; // what was said, and whether the ground bears it out
+    let best = |view: &dyn Fn([bool; 2]) -> usize| (0..16u32).map(|way| ways.iter().filter(|w| (way >> view(**w) & 1 == 1) == (w[0] == w[1])).count()).max().unwrap();
+    let word = |w: [bool; 2]| if sees[0] { usize::from(w[0]) } else { 0 };
+    let ground = |w: [bool; 2]| if sees[1] { usize::from(w[1]) } else { 0 };
+    if together { best(&|w| word(w) + 2 * ground(w)) } else { best(&word).max(best(&ground)) }
+}
+
+/// Who made somebody unable, and which rule says what becomes of what was asked of it. Counted over whether it owed somebody an act or had only to hold back:
+/// it is rid of what it owes by its own doing or its own asking; somebody loses what it was owed, by a third one's act, and nobody owes it instead; and the one that was made unable, and hadn't asked for it, has nothing against who did it.
+const UNABLE: [&str; 4] = ["excused, whoever did it", "excused, unless it did it or asked for it", "the same, and who did it owes in its place", "nobody may do it (the premise)"];
+
+fn unable(rule: usize) -> [u32; 3] {
+    let mut bad = [0; 3];
+    for who in 0..4 {
+        // 0: itself; 1: a friend that it asked; 2: somebody unasked; 3: a storm
+        for owes_act in [false, true] {
+            let (own, by_other) = (who < 2, who == 1 || who == 2);
+            let still_owes = rule > 0 && own;
+            let other_owes = rule >= 2 && by_other;
+            bad[0] += u32::from(owes_act && own && !still_owes);
+            bad[1] += u32::from(owes_act && by_other && !still_owes && !other_owes);
+            bad[2] += u32::from(who == 2 && rule < 3);
+        }
+    }
+    bad
+}
+
 fn list(m: u32) -> String {
     (0..9).filter(|i| m >> i & 1 == 1).map(|i| FACULTIES[i].0).collect::<Vec<_>>().join(", ")
 }
@@ -160,6 +198,10 @@ pub fn report() -> String {
     }
     o += &format!("\nBeside arguing\n  every norm takes             {}\n  some take besides            {}\n  arguing takes                {}\n", list(every), list(some), list(ARGUES));
     o += &format!("  both                         {}\n  every norm, and not arguing  {}\n  arguing, and no norm         {}\n", list(every & ARGUES), list(every & !ARGUES), list(ARGUES & !every & !some));
+    o += "\nIn how many of four ways somebody does what is in fact asked\n";
+    for (says, sees, together) in KNOWS {
+        o += &format!("  {says:<44} {}\n", knows(sees, together));
+    }
     o += "\nHow many can't let others do this to whoever they ask something of\n                                                                      nothing wrong   its own\n                                                                      comes of it     doing\n";
     for (says, done) in &DONE {
         o += &format!("  {says:<66}  {:>3}            {:>3}\n", forbid(done, false), forbid(done, true));
@@ -168,6 +210,11 @@ pub fn report() -> String {
     let yes = |b| if b { "yes" } else { "no" };
     for rule in &FORCE {
         o += &format!("  {:<46}  {:<17}  {}\n", rule.0, yes(free_if_always(rule)), yes(free_whenever(rule)));
+    }
+    o += "\nWhat becomes of what was asked of somebody that was made unable\n                                                  rid of it by     another loses    it has nothing\n                                                  its own doing    what it was owed against who did it\n";
+    for (i, says) in UNABLE.iter().enumerate() {
+        let b = unable(i);
+        o += &format!("  {says:<46}  {:<15}  {:<15}  {}\n", b[0], b[1], b[2]);
     }
     o
 }
@@ -235,6 +282,16 @@ mod tests {
     fn only_stopping_leaves_everybody_able_at_every_moment() {
         let whenever: Vec<usize> = (0..5).filter(|&i| free_whenever(&FORCE[i])).collect();
         assert_eq!(whenever, [1]);
+    }
+
+    #[test]
+    fn only_who_can_hold_a_word_against_its_ground_does_what_is_asked() {
+        assert_eq!(KNOWS.map(|(_, s, t)| knows(s, t)), [2, 2, 2, 4]);
+    }
+
+    #[test]
+    fn mended_the_rival_is_left_with_one_fault() {
+        assert_eq!([0, 1, 2, 3].map(unable), [[2, 2, 2], [0, 1, 2], [0, 0, 2], [0, 0, 0]]);
     }
 
     #[test]

@@ -183,6 +183,18 @@ theorem never_a_right {N A : Type} (isSo : W → N → Prop) (asks : N → P →
 /-- **The rival: excused instead of protected.** Let a norm bind somebody only while it is able to keep to it, whatever others may do to it. Then nobody is ever bound to what it can't do, and "ought implies can" is met. So that principle alone doesn't give `able`. -/
 theorem excused (asked canKeep : P → Prop) : (∀ p, asked p ∧ canKeep p → canKeep p) ∧ ∀ p, ¬ canKeep p → ¬ (asked p ∧ canKeep p) := ⟨fun _ h => h.2, fun _ n h => n h.2⟩
 
+/-- **Where the premise comes from.** Let a norm ask of nobody, at any moment, what it can't do then (`can`); and let nobody be rid of what is asked of it by what the norm lets another do (`stays`). Then nobody may do what makes unable one of whom something is asked. -/
+theorem able_from_two {S A : Type} (asked canDo : S → P → Prop) (may : A → Prop) (after : A → S → S) (can : ∀ s p, asked s p → canDo s p) (stays : ∀ s p a, may a → asked s p → asked (after a s) p) (s : S) (p : P) (q : asked s p) (a : A) (u : ¬ canDo (after a s) p) : ¬ may a :=
+  fun m => u (can _ p (stays s p a m q))
+
+/-- **And back.** If what is asked of somebody ends by another's act only where that makes it unable, the premise gives `stays`. So the two say the same, and the rival denies `stays` and nothing else. -/
+theorem stays_from_able {S A : Type} (asked canDo : S → P → Prop) (may : A → Prop) (after : A → S → S) (only : ∀ s p a, asked s p → canDo (after a s) p → asked (after a s) p) (able : ∀ s p a, asked s p → may a → canDo (after a s) p) : ∀ s p a, may a → asked s p → asked (after a s) p :=
+  fun s p a m q => only s p a q (able s p a q m)
+
+/-- **As long as somebody has a claim on it.** Let a claim on somebody suppose that it can do what is claimed, and let no claim end by what a third one may do. Then whoever has a claim on `p` stands between `p` and all others that would make it unable. -/
+theorem as_long_as_one_claims {S A : Type} (claims : S → P → P → Prop) (canDo : S → P → Prop) (may : P → A → Prop) (after : P → A → S → S) (can : ∀ s r p, claims s r p → canDo s p) (stays : ∀ s r p q a, q ≠ r → may q a → claims s r p → claims (after q a s) r p) (s : S) (r p q : P) (c : claims s r p) (ne : q ≠ r) (a : A) (u : ¬ canDo (after q a s) p) : ¬ may q a :=
+  fun m => u (can _ r p (stays s r p q a ne m c))
+
 /-- **What the rival costs.** Whoever can make everybody unable then frees everybody of every norm. -/
 theorem frees_everybody (asked canKeep : P → Prop) (all : ∀ p, ¬ canKeep p) : ∀ p, ¬ (asked p ∧ canKeep p) := fun p h => all p h.2
 

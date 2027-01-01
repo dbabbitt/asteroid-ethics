@@ -6,7 +6,7 @@
 
 - **Yes, on one premise.** Any norm that asks anything of you has to forbid others to break your mind, to settle for you what you do, or to move your body. It makes no difference what the norm asks.
 - **Nobody has to suppose that there is such a norm.** That there *may* be one is enough to say: *nobody can show a right to do these things to you.* If there are no norms, there is no such right either.
-- **The faculties aren't those of arguing.** The two lists share two. Keeping takes one's hands, and arguing takes a way to speak and to listen.
+- **The faculties are partly those of arguing.** To understand, to settle, and to hold what one is told against its ground belong to both. Keeping takes one's hands besides, and arguing takes a way to speak and to listen.
 - **It is a second road to one's own body.** It gives nothing on things.
 
 *This is a proposal and hasn't been reviewed.* Code: `src/keeping.rs`. Proofs: the last part of `Inquiry.lean`.
@@ -36,7 +36,27 @@ So "there must be universal norms" is more than the search gives. But look at wh
 
 It is close to R38 of the main model (a norm binds only whom it leaves able to *find* and *check* it), and to what Gewirth is reported to hold: if I ought to do a thing, others ought not to prevent it ([literature, FB2](../docs/literature.md)).
 
-**It doesn't follow from "ought implies can".** There is a rival: *you are bound while you are able, and excused when somebody has made you unable.* Then nobody is ever bound to what it can't do, and nobody is protected (`excused`). The rival contradicts nothing. What it costs: whether anybody is bound at all is then up to whoever is strong enough to make others unable, and one that did so to everybody would have freed everybody of every norm (`frees_everybody`). *So this is a premise, and the whole page rests on it.*
+**It doesn't follow from "ought implies can".** There is a rival: *you are bound while you are able, and excused when somebody has made you unable.* Then nobody is ever bound to what it can't do, and nobody is protected (`excused`).
+
+**How good is the rival?** As it stands it is poor. Whoever owes something gets rid of it by having itself tied up. And whoever is owed something loses it by what a third one does. So it has to be mended twice:
+
+| What was asked of somebody that was made unable | rid of it by its own doing | another loses what it was owed | it has nothing against who did it |
+|---|---|---|---|
+| it is excused, whoever did it | 2 | 2 | 2 |
+| excused, unless it did it or asked for it | 0 | 1 | 2 |
+| the same, and who did it owes in its place | 0 | 0 | 2 |
+| **nobody may do it** (the premise) | 0 | 0 | 0 |
+
+*(8 cases: made unable by itself, by a friend that it asked, by somebody unasked, or by a storm; and it owed an act, or had only to hold back.)*
+
+**Mended, the rival stands.** It says: *you may tie up whoever you like, if you then do for others what it owed them.* The last column is no argument against it, since that is the very thing in dispute.
+
+**What the two part over.** The premise is the same as two smaller sentences together (`able_from_two`, `stays_from_able`):
+
+1. nobody is asked for what it can't do; and
+2. *what is asked of somebody doesn't end by what another does to it.*
+
+The rival grants the first and denies the second, and nothing else. In the main model the first is R20. Half of the second is there too: by R21, as the author reads it, *no claim ends by another's act* (#295). So **as long as one that doesn't agree has a claim on you, nobody else may make you unable** (`as_long_as_one_claims`). That protects you for the sake of whoever you owe something to, and only until it lets you off. That you are protected for your *own* sake is what is left of the premise.
 
 ## What it takes to keep to a norm
 
@@ -64,6 +84,12 @@ Beside arguing
   every norm, and not arguing  govern
   arguing, and no norm         speak, listen
 
+In how many of four ways somebody does what is in fact asked
+  does as it is told, and can see no ground    2
+  sees the ground, and not what was said       2
+  sees both, and can't hold them together      2
+  holds what was said against the ground       4
+
 How many can't let others do this to whoever they ask something of
                                                                       nothing wrong   its own
                                                                       comes of it     doing
@@ -90,6 +116,14 @@ Force, and whether whoever keeps the norm is free of it
   on whoever broke it, when that is over          yes                no
   on whoever may break it later                   yes                no
   that ends whoever breaks it, while it does      yes                no
+
+What becomes of what was asked of somebody that was made unable
+                                                  rid of it by     another loses    it has nothing
+                                                  its own doing    what it was owed against who did it
+  excused, whoever did it                         2                2                2
+  excused, unless it did it or asked for it       0                1                2
+  the same, and who did it owes in its place      0                0                2
+  nobody may do it (the premise)                  0                0                0
 ```
 
 **Three are needed whatever the norm is:**
@@ -100,7 +134,11 @@ Force, and whether whoever keeps the norm is free of it
 
 **Four more are needed if the norm turns on them:** to hold the norm and the case together, to foresee what comes of an act, to tell what is so, to remember what was (`must_tell`). A norm on who may use a thing turns on most of these. If it told everybody the same whatever had happened, all would take the thing, or nobody would.
 
-**How it differs from arguing.** The guess was that the two lists may differ a bit. They do, and *neither holds the other.* Somebody whose body is driven by a fault can argue, and can't keep to a norm. Somebody that can neither speak nor hear can keep to every one, if it knows the norm. Both need to understand and to settle.
+**How does one know what is asked?** Somebody says it, or one finds it out. What is said may be wrong. Whoever does as it is told is right as often as the one that tells it, here in two ways of four. Who sees only the grounds, or can't hold the two together, does no better. Only whoever *holds what was said against its ground* does what is in fact asked. So to hold two things together is needed for every norm that one wasn't born knowing. Together with understanding and settling these are the three that arguing takes ([#501](../docs/faculties.md)).
+
+**So the trained dog isn't covered.** It does otherwise when it is told otherwise. That shows that it follows its trainer, and not that it keeps to a norm. The same goes for whoever could surely never check, human or not. *So this road draws the line very near to where arguing draws it,* and doesn't help whoever wants it elsewhere ([criticism 9](../docs/criticisms.md)). One needn't check each time. What counts is that one could.
+
+**How it differs from arguing.** The guess was that the two lists may differ a bit. They do, and *neither holds the other.* Somebody whose body is driven by a fault can argue, and can't keep to a norm. Somebody that can neither speak nor hear can keep to every one, if it knows the norm. What they share is the thinking.
 
 ## What follows
 
@@ -110,7 +148,7 @@ Force, and whether whoever keeps the norm is free of it
 
 **3. Force on whoever breaks it, and only while it does.** Whoever can end the force by keeping to the norm is left able to keep to it. So stopping an attack is no breach of the premise, with no exception made for it. What was done before is another matter. A norm that still asks something of whoever broke it still has to leave it able, so **it gives no leave to punish** (`still_asked`). Nor does it give leave to strike first at somebody who may break it later.
 
-**4. Some lies are like force.** To mislead somebody on what its act brings about, where it can't check, makes it break the norm unawares. Every norm on what comes of acts has to forbid that. A lie that one can check takes nothing.
+**4. Some lies are like force.** To mislead somebody on what its act brings about, where it can't check, makes it break the norm unawares. Every norm on what comes of acts has to forbid that. A lie that one can check takes nothing. *The main model now says the same of what is owed:* whoever lies so that a loss comes of it has done it itself ([#552](../docs/results/301-350.md#552)).
 
 ## What doesn't follow
 
@@ -119,7 +157,11 @@ Force, and whether whoever keeps the norm is free of it
 - **To be let speak.** Gagging takes nothing that keeping needs. That is what arguing adds.
 - **That one may defend oneself or others.** The premise doesn't forbid it. A norm that forbids all defence fits as well.
 - **That an attacker may be killed** when nothing else stops it. Whoever is dead can't begin to keep to the norm. So in the strict reading that we used for punishment this is ruled out too, and it takes a premise of its own (R29 in the main model).
-- **That one may not be killed or tied up, if the norm only forbids.** *This is the weakest place.* Whoever is dead touches nobody's things. If it is enough that nothing forbidden comes of somebody, 15 of the 160 norms let it be tied up or ended. They don't if a norm asks that one hold back *oneself*. We read it so: a norm asks something of somebody, and a stone that lies still keeps to none. But that is a reading, and it bears the whole weight for life.
+- **That one may not be killed or tied up, if the norm only forbids.** Whoever is dead touches nobody's things. If it is enough that nothing forbidden comes of somebody, 15 of the 160 norms let it be tied up or ended.
+
+**How much hangs on that last one?** Less than it seemed. Those 15 are the norms by which one may always stay as one is, whatever happened. *But a body is always somewhere.* If a norm says anything about who may be where, then it asks somebody at times to move, and whoever is tied up can't. So the gap is only there for norms that say nothing on places. There one has to read a norm as asking that one hold back *oneself*. Then a stone that lies still keeps to none, and nobody is made to keep to a norm by being tied up.
+
+And if it isn't asked of the one that is tied up any more? That is the rival again, and nothing new. *So there is one weak place here, and not two:* whether what is asked of somebody can end by what another does to it.
 
 ## Does it give one ethic for everybody?
 
@@ -135,21 +177,22 @@ What is left isn't little: **whoever is left out is asked nothing.** It does no 
 
 | There | Here |
 |---|---|
-| **R38**, a norm can be found and checked | *follows,* for every norm that asks something: whoever can't find it out can't keep to it, except by luck. R38 also covers a norm that asks nothing, and this doesn't. So one could stand in for the other, and the number of premises would stay the same |
+| **R38**, a norm can be found and checked | *follows,* for every norm that asks something: whoever can't find it out can't keep to it, except by luck. R38 also covers a norm that asks nothing, and this doesn't. So one could stand in for the other, and the number of premises would stay the same. *Nearer to fewer:* R20 and R21 give this much for whoever somebody else has a claim on |
 | the addition to R38 that one is "left able" if some conduct of one's own ends the force (#219) | *needs no addition:* the conduct is to keep to the norm |
 | **R20**, ought implies can | weaker than the premise here, since the rival meets it too |
 | **R33 (P1)**, being heard | *another road* to the same body, for whoever claims nothing. P1 gives speaking and listening besides |
 | that one argues with a mouth and not with one's hands, an old objection to argumentation ethics | *doesn't touch this road,* which asks for what one acts by |
 | no punishment | *the same verdict,* from another side |
 | who couldn't tell doesn't answer for it (#290, #372) | *the same verdict:* to foresee is among the faculties |
-| **#50**, a lie uses none of the means of the one deceived | **a strain.** By the premise a norm on outcomes has to forbid a lie that makes somebody break it unawares. #50 lets the liar answer only under one of its readings. To be looked at again |
+| **#50**, a lie uses none of the means of the one deceived | *there was a strain, and it led to a mend:* whoever lies so that a loss comes of it owes it, also where the loss is the hearer's own (#552) |
 | **R5, R31, R37**: first use, acts, like grounds | *nothing.* They are neither replaced nor made smaller |
 
 **So is it the foundation of the other?** Not in the sense that the rest could be built on it. Each list has something that the other lacks, and things come from neither. But two roads that start from different places, arguing and being asked something, come to the same verdict on mind and body. Whoever turns down one of them still has the other to answer. *It isn't indisputable:* it has its own premise, and the rival named above.
 
 ## Open
 
-- **The dog.** A trained dog does otherwise when it is told otherwise. Does it *understand* what is asked? If so, this road covers it, and the line wouldn't be at arguing any more ([criticism 9](../docs/criticisms.md)). If one has to tell a norm from an order, and so weigh reasons, the line is nearly where it was.
+- **For its own sake.** Is there anything that a critic has to grant, by which what is asked of somebody doesn't end by what another does to it? With that the premise would follow.
+- **With its leave.** Somebody asks to be tied up, and owes nobody anything. The premise as worded forbids it. Read it as the main model does: one is left able if a word of one's own ends it.
 - **Children.** One that can't keep to a norm yet isn't covered here. That it will be able to one day needs the same step as in the main model.
 - **What is asked only at times.** If a norm asks something of you on Mondays, does it protect you on Tuesdays? We took it that it always may ask.
 - **By halves.** Every faculty is there or not. Drowsy, drunk or half informed isn't modelled.
