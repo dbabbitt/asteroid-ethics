@@ -8,6 +8,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 
 | Result | Since | How to read it |
 |---|---|---|
+| #155 | #372 | what somebody could tell is shown by whoever claims it: where one struck another, it's for the one that struck to show that it couldn't tell |
 | #156 | #405 | how much is owed stays at the certain loss: of what others would have chosen. Whether something that happened would have ended the use is the wrongdoer's doubt |
 | #178 | #405 | as far as it is certain that the victim would have lived: until it would surely be gone |
 | #217 | #550 | a tenant with nowhere else to live isn't put out for saying no: unless its landlord would die otherwise and didn't bring it to this |
@@ -37,6 +38,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #409 | #550 | a loan that is over, of a home: here one whose owner had a part in it. Otherwise it goes as if it had come in good faith |
 | #411 | #522 | the careless are those that would have been told had they asked: only if it was shown that there was something to ask. The others couldn't tell |
 | #412 | #550 | whether it knew decides whether it goes only while its leave runs; after that it decides what it owes |
+| #413 | #455 | the same question of a buyer in good faith whose owner freezes isn't asked: it is now, and the owner has its home back if neither can wait |
 | #413 | #550 | a guest that couldn't go may stay: only till its leave is over. If it is told to go and stays, it owes for what comes of that |
 | #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
 | #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |

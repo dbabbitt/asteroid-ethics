@@ -891,7 +891,7 @@ pub(super) const ROWS: &[Result] = &[
         see: &[115, 123, 124, 133, 155, 174, 180, 182, 188, 290, 291, 355, 360, 361, 368],
         also: "C12; criticism 8",
         amends: &[133, 155, 180, 360],
-        stand: &[157, 158, 170, 173, 178, 183, 184, 187, 188, 189, 190, 197, 200, 206, 208, 214, 215, 219, 221, 234, 239, 247, 250, 252, 254, 259, 261, 274, 280, 286, 289, 290, 291, 292, 296, 297, 299, 300, 301, 303, 307, 308, 310, 311, 326, 329, 339, 344, 346, 349, 351, 355, 356, 358, 359, 361, 366, 369],
+        stand: &[123, 156, 157, 158, 170, 173, 177, 178, 181, 182, 183, 184, 187, 188, 189, 190, 196, 197, 200, 206, 208, 214, 215, 218, 219, 221, 229, 234, 239, 247, 250, 252, 254, 259, 261, 264, 274, 280, 286, 289, 290, 291, 292, 293, 296, 297, 299, 300, 301, 303, 307, 308, 310, 311, 326, 329, 337, 339, 342, 344, 346, 349, 351, 352, 355, 356, 358, 359, 361, 364, 366, 369],
         gloss: &[
             (222, "(4), a silent owner bears what its word would have saved: no longer since #133 caps it, which is for what grows by itself, but since it saw that and could have ended it (#458), and only towards a builder that couldn't tell"),
         ],
@@ -922,8 +922,9 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.SureOfWhat`, any ways things may be, any kinds of doubt); E `ae justify second` (49 pairs of readings on 24 situations; and what the table of conduct permits, if it wasn't so: 1498 cases)",
         see: &[45, 115, 118, 146, 149, 150, 156, 168, 182, 185, 248, 290, 291, 346, 350],
         amends: &[149, 156],
-        stand: &[150, 159, 163, 164, 166, 168, 169, 170, 171, 172, 173, 174, 176, 177, 179, 181, 182, 183, 185, 186, 190, 195, 198, 200, 203, 206, 216, 217, 223, 224, 227, 244, 248, 263, 267, 274, 278, 281, 300, 309, 322, 328, 334, 335, 339, 340, 344, 345, 346, 350, 351, 352, 354, 358, 359, 366],
+        stand: &[139, 150, 157, 158, 159, 162, 163, 164, 166, 167, 168, 169, 170, 171, 172, 173, 174, 176, 177, 179, 180, 181, 182, 183, 184, 185, 186, 188, 190, 195, 197, 198, 200, 203, 206, 216, 217, 218, 221, 223, 224, 227, 233, 237, 244, 248, 263, 267, 274, 278, 281, 285, 289, 300, 309, 322, 328, 334, 335, 339, 340, 344, 345, 346, 350, 351, 352, 354, 358, 359, 365, 366],
         gloss: &[
+            (155, "what somebody could tell is shown by whoever claims it: where one struck another, it's for the one that struck to show that it couldn't tell"),
             (290, "what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell"),
         ],
         full: "301-350",

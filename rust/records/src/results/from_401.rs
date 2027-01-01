@@ -58,7 +58,7 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.LastThree`, any times, robots and rounds); E `ae justify second` (what is owed by three measures, a friend that has the claim, every way to fill the berths: 201 cases)",
         see: &[2, 115, 119, 136, 137, 148, 152, 156, 170, 178, 235, 344, 347, 367, 377, 397, 399, 400],
         amends: &[115, 347, 399],
-        stand: &[117, 120, 149, 170, 174, 183, 186, 189, 215, 222, 225, 230, 235, 236, 239, 289, 290, 291, 292, 296, 297, 301, 317, 344, 352, 355, 360, 361, 363, 370, 372, 374, 394, 397, 400, 404],
+        stand: &[114, 117, 119, 120, 123, 124, 146, 149, 150, 155, 170, 174, 177, 179, 181, 182, 183, 186, 189, 215, 220, 222, 225, 230, 235, 236, 239, 289, 290, 291, 292, 296, 297, 301, 317, 339, 344, 352, 355, 360, 361, 363, 367, 370, 372, 374, 394, 397, 400, 404],
         gloss: &[
             (156, "how much is owed stays at the certain loss: of what others would have chosen. Whether something that happened would have ended the use is the wrongdoer's doubt"),
             (178, "as far as it is certain that the victim would have lived: until it would surely be gone"),
@@ -243,7 +243,7 @@ pub(super) const ROWS: &[Result] = &[
         see: &[115, 119, 174, 177, 181, 182, 185, 188, 237, 248, 286, 370, 414, 415],
         also: "criticism 6; self-defence in tort law",
         amends: &[188, 370],
-        stand: &[187, 189, 190, 191, 192, 196, 208, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 332, 339, 349, 351, 355, 356, 361, 363, 375, 378, 379, 384, 396, 400, 404, 408, 411, 412, 413, 414, 415, 417],
+        stand: &[133, 148, 155, 180, 184, 185, 186, 187, 189, 190, 191, 192, 196, 203, 206, 208, 225, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 280, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 329, 332, 339, 342, 349, 351, 355, 356, 360, 361, 363, 375, 378, 379, 383, 384, 396, 400, 404, 408, 409, 411, 412, 413, 414, 415, 417],
         full: "301-350",
         ..NONE
     },
@@ -299,7 +299,7 @@ pub(super) const ROWS: &[Result] = &[
         see: &[124, 155, 180, 188, 190, 370, 414, 419, 420],
         also: "criticism 9; kidnapping, parents' liability",
         amends: &[188, 419],
-        stand: &[187, 189, 190, 191, 192, 196, 208, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 332, 339, 349, 351, 355, 356, 363, 370, 375, 396, 408, 412, 414, 415, 418, 420, 421],
+        stand: &[148, 184, 185, 186, 187, 189, 190, 191, 192, 196, 203, 206, 208, 225, 247, 248, 250, 253, 256, 257, 258, 267, 272, 274, 280, 281, 282, 284, 285, 286, 289, 290, 292, 307, 309, 329, 332, 339, 342, 349, 351, 355, 356, 363, 370, 375, 396, 408, 412, 414, 415, 418, 420, 421],
         gloss: &[
             (361, "(1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's"),
         ],
@@ -745,11 +745,12 @@ pub(super) const ROWS: &[Result] = &[
         see: &[20, 74, 115, 157, 248, 341, 345, 357, 383, 406, 407, 409, 436, 454],
         also: "criticism 2; good-faith purchase, bankruptcy",
         amends: &[248, 341, 345, 352, 406, 407, 409, 454],
-        stand: &[249, 250, 257, 282, 284, 285, 286, 287, 288, 342, 343, 344, 346, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 371, 372, 373, 375, 378, 379, 383, 384, 385, 401, 403, 404, 408, 410, 411, 414, 416, 417, 418, 421, 423, 436, 437],
+        stand: &[113, 129, 226, 246, 247, 249, 250, 257, 263, 282, 284, 285, 286, 287, 288, 339, 342, 343, 344, 346, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 368, 371, 372, 373, 375, 378, 379, 383, 384, 385, 401, 403, 404, 408, 410, 411, 414, 416, 417, 418, 421, 423, 436, 437, 442],
         gloss: &[
             (298, "one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise"),
             (396, "(3), only one that is there by its own wrong is left worse than without its act: where the owner would be lost otherwise, also one that came by no wrong and without leave"),
             (402, "whoever has a voice in good faith keeps it: unless its owner would fall silent for good"),
+            (413, "the same question of a buyer in good faith whose owner freezes isn't asked: it is now, and the owner has its home back if neither can wait"),
         ],
         full: "301-350",
         ..NONE
@@ -765,7 +766,7 @@ pub(super) const ROWS: &[Result] = &[
         see: &[124, 129, 145, 157, 198, 326, 337, 339, 341, 345, 352, 406, 408, 455],
         also: "criticism 2",
         amends: &[337, 339, 341, 352],
-        stand: &[338, 342, 343, 344, 345, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 371, 373, 377, 378, 379, 382, 385, 396, 401, 402, 403, 406, 407, 408, 409, 410, 411, 416, 417, 421, 436, 454, 455],
+        stand: &[113, 246, 247, 249, 250, 263, 282, 286, 288, 326, 338, 342, 343, 344, 345, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 368, 371, 373, 377, 378, 379, 382, 385, 396, 401, 402, 403, 406, 407, 408, 409, 410, 411, 416, 417, 421, 436, 442, 453, 454, 455],
         gloss: &[
             (404, "(6), a debtor's last goes to a victim in want by its wrong, but not the place it lives in: that too, if the victim has none by that wrong and would be lost"),
             (423, "nobody is put out to die for a debt: but for the one whose wrong made the other's want, and whoever was given the home after that wrong"),
