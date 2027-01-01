@@ -662,4 +662,30 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 553,
+        title: "For its own sake",
+        says: "A rival says: *you may tie up whoever you like, if you then do for others what it owed them.* Is anybody protected for its *own* sake? **Nobody has to grant it. But whoever grants anybody a thing against strangers has.** That needs a ground: one had it first, cared for it, never let it go, would be lost without it. *Each of these tells for one's own body too.* Left over are a list of names, and \"bodies don't count\" with no reason given. Or nobody has anything against strangers, and then nobody is owed anything either.",
+        standing: ToReview,
+        rests: &[R5, R21, R37],
+        lean: &["one_claim_is_enough", "for_its_own_sake"],
+        shown: "(`AE.OwnSake`, any robots, things, grounds and acts); E `ae justify second` (every set of nine facts as a ground: 511)",
+        see: &[61, 161, 213, 284, 295, 392, 552],
+        also: "criticism 4; [keeping to a norm](../inquiry/keeping.md); Gewirth, Fuller (1969), Darwall",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 554,
+        title: "Without R38",
+        says: "R38 says that a norm binds only whom it leaves able to find it and check it, whatever others may lawfully do. *Do we need it?* 26 results name it. 6 need only that nobody is bound by what it can't find out: R20 with R25. 9 need that each has its body: R33 gives that against whoever calls its rule right, and #553 wherever somebody has a claim on strangers, as under title. 11 take nothing from it. **So no verdict of ours needs it.** *The price:* it covered whichever norm there is, also one under which nobody has anything against strangers. *The gain:* criticism 2 had its best opening there.",
+        standing: ToReview,
+        rests: &[R5, R20, R21, R25, R33, R37, R38],
+        on: &[553],
+        shown: "E `ae justify second` (the 26 results, held against the records; five sorts of norm, two takers)",
+        see: &[213, 219, 242, 243, 265, 277, 465],
+        also: "criticisms 2, 4; [a-priori.md](a-priori.md)",
+        full: "301-350",
+        ..NONE
+    },
 ];

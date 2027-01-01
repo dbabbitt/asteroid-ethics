@@ -7,7 +7,7 @@
 - **Yes, on one premise.** Any norm that asks anything of you has to forbid others to break your mind, to settle for you what you do, or to move your body. It makes no difference what the norm asks.
 - **Nobody has to suppose that there is such a norm.** That there *may* be one is enough to say: *nobody can show a right to do these things to you.* If there are no norms, there is no such right either.
 - **The faculties are partly those of arguing.** To understand, to settle, and to hold what one is told against its ground belong to both. Keeping takes one's hands besides, and arguing takes a way to speak and to listen.
-- **It is a second road to one's own body.** It gives nothing on things.
+- **It is a second road to one's own body.** It gives nothing on things. *And whoever starts from things comes to the body too:* one thing granted to anybody against strangers is enough.
 
 *This is a proposal and hasn't been reviewed.* Code: `src/keeping.rs`. Proofs: the last part of `Inquiry.lean`.
 
@@ -57,6 +57,12 @@ It is close to R38 of the main model (a norm binds only whom it leaves able to *
 2. *what is asked of somebody doesn't end by what another does to it.*
 
 The rival grants the first and denies the second, and nothing else. In the main model the first is R20. Half of the second is there too: by R21, as the author reads it, *no claim ends by another's act* (#295). So **as long as one that doesn't agree has a claim on you, nobody else may make you unable** (`as_long_as_one_claims`). That protects you for the sake of whoever you owe something to, and only until it lets you off. That you are protected for your *own* sake is what is left of the premise.
+
+**For your own sake.** Nobody has to grant it. But look at what the rival says: others are to get what you owed them. So somebody has a claim that a stranger can't end, on a loaf perhaps. On what ground? She had it first, she cared for it, she never let it go, she would be lost without it. *Each of these tells for your own body as well* ([#553](../docs/results/301-350.md#553), `one_claim_is_enough` in the main model's proofs). And if your body is yours by such a claim, nobody may do to it what would end that. So **whoever grants anybody one thing against strangers has granted you your body, for your own sake.** For such a norm the premise isn't needed any more, as far as the body goes.
+
+Three ways out are left to the rival. It can give the loaf by a list of names. It can say that bodies don't count, and give no reason. Or it can say that nobody has anything against strangers. Then nobody is owed what the rival wanted to make good.
+
+*What this costs:* it goes by what one has, as the main model does. So taken this way it is no second road of its own. It is one only for whoever takes the premise as it stands.
 
 ## What it takes to keep to a norm
 
@@ -177,7 +183,7 @@ What is left isn't little: **whoever is left out is asked nothing.** It does no 
 
 | There | Here |
 |---|---|
-| **R38**, a norm can be found and checked | *follows,* for every norm that asks something: whoever can't find it out can't keep to it, except by luck. R38 also covers a norm that asks nothing, and this doesn't. So one could stand in for the other, and the number of premises would stay the same. *Nearer to fewer:* R20 and R21 give this much for whoever somebody else has a claim on |
+| **R38**, a norm can be found and checked | *follows,* for every norm that asks something: whoever can't find it out can't keep to it, except by luck. R38 also covers a norm that asks nothing, and this doesn't. So one could stand in for the other, and the number of premises would stay the same. *It went another way:* the main model turned out to need neither ([#554](../docs/results/301-350.md#554)) |
 | the addition to R38 that one is "left able" if some conduct of one's own ends the force (#219) | *needs no addition:* the conduct is to keep to the norm |
 | **R20**, ought implies can | weaker than the premise here, since the rival meets it too |
 | **R33 (P1)**, being heard | *another road* to the same body, for whoever claims nothing. P1 gives speaking and listening besides |
@@ -191,7 +197,7 @@ What is left isn't little: **whoever is left out is asked nothing.** It does no 
 
 ## Open
 
-- **For its own sake.** Is there anything that a critic has to grant, by which what is asked of somebody doesn't end by what another does to it? With that the premise would follow.
+- **Where nobody has anything against strangers.** There the premise stays a premise. Nothing was found that a critic of that sort has to grant.
 - **With its leave.** Somebody asks to be tied up, and owes nobody anything. The premise as worded forbids it. Read it as the main model does: one is left able if a word of one's own ends it.
 - **Children.** One that can't keep to a norm yet isn't covered here. That it will be able to one day needs the same step as in the main model.
 - **What is asked only at times.** If a norm asks something of you on Mondays, does it protect you on Tuesdays? We took it that it always may ask.

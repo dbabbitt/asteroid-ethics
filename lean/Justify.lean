@@ -27227,3 +27227,17 @@ theorem out_when_word_ends (out own runs brought : Prop) (doing : own → out) (
   by_cases a : own <;> by_cases b : runs <;> by_cases c : brought <;> simp_all
 
 end AE.WordEnds
+
+/-! ## For its own sake (#553) -/
+
+namespace AE.OwnSake
+
+/-- **One claim is enough.** Whatever tells for `r`'s having `x` against strangers tells for `p`'s having its own body, and like grounds give like verdicts (R37). Then whoever grants `r` the one has granted `p` the other. Nothing is asked of `p`, and nobody else has to have anything against it. -/
+theorem one_claim_is_enough {R T F : Type} (holds : R → T → F → Prop) (has : R → T → Prop) (like : ∀ r x p y, (∀ f, holds r x f → holds p y f) → has r x → has p y) (body : R → T) (r : R) (x : T) (granted : has r x) (p : R) (as_much : ∀ f, holds r x f → holds p (body p) f) : has p (body p) :=
+  like r x p (body p) as_much granted
+
+/-- **And it may not be made unable.** If no claim ends by what another is allowed to do (R21, #295), nobody is allowed to do to `p`'s body what would end its claim: for the sake of `p`, and not of whoever `p` owes something. -/
+theorem for_its_own_sake {S R T A : Type} (has : S → R → T → Prop) (body : R → T) (may : S → A → Prop) (after : A → S → S) (stays : ∀ s p x a, has s p x → may s a → has (after a s) p x) (s : S) (p : R) (own : has s p (body p)) (a : A) (ends : ¬ has (after a s) p (body p)) : ¬ may s a :=
+  fun m => ends (stays s p (body p) a own m)
+
+end AE.OwnSake

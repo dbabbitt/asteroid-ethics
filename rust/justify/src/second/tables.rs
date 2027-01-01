@@ -13660,6 +13660,69 @@ pub(super) fn led_by_a_lie() -> Check {
     Ok(cases)
 }
 
+/// For its own sake (#553). On what ground may somebody have a thing against strangers? Nine facts may tell for it, and every set of them is tried as a ground: one has the thing exactly if all in the set are so.
+/// Asked of each: does it give anybody anything against a stranger; does what it gives last when somebody else seizes the thing; and does each have its own body by it?
+pub(super) fn for_its_own_sake() -> Check {
+    // it had it first; it uses it now; it would be lost without it; it cared for it; it never let it go; it is the stronger; the other gave its word; somebody gave it to it by name; it is no body
+    let loaf: [bool; 9] = [true, true, true, true, true, true, false, true, true]; // the best case for somebody's having a thing, against one that agreed to nothing
+    let body: [bool; 9] = [true, true, true, true, true, false, false, false, false]; // anybody's own body, before it is seized
+    let ends: [bool; 9] = [false, true, false, false, false, true, false, false, false]; // what whoever seizes it puts an end to
+    let (mut nothing, mut ends_by_force, mut body_too, mut by_name, mut but_bodies) = (0, 0, 0, 0, 0);
+    for ground in 1..512u32 {
+        let of = |who: &[bool; 9]| (0..9).all(|f| ground >> f & 1 == 0 || who[f]);
+        let has = |f: usize| ground >> f & 1 == 1;
+        if !of(&loaf) {
+            nothing += 1;
+        } else if (0..9).any(|f| has(f) && ends[f]) {
+            ends_by_force += 1;
+        } else if of(&body) {
+            body_too += 1;
+        } else if has(7) {
+            by_name += 1;
+        } else {
+            but_bodies += 1;
+        }
+    }
+    counts(format!("{:?}", (nothing, ends_by_force, body_too, by_name, but_bodies)), "(256, 192, 15, 32, 16)")?;
+    Ok(511)
+}
+
+/// Without R38 (#554). Every result that rests on it, by what it takes from it; and the records have to name the same ones, so that whoever uses it again has to say here for what.
+/// Then the body: five sorts of norm, and a taker that says its rule is right or says nothing. Counted: where being heard (R33) gives the body, where R38 does, and where R33 does together with #553.
+pub(super) fn without_r38() -> Check {
+    // that nobody is bound by what it can't find out or check: R20 with R25 gives that
+    const BOUND: [u32; 6] = [278, 281, 309, 311, 372, 549];
+    // that each has its body: R33 gives it against whoever says that its rule is right, and #553 wherever somebody has something against strangers
+    const BODY: [u32; 9] = [213, 219, 252, 254, 256, 277, 284, 285, 323];
+    // what speaks of R38 itself, or names it and takes nothing from it
+    const ABOUT: [u32; 11] = [214, 215, 238, 242, 243, 244, 246, 258, 262, 265, 465];
+    let mut listed: Vec<u32> = BOUND.iter().chain(&BODY).chain(&ABOUT).copied().collect();
+    listed.sort();
+    let named: Vec<u32> = ae_records::results().filter(|r| r.n != 554 && r.rests.contains(&ae_records::Id::R38)).map(|r| r.n).collect();
+    if listed != named {
+        return fail("what rests on R38", (listed, named));
+    }
+    let mut gives = [0u32; 2];
+    let (mut left, mut spoke) = (vec![], vec![]);
+    for sort in 0..5u8 {
+        // 0: somebody has something against strangers, for what it did or would lose; 1: only whom a list names; 2: only by the other's word; 3: things are forbidden, and it is owed to nobody; 4: it asks nothing
+        for says_right in [true, false] {
+            let heard = says_right;
+            let own_sake = sort == 0;
+            if heard {
+                spoke.push(says_right);
+            }
+            gives[0] += 1; // it binds everybody, whatever it says
+            gives[1] += u32::from(heard || own_sake);
+            if !heard && !own_sake {
+                left.push(sort);
+            }
+        }
+    }
+    counts(format!("{spoke:?} {gives:?} {left:?}"), "[true, true, true, true, true] [10, 6] [1, 2, 3, 4]")?;
+    Ok(26 + 10)
+}
+
 /// When the word ends (#550). One has another's place or voice, and its leave runs or is over. It is there by its own doing since (it knew and could have gone, or hid that it couldn't), or its owner's act brought it to this, or neither. Without the thing it loses something for good or doesn't, and so does its owner. Whoever did it where both did is #547.
 /// Six rules on whether it goes. Counted: one goes whose leave runs, or that its owner's act brought to this; one stays by a word that had ended; one goes for good for less than that; one keeps the thing that can do without. Then the tables are asked, told that one whose leave is over and that neither brought there is as one in good faith.
 pub(super) fn when_the_word_ends() -> Check {
