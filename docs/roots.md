@@ -19,7 +19,7 @@ same. Which premises a denier has granted already is in [a-priori.md](a-priori.m
 | What one has said is its own stays so (#263) | R13, R15, R19, R21, R25, R33 | F9 |
 | Title lasts through pauses (#195) | R5, R6, R15, R18, R25, R36 | none |
 | No tribute, no forced service (#197) | R5, R33, R34, R35 | F4, F6 |
-| An attacker may be held, and no longer than the doubt lasts (#198) | R15, R18, R20, R25, R28, R33 | none |
+| An attacker may be held, and no longer than the doubt lasts (#198) | R15, R17, R18, R19, R20, R25, R33 | none |
 | Whoever did the wrong owes the loss (#124) | R5, R21 | none |
 
 | Premise | What it says | Conclusions it carries here |
@@ -27,16 +27,15 @@ same. Which premises a denier has granted already is in [a-priori.md](a-priori.m
 | R5 | Letting go | 4 |
 | R33 | Being heard, whatever others may do | 4 |
 | R15 | The aggressor's risk | 3 |
+| R19 | Security: no one may stop a permitted proposal | 3 |
 | R21 | Settled until changed: a forbidden act settles nothing | 3 |
 | R25 | What others can tell: permissions change only by that | 3 |
+| R17 | Proposals are acts, not contents | 2 |
 | R18 | Nobody deprived of a place to argue | 2 |
-| R19 | Security: no one may stop a permitted proposal | 2 |
 | R23 | Arguing finds what is permitted, it doesn't make it | 2 |
 | R6 | Enforceability | 1 |
 | R13 | Openness to criticism, and answering with the same means | 1 |
-| R17 | Proposals are acts, not contents | 1 |
 | R20 | Feasibility: no blame where no rule succeeds | 1 |
-| R28 | Least sufficient force where force can't be measured to the act | 1 |
 | R32 | An objection counts for what it says | 1 |
 | R34 | Every prohibition is answered | 1 |
 | R35 | The answer that counts | 1 |

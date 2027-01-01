@@ -96,12 +96,12 @@ on its own line.
 | More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F9 |
 | A ground for the presumption of liberty (#100) | R19, R27, F9 |
 | The whole-body shove (#101) | R6, F1, F7, F10 |
-| Least sufficient force (#102) | R6, R28, F1, F10 |
+| Least sufficient force (#102) | R6, F1, F10 |
 | R27 against its rivals (#103) | universality, R27 |
-| Least sufficient force in doubt (#104) | R15, R25, R28 |
-| R28 adopted in its mixed reading (#105) | R15, R25, R28 |
+| Least sufficient force in doubt (#104) | R15, R25 |
+| R28 adopted in its mixed reading (#105) | R15, R25 |
 | A recall moves permission, not the thing (#106) | argumentative justification, universality, R5, R6, R7, R17, R19, R21, R23, R25, F9 |
-| F10 with interests that overlap (#107) | R28, R29, F1, F10 |
+| F10 with interests that overlap (#107) | R29, F1, F10 |
 | Each owner's consent, recorded (#108) | R5, R19, R21, R25 |
 | A ground for R27, and two more rivals (#109) | universality, R19, R27, R30 |
 | Impartiality and need (#110) | universality, R25, R26, R31 |
@@ -110,22 +110,22 @@ on its own line.
 | What a use needs kept clear between acts (#113) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, R27, F4, F9 |
 | Which wrong a taking answers (#114) | R7, R7″, R21, R25 |
 | What a wrongdoer owes beyond what it took (#115) | R7, R7″, R25 |
-| R29 against its rivals (#116) | R6, R28, R29, F1 |
+| R29 against its rivals (#116) | R6, R29, F1 |
 | The newer results in one model (#117) | argumentative justification, universality, R5, R6, R7, R7″, R17, R19, R21, open start, R23, R25, F9 |
-| Necessity adopted, with doubt (#118) | R6, R25, R28, R29, F1 |
-| Harm to a body (#119) | R7″, R25, R28, R29, F1 |
+| Necessity adopted, with doubt (#118) | R6, R25, R29, F1 |
+| Harm to a body (#119) | R7″, R17, R19, R25, R29, F1 |
 | Arbitration and insurance (#120) | R5, R7″, R25, R26, R29 |
-| What may be done to a killer (#121) | R5, R25, R28, R29 |
-| The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18′, R19, R21, open start, R23, R25, R28, R29, F9 |
+| What may be done to a killer (#121) | R5, R17, R19, R25, R29, R33 |
+| The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18′, R19, R21, open start, R23, R25, R29, F9 |
 | Several wrongs, and averted losses (#123) | R7″, R21 |
 | Who bears a loss: a ground for liability (#124) | R5, R21 |
 | A pause or an end (#125) | R17, R25, F11 |
 | The world in common, and visible need (#126) | R26, R27, R30, R31, F1, F2 |
 | What spoils a use (#127) | R19, R25, R27 |
-| Holding a killer (#128) | R7‴, R15, R25, R28, R29, F11 |
+| Holding a killer (#128) | R7‴, R15, R17, R19, R25, R29, F11 |
 | Goods out of a creditor's reach (#129) | R5, R7″, R25, R30 |
 | Why only killers (#130) | R7″, R7‴, R25, F11 |
-| Holding whoever attacked a life (#131) | R7‴, R15, R25, R28, R29 |
+| Holding whoever attacked a life (#131) | R7‴, R15, R17, R19, R25, R29 |
 | The claim follows the good, in the combined model (#132) | R5, R7″, R18′, R19, R21, R25, R30 |
 | The cap on losses that could have been averted (#133) | R7″, R21, R25 |
 | When might a use be only paused (#134) | R17, R25, F11 |
@@ -140,11 +140,11 @@ on its own line.
 | What R31 is needed for (#143) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
 | Whose body (#144) | R25, R31, F1 |
 | The line at arguing (#145) | R18, R25, R27, R30, F1, C15 |
-| Strangers in range (#146) | R25, R28, R29, F1 |
+| Strangers in range (#146) | R17, R19, R25, R29, R33, F1 |
 | Proposals that undermine the rules (#147) | R18, R19, R25 |
 | Ending an agent (#148) | R21, R25, R30, R31, F7, F11 |
 | Mistakes, and two that kill each other (#149) | R7″, R7‴, R25 |
-| No time to ask (#150) | R25, R28, R29, F1 |
+| No time to ask (#150) | R17, R19, R25, R29, R33, F1 |
 | What leaving enough costs (#151) | R18′, R25, R30, R31 |
 | By way of a friend (#152) | R21, R25 |
 | The conventions together (#153) | R5, R7″ |
@@ -154,50 +154,50 @@ on its own line.
 | Aboard another's ship (#157) | argumentative justification, universality, R6, R7, R17, R19, R21, R23, R25, R31, F9 |
 | A shared ledger (#158) | R5, R21, R25, R31, F6 |
 | Liars and the ledger (#159) | R5, R25, R31, F6 |
-| Defence from "settled until changed" (#160) | R5, R19, R21, R28 |
+| Defence from "settled until changed" (#160) | R5, R17, R19, R21 |
 | Whose contradiction (#161) | argumentative justification, universality, closure, use, R3, R12, R19, F4 |
-| Killing in defence (#162) | R7, R19, R21, R28 |
-| A danger that has done no wrong (#163) | R21, R25, R28, F7 |
-| How much force (#164) | R18, R20, R21, R28 |
+| Killing in defence (#162) | R7, R17, R19, R21, R33 |
+| A danger that has done no wrong (#163) | R17, R19, R21, R25, R33, F7 |
+| How much force (#164) | R17, R18, R19, R20, R21, R33 |
 | What an intuition can show (#165) | universality |
-| Seizing a body and taking a thing (#166) | R15, R21, R25, R28 |
-| Lesser force (#167) | R18, R20, R28 |
+| Seizing a body and taking a thing (#166) | R15, R17, R19, R21, R25, R33 |
+| Lesser force (#167) | R17, R18, R19, R20, R33 |
 | Someone who may be there (#168) | R18, R25, C15 |
-| Holding an attacker (#169) | R15, R18, R20, R25, R28 |
+| Holding an attacker (#169) | R15, R17, R18, R19, R20, R25 |
 | Evidence in another's hands (#170) | R15, R19, R21, R25, R31 |
-| The defender's own risk (#171) | R15, R25, R28, R29 |
+| The defender's own risk (#171) | R15, R17, R19, R25, R29 |
 | Witnesses that share a source (#172) | R25 |
-| Someone left tied up (#173) | R15, R18, R25, R28, R31 |
-| Harm to bystanders (#174) | R5, R18, R20, R21, R25, R28, R31 |
+| Someone left tied up (#173) | R15, R17, R18, R19, R25, R31 |
+| Harm to bystanders (#174) | R5, R17, R18, R19, R20, R21, R25, R31 |
 | Stolen keys (#175) | R5, R25, F6 |
-| Threats without a weapon in sight (#176) | R5, R10, R15, R25, R28 |
-| The rules of force together (#177) | R15, R18, R20, R21, R25, R28, R31 |
+| Threats without a weapon in sight (#176) | R5, R10, R15, R17, R19, R25 |
+| The rules of force together (#177) | R15, R17, R18, R19, R20, R21, R25, R31, R33 |
 | Pain, and a death (#178) | R7″, R25, R31 |
 | A ground for the aggressor's risk (#179) | R5, R15, R21, R25 |
 | By another's hand (#180) | R5, R7″, R15, R21, R25 |
-| One that can't be asked (#181) | R5, R18, R25, R28, R31 |
-| A danger that has hurt nobody yet (#182) | argumentative justification, universality, R17, R18, R19, R20, R21, R23, R25, R28, R31, F9 |
+| One that can't be asked (#181) | R5, R17, R18, R19, R25, R31 |
+| A danger that has hurt nobody yet (#182) | argumentative justification, universality, R17, R18, R19, R20, R21, R23, R25, R31, R33, F9 |
 | Who bears a doubt, against its rivals (#183) | R5, R18, R20, R25, R31 |
 | Doing the like oneself (#184) | universality, R3, R25, R31 |
-| Help and mere dangers among the rules of force (#185) | R15, R18, R20, R21, R25, R28, R31 |
-| A "no" cried out in panic (#186) | R5, R18, R25, R28, R31 |
-| What a guardian may do (#187) | R5, R8, R9, R18, R25, R28, R31, F1, F7 |
-| Robot, drone or good (#188) | R5, R8, R9, R15, R18, R25, R28, R31, F1, F7 |
+| Help and mere dangers among the rules of force (#185) | R15, R17, R18, R19, R20, R21, R25, R31, R33 |
+| A "no" cried out in panic (#186) | R5, R17, R18, R19, R25, R31 |
+| What a guardian may do (#187) | R5, R8, R9, R17, R18, R19, R25, R31, R33, F1, F7 |
+| Robot, drone or good (#188) | R5, R8, R9, R15, R17, R18, R19, R25, R31, R33, F1, F7 |
 | A drone that nobody wants (#189) | R5, R7″, R18, R31 |
-| Guardians among the rules of force (#190) | R5, R15, R18, R19, R21, R25, R28, R31 |
+| Guardians among the rules of force (#190) | R5, R15, R17, R18, R19, R21, R25, R31, R33 |
 | Whoever asks (#191) | closure, use, R23, F1 |
 | An objection counts the same whoever raises it (#192) | closure, use, R23, R32, F1 |
 | What an objection needs (#193) | closure, use, R23, R32, R33, F1, F4, F6 |
 | "Why may I not use this?" (#194) | R5, R34, R35, F4 |
 | When is a use over? (#195) | R5, R6, R15, R18, R25, R36 |
-| The road from objections among the rules of force (#196) | R5, R15, R18, R20, R21, R23, R25, R28, R31, R33, R34, R35, R36, F1, F4, F6 |
+| The road from objections among the rules of force (#196) | R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6 |
 | "Pay or be seized" (#197) | R5, R33, R34, R35, F4, F6 |
-| A hold that nothing could end (#198) | R15, R18, R20, R25, R28, R33 |
+| A hold that nothing could end (#198) | R15, R17, R18, R19, R20, R25, R33 |
 | Which answers can count (#199) | R5, R19, R21, R31, R34, R35, F4 |
 | Need against surplus (#200) | R25, R31, R34, R35 |
 | Is every return a new use? (#201) | R13, R23, R36, F1, F6 |
 | Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
-| When a held attacker is cleared (#203) | R15, R25, R28 |
+| When a held attacker is cleared (#203) | R15, R17, R19, R25 |
 | Does openness ask for an answer? (#204) | R13, R23, R33, R34, R37, F9 |
 | What openness says of the answers (#205) | R18, R31, R33, R35, R37, F3, F6 |
 | The second kidney (#206) | R15, R23, R25, R31, R33, R34, R35, F6 |
@@ -209,28 +209,28 @@ on its own line.
 | An equal start, then title (#212) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
 | A norm that can be found (#213) | R13, R25, R31, R33, F1 |
 | The duty to rescue (#214) | R31, R33, R35 |
-| Bread for the starving (#215) | R18, R20, R28, R31, R33 |
+| Bread for the starving (#215) | R18, R20, R31, R33 |
 | Kant on whose will binds (#216) | R25, R31, R35 |
 | May anybody be made to join a state? (#217) | R3, R5, R25, R31, R35 |
 | Punishment for its own sake (#218) | R7′, R25, R33, R35 |
-| The later results among the rules of force (#219) | R15, R18, R20, R25, R28, R31, R33 |
+| The later results among the rules of force (#219) | R15, R17, R18, R19, R20, R25, R31, R33 |
 | Forfeiture and estoppel at their strongest (#220) | R7, R7′, R25, R33 |
 | Refusing to deal (#221) | R5, R26, R31 |
 | Silence is not letting go (#222) | R5, R21, R25, R31 |
 | Titles whose history is lost (#223) | R21, R25, R30, R31 |
 | A winter whose length nobody knows (#224) | R18, R20, R25, R31 |
 | The only one that would take it (#225) | R7″, R25, R31 |
-| Title, doubt and bread among the rules of force (#226) | R18, R20, R21, R25, R28 |
+| Title, doubt and bread among the rules of force (#226) | R17, R18, R19, R20, R21, R25, R33 |
 | Neglect is no act (#227) | R5, R21, R25 |
 | Land that several used (#228) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, F9 |
 | Two that starve, and one loaf to spare (#229) | R5, R18, R20, R21, R31 |
 | Can a wrong be superseded? (#230) | R21, R31 |
 | A well that runs low (#231) | R18, R19, R20, R21, R25 |
 | The last water hole: the best case for need (#232) | R19, R21, R31 |
-| Serious harm short of death (#233) | R18, R20, R28 |
-| Need that doesn't end (#234) | R7″, R18, R20, R28, R31 |
-| The extortionate offer (#235) | R7″, R18, R20, R28, R31 |
-| Need among the rules, and two measures of loss (#236) | R18, R20, R21, R28, R31 |
+| Serious harm short of death (#233) | R18, R20 |
+| Need that doesn't end (#234) | R7″, R18, R20, R31 |
+| The extortionate offer (#235) | R7″, R18, R20, R31 |
+| Need among the rules, and two measures of loss (#236) | R17, R18, R19, R20, R21, R31, R33 |
 | The exception for hunger dropped (#237) | R18, R20, R21, R31 |
 | Can need be shown without assuming it? (#238) | R18, R20, R31, R33 |
 | A ground for looking at acts (#239) | R5, R21, R31 |
@@ -241,19 +241,19 @@ on its own line.
 | Doubt about the norm (#244) | R25, R27, R30 |
 | Claims that count while pressed (#245) | R13, R23 |
 | The castaway in an empty room (#246) | R18, R21, R27, R36 |
-| A drone in an empty room (#247) | R8, R18, R21, R28, R31 |
-| Every rule on conduct in one table (#248) | R15, R18, R20, R21, R25, R28, R31 |
-| Several at once (#249) | R18, R20, R21, R25, R28, R31 |
-| Guardians' orders in the one table (#250) | R5, R15, R18, R20, R21, R25, R28, R31 |
+| A drone in an empty room (#247) | R8, R17, R18, R19, R21, R31, R33 |
+| Every rule on conduct in one table (#248) | R15, R17, R18, R19, R20, R21, R25, R31, R33 |
+| Several at once (#249) | R17, R18, R19, R20, R21, R25, R31, R33 |
+| Guardians' orders in the one table (#250) | R5, R15, R17, R18, R19, R20, R21, R25, R31, R33 |
 | Adding up losses over people (#251) | R18, R20, R31 |
 | Rival norms side by side (#252) | R25, R31, R33, R35 |
 | Acts that lead to a dead end (#253) | R7″, R20, R25, R31 |
 | By the other's own norm, or where it has none (#254) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R33, F9 |
 | Which division could rivals accept (#255) | R25, R31, R35 |
 | One robot as a domain (#256) | R5, R25, R31, R33, R35 |
-| Leave to go among the rules on conduct (#257) | R5, R25, R28, R31, R35 |
+| Leave to go among the rules on conduct (#257) | R5, R17, R19, R25, R31, R35 |
 | Whoever denies the model (#258) | R3, R13, R25, R33 |
-| When it attacks again (#259) | R15, R20, R25, R28, R31 |
+| When it attacks again (#259) | R15, R17, R19, R20, R25, R31 |
 | Before the count (#260) | R20, R25, R34, R36, F1, F3 |
 | Alliances one may leave (#261) | R5, R31 |
 | What the answer that counts rests on (#262) | R19, R25, R31, R33, R35 |
@@ -275,11 +275,11 @@ on its own line.
 | All one's time (#278) | R15, R20, R25, R33, R34, R35, F1, F4 |
 | Title from being let finish (#279) | R5, R7, R17, R19, R21, R23, R31, R33, R34, R35, F9, F10 |
 | Want that was foreseen (#280) | R17, R19, R21, R23, R25, R26, R27, R31, F9 |
-| Taught never to question it (#281) | R5, R8, R9, R18, R20, R25, R28, R31 |
+| Taught never to question it (#281) | R5, R8, R9, R17, R18, R19, R20, R25, R31 |
 | The latest results among the rules (#282) | R8, R9, R18, R19, R21, R23, R25, R31 |
 | What the moment tells against (#283) | R5, R17, R19, R21, R23, R37, F9 |
-| A body within a body (#284) | R5, R8, R18, R21, R28, R31, R33, F1 |
-| #277–#284 together (#285) | R5, R8, R18, R21, R25, R28, R31, R33, R37 |
+| A body within a body (#284) | R5, R8, R17, R18, R19, R21, R31, R33, F1 |
+| #277–#284 together (#285) | R5, R8, R17, R18, R19, R21, R25, R31, R33, R37 |
 | Killing and not saving (#286) | R18, R20, R21, R31, R33 |
 | What may tell for an act (#287) | R7, R17, R19, R31, R37 |
 | #286 and #287 together (#288) | R5, R18, R21, R31 |
@@ -305,7 +305,7 @@ on its own line.
 | Born with nothing (#308) | R5, R18, R20, R31 |
 | Minds made to agree (#309) | R8, R13, R20, R25, R31 |
 | Finders (#310) | R19, R21, R25, R27, R30, R31 |
-| Conduct, once more (#311) | R8, R20, R21, R25, R28, R31 |
+| Conduct, once more (#311) | R8, R17, R19, R20, R21, R25, R31, R33 |
 | What shuts a thing that nobody uses? (#312) | argumentative justification, universality, R17, R19, R21, R23, R25, R27, R30, R31, F3, F9 |
 | The equal start, once more (#313) | argumentative justification, universality, R17, R19, R21, R23, R25, R27, R31, F9 |
 | What does my taking bring to you? (#314) | R27, R31, R34, F4 |
@@ -330,26 +330,26 @@ on its own line.
 | Pooling land (#333) | R5, R19, R21 |
 | A mark besides arguing (#334) | R15, R25, R30, R33 |
 | Old news (#335) | R5, R15, R21, R25 |
-| Old clearances (#336) | R15, R25, R28, R33 |
+| Old clearances (#336) | R15, R17, R19, R25, R33 |
 | The last loaf (#337) | R7″, R15, R20, R21, R33 |
 | Walls and debts (#338) | argumentative justification, universality, R7″, R17, R18, R19, R21, R23, R25, R31, R33, F9 |
 | The last loaf and the older debts (#339) | R7″, R15, R20, R21, R33 |
 | When a way is let go (#340) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, R36, F9 |
 | Put out to die (#341) | R18, R20, R21, R31, R33, F1, F3 |
-| Nobody put out to die, beside the older rules (#342) | R8, R18, R20, R21, R28, R31, R33 |
+| Nobody put out to die, beside the older rules (#342) | R8, R17, R18, R19, R20, R21, R31, R33 |
 | The same measure elsewhere (#343) | R7″, R18, R20, R21, R31, R33 |
 | Who is it that is out there (#344) | R15, R20, R21, R25, R31, R33 |
 | A voice, a gift and a door beside the older rules (#345) | R5, R7″, R15, R18, R20, R21, R25, R31, R33 |
-| Who began (#346) | R15, R18, R20, R25, R28, R30, R31 |
+| Who began (#346) | R15, R17, R18, R19, R20, R25, R30, R31, R33 |
 | Several adrift and too few berths (#347) | R18, R20, R25, R31, R33 |
 | The last gift, in the combined model (#348) | R5, R7″, R18, R19, R21, R25, R33 |
 | What doing nothing is (#349) | R18, R20, R21, R25, R31, R33 |
-| Knife edges (#350) | R15, R18, R20, R25, R28 |
+| Knife edges (#350) | R15, R17, R18, R19, R20, R25, R33 |
 | Whose ward (#351) | R8, R9, R15, R20, R25, R31 |
 | Things in one table (#352) | R5, R7″, R18, R20, R21, R25, R31, R33 |
 | The layers in pairs (#353) | R5, R7″, R18, R19, R21, R25, R33 |
-| Rivals switched on (#354) | R7″, R15, R18, R20, R21, R25, R28, R31, R33 |
-| Half done (#355) | R15, R18, R20, R25, R28, R31, R33 |
+| Rivals switched on (#354) | R7″, R15, R17, R18, R19, R20, R21, R25, R31, R33 |
+| Half done (#355) | R15, R17, R18, R19, R20, R25, R31, R33 |
 | Deals in one table (#356) | R5, R10, R15, R20, R21, R25, R31 |
 | Chains of deals (#357) | R5, R10, R15, R25, R31 |
 | What only one side knows (#358) | R15, R20, R21, R25, R31 |
@@ -372,7 +372,7 @@ on its own line.
 | Three conventions switched on (#375) | R5, R25 |
 | Threats and partners in the first test (#376) | *core*, R21 |
 | The eight questions with one another (#377) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R37, F9 |
-| Neglect and conduct joined (#378) | R5, R21, R28, R31, R35 |
+| Neglect and conduct joined (#378) | R5, R17, R19, R21, R31, R35 |
 | Neglect and goods, in time (#379) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R31, F9 |
 | A third robot in the first test, and a fourth (#380) | *core*, R21 |
 | The two-robot results, with more robots (#381) | *core*, R21 |
@@ -390,15 +390,15 @@ on its own line.
 | Every way to refuse "let me finish" (#393) | R15, R17, R19, R25, R33, R37 |
 | Being put out interrupts a use (#394) | R5, R7″, R13, R21, R23, R25, R36, R37 |
 | Great stores, and who can tell (#395) | R15, R17, R19, R25, R31 |
-| The six questions, asked of the table (#396) | R15, R21, R25, R28, R31 |
+| The six questions, asked of the table (#396) | R15, R17, R19, R21, R25, R31, R33 |
 | What a death is owed: a rival (#397) | R7″, R21, R25 |
-| A guardian's leave to kill: two rivals (#398) | R7, R18, R20, R21, R28 |
+| A guardian's leave to kill: two rivals (#398) | R7, R17, R18, R19, R20, R21, R33 |
 | A death is owed what the blow took (#399) | R7″, R15, R21, R25, R31 |
 | The choices against one another (#400) | R15, R21, R25, R31, R37 |
-| Where the five rules come from (#401) | R5, R15, R18, R19, R20, R21, R25, R28, R30, R31, R33 |
-| The small model against itself (#402) | R5, R15, R17, R18, R19, R20, R21, R23, R25, R28, R31, R33, R37 |
+| Where the five rules come from (#401) | R5, R15, R17, R18, R19, R20, R21, R25, R30, R31, R33 |
+| The small model against itself (#402) | R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R37 |
 | The wording of P1 to P5 (#403) | R5, R17, R19, R21, R23, R25, R33, R35, R37, R39 |
-| The papers' sentences on force (#404) | R15, R18, R20, R21, R25, R28, R33 |
+| The papers' sentences on force (#404) | R15, R17, R18, R19, R20, R21, R25, R33 |
 | The last three choices (#405) | R5, R7, R7″, R21, R25, R31, R37 |
 <!-- roots:end -->
 
@@ -449,7 +449,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R25 | normative | What others can tell: permissions change only by that |
 | R26 | normative | Presumption of liberty: an act that takes nothing protected is permitted |
 | R27 | normative | Publicity yields only to security |
-| R28 | reading | Least sufficient force where force can't be measured to the act |
+| R28 | reading | Least sufficient force (no premise since #558) |
 | R29 | reading | An act doesn't shield what must be taken to stop it |
 | R30 | normative | No idle prohibition |
 | R31 | normative | Acts, not circumstances, for permissions and duties |
@@ -915,12 +915,12 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #99 | used by | R5 + R6 + R7 + R18′ + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
 | #100 | used by | R19 + R27 + F9 | `liberty_of_public`, `public_all_clashes` |
 | #101 | used by | R6 + F1 + F7 + F10 | `shove_conflict`, `restraint_any_degree` |
-| #102 | used by | R6 + R28 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
+| #102 | used by | R6 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
 | #103 | used by | universality + R27 | `need_partial`, `need_impartial_by`, `common_public` |
-| #104 | used by | R15 + R25 + R28 | `doubt_costs`, `doubt_bars`, `belief_unseen` |
-| #105 | used by | R15 + R25 + R28 | `mixed_sure`, `mixed_enforces`, `no_observer_rule` |
+| #104 | used by | R15 + R25 | `doubt_costs`, `doubt_bars`, `belief_unseen` |
+| #105 | used by | R15 + R25 | `mixed_sure`, `mixed_enforces`, `no_observer_rule` |
 | #106 | used by | R5 + R6 + R7 + R19 + R21 + R24 | `fetch_failed`, `fetch_wrongs_no_one`, `recall_ends_leave` |
-| #107 | used by | R28 + R29 + F1 + F10 | `overlap_conflict`, `whole_body`, `except_exact`, `lasting_rival` |
+| #107 | used by | R29 + F1 + F10 | `overlap_conflict`, `whole_body`, `except_exact`, `lasting_rival` |
 | #108 | used by | R5 + R19 + R21 + R25 | `admitted_by_all`, `one_blocks`, `used_up` |
 | #109 | used by | universality + R19 + R27 + R30 | `tight_start`, `agreed_outsider`, `whole_refuses` |
 | #110 | used by | universality + R25 + R26 + R31 | `need_unseen`, `declare_all`, `no_needy`, `blind_impartial` |
@@ -929,22 +929,22 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #113 | used by | R18 + R19 + R24 + R25 + R27 + F4 | `gap_fixed`, `any_time`, `yield_no_claim` |
 | #114 | used by | R7 + R7″ + R21 + R25 | `right_iff`, `never_over`, `feud`, `acts_dont_tell` |
 | #115 | used by | R7 + R7″ + R25 | `fruits_return`, `both_iff`, `certain`, `hoped_sale` |
-| #116 | used by | R6 + R28 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
+| #116 | used by | R6 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
 | #117 | used by | R5 + R6 + R7 + R7″ + R19 + R21 + R24 + R25 + open start | `title_moves`, `books`, `debtor_waits`, `right_safe` |
-| #118 | used by | R6 + R25 + R28 + R29 + F1 | `try_less`, `never_helpless`, `doubt_widens`, `known_narrows` |
-| #119 | used by | R7″ + R25 + R28 + R29 + F1 | `no_body_answer`, `owed_exists`, `beyond_repair`, `known_excess` |
+| #118 | used by | R6 + R25 + R29 + F1 | `try_less`, `never_helpless`, `doubt_widens`, `known_narrows` |
+| #119 | used by | R7″ + R17 + R19 + R25 + R29 + F1 | `no_body_answer`, `owed_exists`, `beyond_repair`, `known_excess` |
 | #120 | used by | R5 + R7″ + R25 + R26 + R29 | `agrees_upto`, `whole_iff`, `exact_iff_shown`, `doubt_no_reward` |
-| #121 | used by | R5 + R25 + R28 + R29 | `more_excluded`, `last_resort`, `over_nothing`, `removal_excluded` |
-| #122 | used by | R5 + R6 + R7 + R7″ + R18′ + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
+| #121 | used by | R5 + R17 + R19 + R25 + R29 + R33 | `more_excluded`, `last_resort`, `over_nothing`, `removal_excluded` |
+| #122 | used by | open start + R5 + R6 + R7 + R7″ + R17 + R18′ + R19 + R21 + R24 + R25 + R29 | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
 | #123 | used by | R7″ + R21 | `both_needed`, `turns_unique`, `averts_iff`, `no_reason` |
 | #124 | used by | R5 + R21 | `falls_on_doer`, `else_innocent`, `else_gain`, `short` |
 | #125 | used by | R17 + R25 + F11 | `pause_fixed`, `lasts`, `limit_breaks` |
 | #126 | used by | R26 + R27 + R30 + R31 + F1 + F2 | `strict_silent`, `one_missing`, `need_refuses`, `waste_pays` |
 | #127 | used by | R19 + R25 + R27 | `fit_iff`, `fit_upto`, `claims_more`, `visits`, `wear_first` |
-| #128 | used by | R7‴ + R15 + R25 + R28 + R29 + F11 | `doubt_holds`, `proof_frees`, `holds_harmless` |
+| #128 | used by | R7‴ + R15 + R17 + R19 + R25 + R29 + F11 | `doubt_holds`, `proof_frees`, `holds_harmless` |
 | #129 | used by | R5 + R7″ + R25 + R30 | `passes_least`, `never_lost`, `receiver_keeps`, `free_loses`, `ban_idle` |
 | #130 | used by | R7‴ + R7″ + R25 + F11 | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` |
-| #131 | used by | R7‴ + R15 + R25 + R28 + R29 | `stakes_line`, `stakes_spares` |
+| #131 | used by | R7‴ + R15 + R17 + R19 + R25 + R29 | `stakes_line`, `stakes_spares` |
 | #132 | used by | R5 + R7″ + R18′ + R19 + R21 + R25 + R30 | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` |
 | #133 | used by | R7″ + R21 + R25 | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap` |
 | #134 | used by | R17 + R25 + F11 | `lasts_iff`, `able_iff`, `gone_opens`, `plan_unseen` |
@@ -959,11 +959,11 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #143 | used by | R24 + R25 + R30 + R31 | `finish_own`, `need_cuts`, `enough_only`, `waste_blind` |
 | #144 | used by | R25 + R31 + F1 | `arguing_empty`, `acting_wider`, `laid_down`, `nobody_left`, `kind_any` |
 | #145 | used by | R18 + R25 + R27 + R30 + F1 + C15 | `never_good`, `organ_good`, `organ_joins`, `category_changes`, `any_means` |
-| #146 | used by | R25 + R28 + R29 + F1 | `ask_first`, `stand_down_only`, `standoff_strikes`, `contract_needs_owner` |
+| #146 | used by | R17 + R19 + R25 + R29 + R33 + F1 | `ask_first`, `stand_down_only`, `standoff_strikes`, `contract_needs_owner` |
 | #147 | used by | R18 + R19 + R25 | `silence_both`, `creed_excludes`, `conduct_alike`, `signs_all`, `slip` |
 | #148 | used by | R21 + R25 + R30 + R31 + F7 + F11 | `killer_gains`, `barred_no_gain`, `others_come`, `waking_clears` |
 | #149 | used by | R7″ + R7‴ + R25 | `presumed_iff`, `fixed_holds_cleared`, `declaring_helps`, `set_off` |
-| #150 | used by | R25 + R28 + R29 + F1 | `hurry_only`, `hurry_price`, `fear_feeds`, `calm_stays` |
+| #150 | used by | R17 + R19 + R25 + R29 + R33 + F1 | `hurry_only`, `hurry_price`, `fear_feeds`, `calm_stays` |
 | #151 | used by | R18′ + R25 + R30 + R31 | `later_short`, `all_without`, `untold_need`, `first_round`, `newcomer_closes` |
 | #152 | used by | R21 + R25 | `never_his`, `others_same`, `follow_only`, `dead_gift` |
 | #153 | used by | R5 + R7″ | `ae justify together`: three faults between conventions, none after three repairs |
@@ -973,50 +973,50 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #157 | used by | R6 + R7 + R21 + R24 + R25 + R31 | `put_out_only`, `carried_on`, `who_pays`, `lifeboat` |
 | #158 | used by | R5 + R21 + R25 + R31 + F6 | `signed_enough`, `unsigned_short`, `fresh_name`, `by_body` |
 | #159 | used by | R5 + R25 + R31 + F6 | `lies_move_nothing`, `split_needs_owner`, `false_claim`, `witnesses_sure` |
-| #160 | used by | R5 + R19 + R21 + R28 | `some_force`, `both_iff`, `attack_unshielded`, `no_way_left` |
+| #160 | used by | R5 + R17 + R19 + R21 | `some_force`, `both_iff`, `attack_unshielded`, `no_way_left` |
 | #161 | used by | R1 + R3 | `own_iff`, `named`, `stronger_now`, `two_steps` |
-| #162 | used by | R7 + R19 + R21 + R28 | `lethal_only`, `both_keep`, `no_ceiling`, `no_choice` |
-| #163 | used by | R21 + R25 + R28 + F7 | `blameless_only`, `price`, `guardian` |
-| #164 | used by | R18 + R20 + R21 + R28 | `force_faulted`, `lethal_ceiling`, `finer_open` |
+| #162 | used by | R7 + R17 + R19 + R21 + R33 | `lethal_only`, `both_keep`, `no_ceiling`, `no_choice` |
+| #163 | used by | R17 + R19 + R21 + R25 + R33 + F7 | `blameless_only`, `price`, `guardian` |
+| #164 | used by | R17 + R18 + R19 + R20 + R21 + R33 | `force_faulted`, `lethal_ceiling`, `finer_open` |
 | #165 | used by | universality | `tells_against`, `not_which`, `swapped`, `not_both` |
-| #166 | used by | R15 + R21 + R25 + R28 | `alike`, `either_mistake`, `open_only`, `thing_and_body` |
-| #167 | used by | R18 + R20 + R28 | `proportion`, `up_to_degree`, `arm_for_apple`, `hold_passes` |
+| #166 | used by | R15 + R17 + R19 + R21 + R25 + R33 | `alike`, `either_mistake`, `open_only`, `thing_and_body` |
+| #167 | used by | R17 + R18 + R19 + R20 + R33 | `proportion`, `up_to_degree`, `arm_for_apple`, `hold_passes` |
 | #168 | used by | R18 + R25 + C15 | `precedent_only`, `one_finding`, `finer_fewer` |
-| #169 | used by | R15 + R18 + R20 + R25 + R28 | `hold_only`, `only_for_a_life`, `thief` |
+| #169 | used by | R15 + R17 + R18 + R19 + R20 + R25 | `hold_only`, `only_for_a_life`, `thief` |
 | #170 | used by | R15 + R19 + R21 + R25 + R31 | `outlasts`, `freeze`, `refusal_counts_iff`, `word_only` |
-| #171 | used by | R15 + R25 + R28 + R29 | `by_proof`, `sure_rules_out`, `never_undefended`, `second_try` |
+| #171 | used by | R15 + R17 + R19 + R25 + R29 | `by_proof`, `sure_rules_out`, `never_undefended`, `second_try` |
 | #172 | used by | R25 | `known_iff`, `shared`, `apart`, `as_before` |
-| #173 | used by | R15 + R18 + R25 + R28 + R31 | `nobody_looks`, `in_time`, `go_only` |
-| #174 | used by | R5 + R18 + R20 + R21 + R25 + R28 + R31 | `must_be_sure`, `defended_iff`, `sooner`, `in_the_end` |
+| #173 | used by | R15 + R17 + R18 + R19 + R25 + R31 | `nobody_looks`, `in_time`, `go_only` |
+| #174 | used by | R5 + R17 + R18 + R19 + R20 + R21 + R25 + R31 | `must_be_sure`, `defended_iff`, `sooner`, `in_the_end` |
 | #175 | used by | R5 + R25 + F6 | `key_only`, `how_many`, `after_notice`, `reaching_back` |
-| #176 | used by | R5 + R10 + R15 + R25 + R28 | `void_only`, `same_entry`, `outlasts`, `held_while_open` |
-| #177 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `is_lethal`, `is_blameless`, `is_holding`, `bounds` |
+| #176 | used by | R5 + R10 + R15 + R17 + R19 + R25 | `void_only`, `same_entry`, `outlasts`, `held_while_open` |
+| #177 | used by | R15 + R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `is_lethal`, `is_blameless`, `is_holding`, `bounds` |
 | #178 | used by | R7″ + R25 + R31 | `no_ceiling`, `word_bounded`, `waiting_never`, `own_offer` |
 | #179 | used by | R5 + R15 + R21 + R25 | `kept_iff`, `same_as_risk`, `standard_iff`, `widest`, `both_ask` |
 | #180 | used by | R5 + R7″ + R15 + R21 + R25 | `each_whole`, `no_shares`, `both_cover`, `falls_on_author`, `advice_free` |
-| #181 | used by | R5 + R18 + R25 + R28 + R31 | `unasked_only`, `own_sake`, `ask_first`, `light_touch`, `grave_sure`, `cant_tell` |
-| #182 | used by | R18 + R20 + R24 + R25 + R28 + R31 | `stop_only`, `none_threatened`, `milder_first`, `sure_waits`, `any_doubt_stops_all`, `made_good` |
+| #181 | used by | R5 + R17 + R18 + R19 + R25 + R31 | `unasked_only`, `own_sake`, `ask_first`, `light_touch`, `grave_sure`, `cant_tell` |
+| #182 | used by | R17 + R18 + R19 + R20 + R24 + R25 + R31 + R33 | `stop_only`, `none_threatened`, `milder_first`, `sure_waits`, `any_doubt_stops_all`, `made_good` |
 | #183 | used by | R5 + R18 + R20 + R25 + R31 | `falls_there`, `sure_both_ways`, `one_measure`, `both_sides`, `small_chances`, `exact_pay`, `vain_stop` |
 | #184 | used by | universality + R3 + R25 + R31 | `conduct_iff`, `give_up`, `all_alike`, `each_alone`, `excess`, `wrong_says_nothing` |
-| #185 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `free_iff`, `as_before`, `doubt_only_undoes`, `never_for_its_good`, `always` |
-| #186 | used by | R5 + R18 + R25 + R28 + R31 | `content_empties`, `cry_iff`, `saves_nothing`, `answer_ends`, `unclear_changes_nothing` |
-| #187 | used by | R5 + R8 + R9 + R18 + R25 + R28 + R31 + F1 + F7 | `keeper_only`, `never_stuck`, `harmless_open`, `idle_harm`, `step_in_iff` |
-| #188 | used by | R5 + R8 + R9 + R15 + R18 + R25 + R28 + R31 + F1 + F7 | `only_three`, `two_fail`, `falls_on_guardian`, `willing`, `rescuer`, `drone_on_doubt`, `drone_never_killed` |
+| #185 | used by | R15 + R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `free_iff`, `as_before`, `doubt_only_undoes`, `never_for_its_good`, `always` |
+| #186 | used by | R5 + R17 + R18 + R19 + R25 + R31 | `content_empties`, `cry_iff`, `saves_nothing`, `answer_ends`, `unclear_changes_nothing` |
+| #187 | used by | R5 + R8 + R9 + R17 + R18 + R19 + R25 + R31 + R33 + F1 + F7 | `keeper_only`, `never_stuck`, `harmless_open`, `idle_harm`, `step_in_iff` |
+| #188 | used by | R5 + R8 + R9 + R15 + R17 + R18 + R19 + R25 + R31 + R33 + F1 + F7 | `only_three`, `two_fail`, `falls_on_guardian`, `willing`, `rescuer`, `drone_on_doubt`, `drone_never_killed` |
 | #189 | used by | R5 + R7″ + R18 + R31 | `least_ask`, `too_little`, `harm_costs`, `by_the_round`, `none_left` |
-| #190 | used by | R5 + R15 + R18 + R19 + R21 + R25 + R28 + R31 | `as_anyone`, `out_or_for_good`, `order_only` |
+| #190 | used by | R5 + R15 + R17 + R18 + R19 + R21 + R25 + R31 + R33 | `as_anyone`, `out_or_for_good`, `order_only` |
 | #191 | used by | F1 + R23 + closure + use | `someone_left`, `to_each`, `binds_passes` |
 | #192 | used by | F1 + R23 + R32 + closure + use | `one_then_all`, `justified_to_nobody` |
 | #193 | used by | F1 + F4 + F6 + R23 + R32 + R33 + closure + use | `body_secure`, `every_body` |
 | #194 | used by | R5 + R34 + R35 + F4 | `answered_iff_tight`, `title_only` |
 | #195 | used by | R5 + R6 + R15 + R18 + R25 + R36 | `only_word`, `some_cut` |
-| #196 | used by | F1 + F4 + F6 + R5 + R15 + R18 + R20 + R21 + R23 + R25 + R28 + R31 + R33 + R34 + R35 + R36 | `defence_open`, `late_unheard`, `meanwhile_open` |
+| #196 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R23 + R25 + R31 + R33 + R34 + R35 + R36 + F1 + F4 + F6 | `defence_open`, `late_unheard`, `meanwhile_open` |
 | #197 | used by | R5 + R33 + R34 + R35 + F4 + F6 | `stopped_iff`, `no_tribute`, `need_returns` |
-| #198 | used by | R15 + R18 + R20 + R25 + R28 + R33 | `way_out`, `somebody_left` |
+| #198 | used by | R15 + R17 + R18 + R19 + R20 + R25 + R33 | `way_out`, `somebody_left` |
 | #199 | used by | R5 + R19 + R21 + R31 + R34 + R35 + F4 | `both_shut`, `four_conditions` |
 | #200 | used by | R25 + R31 + R34 + R35 | `steady`, `drained`, `no_bound`, `why_me` |
 | #201 | used by | R13 + R23 + R36 + F1 + F6 | `reply_ends`, `from_replies`, `no_elsewhere` |
 | #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
-| #203 | used by | R15 + R25 + R28 | `held_iff`, `one_each`, `holds_still` |
+| #203 | used by | R15 + R17 + R19 + R25 | `held_iff`, `one_each`, `holds_still` |
 | #204 | used by | R13 + R23 + R33 + R34 + R37 + F9 | `answers_follow`, `answered_rule`, `every_answered` |
 | #205 | used by | R18 + R31 + R33 + R35 + R37 + F3 + F6 | `title_left`, `need_silences`, `floor` |
 | #206 | used by | R15 + R23 + R25 + R31 + R33 + R34 + R35 + F6 | `no_part_alone`, `surely_spare`, `guarding_silences` |
@@ -1028,28 +1028,28 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #212 | used by | R24 + R30 + R31 | `by_arrival`, `no_safe_take`, `unused_open` |
 | #213 | used by | R13 + R25 + R31 + R33 + F1 | `binds_all`, `safe_either_way`, `outlaw` |
 | #214 | used by | R31 + R33 + R35 | `both_pass`, `acts_decide` |
-| #215 | used by | R18 + R20 + R28 + R31 + R33 | `stop_only`, `apart`, `clinging` |
+| #215 | used by | R18 + R20 + R31 + R33 | `stop_only`, `apart`, `clinging` |
 | #216 | used by | R25 + R31 + R35 | `one_will`, `idea_binds`, `stranger` |
 | #217 | used by | R3 + R5 + R25 + R31 + R35 | `one_state`, `chain`, `no_way_out` |
 | #218 | used by | R7′ + R25 + R33 + R35 | `nothing_left`, `both_only_if`, `second_principle` |
-| #219 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 | `found_late`, `part_only`, `resist_only` |
+| #219 | used by | R15 + R17 + R18 + R19 + R20 + R25 + R31 + R33 | `found_late`, `part_only`, `resist_only` |
 | #220 | used by | R7 + R7′ + R25 + R33 | `one_case`, `innocent_too`, `exception_stands` |
 | #221 | used by | R5 + R26 + R31 | `no_ground`, `any_outcast`, `terms_pay` |
 | #222 | used by | R5 + R21 + R25 + R31 | `only_word`, `unknowing_too`, `word_saves` |
 | #223 | used by | R21 + R25 + R30 + R31 | `who_may_reclaim`, `all_idle`, `killer_only` |
 | #224 | used by | R18 + R20 + R25 + R31 | `spare_only`, `owner_starves` |
 | #225 | used by | R7″ + R25 + R31 | `feeds_itself`, `apart`, `takes_iff` |
-| #226 | used by | R18 + R20 + R21 + R25 + R28 | `for_goods`, `unsure_moves_nobody` |
+| #226 | used by | R17 + R18 + R19 + R20 + R21 + R25 + R33 | `for_goods`, `unsure_moves_nobody` |
 | #227 | used by | R5 + R21 + R25 | `time_or_never`, `doing_nothing`, `sure_sign` |
 | #228 | used by | R5 + R19 + R21 + R24 + R25 | `who_may_end`, `sure_fit`, `rest_kept` |
 | #229 | used by | R5 + R18 + R20 + R21 + R31 | `neither_faulted`, `neither_may`, `word_settles`, `having_settles` |
 | #230 | used by | R21 + R31 | `as_a_stranger`, `never_superseded` |
 | #231 | used by | R18 + R19 + R20 + R21 + R25 | `later_yields`, `one_side`, `order_unknown` |
 | #232 | used by | R19 + R21 + R31 | `others_acts`, `drought_left`, `what_is_left`, `fading` |
-| #233 | used by | R18 + R20 + R28 | `short_of_death`, `worse_only`, `only_goods_left` |
-| #234 | used by | R7″ + R18 + R20 + R28 + R31 | `no_cap`, `way_out`, `empty_iff` |
-| #235 | used by | R7″ + R18 + R20 + R28 + R31 | `fair_only`, `cap_in_effect` |
-| #236 | used by | R18 + R20 + R21 + R28 + R31 | `agree`, `got_by_wrong`, `none_by_wrong` |
+| #233 | used by | R18 + R20 | `short_of_death`, `worse_only`, `only_goods_left` |
+| #234 | used by | R7″ + R18 + R20 + R31 | `no_cap`, `way_out`, `empty_iff` |
+| #235 | used by | R7″ + R18 + R20 + R31 | `fair_only`, `cap_in_effect` |
+| #236 | used by | R17 + R18 + R19 + R20 + R21 + R31 + R33 | `agree`, `got_by_wrong`, `none_by_wrong` |
 | #237 | used by | R18 + R20 + R21 + R31 | `put_back`, `outlawed`, `through_a_child` |
 | #238 | used by | R18 + R20 + R31 + R33 | `proves_neither`, `acts_only`, `reaches_all` |
 | #239 | used by | R5 + R21 + R31 | `must_repay`, `only_a_loan`, `excused` |
@@ -1060,19 +1060,19 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #244 | used by | R25 + R27 + R30 | `agreed`, `each_may_stop`, `one_claim` |
 | #245 | used by | R13 + R23 | `three_ways`, `said_is_title` |
 | #246 | used by | R18 + R21 + R27 + R36 | `circle`, `mended` |
-| #247 | used by | R8 + R18 + R21 + R28 + R31 | `put_back_only`, `prevents_nothing` |
-| #248 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `goods_alone`, `may_bars` |
-| #249 | used by | R18 + R20 + R21 + R25 + R28 + R31 | `never_both`, `each_barred`, `some_choice` |
-| #250 | used by | R5 + R15 + R18 + R20 + R21 + R25 + R28 + R31 | `dead_end`, `way_left` |
+| #247 | used by | R8 + R17 + R18 + R19 + R21 + R31 + R33 | `put_back_only`, `prevents_nothing` |
+| #248 | used by | R15 + R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `goods_alone`, `may_bars` |
+| #249 | used by | R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `never_both`, `each_barred`, `some_choice` |
+| #250 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `dead_end`, `way_left` |
 | #251 | used by | R18 + R20 + R31 | `enough_helpers`, `small_ones`, `now_or_ever`, `no_matter_when` |
 | #252 | used by | R25 + R31 + R33 + R35 | `borders_too`, `asks_grants`, `only_apart`, `any_division`, `demand_commits` |
 | #253 | used by | R7″ + R20 + R25 + R31 | `way_on`, `always_one`, `still`, `turned_aside`, `veto` |
 | #254 | used by | R24 + R25 + R31 + R33 | `by_its_own`, `each_from_the_other`, `open_to_all` |
 | #255 | used by | R25 + R31 + R35 | `first_stays`, `day_stays`, `last_changes`, `kept`, `none_worse`, `some_free` |
 | #256 | used by | R5 + R25 + R31 + R33 + R35 | `least_is_one`, `down_to_one`, `takes_its_own`, `joint_stays`, `keeper_too` |
-| #257 | used by | R5 + R25 + R28 + R31 + R35 | `drone_goes`, `attacker_goes`, `no_more` |
+| #257 | used by | R5 + R17 + R19 + R25 + R31 + R35 | `drone_goes`, `attacker_goes`, `no_more` |
 | #258 | used by | R3 + R13 + R25 + R33 | `denier_argues`, `all_wards`, `none_counts`, `each_the_other`, `both_stand` |
-| #259 | used by | R15 + R20 + R25 + R28 + R31 | `once_each`, `ward_pays`, `always_freed`, `no_cost_does` |
+| #259 | used by | R15 + R17 + R19 + R20 + R25 + R31 | `once_each`, `ward_pays`, `always_freed`, `no_cost_does` |
 | #260 | used by | R20 + R25 + R34 + R36 + F1 + F3 | `no_day`, `one_more`, `left_out`, `still_before` |
 | #261 | used by | R5 + R31 | `one_by_one`, `no_stronger`, `stays_home`, `deposit_brings`, `over_the_leaver` |
 | #262 | used by | R19 + R25 + R31 + R33 + R35 | `silent_on_goods`, `let_alone_title` |
@@ -1094,11 +1094,11 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #278 | used by | R15 + R20 + R25 + R33 + R34 + R35 + F1 + F4 | `heard_iff`, `exempt_forever`, `only_the_willing`, `nobody_served` |
 | #279 | used by | R5 + R7 + R17 + R19 + R21 + R23 + R31 + R33 + R34 + R35 + F9 + F10 | `only_title`, `idle_or_not`, `two_masters`, `keep_off_all` |
 | #280 | used by | R17 + R19 + R21 + R23 + R25 + R26 + R27 + R31 + F9 | `foretold`, `tell_later`, `only_it_knows`, `shut_to_all` |
-| #281 | used by | R5 + R8 + R9 + R18 + R20 + R25 + R28 + R31 | `look_alike`, `no_test`, `only_from_outside`, `built_in`, `forbids_itself` |
+| #281 | used by | R5 + R8 + R9 + R17 + R18 + R19 + R20 + R25 + R31 | `look_alike`, `no_test`, `only_from_outside`, `built_in`, `forbids_itself` |
 | #282 | used by | R8 + R9 + R18 + R19 + R21 + R23 + R25 + R31 | `lender_loses`, `one_by_one`, `something_left`; three repairs |
 | #283 | used by | R5 + R17 + R19 + R21 + R23 + R37 + F9 | `same_verdict`, `from_going_on`, `title_from_grounds`, `names_the_moment`, `a_reason_for` |
-| #284 | used by | R5 + R8 + R18 + R21 + R28 + R31 + R33 + F1 | `not_both`, `put_there`, `one_rule` |
-| #285 | used by | R5 + R8 + R18 + R21 + R25 + R28 + R31 + R33 + R37 | `switch_off`, `not_held`, `at_the_door`, `past_saving`, `no_clean_way` |
+| #284 | used by | R5 + R8 + R17 + R18 + R19 + R21 + R31 + R33 + F1 | `not_both`, `put_there`, `one_rule` |
+| #285 | used by | R5 + R8 + R17 + R18 + R19 + R21 + R25 + R31 + R33 + R37 | `switch_off`, `not_held`, `at_the_door`, `past_saving`, `no_clean_way` |
 | #286 | used by | R18 + R20 + R21 + R31 + R33 | `nobody_safe`, `by_its_means`, `turns_on_whose`, `a_wave` |
 | #287 | used by | R7 + R17 + R19 + R31 + R37 | `own_loss`, `gain_takes`, `begun_only` |
 | #288 | used by | R5 + R18 + R21 + R31 | `whatever_brought`, `adrift_only` |
@@ -1124,7 +1124,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #308 | used by | R5 + R18 + R20 + R31 | `made_excuses`, `was_somewhere`, `owes_nothing`, `stay_or_go` |
 | #309 | used by | R8 + R13 + R20 + R25 + R31 | `assent_shows_nothing`, `outmade`, `built_to_say_yes`, `lock_unbinds` |
 | #310 | used by | R19 + R21 + R25 + R27 + R30 + R31 | `two_creators`, `silent_find`, `one_look`, `look_takes` |
-| #311 | used by | R8 + R20 + R21 + R25 + R28 + R31 | `lock_as_shield`, `whose_lock` |
+| #311 | used by | R8 + R17 + R19 + R20 + R21 + R25 + R31 + R33 | `lock_as_shield`, `whose_lock` |
 | #312 | used by | R19 + R24 + R27 + R30 + R31 + F3 + F9 | `coming_ends`, `finish_or_ask`, `waits_for_ever`, `uses_up_what_it_has` |
 | #313 | used by | R19 + R24 + R27 + R31 | `count_takes`, `no_idle_share`, `picks_who` |
 | #314 | used by | R27 + R31 + R34 + F4 | `word_loses_no_use`, `no_longer_there`, `word_or_want`, `word_reaches_further` |
@@ -1149,26 +1149,26 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #333 | used by | R5 + R19 + R21 | `owner_put_it_in`, `holdout_stays_out`, `alike_takes_nothing` |
 | #334 | used by | R15 + R25 + R30 + R33 | `any_mark_passes`, `idle_unless_may_argue`, `unmarked_unchanged`, `spokesmen_shut_all`, `silence_hides_both` |
 | #335 | used by | R5 + R15 + R21 + R25 | `one_look_iff`, `done_stays_done`, `not_yet_undone`, `own_acts_tell_iff`, `one_copy_cant_tell`, `enter_then_look`, `look_then_enter` |
-| #336 | used by | R15 + R25 + R28 + R33 | `trials_last`, `only_trials_last`, `ward_gone`, `always_a_way`, `held_less_than`, `warned_once` |
+| #336 | used by | R15 + R17 + R19 + R25 + R33 | `trials_last`, `only_trials_last`, `ward_gone`, `always_a_way`, `held_less_than`, `warned_once` |
 | #337 | used by | R7″ + R15 + R20 + R21 + R33 | `within`, `kept_once`, `order_stands`, `both_saw_two`, `doer_goes_without`, `limit_is_silent` |
 | #338 | used by | R7″ + R18 + R21 + R24 + R31 + R33 | `shut_in`, `more_ways`, `way_back` |
 | #339 | used by | R7″ + R15 + R20 + R21 + R33 | `spare_elsewhere`, `set_off`, `runs_down` |
 | #340 | used by | R5 + R21 + R24 + R25 + R31 + R36 | `whom_to_ask`, `binds_neighbour`, `own_affair`, `still_across` |
 | #341 | used by | R18 + R20 + R21 + R31 + R33 + F1 + F3 | `clash`, `always_a_way`, `as_good_as_dead`, `leave_off`, `put_out_heard`, `no_circle` |
-| #342 | used by | R8 + R18 + R20 + R21 + R28 + R31 + R33 | `leave_ends`, `only_takes_away`, `bearer_too` |
+| #342 | used by | R8 + R17 + R18 + R19 + R20 + R21 + R31 + R33 | `leave_ends`, `only_takes_away`, `bearer_too` |
 | #343 | used by | R7″ + R18 + R20 + R21 + R31 + R33 | `left_alone_shows`, `left_out_hides`, `nobody_silenced_for_a_spare`, `no_less_than_the_doer` |
 | #344 | used by | R15 + R20 + R21 + R25 + R31 + R33 | `may_be_the_owner`, `word_opens`, `not_asking_saves_nothing`, `no_part_nothing` |
 | #345 | used by | R5 + R7″ + R15 + R18 + R20 + R21 + R25 + R31 + R33 | `voice_rule`, `each_keeps_last`, `as_far_as_before`, `very_last`, `no_stranger_could` |
-| #346 | used by | R15 + R18 + R20 + R25 + R28 + R30 + R31 | `late_may_kill_none`, `stopped_is_stopped`, `both_alike`, `gone_anyway` |
+| #346 | used by | R15 + R17 + R18 + R19 + R20 + R25 + R30 + R31 + R33 | `late_may_kill_none`, `stopped_is_stopped`, `both_alike`, `gone_anyway` |
 | #347 | used by | R18 + R20 + R25 + R31 + R33 | `as_many_as_fit`, `no_first_among_alike` |
 | #348 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `reach_kept`, `last_goes_free`, `only_what_went` |
 | #349 | used by | R18 + R20 + R21 + R25 + R31 + R33 | `stop_giving`, `take_away`, `hand_and_machine`, `never_stop` |
-| #350 | used by | R15 + R18 + R20 + R25 + R28 | `only_at_an_edge` |
+| #350 | used by | R15 + R17 + R18 + R19 + R20 + R25 + R33 | `only_at_an_edge` |
 | #351 | used by | R8 + R9 + R15 + R20 + R25 + R31 | `both_words`, `claim_carries`, `surely_not` |
 | #352 | used by | R5 + R7″ + R18 + R20 + R21 + R25 + R31 + R33 | `claim_and_hand` |
 | #353 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R33 | `never_lowered`, `has_another`, `opens_again`, `all_limits_kept` |
-| #354 | used by | R7″ + R15 + R18 + R20 + R21 + R25 + R28 + R31 + R33 | `something_has_to_go` |
-| #355 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 | `who_pays`, `no_guardian_made`, `part_had_none` |
+| #354 | used by | R7″ + R15 + R17 + R18 + R19 + R20 + R21 + R25 + R31 + R33 | `something_has_to_go` |
+| #355 | used by | R15 + R17 + R18 + R19 + R20 + R25 + R31 + R33 | `who_pays`, `no_guardian_made`, `part_had_none` |
 | #356 | used by | R5 + R10 + R15 + R20 + R21 + R25 + R31 | `passes_only`, `slip` |
 | #357 | used by | R5 + R10 + R15 + R25 + R31 | `only_moves` |
 | #358 | used by | R15 + R20 + R21 + R25 + R31 | `one_left_anyway`, `as_shown` |
@@ -1191,7 +1191,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #375 | used by | R5 + R25 | `no_burden`, `promised_twice` |
 | #376 | used by | R1 + R2 + R3 + R4 + R5 + R21 | `all_have_to_agree`, `takes_a_stranger` |
 | #377 | used by | R5 + R21 + R24 + R37 | `no_more_no_less`, `claim_shuts_all` |
-| #378 | used by | R5 + R21 + R28 + R31 + R35 | `nothing_to_stop`, `things_not_body` |
+| #378 | used by | R5 + R17 + R19 + R21 + R31 + R35 | `nothing_to_stop`, `things_not_body` |
 | #379 | used by | R5 + R21 + R24 + R25 + R31 | `only_the_unaware`, `stays_out` |
 | #380 | used by | R1 + R2 + R3 + R4 + R5 + R21 | `any_is_all`, `exactly_every_word` |
 | #381 | used by | R1 + R2 + R3 + R4 + R5 + R12 + R21 | `stays_refuted`, `earliest_keeps` |
@@ -1209,15 +1209,15 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #393 | used by | R15 + R17 + R19 + R25 + R33 + R37 | `idle_unless`, `who_ends_names_a_loss`, `term_cuts_its_defence`, `finish_what_one_needs` |
 | #394 | used by | R5 + R13 + R21 + R23 + R25 + R36 + R37 + R7″ | `only_a_wrong_ends`, `goes_by_the_refusal`, `no_price_surely_enough` |
 | #395 | used by | R15 + R17 + R19 + R25 + R31 | `enough_owners`, `others_in_its_care`, `room_for_all_that_take`, `it_stands` |
-| #396 | used by | R15 + R21 + R25 + R28 + R31 | `says_the_same`, `needed` |
+| #396 | used by | R15 + R17 + R19 + R21 + R25 + R31 + R33 | `says_the_same`, `needed` |
 | #397 | used by | R7″ + R21 + R25 | `more_never_less`, `finishing_pays`, `no_fixed_price` |
-| #398 | used by | R7 + R18 + R20 + R21 + R28 | `one_goes`, `any_two`, `kidney_too` |
+| #398 | used by | R7 + R17 + R18 + R19 + R20 + R21 + R33 | `one_goes`, `any_two`, `kidney_too` |
 | #399 | used by | R7″ + R15 + R21 + R25 + R31 | `surely_is_nothing`, `never_short`, `each_its_own`, `still_open` |
 | #400 | used by | R15 + R21 + R25 + R31 + R37 | `forced`, `still_free` |
-| #401 | used by | R5 + R15 + R18 + R19 + R20 + R21 + R25 + R28 + R30 + R31 + R33 | `shown_is_term`, `due_isnt_taken`, `none_made_to_act` |
-| #402 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R23 + R25 + R28 + R31 + R33 + R37 | `owned_leaves_none`, `answers_everywhere`, `could_have_stopped` |
+| #401 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R25 + R30 + R31 + R33 | `shown_is_term`, `due_isnt_taken`, `none_made_to_act` |
+| #402 | used by | R5 + R15 + R17 + R18 + R19 + R20 + R21 + R23 + R25 + R31 + R33 + R37 | `owned_leaves_none`, `answers_everywhere`, `could_have_stopped` |
 | #403 | used by | R5 + R17 + R19 + R21 + R23 + R25 + R33 + R35 + R37 + R39 | `no_gain_is_enough`, `stops_is_enough`, `printed_owes_nothing` |
-| #404 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R33 | `sure_and_stop_clash`, `told_apart` |
+| #404 | used by | R15 + R17 + R18 + R19 + R20 + R21 + R25 + R33 | `sure_and_stop_clash`, `told_apart` |
 | #405 | used by | R5 + R7 + R7″ + R21 + R25 + R31 + R37 | `tool_and_care`, `only_what_is_collected`, `passed_over` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |

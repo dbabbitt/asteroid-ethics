@@ -1,6 +1,6 @@
 # What a Rule Must Leave: a small model of argumentation ethics
 
-*Draft of 28 December 2026, for the author to review. A part of the project that stands by itself: thirteen premises out of the forty-odd in [premises.md](premises.md), what follows from them, and what they cost. Why these is in [simplify.md](simplify.md). *A draft that supposes the same in nine sentences, under six priorities, is [six.md](six.md) (#517).* The papers ([paper-short.md](paper-short.md), [paper.md](paper.md)) have the literature, the rivals and the second road. A test checks that every result cited in sections 3 to 5 uses none but these premises and what follows from them. The sentences of section 2 were asked of every case in two tables (#402); as first worded they clashed, and they stand here as mended.*
+*Draft of 28 December 2026, for the author to review. A part of the project that stands by itself: twelve premises out of the forty-odd in [premises.md](premises.md), what follows from them, and what they cost. Why these is in [simplify.md](simplify.md). *A draft that supposes the same in nine sentences, under six priorities, is [six.md](six.md) (#517).* The papers ([paper-short.md](paper-short.md), [paper.md](paper.md)) have the literature, the rivals and the second road. A test checks that every result cited in sections 3 to 5 uses none but these premises and what follows from them. The sentences of section 2 were asked of every case in two tables (#402); as first worded they clashed, and they stand here as mended.*
 
 ## 1. The question
 
@@ -42,11 +42,11 @@ It speaks of what others *do*. It promises nobody a place, or bread, or air. And
 
 **Force**
 
-> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. (*Where the milder force is a part of the stronger this follows from 3,* `excess_is_late`, #516.) And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
+> **10. The least that is enough** (R28). Force goes no further than it takes to stop the act, and lasts no longer than the act. (*This follows from 3, and where one way leaves a voice and the other doesn't from 1,* `excess_is_late`, #516, #557. *It is no premise of its own since #558, and is kept as a sentence.*) And it puts on nobody a loss that no goods can make up for, so as to spare another a lesser one (*what counts as such a loss is a decision,* #167). (What is owed to somebody that is lost by that very wrong otherwise is had from all its doer's goods, the last too, and never from its body, #456.) To be told to go, or to leave off, is such a loss for whoever dies of it and is worse off than without the act that brought it there.
 >
 > **11. Whoever made the doubt bears it** (R15). Where something can't be told because of a wrong, that falls on its doer. *This follows from 5 and 8 (`follows_from_two`, #482), and is kept as a sentence since it is used so often.*
 
-These are thirteen premises in the ledger, as the first and the third are two there. The third is needed as a *premise* only where somebody surely has more than it could ever use. For the rest it follows from the first two (#393), if want is told as it would be without the thing (#391).
+These are twelve premises in the ledger: the first and the third are two there, and the tenth is none. The third is needed as a *premise* only where somebody surely has more than it could ever use. For the rest it follows from the first two (#393), if want is told as it would be without the thing (#391).
 
 **One thing more is supposed all along:** *what tells against an act is a loss to somebody who can object.* That a stone is blue tells nobody anything. So what nobody has is open to whoever comes (`open_if_nobody_loses`), and that doesn't follow from the eleven: a rule by which nobody may ever use some thing keeps all that title is had from, except that it isn't open at the outset (`shut_meets_the_rest`, #406).
 

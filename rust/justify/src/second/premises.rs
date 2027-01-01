@@ -763,7 +763,7 @@ mod tests {
         let mut untried: Vec<String> = ids.filter(|id| !results_on(id).iter().any(|r| r.2)).collect();
         untried.sort();
         untried.dedup();
-        assert_eq!(untried, ["R22", "R38"], "R22 is derived, and has a proof; the others are no premises any more (#554, #558)");
+        assert_eq!(untried, ["R22", "R28", "R38"], "R22 is derived, and has a proof; the others are no premises any more (#554, #558)");
     }
 }
 

@@ -19,7 +19,7 @@ From "I may speak now" to "this is mine, all of it, and I may sell it" there are
 | 11 | **Whoever takes or breaks it owes me.** | R5, R21 (#124), and that a claim reaches goods (R7″, #129) | the debtor's last (#326), and what can't be known (#115) | loss lies where it falls |
 | 12 | **I may leave it to whom I like.** | *nothing we have.* A will is a convention (#137) | – | what its owner leaves without a will is open to all but the killer (#148) |
 
-Force is another road, with its own premises (R6, R15, R18, R20, R28, R33: #198). None of the steps above says what may be *done* to whoever doesn't keep to it. We have mistaken the one for the other more often than anything else (#226, #352, #371).
+Force is another road, with its own premises (R6, R15, R18, R20, R33: #198, #558). None of the steps above says what may be *done* to whoever doesn't keep to it. We have mistaken the one for the other more often than anything else (#226, #352, #371).
 
 ## What the roads give, in short
 

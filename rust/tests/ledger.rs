@@ -640,9 +640,10 @@ fn simplify_counts_match_the_ledger() {
 fn the_small_model_uses_only_its_premises() {
     let page = read("docs/core.md");
     let part = |from: &str, to: &str| page.split(from).nth(1).unwrap().split(to).next().unwrap().to_string();
-    let held = premise_ids(&part("## 2.", "## 3."));
+    let mut held = premise_ids(&part("## 2.", "## 3."));
+    held.remove("R28"); // the tenth sentence follows from the others, but for a decision (#558)
     let first: BTreeSet<String> = simplify_table("## 1.", "## 2.").iter().take(3).flat_map(|r| premise_ids(&r[1])).collect();
-    assert_eq!(held, first, "the premises of docs/core.md are the first thirteen of docs/simplify.md");
+    assert_eq!(held, first, "the premises of docs/core.md are the first twelve of docs/simplify.md");
     let given = given_with(&held, true);
     let columns: std::collections::BTreeMap<_, _> = premise_columns().into_iter().collect();
     let mut cited = 0;

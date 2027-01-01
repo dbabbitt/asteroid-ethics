@@ -353,7 +353,7 @@ tool is `ae`.
 
 | Where | What |
 |---|---|
-| [`core.md`](core.md) | a draft of a small model: thirteen premises in eleven sentences, what follows from them, and what they cost |
+| [`core.md`](core.md) | a draft of a small model: twelve premises in eleven sentences, what follows from them, and what they cost |
 | [`paper-short.md`](paper-short.md) | the short version for submission (about 9,400 words with its references): what a rule must answer, the body, goods, when force may be used |
 | [`paper.md`](paper.md) | the paper draft: start here for the argument |
 | [`explainer/index.html`](explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |

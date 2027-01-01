@@ -16,7 +16,7 @@ So the next step isn't more results. It is to make a small part firm, and to hav
 | Step | Done when |
 |---|---|
 | *Done on 31 December 2026, as a whole:* the author goes through the choices that others rest on, first those marked in [decisions.md](decisions.md) as bearing the most | each is confirmed, changed or thrown out |
-| The small model is frozen: thirteen premises, twenty-odd results, one page of costs | a tagged version that reviewers can cite, with a DOI from an archive |
+| The small model is frozen: twelve premises, twenty-odd results, one page of costs | a tagged version that reviewers can cite, with a DOI from an archive |
 | *Done on 30 December 2026:* the small model has a Lean file of its own, [`lean/Small.lean`](../lean/Small.lean), some 460 lines. **Next: go through the big file for theorems whose premises can't be met together,** as two were found (#490) | a Lean reader can go through it in an afternoon |
 | The part that an AI had in it is written down plainly | a reviewer finds it in the paper and not by surprise. Most venues ask, and some restrict it |
 

@@ -58,7 +58,7 @@ Two facts may each turn several decisions of one kind, one for *it* and one agai
 | gives up a thing or a place | it can surely spare it | it had the thing first | P3: who was first keeps also what it can spare (#393, #497) |
 | gives up a thing or a place | it can surely spare it | it is there, or has it, by a leave that still runs | who has it by leave goes by the leave (#82, #479) |
 | gives up a thing or a place | it can surely spare it | it would lose its life or its voice | can't both be: what one lives by can't be spared |
-| gives up a thing or a place | it can surely spare it | something milder does as well | what is milder goes first (R28) |
+| gives up a thing or a place | it can surely spare it | something milder does as well | what is milder goes first (#557) |
 | gives up a thing or a place | it can surely spare it | the other agreed | a debt that was forgiven (#397) |
 | gives up a thing or a place | it makes no use of it now | it had the thing first | #113: it is open to who can give it back |
 | gives up a thing or a place | it makes no use of it now | it is there, or has it, by a leave that still runs | goes by the leave (#82, #479) |
@@ -275,8 +275,8 @@ The first fact turns the decision only where the second holds. In how many decis
 | Whoever could tell of something and hands it on in silence answers for it until somebody takes it on rightly and knows. | #421 | #428 | R21, R25, R31 |
 | Nobody owes for what it couldn't avert. | #308 | #434 | R31 |
 | Whoever has surely struck may be held until it is shown that it needn't be. | #149 | #346 (3) | R25 |
-| Only one that is itself about to end a life or a voice may be killed, whether or not it means it, and only if nothing less stops it. (A bystander that would surely die anyway is #174.) | #162 | #163, #480 | R21, R28 |
-| Whoever attacked stays held as long as nothing milder does and others can't tell that it is over. | #203 | #198 | R15, R25, R28 |
+| Only one that is itself about to end a life or a voice may be killed, whether or not it means it, and only if nothing less stops it. (A bystander that would surely die anyway is #174.) | #162 | #163, #480 | R17, R19, R21, R33 |
+| Whoever attacked stays held as long as nothing milder does and others can't tell that it is over. | #203 | #198 | R15, R17, R19, R25 |
 | What somebody said, allowed or knew counts as far as others could tell it. | #365 | #358 (5), #412 | R21, R25, R31 |
 | A guardian may choose for its drone whatever nothing else surely beats. | #187 | #437 | R8, R9, R25 |
 

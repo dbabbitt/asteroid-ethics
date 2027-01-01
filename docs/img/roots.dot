@@ -14,7 +14,6 @@ digraph roots {
   "R21" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R21</b><br/>Settled until changed: a forbidden<br/>act settles nothing>];
   "R23" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R23</b><br/>Arguing finds what is permitted,<br/>it doesn't make it>];
   "R25" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R25</b><br/>What others can tell: permissions<br/>change only by that>];
-  "R28" [fillcolor="#fbe6a2", penwidth=2, label=<<b>R28</b><br/>Least sufficient force where force<br/>can't be measured to the act>];
   "R32" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R32</b><br/>An objection counts for what it<br/>says>];
   "R33" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R33</b><br/>Being heard, whatever others may<br/>do>];
   "R34" [fillcolor="#f6c9b8", penwidth=2, label=<<b>R34</b><br/>Every prohibition is answered>];
@@ -53,10 +52,11 @@ digraph roots {
   "R35" -> "#197" [color="#c0262d"];
   "#198" [fillcolor="#ffffff", color="#0f7f86", penwidth=2.4, label=<<b>An attacker may be held, and<br/>no longer than the doubt lasts</b><br/><font point-size="10">#198</font>>];
   "R15" -> "#198" [color="#0f7f86"];
+  "R17" -> "#198" [color="#0f7f86"];
   "R18" -> "#198" [color="#0f7f86"];
+  "R19" -> "#198" [color="#0f7f86"];
   "R20" -> "#198" [color="#0f7f86"];
   "R25" -> "#198" [color="#0f7f86"];
-  "R28" -> "#198" [color="#0f7f86"];
   "R33" -> "#198" [color="#0f7f86"];
   "#124" [fillcolor="#ffffff", color="#555555", penwidth=2.4, label=<<b>Whoever did the wrong owes the<br/>loss</b><br/><font point-size="10">#124</font>>];
   "R5" -> "#124" [color="#555555"];

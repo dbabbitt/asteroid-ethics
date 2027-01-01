@@ -63,7 +63,6 @@ The older road, from the self-application test, asks for these in their place:
 | R8 | an argument not yet begun may not be prevented | whoever can't argue yet has no protection by this road; doubt gives it another (#139). And then whoever raises the next ones can make any rule right, by seeing to it that nobody who would object ever speaks (#304) |
 | R9 | making a drone able to argue stays possible | a protection of drones that forbids looking after them |
 | R14 | what silences a body uses it, whatever the instrument | only a touch counts (#40) |
-| R28 | no more force than is needed | any restraint while the act lasts (`restraint_any_degree`) |
 
 ## 5. These follow from others
 
@@ -82,6 +81,7 @@ The older road, from the self-application test, asks for these in their place:
 | R22 | every use is secure, argued from or not | R19, R23 and F9 (#70) |
 | R24 | a use may go on until let go | publicity, R17, R19, R21, R23 and R25 (#79) |
 | R26 | what takes nothing protected is permitted | R27 with F9 (#100) |
+| R28 | no more force than is enough | R17 with R19, and R33 (#557); which of two lasting losses is the graver is decided (#167). No premise any more (#558) |
 | R29 | an act doesn't shield what must be taken to stop it | R21 with R19, where the attacker can still be heard (#160, #162) |
 | R30 | nothing is forbidden idly | R34, with the answers for conditions (#194) |
 | R34 | every prohibition is answered | R33 with R37 (#204) |

@@ -13792,7 +13792,7 @@ pub(super) fn by_what_it_did() -> Check {
     Ok((1 << 14) - 1 + 120)
 }
 
-/// Two ways apart (#557). Six things that may stop an attacker, each by itself. What tells which goes first, without R28? The one is a part of the other (#516); the one takes only what the act uses while it goes on, and the other something for later too;
+/// Two ways apart (#557). Six things that may stop an attacker, each by itself. What tells which goes first, without a premise for it? The one is a part of the other (#516); the one takes only what the act uses while it goes on, and the other something for later too;
 /// the one leaves it a way to object and the other doesn't (R33). Each has to agree with the order that the tables have. Then every set of ways that may be at hand: which may be used by that, and which by the order of the tables? Counted: the pairs by what tells, and the sets in which the two say otherwise.
 pub(super) fn two_ways_apart() -> Check {
     // what it takes: its body for now 1, its tool for now 2, the tool for good 4, an arm for good 8, its freedom for good 16, its voice and all else 32
@@ -13830,6 +13830,21 @@ pub(super) fn two_ways_apart() -> Check {
     }
     counts(format!("{tells:?} {alike} {left:?} {otherwise}"), "[6, 4, 1] 1 [(2, 3), (2, 4), (3, 4)] 8")?;
     Ok(15 + 63)
+}
+
+/// Without R28 (#558). The results that rested on it, by what they took from it: that less goes before more, which is R17 with R19 (#516, #557); besides that, that what leaves a voice goes before what ends it, which is R33; or the sentence itself, how it is read, and what was withdrawn. They have to rest on that now, and nothing may rest on R28 again.
+pub(super) fn without_r28() -> Check {
+    const LESS: [u32; 21] = [119, 122, 128, 131, 160, 169, 171, 173, 174, 176, 181, 186, 203, 257, 259, 281, 336, 378, 401, 494, 512];
+    const VOICE: [u32; 45] = [121, 146, 150, 162, 163, 164, 166, 167, 177, 182, 185, 187, 188, 190, 196, 198, 219, 226, 236, 247, 248, 249, 250, 284, 285, 311, 342, 346, 350, 354, 355, 396, 398, 402, 404, 406, 480, 504, 507, 517, 525, 526, 527, 532, 533];
+    const ABOUT: [u32; 12] = [102, 104, 105, 107, 116, 118, 215, 233, 234, 235, 516, 557];
+    use ae_records::Id::{R17, R19, R28, R33};
+    let rests = |n: u32, on: &[ae_records::Id]| ae_records::results().find(|r| r.n == n).is_some_and(|r| on.iter().all(|i| r.rests.contains(i)));
+    let again: Vec<u32> = ae_records::results().filter(|r| r.rests.contains(&R28)).map(|r| r.n).collect();
+    let short: Vec<u32> = LESS.iter().filter(|&&n| !rests(n, &[R17, R19])).chain(VOICE.iter().filter(|&&n| !rests(n, &[R17, R19, R33]))).copied().collect();
+    if !again.is_empty() || !short.is_empty() {
+        return fail("what rests on R28, or on nothing in its place", (again, short));
+    }
+    Ok((LESS.len() + VOICE.len() + ABOUT.len()) as u64)
 }
 
 /// Without R38 (#554). The results that rested on it, by what they took from it: they have to rest on what gives that now, and nothing may rest on R38 again.

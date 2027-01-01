@@ -13,7 +13,7 @@
 | 3 | Would it lose its life or its voice, and the other wouldn't? | 110 | 1 | then it stays | #341 |
 | 4 | Did it let go of it, or agree? | 69 | 2 | then it is bound by that | R5, #195 |
 | 5 | Did the other bring it on itself: agree, know, or choose the last step? | 190 | 42 | then the other bears it | #498, #431, #440 |
-| 6 | Does something milder do, or is it shown to be over? | 83 | 2 | then no more than that, or nothing | R28, #160, #339 |
+| 6 | Does something milder do, or is it shown to be over? | 83 | 2 | then no more than that, or nothing | #557, #160, #339 |
 | 7 | Is there somebody who answers for it first, and can? | 54 | 1 | then that one is asked | #370, #500; #502, #524 |
 | 8 | Did it have every part in it that is asked about? | 125 | 5 | then it goes against it | #155, R31 |
 | 9 | Did it have none? | 74 | 0 | then it doesn't | R31 |

@@ -2688,4 +2688,13 @@ pub const ALL: &[Decision] = &[
         tells: "a verdict of ours on somebody under a norm by which nobody has anything against strangers",
         ..NONE
     },
+    Decision {
+        of: "558",
+        weight: Telling,
+        short: "That no more force is used than is enough (R28) is no premise of the model: it follows, but for which losses count",
+        says: "That no more force is used than is enough (R28) is no premise any more. It follows, but for which of two lasting losses is the graver (#167). *Decided by the author, 1 January 2027, if no result needed more; none did*",
+        rival: "to keep it, and be told by it what the others say already",
+        tells: "two ways to stop somebody that take different things for good, and no answer in #167 to which is the less",
+        ..NONE
+    },
 ];

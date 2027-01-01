@@ -17,7 +17,7 @@ const PRIORITIES: [(Priority, &str, &str); 6] = [
     (Own, "What one rightly began is one's own until one lets it go, by one's own word or hand.", "R17, R19, R5, R24, R35"),
     (Acts, "Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else.", "R31, R21, R15, R7, R7″"),
     (Told, "Only what others can tell counts.", "R25"),
-    (Least, "Nothing is forbidden for nothing, and no force goes further than it has to.", "R28, R27, R30, R26"),
+    (Least, "Nothing is forbidden for nothing, and no force goes further than it has to.", "R17, R19, R27, R30, R26"),
     (Same, "What counts, counts the same, whoever it is and whenever.", "R37, R23, R39"),
 ];
 

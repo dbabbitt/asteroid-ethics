@@ -155,7 +155,7 @@ What the project holds is data in `rust/records`, and the pages are printed from
 
 ## <a id="the-premises"></a>The premises in the program, and how to change one
 
-The eleven sentences of the small model ([core.md](core.md), thirteen premises of the ledger) are in one file, `rust/justify/src/second/premises.rs`. *Each is one function a table:* what it says of a thing, and what it says of an act, which is yes, no or nothing. The checks that ask the sentences themselves (#402, #406) use these functions. (Until 29 December 2026 they were clauses in two long functions, and nothing said which premise a clause belonged to.)
+The eleven sentences of the small model ([core.md](core.md), twelve premises of the ledger) are in one file, `rust/justify/src/second/premises.rs`. *Each is one function a table:* what it says of a thing, and what it says of an act, which is yes, no or nothing. The checks that ask the sentences themselves (#402, #406) use these functions. (Until 29 December 2026 they were clauses in two long functions, and nothing said which premise a clause belonged to.)
 
 - `ae justify core` asks each of them of all 7326 cases, in no time: how often it speaks, and how often it alone does. *If two contradict each other, if one denies what a table says or what the papers print, or if a case is left open,* it says which, how often, and gives a case.
 - `ae justify decisions` prints every decision, whether it is in use, and what it serves (#515). *That list, `register.rs`, is what counts.* To add a decision or to give one up, change it there first; the tests then say what else has to follow.
