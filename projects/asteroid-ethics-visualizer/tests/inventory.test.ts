@@ -237,6 +237,26 @@ describe("contract inventory join", () => {
     expect(ids.has("deposit-ore-24-2")).toBe(true);
   });
 
+  it("should_carry_single_line_failed_preempt_outcome_on_showcase_seed_42", () => {
+    const run = INVENTORY_RUN_MATRIX.find((entry) => entry.id === "showcase-seed-42-preempt")!;
+    const messages = loadInventoryRun(fixturesDir, run);
+    const last = messages.at(-1);
+    expect(last).toBeDefined();
+    if (last === undefined) {
+      return;
+    }
+    expect(last.type).toBe("event");
+    if (last.type !== "event") {
+      return;
+    }
+    expect(last.outcome?.kind).toBe("final");
+    const summary = last.outcome?.summary ?? "";
+    expect(summary).toContain("the rules failed");
+    expect(summary.includes("\n")).toBe(false);
+    expect(last.outcome?.ruleNames).toEqual(expect.arrayContaining(["preempt first", "K7"]));
+    expect(last.outcome?.ruleNames).not.toEqual(expect.arrayContaining(["restitution"]));
+  });
+
   it("should_parse_world_wears_ada_as_deposit_snapshot_log_actor", () => {
     expect(logActorFromColonyDepositText("world wears Ada 12")).toBe("Ada");
     const adaWear: EventMessage = {

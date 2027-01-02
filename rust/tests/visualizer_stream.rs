@@ -178,6 +178,16 @@ fn seed42_preempt_first_synthesized_holdings() {
     assert_eq!(expected.get("F4").copied(), Some(19.5));
     let last: serde_json::Value = serde_json::from_str(lines.last().unwrap()).unwrap();
     assert_eq!(last["outcome"]["kind"], "final");
+    let summary = last["outcome"]["summary"].as_str().unwrap();
+    assert!(
+        !summary.contains('\n'),
+        "final summary must be one line: {summary:?}"
+    );
+    assert!(summary.contains("the rules failed"));
+    assert_eq!(
+        last["outcome"]["ruleNames"],
+        serde_json::json!(["preempt first", "K7"])
+    );
     for line in lines.iter().skip(1) {
         let v: serde_json::Value = serde_json::from_str(line).unwrap();
         if v["action"] == "propose" {
@@ -623,6 +633,23 @@ fn inventory_run_matrix_emitter_join() {
                 "{}: missing final outcome",
                 case.name
             );
+            if case.name == "showcase-42-preempt" {
+                let summary = last["outcome"]["summary"].as_str().unwrap_or("");
+                assert!(
+                    !summary.contains('\n'),
+                    "showcase-42-preempt: final summary must be one line"
+                );
+                assert!(summary.contains("the rules failed"));
+                let rules: Vec<&str> = last["outcome"]["ruleNames"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|v| v.as_str())
+                    .collect();
+                assert!(rules.iter().any(|id| *id == "preempt first"));
+                assert!(rules.iter().any(|id| *id == "K7"));
+                assert!(!rules.iter().any(|id| *id == "restitution"));
+            }
         }
         if case.colony_final {
             let last: serde_json::Value = serde_json::from_str(case.lines.last().unwrap()).unwrap();

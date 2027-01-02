@@ -83,7 +83,7 @@ Showcase synthesis (`showcase_stream.rs`):
 - Object ids are `drill-{who}` and `ore-{victim}`.
 - Mining objects list `drill-{id}` for miners named as working; destroyed robots stay off that list.
 - `propose` events carry `argument`. Cut-ties outcomes name the actual partner. Turned-down outcomes name the robot who declined.
-- A stream that ends on quiet-shift mining carries the final verdict `outcome`.
+- A stream that ends on quiet-shift mining carries the final verdict `outcome` on the last event: one-line `summary` (no embedded newlines) and `ruleNames` from the sim (`restitution` / `K7` / `W8` when the rules held; `preempt first` and `K7` when `--preempt first` fails).
 
 Colony emission (`colony_play.rs`):
 

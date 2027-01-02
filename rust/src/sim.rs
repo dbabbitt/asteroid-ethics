@@ -1984,15 +1984,30 @@ pub fn showcase_beats(seed: u64, preempt_first: bool) -> Vec<ShowcaseBeat> {
     out
 }
 
+fn showcase_final_summary(end: &Outcome) -> String {
+    format!("rock exhausted. {}", strip(&verdict(end))).replace(";\n      ", "; ")
+}
+
+fn showcase_final_rule_names(end: &Outcome, preempt_first: bool) -> Vec<&'static str> {
+    if end.is_success() {
+        return vec!["restitution", "K7", "W8"];
+    }
+    if preempt_first {
+        return vec!["preempt first", "K7"];
+    }
+    vec!["K7"]
+}
+
 /// Final `outcome` object for the last showcase JSONL event.
 pub fn showcase_final_outcome_value(seed: u64, preempt_first: bool) -> serde_json::Value {
     let (ctx, h, pick, book) = showcase_setup(preempt_first);
     let r = play(&ctx, h, seed, pick, book);
-    let summary = format!("rock exhausted. {}", strip(&verdict(&r.end)));
+    let end = &r.end;
+    let rule_names = showcase_final_rule_names(end, preempt_first);
     serde_json::json!({
         "kind": "final",
-        "summary": summary,
-        "ruleNames": ["restitution", "K7", "W8"],
+        "summary": showcase_final_summary(end),
+        "ruleNames": rule_names,
         "prevailed": "crew"
     })
 }
