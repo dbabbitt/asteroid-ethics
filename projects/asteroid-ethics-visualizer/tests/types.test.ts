@@ -108,6 +108,31 @@ describe("data models", () => {
     ).toThrow(/unknown object kind: wielded/);
   });
 
+  it("should_reject_non_array_event_deposits", () => {
+    expect(() =>
+      parseEventMessage(
+        {
+          type: "event",
+          step: 0,
+          action: "move",
+          robotKind: "colony-robot",
+          colonyAct: "Goes",
+          affordances: ["locomotion"],
+          catalogIds: ["action-move", "affordance-locomotion", "colony-goes", "kind-colony-robot"],
+          robotIds: ["Ada"],
+          objects: [],
+          forceLevel: 0,
+          deposits: "deposit-ore-1",
+          text: "Ada goes 0,0",
+          holdings: { Ada: { ore: 4 } },
+          positions: { Ada: { x: 0, y: 0 } },
+          statuses: { Ada: "crew" },
+        },
+        3,
+      ),
+    ).toThrow(/deposits must be an array when present/);
+  });
+
   it("should_define_catalog_closed_types", () => {
     expect(ROBOT_KINDS).toHaveLength(6);
     expect(AFFORDANCE_KINDS).toHaveLength(12);

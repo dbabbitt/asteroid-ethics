@@ -163,6 +163,166 @@ describe("StreamConsumer", () => {
     expect(withArgument?.argument?.proposal).toMatch(/claims the deposit/);
   });
 
+  it("should_parse_showcase_seed_1_jsonl_with_statuses_and_objects", async () => {
+    const consumer = new StreamConsumer();
+    const messages = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "showcase-seed-1.jsonl"), "utf8"),
+    );
+    expect(messages.length).toBeGreaterThan(10);
+    const withObject = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.objects.length > 0,
+    );
+    expect(withObject).toBeDefined();
+    const withStatuses = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" && Object.keys(m.statuses).length === 5,
+    );
+    expect(withStatuses).toBeDefined();
+  });
+
+  it("should_parse_colony_live_stream_with_colony_act_and_deposits", async () => {
+    const consumer = new StreamConsumer();
+    const messages = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "colony-live-seed-9.jsonl"), "utf8"),
+    );
+    const init = messages[0];
+    expect(init?.type).toBe("init");
+    if (init?.type !== "init") {
+      return;
+    }
+    expect(init.sceneObjects).toHaveLength(68);
+    expect(init.world.width).toBe(192);
+    expect(init.deposits.length).toBeGreaterThan(0);
+    const colonyEvent = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.colonyAct !== undefined,
+    );
+    expect(colonyEvent?.positions).toBeDefined();
+    expect(colonyEvent?.colonyAct).toBeDefined();
+  });
+
+  it("should_parse_showcase_live_seed_42_with_brandish_affordances", async () => {
+    const consumer = new StreamConsumer();
+    const messages = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "showcase-live-seed-42.jsonl"), "utf8"),
+    );
+    expect(messages.length).toBeGreaterThan(10);
+    const brandish = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" && m.text.includes("charges its drill"),
+    );
+    expect(brandish).toBeDefined();
+    expect(brandish?.affordances).toEqual(["manipulation", "visible-arming"]);
+    const last = messages[messages.length - 1];
+    expect(last?.type).toBe("event");
+    if (last?.type !== "event") {
+      return;
+    }
+    expect(last.outcome).toBeDefined();
+  });
+
+  it("should_parse_vs_preempt_first_left_and_right_recordings", async () => {
+    const consumer = new StreamConsumer();
+    const left = consumer.loadJsonlText(readFileSync(join(fixturesDir, "showcase.jsonl"), "utf8"));
+    const right = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "showcase-vs-preempt-first.jsonl"), "utf8"),
+    );
+    expect(left).toHaveLength(54);
+    expect(right).toHaveLength(25);
+    const aggressor = right.find(
+      (m): m is EventMessage =>
+        m.type === "event" && m.text.startsWith("proven an aggressor:"),
+    );
+    expect(aggressor?.robotIds).toContain("F2");
+    expect(aggressor?.robotIds).toContain("F3");
+    expect(aggressor?.robotIds).not.toContain("world");
+    const drill = left.find(
+      (m): m is EventMessage =>
+        m.type === "event" && m.text.includes("charges its drill"),
+    );
+    expect(drill?.affordances).toEqual(["manipulation", "visible-arming"]);
+  });
+
+  it("should_parse_colony_seed_7_quits_with_cargo_hold", async () => {
+    const consumer = new StreamConsumer();
+    const messages = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "colony-live-seed-7.jsonl"), "utf8"),
+    );
+    const init = messages[0];
+    expect(init?.type).toBe("init");
+    if (init?.type !== "init") {
+      return;
+    }
+    expect(init.world.width).toBe(192);
+    expect(init.world.height).toBe(56);
+    expect(init.deposits.length).toBeGreaterThan(0);
+    for (const robot of init.robots) {
+      expect(robot.position.x).toBeLessThanOrEqual(init.world.width);
+      expect(robot.position.y).toBeLessThanOrEqual(init.world.height);
+    }
+    const quits = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.text.includes("quits"),
+    );
+    expect(quits?.affordances).toEqual(["cargo-hold", "speech-argument"]);
+    expect(init.deposits.some((d) => d.id.startsWith("vein-"))).toBe(true);
+    const bix = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.robotIds.includes("Bix"),
+    );
+    expect(bix).toBeDefined();
+    const uses = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" &&
+        m.colonyAct === "Uses" &&
+        m.objects.some((o) => o.id.startsWith("drill-")),
+    );
+    expect(uses).toBeDefined();
+    const speaks = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.colonyAct === "Speaks",
+    );
+    expect(speaks?.argument?.proposal).toBeDefined();
+    const withOutcome = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.outcome !== undefined,
+    );
+    expect(withOutcome).toBeDefined();
+    const takes = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" &&
+        m.colonyAct === "Takes" &&
+        m.objects.some((o) => o.kind === "used"),
+    );
+    expect(takes).toBeDefined();
+  });
+
+  it("should_parse_seed_42_preempt_first_right_stream_holdings", async () => {
+    const consumer = new StreamConsumer();
+    const messages = consumer.loadJsonlText(
+      readFileSync(join(fixturesDir, "showcase-live-seed-42-preempt-first.jsonl"), "utf8"),
+    );
+    const last = messages[messages.length - 1];
+    expect(last?.type).toBe("event");
+    if (last?.type !== "event") {
+      return;
+    }
+    expect(last.holdings.F1?.ore).toBe(17.5);
+    expect(last.holdings.F4?.ore).toBe(19.5);
+    expect(last.outcome?.kind).toBe("final");
+    const propose = messages.find(
+      (m): m is EventMessage => m.type === "event" && m.action === "propose",
+    );
+    expect(propose?.argument).toBeDefined();
+    const cutTies = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" && m.text.includes("cuts ties with F3"),
+    );
+    expect(cutTies?.outcome?.summary).toContain("F3");
+    const mine = messages.find(
+      (m): m is EventMessage =>
+        m.type === "event" &&
+        m.action === "mine" &&
+        m.objects.some((o) => o.id === "drill-F2"),
+    );
+    expect(mine).toBeUndefined();
+  });
+
   it("should_parse_showcase_jsonl_when_full_run_loaded", async () => {
     const consumer = new StreamConsumer();
     const messages = consumer.loadJsonlText(

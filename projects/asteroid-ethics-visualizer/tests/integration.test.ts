@@ -392,19 +392,19 @@ describe("integration", () => {
     });
   });
 
-  it("should_show_contract_verdict_when_outcome_only_propose_has_no_argument", () => {
+  it("should_show_contract_verdict_when_release_propose_reaches_stream", () => {
     const state = new VisualizerState();
     applyUntil(
       loadMessages("showcase.jsonl"),
       state,
       (message) =>
         message.type === "event" &&
-        message.action === "propose" &&
-        message.argument === undefined &&
         message.text.includes("D releases F1 from its hauling promise"),
     );
 
-    expect(state.overlayRenderer.getArgumentOverlay()).toBeUndefined();
+    expect(state.overlayRenderer.getArgumentOverlay()?.proposal).toContain(
+      "releases F1 from its hauling promise",
+    );
     expect(state.overlayRenderer.getVerdictOverlay()).toEqual({
       kind: "intermediate",
       summary: "F1 released from hauling",
@@ -425,6 +425,25 @@ describe("integration", () => {
       ruleNames: ["restitution", "K7", "W8"],
       prevailed: "crew",
     });
+  });
+
+  it("should_apply_colony_seed_7_live_stream_through_visualizer_state", () => {
+    const state = new VisualizerState();
+    const messages = loadMessages("colony-live-seed-7.jsonl");
+    expect(() => applyAll(messages, state)).not.toThrow();
+    expect(state.sceneRenderer.getRobots().length).toBeGreaterThan(4);
+    expect(
+      state.sceneRenderer.getDeposits().some((deposit) => deposit.id.startsWith("vein-")),
+    ).toBe(true);
+  });
+
+  it("should_show_final_verdict_when_seed_42_preempt_first_stream_ends_on_mining", () => {
+    const state = new VisualizerState();
+    const messages = loadMessages("showcase-live-seed-42-preempt-first.jsonl");
+    applyAll(messages, state);
+    const overlay = state.overlayRenderer.getVerdictOverlay();
+    expect(overlay?.kind).toBe("final");
+    expect(overlay?.summary).toContain("the rules failed");
   });
 
   it("should_fail_gracefully_when_malformed_jsonl", async () => {

@@ -14,12 +14,12 @@
 //! What to look for in a log: `review` (no ledger row was found for the case, or a sound robot did wrong), `hard`
 //! (the ledger's verdict, and somebody loses by it), `BROKEN` (the simulator contradicts itself).
 
-use crate::colony::{amount, Act, Ground, Id, Line, Step, Tag, What, World, H, NAMES, W};
+use crate::colony::{amount, Act, Ground, Id, Line, Step, Tag, Unit, What, World, H, NAMES, W};
 use crate::colony_law::{crossing, Kind, Passage, ROLES};
 use crate::colony_mind::{decide, weather, world, Setup};
 use crate::sim::{fit, strip, Keys};
 use rayon::prelude::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::hash::{Hash, Hasher};
 
@@ -83,9 +83,628 @@ fn sound(w: &World, from: usize, out: &mut Vec<Entry>) {
     }
 }
 
+/// JSON-ready view of a colony run for the visualizer stream.
+pub struct ColonyRunView {
+    pub seed: u64,
+    pub world: serde_json::Value,
+    pub robots: Vec<serde_json::Value>,
+    pub deposits: Vec<serde_json::Value>,
+    pub events: Vec<serde_json::Value>,
+}
+
+fn colony_act_label(act: &Act) -> Option<&'static str> {
+    Some(match act {
+        Act::Goes(_) => "Goes",
+        Act::Uses(_) => "Uses",
+        Act::Marks(_) => "Marks",
+        Act::Leaves(_) => "Leaves",
+        Act::Gathers(_) => "Gathers",
+        Act::Eats => "Eats",
+        Act::Gives(_, _, _) => "Gives",
+        Act::Sells(_, _, _) => "Sells",
+        Act::Takes(_, _, _, _) => "Takes",
+        Act::Demands(_, _, _) => "Demands",
+        Act::Strikes(_, _) => "Strikes",
+        Act::Aims(_) => "Aims",
+        Act::Asks(_) => "Asks",
+        Act::StandsDown => "StandsDown",
+        Act::Refuses => "Refuses",
+        Act::Disarms => "Disarms",
+        Act::Holds(_) => "Holds",
+        Act::Releases(_) => "Releases",
+        Act::Gags(_) => "Gags",
+        Act::Frees(_) => "Frees",
+        Act::Accuses(_) => "Accuses",
+        Act::Cuts(_) => "Cuts",
+        Act::Queues => "Queues",
+        Act::Speaks(_) => "Speaks",
+        Act::Repays(_) => "Repays",
+        Act::Pardons(_) => "Pardons",
+        Act::Collects(_) => "Collects",
+        Act::Adopts(_) => "Adopts",
+        Act::Hands(_, _) => "Hands",
+        Act::Abandons(_) => "Abandons",
+        Act::Repairs(_) => "Repairs",
+        Act::Harms(_) => "Harms",
+        Act::Sends(_, _, _, _) => "Sends",
+        Act::Builds(_) => "Builds",
+        Act::TakesUp(_) => "TakesUp",
+        Act::Scraps(_) => "Scraps",
+        Act::Wills(_) => "Wills",
+        Act::Hires(_, _) => "Hires",
+        Act::Joins => "Joins",
+        Act::Quits => "Quits",
+        Act::Wears(_, _) | Act::Revives(_) | Act::Lands(_, _) => return None,
+    })
+}
+
+fn colony_sim_action(colony_act: &str) -> &'static str {
+    match colony_act {
+        "Goes" | "Uses" | "Marks" | "Leaves" | "Gathers" | "Builds" | "Queues" => "move",
+        "Takes" | "Gives" | "Sells" | "Hands" | "Sends" => "use",
+        "Strikes" | "Harms" | "Holds" => "strike",
+        "Aims" | "StandsDown" | "Disarms" | "Refuses" => "brandish",
+        "Demands" => "threaten",
+        "Collects" | "Repays" | "Releases" | "Frees" | "Pardons" => "settle",
+        _ => "propose",
+    }
+}
+
+fn colony_affordances(colony_act: &str) -> Vec<&'static str> {
+    match colony_act {
+        "Goes" => vec!["locomotion"],
+        "Uses" => vec!["locomotion", "mining-work-tools", "cargo-hold"],
+        "Marks" | "Leaves" | "Speaks" | "Accuses" | "Cuts" | "Wills" | "Pardons" => vec!["speech-argument"],
+        "Joins" | "Quits" | "Hires" => vec!["speech-argument", "cargo-hold"],
+        "Gathers" | "Takes" | "Scraps" => vec!["manipulation", "cargo-hold"],
+        "Eats" => vec!["power", "cargo-hold"],
+        "Gives" | "Sells" => vec!["speech-argument", "manipulation", "cargo-hold"],
+        "Demands" => vec!["cargo-hold", "force"],
+        "Strikes" | "Harms" => vec!["force"],
+        "Aims" => vec!["visible-arming", "sight"],
+        "Asks" => vec!["speech-argument", "sight"],
+        "StandsDown" | "Disarms" => vec!["visible-arming"],
+        "Refuses" => vec!["speech-argument", "visible-arming"],
+        "Holds" => vec!["force", "manipulation"],
+        "Releases" | "Frees" | "Gags" => vec!["manipulation"],
+        "Queues" => vec!["speech-argument", "locomotion"],
+        "Repays" => vec!["cargo-hold"],
+        "Collects" => vec!["manipulation", "cargo-hold", "sight"],
+        "Adopts" => vec!["speech-argument", "operator-guardian-link"],
+        "Hands" | "Abandons" => vec!["operator-guardian-link"],
+        "Sends" => vec!["operator-guardian-link", "manipulation"],
+        "Repairs" => vec!["repair", "cargo-hold"],
+        "Builds" => vec!["construction", "cargo-hold", "speech-argument"],
+        "TakesUp" => vec!["manipulation"],
+        _ => vec!["speech-argument"],
+    }
+}
+
+fn colony_unit_status(unit: &Unit) -> &'static str {
+    if unit.temper.ill() {
+        "ill"
+    } else if unit.held.is_some() {
+        "held"
+    } else if unit.aims.is_some() {
+        "armed"
+    } else {
+        "mining"
+    }
+}
+
+fn colony_catalog_id(colony_act: &str) -> String {
+    let kebab: String = colony_act
+        .chars()
+        .enumerate()
+        .flat_map(|(i, c)| {
+            if c.is_uppercase() && i > 0 {
+                vec!['-', c.to_ascii_lowercase()]
+            } else {
+                vec![c.to_ascii_lowercase()]
+            }
+        })
+        .collect();
+    format!("colony-{kebab}")
+}
+
+fn colony_init_world() -> serde_json::Value {
+    let width = f64::from(W) * 4.0;
+    let height = f64::from(H) * 4.0;
+    serde_json::json!({
+        "width": width,
+        "height": height,
+        "land": [{
+            "id": "colony-homestead",
+            "kind": "regolith",
+            "points": [
+                {"x": 0.0, "y": 0.0},
+                {"x": width, "y": 0.0},
+                {"x": width, "y": height},
+                {"x": 0.0, "y": height}
+            ]
+        }]
+    })
+}
+
+fn colony_init_deposits(w: &World, crew: usize) -> Vec<serde_json::Value> {
+    let mut out = Vec::new();
+    for y in 0..H {
+        for x in 0..W {
+            let t = w.tile((x, y));
+            let px = f64::from(x) * 4.0;
+            let py = f64::from(y) * 4.0;
+            match t.ground {
+                Ground::Vein => {
+                    out.push(serde_json::json!({
+                        "id": format!("vein-{x}-{y}"),
+                        "kind": "ore",
+                        "position": { "x": px, "y": py },
+                        "amount": 2,
+                    }));
+                }
+                Ground::Plot => {
+                    out.push(serde_json::json!({
+                        "id": format!("plot-{x}-{y}"),
+                        "kind": "crop",
+                        "position": { "x": px, "y": py },
+                        "amount": t.crop.max(1),
+                    }));
+                }
+                _ => {}
+            }
+            let pile = t.pile[0] + t.pile[1];
+            if pile > 0 {
+                out.push(serde_json::json!({
+                    "id": format!("deposit-ore-{x}-{y}"),
+                    "kind": "ore",
+                    "position": { "x": px, "y": py },
+                    "amount": pile,
+                }));
+            }
+        }
+    }
+    for u in 0..crew.min(w.units.len()) {
+        let ore = w.units[u].goods[0];
+        if ore == 0 {
+            continue;
+        }
+        out.push(serde_json::json!({
+            "id": format!("homestead-ore-{}", NAMES[u]),
+            "kind": "ore",
+            "position": {
+                "x": f64::from(w.units[u].at.0) * 4.0,
+                "y": f64::from(w.units[u].at.1) * 4.0
+            },
+            "amount": ore
+        }));
+    }
+    out
+}
+
+fn colony_take_victim(text: &str) -> Option<String> {
+    let after = text.split(" from ").nth(1)?;
+    let name = after.split_whitespace().next()?;
+    if NAMES.contains(&name) {
+        Some(name.to_string())
+    } else {
+        None
+    }
+}
+
+fn colony_event_objects(colony_act: &str, actor: &str, text: &str, crew: usize) -> Vec<serde_json::Value> {
+    let crew_names: std::collections::HashSet<&str> =
+        NAMES.iter().take(crew.min(NAMES.len())).copied().collect();
+    match colony_act {
+        "Aims" => vec![serde_json::json!({"id": format!("drill-{actor}"), "kind": "brandished"})],
+        "Uses" | "Demands" | "Strikes" => vec![serde_json::json!({"id": format!("drill-{actor}"), "kind": "used"})],
+        "Takes" => {
+            let id = colony_take_victim(text)
+                .filter(|v| crew_names.contains(v.as_str()))
+                .map(|v| format!("ore-{v}"))
+                .unwrap_or_else(|| format!("drill-{actor}"));
+            vec![serde_json::json!({"id": id, "kind": "used"})]
+        }
+        _ => vec![],
+    }
+}
+
+fn colony_speech_argument(actor: &str, text: &str) -> serde_json::Value {
+    serde_json::json!({
+        "proposal": text,
+        "objections": [],
+        "selfApplication": "forum speech is open to every member in turn",
+        "ruleNames": ["speech-argument", "openness"],
+        "prevailed": actor
+    })
+}
+
+fn colony_outcome_from_came(came: &[&Line]) -> Option<serde_json::Value> {
+    let line = came.iter().find(|l| {
+        matches!(
+            l.tag,
+            Tag::Agreed | Tag::Passage | Tag::Right | Tag::Impossible | Tag::Hard | Tag::Review | Tag::Note
+        )
+    })?;
+    let kind = if matches!(line.tag, Tag::Hard | Tag::Broken) {
+        "final"
+    } else {
+        "intermediate"
+    };
+    let rule_names: Vec<String> = line
+        .cite
+        .split_whitespace()
+        .map(|s| s.trim_start_matches('#').to_string())
+        .filter(|s| !s.is_empty())
+        .collect();
+    let rule_names = if rule_names.is_empty() {
+        vec![line.key.clone()]
+    } else {
+        rule_names
+    };
+    Some(serde_json::json!({
+        "kind": kind,
+        "summary": line.text,
+        "ruleNames": rule_names,
+    }))
+}
+
+fn colony_tile_ore_ids(w: &World) -> BTreeSet<String> {
+    let mut ids = BTreeSet::new();
+    for y in 0..H {
+        for x in 0..W {
+            let t = w.tile((x, y));
+            if t.pile[0] + t.pile[1] > 0 {
+                ids.insert(format!("deposit-ore-{x}-{y}"));
+            }
+        }
+    }
+    ids
+}
+
+fn colony_crew_event_maps(world: &World, crew: usize) -> (serde_json::Map<String, serde_json::Value>, serde_json::Map<String, serde_json::Value>, serde_json::Map<String, serde_json::Value>) {
+    let holdings: serde_json::Map<_, _> = (0..crew)
+        .map(|u| {
+            (
+                NAMES[u].to_string(),
+                serde_json::json!({ "ore": f64::from(world.units[u].goods[0] + world.units[u].goods[1]) / 2.0 }),
+            )
+        })
+        .collect();
+    let positions: serde_json::Map<_, _> = (0..crew)
+        .map(|u| {
+            (
+                NAMES[u].to_string(),
+                serde_json::json!({
+                    "x": f64::from(world.units[u].at.0) * 4.0,
+                    "y": f64::from(world.units[u].at.1) * 4.0,
+                }),
+            )
+        })
+        .collect();
+    let statuses: serde_json::Map<_, _> = (0..crew)
+        .map(|u| (NAMES[u].to_string(), serde_json::json!(colony_unit_status(&world.units[u]))))
+        .collect();
+    (holdings, positions, statuses)
+}
+
+fn colony_stream_robot_kind(unit: &Unit) -> &'static str {
+    match unit.kind {
+        Kind::Robot => "colony-robot",
+        Kind::Drone => "colony-drone",
+        Kind::Good => "colony-good",
+    }
+}
+
+fn colony_catalog_ids(
+    robot_kind: &str,
+    sim_action: &str,
+    affordances: &[&str],
+    colony_act: Option<&str>,
+) -> Vec<String> {
+    let mut catalog_ids = vec![
+        format!("kind-{robot_kind}"),
+        format!("action-{sim_action}"),
+    ];
+    if let Some(act) = colony_act {
+        catalog_ids.push(colony_catalog_id(act));
+    }
+    for a in affordances {
+        catalog_ids.push(format!("affordance-{a}"));
+    }
+    catalog_ids.sort();
+    catalog_ids
+}
+
+fn colony_world_act_subject(act: &Act) -> Option<Id> {
+    match act {
+        Act::Wears(u, _) | Act::Revives(u) => Some(*u),
+        _ => None,
+    }
+}
+
+fn colony_actor_id_from_text(text: &str) -> Option<Id> {
+    let name = text.split_whitespace().next()?;
+    NAMES.iter().position(|n| *n == name)
+}
+
+/// Deposit snapshot for world, tick, or non-crew acts that change tile piles (`depositSnapshot: true`).
+fn colony_deposit_snapshot_event(
+    step: usize,
+    crew: usize,
+    world: &World,
+    did: Option<&Step>,
+    text: &str,
+    came: &[&Line],
+) -> serde_json::Value {
+    let (holdings, positions, statuses) = colony_crew_event_maps(world, crew);
+    let deposits = colony_init_deposits(world, crew);
+    let outcome = if let Some(v) = colony_outcome_from_came(came) {
+        v
+    } else {
+        serde_json::json!({
+            "kind": "intermediate",
+            "summary": text,
+            "ruleNames": [],
+        })
+    };
+
+    let actor_id: Id;
+    let sim_action: &'static str;
+    let mut affordances: Vec<&'static str>;
+    let colony_act: Option<&'static str>;
+    if let Some(did) = did {
+        if did.who.is_none() {
+            actor_id = colony_world_act_subject(&did.act).expect("world act subject");
+            sim_action = "move";
+            affordances = colony_affordances_for_world_act();
+            colony_act = None;
+        } else if let Some(label) = colony_act_label(&did.act) {
+            actor_id = did.who.unwrap();
+            sim_action = colony_sim_action(label);
+            affordances = colony_affordances(label);
+            affordances.sort();
+            colony_act = Some(label);
+        } else {
+            actor_id = colony_actor_id_from_text(text).unwrap_or(0);
+            sim_action = "move";
+            affordances = vec!["locomotion"];
+            colony_act = None;
+        }
+    } else {
+        actor_id = colony_actor_id_from_text(text).unwrap_or(0);
+        sim_action = "move";
+        affordances = vec!["locomotion"];
+        colony_act = None;
+    }
+
+    let actor = NAMES[actor_id].to_string();
+    let robot_kind = colony_stream_robot_kind(&world.units[actor_id]);
+    let catalog_ids = colony_catalog_ids(robot_kind, sim_action, &affordances, colony_act);
+    let objects = if let Some(act) = colony_act {
+        if actor_id < crew {
+            colony_event_objects(act, &actor, text, crew)
+        } else {
+            vec![]
+        }
+    } else {
+        vec![]
+    };
+
+    let mut event = serde_json::json!({
+        "type": "event",
+        "step": step,
+        "action": sim_action,
+        "robotIds": [actor],
+        "objects": objects,
+        "forceLevel": 0,
+        "text": text,
+        "holdings": holdings,
+        "positions": positions,
+        "statuses": statuses,
+        "deposits": deposits,
+        "robotKind": robot_kind,
+        "affordances": affordances,
+        "catalogIds": catalog_ids,
+        "outcome": outcome,
+        "depositSnapshot": true,
+    });
+    if let Some(act) = colony_act {
+        event["colonyAct"] = serde_json::json!(act);
+        if colony_needs_argument(act) {
+            event["argument"] = colony_speech_argument(&actor, text);
+        }
+    }
+    event
+}
+
+fn colony_affordances_for_world_act() -> Vec<&'static str> {
+    vec!["locomotion"]
+}
+
+fn colony_event_outcome(colony_act: &str, text: &str, came: &[&Line]) -> serde_json::Value {
+    if let Some(v) = colony_outcome_from_came(came) {
+        return v;
+    }
+    serde_json::json!({
+        "kind": "intermediate",
+        "summary": text,
+        "ruleNames": [colony_catalog_id(colony_act).trim_start_matches("colony-")],
+    })
+}
+
+fn colony_visualizer_event(
+    step: usize,
+    crew: usize,
+    world: &World,
+    did: &Step,
+    colony_act: &str,
+    came: &[&Line],
+) -> serde_json::Value {
+    let actor = NAMES[did.who.unwrap()].to_string();
+    let (holdings, positions, statuses) = colony_crew_event_maps(world, crew);
+    let sim_action = colony_sim_action(colony_act);
+    let mut affordances = colony_affordances(colony_act);
+    affordances.sort();
+    let mut catalog_ids = vec![
+        "kind-colony-robot".to_string(),
+        format!("action-{sim_action}"),
+        colony_catalog_id(colony_act),
+    ];
+    for a in &affordances {
+        catalog_ids.push(format!("affordance-{a}"));
+    }
+    catalog_ids.sort();
+    let text = did.to_string();
+    let objects = colony_event_objects(colony_act, &actor, &text, crew);
+    let outcome = colony_event_outcome(colony_act, &text, came);
+    let deposits = colony_init_deposits(world, crew);
+    let mut event = serde_json::json!({
+        "type": "event",
+        "step": step,
+        "action": sim_action,
+        "robotIds": [actor],
+        "objects": objects,
+        "forceLevel": 0,
+        "text": text,
+        "holdings": holdings,
+        "positions": positions,
+        "statuses": statuses,
+        "deposits": deposits,
+        "colonyAct": colony_act,
+        "robotKind": "colony-robot",
+        "affordances": affordances,
+        "catalogIds": catalog_ids,
+        "outcome": outcome,
+    });
+    if colony_needs_argument(colony_act) {
+        event["argument"] = colony_speech_argument(&actor, &text);
+    }
+    event
+}
+
+/// Colony acts that carry FR-3 `argument` overlays (matches visualizer inventory).
+pub const COLONY_ARGUMENTATION_ACTS: &[&str] = &[
+    "Speaks", "Asks", "Accuses", "Cuts", "Wills", "Joins", "Quits", "Hires", "Adopts", "Pardons",
+];
+
+fn colony_needs_argument(colony_act: &str) -> bool {
+    COLONY_ARGUMENTATION_ACTS.contains(&colony_act)
+}
+
 impl Run {
     fn new(set: Setup) -> Run {
         Run { set, worlds: vec![world(&set)], turns: vec![] }
+    }
+
+  pub fn visualizer_view(&self) -> ColonyRunView {
+        let w0 = &self.worlds[0];
+        let crew = self.set.crew.min(NAMES.len());
+        let robots = (0..crew)
+            .map(|u| {
+                let unit = &w0.units[u];
+                serde_json::json!({
+                    "id": NAMES[u],
+                    "kind": "colony-robot",
+                    "owner": "crew",
+                    "role": if unit.temper.ill() { "ill" } else { "crew" },
+                    "position": { "x": f64::from(unit.at.0) * 4.0, "y": f64::from(unit.at.1) * 4.0 },
+                    "morphology": { "hasArms": true, "hasLegs": true },
+                    "status": colony_unit_status(unit),
+                    "holdings": { "ore": f64::from(unit.goods[0] + unit.goods[1]) / 2.0 }
+                })
+            })
+            .collect();
+        let deposits = colony_init_deposits(w0, crew);
+        let world = colony_init_world();
+        let mut events = Vec::new();
+        let mut event_step = 0usize;
+        for (t, turn) in self.turns.iter().enumerate() {
+            let mut w = self.worlds[t].clone();
+            let mut i = 0usize;
+            while i < turn.len() {
+                let Entry::Did(step) = &turn[i] else {
+                    i += 1;
+                    continue;
+                };
+                let step = step.clone();
+                i += 1;
+                let before_piles = colony_tile_ore_ids(&w);
+                let mut scratch = Vec::new();
+                apply(&mut w, step.clone(), true, &mut scratch);
+                let after_piles = colony_tile_ore_ids(&w);
+                let mut came: Vec<&Line> = vec![];
+                while i < turn.len() {
+                    match &turn[i] {
+                        Entry::Did(_) => break,
+                        Entry::Came(l) => {
+                            came.push(l);
+                            i += 1;
+                        }
+                    }
+                }
+                let colony_act = colony_act_label(&step.act);
+                let crew_act = step
+                    .who
+                    .is_some_and(|actor_id| actor_id < crew)
+                    && colony_act.is_some();
+                if crew_act {
+                    events.push(colony_visualizer_event(
+                        event_step,
+                        crew,
+                        &w,
+                        &step,
+                        colony_act.unwrap(),
+                        &came,
+                    ));
+                    event_step += 1;
+                } else if before_piles != after_piles {
+                    events.push(colony_deposit_snapshot_event(
+                        event_step,
+                        crew,
+                        &w,
+                        Some(&step),
+                        &step.to_string(),
+                        &came,
+                    ));
+                    event_step += 1;
+                }
+            }
+            if let Some(end_w) = self.worlds.get(t + 1) {
+                let replay_piles = colony_tile_ore_ids(&w);
+                let tick_piles = colony_tile_ore_ids(end_w);
+                if replay_piles != tick_piles {
+                    let text = turn
+                        .iter()
+                        .rev()
+                        .find_map(|entry| {
+                            let Entry::Came(line) = entry else {
+                                return None;
+                            };
+                            if line.text.contains("runs down") {
+                                Some(line.text.clone())
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap_or_else(|| format!("turn {t} ends"));
+                    events.push(colony_deposit_snapshot_event(
+                        event_step,
+                        crew,
+                        end_w,
+                        None,
+                        &text,
+                        &[],
+                    ));
+                    event_step += 1;
+                }
+            }
+        }
+        if let Some(last) = events.last_mut() {
+            if let Some(outcome) = last.get_mut("outcome").and_then(|v| v.as_object_mut()) {
+                outcome.insert("kind".into(), serde_json::json!("final"));
+            }
+        }
+        ColonyRunView { seed: self.set.seed, world, robots, deposits, events }
     }
     fn now(&self) -> &World {
         self.worlds.last().unwrap()
@@ -278,6 +897,40 @@ fn check(s: &Setup) -> Result<(), String> {
     Ok(())
 }
 
+/// Crew names that appear on `Did` lines in a finished colony log (matches `--plain` actors).
+pub fn colony_plain_crew_actor_names(seed: u64, turns: u32) -> Result<std::collections::HashSet<String>, String> {
+    let mut set = Setup::default();
+    set.seed = seed;
+    set.turns = turns;
+    let mut run = Run::new(set);
+    run.finish(&vec![]);
+    let crew = run.set.crew.min(NAMES.len());
+    let mut names = std::collections::HashSet::new();
+    for turn in &run.turns {
+        for entry in turn {
+            if let Entry::Did(step) = entry {
+                if let Some(who) = step.who {
+                    if who < crew {
+                        names.insert(NAMES[who].to_string());
+                    }
+                }
+            }
+        }
+    }
+    Ok(names)
+}
+
+/// Finished colony JSONL for tests (`init` plus one event per turn).
+pub fn colony_visualizer_lines_for_seed(seed: u64, turns: u32) -> Result<Vec<String>, String> {
+    let mut set = Setup::default();
+    set.seed = seed;
+    set.turns = turns;
+    let mut run = Run::new(set);
+    let script: Script = vec![];
+    run.finish(&script);
+    crate::stream::colony_jsonl_from_log(&run.visualizer_view())
+}
+
 pub fn cli(args: &[String]) -> String {
     run_cli(args).unwrap_or_else(|e| {
         eprintln!("ae colony: {e}");
@@ -286,7 +939,7 @@ pub fn cli(args: &[String]) -> String {
 }
 
 fn run_cli(args: &[String]) -> Result<String, String> {
-    let known = ["--seed", "--turns", "--crew", "--bad", "--wear", "--log", "--replay", "--until", "--survey"];
+    let known = ["--seed", "--turns", "--crew", "--bad", "--wear", "--log", "--replay", "--until", "--survey", "--stream-port"];
     let mut opts: BTreeMap<&str, &str> = BTreeMap::new();
     let mut i = 0;
     while i < args.len() {
@@ -332,6 +985,23 @@ fn run_cli(args: &[String]) -> Result<String, String> {
         end = None;
     }
     let mut run = Run::new(set);
+    if let Some(port_str) = opts.get("--stream-port").copied() {
+        let port: u16 = port_str.parse().map_err(|_| "--stream-port needs a port number".to_string())?;
+        run.finish(&script);
+        let lines = crate::stream::colony_jsonl_from_log(&run.visualizer_view())?;
+        let (active, n) = crate::stream::run_colony_stream(port, 50, &lines).map_err(|e| e.to_string())?;
+        eprintln!(
+            "colony visualizer stream replayed ({n} lines) on ws://127.0.0.1:{active}/ (hold {} ms)",
+            crate::stream::STREAM_CLIENT_HOLD_MS
+        );
+        if opts.contains_key("--plain") {
+            return Ok(run.log());
+        }
+        return Ok(format!(
+            "seed {} colony visualizer stream replayed ({n} lines) on ws://127.0.0.1:{active}/\n",
+            run.set.seed
+        ));
+    }
     run.finish(&script);
     if let Some(d) = end {
         let same = digest(run.now()) == d;
@@ -654,6 +1324,35 @@ mod tests {
         let mut r = Run::new(set);
         r.finish(&vec![]);
         r
+    }
+
+    #[test]
+    fn seed_99_first_ada_goes_keeps_floor_pile_on_deposits() {
+        use crate::colony_mind::INVENTORY_COLONY_TILE_PILE_SEED;
+        let lines = colony_visualizer_lines_for_seed(INVENTORY_COLONY_TILE_PILE_SEED, 150).unwrap();
+        let event: serde_json::Value = serde_json::from_str(&lines[1]).unwrap();
+        assert_eq!(event["text"].as_str(), Some("Ada goes 16,8"));
+        let ids: Vec<&str> = event["deposits"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|d| d["id"].as_str())
+            .collect();
+        assert!(ids.contains(&"deposit-ore-22-0"), "first event deposits: {ids:?}");
+    }
+
+    #[test]
+    fn inventory_colony_seed_99_ore_totals_conserved() {
+        use crate::colony_mind::INVENTORY_COLONY_TILE_PILE_SEED;
+        let run = played(Setup {
+            seed: INVENTORY_COLONY_TILE_PILE_SEED,
+            turns: 20,
+            ..Setup::default()
+        });
+        assert!(
+            !run.log().contains("BROKEN"),
+            "seed-99 inventory tile pile must be counted in w.made"
+        );
     }
 
     /// A log says everything: played again from its text it ends in the same world, with the same log.

@@ -65,7 +65,7 @@ fn main() {
         "reach" => &["--maxd", "--no-store-last", "--fields", "--summary", "--forget-promises"],
         "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world", "--reference-nd", "--estimate", "--check", "--resample"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
-        "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--scene", "--scenes", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
+        "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--scene", "--scenes", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--stream-port", "--stream-port-right", "--tries", "--type", "--vs"],
         _ => &[],
     };
     if let Some(a) = rest.iter().find(|a| a.starts_with("--") && !a.contains(' ') && !known.contains(&a.as_str())) {

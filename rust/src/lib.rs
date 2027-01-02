@@ -13,3 +13,5 @@ pub mod colony_mind;
 pub mod colony_play;
 pub mod records;
 pub mod sim;
+pub mod showcase_stream;
+pub mod stream;

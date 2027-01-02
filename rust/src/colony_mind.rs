@@ -25,6 +25,9 @@ impl Default for Setup {
     }
 }
 
+/// Dedicated colony seed: initial world includes a floor-tile ore pile for inventory FR-9 init coverage.
+pub const INVENTORY_COLONY_TILE_PILE_SEED: u64 = 99;
+
 fn chance(rng: &mut Rng, percent: usize) -> bool {
     rng.below(100) < percent
 }
@@ -62,6 +65,16 @@ pub fn world(set: &Setup) -> World {
         w.made = [w.made[0] + 4, w.made[1] + 3];
         w.units.push(x);
         w.tile_mut(at).owner = Some(u);
+    }
+    if set.seed == INVENTORY_COLONY_TILE_PILE_SEED {
+        for p in World::places() {
+            let t = w.tile(p);
+            if t.owner.is_none() && !matches!(t.ground, Ground::Rock | Ground::Room) {
+                w.tile_mut(p).pile[0] = 2;
+                w.made[0] += 2;
+                break;
+            }
+        }
     }
     w
 }

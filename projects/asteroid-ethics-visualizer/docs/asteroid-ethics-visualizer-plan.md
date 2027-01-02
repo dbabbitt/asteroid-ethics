@@ -1,6 +1,6 @@
 # asteroid-ethics-visualizer — implementation plan
 
-Companion to [asteroid-ethics-visualizer-spec.md](asteroid-ethics-visualizer-spec.md) and [asteroid-ethics-visualizer-affordances.md](asteroid-ethics-visualizer-affordances.md) · JIRA: [DOC-VIS](https://keeper.atlassian.net/browse/DOC-VIS)
+Companion to [asteroid-ethics-visualizer-spec.md](asteroid-ethics-visualizer-spec.md), [asteroid-ethics-visualizer-affordances.md](asteroid-ethics-visualizer-affordances.md), and [asteroid-ethics-visualizer-inventory.md](asteroid-ethics-visualizer-inventory.md) · JIRA: [DOC-VIS](https://keeper.atlassian.net/browse/DOC-VIS)
 
 ---
 
@@ -41,15 +41,17 @@ npm install
 # Secret/config injection: none required
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint src
-npm test            # vitest
+npm test            # vitest, including inventory join checks
+npm run inventory   # review harness: spec/emitter/consumer/observed join over the run matrix
 npm run dev         # local server that proxies or hosts the visualizer
+# Rust emitter inventory: cargo test --test visualizer_stream
 ```
 
 ---
 
 ## 2. Data model definitions
 
-<!-- See spec 3.2 for the data model contract. Catalog ids and counts are in asteroid-ethics-visualizer-affordances.md §10. -->
+<!-- See spec 3.2 for the data model contract. Catalog ids and counts are in asteroid-ethics-visualizer-affordances.md §10. Object ids, deposit ids, and the inventory join are in asteroid-ethics-visualizer-inventory.md. -->
 
 ```typescript
 type ActionKind =
@@ -151,7 +153,7 @@ interface RobotMorphology {
 }
 
 interface ObjectUse {
-  readonly id: string;
+  readonly id: string; // drill-{robotId} or ore-{robotId} for an init robot
   readonly kind: "brandished" | "used";
 }
 
@@ -226,6 +228,8 @@ interface EventMessage {
   readonly holdings: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly positions: Readonly<Record<string, Point>>;
   readonly statuses: Readonly<Record<string, string>>;
+  readonly deposits?: readonly Deposit[];
+  readonly depositSnapshot?: boolean;
   readonly argument?: ArgumentStep;
   readonly outcome?: Verdict;
 }
@@ -273,6 +277,11 @@ interface PlaybackController {
   setSpeed(factor: number): void;
   compare(other: EventMessage[]): void;
 }
+
+interface Exporter {
+  exportJsonl(messages: readonly (InitMessage | EventMessage)[]): string;
+  exportClip(messages: readonly (InitMessage | EventMessage)[]): Promise<Blob>;
+}
 ```
 
 ---
@@ -306,6 +315,9 @@ flowchart TD
 - `src/renderer.ts` exports `SceneRenderer`, `OverlayRenderer`
 - `src/playback.ts` exports `PlaybackController`
 - `src/exporter.ts` exports `Exporter`
+- `scripts/inventory.ts` builds the spec, emitter, consumer, and observed inventories, runs the inventory run matrix, applies every message through StreamConsumer and VisualizerState, and prints the join
+- `tests/inventory.test.ts` asserts the Vitest inventory join over the run-matrix fixtures
+- `rust/tests/visualizer_stream.rs` asserts the cargo inventory join over synthesized and recorded emitter streams
 
 ---
 
@@ -496,6 +508,36 @@ test("should reject init when scene objects missing or short", async () => {
   // Act: parse
   // Assert: requires full 68-entry catalog on every init
 });
+
+test("should reproduce exported clip when same seed and options", async () => {
+  // Arrange: showcase seed 7 JSONL and the same seed and options
+  // Act: Exporter.exportJsonl then StreamConsumer.loadJsonlText, and Exporter.exportClip
+  // Assert: exported JSONL init seed and options match the source; replayed holdings and final outcome match the source run; clip blob is non-empty
+});
+
+test("should apply every inventory-matrix fixture through VisualizerState", async () => {
+  // Arrange: showcase seeds 7/1/42 (and preempt variants), colony seeds 7/9/47/57/99 fixtures
+  // Act: StreamConsumer.loadJsonlText then VisualizerState.apply for every message
+  // Assert: no parse or render throw; every object id is drill-* or ore-* and receives a position
+});
+
+test("should reject object ids the renderer cannot place", async () => {
+  // Arrange: colony or showcase event whose objects id is vein-tool-Ada, hands-Hex, or aim-Ada
+  // Act: VisualizerState.apply
+  // Assert: inventory join fails; legal drill-* and ore-* ids still render
+});
+
+test("should inventory argument outcome and init robot ids on matrix fixtures", async () => {
+  // Arrange: run-matrix fixtures
+  // Act: collect observed inventory
+  // Assert: showcase propose and colony argumentation acts (including Pardons) carry argument; finished showcase and colony streams end with final outcome; crew robotIds on init; colony depositSnapshot names log actor with matching catalogIds; matrix union covers required colony acts and observed deposit-ore-{x}-{y}; parse rejects non-array event deposits
+});
+
+test("should_keep_colony_tile_piles_in_sync_with_sequential_post_act_deposits", async () => {
+  // Arrange: colony-seed-99 and colony-seed-57 fixtures
+  // Act: VisualizerState.apply every message in order
+  // Assert: seed-99 deposit-ore-22-0 until Cog gathers 22,0; seed-57 deposit-ore-25-11 on world wears Moe 12 and deposit-ore-24-2 on Bix goes 24,2; seed-99 deposit-ore-7-8 cleared on Pip gathers 7,8
+});
 ```
 
 ---
@@ -601,6 +643,142 @@ test("should ignore later WebSocket frames after ingest error or disconnect", as
 });
 ```
 
+### PlaybackController unit tests
+
+<!-- See spec 6 targeted unit tests for playback state transitions, FR-4, and spec 5 pause/step -->
+
+```typescript
+test("should advance step when step forward", () => {
+  // Arrange: representative JSONL
+  // Act: step(1)
+  // Assert: position moves from init to the first event and clamps at the last message
+});
+
+test("should hold position when paused", () => {
+  // Arrange: play then pause with fake timers
+  // Act: advance time
+  // Assert: position stays unchanged
+});
+
+test("should change speed when set speed called", () => {
+  // Arrange: fake timers
+  // Act: setSpeed(2) versus speed 1 over the same elapsed time
+  // Assert: speed 2 advances farther
+});
+
+test("should reject non positive speed when invalid", () => {
+  // Act: setSpeed(0), negative, NaN, or Infinity
+  // Assert: throws; speed factor stays 1
+});
+
+test("should step backward when delta negative", () => {
+  // Act: step(-1) through representative JSONL
+  // Assert: walks back and clamps at init
+});
+
+test("should reject invalid step delta when nan or fractional", () => {
+  // Act: step(NaN) or step(1.5)
+  // Assert: throws; position and messageAt stay unchanged
+});
+
+test("should store compare events when compare called", () => {
+  // Act: compare with preempt-first representative events
+  // Assert: getCompareTarget returns that event array
+});
+
+test("should compare preempt first against default when compare called", () => {
+  // Arrange: default representative ends on settle with F2 17; preempt-first ends on mine with F2/F3 19.5
+  // Act: compare
+  // Assert: stored compare events match the preempt-first last holdings
+});
+
+test("should pause when play reaches last message", () => {
+  // Act: play at high speed through representative JSONL
+  // Assert: position is the last settle and isPlaying is false
+});
+
+test("should not start playing when already at last message", () => {
+  // Arrange: position already on the last message
+  // Act: play
+  // Assert: isPlaying stays false
+});
+
+test("should pause as soon as play first reaches last message", () => {
+  // Act: play from the penultimate index
+  // Assert: isPlaying is false on the tick that lands on the last message
+});
+
+test("should pause when step while playing lands on last message", () => {
+  // Act: step to the last index while playing
+  // Assert: isPlaying is false immediately
+});
+```
+
+### Exporter unit tests
+
+<!-- See spec FR-6, spec 5 exported clip, and spec 6 -->
+
+```typescript
+test("should export jsonl when showcase stream loaded", () => {
+  // Arrange: showcase seed 7 messages
+  // Act: Exporter.exportJsonl
+  // Assert: output starts with init, keeps seed and options, and StreamConsumer reloads the same message sequence
+});
+
+test("should export video or gif when short dispute sequence", async () => {
+  // Arrange: a short showcase dispute slice
+  // Act: Exporter.exportClip
+  // Assert: blob type is video or gif and the blob is non-empty
+});
+
+test("should reject export when stream missing init", () => {
+  // Arrange: event-only messages
+  // Act: exportJsonl or exportClip
+  // Assert: throws because FR-9 requires init first
+});
+
+test("should fail round trip when exported jsonl differs from source", () => {
+  // Arrange: exported JSONL whose last holdings or seed were altered
+  // Act: compare source and exported sequences
+  // Assert: round-trip check fails
+});
+```
+
+### Inventory checks
+
+<!-- See spec FR-11, NFR-7, and asteroid-ethics-visualizer-inventory.md -->
+
+```typescript
+test("should fail inventory join when emitted object id cannot be rendered", () => {
+  // Arrange: observed inventory containing vein-tool-Ada or hands-Hex
+  // Act: join emitter ids to SceneRenderer.positionForObject
+  // Assert: join reports the unplaceable id
+});
+```
+
+```rust
+#[test]
+fn inventory_object_ids_are_drill_or_ore() {
+    // Arrange: synthesize or load the full inventory run matrix (showcase 7/1/42, colony 7/9/47/57/99)
+    // Act: collect every event objects[].id
+    // Assert: each id matches drill-* or ore-* for an init robot
+}
+
+#[test]
+fn inventory_colony_uses_tiles_and_crew_actors() {
+    // Arrange: colony seed 7 stream and plain log
+    // Act: collect Uses tiles, deposit ids, and event robotIds
+    // Assert: every Uses tile is a vein-* or plot-* deposit; every plain-log crew actor appears; union includes required colony acts and observed deposit-ore-{x}-{y}; seed 99 init pile; world/non-crew/tick deposit snapshots; cargo sequential pile checks; parse rejects non-array deposits
+}
+
+#[test]
+fn inventory_seed42_preempt_first_final_outcome() {
+    // Arrange: synthesized seed 42 --preempt first stream
+    // Act: read last event holdings and outcome
+    // Assert: F1 17.5 / F4 19.5 and final outcome present
+}
+```
+
 ---
 
 ## 8. Acceptance verification
@@ -609,14 +787,33 @@ test("should ignore later WebSocket frames after ingest error or disconnect", as
 
 | Spec criterion | Covered by |
 |----------------|-----------|
-| Showcase latency < 200 ms, all robots and events visible | Integration test + manual timing |
-| Argument reason understandable from visual + overlay | Manual demo + OverlayRenderer unit + integration argument and speech tests |
+| Showcase latency < 200 ms, all robots and events visible | Integration test + manual demo step 1 |
+| Argument reason understandable from visual + overlay | Manual demo step 2 + OverlayRenderer unit + integration argument and speech tests |
+| Strict type checking and linting (NFR-6) | `npm run typecheck` and `npm run lint` |
 | Educational rule-name annotations toggleable (FR-5) | `should_hide_rule_names_when_rule_annotations_toggled_off` and `should_hide_verdict_rule_names_when_annotation_toggle_off` in `tests/scene-renderer.test.ts` |
 | Speech bubbles from event text | `VisualizerState` integration `should_set_speech_from_event_text_and_clear_on_init` |
-| Pause, step, side-by-side comparison | PlaybackController unit + integration |
-| Exported clip reproducible from seed | Exporter integration + JSONL round-trip |
+| Pause, step, side-by-side comparison | PlaybackController unit tests in §7 + `should_support_side_by_side_when_two_streams_compared` |
+| Exported clip reproducible from seed | `should_reproduce_exported_clip_when_same_seed_and_options`, `should_export_jsonl_when_showcase_stream_loaded`, `should_export_video_or_gif_when_short_dispute_sequence`, `should_reject_export_when_stream_missing_init`, `should_fail_round_trip_when_exported_jsonl_differs_from_source` |
 | All representable elements shown (land, morphology, objects, robot status and holdings) | SceneRenderer integration (`should_render_all_robots_and_deposits_when_showcase_jsonl_loaded`, `should_keep_showcase_statuses_armed_owes_ore_and_holds_loot`) + unit status tests |
 | Each robot kind, affordance type, action kind, and colony unit act has its own manipulator, icon, or movement representation | Catalog fixture + SceneRenderer integration + closed-union types |
 | Identical sequences live vs recorded | `tests/stream-consumer.test.ts` `should_match_recorded_representative_jsonl_when_same_messages_arrive_live` plus integration WebSocket replay sketch in §6 |
 | Live WebSocket/SSE connect and parse errors | `tests/stream-consumer.test.ts` live transport suite (`connect` dispatch, `onStreamError` for event-first/malformed/explode/second-init, `getIngestError` when no handler, invalid URL and refused WebSocket/SSE ports) |
 | Ordered WebSocket ingest (mixed blob/text frames) | `should_dispatch_init_then_event_when_websocket_sends_blob_init_and_text_event`, `should_dispatch_init_and_event_when_websocket_sends_blob_payloads`, `should_ignore_later_websocket_frames_after_ingest_error` |
+| Contract inventory join passes for the run matrix (FR-11, NFR-7) | `npm run inventory` review harness; `tests/inventory.test.ts`; `cargo test --test visualizer_stream` inventory checks |
+
+### Verification commands
+
+Run these after the matching implementation work, and again at acceptance:
+
+- `npm run typecheck`
+- `npm run lint`
+- `npm test`
+- `npm run inventory`
+- `cargo test --test visualizer_stream`
+
+### Manual demo steps
+
+1. Start `ae sim --showcase --seed 7` with a local WebSocket or SSE listener, open the visualizer, and confirm each event appears in under 200 ms with all four robots, deposits, and key events visible (NFR-1, spec 5, spec 6).
+2. Pause on a showcase dispute and confirm the overlay names which argument prevailed and why, with rule-name annotations toggleable (FR-3, FR-5, spec 5, spec 6).
+3. Pause, step forward and backward through the 8-shift showcase, and compare the default run against `--preempt first` side-by-side (FR-4, spec 5).
+4. Export a short dispute clip or JSONL log and replay it from the original seed and options (FR-6, spec 5).

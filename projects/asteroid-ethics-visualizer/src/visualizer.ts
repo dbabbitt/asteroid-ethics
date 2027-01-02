@@ -27,6 +27,13 @@ export class VisualizerState {
       return;
     }
 
+    if (message.deposits !== undefined) {
+      const world = this.scene.getWorld();
+      if (world !== undefined) {
+        this.scene.renderWorld(world, message.deposits);
+      }
+    }
+
     this.robots = this.robots.map((robot) => ({
       ...robot,
       position: message.positions[robot.id] ?? robot.position,

@@ -144,6 +144,10 @@ export interface EventMessage {
   readonly holdings: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly positions: Readonly<Record<string, Point>>;
   readonly statuses: Readonly<Record<string, string>>;
+  /** Full colony deposit snapshot after this event when tile piles change (FR-9). */
+  readonly deposits?: readonly Deposit[];
+  /** Weather, tick, or non-crew act that refreshed deposits; actor may be off init crew. */
+  readonly depositSnapshot?: boolean;
   readonly argument?: ArgumentStep;
   readonly outcome?: Verdict;
 }
@@ -543,6 +547,16 @@ export function parseEventMessage(raw: unknown, line: number): EventMessage {
     colonyAct = raw.colonyAct;
   }
 
+  let eventDeposits: readonly Deposit[] | undefined;
+  if (raw.deposits !== undefined) {
+    if (!Array.isArray(raw.deposits)) {
+      throw new Error(`${eventLabel}: deposits must be an array when present`);
+    }
+    eventDeposits = raw.deposits.map((deposit, index) =>
+      parseDeposit(deposit, index, eventLabel),
+    );
+  }
+
   return {
     type: "event",
     step,
@@ -558,6 +572,8 @@ export function parseEventMessage(raw: unknown, line: number): EventMessage {
     holdings: parseEventHoldings(raw.holdings, line),
     positions: parseEventPositions(raw.positions, line),
     statuses: parseEventStatuses(raw.statuses, line),
+    ...(eventDeposits !== undefined ? { deposits: eventDeposits } : {}),
+    ...(raw.depositSnapshot === true ? { depositSnapshot: true } : {}),
     ...(raw.argument !== undefined
       ? { argument: parseArgumentStep(raw.argument, `event at line ${line}`) }
       : {}),
@@ -576,13 +592,17 @@ export function validateEventCatalog(
     throw new Error(`${label}: robotIds must name the acting robot`);
   }
   const initKind = robotKindById[actor];
-  if (initKind === undefined) {
-    throw new Error(`${label}: acting robot ${actor} was not on init`);
-  }
-  if (event.robotKind !== initKind) {
+  if (
+    initKind !== undefined &&
+    event.robotKind !== initKind &&
+    event.depositSnapshot !== true
+  ) {
     throw new Error(
       `${label}: robotKind ${event.robotKind} does not match init kind ${initKind} for ${actor}`,
     );
+  }
+  if (initKind === undefined && event.depositSnapshot !== true) {
+    throw new Error(`${label}: acting robot ${actor} was not on init`);
   }
   if (
     !affordancesSatisfyResearch(

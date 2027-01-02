@@ -1,6 +1,6 @@
 # asteroid-ethics-visualizer — robot affordances
 
-Companion to [asteroid-ethics-visualizer-spec.md](asteroid-ethics-visualizer-spec.md), [asteroid-ethics-visualizer-plan.md](asteroid-ethics-visualizer-plan.md), and [asteroid-ethics-visualizer-tasks.md](asteroid-ethics-visualizer-tasks.md).
+Companion to [asteroid-ethics-visualizer-spec.md](asteroid-ethics-visualizer-spec.md), [asteroid-ethics-visualizer-plan.md](asteroid-ethics-visualizer-plan.md), [asteroid-ethics-visualizer-inventory.md](asteroid-ethics-visualizer-inventory.md), and [asteroid-ethics-visualizer-tasks.md](asteroid-ethics-visualizer-tasks.md).
 
 This note records what each robot kind needs in order to perform the actions listed in the Asteroid Ethics repo, and the closed catalogs the visualizer must show. Each catalog entry has its own distinct representation: a manipulator pose, other iconography, or a movement sequence.
 

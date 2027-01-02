@@ -46,8 +46,8 @@ describe("vs showcase fixtures", () => {
     expect(repLeft[0]?.type).toBe("init");
     expect(repRight[0]?.type).toBe("init");
 
-    expect(left[0]?.options).toBe("--showcase");
-    expect(right[0]?.options).toBe("--showcase --preempt first");
+    expect(left[0]?.options).toBe("--showcase --seed 7");
+    expect(right[0]?.options).toBe("--showcase --seed 7 --preempt first");
   });
 
   it("should_match_shift_0_events_when_vs_pair_compared", () => {

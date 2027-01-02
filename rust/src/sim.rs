@@ -33,6 +33,8 @@
 //! the words.
 //!
 //!   ae sim [--seed N] [--h N shifts, 3] [--step] [--pick options|outcomes|drama|typical] [--showcase] [--plain]
+//!          [--stream-port PORT]   with --showcase, replay visualizer JSONL over ws://127.0.0.1:PORT/ or SSE /events
+//!                                 with --plain, only the stream is replayed (no terminal animation) and the process exits
 //!          [--speed MS a frame, 900] [--type MS a character, 18; 0 for none] [--intro MS, 9000; 0 for none]
 //!          [--cast FILE [--end MS, 8000]]   write an asciicast instead of animating the terminal
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
@@ -1529,6 +1531,14 @@ fn report_note(what: &str) -> String {
     )
 }
 
+fn stream_frame_ms(speed_flag: Option<&str>, default_speed: f64) -> u64 {
+    if speed_flag.is_some_and(|v| v.parse::<f64>().ok() == Some(0.0)) {
+        0
+    } else {
+        default_speed.max(1.0) as u64
+    }
+}
+
 pub fn sim(p: Params, rest: &[String]) -> String {
     let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
     let flag = |k: &str| rest.iter().any(|a| a == k);
@@ -1586,8 +1596,61 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         let h = opt("--h").map_or(6, |v| v.parse().unwrap());
         return mixed_demo(&mut screen, h, intro_ms, cast.as_deref(), num("--end", 8000.0));
     }
+    if plain && opt("--stream-port").is_some() {
+        if !flag("--showcase") {
+            eprintln!("ae sim: --stream-port requires --showcase");
+            std::process::exit(2);
+        }
+        let port: u16 = opt("--stream-port").unwrap().parse().unwrap_or_else(|_| {
+            eprintln!("ae sim: --stream-port needs a port number");
+            std::process::exit(2);
+        });
+        let frame_ms = stream_frame_ms(opt("--speed").as_deref(), num("--speed", 900.0));
+        if let Some(vs) = opt("--vs") {
+            if !crate::stream::vs_is_preempt_first(&vs) {
+                eprintln!("ae sim: --stream-port with --vs currently supports only \"--preempt first\"");
+                std::process::exit(2);
+            }
+            let right_port: u16 = opt("--stream-port-right").map(|v| v.parse().unwrap()).unwrap_or_else(|| port.saturating_add(1));
+            let (left_active, right_active, left_n, right_n) =
+                crate::stream::run_vs_preempt_first_streams(port, right_port, frame_ms, seed).unwrap_or_else(|e| {
+                    eprintln!("ae sim: {e}");
+                    std::process::exit(2);
+                });
+            return format!(
+                "seed {seed} visualizer streams replayed (left {left_n} lines on {left_active}, right {right_n} lines on {right_active})\n"
+            );
+        }
+        let preempt_first = matches!(ctx.p.preempt, ae_engine::params::Preempt::First);
+        let (active, n) = crate::stream::run_sim_showcase_stream(port, frame_ms, seed, preempt_first).unwrap_or_else(|e| {
+            eprintln!("ae sim: {e}");
+            std::process::exit(2);
+        });
+        return format!(
+            "seed {seed} visualizer stream replayed ({n} lines) on ws://127.0.0.1:{active}/ and http://127.0.0.1:{active}/events\n"
+        );
+    }
     if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
-        return split(&mut screen, &ctx, ctx2, h, seed, pick, (book, book2), &vs, intro_ms, cast.as_deref());
+        let vs_stream = flag("--showcase").then(|| {
+            let left: u16 = opt("--stream-port")?.parse().ok()?;
+            let right: u16 = opt("--stream-port-right").and_then(|v| v.parse().ok()).unwrap_or(left.saturating_add(1));
+            Some((left, right))
+        }).flatten();
+        let vs_stream_frame_ms = stream_frame_ms(opt("--speed").as_deref(), screen.hold);
+        return split(
+            &mut screen,
+            &ctx,
+            ctx2,
+            h,
+            seed,
+            pick,
+            (book, book2),
+            &vs,
+            intro_ms,
+            cast.as_deref(),
+            vs_stream,
+            vs_stream_frame_ms,
+        );
     }
     let keys_hint = if screen.keys.is_some() { "   \x1b[2mspace: step · b: back · c: play on · q: to the end\x1b[0m" } else { "" };
     let header = format!("seed {seed}  {} miners, {} rogue{}{keys_hint}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
@@ -1603,12 +1666,44 @@ pub fn sim(p: Params, rest: &[String]) -> String {
             LOG_ROWS_NOW.store(rows.saturating_sub(fixed + 8).max(LOG_ROWS), Ordering::Relaxed);
         }
     }
+    let stream_job = opt("--stream-port").map(|p| {
+        let want_port: u16 = p.parse().unwrap_or_else(|_| {
+            eprintln!("ae sim: --stream-port needs a port number");
+            std::process::exit(2);
+        });
+        if !flag("--showcase") {
+            eprintln!("ae sim: --stream-port requires --showcase");
+            std::process::exit(2);
+        }
+        let preempt_first = matches!(ctx.p.preempt, ae_engine::params::Preempt::First);
+        let lines = crate::stream::load_sim_showcase_lines(seed, preempt_first).unwrap_or_else(|e| {
+            eprintln!("ae sim: {e}");
+            std::process::exit(2);
+        });
+        let server = crate::stream::spawn_listener(want_port).unwrap_or_else(|e| {
+            eprintln!("ae sim: can't listen on 127.0.0.1:{want_port}: {e}");
+            std::process::exit(2);
+        });
+        let port = server.port();
+        eprintln!(
+            "visualizer stream: ws://127.0.0.1:{port}/ or http://127.0.0.1:{port}/events ({}) lines)",
+            lines.len()
+        );
+        let frame_ms = stream_frame_ms(opt("--speed").as_deref(), screen.hold);
+        let replay_hub = server.hub();
+        let replay_handle = std::thread::spawn(move || crate::stream::replay_lines(&replay_hub, &lines, frame_ms));
+        (server, replay_handle)
+    });
     screen.start();
     if intro_ms > 0.0 && !plain {
         let lines = intro(&ctx, h, &[("RULES".to_string(), card_items(&ctx.p, book))]);
         screen.emit(&lines, intro_ms);
     }
     let last = show_run(&mut screen, &ctx, &run1, h, &header, &card);
+    if let Some((server, handle)) = stream_job {
+        let _ = handle.join();
+        server.shutdown();
+    }
     let mut out = String::new();
     writeln!(out, "  rock exhausted. {}", verdict(&run1.end)).unwrap();
     for n in run1.note() {
@@ -1680,7 +1775,30 @@ fn hunt(ctx: &Ctx, vs: Option<&Ctx>, h: usize, pick: Pick, (book, book2): (Book,
 
 /// Two runs of the same seed, side by side: each shift's actions in step, the shorter side waiting.
 #[allow(clippy::too_many_arguments)]
-fn split(screen: &mut Screen, ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, (book, book2): (Book, Book), vs: &str, intro_ms: f64, cast: Option<&str>) -> String {
+fn split(
+    screen: &mut Screen,
+    ctx: &Ctx,
+    ctx2: &Ctx,
+    h: usize,
+    seed: u64,
+    pick: Pick,
+    (book, book2): (Book, Book),
+    vs: &str,
+    intro_ms: f64,
+    cast: Option<&str>,
+    vs_stream: Option<(u16, u16)>,
+    stream_frame_ms: u64,
+) -> String {
+    let vs_stream_job = vs_stream.and_then(|(left, right)| {
+        if !crate::stream::vs_is_preempt_first(vs) {
+            eprintln!("ae sim: --stream-port with --vs currently supports only \"--preempt first\"");
+            return None;
+        }
+        eprintln!("visualizer stream: replaying left/right showcase JSONL during side-by-side playback");
+        Some(std::thread::spawn(move || {
+            let _ = crate::stream::run_vs_preempt_first_streams(left, right, stream_frame_ms, seed);
+        }))
+    });
     let (a, b) = (play(ctx, h, seed, pick, book), play(ctx2, h, seed, pick, book2));
     let w = 50;
     // the rules both share beyond the defaults go above; each half shows only where it differs
@@ -1764,6 +1882,9 @@ fn split(screen: &mut Screen, ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: 
     writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}{OFF}", again(&[("--seed", true)])).unwrap();
     screen.caught_up(&last);
     let out = screen.finish(cast, &last, &out, 8000.0);
+    if let Some(job) = vs_stream_job {
+        let _ = job.join();
+    }
     if screen.hold_end(&out) {
         return String::new();
     }
@@ -1773,6 +1894,125 @@ fn split(screen: &mut Screen, ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: 
         out
     }
 }
+/// One stripped log line from a showcase run with ore holdings after that beat.
+#[derive(Clone)]
+pub struct ShowcaseBeat {
+    pub step: usize,
+    pub text: String,
+    pub holdings: std::collections::HashMap<String, f64>,
+}
+
+fn showcase_holdings(ctx: &Ctx, ore: &Ore) -> std::collections::HashMap<String, f64> {
+    let mut out = std::collections::HashMap::new();
+    for u in 0..nu(ctx) {
+        let name = ctx.name(u);
+        if name.len() <= 2 {
+            out.insert(name.to_string(), ore.held[u as usize] as f64 / 2.0);
+        }
+    }
+    out
+}
+
+fn showcase_setup(preempt_first: bool) -> (Ctx, usize, Pick, Book) {
+    use ae_engine::params::Preempt;
+    let p = Params::default();
+    let rest = vec!["--showcase".to_string()];
+    let Setup { mut p, h, pick } = setup(p, &rest, &[]);
+    if preempt_first {
+        p.preempt = Preempt::First;
+    }
+    let ctx = Ctx::new(p);
+    let book = Book { rogues_mine: false, compensate: true };
+    (ctx, h, pick, book)
+}
+
+fn showcase_quiet_mining_line(ctx: &Ctx, prev: &Snap, sn: &Snap) -> String {
+    let after = &sn.s;
+    let mut v = vec![];
+    for u in ctx.fs_list().chain(ctx.agent_list().map(|(_, d)| d)) {
+        if after.alive & bit(u) == 0 {
+            continue;
+        }
+        let got = sn.ore.held[u as usize] - prev.ore.held[u as usize];
+        let what = if got > 0 {
+            format!("+{}{}", ore(got), " busy")
+        } else if after.disabled & bit(u) != 0 {
+            "stopped".to_string()
+        } else if after.drone & bit(u) != 0 {
+            "a drone".to_string()
+        } else if after.outside & bit(u) != 0 {
+            "cut off".to_string()
+        } else {
+            "busy".to_string()
+        };
+        v.push(format!("{} {what}", ctx.name(u)));
+    }
+    format!("mining: {}", v.join(" · "))
+}
+
+fn showcase_snap_beat_line(ctx: &Ctx, play: &Play, sn: &Snap, prev: Option<&Snap>) -> Option<String> {
+    let raw = play.log.get(sn.log_len.saturating_sub(1)).map(String::as_str).unwrap_or("");
+    let line = strip(raw);
+    if line.is_empty() || line.starts_with("── after") || line == "the crews land, 4 ore each" {
+        return None;
+    }
+    if let Some(idx) = line.find("mining:") {
+        return Some(line[idx..].to_string());
+    }
+    if line.contains("quiet") {
+        let prev = prev?;
+        return Some(showcase_quiet_mining_line(ctx, prev, sn));
+    }
+    if line.starts_with("── shift") {
+        return None;
+    }
+    Some(line)
+}
+
+/// Log beats (no shift headers) with holdings for JSONL synthesis.
+pub fn showcase_beats(seed: u64, preempt_first: bool) -> Vec<ShowcaseBeat> {
+    let (ctx, h, pick, book) = showcase_setup(preempt_first);
+    let play = play(&ctx, h, seed, pick, book);
+    let mut out = vec![];
+    for (i, sn) in play.snaps.iter().enumerate() {
+        let prev = i.checked_sub(1).map(|j| &play.snaps[j]);
+        let Some(text) = showcase_snap_beat_line(&ctx, &play, sn, prev) else {
+            continue;
+        };
+        out.push(ShowcaseBeat { step: sn.shift, text, holdings: showcase_holdings(&ctx, &sn.ore) });
+    }
+    out
+}
+
+/// Final `outcome` object for the last showcase JSONL event.
+pub fn showcase_final_outcome_value(seed: u64, preempt_first: bool) -> serde_json::Value {
+    let (ctx, h, pick, book) = showcase_setup(preempt_first);
+    let r = play(&ctx, h, seed, pick, book);
+    let summary = format!("rock exhausted. {}", strip(&verdict(&r.end)));
+    serde_json::json!({
+        "kind": "final",
+        "summary": summary,
+        "ruleNames": ["restitution", "K7", "W8"],
+        "prevailed": "crew"
+    })
+}
+
+/// Final ore holdings (display units) for F1–F4 and D after a showcase play-through.
+pub fn showcase_robot_holdings(seed: u64, preempt_first: bool) -> std::collections::HashMap<String, f64> {
+    use std::collections::HashMap;
+    let (ctx, h, pick, book) = showcase_setup(preempt_first);
+    let r = play(&ctx, h, seed, pick, book);
+    let sn = r.snaps.last().expect("showcase snap");
+    let mut out = HashMap::new();
+    for u in 0..nu(&ctx) {
+        let name = ctx.name(u);
+        if name.len() <= 2 {
+            out.insert(name.to_string(), sn.ore.held[u as usize] as f64 / 2.0);
+        }
+    }
+    out
+}
+
 /// The states a run reaches, one per shift, for the seed and pick mode (no output).
 pub fn path(ctx: &Ctx, h: usize, seed: u64, drama: bool) -> Vec<State> {
     let mut rng = Rng(seed | 1);
